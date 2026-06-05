@@ -1,13 +1,17 @@
 /** 七遍词 — 全局样式 **/
+/* 版本: V2 — 2024 */
 
-/* 设计变量 */
+/* ===== 设计变量 ===== */
 page {
   --color-primary: #4A90D9;
   --color-primary-light: #E8F0FE;
   --color-primary-dark: #357ABD;
   --color-accent: #FF9500;
+  --color-accent-light: #FFF3E0;
   --color-success: #34C759;
+  --color-success-light: #E8F8E8;
   --color-danger: #FF3B30;
+  --color-danger-light: #FFF0F0;
   --color-bg: #F5F7FA;
   --color-card: #FFFFFF;
   --color-text: #1D1D1F;
@@ -30,30 +34,38 @@ page {
   --spacing-md: 24rpx;
   --spacing-lg: 32rpx;
   --spacing-xl: 48rpx;
+  --tabbar-height: 100rpx;
 
   background: var(--color-bg);
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   color: var(--color-text);
   box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* 通用容器 */
+/* ===== 通用容器 ===== */
 .page-container {
   min-height: 100vh;
   padding: var(--spacing-md);
+  padding-bottom: calc(var(--tabbar-height) + var(--spacing-lg));
   box-sizing: border-box;
 }
 
-/* 卡片 */
+/* ===== 卡片 ===== */
 .card {
   background: var(--color-card);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: var(--spacing-md);
   margin-bottom: var(--spacing-md);
+  transition: transform 0.2s;
 }
 
-/* 按钮 */
+.card:active {
+  transform: scale(0.99);
+}
+
+/* ===== 按钮 ===== */
 .btn-primary {
   display: flex;
   align-items: center;
@@ -68,14 +80,15 @@ page {
   border: none;
   line-height: 96rpx;
   text-align: center;
+  transition: opacity 0.2s;
 }
 
 .btn-primary:active {
-  background: var(--color-primary-dark);
+  opacity: 0.85;
 }
 
 .btn-primary[disabled] {
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
 .btn-outline {
@@ -92,6 +105,7 @@ page {
   border: 2rpx solid var(--color-primary);
   line-height: 76rpx;
   text-align: center;
+  transition: background 0.2s;
 }
 
 .btn-outline:active {
@@ -106,24 +120,7 @@ page {
   background: var(--color-danger);
 }
 
-/* 输入框 */
-.input-field {
-  width: 100%;
-  height: 88rpx;
-  background: var(--color-bg);
-  border-radius: var(--radius-sm);
-  padding: 0 var(--spacing-md);
-  font-size: var(--font-size-md);
-  color: var(--color-text);
-  border: 2rpx solid var(--color-border);
-  box-sizing: border-box;
-}
-
-.input-field:focus {
-  border-color: var(--color-primary);
-}
-
-/* 标题 */
+/* ===== 标题 ===== */
 .page-title {
   font-size: var(--font-size-xl);
   font-weight: 700;
@@ -135,31 +132,143 @@ page {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
   margin-bottom: var(--spacing-lg);
+  line-height: 1.5;
 }
 
-/* 弹层 */
+.section-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+}
+
+/* ===== 弹层 ===== */
 .modal-mask {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0,0,0,0.45);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: fadeIn 0.2s;
 }
 
 .modal-content {
-  width: 600rpx;
+  width: 620rpx;
+  max-height: 80vh;
   background: var(--color-card);
   border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
   box-shadow: var(--shadow-elevated);
+  animation: slideUp 0.25s;
 }
 
-/* 原生按钮重置 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40rpx); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== 骨架屏 ===== */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-border) 25%, #F0F0F5 50%, var(--color-border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skel-card {
+  height: 180rpx;
+  margin-bottom: var(--spacing-md);
+}
+
+.skel-line {
+  height: 32rpx;
+  margin-bottom: var(--spacing-sm);
+  width: 60%;
+}
+
+.skel-line.short {
+  width: 40%;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl);
+  margin-top: 120rpx;
+}
+
+.empty-emoji {
+  font-size: 96rpx;
+  margin-bottom: var(--spacing-md);
+}
+
+.empty-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ===== 进度条 ===== */
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: var(--color-border);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+/* ===== 输入框 ===== */
+.input-field {
+  width: 100%;
+  height: 88rpx;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--spacing-md);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  border: 2rpx solid var(--color-border);
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+}
+
+/* ===== 原生按钮重置 ===== */
 button {
   background: initial;
   padding: 0;

@@ -1,6 +1,15 @@
 <view class="page-container">
+  <!-- 加载骨架屏 -->
+  <block wx:if="{{initStatus === 'initializing'}}">
+    <view class="skeleton-list">
+      <view class="skel-card skeleton"></view>
+      <view class="skel-card skeleton"></view>
+      <view class="skel-card skeleton"></view>
+    </view>
+  </block>
+
   <!-- 空状态：未选择词库 -->
-  <block wx:if="{{!hasStudy}}">
+  <block wx:elif="{{!hasStudy}}">
     <view class="onboarding">
       <image class="logo" src="/images/logo.svg" mode="aspectFit" />
       <text class="page-title">七遍词</text>

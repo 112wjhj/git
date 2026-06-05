@@ -1,5 +1,16 @@
 /* 首页样式 */
 
+/* 骨架屏 */
+.skeleton-list {
+  padding-top: var(--spacing-xl);
+}
+
+.skel-card {
+  height: 180rpx;
+  margin-bottom: var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+
 .onboarding {
   display: flex;
   flex-direction: column;
