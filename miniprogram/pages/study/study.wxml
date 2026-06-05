@@ -21,35 +21,22 @@
   </view>
   <text class="dot-label">{{phaseIndex + 1}} / {{totalCycles * 2 + 1}} 阶段 · {{studiedCount}} 词</text>
 
-  <!-- 单词卡片 -->
+  <!-- 单词卡片 — 直接显示单词+释义，无翻转 -->
   <view class="card-area">
     <block wx:if="{{currentWord}}">
-      <view class="flip-box {{flipped ? 'is-flipped' : ''}}" bindtap="onFlipCard">
-        <view class="flip-inner">
-          <!-- 正面 -->
-          <view class="flip-face front">
-            <view class="face-header">
-              <text class="face-word">{{currentWord.word}}</text>
-              <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
-            </view>
-            <text class="face-hint">点击翻转</text>
-          </view>
-          <!-- 背面 -->
-          <view class="flip-face back">
-            <view class="face-header">
-              <text class="face-word">{{currentWord.word}}</text>
-              <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
-            </view>
-            <text class="face-phonetic">{{currentWord.phonetic}}</text>
-            <view class="face-defs">
-              <text class="def" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
-            </view>
-          </view>
+      <view class="study-card">
+        <view class="sc-header">
+          <text class="sc-word">{{currentWord.word}}</text>
+          <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+        </view>
+        <text class="sc-phonetic">{{currentWord.phonetic}}</text>
+        <view class="sc-defs">
+          <text class="def" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
         </view>
       </view>
 
-      <!-- 操作按钮 -->
-      <view class="action-row {{flipped ? 'show' : ''}}">
+      <!-- 操作按钮 — 始终可见 -->
+      <view class="action-row show">
         <view class="act act-hard" bindtap="onForgot">
           <text class="act-icon">😅</text>
           <text class="act-label">不记得</text>
@@ -69,10 +56,8 @@
       <text class="finish-title">{{finishTitle}}</text>
       <text class="finish-desc">{{finishDesc}}</text>
 
-      <!-- 时间线 -->
       <view class="tl" wx:if="{{timeline.length > 0}}">
         <text class="tl-title">🗓 复习计划</text>
-
         <view class="tl-item" wx:for="{{timeline}}" wx:key="index">
           <view class="tl-marker {{index === 0 ? 'active' : ''}}"></view>
           <view class="tl-info">
@@ -80,7 +65,6 @@
             <text class="tl-time">{{item.label}}</text>
           </view>
         </view>
-
         <view class="tl-item last">
           <view class="tl-marker done"></view>
           <view class="tl-info">

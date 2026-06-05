@@ -26,7 +26,6 @@ Page({
     totalCycles: 5,
     studiedCount: 0,
     currentWord: null,
-    flipped: false,
     showFinish: false,
     finishEmoji: '',
     finishTitle: '',
@@ -75,10 +74,6 @@ Page({
     ttsService.playWord(e.currentTarget.dataset.word)
   },
 
-  onFlipCard() {
-    this.setData({ flipped: !this.data.flipped })
-  },
-
   onRemember() {
     console.log('[study] onRemember 被点击, wordIndex:', this.data.wordIndex, 'total:', this.data.displayWords.length)
     this.nextWord()
@@ -108,7 +103,6 @@ Page({
       wordIndex: next,
       currentWord: displayWords[next],
       studiedCount: this.data.studiedCount + 1,
-      flipped: false,
       progressPercent: pct
     })
   },
@@ -140,7 +134,6 @@ Page({
         displayWords: forgotten.length > 0 ? forgotten : this.data.allWords.slice(0, 1),
         wordIndex: 0,
         currentWord: (forgotten.length > 0 ? forgotten : this.data.allWords.slice(0, 1))[0],
-        flipped: false,
         forgottenWords: [],
         progressPercent: 0
       })
@@ -161,7 +154,6 @@ Page({
         displayWords: overallWords,
         wordIndex: 0,
         currentWord: overallWords[0] || null,
-        flipped: false,
         progressPercent: 0
       })
     } else if (nextPhase.type === 'study') {
@@ -173,7 +165,6 @@ Page({
         displayWords: this.data.allWords,
         wordIndex: 0,
         currentWord: this.data.allWords[0] || null,
-        flipped: false,
         forgottenWords: [],
         progressPercent: 0
       })
@@ -183,22 +174,39 @@ Page({
     }
   },
 
+  onFinishConfirm() {
+    wx.switchTab({ url: '/pages/home/home' })
+  },
+
   async finishStudy() {
     wx.showLoading({ title: '保存中...' })
+    let timeline = []
     try {
-      await studyService.completeSession({
+      const res = await studyService.completeSession({
         part: this.data.part,
         type: 'initial',
         words: this.data.allWords,
         completed: true
       })
+      timeline = (res && res.timeline) || []
     } catch (err) {
       console.error('保存学习记录失败', err)
     }
     wx.hideLoading()
-    wx.showToast({ title: '本轮学习完成！', icon: 'success', duration: 1500 })
-    setTimeout(() => {
-      wx.switchTab({ url: '/pages/home/home' })
-    }, 1500)
+
+    const first = timeline[0]
+    let desc = '12小时后系统会自动提醒您再次复习'
+    if (first) {
+      const d = new Date(first.time)
+      desc = `今晚 ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} 进行 12小时复习`
+    }
+
+    this.setData({
+      showFinish: true,
+      finishEmoji: '🎉',
+      finishTitle: '本轮学习完成！',
+      finishDesc: desc,
+      timeline
+    })
   }
 })
