@@ -1,4 +1,6 @@
-<view class="timer-container">
-  <text class="timer-display {{isUrgent ? 'urgent' : ''}}">{{formattedTime}}</text>
-  <text class="timer-label">{{label}}</text>
+<view class="timer-wrap">
+  <view class="timer-ring">
+    <text class="timer-display {{isUrgent ? 'urgent' : ''}}">{{formattedTime}}</text>
+  </view>
+  <text class="timer-label" wx:if="{{label}}">{{label}}</text>
 </view>

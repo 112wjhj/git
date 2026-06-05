@@ -7,15 +7,16 @@ Page({
     mode: 'testing',
     bankId: '',
     wordBank: null,
-    knownCount: 0,
-    unknownCount: 0,
     words: [],
     currentIndex: 0,
     totalWords: 0,
     progressPercent: 0,
     currentWord: null,
     knownIds: [],
-    unknownIds: []
+    unknownIds: [],
+    knownCount: 0,
+    unknownCount: 0,
+    wordsPerPart: 0
   },
 
   onLoad(options) {
@@ -37,25 +38,26 @@ Page({
       })
     } catch (err) {
       console.error('加载词库失败', err)
-      wx.showToast({ title: '加载失败', icon: 'none' })
+      getApp().showError('加载失败')
     }
     wx.hideLoading()
   },
 
   onPlaySound(e) {
-    const word = e.currentTarget.dataset.word
-    ttsService.playWord(word)
+    ttsService.playWord(e.currentTarget.dataset.word)
   },
 
   onKnown() {
     const { currentIndex, words, knownIds } = this.data
     knownIds.push(words[currentIndex]._id)
+    this.setData({ knownIds })
     this.nextWord()
   },
 
   onForgot() {
     const { currentIndex, words, unknownIds } = this.data
     unknownIds.push(words[currentIndex]._id)
+    this.setData({ unknownIds })
     this.nextWord()
   },
 
@@ -77,14 +79,16 @@ Page({
     try {
       const { bankId, wordBank, words, knownIds, unknownIds } = this.data
       await studyService.initStudyPlan(bankId, wordBank.name, words, knownIds, unknownIds)
+      const unknownCount = unknownIds.length
       this.setData({
         mode: 'result',
         knownCount: knownIds.length,
-        unknownCount: unknownIds.length
+        unknownCount,
+        wordsPerPart: unknownCount > 0 ? Math.ceil(unknownCount / 10) : 0
       })
     } catch (err) {
       console.error('初始化学习计划失败', err)
-      wx.showToast({ title: '初始化失败', icon: 'none' })
+      getApp().showError('初始化失败')
     }
     wx.hideLoading()
   },

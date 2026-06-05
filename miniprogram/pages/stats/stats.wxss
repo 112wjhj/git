@@ -1,122 +1,156 @@
-/* 统计页面 */
+/* 统计页面 — V3 */
 .stats-page {
   padding-bottom: 48rpx;
 }
 
 .stats-header {
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--space-md);
 }
 
+/* 概览网格 */
 .overview-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-md);
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
 }
 
-.stats-card {
+.overview-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--spacing-lg);
+  padding: var(--space-lg);
+  border: none;
 }
 
-.stats-number {
-  font-size: var(--font-size-xxl);
-  font-weight: 700;
-  color: var(--color-primary);
+.overview-num {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: rgba(255,255,255,0.95);
+  line-height: 1.1;
 }
 
-.stats-label {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
-  margin-top: var(--spacing-xs);
+.overview-label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: var(--space-xs);
 }
 
-/* 阶段列表 */
-.stage-list {
-  padding: var(--spacing-md);
+.overview-item .overview-label {
+  color: rgba(255,255,255,0.7);
+}
+
+/* 阶段进度 */
+.stage-progress {
+  padding: var(--space-md);
 }
 
 .stage-item {
-  margin-bottom: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+  padding: var(--space-xs) 0;
 }
 
-.stage-info {
+.stage-left {
   display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-xs);
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 160rpx;
 }
+
+.stage-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stage-dot.stage-0, .stage-dot.stage-1 { background: var(--border); }
+.stage-dot.stage-2 { background: var(--primary); }
+.stage-dot.stage-3 { background: #6CB4EE; }
+.stage-dot.stage-4 { background: var(--accent); }
+.stage-dot.stage-5 { background: var(--danger); }
+.stage-dot.stage-6 { background: var(--success); }
 
 .stage-name {
-  font-size: var(--font-size-sm);
-  color: var(--color-text);
+  font-size: var(--text-xs);
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.stage-count {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
+.stage-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+  justify-content: flex-end;
 }
 
 .stage-bar {
-  width: 100%;
+  width: 180rpx;
   height: 8rpx;
-  background: var(--color-border);
+  background: var(--border);
   border-radius: 4rpx;
   overflow: hidden;
 }
 
 .stage-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
   border-radius: 4rpx;
+  transition: width 0.5s ease;
 }
 
-/* 词库进度 */
-.bank-progress {
-  padding: var(--spacing-md);
-}
+.stage-fill.stage-0, .stage-fill.stage-1 { background: var(--border); }
+.stage-fill.stage-2 { background: var(--primary); }
+.stage-fill.stage-3 { background: #6CB4EE; }
+.stage-fill.stage-4 { background: var(--accent); }
+.stage-fill.stage-5 { background: var(--danger); }
+.stage-fill.stage-6 { background: var(--success); }
 
-.bank-progress-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-sm);
-}
-
-.bank-progress-name {
-  font-size: var(--font-size-sm);
-  color: var(--color-text);
-}
-
-.bank-progress-pct {
-  font-size: var(--font-size-sm);
+.stage-count {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
   font-weight: 600;
-  color: var(--color-primary);
+  min-width: 40rpx;
+  text-align: right;
 }
 
-/* 日程 */
-.schedule-list {
-  margin-bottom: var(--spacing-lg);
+/* 复习日程 */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
 }
 
-.schedule-item {
+.schedule-day {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: var(--space-sm);
+  gap: var(--space-xs);
 }
 
 .schedule-date {
-  font-size: var(--font-size-sm);
-  color: var(--color-text);
-}
-
-.schedule-count {
-  font-size: var(--font-size-sm);
-  color: var(--color-accent);
+  font-size: 20rpx;
+  color: var(--text-tertiary);
   font-weight: 500;
 }
 
-.schedule-empty {
-  color: var(--color-success);
+.schedule-count {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.schedule-count.has-review {
+  color: var(--accent);
+}
+
+.schedule-label {
+  font-size: 20rpx;
+  color: var(--text-tertiary);
 }

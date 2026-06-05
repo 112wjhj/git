@@ -1,55 +1,60 @@
 <view class="page-container study-page">
   <!-- 学习阶段指示 -->
   <view class="study-header">
-    <text class="stage-title">{{stageTitle}}</text>
+    <view class="phase-badge">
+      <text class="phase-type {{phaseIndex % 2 === 0 ? 'phase-study' : 'phase-review'}}">
+        {{phaseIndex % 2 === 0 ? '📖 学习' : '🔄 复习'}}
+      </text>
+      <text class="phase-name">{{stageTitle}}</text>
+    </view>
+
     <countdown-timer seconds="{{countdown}}" bind:tick="onTick" bind:finish="onTimerFinish" />
-    <view class="stage-progress">
-      <text class="stage-info">阶段 {{phaseIndex + 1}} / {{totalCycles * 2 + 1}} · 已学 {{studiedCount}} 词</text>
-      <view class="progress-dots">
-        <view class="dot {{i <= phaseIndex ? 'dot-active' : ''}} {{i % 2 === 0 ? 'dot-study' : 'dot-review'}} {{i === phaseIndex ? 'dot-current' : ''}}"
+
+    <view class="phase-progress">
+      <view class="phase-dots">
+        <view class="pdot {{i <= phaseIndex ? 'pdot-active' : ''}} {{i % 2 === 0 ? 'pdot-study' : 'pdot-review'}} {{i === phaseIndex ? 'pdot-current' : ''}}"
               wx:for="{{totalCycles * 2}}" wx:key="index" wx:for-index="i">
         </view>
-        <view class="dot {{totalCycles * 2 <= phaseIndex ? 'dot-active dot-overall' : ''}}">总</view>
+        <view class="pdot pdot-overall {{totalCycles * 2 <= phaseIndex ? 'pdot-active' : ''}}">总</view>
       </view>
+      <text class="phase-info">已学 {{studiedCount}} 词 · {{phaseIndex + 1}}/{{totalCycles * 2 + 1}}</text>
     </view>
   </view>
 
   <!-- 单词卡片 -->
   <view class="word-area">
     <block wx:if="{{currentWord}}">
-      <view class="word-card card {{flipped ? 'flipped' : ''}}" bindtap="onFlipCard">
-        <view class="word-front" wx:if="{{!flipped}}">
-          <view class="word-header">
-            <text class="word-text">{{currentWord.word}}</text>
-            <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+      <!-- 翻转卡片容器 -->
+      <view class="flip-container {{flipped ? 'flipped' : ''}}">
+        <view class="flip-inner">
+          <!-- 正面：单词 -->
+          <view class="flip-front card" bindtap="onFlipCard">
+            <view class="word-header">
+              <text class="word-text">{{currentWord.word}}</text>
+              <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+            </view>
+            <view class="flip-hint">
+              <text>点击翻转查看释义</text>
+            </view>
           </view>
-          <text class="word-hint">点击查看释义</text>
-        </view>
-        <view class="word-back" wx:else>
-          <view class="word-header">
-            <text class="word-text">{{currentWord.word}}</text>
-            <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
-          </view>
-          <text class="word-phonetic">{{currentWord.phonetic}}</text>
-          <view class="definitions">
-            <text class="def-item" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
+          <!-- 背面：释义 -->
+          <view class="flip-back card" bindtap="onFlipCard">
+            <view class="word-header">
+              <text class="word-text">{{currentWord.word}}</text>
+              <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+            </view>
+            <text class="word-phonetic">{{currentWord.phonetic}}</text>
+            <view class="word-defs">
+              <text class="def-item" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
+            </view>
           </view>
         </view>
       </view>
 
       <!-- 操作按钮 -->
-      <view class="word-actions" wx:if="{{flipped}}">
-        <view class="btn-action btn-hard" bindtap="onForgot">
-          <text>😅 不记得</text>
-        </view>
-        <view class="btn-action btn-easy" bindtap="onRemember">
-          <text>😎 记得了</text>
-        </view>
-      </view>
-
-      <!-- 学习中提示 -->
-      <view class="study-hint" wx:if="{{!flipped}}">
-        <text>先回想，再看释义</text>
+      <view class="word-actions {{flipped ? 'actions-show' : ''}}">
+        <view class="action-btn btn-forget" bindtap="onForgot">😅 不记得</view>
+        <view class="action-btn btn-remember" bindtap="onRemember">😎 记得了</view>
       </view>
     </block>
   </view>
@@ -61,21 +66,19 @@
       <text class="finish-title">{{finishTitle}}</text>
       <text class="finish-desc">{{finishDesc}}</text>
 
-      <!-- 复习时间线 -->
+      <!-- 艾宾浩斯复习时间线 -->
       <view class="timeline" wx:if="{{timeline.length > 0}}">
-        <view class="tl-header">📅 复习计划</view>
+        <view class="tl-title">📅 艾宾浩斯复习计划</view>
         <view class="tl-item" wx:for="{{timeline}}" wx:key="index">
           <view class="tl-dot {{index === 0 ? 'tl-dot-first' : ''}}"></view>
           <view class="tl-content">
-            <text class="tl-label">第 {{index + 2}} 遍</text>
-            <text class="tl-time">{{item.label}}</text>
+            <text class="tl-label">第 {{index + 2}} 遍 · {{item.label}}</text>
           </view>
         </view>
         <view class="tl-item tl-last">
-          <view class="tl-dot tl-dot-last"></view>
+          <view class="tl-dot tl-done"></view>
           <view class="tl-content">
-            <text class="tl-label">第 7 遍 ✅</text>
-            <text class="tl-time tl-mastered">永久掌握</text>
+            <text class="tl-label tl-mastered">第 7 遍 · 永久掌握 ✅</text>
           </view>
         </view>
       </view>

@@ -7,39 +7,38 @@
   <!-- 复习中 -->
   <block wx:if="{{mode === 'reviewing' && currentWord}}">
     <view class="review-progress">
-      <text class="review-progress-text">{{reviewedCount}} / {{totalCount}}</text>
-      <view class="review-progress-bar">
-        <view class="review-progress-fill" style="width: {{progressPercent}}%"></view>
+      <view class="review-progress-info">
+        <text class="review-progress-text">{{reviewedCount}} / {{totalCount}}</text>
+        <text class="review-progress-pct">{{progressPercent}}%</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill accent" style="width: {{progressPercent}}%"></view>
       </view>
     </view>
 
-    <view class="word-card card {{flipped ? 'flipped' : ''}}" bindtap="onFlipCard">
-      <view class="word-front" wx:if="{{!flipped}}">
+    <view class="word-card card">
+      <block wx:if="{{!flipped}}">
         <view class="word-header">
           <text class="word-text">{{currentWord.word}}</text>
           <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
         </view>
-        <text class="word-hint">点击回想释义</text>
-      </view>
-      <view class="word-back" wx:else>
+        <text class="word-hint" bindtap="onFlipCard">点击回想释义</text>
+      </block>
+      <block wx:else>
         <view class="word-header">
           <text class="word-text">{{currentWord.word}}</text>
           <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
         </view>
         <text class="word-phonetic">{{currentWord.phonetic}}</text>
-        <view class="definitions">
+        <view class="definitions" bindtap="onFlipCard">
           <text class="def-item" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
         </view>
-      </view>
+      </block>
     </view>
 
     <view class="word-actions" wx:if="{{flipped}}">
-      <view class="btn-action btn-hard" bindtap="onForgot">
-        <text>😅 忘了</text>
-      </view>
-      <view class="btn-action btn-easy" bindtap="onRemember">
-        <text>😎 记住了</text>
-      </view>
+      <view class="btn-action btn-hard" bindtap="onForgot">😅 忘了</view>
+      <view class="btn-action btn-easy" bindtap="onRemember">😎 记住了</view>
     </view>
   </block>
 
@@ -53,6 +52,7 @@
         <text class="next-review-time">⏰ 下次复习：{{nextReviewTime}}</text>
       </view>
       <view class="btn-outline subscribe-btn" bindtap="onSubscribe">🔔 开启复习提醒</view>
+      <view style="height: var(--space-sm)"></view>
       <view class="btn-primary" bindtap="onBackHome">返回首页</view>
     </view>
   </block>
@@ -63,6 +63,7 @@
       <text class="done-emoji">🎉</text>
       <text class="done-title">暂无到期复习任务</text>
       <text class="done-desc">继续保持！系统会在需要时提醒您</text>
+      <view style="height: var(--space-md)"></view>
       <view class="btn-primary" bindtap="onBackHome">返回首页</view>
     </view>
   </block>

@@ -1,156 +1,220 @@
-/* 首页样式 */
+/* 首页样式 — V3 */
 
 /* 骨架屏 */
 .skeleton-list {
-  padding-top: var(--spacing-xl);
+  padding-top: var(--space-xl);
+}
+
+.skel-banner {
+  height: 200rpx;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
 }
 
 .skel-card {
-  height: 180rpx;
-  margin-bottom: var(--spacing-md);
-  border-radius: var(--radius-md);
+  height: 160rpx;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
 }
 
-.onboarding {
+/* 引导页 */
+.onboarding-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 120rpx;
+  padding: 60rpx 0 var(--space-lg);
 }
 
 .logo {
-  width: 200rpx;
-  height: 200rpx;
-  margin-bottom: var(--spacing-lg);
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: var(--space-md);
+  /* logo 周围加柔和光晕 */
+  filter: drop-shadow(0 4rpx 20rpx rgba(74,144,217,0.2));
 }
 
+.app-name {
+  font-size: 64rpx;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 4rpx;
+  margin-bottom: var(--space-sm);
+}
+
+.app-slogan {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* 词库列表 */
 .bank-list {
   width: 100%;
-  margin-top: var(--spacing-lg);
 }
 
 .bank-card {
-  background: var(--color-card);
-  border-radius: var(--radius-md);
-  padding: var(--spacing-md) var(--spacing-lg);
-  margin-bottom: var(--spacing-sm);
-  box-shadow: var(--shadow-card);
   display: flex;
-  flex-direction: column;
-  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-sm);
+  border-left: 6rpx solid var(--primary);
+  border-radius: var(--radius-md);
 }
 
-.bank-card:active {
-  background: var(--color-primary-light);
+.bank-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.bank-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.bank-info {
+  display: flex;
+  flex-direction: column;
 }
 
 .bank-name {
-  font-size: var(--font-size-lg);
+  font-size: var(--text-base);
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--text);
 }
 
 .bank-desc {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-  margin-top: var(--spacing-xs);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: 4rpx;
+}
+
+.bank-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
 }
 
 .bank-count {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
-  margin-top: var(--spacing-xs);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-weight: 500;
 }
 
-/* 学习中状态 */
-.header {
-  padding: var(--spacing-sm) 0;
+.bank-arrow {
+  font-size: var(--text-lg);
+  color: var(--text-tertiary);
 }
 
-.overview-card {
-  padding: var(--spacing-lg);
+/* 学习中 — 欢迎 */
+.welcome-section {
+  padding: var(--space-sm) 0 var(--space-md);
 }
 
-.overview-stats {
+.welcome-title {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -1rpx;
+}
+
+.welcome-subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-xs);
+}
+
+/* 统计卡片 */
+.stats-overview {
+  padding: var(--space-lg);
+}
+
+.stats-row {
   display: flex;
+  align-items: center;
   justify-content: space-around;
-  margin-bottom: var(--spacing-md);
 }
 
-.stat-item {
+.stats-item {
   display: flex;
   flex-direction: column;
   align-items: center;
+  flex: 1;
 }
 
-.stat-value {
-  font-size: var(--font-size-xxl);
-  font-weight: 700;
-  color: var(--color-primary);
+.stats-num {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  color: rgba(255,255,255,0.95);
+  line-height: 1.1;
 }
 
-.stat-label {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
-  margin-top: var(--spacing-xs);
+.stats-label {
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.7);
+  margin-top: var(--space-xs);
 }
 
-.progress-bar {
-  width: 100%;
-  height: 8rpx;
-  background: var(--color-border);
-  border-radius: 4rpx;
-  overflow: hidden;
+.stats-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255,255,255,0.2);
 }
 
-.progress-fill {
-  height: 100%;
-  background: var(--color-primary);
-  border-radius: 4rpx;
-  transition: width 0.3s;
+.stats-progress-text {
+  display: block;
+  text-align: right;
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.6);
+  margin-top: var(--space-sm);
 }
 
-.section-title {
-  font-size: var(--font-size-md);
-  font-weight: 600;
-  color: var(--color-text);
-  margin: var(--spacing-md) 0 var(--spacing-sm);
+/* 任务卡片 */
+.task-section {
+  margin-top: var(--space-sm);
 }
 
 .task-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
 }
 
 .task-card:active {
-  background: #F9F9F9;
+  transform: scale(0.98);
 }
 
 .task-left {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: var(--space-md);
 }
 
-.task-icon {
+.task-icon-wrapper {
   width: 72rpx;
   height: 72rpx;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--font-size-lg);
+  font-size: 36rpx;
 }
 
-.task-icon.learn {
-  background: #E8F0FE;
-  color: var(--color-primary);
+.task-icon-wrapper.learn {
+  background: var(--primary-light);
 }
 
-.task-icon.review {
-  background: #FFF3E0;
-  color: var(--color-accent);
+.task-icon-wrapper.review {
+  background: var(--accent-light);
 }
 
 .task-info {
@@ -159,22 +223,35 @@
 }
 
 .task-title {
-  font-size: var(--font-size-sm);
+  font-size: var(--text-base);
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--text);
 }
 
 .task-count {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
   margin-top: 4rpx;
 }
 
 .task-right {
-  font-size: var(--font-size-sm);
-  color: var(--color-primary);
+  flex-shrink: 0;
 }
 
-.task-done {
-  color: var(--color-success);
+.task-go {
+  padding: 8rpx 28rpx;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 20rpx;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.task-done-badge {
+  padding: 8rpx 24rpx;
+  background: var(--success-light);
+  color: var(--success);
+  border-radius: 20rpx;
+  font-size: var(--text-xs);
+  font-weight: 600;
 }

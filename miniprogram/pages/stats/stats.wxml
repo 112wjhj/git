@@ -1,62 +1,55 @@
 <view class="page-container stats-page">
   <view class="stats-header">
-    <text class="page-title">学习统计</text>
+    <text class="page-title">📊 学习统计</text>
+    <text class="page-subtitle">{{stats.bankName}} · 已学习 {{stats.totalDays}} 天</text>
   </view>
 
-  <!-- 概览卡片 -->
+  <!-- 概览网格 -->
   <view class="overview-grid">
-    <view class="stats-card card">
-      <text class="stats-number">{{stats.totalDays}}</text>
-      <text class="stats-label">学习天数</text>
+    <view class="overview-item card card-gradient-blue">
+      <text class="overview-num">{{stats.masteredWords}}</text>
+      <text class="overview-label">已掌握</text>
     </view>
-    <view class="stats-card card">
-      <text class="stats-number">{{stats.masteredWords}}</text>
-      <text class="stats-label">已掌握</text>
+    <view class="overview-item card card-gradient-orange">
+      <text class="overview-num">{{stats.learningWords}}</text>
+      <text class="overview-label">学习中</text>
     </view>
-    <view class="stats-card card">
-      <text class="stats-number">{{stats.learningWords}}</text>
-      <text class="stats-label">学习中</text>
+    <view class="overview-item card" style="background: var(--success-light);">
+      <text class="overview-num" style="color: var(--success);">{{stats.totalReviews}}</text>
+      <text class="overview-label">复习次数</text>
     </view>
-    <view class="stats-card card">
-      <text class="stats-number">{{stats.totalReviews}}</text>
-      <text class="stats-label">复习次数</text>
+    <view class="overview-item card" style="background: var(--primary-light);">
+      <text class="overview-num" style="color: var(--primary);">{{stats.totalPercent}}%</text>
+      <text class="overview-label">总进度</text>
     </view>
   </view>
 
-  <!-- 各阶段分布 -->
-  <view class="section-title">艾宾浩斯进度</view>
-  <view class="stage-list card">
+  <!-- 艾宾浩斯阶段进度 -->
+  <view class="section-title">🔄 艾宾浩斯进度</view>
+  <view class="stage-progress card">
     <view class="stage-item" wx:for="{{stats.stages}}" wx:key="stage">
-      <view class="stage-info">
+      <view class="stage-left">
+        <view class="stage-dot stage-{{item.stage}}"></view>
         <text class="stage-name">{{item.name}}</text>
-        <text class="stage-count">{{item.count}} 词</text>
       </view>
-      <view class="stage-bar">
-        <view class="stage-fill" style="width: {{item.percent}}%"></view>
+      <view class="stage-right">
+        <view class="stage-bar">
+          <view class="stage-fill stage-{{item.stage}}" style="width: {{item.percent}}%"></view>
+        </view>
+        <text class="stage-count">{{item.count}}</text>
       </view>
     </view>
   </view>
 
-  <!-- 词库进度 -->
-  <view class="section-title">词库进度</view>
-  <view class="bank-progress card">
-    <view class="bank-progress-row">
-      <text class="bank-progress-name">{{stats.bankName}}</text>
-      <text class="bank-progress-pct">{{stats.totalPercent}}%</text>
-    </view>
-    <view class="progress-bar">
-      <view class="progress-fill" style="width: {{stats.totalPercent}}%"></view>
-    </view>
-  </view>
-
-  <!-- 未来复习日程 -->
-  <view class="section-title">未来 7 天复习量</view>
-  <view class="schedule-list">
-    <view class="schedule-item card" wx:for="{{stats.schedule}}" wx:key="date">
+  <!-- 未来七天复习量 -->
+  <view class="section-title">📅 未来 7 天复习量</view>
+  <view class="schedule-grid">
+    <view class="schedule-day card" wx:for="{{stats.schedule}}" wx:key="date">
       <text class="schedule-date">{{item.date}}</text>
-      <text class="schedule-count {{item.count > 0 ? '' : 'schedule-empty'}}">
-        {{item.count > 0 ? item.count + ' 词' : '休息'}}
+      <text class="schedule-count {{item.count > 0 ? 'has-review' : ''}}">
+        {{item.count > 0 ? item.count : '—'}}
       </text>
+      <text class="schedule-label" wx:if="{{item.count > 0}}">词</text>
     </view>
   </view>
 </view>
