@@ -313,25 +313,23 @@ async function completeSession(openid, event) {
         .get()
       const prog = progressRes.data[0]
       if (prog) {
-        const newStage = Math.min(prog.stage + 1, 6)
+        // 初始学习：微复习+总体复习完成 → 进2阶（0→2）
+        // 复习任务：进1阶
+        const step = (type === 'initial') ? 2 : 1
+        const newStage = Math.min(prog.stage + step, 6)
         const now = new Date()
         const learnedAt = prog.learnedAt || now
 
         // 计算下次复习时间
         let nextReviewAt = null
-        // 初始学习完成后，立即排期 12 小时后复习
-        if (newStage === 1 && type === 'initial') {
-          nextReviewAt = new Date(now.getTime() + 12 * 3600 * 1000)
-        } else {
-          const intervals = {
-            2: 12 * 3600 * 1000,
-            3: 48 * 3600 * 1000,
-            4: 96 * 3600 * 1000,
-            5: 192 * 3600 * 1000
-          }
-          if (newStage >= 2 && newStage < 6) {
-            nextReviewAt = new Date(learnedAt.getTime() + (intervals[newStage] || 0))
-          }
+        const intervals = {
+          2: 12 * 3600 * 1000,
+          3: 48 * 3600 * 1000,
+          4: 96 * 3600 * 1000,
+          5: 192 * 3600 * 1000
+        }
+        if (newStage >= 2 && newStage < 6) {
+          nextReviewAt = new Date(learnedAt.getTime() + (intervals[newStage] || 0))
         }
 
         await db.collection('word_progress').doc(prog._id).update({

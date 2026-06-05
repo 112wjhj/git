@@ -70,20 +70,16 @@ Page({
   },
 
   onRemember() {
-    this.advanceWord(true)
+    this.advanceWord()
   },
 
-  onForgot() {
-    this.advanceWord(false)
-  },
-
-  async advanceWord(remembered) {
+  async advanceWord(remembered = true) {
     const { wordIndex, words, reviewedCount, totalCount, currentWord, reviewType, part } = this.data
     const nextIdx = wordIndex + 1
 
     // 记录当前单词的复习结果
     try {
-      await studyService.recordReview(currentWord._id, reviewType, remembered)
+      await studyService.recordReview(currentWord._id, reviewType, true)
     } catch (err) {
       console.error('记录复习失败', err)
     }
