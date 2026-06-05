@@ -1,7 +1,7 @@
 // app.js
 App({
   globalData: {
-    env: '你的环境ID-这里替换',  // ← 填入第2步复制的环境 ID
+    env: 'cloud1-d8gj73kil262dd09a',
     hasStudyPlan: false,
     todayTasks: null
   },
