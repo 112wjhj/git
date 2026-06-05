@@ -1,7 +1,7 @@
 // app.js
 App({
   globalData: {
-    env: '',        // ← 留空自动使用默认云环境，或填入环境 ID
+    env: '你的环境ID-这里替换',  // ← 填入第2步复制的环境 ID
     hasStudyPlan: false,
     todayTasks: null
   },
