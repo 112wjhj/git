@@ -1,70 +1,72 @@
-<view class="page-container review-page">
-  <view class="review-header">
-    <text class="page-title">{{reviewTitle}}</text>
-    <text class="page-subtitle">还剩 {{remainingCount}} 个单词需要复习</text>
-  </view>
-
-  <!-- 复习中 -->
+<view class="page">
   <block wx:if="{{mode === 'reviewing' && currentWord}}">
-    <view class="review-progress">
-      <view class="review-progress-info">
-        <text class="review-progress-text">{{reviewedCount}} / {{totalCount}}</text>
-        <text class="review-progress-pct">{{progressPercent}}%</text>
-      </view>
-      <view class="progress-bar">
-        <view class="progress-fill accent" style="width: {{progressPercent}}%"></view>
-      </view>
+    <!-- 进度 -->
+    <view class="meter-info" style="margin-bottom: var(--space-2);">
+      <text style="font-size: var(--text-sm); color: var(--text-secondary);">{{reviewedCount}} / {{totalCount}}</text>
+      <text style="font-size: var(--text-xs); color: var(--accent); font-weight: 700;">{{progressPercent}}%</text>
+    </view>
+    <view class="progress-track" style="margin-bottom: var(--space-4);">
+      <view class="progress-bar accent" style="width: {{progressPercent}}%"></view>
     </view>
 
-    <view class="word-card card">
+    <!-- 单词卡 -->
+    <view class="exam-card" bindtap="onFlipCard">
       <block wx:if="{{!flipped}}">
-        <view class="word-header">
-          <text class="word-text">{{currentWord.word}}</text>
-          <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+        <view class="exam-word-wrap">
+          <text class="exam-word">{{currentWord.word}}</text>
+          <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
         </view>
-        <text class="word-hint" bindtap="onFlipCard">点击回想释义</text>
+        <text style="font-size: var(--text-xs); color: var(--text-tertiary); margin-top: var(--space-3); letter-spacing: 2rpx;">点击回想释义</text>
       </block>
       <block wx:else>
-        <view class="word-header">
-          <text class="word-text">{{currentWord.word}}</text>
-          <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+        <view class="exam-word-wrap">
+          <text class="exam-word">{{currentWord.word}}</text>
+          <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
         </view>
-        <text class="word-phonetic">{{currentWord.phonetic}}</text>
-        <view class="definitions" bindtap="onFlipCard">
-          <text class="def-item" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
+        <text class="exam-phonetic">{{currentWord.phonetic}}</text>
+        <view style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1); margin-top: var(--space-2);">
+          <text class="def" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
         </view>
       </block>
     </view>
 
-    <view class="word-actions" wx:if="{{flipped}}">
-      <view class="btn-action btn-hard" bindtap="onForgot">😅 忘了</view>
-      <view class="btn-action btn-easy" bindtap="onRemember">😎 记住了</view>
-    </view>
-  </block>
-
-  <!-- 复习完成 -->
-  <block wx:elif="{{mode === 'done'}}">
-    <view class="done-card card">
-      <text class="done-emoji">✅</text>
-      <text class="done-title">复习完成！</text>
-      <view class="done-stats">
-        <text>本次复习 {{reviewedCount}} 个单词</text>
-        <text class="next-review-time">⏰ 下次复习：{{nextReviewTime}}</text>
+    <!-- 按钮 -->
+    <view class="exam-acts" wx:if="{{flipped}}">
+      <view class="exam-btn forget" bindtap="onForgot">
+        <text class="exam-btn-icon">😅</text>
+        <text>忘了</text>
       </view>
-      <view class="btn-outline subscribe-btn" bindtap="onSubscribe">🔔 开启复习提醒</view>
-      <view style="height: var(--space-sm)"></view>
-      <view class="btn-primary" bindtap="onBackHome">返回首页</view>
+      <view class="exam-btn know" bindtap="onRemember">
+        <text class="exam-btn-icon">😎</text>
+        <text>记住了</text>
+      </view>
     </view>
   </block>
 
-  <!-- 无需复习 -->
+  <!-- 完成 -->
+  <block wx:elif="{{mode === 'done'}}">
+    <view class="result-hero">
+      <text class="result-emoji">✅</text>
+      <text class="result-title">复习完成</text>
+      <text class="result-desc">本次复习 {{reviewedCount}} 个单词</text>
+    </view>
+
+    <view class="result-plan" style="text-align: center;">
+      <text style="font-size: var(--text-base); font-weight: 700; color: var(--accent); display: block; margin-bottom: var(--space-2);">⏰ 下次复习</text>
+      <text style="font-size: var(--text-lg); font-weight: 800; color: var(--text);">{{nextReviewTime}}</text>
+    </view>
+
+    <view class="btn btn-soft" bindtap="onSubscribe" style="margin-bottom: var(--space-2);">🔔 开启复习提醒</view>
+    <view class="btn btn-primary" bindtap="onBackHome">返回首页</view>
+  </block>
+
+  <!-- 空 -->
   <block wx:elif="{{mode === 'empty'}}">
-    <view class="done-card card">
-      <text class="done-emoji">🎉</text>
-      <text class="done-title">暂无到期复习任务</text>
-      <text class="done-desc">继续保持！系统会在需要时提醒您</text>
-      <view style="height: var(--space-md)"></view>
-      <view class="btn-primary" bindtap="onBackHome">返回首页</view>
+    <view class="empty">
+      <view class="empty-icon">🎉</view>
+      <text class="empty-title">暂无到期复习</text>
+      <text class="empty-desc">继续保持！系统会在需要时提醒您</text>
+      <view class="btn btn-primary" bindtap="onBackHome" style="margin-top: var(--space-4);">返回首页</view>
     </view>
   </block>
 </view>

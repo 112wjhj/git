@@ -1,35 +1,33 @@
-<view class="page-container">
-  <!-- 加载骨架屏 -->
+<view class="page">
+  <!-- ===== 加载骨架屏 ===== -->
   <block wx:if="{{initStatus === 'initializing'}}">
-    <view class="skeleton-list">
-      <view class="skel-banner skeleton"></view>
-      <view class="skel-card skeleton"></view>
-      <view class="skel-card skeleton"></view>
-    </view>
+    <view class="skel-banner skeleton"></view>
+    <view class="skel-card skeleton"></view>
+    <view class="skel-card skeleton"></view>
+    <view class="skel-card skeleton"></view>
   </block>
 
-  <!-- 空状态：选择词库 -->
+  <!-- ===== 引导页：选词库 ===== -->
   <block wx:elif="{{!hasStudy}}">
-    <view class="onboarding-header">
-      <image class="logo" src="/images/logo.svg" mode="aspectFit" />
-      <text class="app-name">七遍词</text>
-      <text class="app-slogan">遵循艾宾浩斯遗忘曲线</text>
-      <text class="app-slogan">七遍牢记每个单词</text>
+    <view class="hero">
+      <view class="hero-badge tag tag-primary">v1.0</view>
+      <view class="hero-icon">📖</view>
+      <text class="hero-title">七遍词</text>
+      <text class="hero-sub">遵循艾宾浩斯遗忘曲线</text>
+      <text class="hero-sub">七遍牢记每个单词</text>
     </view>
 
-    <view class="section-title">
-      <text>📚 选择词库开始</text>
-    </view>
+    <view class="section-title">选择一个词库开始</view>
+
     <view class="bank-list">
-      <view class="bank-card card" wx:for="{{wordBanks}}" wx:key="id" data-id="{{item._id}}" bindtap="onSelectBank">
-        <view class="bank-left">
-          <view class="bank-icon">{{item.icon || '📖'}}</view>
-          <view class="bank-info">
-            <text class="bank-name">{{item.name}}</text>
-            <text class="bank-desc">{{item.description}}</text>
-          </view>
+      <view class="bank-item" wx:for="{{wordBanks}}" wx:key="id"
+            data-id="{{item._id}}" bindtap="onSelectBank">
+        <view class="bank-icon">{{item.icon || '📚'}}</view>
+        <view class="bank-body">
+          <text class="bank-name">{{item.name}}</text>
+          <text class="bank-desc">{{item.description}}</text>
         </view>
-        <view class="bank-right">
+        <view class="bank-meta">
           <text class="bank-count">{{item.totalWords}}词</text>
           <text class="bank-arrow">→</text>
         </view>
@@ -37,74 +35,75 @@
     </view>
   </block>
 
-  <!-- 学习中 -->
+  <!-- ===== 学习模式 ===== -->
   <block wx:else>
-    <!-- 顶部欢迎 -->
-    <view class="welcome-section">
-      <text class="welcome-title">今日任务</text>
-      <text class="welcome-subtitle">{{bankName}} · 第 {{currentPart}} / {{partCount}} 份</text>
+    <!-- 顶部 -->
+    <view class="top-bar">
+      <view class="top-left">
+        <text class="top-title">我的学习</text>
+        <text class="top-sub">{{bankName}} · 第{{currentPart}}/{{partCount}}份</text>
+      </view>
     </view>
 
-    <!-- 进度总览卡片 -->
-    <view class="stats-overview card card-gradient-blue">
-      <view class="stats-row">
-        <view class="stats-item">
-          <text class="stats-num">{{masteredCount}}</text>
-          <text class="stats-label">已掌握</text>
+    <!-- 进度总览 -->
+    <view class="overview" bindtap="goStats">
+      <view class="overview-bg"></view>
+      <view class="overview-content">
+        <view class="overview-ring">
+          <view class="ring-bg"></view>
+          <view class="ring-fill" style="background: conic-gradient(#fff 0% {{progressPercent}}%, rgba(255,255,255,0.2) {{progressPercent}}% 100%);"></view>
+          <view class="ring-center">
+            <text class="ring-num">{{progressPercent}}%</text>
+            <text class="ring-label">总进度</text>
+          </view>
         </view>
-        <view class="stats-divider"></view>
-        <view class="stats-item">
-          <text class="stats-num">{{learningCount}}</text>
-          <text class="stats-label">学习中</text>
-        </view>
-        <view class="stats-divider"></view>
-        <view class="stats-item">
-          <text class="stats-num">{{pendingCount}}</text>
-          <text class="stats-label">待学习</text>
+        <view class="overview-stats">
+          <view class="o-item">
+            <text class="o-num">{{masteredCount}}</text>
+            <text class="o-label">已掌握</text>
+          </view>
+          <view class="o-item">
+            <text class="o-num">{{learningCount}}</text>
+            <text class="o-label">学习中</text>
+          </view>
         </view>
       </view>
-      <view class="progress-bar" style="margin-top: var(--space-md);">
-        <view class="progress-fill" style="width: {{progressPercent}}%; background: rgba(255,255,255,0.6);"></view>
-      </view>
-      <text class="stats-progress-text">总进度 {{progressPercent}}%</text>
     </view>
 
-    <!-- 今日任务列表 -->
-    <view class="task-section">
-      <view class="section-title">
-        <text>📋 今日待办</text>
-      </view>
+    <!-- 今日任务 -->
+    <view class="section-title">📋 今日任务</view>
 
-      <view class="task-card card" wx:for="{{todayTasks}}" wx:key="type"
-            bindtap="onStartTask"
-            data-type="{{item.type}}"
-            data-reviewtype="{{item.reviewType}}"
-            data-part="{{item.part}}">
-        <view class="task-left">
-          <view class="task-icon-wrapper {{item.iconClass}}">
-            <text>{{item.icon}}</text>
-          </view>
-          <view class="task-info">
-            <text class="task-title">{{item.title}}</text>
-            <text class="task-count">{{item.wordCount}} 个单词</text>
-          </view>
-        </view>
-        <view class="task-right">
-          <block wx:if="{{item.completed}}">
-            <view class="task-done-badge">已完成</view>
-          </block>
-          <block wx:else>
-            <view class="task-go">开始</view>
-          </block>
-        </view>
-      </view>
-
-      <!-- 无任务时 -->
-      <view class="empty-state" wx:if="{{todayTasks.length === 0 && hasStudy}}">
+    <block wx:if="{{todayTasks.length === 0}}">
+      <view class="empty">
         <view class="empty-icon">🎉</view>
         <text class="empty-title">今日无待办</text>
-        <text class="empty-desc">太棒了！今天没有需要学习和复习的任务</text>
+        <text class="empty-desc">太棒了！今天没有需要学习或复习的任务</text>
       </view>
-    </view>
+    </block>
+
+    <block wx:else>
+      <view class="task-list">
+        <view class="task-item card"
+              wx:for="{{todayTasks}}" wx:key="type"
+              data-type="{{item.type}}"
+              data-reviewtype="{{item.reviewType}}"
+              data-part="{{item.part}}"
+              bindtap="onStartTask">
+          <view class="task-media {{item.iconClass}}">{{item.icon}}</view>
+          <view class="task-body">
+            <text class="task-title">{{item.title}}</text>
+            <text class="task-meta">{{item.wordCount}} 个单词</text>
+          </view>
+          <view class="task-action">
+            <block wx:if="{{item.completed}}">
+              <view class="task-done">已完成</view>
+            </block>
+            <block wx:else>
+              <view class="task-go">开始</view>
+            </block>
+          </view>
+        </view>
+      </view>
+    </block>
   </block>
 </view>

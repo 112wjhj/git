@@ -15,12 +15,12 @@ App({
       env: this.globalData.env || undefined,
       traceUser: true
     })
+  },
 
-    // 切后台时暂停 TTS 播放
-    wx.onHide(() => {
-      const tts = require('./services/ttsService')
-      tts.stop()
-    })
+  // 切后台时暂停 TTS 播放
+  onHide() {
+    const tts = require('./services/ttsService')
+    tts.stop()
   },
 
   // 全局工具：显示加载中

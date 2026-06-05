@@ -26,7 +26,6 @@ Page({
     totalCycles: 5,
     studiedCount: 0,
     currentWord: null,
-    flipped: false,
     showFinish: false,
     finishEmoji: '',
     finishTitle: '',
@@ -52,6 +51,10 @@ Page({
     wx.showLoading({ title: '准备学习内容...' })
     try {
       const words = await studyService.getPartWords(part)
+      console.log('[study] 加载到的单词数量:', words ? words.length : 0, 'part:', part)
+      if (!words || words.length === 0) {
+        wx.showToast({ title: '该份没有待学单词，请先完成入学测试或检查词库数据', icon: 'none', duration: 3000 })
+      }
       this.setData({
         allWords: words,
         displayWords: words,
@@ -71,15 +74,13 @@ Page({
     ttsService.playWord(e.currentTarget.dataset.word)
   },
 
-  onFlipCard() {
-    this.setData({ flipped: !this.data.flipped })
-  },
-
   onRemember() {
+    console.log('[study] onRemember 被点击, wordIndex:', this.data.wordIndex, 'total:', this.data.displayWords.length)
     this.nextWord()
   },
 
   onForgot() {
+    console.log('[study] onForgot 被点击, wordIndex:', this.data.wordIndex)
     const { currentWord, forgottenWords, allForgotten } = this.data
     forgottenWords.push(currentWord)
     allForgotten.push(currentWord)
@@ -92,6 +93,7 @@ Page({
     const next = wordIndex + 1
 
     if (next >= displayWords.length || displayWords.length === 0) {
+      console.log('[study] 单词已学完，进入下一阶段')
       this.advancePhase()
       return
     }
@@ -100,7 +102,6 @@ Page({
     this.setData({
       wordIndex: next,
       currentWord: displayWords[next],
-      flipped: false,
       studiedCount: this.data.studiedCount + 1,
       progressPercent: pct
     })
@@ -133,7 +134,6 @@ Page({
         displayWords: forgotten.length > 0 ? forgotten : this.data.allWords.slice(0, 1),
         wordIndex: 0,
         currentWord: (forgotten.length > 0 ? forgotten : this.data.allWords.slice(0, 1))[0],
-        flipped: false,
         forgottenWords: [],
         progressPercent: 0
       })
@@ -154,7 +154,6 @@ Page({
         displayWords: overallWords,
         wordIndex: 0,
         currentWord: overallWords[0] || null,
-        flipped: false,
         progressPercent: 0
       })
     } else if (nextPhase.type === 'study') {
@@ -166,50 +165,31 @@ Page({
         displayWords: this.data.allWords,
         wordIndex: 0,
         currentWord: this.data.allWords[0] || null,
-        flipped: false,
         forgottenWords: [],
         progressPercent: 0
       })
+    } else if (nextPhase.type === 'done') {
+      // 全部阶段完成
+      this.finishStudy()
     }
   },
 
   async finishStudy() {
+    wx.showLoading({ title: '保存中...' })
     try {
-      const res = await studyService.completeSession({
+      await studyService.completeSession({
         part: this.data.part,
         type: 'initial',
         words: this.data.allWords,
         completed: true
       })
-
-      const timeline = (res && res.timeline) || []
-      const first = timeline[0]
-      let desc = '12小时后系统会自动提醒您再次复习'
-      if (first) {
-        const hour = new Date(first.time).getHours()
-        const min = new Date(first.time).getMinutes()
-        desc = `今晚 ${hour}:${String(min).padStart(2, '0')} 进行 12小时复习`
-      }
-
-      this.setData({
-        showFinish: true,
-        finishEmoji: '🎉',
-        finishTitle: '本轮学习完成！',
-        finishDesc: desc,
-        timeline
-      })
     } catch (err) {
       console.error('保存学习记录失败', err)
-      this.setData({
-        showFinish: true,
-        finishEmoji: '✅',
-        finishTitle: '学习完成！',
-        finishDesc: '12小时后回来复习哦'
-      })
     }
-  },
-
-  onFinishConfirm() {
-    wx.switchTab({ url: '/pages/home/home' })
+    wx.hideLoading()
+    wx.showToast({ title: '本轮学习完成！', icon: 'success', duration: 1500 })
+    setTimeout(() => {
+      wx.switchTab({ url: '/pages/home/home' })
+    }, 1500)
   }
 })

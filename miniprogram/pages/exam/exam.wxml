@@ -1,75 +1,73 @@
-<view class="page-container exam-page">
-  <view class="exam-header">
-    <text class="page-title">🎯 入学考试</text>
-    <text class="page-subtitle">我们会把所有单词过一遍，筛掉您已经掌握的</text>
-  </view>
-
-  <!-- 考试中 -->
+<view class="page">
+  <!-- ===== 考试中 ===== -->
   <block wx:if="{{mode === 'testing'}}">
-    <view class="exam-progress">
-      <view class="exam-progress-info">
-        <text class="exam-progress-text">{{currentIndex + 1}} / {{totalWords}}</text>
-        <text class="exam-progress-pct">{{progressPercent}}%</text>
+    <view class="exam-top">
+      <text class="page-title">入学考试</text>
+      <text class="page-desc">筛掉你已经掌握的单词</text>
+    </view>
+
+    <view class="exam-meter">
+      <view class="meter-info">
+        <text>{{currentIndex + 1}} / {{totalWords}}</text>
+        <text>{{progressPercent}}%</text>
       </view>
-      <view class="progress-bar">
-        <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+      <view class="progress-track">
+        <view class="progress-bar" style="width: {{progressPercent}}%"></view>
       </view>
     </view>
 
-    <view class="word-card-large card">
-      <view class="word-header">
-        <text class="word-text">{{currentWord.word}}</text>
-        <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+    <view class="exam-card">
+      <view class="exam-word-wrap">
+        <text class="exam-word">{{currentWord.word}}</text>
+        <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
       </view>
-      <text class="word-phonetic">{{currentWord.phonetic}}</text>
+      <text class="exam-phonetic">{{currentWord.phonetic}}</text>
     </view>
 
-    <view class="exam-actions">
-      <view class="btn-row">
-        <view class="btn-exam btn-forgot" bindtap="onForgot">
-          <text class="btn-emoji">😅</text>
-          <text class="btn-label">不认识</text>
-        </view>
-        <view class="btn-exam btn-known" bindtap="onKnown">
-          <text class="btn-emoji">😎</text>
-          <text class="btn-label">认识</text>
-        </view>
+    <view class="exam-acts">
+      <view class="exam-btn forget" bindtap="onForgot">
+        <text class="exam-btn-icon">😅</text>
+        <text>不认识</text>
       </view>
-      <text class="exam-hint">相信第一反应，不要犹豫太久</text>
+      <view class="exam-btn know" bindtap="onKnown">
+        <text class="exam-btn-icon">😎</text>
+        <text>认识</text>
+      </view>
     </view>
+
+    <text class="exam-tip">相信第一反应，不要犹豫</text>
   </block>
 
-  <!-- 考试结果 -->
+  <!-- ===== 考试结果 ===== -->
   <block wx:elif="{{mode === 'result'}}">
-    <view class="result-section">
-      <view class="result-hero">
-        <text class="result-emoji">🎯</text>
-        <text class="result-title">初筛完成</text>
-      </view>
-
-      <view class="result-grid">
-        <view class="result-card-item card card-gradient-blue">
-          <text class="result-card-num">{{totalWords}}</text>
-          <text class="result-card-label">总词数</text>
-        </view>
-        <view class="result-card-item card card-gradient-green">
-          <text class="result-card-num">{{knownCount}}</text>
-          <text class="result-card-label">已掌握 ✓</text>
-        </view>
-        <view class="result-card-item card card-gradient-orange" style="grid-column: 1 / -1;">
-          <text class="result-card-num">{{unknownCount}}</text>
-          <text class="result-card-label">需要学习</text>
-        </view>
-      </view>
-
-      <view class="result-plan card">
-        <text class="result-plan-title">📋 学习计划</text>
-        <text class="result-plan-desc">剩余 {{unknownCount}} 个单词将分成 10 份</text>
-        <text class="result-plan-desc">每份约 {{wordsPerPart}} 词，每天学一份</text>
-        <text class="result-plan-tip">按照艾宾浩斯遗忘曲线，每份重复 7 遍永久牢记</text>
-      </view>
-
-      <view class="btn-primary" bindtap="onStartStudy">🚀 开始学习之旅</view>
+    <view class="result-hero">
+      <text class="result-emoji">🎯</text>
+      <text class="result-title">初筛完成</text>
+      <text class="result-desc">来看看你的词汇量 baseline</text>
     </view>
+
+    <view class="result-grid">
+      <view class="result-card c-blue">
+        <text class="rc-num">{{totalWords}}</text>
+        <text class="rc-label">总词数</text>
+      </view>
+      <view class="result-card c-green">
+        <text class="rc-num">{{knownCount}}</text>
+        <text class="rc-label">已掌握</text>
+      </view>
+      <view class="result-card c-orange" style="grid-column: 1 / -1;">
+        <text class="rc-num">{{unknownCount}}</text>
+        <text class="rc-label">需要学习</text>
+      </view>
+    </view>
+
+    <view class="result-plan">
+      <text class="rp-title">📋 学习计划</text>
+      <text class="rp-line">剩余 {{unknownCount}} 个单词分成 10 份</text>
+      <text class="rp-line">每份约 {{wordsPerPart}} 词，每天学一份</text>
+      <text class="rp-line">每份重复 7 遍，永久牢记</text>
+    </view>
+
+    <view class="btn btn-primary" bindtap="onStartStudy">🚀 开始学习之旅</view>
   </block>
 </view>

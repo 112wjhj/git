@@ -172,7 +172,12 @@ async function getTodayTasks(openid) {
     '192h': { title: '192小时复习', count: 0, parts: new Set() }
   }
 
+  // 3. 检查未来复习（未到时间但已排期）
+  let upcomingReviewAt = null
+  let upcomingCount = 0
+
   progresses.forEach(p => {
+    // 到期复习（stage 2-5，nextReviewAt <= now）
     if (p.stage >= 2 && p.stage < 6 && p.nextReviewAt) {
       const reviewTime = new Date(p.nextReviewAt)
       if (reviewTime <= now) {
@@ -187,6 +192,14 @@ async function getTodayTasks(openid) {
           reviewMap[type].parts.add(p.partIndex)
         }
       }
+    }
+
+    // 将来复习（stage 1，nextReviewAt > now）
+    if (p.stage === 1 && p.nextReviewAt && new Date(p.nextReviewAt) > now) {
+      if (!upcomingReviewAt || new Date(p.nextReviewAt) < new Date(upcomingReviewAt)) {
+        upcomingReviewAt = p.nextReviewAt
+      }
+      upcomingCount++
     }
   })
 
@@ -204,6 +217,20 @@ async function getTodayTasks(openid) {
       })
     }
   })
+
+  // 4. 即将到来的复习（未到时间，作为提醒展示）
+  if (upcomingCount > 0) {
+    const hoursFromNow = Math.round((new Date(upcomingReviewAt) - now) / 3600000)
+    tasks.push({
+      type: 'upcoming',
+      title: `${hoursFromNow} 小时后复习`,
+      wordCount: upcomingCount,
+      icon: '⏰',
+      iconClass: 'upcoming',
+      completed: false,
+      reviewAt: upcomingReviewAt
+    })
+  }
 
   return { code: 0, data: tasks }
 }
@@ -292,14 +319,19 @@ async function completeSession(openid, event) {
 
         // 计算下次复习时间
         let nextReviewAt = null
-        const intervals = {
-          2: 12 * 3600 * 1000,
-          3: 48 * 3600 * 1000,
-          4: 96 * 3600 * 1000,
-          5: 192 * 3600 * 1000
-        }
-        if (newStage >= 2 && newStage < 6) {
-          nextReviewAt = new Date(learnedAt.getTime() + (intervals[newStage] || 0))
+        // 初始学习完成后，立即排期 12 小时后复习
+        if (newStage === 1 && type === 'initial') {
+          nextReviewAt = new Date(now.getTime() + 12 * 3600 * 1000)
+        } else {
+          const intervals = {
+            2: 12 * 3600 * 1000,
+            3: 48 * 3600 * 1000,
+            4: 96 * 3600 * 1000,
+            5: 192 * 3600 * 1000
+          }
+          if (newStage >= 2 && newStage < 6) {
+            nextReviewAt = new Date(learnedAt.getTime() + (intervals[newStage] || 0))
+          }
         }
 
         await db.collection('word_progress').doc(prog._id).update({
@@ -395,6 +427,8 @@ async function getStats(openid) {
   progresses.forEach(p => { stageCounts[p.stage] = (stageCounts[p.stage] || 0) + 1 })
 
   const mastered = stageCounts[6] || 0
+  const pending = stageCounts[0] || 0  // stage 0 尚未开始学习
+  const learning = (study.remainingWords || 0) - mastered - pending
   const total = study.remainingWords || 1
 
   const startDate = study.startDate ? new Date(study.startDate) : new Date()
@@ -406,7 +440,7 @@ async function getStats(openid) {
     .count()
 
   const stages = [
-    { stage: 0, name: '初始学习', count: stageCounts[0] || 0 },
+    { stage: 0, name: '初始学习', count: pending },
     { stage: 1, name: '微复习', count: stageCounts[1] || 0 },
     { stage: 2, name: '30分钟总复习', count: stageCounts[2] || 0 },
     { stage: 3, name: '12小时复习', count: stageCounts[3] || 0 },
@@ -422,7 +456,8 @@ async function getStats(openid) {
     data: {
       totalDays: diffDays,
       masteredWords: mastered,
-      learningWords: total - mastered,
+      learningWords: learning > 0 ? learning : 0,
+      pendingWords: pending,
       totalReviews: sessionsRes.total,
       bankName: study.bankName || '',
       totalPercent: Math.round((mastered / total) * 100),

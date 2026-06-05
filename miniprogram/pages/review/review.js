@@ -14,7 +14,7 @@ Page({
     reviewedCount: 0,
     remainingCount: 0,
     progressPercent: 0,
-    flipped: false,
+    revealed: false,
     nextReviewTime: '',
     nextReviewLabel: ''
   },
@@ -65,8 +65,8 @@ Page({
     ttsService.playWord(e.currentTarget.dataset.word)
   },
 
-  onFlipCard() {
-    this.setData({ flipped: !this.data.flipped })
+  onReveal() {
+    this.setData({ revealed: true })
   },
 
   onRemember() {
@@ -132,7 +132,7 @@ Page({
       reviewedCount: reviewedCount + 1,
       remainingCount: totalCount - nextIdx - 1,
       progressPercent: Math.round(((nextIdx) / totalCount) * 100),
-      flipped: false
+      revealed: false
     })
   },
 
