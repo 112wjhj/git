@@ -12,19 +12,47 @@ Page({
     learningCount: 0,
     pendingCount: 0,
     progressPercent: 0,
-    todayTasks: []
+    todayTasks: [],
+    initStatus: '' // '' | 'initializing' | 'ready' | 'error'
   },
 
   onLoad() {
-    this.loadData()
+    this.initApp()
   },
 
   onShow() {
+    if (this.data.initStatus === 'ready') {
+      this.loadData()
+    }
+  },
+
+  // 首次启动自动初始化：创建集合、检查环境
+  async initApp() {
+    this.setData({ initStatus: 'initializing' })
+    try {
+      const res = await wx.cloud.callFunction({
+        name: 'initApp',
+        data: {}
+      })
+      if (res.result && res.result.code === 0) {
+        const created = res.result.collections
+          ? res.result.collections.filter(c => c.created).length
+          : 0
+        if (created > 0) {
+          console.log(`自动创建了 ${created} 个数据库集合`)
+        }
+        this.setData({ initStatus: 'ready' })
+        return this.loadData()
+      }
+    } catch (err) {
+      console.warn('initApp 不可用（首次部署时需要手动上传云函数后即可）', err)
+    }
+    this.setData({ initStatus: 'ready' })
     this.loadData()
   },
 
   async loadData() {
-    wx.showLoading({ title: '加载中...' })
+    getApp().showLoading()
     try {
       const study = await studyService.getStudyStatus()
       if (study) {
@@ -47,9 +75,9 @@ Page({
       }
     } catch (err) {
       console.error('加载失败', err)
-      wx.showToast({ title: '加载失败', icon: 'none' })
+      getApp().showError('加载失败，请检查云函数是否已部署')
     }
-    wx.hideLoading()
+    getApp().hideLoading()
   },
 
   onSelectBank(e) {

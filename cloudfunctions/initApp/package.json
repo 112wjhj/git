@@ -1,0 +1,5 @@
+{
+  "name": "initApp",
+  "version": "1.0.0",
+  "description": "应用初始化 — 自动创建数据库集合，检查环境"
+}
