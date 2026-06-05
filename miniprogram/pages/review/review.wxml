@@ -15,11 +15,17 @@
 
     <view class="word-card card {{flipped ? 'flipped' : ''}}" bindtap="onFlipCard">
       <view class="word-front" wx:if="{{!flipped}}">
-        <text class="word-text">{{currentWord.word}}</text>
+        <view class="word-header">
+          <text class="word-text">{{currentWord.word}}</text>
+          <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+        </view>
         <text class="word-hint">点击回想释义</text>
       </view>
       <view class="word-back" wx:else>
-        <text class="word-text">{{currentWord.word}}</text>
+        <view class="word-header">
+          <text class="word-text">{{currentWord.word}}</text>
+          <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+        </view>
         <text class="word-phonetic">{{currentWord.phonetic}}</text>
         <view class="definitions">
           <text class="def-item" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>

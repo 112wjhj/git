@@ -1,4 +1,5 @@
 const studyService = require('../../services/studyService')
+const ttsService = require('../../services/ttsService')
 
 Page({
   data: {
@@ -57,6 +58,11 @@ Page({
       wx.showToast({ title: '加载失败', icon: 'none' })
     }
     wx.hideLoading()
+  },
+
+  onPlaySound(e) {
+    const word = e.currentTarget.dataset.word
+    ttsService.playWord(word)
   },
 
   onFlipCard() {

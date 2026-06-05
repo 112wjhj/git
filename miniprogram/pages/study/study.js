@@ -1,4 +1,5 @@
 const studyService = require('../../services/studyService')
+const ttsService = require('../../services/ttsService')
 
 Page({
   data: {
@@ -46,6 +47,11 @@ Page({
 
   startTimer() {
     // 倒计时由 countdown-timer 组件管理
+  },
+
+  onPlaySound(e) {
+    const word = e.currentTarget.dataset.word
+    ttsService.playWord(word)
   },
 
   onFlipCard() {

@@ -53,11 +53,30 @@
   width: 100%;
 }
 
+.word-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
 .word-text {
   font-size: 64rpx;
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: var(--spacing-sm);
+}
+
+.speaker-btn {
+  font-size: 48rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 50%;
+  background: #FFF3E0;
+  line-height: 1;
+}
+
+.speaker-btn:active {
+  opacity: 0.7;
 }
 
 .word-phonetic {

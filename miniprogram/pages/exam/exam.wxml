@@ -14,7 +14,10 @@
     </view>
 
     <view class="word-card-large card">
-      <text class="word-text">{{currentWord.word}}</text>
+      <view class="word-header">
+        <text class="word-text">{{currentWord.word}}</text>
+        <text class="speaker-btn" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+      </view>
       <text class="word-phonetic">{{currentWord.phonetic}}</text>
     </view>
 
