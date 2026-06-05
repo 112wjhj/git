@@ -15,7 +15,8 @@ Page({
     remainingCount: 0,
     progressPercent: 0,
     flipped: false,
-    nextReviewTime: ''
+    nextReviewTime: '',
+    nextReviewLabel: ''
   },
 
   onLoad(options) {
@@ -43,14 +44,14 @@ Page({
       if (!words || words.length === 0) {
         this.setData({ mode: 'empty' })
       } else {
-        const nextTime = studyService.getNextReviewLabel(type)
+        const nextLabel = studyService.getNextReviewLabel(type)
         this.setData({
           mode: 'reviewing',
           words: words,
           totalCount: words.length,
           remainingCount: words.length,
           currentWord: words[0],
-          nextReviewTime: nextTime
+          nextReviewLabel: nextLabel
         })
       }
     } catch (err) {
@@ -61,8 +62,7 @@ Page({
   },
 
   onPlaySound(e) {
-    const word = e.currentTarget.dataset.word
-    ttsService.playWord(word)
+    ttsService.playWord(e.currentTarget.dataset.word)
   },
 
   onFlipCard() {
@@ -78,22 +78,50 @@ Page({
   },
 
   async advanceWord(remembered) {
-    const { wordIndex, words, reviewedCount, totalCount, currentWord, reviewType } = this.data
+    const { wordIndex, words, reviewedCount, totalCount, currentWord, reviewType, part } = this.data
     const nextIdx = wordIndex + 1
 
-    // 记录复习结果
+    // 记录当前单词的复习结果
     try {
       await studyService.recordReview(currentWord._id, reviewType, remembered)
     } catch (err) {
       console.error('记录复习失败', err)
     }
 
+    // 全部复习完毕
     if (nextIdx >= totalCount) {
+      // 保存复习会话
+      let timeline = []
+      try {
+        const res = await studyService.completeSession({
+          part,
+          type: reviewType,
+          words,
+          completed: true
+        })
+        timeline = (res && res.timeline) || []
+      } catch (err) {
+        console.error('保存复习会话失败', err)
+      }
+
+      // 计算下次复习描述
+      let nextLabel = '继续加油！'
+      if (timeline.length > 0) {
+        const next = timeline[0]
+        const hoursFromNow = Math.round((next.dueAt - Date.now()) / 3600000)
+        if (hoursFromNow < 24) {
+          nextLabel = `${hoursFromNow} 小时后进行下次复习`
+        } else {
+          nextLabel = `${Math.round(hoursFromNow / 24)} 天后进行下次复习`
+        }
+      }
+
       this.setData({
         mode: 'done',
         reviewedCount: reviewedCount + 1,
         remainingCount: 0,
-        progressPercent: 100
+        progressPercent: 100,
+        nextReviewTime: nextLabel
       })
       return
     }
@@ -109,6 +137,19 @@ Page({
   },
 
   onBackHome() {
-    wx.redirectTo({ url: '/pages/home/home' })
+    wx.switchTab({ url: '/pages/home/home' })
+  },
+
+  onSubscribe() {
+    wx.showModal({
+      title: '复习提醒',
+      content: '开启后，到复习时间时会通过服务通知提醒您',
+      confirmText: '开启提醒',
+      success(res) {
+        if (res.confirm) {
+          wx.showToast({ title: '提醒已开启', icon: 'success' })
+        }
+      }
+    })
   }
 })

@@ -60,7 +60,27 @@
       <text class="finish-emoji">{{finishEmoji}}</text>
       <text class="finish-title">{{finishTitle}}</text>
       <text class="finish-desc">{{finishDesc}}</text>
-      <view class="btn-primary" bindtap="onFinishConfirm">继续</view>
+
+      <!-- 复习时间线 -->
+      <view class="timeline" wx:if="{{timeline.length > 0}}">
+        <view class="tl-header">📅 复习计划</view>
+        <view class="tl-item" wx:for="{{timeline}}" wx:key="index">
+          <view class="tl-dot {{index === 0 ? 'tl-dot-first' : ''}}"></view>
+          <view class="tl-content">
+            <text class="tl-label">第 {{index + 2}} 遍</text>
+            <text class="tl-time">{{item.label}}</text>
+          </view>
+        </view>
+        <view class="tl-item tl-last">
+          <view class="tl-dot tl-dot-last"></view>
+          <view class="tl-content">
+            <text class="tl-label">第 7 遍 ✅</text>
+            <text class="tl-time tl-mastered">永久掌握</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="btn-primary" bindtap="onFinishConfirm">返回首页</view>
     </view>
   </view>
 </view>

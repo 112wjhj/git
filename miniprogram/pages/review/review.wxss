@@ -152,6 +152,16 @@
   text-align: center;
 }
 
+.next-review-time {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: var(--font-size-md);
+}
+
+.subscribe-btn {
+  margin-bottom: var(--spacing-md);
+}
+
 .done-emoji {
   font-size: 96rpx;
   margin-bottom: var(--spacing-md);

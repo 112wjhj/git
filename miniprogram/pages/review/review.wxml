@@ -50,8 +50,9 @@
       <text class="done-title">复习完成！</text>
       <view class="done-stats">
         <text>本次复习 {{reviewedCount}} 个单词</text>
-        <text>下次复习 {{nextReviewTime}}</text>
+        <text class="next-review-time">⏰ 下次复习：{{nextReviewTime}}</text>
       </view>
+      <view class="btn-outline subscribe-btn" bindtap="onSubscribe">🔔 开启复习提醒</view>
       <view class="btn-primary" bindtap="onBackHome">返回首页</view>
     </view>
   </block>
