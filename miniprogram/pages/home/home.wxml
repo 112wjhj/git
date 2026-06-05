@@ -1,0 +1,64 @@
+<view class="page-container">
+  <!-- 空状态：未选择词库 -->
+  <block wx:if="{{!hasStudy}}">
+    <view class="onboarding">
+      <image class="logo" src="/images/logo.svg" mode="aspectFit" />
+      <text class="page-title">七遍词</text>
+      <text class="page-subtitle">遵循艾宾浩斯遗忘曲线，七遍牢记每个单词</text>
+      <view class="bank-list">
+        <view class="bank-card" wx:for="{{wordBanks}}" wx:key="id" data-id="{{item._id}}" bindtap="onSelectBank">
+          <text class="bank-name">{{item.name}}</text>
+          <text class="bank-desc">{{item.description}}</text>
+          <text class="bank-count">{{item.totalWords}} 词</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 学习中 -->
+  <block wx:else>
+    <view class="header">
+      <text class="page-title">{{bankName}}</text>
+      <text class="page-subtitle">学习第 {{currentPart}} / {{partCount}} 份</text>
+    </view>
+
+    <!-- 进度总览 -->
+    <view class="overview-card card">
+      <view class="overview-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{masteredCount}}</text>
+          <text class="stat-label">已掌握</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{learningCount}}</text>
+          <text class="stat-label">学习中</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{pendingCount}}</text>
+          <text class="stat-label">待学习</text>
+        </view>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+      </view>
+    </view>
+
+    <!-- 今日任务 -->
+    <view class="section-title">今日任务</view>
+    <view class="task-card card" wx:for="{{todayTasks}}" wx:key="type" bindtap="onStartTask" data-type="{{item.type}}" data-part="{{item.part}}">
+      <view class="task-left">
+        <view class="task-icon {{item.iconClass}}">
+          <text>{{item.icon}}</text>
+        </view>
+        <view class="task-info">
+          <text class="task-title">{{item.title}}</text>
+          <text class="task-count">{{item.wordCount}} 个单词</text>
+        </view>
+      </view>
+      <view class="task-right {{item.completed ? 'task-done' : ''}}">
+        <text wx:if="{{item.completed}}">已完成 ✓</text>
+        <text wx:else>开始 →</text>
+      </view>
+    </view>
+  </block>
+</view>

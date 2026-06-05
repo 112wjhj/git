@@ -1,0 +1,57 @@
+<view class="page-container study-page">
+  <!-- 学习阶段指示 -->
+  <view class="study-header">
+    <text class="stage-title">{{stageTitle}}</text>
+    <countdown-timer seconds="{{countdown}}" bind:tick="onTick" bind:finish="onTimerFinish" />
+    <view class="stage-progress">
+      <text class="stage-info">第 {{currentCycle}} / {{totalCycles}} 组 · 已学 {{studiedCount}} 词</text>
+      <view class="progress-dots">
+        <view class="dot {{cycle <= currentCycle ? 'dot-active' : ''}}" wx:for="{{totalCycles}}" wx:key="index"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 单词卡片 -->
+  <view class="word-area">
+    <block wx:if="{{currentWord}}">
+      <view class="word-card card {{flipped ? 'flipped' : ''}}" bindtap="onFlipCard">
+        <view class="word-front" wx:if="{{!flipped}}">
+          <text class="word-text">{{currentWord.word}}</text>
+          <text class="word-hint">点击查看释义</text>
+        </view>
+        <view class="word-back" wx:else>
+          <text class="word-text">{{currentWord.word}}</text>
+          <text class="word-phonetic">{{currentWord.phonetic}}</text>
+          <view class="definitions">
+            <text class="def-item" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="word-actions" wx:if="{{flipped}}">
+        <view class="btn-action btn-hard" bindtap="onForgot">
+          <text>😅 不记得</text>
+        </view>
+        <view class="btn-action btn-easy" bindtap="onRemember">
+          <text>😎 记得了</text>
+        </view>
+      </view>
+
+      <!-- 学习中提示 -->
+      <view class="study-hint" wx:if="{{!flipped}}">
+        <text>先回想，再看释义</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 结束模态 -->
+  <view class="modal-mask" wx:if="{{showFinish}}">
+    <view class="modal-content finish-modal">
+      <text class="finish-emoji">{{finishEmoji}}</text>
+      <text class="finish-title">{{finishTitle}}</text>
+      <text class="finish-desc">{{finishDesc}}</text>
+      <view class="btn-primary" bindtap="onFinishConfirm">继续</view>
+    </view>
+  </view>
+</view>

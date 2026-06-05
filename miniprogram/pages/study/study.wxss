@@ -1,0 +1,177 @@
+/* 学习页面 */
+.study-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.study-header {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.stage-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.stage-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--spacing-sm);
+}
+
+.stage-info {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.progress-dots {
+  display: flex;
+  gap: 12rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.dot-active {
+  background: var(--color-primary);
+}
+
+/* 单词卡片 */
+.word-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.word-card {
+  width: 100%;
+  min-height: 400rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.word-card:active {
+  transform: scale(0.98);
+}
+
+.word-front, .word-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.word-text {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.word-phonetic {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+.definitions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.def-item {
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+}
+
+.word-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-lg);
+}
+
+/* 操作按钮 */
+.word-actions {
+  width: 100%;
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.btn-action {
+  flex: 1;
+  height: 96rpx;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.btn-hard {
+  background: #FFF0F0;
+  color: var(--color-danger);
+}
+
+.btn-hard:active {
+  background: #FFE0E0;
+}
+
+.btn-easy {
+  background: #E8F8E8;
+  color: var(--color-success);
+}
+
+.btn-easy:active {
+  background: #D0F0D0;
+}
+
+.study-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-lg);
+}
+
+/* 结束模态 */
+.finish-modal {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.finish-emoji {
+  font-size: 80rpx;
+  margin-bottom: var(--spacing-md);
+}
+
+.finish-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+}
+
+.finish-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.6;
+}

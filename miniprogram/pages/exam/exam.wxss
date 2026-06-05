@@ -1,0 +1,160 @@
+/* 入学考试样式 */
+.exam-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.exam-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.exam-progress {
+  margin-bottom: var(--spacing-lg);
+}
+
+.exam-progress-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+}
+
+.exam-progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: var(--color-border);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.exam-progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 4rpx;
+  transition: width 0.2s;
+}
+
+.word-card-large {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  min-height: 300rpx;
+  justify-content: center;
+}
+
+.word-text {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.word-phonetic {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+.exam-actions {
+  margin-top: var(--spacing-xl);
+}
+
+.btn-row {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.btn-exam {
+  flex: 1;
+  height: 120rpx;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.btn-forgot {
+  background: #FFF0F0;
+  color: var(--color-danger);
+}
+
+.btn-forgot:active {
+  background: #FFE0E0;
+}
+
+.btn-known {
+  background: #E8F8E8;
+  color: var(--color-success);
+}
+
+.btn-known:active {
+  background: #D0F0D0;
+}
+
+.btn-emoji {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 结果页 */
+.result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl);
+  margin-top: 80rpx;
+}
+
+.result-emoji {
+  font-size: 96rpx;
+  margin-bottom: var(--spacing-md);
+}
+
+.result-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+}
+
+.result-stats {
+  display: flex;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.result-value {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.result-value.known {
+  color: var(--color-success);
+}
+
+.result-value.tolearn {
+  color: var(--color-accent);
+}
+
+.result-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+.result-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.6;
+}

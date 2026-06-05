@@ -1,0 +1,122 @@
+/* 统计页面 */
+.stats-page {
+  padding-bottom: 48rpx;
+}
+
+.stats-header {
+  margin-bottom: var(--spacing-md);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg);
+}
+
+.stats-number {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.stats-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+/* 阶段列表 */
+.stage-list {
+  padding: var(--spacing-md);
+}
+
+.stage-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+.stage-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xs);
+}
+
+.stage-name {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.stage-count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.stage-bar {
+  width: 100%;
+  height: 8rpx;
+  background: var(--color-border);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.stage-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 4rpx;
+}
+
+/* 词库进度 */
+.bank-progress {
+  padding: var(--spacing-md);
+}
+
+.bank-progress-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.bank-progress-name {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.bank-progress-pct {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* 日程 */
+.schedule-list {
+  margin-bottom: var(--spacing-lg);
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.schedule-date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.schedule-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.schedule-empty {
+  color: var(--color-success);
+}

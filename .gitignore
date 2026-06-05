@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+cloudfunctions/*/node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+project.private.config.json
+cloudfunctions/*/.gitignore
+
+# Build outputs
+dist/

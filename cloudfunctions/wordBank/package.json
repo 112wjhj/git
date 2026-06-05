@@ -1,0 +1,5 @@
+{
+  "name": "wordBank",
+  "version": "1.0.0",
+  "description": "词库操作聚合云函数 — getBanks/getBank/getWords/getWordsByIds"
+}

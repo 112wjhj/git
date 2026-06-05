@@ -1,0 +1,177 @@
+/** 七遍词 — 全局样式 **/
+
+/* 设计变量 */
+page {
+  --color-primary: #4A90D9;
+  --color-primary-light: #E8F0FE;
+  --color-primary-dark: #357ABD;
+  --color-accent: #FF9500;
+  --color-success: #34C759;
+  --color-danger: #FF3B30;
+  --color-bg: #F5F7FA;
+  --color-card: #FFFFFF;
+  --color-text: #1D1D1F;
+  --color-text-secondary: #86868B;
+  --color-text-tertiary: #C7C7CC;
+  --color-border: #E5E5EA;
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --shadow-card: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  --shadow-elevated: 0 8rpx 32rpx rgba(0,0,0,0.10);
+  --font-size-xs: 24rpx;
+  --font-size-sm: 28rpx;
+  --font-size-md: 32rpx;
+  --font-size-lg: 40rpx;
+  --font-size-xl: 48rpx;
+  --font-size-xxl: 56rpx;
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+
+  background: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+/* 通用容器 */
+.page-container {
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  box-sizing: border-box;
+}
+
+/* 卡片 */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+/* 按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 96rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: none;
+  line-height: 96rpx;
+  text-align: center;
+}
+
+.btn-primary:active {
+  background: var(--color-primary-dark);
+}
+
+.btn-primary[disabled] {
+  opacity: 0.5;
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 80rpx;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: 2rpx solid var(--color-primary);
+  line-height: 76rpx;
+  text-align: center;
+}
+
+.btn-outline:active {
+  background: var(--color-primary-light);
+}
+
+.btn-success {
+  background: var(--color-success);
+}
+
+.btn-danger {
+  background: var(--color-danger);
+}
+
+/* 输入框 */
+.input-field {
+  width: 100%;
+  height: 88rpx;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--spacing-md);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  border: 2rpx solid var(--color-border);
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+}
+
+/* 标题 */
+.page-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.page-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* 弹层 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 600rpx;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* 原生按钮重置 */
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  line-height: inherit;
+  font-size: inherit;
+}
+
+button:focus {
+  outline: 0;
+}
+
+button::after {
+  border: none;
+}

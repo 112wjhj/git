@@ -1,0 +1,4 @@
+<view class="timer-container">
+  <text class="timer-display {{isUrgent ? 'urgent' : ''}}">{{formattedTime}}</text>
+  <text class="timer-label">{{label}}</text>
+</view>

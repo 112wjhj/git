@@ -1,0 +1,62 @@
+<view class="page-container review-page">
+  <view class="review-header">
+    <text class="page-title">{{reviewTitle}}</text>
+    <text class="page-subtitle">还剩 {{remainingCount}} 个单词需要复习</text>
+  </view>
+
+  <!-- 复习中 -->
+  <block wx:if="{{mode === 'reviewing' && currentWord}}">
+    <view class="review-progress">
+      <text class="review-progress-text">{{reviewedCount}} / {{totalCount}}</text>
+      <view class="review-progress-bar">
+        <view class="review-progress-fill" style="width: {{progressPercent}}%"></view>
+      </view>
+    </view>
+
+    <view class="word-card card {{flipped ? 'flipped' : ''}}" bindtap="onFlipCard">
+      <view class="word-front" wx:if="{{!flipped}}">
+        <text class="word-text">{{currentWord.word}}</text>
+        <text class="word-hint">点击回想释义</text>
+      </view>
+      <view class="word-back" wx:else>
+        <text class="word-text">{{currentWord.word}}</text>
+        <text class="word-phonetic">{{currentWord.phonetic}}</text>
+        <view class="definitions">
+          <text class="def-item" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="word-actions" wx:if="{{flipped}}">
+      <view class="btn-action btn-hard" bindtap="onForgot">
+        <text>😅 忘了</text>
+      </view>
+      <view class="btn-action btn-easy" bindtap="onRemember">
+        <text>😎 记住了</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 复习完成 -->
+  <block wx:elif="{{mode === 'done'}}">
+    <view class="done-card card">
+      <text class="done-emoji">✅</text>
+      <text class="done-title">复习完成！</text>
+      <view class="done-stats">
+        <text>本次复习 {{reviewedCount}} 个单词</text>
+        <text>下次复习 {{nextReviewTime}}</text>
+      </view>
+      <view class="btn-primary" bindtap="onBackHome">返回首页</view>
+    </view>
+  </block>
+
+  <!-- 无需复习 -->
+  <block wx:elif="{{mode === 'empty'}}">
+    <view class="done-card card">
+      <text class="done-emoji">🎉</text>
+      <text class="done-title">暂无到期复习任务</text>
+      <text class="done-desc">继续保持！系统会在需要时提醒您</text>
+      <view class="btn-primary" bindtap="onBackHome">返回首页</view>
+    </view>
+  </block>
+</view>

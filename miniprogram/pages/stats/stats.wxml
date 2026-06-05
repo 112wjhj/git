@@ -1,0 +1,62 @@
+<view class="page-container stats-page">
+  <view class="stats-header">
+    <text class="page-title">学习统计</text>
+  </view>
+
+  <!-- 概览卡片 -->
+  <view class="overview-grid">
+    <view class="stats-card card">
+      <text class="stats-number">{{stats.totalDays}}</text>
+      <text class="stats-label">学习天数</text>
+    </view>
+    <view class="stats-card card">
+      <text class="stats-number">{{stats.masteredWords}}</text>
+      <text class="stats-label">已掌握</text>
+    </view>
+    <view class="stats-card card">
+      <text class="stats-number">{{stats.learningWords}}</text>
+      <text class="stats-label">学习中</text>
+    </view>
+    <view class="stats-card card">
+      <text class="stats-number">{{stats.totalReviews}}</text>
+      <text class="stats-label">复习次数</text>
+    </view>
+  </view>
+
+  <!-- 各阶段分布 -->
+  <view class="section-title">艾宾浩斯进度</view>
+  <view class="stage-list card">
+    <view class="stage-item" wx:for="{{stats.stages}}" wx:key="stage">
+      <view class="stage-info">
+        <text class="stage-name">{{item.name}}</text>
+        <text class="stage-count">{{item.count}} 词</text>
+      </view>
+      <view class="stage-bar">
+        <view class="stage-fill" style="width: {{item.percent}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 词库进度 -->
+  <view class="section-title">词库进度</view>
+  <view class="bank-progress card">
+    <view class="bank-progress-row">
+      <text class="bank-progress-name">{{stats.bankName}}</text>
+      <text class="bank-progress-pct">{{stats.totalPercent}}%</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{stats.totalPercent}}%"></view>
+    </view>
+  </view>
+
+  <!-- 未来复习日程 -->
+  <view class="section-title">未来 7 天复习量</view>
+  <view class="schedule-list">
+    <view class="schedule-item card" wx:for="{{stats.schedule}}" wx:key="date">
+      <text class="schedule-date">{{item.date}}</text>
+      <text class="schedule-count {{item.count > 0 ? '' : 'schedule-empty'}}">
+        {{item.count > 0 ? item.count + ' 词' : '休息'}}
+      </text>
+    </view>
+  </view>
+</view>
