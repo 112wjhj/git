@@ -8,7 +8,7 @@
       <text class="phase-name">{{stageTitle}}</text>
     </view>
 
-    <countdown-timer seconds="{{countdown}}" bind:tick="onTick" bind:finish="onTimerFinish" />
+    <countdown-timer seconds="{{countdown}}" bind:finish="onTimerFinish" />
 
     <view class="phase-progress">
       <view class="phase-dots">

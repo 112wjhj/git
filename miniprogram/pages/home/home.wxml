@@ -13,7 +13,8 @@
     <view class="onboarding-header">
       <image class="logo" src="/images/logo.svg" mode="aspectFit" />
       <text class="app-name">七遍词</text>
-      <text class="app-slogan">遵循艾宾浩斯遗忘曲线<br>七遍牢记每个单词</text>
+      <text class="app-slogan">遵循艾宾浩斯遗忘曲线</text>
+      <text class="app-slogan">七遍牢记每个单词</text>
     </view>
 
     <view class="section-title">
