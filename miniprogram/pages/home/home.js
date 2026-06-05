@@ -86,11 +86,12 @@ Page({
   },
 
   onStartTask(e) {
-    const { type, part } = e.currentTarget.dataset
+    const { type, reviewtype, part } = e.currentTarget.dataset
     if (type === 'learn') {
+      if (this.data.todayTasks.find(t => t.type === 'learn')?.completed) return
       wx.navigateTo({ url: `/pages/study/study?part=${part}` })
     } else if (type === 'review') {
-      wx.navigateTo({ url: `/pages/review/review?type=${type}&part=${part}` })
+      wx.navigateTo({ url: `/pages/review/review?type=${reviewtype}&part=${part}` })
     }
   }
 })

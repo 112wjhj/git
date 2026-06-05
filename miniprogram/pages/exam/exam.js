@@ -7,6 +7,8 @@ Page({
     mode: 'testing',
     bankId: '',
     wordBank: null,
+    knownCount: 0,
+    unknownCount: 0,
     words: [],
     currentIndex: 0,
     totalWords: 0,

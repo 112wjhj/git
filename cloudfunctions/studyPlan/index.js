@@ -427,20 +427,40 @@ async function getStats(openid) {
       bankName: study.bankName || '',
       totalPercent: Math.round((mastered / total) * 100),
       stages: stages.map(s => ({ ...s, percent: Math.round((s.count / maxCount) * 100) })),
-      schedule: getWeeklySchedule(study)
+      schedule: await getWeeklySchedule(study, openid)
     }
   }
 }
 
-function getWeeklySchedule(study) {
+async function getWeeklySchedule(study, openid) {
   const schedule = []
   const today = new Date()
+  today.setHours(0, 0, 0, 0)
 
   for (let i = 0; i < 7; i++) {
     const date = new Date(today)
     date.setDate(date.getDate() + i)
     const dateStr = `${date.getMonth() + 1}/${date.getDate()}`
     schedule.push({ date: dateStr, count: 0 })
+  }
+
+  try {
+    const progressRes = await db.collection('word_progress')
+      .where({ _openid: openid, stage: _.gte(2).lt(6) })
+      .get()
+
+    ;(progressRes.data || []).forEach(p => {
+      if (p.nextReviewAt) {
+        const reviewDate = new Date(p.nextReviewAt)
+        reviewDate.setHours(0, 0, 0, 0)
+        const diffDays = Math.floor((reviewDate - today) / (24 * 3600 * 1000))
+        if (diffDays >= 0 && diffDays < 7) {
+          schedule[diffDays].count++
+        }
+      }
+    })
+  } catch (e) {
+    // 静默失败
   }
 
   return schedule

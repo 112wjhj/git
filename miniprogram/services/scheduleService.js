@@ -81,56 +81,8 @@ function getReviewType(targetStage) {
   return map[targetStage] || null
 }
 
-/**
- * 获取今日应学的任务描述
- * @param {number} dayOffset - 从开始学习第几天（0 = Day1）
- * @param {number} partsCount - 总份数（默认10）
- * @returns {object} - { learnPart: number|null, reviews: Array<{type:string, part:number}> }
- */
-function getDailyTasks(dayOffset, partsCount = 10) {
-  const tasks = {
-    learnPart: null,      // 今天要学的份数索引 (1-based)
-    reviews: []           // 今天要复习的任务
-  }
-
-  // 新学：每天学一份，直到学完
-  if (dayOffset < partsCount) {
-    tasks.learnPart = dayOffset + 1
-  }
-
-  // 复习：遍历已学的每一份，检查是否到期
-  const learnedParts = Math.min(dayOffset, partsCount)
-  for (let part = 1; part <= learnedParts; part++) {
-    const partDayOffset = dayOffset - (part - 1)  // 这份是第几天学的
-
-    // Stage 2→3: 12h (当天晚上)
-    if (partDayOffset >= 0.5) {
-      tasks.reviews.push({ type: '12h', part, stage: 3 })
-    }
-    // Stage 3→4: 48h (Day + 2 晚上)
-    if (partDayOffset >= 2) {
-      tasks.reviews.push({ type: '48h', part, stage: 4 })
-    }
-    // Stage 4→5: 96h (Day + 4 晚上)
-    if (partDayOffset >= 4) {
-      tasks.reviews.push({ type: '96h', part, stage: 5 })
-    }
-    // Stage 5→6: 192h (Day + 8 上午)
-    if (partDayOffset >= 8) {
-      tasks.reviews.push({ type: '192h', part, stage: 6 })
-    }
-  }
-
-  return tasks
-}
-
 module.exports = {
   STAGE_LABELS,
   STAGE_INTERVALS_MS,
-  MAX_STAGE,
-  getStageLabel,
-  getNextReviewDate,
-  advanceStage,
-  getReviewType,
-  getDailyTasks
+  MAX_STAGE
 }

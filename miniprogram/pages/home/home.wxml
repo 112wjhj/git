@@ -45,7 +45,7 @@
 
     <!-- 今日任务 -->
     <view class="section-title">今日任务</view>
-    <view class="task-card card" wx:for="{{todayTasks}}" wx:key="type" bindtap="onStartTask" data-type="{{item.type}}" data-part="{{item.part}}">
+    <view class="task-card card" wx:for="{{todayTasks}}" wx:key="type" bindtap="onStartTask" data-type="{{item.type}}" data-reviewtype="{{item.reviewType}}" data-part="{{item.part}}">
       <view class="task-left">
         <view class="task-icon {{item.iconClass}}">
           <text>{{item.icon}}</text>

@@ -4,9 +4,12 @@
     <text class="stage-title">{{stageTitle}}</text>
     <countdown-timer seconds="{{countdown}}" bind:tick="onTick" bind:finish="onTimerFinish" />
     <view class="stage-progress">
-      <text class="stage-info">第 {{currentCycle}} / {{totalCycles}} 组 · 已学 {{studiedCount}} 词</text>
+      <text class="stage-info">阶段 {{phaseIndex + 1}} / {{totalCycles * 2 + 1}} · 已学 {{studiedCount}} 词</text>
       <view class="progress-dots">
-        <view class="dot {{cycle <= currentCycle ? 'dot-active' : ''}}" wx:for="{{totalCycles}}" wx:key="index"></view>
+        <view class="dot {{i <= phaseIndex ? 'dot-active' : ''}} {{i % 2 === 0 ? 'dot-study' : 'dot-review'}} {{i === phaseIndex ? 'dot-current' : ''}}"
+              wx:for="{{totalCycles * 2}}" wx:key="index" wx:for-index="i">
+        </view>
+        <view class="dot {{totalCycles * 2 <= phaseIndex ? 'dot-active dot-overall' : ''}}">总</view>
       </view>
     </view>
   </view>

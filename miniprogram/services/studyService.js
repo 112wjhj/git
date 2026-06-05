@@ -6,7 +6,6 @@
  * 依赖：scheduleService（排期计算）
  */
 
-const scheduleService = require('./scheduleService')
 const CLOUD_FN = 'studyPlan'
 
 /**
