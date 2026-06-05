@@ -10,8 +10,8 @@
     </view>
 
     <!-- 单词卡 -->
-    <view class="exam-card" bindtap="onFlipCard">
-      <block wx:if="{{!flipped}}">
+    <view class="exam-card" bindtap="onReveal">
+      <block wx:if="{{!revealed}}">
         <view class="exam-word-wrap">
           <text class="exam-word">{{currentWord.word}}</text>
           <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
@@ -31,7 +31,7 @@
     </view>
 
     <!-- 按钮 -->
-    <view class="exam-acts" wx:if="{{flipped}}">
+    <view class="exam-acts" wx:if="{{revealed}}">
       <view class="exam-btn forget" bindtap="onForgot">
         <text class="exam-btn-icon">😅</text>
         <text>忘了</text>

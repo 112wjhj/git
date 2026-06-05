@@ -26,6 +26,7 @@ Page({
     totalCycles: 5,
     studiedCount: 0,
     currentWord: null,
+    flipped: false,
     showFinish: false,
     finishEmoji: '',
     finishTitle: '',
@@ -74,6 +75,10 @@ Page({
     ttsService.playWord(e.currentTarget.dataset.word)
   },
 
+  onFlipCard() {
+    this.setData({ flipped: !this.data.flipped })
+  },
+
   onRemember() {
     console.log('[study] onRemember 被点击, wordIndex:', this.data.wordIndex, 'total:', this.data.displayWords.length)
     this.nextWord()
@@ -103,6 +108,7 @@ Page({
       wordIndex: next,
       currentWord: displayWords[next],
       studiedCount: this.data.studiedCount + 1,
+      flipped: false,
       progressPercent: pct
     })
   },
@@ -134,6 +140,7 @@ Page({
         displayWords: forgotten.length > 0 ? forgotten : this.data.allWords.slice(0, 1),
         wordIndex: 0,
         currentWord: (forgotten.length > 0 ? forgotten : this.data.allWords.slice(0, 1))[0],
+        flipped: false,
         forgottenWords: [],
         progressPercent: 0
       })
@@ -154,6 +161,7 @@ Page({
         displayWords: overallWords,
         wordIndex: 0,
         currentWord: overallWords[0] || null,
+        flipped: false,
         progressPercent: 0
       })
     } else if (nextPhase.type === 'study') {
@@ -165,6 +173,7 @@ Page({
         displayWords: this.data.allWords,
         wordIndex: 0,
         currentWord: this.data.allWords[0] || null,
+        flipped: false,
         forgottenWords: [],
         progressPercent: 0
       })
