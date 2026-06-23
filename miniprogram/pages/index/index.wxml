@@ -1,0 +1,224 @@
+<view class="page">
+
+  <!-- Header -->
+  <view class="header">
+    <view class="h-brand">
+      <text class="h-dot" wx:for="{{[0,1,2,3,4,5,6]}}" wx:key="*this"></text>
+    </view>
+    <text class="h-title">七遍词</text>
+    <text class="h-sub">基于艾宾浩斯遗忘曲线 · 七遍永久记忆</text>
+  </view>
+
+  <!-- ======== 无学习计划：词库选择 ======== -->
+  <block wx:if="{{!hasPlan}}">
+    <view class="sec">
+      <view class="sec-title">选择词库</view>
+
+      <view class="bank-grid">
+        <view
+          class="b-card"
+          wx:for="{{banks}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onSelectBank"
+        >
+          <view class="b-card-accent" style="background: {{item.color}}"></view>
+          <text class="b-card-icon">{{item.icon}}</text>
+          <text class="b-card-name">{{item.name}}</text>
+          <text class="b-card-desc">{{item.desc}}</text>
+          <view class="b-card-count" style="color: {{item.color}}; background: {{item.bg}}">{{item.displayCount}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ======== 已有学习计划 ======== -->
+  <block wx:if="{{hasPlan}}">
+
+    <!-- 多词库概览 -->
+    <view class="sec">
+      <view class="sec-title">
+        学习中的词库
+        <text class="sec-badge">{{allPlans.length}}</text>
+      </view>
+
+      <scroll-view class="chip-track" scroll-x enhanced show-scrollbar="{{false}}">
+        <view
+          class="chip {{item.active ? 'active' : ''}}"
+          wx:for="{{allPlans}}"
+          wx:key="bankId"
+          data-bankid="{{item.bankId}}"
+          bindtap="onSwitchBank"
+        >
+          <view class="chip-icon-wrap" style="background: {{item.bg}}">
+            <text>{{item.icon}}</text>
+            <view class="chip-badge" wx:if="{{item.dueCount > 0}}">{{item.dueCount}}</view>
+          </view>
+          <text class="chip-label">{{item.bankName}}</text>
+          <view class="chip-bar">
+            <view class="chip-fill" style="width: {{item.percent}}%; background: {{item.color}}"></view>
+          </view>
+          <text class="chip-pct" style="color: {{item.color}}">{{item.percent}}%</text>
+        </view>
+
+        <view class="chip add" bindtap="onShowAddBanks">
+          <view class="chip-icon-wrap add">
+            <text class="chip-add-icon">＋</text>
+          </view>
+          <text class="chip-label">新词库</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 进度总览 -->
+    <view class="sec">
+      <view class="sec-title">
+        学习进度
+        <text class="sec-sub">{{bankName}}</text>
+        <text class="wl-entry" bindtap="onOpenWordList">词表</text>
+      </view>
+
+      <view class="stat-card">
+        <view class="stat-main">
+          <view class="stat-left">
+            <text class="stat-pct">{{percent}}</text>
+            <text class="stat-pct-unit">%</text>
+          </view>
+          <view class="stat-right">
+            <view class="stat-item" bindtap="onOpenMastered">
+              <text class="stat-val">{{mastered}}</text>
+              <text class="stat-label">已掌握</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat-item" bindtap="onOpenWordList">
+              <text class="stat-val">{{total}}</text>
+              <text class="stat-label">总单词</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="stat-bar">
+          <view class="stat-fill" style="width: {{percent}}%"></view>
+        </view>
+
+        <view class="stat-foot">
+          <text>第 {{currentPart}} 份 / 共 {{partCount}} 份</text>
+          <view class="stat-dots">
+            <view class="sd {{item < currentPart ? 'on' : ''}}" wx:for="{{partArray}}" wx:key="*this"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 今日任务 -->
+      <view class="task-card" wx:if="{{!partLearned}}" bindtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">
+        <view class="task-accent"></view>
+        <view class="task-body">
+          <view class="task-info">
+            <text class="task-main">第 {{currentPart}} 份 · 开始学习</text>
+            <text class="task-hint">今天的新单词背诵任务</text>
+          </view>
+          <text class="task-go">开始</text>
+        </view>
+      </view>
+
+      <view class="task-card ok" wx:if="{{partLearned && nextPartAvailable}}" bindtap="onNextPart">
+        <view class="task-accent ok"></view>
+        <view class="task-body">
+          <view class="task-info">
+            <text class="task-main">第 {{currentPart}} 份 · 已完成</text>
+            <text class="task-hint">可以开始下一份了</text>
+          </view>
+          <text class="task-go">继续</text>
+        </view>
+      </view>
+
+      <view class="task-card wait" wx:if="{{partLearned && !nextPartAvailable && currentPart < partCount}}">
+        <view class="task-accent wait"></view>
+        <view class="task-body">
+          <view class="task-info">
+            <text class="task-main">第 {{currentPart}} 份 · 已完成</text>
+            <text class="task-hint">冷却中，约 20 小时后解锁下一份</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 复习任务 -->
+    <view class="sec" wx:if="{{reviewTasks.length > 0}}">
+      <view class="sec-title">
+        待复习
+        <text class="sec-badge warn" wx:if="{{reviewTasks.length > 0}}">{{reviewTasks.length}}</text>
+      </view>
+
+      <view class="review-list">
+        <view
+          class="r-item {{item.passed ? 'due' : ''}}"
+          wx:for="{{reviewTasks}}"
+          wx:key="key"
+          data-type="review{{item.reviewType}}"
+          data-part="{{item.part}}"
+          data-next-review-at="{{item.nextReviewAt}}"
+          data-bankid="{{item.bankId}}"
+          bindtap="onStartTask"
+        >
+          <view class="r-dot {{item.passed ? 'hot' : ''}}"></view>
+          <view class="r-body">
+            <view class="r-top">
+              <text class="r-label">第 {{item.part}} 份 · {{item.label}}</text>
+              <text class="r-count {{item.passed ? 'hot' : ''}}">{{item.count}} 个单词</text>
+            </view>
+            <text class="r-time {{item.passed ? 'hot' : ''}}">
+              {{item.passed ? '现在可复习' : item.timeStr}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 全部完成 -->
+    <view class="sec" wx:if="{{currentPart > partCount}}">
+      <view class="done-banner">
+        <text class="done-icon">✦</text>
+        <text class="done-title">全部完成，太棒了</text>
+        <text class="done-desc">你已经完成了 {{partCount}} 份全部学习</text>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="foot">
+      <text class="foot-link" bindtap="onPreloadAudio">预载发音</text>
+      <text class="foot-link" bindtap="onResetPart">重置当前及之后份</text>
+      <text class="foot-link" bindtap="onReshuffleParts">重分剩余份</text>
+      <text class="foot-link" bindtap="onFixTimeline">修复复习时间线</text>
+      <text class="foot-link" bindtap="onResetToday">重置今日新词</text>
+      <text class="foot-link" bindtap="onReset">清空当前词库进度</text>
+    </view>
+
+    <!-- 飞行模式提示 -->
+    <view class="ft-hint" wx:if="{{hasPlan}}">
+      <text class="ft-hint-icon">✈️</text>
+      <text class="ft-hint-text">发音已缓存后可开启飞行模式，专注学习不受打扰</text>
+    </view>
+
+    <!-- 添加新词库 -->
+    <view class="sec" wx:if="{{addBankList.length > 0}}">
+      <view class="sec-title">添加新词库</view>
+      <view class="bank-grid">
+        <view
+          class="b-card"
+          wx:for="{{addBankList}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onSelectBank"
+        >
+          <view class="b-card-accent" style="background: {{item.color}}"></view>
+          <text class="b-card-icon">{{item.icon}}</text>
+          <text class="b-card-name">{{item.name}}</text>
+          <text class="b-card-desc">{{item.desc}}</text>
+          <view class="b-card-count" style="color: {{item.color}}; background: {{item.bg}}">{{item.displayCount}}</view>
+        </view>
+      </view>
+    </view>
+
+  </block>
+</view>
