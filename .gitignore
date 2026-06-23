@@ -17,5 +17,9 @@ Thumbs.db
 project.private.config.json
 cloudfunctions/*/.gitignore
 
+# CI upload
+private.key
+upload-beta.js
+
 # Build outputs
 dist/
