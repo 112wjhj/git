@@ -1,0 +1,132 @@
+<view class="page" style="padding-bottom: {{tabBarPad}}px;">
+  <!-- 学习中词库 -->
+  <view class="section" wx:if="{{studyingBanks.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">📖 学习中</text>
+      <text class="section-count">{{studyingBanks.length}} 个</text>
+    </view>
+    <view class="bank-grid">
+      <view
+        class="bank-card-studying"
+        wx:for="{{studyingBanks}}"
+        wx:key="bankId"
+        style="border-color:{{item.color}}; background:{{item.bg}}"
+      >
+        <view class="bc-top">
+          <text class="bc-icon">{{item.icon}}</text>
+          <view class="bc-info">
+            <text class="bc-name">{{item.bankName}}</text>
+            <text class="bc-desc">{{item.desc}}</text>
+          </view>
+        </view>
+        <view class="bc-progress-wrap">
+          <view class="bc-progress-bar">
+            <view class="bc-progress-fill" style="width:{{item.percent}}%; background:{{item.color}}"></view>
+          </view>
+          <text class="bc-progress-text">{{item.percent}}%</text>
+        </view>
+        <view class="bc-meta">
+          <text class="bc-meta-item">{{item.mastered}}/{{item.total}} 词</text>
+          <text class="bc-meta-item">第{{item.currentPart}}/{{item.partCount}} 份</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 可选词库 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">🎯 全部词库</text>
+      <text class="section-count">{{banks.length}} 个</text>
+    </view>
+    <view class="bank-grid">
+      <view
+        class="bank-card"
+        wx:for="{{banks}}"
+        wx:key="bankId"
+        data-bankid="{{item.bankId}}"
+        bindtap="onSelectBank"
+      >
+        <view class="bc-top">
+          <text class="bc-icon">{{item.icon}}</text>
+          <view class="bc-info">
+            <text class="bc-name">{{item.bankName}}</text>
+            <text class="bc-desc">{{item.desc}}</text>
+          </view>
+          <text class="bc-count">{{item.displayCount}}</text>
+        </view>
+        <view class="bc-bottom">
+          <text class="bc-tag" style="color:{{item.color}}; background:{{item.bg}}">开始学习</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-hint" wx:if="{{banks.length === 0 && studyingBanks.length > 0}}">
+      <text class="empty-icon">🎉</text>
+      <text class="empty-text">所有词库都已加入学习</text>
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">💾 数据管理</text>
+    </view>
+    <view class="data-actions">
+      <view class="data-btn" bindtap="onShowExport">
+        <text class="data-btn-icon">📤</text>
+        <text class="data-btn-label">导出</text>
+      </view>
+      <view class="data-btn" bindtap="onShowImport">
+        <text class="data-btn-icon">📥</text>
+        <text class="data-btn-label">导入</text>
+      </view>
+      <view class="data-btn" bindtap="onExportTxt">
+        <text class="data-btn-icon">📄</text>
+        <text class="data-btn-label">TXT打印版</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出弹窗 -->
+  <view class="modal-overlay" wx:if="{{showExportPanel}}" catchtap="onHideExport">
+    <view class="modal-card" catchtap="">
+      <view class="modal-title">导出数据</view>
+      <view class="modal-desc">选择要导出的内容：</view>
+      <view class="modal-actions">
+        <view class="modal-btn" bindtap="onExportAll">
+          <text class="modal-btn-icon">📊</text>
+          <text class="modal-btn-text">全部学习进度</text>
+          <text class="modal-btn-sub">所有词库的计划和进度</text>
+        </view>
+        <view class="modal-btn" bindtap="onExportUnknown">
+          <text class="modal-btn-icon">📝</text>
+          <text class="modal-btn-text">不认识单词</text>
+          <text class="modal-btn-sub">当前词库中没记住的词</text>
+        </view>
+      </view>
+      <view class="modal-cancel" bindtap="onHideExport">取消</view>
+    </view>
+  </view>
+
+  <!-- 导入弹窗 -->
+  <view class="modal-overlay" wx:if="{{showImportPanel}}" catchtap="onHideImport">
+    <view class="modal-card" catchtap="">
+      <view class="modal-title">导入数据</view>
+      <view class="modal-desc">选择要导入的内容：</view>
+      <view class="modal-actions">
+        <view class="modal-btn" bindtap="onImportProgress">
+          <text class="modal-btn-icon">🔄</text>
+          <text class="modal-btn-text">恢复学习进度</text>
+          <text class="modal-btn-sub">从之前导出的文件恢复</text>
+        </view>
+        <view class="modal-btn" bindtap="onImportBank">
+          <text class="modal-btn-icon">📚</text>
+          <text class="modal-btn-text">导入自定义词库</text>
+          <text class="modal-btn-sub">导入自己的单词本</text>
+        </view>
+      </view>
+      <view class="modal-cancel" bindtap="onHideImport">取消</view>
+    </view>
+  </view>
+</view>

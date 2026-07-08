@@ -1,0 +1,9 @@
+{
+  "name": "getFeedbacks",
+  "version": "1.0.0",
+  "description": "获取用户反馈，支持HTTP触发",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

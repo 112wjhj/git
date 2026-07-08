@@ -1,0 +1,8 @@
+{
+  "name": "initBanks",
+  "version": "1.0.0",
+  "description": "首次初始化：上传所有词库 JSON 到云存储，返回 fileID 映射",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

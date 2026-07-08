@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page" style="padding-bottom: {{tabBarPad}}px;">
 
   <!-- Header -->
   <view class="header">
@@ -9,25 +9,22 @@
     <text class="h-sub">基于艾宾浩斯遗忘曲线 · 七遍永久记忆</text>
   </view>
 
-  <!-- ======== 无学习计划：词库选择 ======== -->
-  <block wx:if="{{!hasPlan}}">
-    <view class="sec">
-      <view class="sec-title">选择词库</view>
+  <!-- 使用说明入口 -->
+  <view class="manual-entry" bindtap="onShowManual">
+    <text class="manual-entry-icon">📋</text>
+    <text class="manual-entry-label">使用说明</text>
+  </view>
 
-      <view class="bank-grid">
-        <view
-          class="b-card"
-          wx:for="{{banks}}"
-          wx:key="id"
-          data-id="{{item.id}}"
-          bindtap="onSelectBank"
-        >
-          <view class="b-card-accent" style="background: {{item.color}}"></view>
-          <text class="b-card-icon">{{item.icon}}</text>
-          <text class="b-card-name">{{item.name}}</text>
-          <text class="b-card-desc">{{item.desc}}</text>
-          <view class="b-card-count" style="color: {{item.color}}; background: {{item.bg}}">{{item.displayCount}}</view>
-        </view>
+  <!-- ======== 无学习计划：引导前往词库广场 ======== -->
+  <block wx:if="{{!hasPlan}}">
+    <view class="empty-state">
+      <view class="empty-icon-wrap">
+        <text class="empty-icon">📚</text>
+      </view>
+      <text class="empty-title">还没有选择词库</text>
+      <text class="empty-desc">前往词库广场挑选一个词库，开始你的七遍学习之旅</text>
+      <view class="empty-btn" bindtap="onGoBanks">
+        <text>前往词库广场</text>
       </view>
     </view>
   </block>
@@ -59,13 +56,6 @@
             <view class="chip-fill" style="width: {{item.percent}}%; background: {{item.color}}"></view>
           </view>
           <text class="chip-pct" style="color: {{item.color}}">{{item.percent}}%</text>
-        </view>
-
-        <view class="chip add" bindtap="onShowAddBanks">
-          <view class="chip-icon-wrap add">
-            <text class="chip-add-icon">＋</text>
-          </view>
-          <text class="chip-label">新词库</text>
         </view>
       </scroll-view>
     </view>
@@ -200,25 +190,78 @@
       <text class="ft-hint-text">发音已缓存后可开启飞行模式，专注学习不受打扰</text>
     </view>
 
-    <!-- 添加新词库 -->
-    <view class="sec" wx:if="{{addBankList.length > 0}}">
-      <view class="sec-title">添加新词库</view>
-      <view class="bank-grid">
-        <view
-          class="b-card"
-          wx:for="{{addBankList}}"
-          wx:key="id"
-          data-id="{{item.id}}"
-          bindtap="onSelectBank"
-        >
-          <view class="b-card-accent" style="background: {{item.color}}"></view>
-          <text class="b-card-icon">{{item.icon}}</text>
-          <text class="b-card-name">{{item.name}}</text>
-          <text class="b-card-desc">{{item.desc}}</text>
-          <view class="b-card-count" style="color: {{item.color}}; background: {{item.bg}}">{{item.displayCount}}</view>
+  </block>
+
+  <!-- 功能引导弹窗 -->
+  <view class="guide-overlay" wx:if="{{showGuide}}" catchtap="onCloseGuide">
+    <view class="guide-card" catchtap="">
+      <view class="guide-title">刘晓燕推荐 · 七遍学习法</view>
+      <view class="guide-quote">「英语单词不需要天赋，只需要重复七遍。」</view>
+      <view class="guide-content">
+        <view class="guide-step">
+          <text class="guide-step-num">①</text>
+          <text class="guide-step-text">每次学习 30 分钟：5分钟背新词 + 2分钟微复习</text>
+        </view>
+        <view class="guide-step">
+          <text class="guide-step-num">②</text>
+          <text class="guide-step-text">基于艾宾浩斯遗忘曲线，在最佳时间点提醒复习</text>
+        </view>
+        <view class="guide-step">
+          <text class="guide-step-num">③</text>
+          <text class="guide-step-text">学完一个部分后，等待 20 小时才能解锁下一部分</text>
+        </view>
+        <view class="guide-step">
+          <text class="guide-step-num">④</text>
+          <text class="guide-step-text">坚持七遍，形成永久记忆</text>
         </view>
       </view>
+      <view class="guide-btn" bindtap="onCloseGuide">知道了，开始学习</view>
     </view>
+  </view>
 
-  </block>
+  <!-- 使用说明弹窗 -->
+  <view class="guide-overlay" wx:if="{{showManual}}" catchtap="onHideManual">
+    <view class="guide-card manual-card" catchtap="">
+      <view class="guide-title">使用说明</view>
+
+      <view class="manual-block">
+        <view class="manual-block-title">📐 记忆时间轴</view>
+        <view class="manual-block-body">
+          <text class="manual-line">第1遍 初次背诵</text>
+          <text class="manual-line sub">第2遍 立刻复习（首次背完马上过一遍）</text>
+          <text class="manual-line sub">第3遍 30分钟后复习</text>
+          <text class="manual-line sub">第4遍 12小时后复习</text>
+          <text class="manual-line sub">第5遍 36小时后复习</text>
+          <text class="manual-line sub">第6遍 84小时后复习（约3.5天）</text>
+          <text class="manual-line sub">第7遍 168小时后复习（7天后）</text>
+          <text class="manual-line emphasize">七遍通过 → 自动标记为已掌握 ✓</text>
+        </view>
+      </view>
+
+      <view class="manual-block">
+        <view class="manual-block-title">⏰ 时间规划机制</view>
+        <view class="manual-block-body">
+          <text class="manual-line">• 每个词库自动分为 10 份，每天背一份新词</text>
+          <text class="manual-line">• 学完一份后需等待 20 小时才能解锁下一份</text>
+          <text class="manual-line">• 每背完一个新词，系统自动计算七遍复习时间点</text>
+          <text class="manual-line">• 到时间后首页「待复习」区自动提醒你复习</text>
+          <text class="manual-line">• 今日任务和复习任务一键点击进入学习</text>
+        </view>
+      </view>
+
+      <view class="manual-block">
+        <view class="manual-block-title">🎯 能做到什么</view>
+        <view class="manual-block-body">
+          <text class="manual-line">• 零操心：选好词库 → 每天点「开始学习」 → 到点复习</text>
+          <text class="manual-line">• 不用自己算时间：复习提醒完全自动，到时间就出现</text>
+          <text class="manual-line">• 不用管进度：每份学完等 20h 自动解锁下一份</text>
+          <text class="manual-line">• 七遍后自动标记已掌握，不再出现</text>
+          <text class="manual-line">• 不熟的词反复出现，熟词越来越少出现</text>
+          <text class="manual-line">• 坚持七遍，永久记忆</text>
+        </view>
+      </view>
+
+      <view class="guide-btn" bindtap="onHideManual">知道了</view>
+    </view>
+  </view>
 </view>

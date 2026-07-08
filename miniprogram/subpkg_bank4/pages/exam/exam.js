@@ -1,0 +1,530 @@
+const wordBanks = require('../../services/wordBanks')
+const dataManager = require('../../../services/dataManager')
+const ttsService = require('../../../services/ttsService')
+const sylMap = require('../../services/syllables')
+const SLOGANS = ['加油！每一遍都在加深记忆 💪','坚持下去，七遍之后就是你的词库 🎯','别急，慢慢来，扎实最重要 🌱','今天多记一个词，明天少一分烦恼 ✨','你已经很棒了，继续前进！🚀','语感就是这样一遍遍磨出来的 🔥','千里之行，始于一词 📖','每认识一个词都是一次胜利 🏆']
+const randomSlogan = () => SLOGANS[Math.floor(Math.random() * SLOGANS.length)]
+const exampleLookup = require('../../../utils/exampleLookup')
+
+Page({
+  data: {
+    bankId: '', bankName: '',
+    words: [], currentWord: null,
+    wordIndex: 0, totalWords: 0,
+    rememberedCount: 0, forgottenCount: 0,
+    progressPercent: 0, showResult: false,
+    slogan: '',
+    // 词表
+    showWordList: false,
+    wordListData: [],
+    // 遮释义模式（与复习页交互一致）
+    hideMeaningMode: false,
+    revealed: false,
+    // 例句（公共例句库按需查询）
+    exampleEn: '',
+    exampleZh: ''
+  },
+
+  _unknownWords: null,
+  _history: null,
+  SAVE_KEY: '',
+
+  onLoad(options) {
+    const bankId = options.bankId || ''
+    this.setData({ bankId, slogan: randomSlogan() })
+    this.SAVE_KEY = `qb_exam_save_${bankId}`
+    this._unknownWords = []
+    this._history = []
+    this.loadWords(bankId)
+  },
+
+  onHide() { this.saveProgress() },
+  onUnload() { this.saveProgress() },
+
+  /** 从本地音节表补充 syllables */
+  _enrichWords(partWords) {
+    for (const pw of partWords) {
+      if (!pw.syllables && sylMap[pw.word]) pw.syllables = sylMap[pw.word]
+    }
+  },
+
+  /** 保存进度到 storage */
+  saveProgress() {
+    if (this.data.showResult) return
+    if (this.data.wordIndex === 0) return
+    wx.setStorageSync(this.SAVE_KEY, {
+      wordIndex: this.data.wordIndex,
+      rememberedCount: this.data.rememberedCount,
+      forgottenCount: this.data.forgottenCount,
+      unknownWords: this._unknownWords || [],
+      history: this._history || [],
+      bankId: this.data.bankId
+    })
+  },
+
+  /** 恢复进度 */
+  restoreProgress() {
+    try {
+      const saved = wx.getStorageSync(this.SAVE_KEY)
+      if (saved && saved.bankId === this.data.bankId && saved.wordIndex > 0 && saved.wordIndex < this.data.totalWords) {
+        this._unknownWords = saved.unknownWords || []
+        this._history = saved.history || []
+        const idx = saved.wordIndex
+        this.setData({
+          wordIndex: idx,
+          currentWord: this._words[idx],
+          rememberedCount: saved.rememberedCount,
+          forgottenCount: saved.forgottenCount,
+          progressPercent: Math.round((idx / this.data.totalWords) * 100)
+        })
+        wx.showToast({ title: '已恢复上次进度', icon: 'none', duration: 1500 })
+        this._playWord()
+        this._updateCurrentExample()
+        return true
+      }
+    } catch (e) {}
+    return false
+  },
+
+  async loadWords(bankId) {
+    wx.showLoading({ title: '加载词库...' })
+    const bank = await wordBanks.getBank(bankId)
+    wx.hideLoading()
+
+    if (!bank) {
+      wx.showToast({ title: '词库不存在', icon: 'none' })
+      setTimeout(() => wx.navigateBack(), 1500)
+      return
+    }
+
+    const words = bank.words
+    if (!words || words.length === 0) {
+      wx.showToast({ title: '词库为空', icon: 'none' })
+      setTimeout(() => wx.navigateBack(), 1500)
+      return
+    }
+
+    // 诊断 + 音节补充
+    this._enrichWords(words)
+    const sylCnt = words.filter(w => w.syllables).length
+    console.log('[exam] 音节覆盖率:', sylCnt + '/' + words.length)
+    if (words[1]) console.log('[exam] 示例:', words[1].word, '→', words[1].syllables || '(无)')
+
+    // ★ 全量词表只放在 JS 层 this._words，不传 setData（避免传输 1MB+ 数据）
+    this._words = words
+    this.data.totalWords = words.length
+
+    if (!this.restoreProgress()) {
+      // 新开始：检查其他词库已掌握的单词，询问是否跳过
+      const shouldContinue = await this._checkMasteredFromOtherBanks(bankId, this._words, bank.name)
+      if (shouldContinue === false) return  // 全部跳过，已导航返回
+
+      this.setData({
+        bankName: bank.name,
+        totalWords: this.data.totalWords,
+        currentWord: this._words[0],
+        wordIndex: 0
+      })
+      this._playWord()
+      this._updateCurrentExample()
+    } else {
+      this.setData({
+        bankName: bank.name,
+        totalWords: this.data.totalWords
+      })
+      this._playWord()
+      this._updateCurrentExample()
+    }
+  },
+
+  /** 检查其他词库已掌握的单词，弹出跳过询问 */
+  async _checkMasteredFromOtherBanks(bankId, words, bankName) {
+    try {
+      // 1. 获取所有其他词库的学习计划
+      const allPlans = dataManager.getAllStudyPlans()
+      const otherPlans = allPlans.filter(p => p.bankId !== bankId)
+      if (otherPlans.length === 0) return
+
+      // 2. 收集其他词库中已掌握的单词文本（stage >= 7）
+      const masteredSet = new Set()        // 单词文本
+      const masteredFrom = new Map()       // 单词 → 来源词库名
+
+      for (const { bankId: otherId, plan } of otherPlans) {
+        const progress = dataManager.getProgress(otherId)
+        const unknownWords = dataManager.getUnknownWords(otherId)
+        if (!unknownWords || unknownWords.length === 0) continue
+
+        // 建立 wordId → word 的映射
+        const idToWord = {}
+        for (const w of unknownWords) {
+          idToWord[w.id] = w.word
+        }
+
+        for (const [wordId, wp] of Object.entries(progress)) {
+          if (wp && wp.stage >= 7 && idToWord[wordId]) {
+            const wordText = idToWord[wordId].toLowerCase()
+            if (!masteredSet.has(wordText)) {
+              masteredSet.add(wordText)
+              masteredFrom.set(wordText, plan.bankName || otherId)
+            }
+          }
+        }
+      }
+
+      // 3. 找交集
+      const overlapWords = []
+      for (const w of words) {
+        if (masteredSet.has(w.word.toLowerCase())) {
+          overlapWords.push(w)
+        }
+      }
+
+      if (overlapWords.length === 0) return true  // 无交集，正常继续
+
+      // 4. 统计来源词库
+      const sourceBanks = new Set()
+      for (const w of overlapWords) {
+        sourceBanks.add(masteredFrom.get(w.word.toLowerCase()) || '其他词库')
+      }
+      const sourceNames = [...sourceBanks].join('、')
+
+      // 5. 弹窗询问
+      const confirmed = await new Promise(resolve => {
+        wx.showModal({
+          title: '跳过已掌握词汇？',
+          content: `你在「${sourceNames}」中已掌握 ${overlapWords.length} 个单词（占本词库 ${words.length} 词的 ${Math.round(overlapWords.length / words.length * 100)}%）。\n\n选择「跳过」将自动标记为认识，只筛选剩余新词。`,
+          confirmText: '跳过',
+          cancelText: '全部保留',
+          success: res => resolve(!!res.confirm)
+        })
+      })
+
+      if (!confirmed) return
+
+      // 6. 跳过：从词表中移除，预标记为认识
+      const skipSet = new Set(overlapWords.map(w => w.word.toLowerCase()))
+      const remaining = words.filter(w => !skipSet.has(w.word.toLowerCase()))
+
+      this._unknownWords = this._unknownWords || []
+      this._history = this._history || []
+
+      // 将跳过的单词标记到 _history
+      for (const w of overlapWords) {
+        this._history.push({ word: w, action: 'remember' })
+      }
+
+      // 更新词表
+      this._words = remaining
+      this.data.totalWords = remaining.length
+
+      // 如果全部被跳过了
+      if (remaining.length === 0) {
+        wx.showModal({
+          title: '全部已掌握',
+          content: `「${bankName}」中所有单词你都已在其他词库中掌握了！建议换一个词库。`,
+          showCancel: false,
+          success: () => wx.navigateBack()
+        })
+        return false  // 告诉 loadWords 中止
+      }
+
+      this.setData({
+        rememberedCount: overlapWords.length,
+        forgottenCount: 0,
+        totalWords: remaining.length,
+        currentWord: remaining[0],
+        wordIndex: 0
+      })
+
+      console.log(`[exam] 跨词库去重: 跳过 ${overlapWords.length} 个已掌握词, 剩余 ${remaining.length}`)
+      return true  // 正常跳过
+    } catch (e) {
+      console.warn('[exam] 跨词库去重异常:', e)
+      // 出错不影响正常流程
+    }
+    return true  // 无交集或取消跳过
+  },
+
+  /** 播放当前单词发音 */
+  _playWord() {
+    const w = this.data.currentWord
+    if (w && w.word) {
+      setTimeout(() => ttsService.playWord(w.word), 150)
+    }
+  },
+
+  onRemember() {
+    const { wordIndex, totalWords, rememberedCount } = this.data
+    const words = this._words
+    const word = words[wordIndex]
+    this._history = this._history || []
+    this._history.push({ word, action: 'remember' })
+
+    const nextIdx = wordIndex + 1
+    if (nextIdx >= totalWords) {
+      this.showResult(rememberedCount + 1)
+      return
+    }
+
+    const pct = Math.round((nextIdx / totalWords) * 100)
+    this.setData({
+      wordIndex: nextIdx, currentWord: words[nextIdx],
+      rememberedCount: rememberedCount + 1, progressPercent: pct,
+      slogan: randomSlogan(),
+      revealed: false
+    })
+    this._playWord()
+    this._updateCurrentExample()
+    this.saveProgress()
+  },
+
+  onForgot() {
+    const { wordIndex, totalWords, forgottenCount } = this.data
+    const words = this._words
+    this._unknownWords = this._unknownWords || []
+    const word = words[wordIndex]
+    this._unknownWords.push(word)
+
+    this._history = this._history || []
+    this._history.push({ word, action: 'forgot' })
+
+    const nextIdx = wordIndex + 1
+    if (nextIdx >= totalWords) {
+      this.showResult(this.data.rememberedCount)
+      return
+    }
+
+    const pct = Math.round((nextIdx / totalWords) * 100)
+    this.setData({
+      wordIndex: nextIdx, currentWord: words[nextIdx],
+      forgottenCount: forgottenCount + 1, progressPercent: pct,
+      slogan: randomSlogan(),
+      revealed: false
+    })
+    this._playWord()
+    this._updateCurrentExample()
+    this.saveProgress()
+  },
+
+  /** 返回上一个单词 */
+  onGoBack() {
+    if (!this._history || this._history.length === 0) return
+    const last = this._history.pop()
+    const words = this._words
+    const prevIdx = this.data.wordIndex - 1
+    if (prevIdx < 0) return
+
+    // 撤销上次操作
+    if (last.action === 'remember') {
+      this.setData({
+        wordIndex: prevIdx, currentWord: words[prevIdx],
+        rememberedCount: Math.max(0, this.data.rememberedCount - 1),
+        progressPercent: Math.round((prevIdx / this.data.totalWords) * 100),
+        revealed: false
+      })
+    } else {
+      this._unknownWords = this._unknownWords || []
+      this._unknownWords.pop()
+      this.setData({
+        wordIndex: prevIdx, currentWord: words[prevIdx],
+        forgottenCount: Math.max(0, this.data.forgottenCount - 1),
+        progressPercent: Math.round((prevIdx / this.data.totalWords) * 100),
+        revealed: false
+      })
+    }
+    this._playWord()
+    this._updateCurrentExample()
+    this.saveProgress()
+  },
+
+  // ===== 词表 =====
+  onOpenWordList() {
+    const words = this._words
+    if (!words || !words.length) {
+      wx.showToast({ title: '词库未加载，请稍后', icon: 'none' })
+      return
+    }
+    const unknownSet = new Set((this._unknownWords || []).map(w => w.word))
+    const answeredSet = new Set()
+    if (this._history && this._history.length) {
+      for (const h of this._history) {
+        if (h && h.word) answeredSet.add(h.word.word)
+      }
+    }
+    // 构建完整列表（不带 marked，拆到 _marks 数组）
+    const fullList = words.map((w, i) => ({
+      index: i,
+      word: w.word,
+      meaning: w.meaning,
+      answered: answeredSet.has(w.word),
+    }))
+    this._fullWordList = fullList
+    const marks = words.map(w => answeredSet.has(w.word) && !unknownSet.has(w.word))
+
+    // 分片加载：setData 一次性塞太多会静默失败
+    const CHUNK = 800
+    const firstChunk = fullList.slice(0, CHUNK)
+    this.setData({ showWordList: true, wordListData: firstChunk, _marks: marks })
+
+    if (fullList.length > CHUNK) {
+      let offset = CHUNK
+      const append = () => {
+        const chunk = fullList.slice(offset, offset + CHUNK)
+        if (!chunk.length) return
+        this.setData({ wordListData: this.data.wordListData.concat(chunk) })
+        offset += CHUNK
+        if (offset < fullList.length) setTimeout(append, 80)
+      }
+      setTimeout(append, 200)
+    }
+  },
+
+  onCloseWordList() {
+    this.setData({ showWordList: false })
+  },
+
+  onToggleWord(e) {
+    const idx = Number(e.currentTarget.dataset.index)
+    this.setData({ [`_marks[${idx}]`]: !this.data._marks[idx] })
+  },
+
+  /** 批量：将勾选的标为认识，其余的标为不认识 */
+  onBatchMark() {
+    wx.showModal({
+      title: '批量标记',
+      content: '将已勾选的单词标记为「认识」，其余单词标记为「不认识」？',
+      success: res => {
+        if (!res.confirm) return
+        this.applyBatchMark()
+      }
+    })
+  },
+
+  applyBatchMark() {
+    const { wordListData } = this.data
+    const words = this._words
+    this._unknownWords = []
+    this._history = []
+    let rememberedCount = 0
+    let forgottenCount = 0
+
+    wordListData.forEach(w => {
+      const fullWord = words[w.index]
+      if (this.data._marks[w.index]) {
+        this._history.push({ word: fullWord, action: 'remember' })
+        rememberedCount++
+      } else {
+        this._unknownWords.push({
+          id: fullWord.id, word: fullWord.word,
+          phonetic: fullWord.phonetic, meaning: fullWord.meaning
+        })
+        this._history.push({ word: fullWord, action: 'forgot' })
+        forgottenCount++
+      }
+    })
+
+    this.setData({
+      showWordList: false,
+      rememberedCount, forgottenCount,
+      progressPercent: 100
+    })
+    this.showResult(rememberedCount)
+  },
+
+  /** 切换遮释义模式（与复习页交互一致） */
+  onToggleHideMeaning() {
+    const newMode = !this.data.hideMeaningMode
+    this.setData({ hideMeaningMode: newMode, revealed: false })
+    // 关闭遮释义模式时，立刻显示例句
+    if (!newMode) {
+      this._updateCurrentExample()
+    }
+  },
+
+  /** 揭示当前单词释义（仅在遮释义模式下生效） */
+  onReveal() {
+    if (!this.data.hideMeaningMode) return
+    this.setData({ revealed: true })
+    this._updateCurrentExample()
+  },
+
+  /** 按需查询当前单词例句（公共例句库云函数） */
+  _updateCurrentExample() {
+    const cw = this.data.currentWord
+    if (!cw || !cw.word) {
+      this.setData({ exampleEn: '', exampleZh: '' })
+      return
+    }
+    this.setData({ exampleEn: '', exampleZh: '' })
+    exampleLookup.fetchExample(cw.word).then(({ en, zh }) => {
+      if (this.data.currentWord && this.data.currentWord.word === cw.word) {
+        this.setData({ exampleEn: en, exampleZh: zh })
+      }
+    }).catch(() => {})
+  },
+
+  showResult(rememberedCount) {
+    this.setData({ showResult: true, rememberedCount, progressPercent: 100 })
+    // 清除保存的进度
+    try { wx.removeStorageSync(this.SAVE_KEY) } catch (e) {}
+  },
+
+  onFinish() {
+    wx.showLoading({ title: '准备学习...' })
+    const { bankId, bankName } = this.data
+    const unknownWords = this._unknownWords || []
+
+    if (unknownWords.length === 0) {
+      wx.hideLoading()
+      wx.showModal({
+        title: '太厉害了！',
+        content: '这个词库中的单词你全认识了！试试其他词库吧。',
+        showCancel: false,
+        success: () => wx.navigateBack()
+      })
+      return
+    }
+
+    const parts = dataManager.splitIntoParts(unknownWords, 10)
+    const wordsWithPart = []
+    parts.forEach((partWords, partIdx) => {
+      partWords.forEach(w => {
+        wordsWithPart.push({
+          id: w.id, word: w.word, phonetic: w.phonetic, meaning: w.meaning,
+          part: partIdx + 1
+        })
+      })
+    })
+
+    dataManager.saveStudyPlan({
+      bankId, bankName, totalWords: unknownWords.length,
+      partCount: 10, currentPart: 1, createdAt: Date.now()
+    })
+
+    const progress = {}
+    wordsWithPart.forEach(w => {
+      progress[w.id] = {
+        wordId: w.id, part: w.part, stage: 0,
+        nextReviewAt: 0, forgottenCount: 0
+      }
+    })
+    dataManager.saveProgress(progress)
+    dataManager.saveUnknownWords(wordsWithPart)
+
+    wx.hideLoading()
+    wx.showToast({ title: `保留 ${unknownWords.length} 个单词`, icon: 'success', duration: 2000 })
+    setTimeout(() => wx.navigateBack(), 1000)
+  },
+
+  onPlaySound() {
+    const { currentWord } = this.data
+    if (currentWord && currentWord.word) ttsService.playWord(currentWord.word, { throttle: true, showError: true })
+  },
+
+  onShareAppMessage() {
+    return {
+      title: `七遍词 · ${this.data.bankName || '选词'}`,
+      path: `/subpkg_bank4/pages/exam/exam?bankId=${this.data.bankId || ''}`
+    }
+  }
+})

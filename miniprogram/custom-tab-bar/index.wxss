@@ -1,0 +1,139 @@
+/* =============================================
+   自定义 TabBar 样式
+   ─────────────────────────────
+   默认：手机尺寸（类似原生大小）
+   .tab-bar--tablet：平板设备自动放大
+   ============================================= */
+
+/* ── 底部容器 ── */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  /* ★ 手机端栏高 */
+  height: 100rpx;
+  background: #FFFFFF;
+  border-top: 1rpx solid #F1F5F9;
+
+  /* 底部安全区兼容（刘海屏 iPhone / iPad Pro） */
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+
+  /* 毛玻璃效果 */
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+
+  box-sizing: border-box;
+}
+
+/* ── 平板尺寸放大 ── */
+.tab-bar--tablet {
+  /* ★ 平板端栏高：120rpx */
+  height: 120rpx;
+}
+
+/* ── 单个 Tab 项 ── */
+.tab-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+  padding-top: 8rpx;
+  /* 增大触控热区，减少误触 */
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease-out;
+}
+
+.tab-bar-item:active {
+  transform: scale(0.94);
+}
+
+/* ── 图标 ── */
+.tab-icon {
+  /* ★ 手机端图标大小 */
+  font-size: 44rpx;
+  line-height: 1.2;
+  display: block;
+  /* 颜色继承父级，由 JS 选中态控制 */
+  transition: transform 0.2s ease-out, opacity 0.2s;
+}
+
+/* 平板端图标适度放大 */
+.tab-bar--tablet .tab-icon {
+  font-size: 56rpx;
+}
+
+/* 选中态图标微弹跳效果 */
+.tab-bar-item--active .tab-icon {
+  animation: tabBounce 0.35s ease-out;
+}
+
+@keyframes tabBounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ── 文字 ── */
+.tab-text {
+  /* ★ 手机端文字大小 */
+  font-size: 22rpx;
+  font-weight: 500;
+  margin-top: 2rpx;
+  line-height: 1.2;
+  transition: color 0.2s;
+}
+
+/* 平板端文字适度放大 */
+.tab-bar--tablet .tab-text {
+  font-size: 28rpx;
+  margin-top: 4rpx;
+}
+
+/* ── 未选中态颜色 ── */
+.tab-icon,
+.tab-text {
+  color: #9CA3AF;
+}
+
+/* ── 选中态颜色 ── */
+.tab-bar-item--active .tab-icon,
+.tab-bar-item--active .tab-text {
+  color: #6366F1;
+}
+
+/* ── 选中指示条（顶部小横线） ── */
+.tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  border-radius: 0 0 4rpx 4rpx;
+  background: linear-gradient(90deg, #6366F1 0%, #818CF8 100%);
+  animation: indicatorIn 0.3s ease-out;
+}
+
+@keyframes indicatorIn {
+  from { width: 0rpx; opacity: 0; }
+  to   { width: 48rpx; opacity: 1; }
+}
+
+/* 平板端指示条适度加大 */
+.tab-bar--tablet .tab-indicator {
+  width: 64rpx;
+  height: 8rpx;
+}
+
+@keyframes indicatorInTablet {
+  from { width: 0rpx; opacity: 0; }
+  to   { width: 64rpx; opacity: 1; }
+}
+
+.tab-bar--tablet .tab-indicator {
+  animation: indicatorInTablet 0.3s ease-out;
+}

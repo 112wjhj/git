@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "学习",
-  "backgroundColor": "#F5F7FA",
-  "usingComponents": {
-    "countdown-timer": "/components/countdown-timer/countdown-timer"
-  }
-}

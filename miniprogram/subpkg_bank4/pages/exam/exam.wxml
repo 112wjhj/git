@@ -1,0 +1,142 @@
+<view class="page">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <view class="top-left">
+      <view class="btn-back" bindtap="onGoBack">
+        <text class="back-icon">←</text>
+        <text class="back-text">上一个</text>
+      </view>
+      <view class="btn-hidemean {{hideMeaningMode ? 'on' : ''}}" bindtap="onToggleHideMeaning">
+        <text>{{hideMeaningMode ? '遮释义' : '释义'}}</text>
+      </view>
+    </view>
+    <view class="top-right">
+      <view class="btn-wordlist" bindtap="onOpenWordList">
+        <text class="wordlist-icon">📋</text>
+        <text class="wordlist-text">词表</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-section">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+    <text class="progress-text">{{wordIndex + 1}} / {{totalWords}}</text>
+  </view>
+
+  <!-- 加油标语 -->
+  <view class="slogan" wx:if="{{slogan}}">
+    <text class="slogan-text">{{slogan}}</text>
+  </view>
+
+  <!-- 音节拆分 WXS -->
+  <wxs module="sy">
+    function split(str) {
+      if (!str) return [];
+      return str.split('-');
+    }
+    module.exports = { split: split };
+  </wxs>
+
+  <!-- 单词卡片 -->
+  <scroll-view class="card-area" scroll-y wx:if="{{!showResult && !showWordList}}">
+    <view class="card-area-inner">
+    <view class="word-card">
+      <view class="word-main" bindtap="onPlaySound">
+        <text class="word-text">{{currentWord.word}}</text>
+        <text class="word-sound">🔊</text>
+      </view>
+      <!-- 自然拼读音节划分 -->
+      <view class="word-syllables" wx:if="{{currentWord.syllables}}">
+        <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
+          <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
+          <text class="syl-dot" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
+        </block>
+      </view>
+      <view class="word-phonetic">{{currentWord.phonetic}}</view>
+
+      <!-- 遮释义模式 OFF：直接展示释义 -->
+      <view class="word-meaning" wx:if="{{!hideMeaningMode}}">{{currentWord.meaning}}</view>
+
+      <!-- 遮释义模式 ON：点击揭示 -->
+      <view class="meaning-reveal" wx:if="{{hideMeaningMode}}" bindtap="onReveal">
+        <block wx:if="{{revealed}}">
+          <view class="mr-content">
+            <text class="mr-label">释义</text>
+            <text class="mr-text">{{currentWord.meaning}}</text>
+          </view>
+        </block>
+        <view class="mr-placeholder" wx:else>
+          <text class="mr-icon">👀</text>
+          <text class="mr-prompt">点击查看释义</text>
+          <text class="mr-hint">先自己回忆一下</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 例句（公共例句库按需查询，遮释义模式下揭示后展示） -->
+    <view class="word-example" wx:if="{{(!hideMeaningMode || revealed) && exampleEn}}">
+      <text class="example-label">💬 例句</text>
+      <text class="example-en">{{exampleEn}}</text>
+      <text class="example-zh">{{exampleZh}}</text>
+    </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作按钮（固定悬浮，不被内容遮挡） -->
+  <view class="bottom-bar" wx:if="{{!showResult && !showWordList}}">
+    <view class="exam-actions">
+      <view class="btn-know" bindtap="onRemember">
+        <text class="btn-know-icon">✓</text>
+        <text>我认识</text>
+      </view>
+      <view class="btn-unknown" bindtap="onForgot">
+        <text class="btn-unknown-icon">—</text>
+        <text>不认识</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 完成结果 -->
+  <view class="result-area" wx:if="{{showResult}}">
+    <view class="result-icon">🎯</view>
+    <view class="result-title">测试完成</view>
+    <view class="result-desc">
+      已认识 {{rememberedCount}} 个，剩余 {{forgottenCount}} 个需要学习
+    </view>
+    <view class="btn btn-primary btn-lg" bindtap="onFinish">
+      开始学习
+    </view>
+  </view>
+
+  <!-- 词表面板 -->
+  <view class="wordlist-overlay" wx:if="{{showWordList}}">
+    <view class="wordlist-panel">
+      <view class="wordlist-header">
+        <text class="wordlist-title">词表（勾选 = 认识）</text>
+        <view class="wordlist-close" bindtap="onCloseWordList">✕</view>
+      </view>
+      <scroll-view class="wordlist-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="wordlist-item {{_marks[item.index] ? 'marked' : ''}}"
+              wx:for="{{wordListData}}" wx:for-item="item" wx:key="index"
+              bindtap="onToggleWord" data-index="{{item.index}}">
+            <view class="wordlist-check {{_marks[item.index] ? 'checked' : ''}}">
+              <text wx:if="{{_marks[item.index]}}">✓</text>
+            </view>
+            <view class="wordlist-word-info">
+              <text class="wordlist-word">{{item.word}}</text>
+              <text class="wordlist-meaning">{{item.meaning}}</text>
+            </view>
+        </view>
+      </scroll-view>
+      <view class="wordlist-footer">
+        <text class="wordlist-footer-hint">勾选后点击下方按钮，未勾选的自动标记为不认识</text>
+        <view class="btn btn-primary" bindtap="onBatchMark">
+          确认批量标记
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

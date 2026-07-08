@@ -1,0 +1,101 @@
+/**
+ * 自定义 TabBar 组件
+ * ─────────────────────────────
+ * 1. 默认显示（visible=true），仅在非 tabBar 页面隐藏
+ * 2. 平板（屏幕宽度 ≥ 768px）自动放大图标/文字
+ * 3. 手机端保持原生尺寸观感
+ * 4. ★ 计算并共享 tabBar 总高度到 app.globalData.tabBarHeight（px），
+ *      供 tabBar 页面设置 padding-bottom 避免底部内容被遮挡
+ *
+ * ★ 设计要点：visible 默认 true（容错设计）。
+ *   若路由检测失败、组件延迟加载、生命周期时序异常，
+ *   TabBar 宁可多显示也不消失，避免用户完全无法导航。
+ */
+Component({
+  data: {
+    selected: 0,
+    isTablet: false,
+    // ★ 默认显示，仅非 tabBar 页面才隐藏（容错优先）
+    visible: true,
+    list: [
+      { pagePath: '/pages/index/index', text: '首页', icon: '🏠', dot: false },
+      { pagePath: '/pages/banks/banks', text: '词库广场', icon: '📚', dot: false },
+      { pagePath: '/pages/profile/profile', text: '成长足迹', icon: '🌱', dot: false }
+    ]
+  },
+
+  lifetimes: {
+    attached() {
+      this.detectDevice()
+      this.updateVisibility()
+    }
+  },
+
+  pageLifetimes: {
+    show() {
+      this.detectDevice()
+      this.updateVisibility()
+    }
+  },
+
+  methods: {
+    /**
+     * 仅在非 tabBar 页面隐藏 TabBar
+     */
+    updateVisibility() {
+      const pages = getCurrentPages()
+      if (!pages || pages.length === 0) {
+        this.setData({ visible: true })
+        return
+      }
+
+      const route = pages[pages.length - 1].route || ''
+      const tabRoutes = ['pages/index/index', 'pages/banks/banks', 'pages/profile/profile']
+      const isTab = tabRoutes.some(r => route === r)
+      this.setData({ visible: isTab })
+    },
+
+    /**
+     * ★ 设备检测 + 计算 TabBar 实际总高度（px）写入全局数据
+     *
+     * 页面需要根据 tabBar 总高度设置 padding-bottom，
+     * 避免内容被遮挡。高度 = 栏高(rpx→px换算) + 底部安全区。
+     */
+    detectDevice() {
+      try {
+        const info = wx.getSystemInfoSync()
+        const { windowWidth, screenHeight, safeArea, platform } = info
+
+        const isTablet = windowWidth >= 768
+        if (isTablet !== this.data.isTablet) {
+          this.setData({ isTablet })
+        }
+
+        // ★ 计算 TabBar 总高度（px），写入 app.globalData
+        // 栏高：手机 100rpx、平板 120rpx（与 WXSS 保持一致）
+        const barRpx = isTablet ? 120 : 100
+        // rpx → px：1rpx = windowWidth / 750 px
+        const barPx = barRpx * (windowWidth / 750)
+        // 底部安全区（刘海屏额外高度）
+        const safeBottom = screenHeight - safeArea.bottom
+        const totalHeight = Math.round(barPx + safeBottom)
+
+        const app = getApp()
+        app.globalData.tabBarHeight = totalHeight
+
+        console.log('[custom-tab-bar]', platform, 'w:', windowWidth, 'tablet:', isTablet,
+          'barH:', totalHeight, 'px (bar:', barPx.toFixed(1), '+ safe:', safeBottom, ')',
+          'visible:', this.data.visible)
+      } catch (e) {
+        console.warn('[custom-tab-bar] detectDevice error:', e)
+      }
+    },
+
+    switchTab(e) {
+      const { index, path } = e.currentTarget.dataset
+      if (this.data.selected === index) return
+      this.setData({ selected: index })
+      wx.switchTab({ url: path })
+    }
+  }
+})

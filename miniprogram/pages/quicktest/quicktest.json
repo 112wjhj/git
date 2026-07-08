@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "极速自测",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F8FAFC",
+  "disableScroll": true,
+  "usingComponents": {}
+}

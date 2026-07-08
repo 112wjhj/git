@@ -1,0 +1,113 @@
+<view class="page">
+  <!-- 顶部状态栏 -->
+  <view class="top-bar">
+    <view class="top-left">
+      <text class="phase-label">{{phaseLabel}}</text>
+      <text class="stage-name">{{stageTitle}}</text>
+    </view>
+    <view class="top-right">
+      <view class="countdown-row">
+        <text class="countdown-icon">⏱</text>
+        <text class="countdown-text">{{countdownText}}</text>
+      </view>
+      <view class="total-row">
+        <text class="total-label">总计时</text>
+        <text class="total-time">{{totalTimeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="global-bar-wrap">
+    <view class="global-bar">
+      <view class="global-fill" style="width: {{globalProgress}}%"></view>
+    </view>
+    <text class="global-text">{{wordIndex}}/{{localTotal}}（本阶段）</text>
+  </view>
+
+  <!-- 音节拆分 WXS -->
+  <wxs module="sy">
+    function split(str) {
+      if (!str) return [];
+      return str.split('-');
+    }
+    module.exports = { split: split };
+  </wxs>
+
+  <!-- 单词卡片（内容区 scroll-view，按钮移出到底部固定） -->
+  <scroll-view class="card-area" scroll-y wx:if="{{!showFinish}}">
+    <view class="card-area-inner">
+    <view class="word-card" wx:if="{{currentWord}}">
+      <view class="word-main" bindtap="onPlaySound">
+        <text class="word-text">{{currentWord.word}}</text>
+        <text class="word-sound">🔊</text>
+      </view>
+      <!-- 自然拼读音节划分 -->
+      <view class="word-syllables" wx:if="{{currentWord.syllables}}">
+        <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
+          <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
+          <text class="syl-dot" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
+        </block>
+      </view>
+      <view class="word-phonetic">{{currentWord.phonetic}}</view>
+      <!-- 释义隐藏开关 -->
+      <view wx:if="{{showMeaning}}" class="meaning-section">
+        <view class="word-meaning">{{currentWord.meaning}}</view>
+        <!-- 例句 -->
+        <view class="word-example" wx:if="{{exampleEn}}">
+          <view class="example-label">💬 例句</view>
+          <text class="example-en">{{exampleEn}}</text>
+          <text class="example-zh">{{exampleZh}}</text>
+        </view>
+      </view>
+      <view wx:else class="meaning-hidden" bindtap="onShowMeaning">
+        <text class="meaning-hint-text">点击显示释义</text>
+      </view>
+      <!-- 相似词小标签 -->
+      <view class="cf-tags" wx:if="{{confusables.length > 0}}">
+        <block wx:for="{{confusables}}" wx:key="word">
+          <text class="cf-tag"><text class="cf-tag-word">{{item.word}}</text> <text class="cf-tag-brief">{{item.brief}}</text></text>
+          <text class="cf-tag-sep" wx:if="{{index < confusables.length - 1}}"> </text>
+        </block>
+      </view>
+
+      <!-- 标记按钮 -->
+      <view class="mark-bar {{currentWord.marked ? 'on' : ''}}" bindtap="onToggleMark">
+        <text class="mark-icon">{{currentWord.marked ? '🏷️' : '🏷'}}</text>
+        <text class="mark-text">{{currentWord.marked ? '已标记·没印象' : '标记为没印象'}}</text>
+      </view>
+    </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作按钮（固定悬浮，不被内容遮挡） -->
+  <view class="bottom-bar" wx:if="{{!showFinish}}">
+    <view class="study-actions">
+      <view class="btn btn-outline btn-prev" bindtap="onPrevious">上一个</view>
+      <view class="btn btn-primary btn-remember" bindtap="onRemember">记得了 ✓</view>
+    </view>
+  </view>
+
+  <!-- 完成面板 -->
+  <view class="finish-area" wx:if="{{showFinish}}">
+    <view class="finish-icon">🎉</view>
+    <view class="finish-title">{{finishTitle}}</view>
+    <view class="finish-desc">{{finishDesc}}</view>
+
+    <!-- 标记词提示 -->
+    <view class="marked-hint" wx:if="{{markedHint}}">
+      <text>{{markedHint}}</text>
+    </view>
+
+    <!-- 今日待复习列表 -->
+    <view class="upcoming-list" wx:if="{{upcomingReviews.length > 0}}">
+      <view class="upcoming-title">今日待复习</view>
+      <view class="upcoming-item" wx:for="{{upcomingReviews}}" wx:key="label">
+        <view class="upcoming-time">🕐 {{item.time}}</view>
+        <view class="upcoming-info">{{item.label}} · {{item.count}} 个单词</view>
+      </view>
+    </view>
+
+    <view class="btn btn-primary btn-lg" bindtap="onBackHome">返回首页</view>
+    <view class="btn btn-share" bindtap="onSharePoster" wx:if="{{posterData}}">📮 分享打卡海报</view>
+  </view>
+</view>

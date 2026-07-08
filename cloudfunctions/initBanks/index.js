@@ -1,0 +1,111 @@
+// 初始化云函数：上传所有词库到云存储，返回 fileID 映射
+// 此云函数只需运行一次
+const cloud = require('wx-server-sdk')
+cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
+
+// 需要上传的词库文件列表（这些文件都在 banks/ 目录中）
+const FILES = [
+  '_index',
+  'cet4',       'cet4_examples',
+  'cet6',       'cet6_examples',
+  'gaokao',     'gaokao_examples',
+  'ky',         'ky_examples',
+  'zhuanba',    'zhuanba_examples',
+  'zhuansi',    'zhuansi_examples',
+  'ielts',      'ielts_examples',
+  'toefl',      'toefl_examples',
+  'b1',         'b1_examples',
+  'b2',         'b2_examples',
+  'c1',         'c1_examples',
+  'c2',         'c2_examples',
+  'gaozhikao',  'gaozhikao_examples',
+  'zhongkao',   'zhongkao_examples'
+]
+
+/** 分批并行上传，4 个一批，避免超时 */
+async function uploadInBatches(items, batchSize) {
+  const results = []
+  for (let i = 0; i < items.length; i += batchSize) {
+    const batch = items.slice(i, i + batchSize)
+    console.log(`[initBanks] 批次 ${Math.floor(i / batchSize) + 1}: ${batch.map(b => b.id).join(', ')}`)
+    const batchResults = await Promise.allSettled(
+      batch.map(async (item) => {
+        const { id, jsonStr } = item
+        console.log(`[initBanks] 上传: ${id} (${(jsonStr.length / 1024).toFixed(0)}KB)`)
+        const res = await cloud.uploadFile({
+          cloudPath: `cloudBanks/${id}.json`,
+          fileContent: Buffer.from(jsonStr, 'utf8')
+        })
+        console.log(`[initBanks] ✅ ${id}: ${res.fileID}`)
+        return { id, fileID: res.fileID }
+      })
+    )
+    for (const r of batchResults) {
+      results.push(r.status === 'fulfilled' ? r.value : { id: '?', error: r.reason?.message || String(r.reason) })
+    }
+  }
+  return results
+}
+
+exports.main = async (event) => {
+  // 公共例句库：分片返回（避免云函数 1MB 响应限制，仅首屏调用一次）
+  if (event && event.action === 'getCommonExamples') {
+    try {
+      const chunk = event.chunk || 0
+      const CHUNK_SIZE = 6400
+      const data = require('./banks/_common_examples.json')
+      const keys = Object.keys(data)
+      const start = chunk * CHUNK_SIZE
+      const end = Math.min(start + CHUNK_SIZE, keys.length)
+      if (start >= keys.length) return { ok: false, error: 'chunk out of range' }
+      const result = {}
+      for (let i = start; i < end; i++) result[keys[i]] = data[keys[i]]
+      console.log('[initBanks] 公共例句 chunk', chunk, ':', start, '-', end, '(', Object.keys(result).length, '条 )')
+      return {
+        ok: true,
+        chunk,
+        totalEntries: keys.length,
+        start, end,
+        count: Object.keys(result).length,
+        data: result
+      }
+    } catch (e) {
+      return { ok: false, error: e.message }
+    }
+  }
+
+  console.log('[initBanks] 开始初始化，共', FILES.length, '个文件')
+
+  // 预加载所有 JSON
+  const items = []
+  for (const id of FILES) {
+    try {
+      const data = require('./banks/' + id + '.json')
+      const jsonStr = JSON.stringify(data)
+      items.push({ id, jsonStr })
+    } catch (e) {
+      console.error(`[initBanks] ❌ 加载失败 ${id}:`, e.message || e)
+    }
+  }
+
+  console.log(`[initBanks] 已加载 ${items.length} 个文件，开始上传...`)
+  const results = await uploadInBatches(items, 4)
+
+  const fileMap = {}
+  const errors = []
+  for (const r of results) {
+    if (r.fileID) {
+      fileMap[r.id] = r.fileID
+    } else {
+      errors.push(r)
+    }
+  }
+
+  console.log(`[initBanks] 完成: ${Object.keys(fileMap).length}/${FILES.length}`)
+  return {
+    ok: true,
+    fileMap,
+    stats: { uploaded: Object.keys(fileMap).length, failed: errors.length },
+    errors: errors.length > 0 ? errors : undefined
+  }
+}

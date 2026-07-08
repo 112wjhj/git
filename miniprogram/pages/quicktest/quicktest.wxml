@@ -1,0 +1,96 @@
+<view class="page">
+  <!-- WXS：字符串取字符（WXML 不支持 'ABCD'[idx] 写法） -->
+  <wxs module="c">
+    function charAt(str, idx) {
+      if (!str) return '';
+      return str[idx] || '';
+    }
+    module.exports = { charAt: charAt };
+  </wxs>
+
+  <!-- ===== 加载中 ===== -->
+  <view class="status-box" wx:if="{{phase === 'loading'}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- ===== 空状态 ===== -->
+  <view class="status-box" wx:elif="{{phase === 'empty'}}">
+    <text class="empty-icon">📭</text>
+    <text class="empty-title">今日还没有复习记录</text>
+    <text class="empty-desc">{{emptyMsg}}</text>
+    <view class="btn btn-primary btn-lg" bindtap="onBackHome" style="margin-top: var(--space-xl)">
+      返回首页
+    </view>
+  </view>
+
+  <!-- ===== 答题中 ===== -->
+  <view class="quiz-area" wx:elif="{{phase === 'quizzing' && currentQ}}">
+    <!-- 顶部进度条 -->
+    <view class="quiz-topbar">
+      <view class="quiz-progress">
+        <view class="quiz-progress-fill" style="width: {{(currentIndex / totalCount) * 100}}%"></view>
+      </view>
+      <text class="quiz-counter">{{currentIndex + 1}}/{{totalCount}}</text>
+    </view>
+
+    <!-- 单词展示区 -->
+    <view class="quiz-word-wrap">
+      <view class="quiz-word" bindtap="onPlaySound" data-word="{{currentQ.word}}">
+        <text class="quiz-word-text">{{currentQ.word}}</text>
+        <text class="quiz-sound-icon">🔊</text>
+      </view>
+      <text class="quiz-phonetic" wx:if="{{currentQ.phonetic}}">{{currentQ.phonetic}}</text>
+    </view>
+
+    <!-- 选项区 -->
+    <view class="quiz-options">
+      <view
+        class="quiz-option {{selectedIdx === idx ? (opt.correct ? 'correct' : 'wrong') : ''}} {{showFeedback && opt.correct && selectedIdx !== idx ? 'reveal-correct' : ''}}"
+        wx:for="{{currentQ.options}}"
+        wx:for-index="idx"
+        wx:for-item="opt"
+        wx:key="text"
+        data-idx="{{idx}}"
+        bindtap="onSelect"
+      >
+        <view class="opt-letter">{{c.charAt('ABCD', idx)}}</view>
+        <text class="opt-text">{{opt.text}}</text>
+        <text class="opt-mark" wx:if="{{showFeedback && selectedIdx === idx}}">{{opt.correct ? '✓' : '✗'}}</text>
+        <text class="opt-mark reveal" wx:elif="{{showFeedback && opt.correct && selectedIdx !== idx}}">✓</text>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="quiz-footer">
+      <text class="quiz-hint" wx:if="{{!showFeedback}}">点击选项，查看对错</text>
+      <text class="quiz-hint feedback {{isCorrect ? 'right' : 'wrong'}}" wx:if="{{showFeedback}}">
+        {{isCorrect ? '✓ 回答正确！' : '✗ 正确答案是 ' + currentQ.meaning}}
+      </text>
+    </view>
+  </view>
+
+  <!-- ===== 结果页 ===== -->
+  <view class="result-area" wx:elif="{{phase === 'result' && rating}}">
+    <view class="result-card">
+      <view class="result-icon-wrap">
+        <view class="result-icon-bg {{rating.cls}}"></view>
+        <text class="result-icon">{{rating.icon}}</text>
+      </view>
+      <text class="result-title">{{rating.title}}</text>
+      <view class="result-score">
+        <text class="result-num">{{correctCount}}</text>
+        <text class="result-slash">/</text>
+        <text class="result-num total">{{totalCount}}</text>
+      </view>
+      <text class="result-desc">{{rating.desc}}</text>
+      <view class="result-meta">
+        <text class="result-meta-item">✅ 答对 {{correctCount}} 题</text>
+        <text class="result-meta-item">⏱️ 用时 {{elapsed}} 秒</text>
+      </view>
+      <view class="result-actions">
+        <view class="btn btn-retry" bindtap="onRetry">🔄 再来一次</view>
+        <view class="btn btn-home" bindtap="onBackHome">返回首页</view>
+      </view>
+    </view>
+  </view>
+</view>

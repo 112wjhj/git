@@ -1,0 +1,99 @@
+<view class="page">
+  <!-- 顶栏 -->
+  <view class="top-bar" wx:if="{{!quickMode}}">
+    <text class="back-btn" bindtap="onBack">←</text>
+    <text class="top-title">{{bankName}} 词表</text>
+    <view class="top-toggles">
+      <text class="tg {{showWord ? 'on' : ''}}" bindtap="onToggleWord">单词</text>
+      <text class="tg {{showMeaning ? 'on' : ''}}" bindtap="onToggleMeaning">释义</text>
+      <text class="tg tg-quick" bindtap="onQuickStart" wx:if="{{isMastered}}">⚡速刷</text>
+    </view>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-bar" wx:if="{{!isMastered && !quickMode}}">
+    <text class="ft {{wlFilter === 'all' ? 'on' : ''}}" data-filter="all" bindtap="onFilter">全部</text>
+    <text class="ft {{wlFilter === 'marked' ? 'on' : ''}}" data-filter="marked" bindtap="onFilter">🏷️ 标记 {{markedCount > 0 ? markedCount : ''}}</text>
+    <text class="ft ft-quick" bindtap="onQuickStart">⚡ 速刷</text>
+  </view>
+
+  <!-- 份号标签（折行，已掌握时隐藏） -->
+  <view class="parts-bar" wx:if="{{!isMastered && !quickMode}}">
+    <text
+      class="pt {{wlPart === index + 1 ? 'on' : ''}}"
+      wx:for="{{partCount}}"
+      wx:key="*this"
+      data-part="{{index + 1}}"
+      bindtap="onPartTap"
+    >第{{index + 1}}份</text>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty" wx:if="{{!quickMode && words.length === 0}}">
+    <text>该份暂无单词</text>
+  </view>
+
+  <!-- 双列词表 -->
+  <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && words.length > 0}}">
+    <view class="w-row" wx:for="{{words}}" wx:for-item="w" wx:key="idx">
+        <text class="w-idx">{{w.idx}}</text>
+      <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
+        <view class="w-word-wrap" bindtap="onWordTap" data-word="{{w.word}}">
+          <text class="w-mark" wx:if="{{w.marked}}">🏷️</text>
+          <view class="w-word-info">
+            <text class="w-word">{{w.word}}</text>
+            <text class="w-phonetic" wx:if="{{w.phonetic}}">{{w.phonetic}}</text>
+          </view>
+          <text class="w-speaker">🔊</text>
+        </view>
+      </view>
+      <view class="w-divider" wx:if="{{showWord && showMeaning}}"></view>
+      <view class="w-mean-col {{showMeaning ? '' : 'hide'}} {{!showWord ? 'full' : ''}}">
+        <view class="w-mean-wrap" wx:if="{{w.hasMore}}" data-idx="{{w.idx}}" bindtap="onExpand">
+          <text class="w-pos" wx:if="{{w.pos}}">{{w.pos}}</text>
+          <text class="w-mean-primary">{{w.primary}}</text>
+          <text class="w-mean-rest" wx:if="{{w.open && w.rest}}">；{{w.rest}}</text>
+          <text class="w-more">{{w.open ? '收起' : '展开'}}</text>
+        </view>
+        <view class="w-mean-wrap" wx:else>
+          <text class="w-pos" wx:if="{{w.pos}}">{{w.pos}}</text>
+          <text class="w-mean-primary">{{w.primary}}</text>
+          <text class="w-mean-rest" wx:if="{{w.rest}}">；{{w.rest}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ======== 速刷卡片模式 ======== -->
+  <block wx:if="{{quickMode && quickWords.length > 0}}">
+    <!-- 速刷顶栏 -->
+    <view class="quick-top">
+      <text class="quick-back" bindtap="onExitQuick">← 退出速刷</text>
+      <text class="quick-title">{{quickTitle}}</text>
+      <text class="quick-progress">{{quickIdx + 1}} / {{quickWords.length}}</text>
+    </view>
+
+    <!-- 速刷进度条 -->
+    <view class="quick-track">
+      <view class="quick-fill" style="width: {{(quickIdx + 1) / quickWords.length * 100}}%"></view>
+    </view>
+
+    <!-- 速刷单词卡片 -->
+    <view class="quick-card-area">
+      <view class="quick-card">
+        <text class="quick-word">{{quickWords[quickIdx].word}}</text>
+        <text class="quick-phonetic" wx:if="{{quickWords[quickIdx].phonetic}}">{{quickWords[quickIdx].phonetic}}</text>
+        <text class="quick-pos" wx:if="{{quickWords[quickIdx].pos}}">{{quickWords[quickIdx].pos}}</text>
+        <text class="quick-primary">{{quickWords[quickIdx].primary}}</text>
+        <text class="quick-rest" wx:if="{{quickWords[quickIdx].rest}}">；{{quickWords[quickIdx].rest}}</text>
+      </view>
+    </view>
+
+    <!-- 速刷操作区 -->
+    <view class="quick-actions">
+      <view class="qbtn qbtn-prev" bindtap="onQuickPrev">上一个</view>
+      <view class="qbtn qbtn-next" bindtap="onQuickNext">下一个 →</view>
+    </view>
+  </block>
+
+</view>

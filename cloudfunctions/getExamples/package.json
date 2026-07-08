@@ -1,0 +1,9 @@
+{
+  "name": "getExamples",
+  "version": "1.0.0",
+  "description": "从云存储读取例句JSON",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

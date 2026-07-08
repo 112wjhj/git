@@ -1,0 +1,325 @@
+// 词库加载：云端下载 + storage 缓存
+const dataManager = require('./dataManager')
+
+const BANK_META = [
+  { id: 'gaokao',  name: '高考核心词', count: 3668, pkg: 'subpkg_bank2' },
+  { id: 'cet4',    name: '四级核心词', count: 3739, pkg: 'subpkg_bank2' },
+  { id: 'cet6',    name: '六级核心词', count: 2078, pkg: 'subpkg_bank1' },
+  { id: 'ky',      name: '考研核心词', count: 4533, pkg: 'subpkg_bank3' },
+  { id: 'zhuanba', name: '专八核心词', count: 12197, pkg: 'subpkg_bank1' },
+  { id: 'zhuansi', name: '专四核心词', count: 4025, pkg: 'subpkg_bank3' },
+  { id: 'ielts',   name: '雅思核心词', count: 3427, pkg: 'subpkg_bank3' },
+  { id: 'toefl',   name: '托福核心词', count: 9213, pkg: 'subpkg_bank2' },
+  { id: 'b1',      name: 'B1核心词',    count: 1108, pkg: 'subpkg_bank4' },
+  { id: 'b2',      name: 'B2核心词',    count: 3740, pkg: 'subpkg_bank4' },
+  { id: 'c1',      name: 'C1核心词',    count: 2905, pkg: 'subpkg_bank4' },
+  { id: 'c2',       name: 'C2核心词',     count: 7213, pkg: 'subpkg_bank4' },
+  { id: 'zhongkao', name: '中考核心词',  count: 1616, pkg: 'subpkg_bank4' },
+  { id: 'gaozhikao',name: '高职考核心词',count: 1610, pkg: 'subpkg_bank4' },
+  { id: 'zhuanshengben', name: '专升本核心词', count: 4985, pkg: 'subpkg_bank4' },
+  { id: 'xiaoxue',       name: '小学核心词',   count: 2419, pkg: 'subpkg_bank4' },
+  { id: 'xuewei',       name: '学位英语核心词', count: 3831, pkg: 'subpkg_bank1' }
+]
+
+const PKG_MAP = {}
+BANK_META.forEach(b => { PKG_MAP[b.id] = b.pkg })
+
+const FILE_MAP_KEY = 'qb_cloud_file_map'
+
+// 从已上传文件的 fileID 提取的 bucket 标识
+const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
+const ENV_ID = 'cloud1-d8gj73kil262dd09a'
+
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei']
+const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
+// 公共例句文件 key（单独存储，多词库共享）
+const COMMON_EXAMPLES_KEY = '_common_examples'
+
+/** 根据已知 bucket tag 构造默认 fileMap */
+function buildDefaultFileMap() {
+  const map = {}
+  ALL_BANK_IDS.forEach(id => {
+    map[id] = `cloud://${ENV_ID}.${BUCKET_TAG}/cloudBanks/${id}.json`
+  })
+  EXAMPLE_BANK_IDS.forEach(id => {
+    map[id + '_examples'] = `cloud://${ENV_ID}.${BUCKET_TAG}/cloudBanks/${id}_examples.json`
+  })
+  // 公共例句库
+  map[COMMON_EXAMPLES_KEY] = `cloud://${ENV_ID}.${BUCKET_TAG}/cloudBanks/_common_examples.json`
+  return map
+}
+
+function getBankList() {
+  return BANK_META.map(b => ({
+    id: b.id, name: b.name, count: b.count,
+    subpkgName: PKG_MAP[b.id]
+  }))
+}
+
+function getBankPkg(bankId) {
+  return PKG_MAP[bankId] || null
+}
+
+/** 获取例句文件的 cloud fileID */
+function getExampleFileID(bankId) {
+  const fileMap = getFileMap()
+  // 公共例句
+  if (bankId === COMMON_EXAMPLES_KEY) {
+    return fileMap[COMMON_EXAMPLES_KEY] || null
+  }
+  // 例句文件与词库同路径，加 _examples 后缀
+  const exampleId = bankId + '_examples'
+  if (fileMap[exampleId]) return fileMap[exampleId]
+  // 兜底：从 bank fileID 推导
+  if (fileMap[bankId]) {
+    return fileMap[bankId].replace(/\.json$/, '_examples.json')
+  }
+  return null
+}
+
+/** 下载例句 JSON（带缓存）— 优先通过云函数代理 */
+async function downloadExamples(bankId) {
+  const cacheKey = 'qb_examples_' + bankId
+  try {
+    const cached = wx.getStorageSync(cacheKey)
+    if (cached && Object.keys(cached).length > 0) {
+      console.log('[examples] 缓存命中:', bankId, Object.keys(cached).length, '条')
+      return cached
+    }
+  } catch (e) {}
+
+  // 通过云函数代理下载
+  try {
+    console.log('[examples] 通过云函数下载:', bankId)
+    const cfRes = await wx.cloud.callFunction({
+      name: 'getExamples',
+      data: { bankId }
+    })
+    const result = cfRes.result
+    if (result && result.ok && result.data) {
+      console.log('[examples] ✅ 云函数下载成功:', bankId, result.count, '条')
+      try { wx.setStorageSync(cacheKey, result.data) } catch (e) {}
+      return result.data
+    }
+    console.warn('[examples] 云函数返回异常:', JSON.stringify(result))
+  } catch (e) {
+    console.warn('[examples] 云函数调用失败:', e.errMsg || e.message)
+  }
+
+  // 降级：直接通过云存储下载
+  const fileMap = getFileMap()
+  let fileID = null
+  const exampleId = bankId + '_examples'
+  if (fileMap[exampleId]) {
+    fileID = fileMap[exampleId]
+  } else if (fileMap[bankId]) {
+    fileID = fileMap[bankId].replace(/\.json$/, '_examples.json')
+  }
+  console.log('[examples] 降级fileID:', fileID || '无', 'bankId:', bankId)
+  if (!fileID) {
+    console.warn('[examples] 无法构造例句 fileID, bankId:', bankId)
+    return null
+  }
+  try {
+    const res = await wx.cloud.downloadFile({ fileID })
+    if (res.statusCode === 200) {
+      const fs = wx.getFileSystemManager()
+      const content = fs.readFileSync(res.tempFilePath, 'utf8')
+      const data = JSON.parse(content)
+      const keyCount = Object.keys(data).length
+      console.log('[examples] ✅ 直接下载成功:', bankId, keyCount, '条')
+      try { wx.setStorageSync(cacheKey, data) } catch (e) {}
+      return data
+    }
+  } catch (e) {
+    console.warn('[examples] 直接下载也失败:', bankId, e.errMsg || e.message)
+  }
+  return null
+}
+
+/** 下载公共例句库（多词库共享，以 word 小写文本为 key） */
+async function downloadCommonExamples() {
+  const cacheKey = 'qb_common_examples'
+
+  try {
+    const cached = wx.getStorageSync(cacheKey)
+    if (cached && typeof cached === 'object' && Object.keys(cached).length > 0) {
+      console.log('[common-examples] 缓存命中:', Object.keys(cached).length, '条')
+      return cached
+    }
+  } catch (e) {}
+
+  // 尝试云存储直接下载（如果文件存在）
+  try {
+    const fileMap = getFileMap()
+    const fileID = fileMap[COMMON_EXAMPLES_KEY] || buildDefaultFileMap()[COMMON_EXAMPLES_KEY]
+    if (fileID) {
+      console.log('[common-examples] ⬇️ 尝试云存储:', fileID)
+      const res = await wx.cloud.downloadFile({ fileID })
+      if (res.statusCode === 200) {
+        const fs = wx.getFileSystemManager()
+        const content = fs.readFileSync(res.tempFilePath, 'utf8')
+        const data = JSON.parse(content)
+        console.log('[common-examples] ✅ 云存储下载:', Object.keys(data).length, '条')
+        try { wx.setStorageSync(cacheKey, data) } catch (e) {}
+        return data
+      }
+    }
+  } catch (e) { /* 忽略，走云函数兜底 */ }
+
+  // 兜底：从云函数分片获取例句库（并行 3 片，仅首屏调用一次后 localStorage 缓存）
+  try {
+    console.log('[common-examples] ☁️ 调用 initBanks 分片获取例句库...')
+    const chunkResults = await Promise.all([0, 1, 2].map(chunk =>
+      wx.cloud.callFunction({
+        name: 'initBanks',
+        data: { action: 'getCommonExamples', chunk }
+      })
+    ))
+    // 合并所有分片
+    const data = {}
+    let total = 0
+    for (const res of chunkResults) {
+      if (res.result && res.result.ok && res.result.data) {
+        Object.assign(data, res.result.data)
+        total += res.result.count || 0
+        console.log('[common-examples]  chunk', res.result.chunk, ':', res.result.count, '条')
+      }
+    }
+    console.log('[common-examples] ✅ 云函数合并完成:', total, '条')
+    if (total > 0) {
+      try { wx.setStorageSync(cacheKey, data) } catch (e) {}
+      return data
+    }
+  } catch (e) {
+    console.warn('[common-examples] 云函数调用失败:', e.errMsg || e.message)
+  }
+
+  console.warn('[common-examples] 所有方式均下载失败')
+  return null
+}
+
+function getFileMap() {
+  try {
+    const stored = wx.getStorageSync(FILE_MAP_KEY)
+    if (stored && Object.keys(stored).length > 0) return stored
+  } catch (e) {}
+  return buildDefaultFileMap()
+}
+
+async function downloadBank(id) {
+  // 通过云函数分块下载（自动处理大词库）
+  try {
+    console.log('[wordBanks] 云函数下载:', id)
+    // 先请求第一块，获取元信息
+    const firstRes = await wx.cloud.callFunction({
+      name: 'getBank',
+      data: { bankId: id, chunkIndex: 0 }
+    })
+    const first = firstRes.result
+    if (!first || !first.ok) {
+      console.warn('[wordBanks] 云函数返回异常:', JSON.stringify(first))
+      // 继续走降级路径
+    } else if (first.totalChunks <= 1) {
+      // 小词库：单块搞定
+      console.log('[wordBanks] ✅ 云函数下载成功:', id, first.totalCount, '词')
+      return { name: first.name, words: first.words }
+    } else {
+      // 大词库：并行请求剩余块
+      console.log('[wordBanks] 📦 分块下载:', id, '共', first.totalChunks, '块')
+      const allWords = [...first.words]
+
+      const remaining = []
+      for (let i = 1; i < first.totalChunks; i++) remaining.push(i)
+
+      const chunkResults = await Promise.all(
+        remaining.map(i =>
+          wx.cloud.callFunction({
+            name: 'getBank',
+            data: { bankId: id, chunkIndex: i }
+          })
+        )
+      )
+
+      for (const cr of chunkResults) {
+        if (cr.result && cr.result.ok && cr.result.words) {
+          allWords.push(...cr.result.words)
+        } else {
+          console.warn('[wordBanks] 分块', cr.result && cr.result.chunkIndex, '失败:', cr.result)
+        }
+      }
+      console.log('[wordBanks] ✅ 分块合并完成:', id, allWords.length, '/', first.totalCount, '词')
+      return { name: first.name, words: allWords }
+    }
+  } catch (e) {
+    console.warn('[wordBanks] 云函数调用失败:', id, e.errMsg || e.message)
+  }
+
+  // 降级：直接通过云存储下载（使用本地 fileMap）
+  const fileMap = getFileMap()
+  const fileID = fileMap[id]
+  console.log('[wordBanks] 降级 fileID:', fileID, 'for:', id)
+  if (!fileID) {
+    console.warn('[wordBanks] 无此词库 fileID:', id)
+    return null
+  }
+  try {
+    const res = await wx.cloud.downloadFile({ fileID })
+    if (res.statusCode === 200) {
+      const fs = wx.getFileSystemManager()
+      const content = fs.readFileSync(res.tempFilePath, 'utf8')
+      const data = JSON.parse(content)
+      console.log('[wordBanks] ✅ 直接下载成功:', id, data.words ? data.words.length : 0, '词')
+      return data
+    }
+    console.warn('[wordBanks] 直接下载状态码:', res.statusCode)
+  } catch (e) {
+    console.warn('[wordBanks] 直接下载失败:', id, e.errMsg || e.message)
+  }
+  console.error('[wordBanks] ❌ 下载失败:', id)
+  return null
+}
+
+// 词库数据版本号 — 升级后自动刷新所有缓存
+const BANK_DATA_VERSION = 7
+const BANK_VERSION_KEY = 'qb_bank_version'
+
+function _getCachedVersion() {
+  try { return wx.getStorageSync(BANK_VERSION_KEY) || 0 } catch (e) { return 0 }
+}
+
+function _setCachedVersion(v) {
+  try { wx.setStorageSync(BANK_VERSION_KEY, v) } catch (e) {}
+}
+
+function _invalidateCacheIfNeeded() {
+  const cachedVer = _getCachedVersion()
+  if (cachedVer >= BANK_DATA_VERSION) return
+  console.log(`[wordBanks] 词库版本升级 ${cachedVer} → ${BANK_DATA_VERSION}，清除旧缓存...`)
+  for (const b of BANK_META) {
+    try { wx.removeStorageSync('qb_bank_' + b.id) } catch (e) {}
+  }
+  _setCachedVersion(BANK_DATA_VERSION)
+}
+
+async function getBank(id) {
+  _invalidateCacheIfNeeded()
+  const cached = await dataManager.getBank(id)
+  if (cached && cached.words && cached.words.length > 0) {
+    console.log('[wordBanks] 缓存命中:', id)
+    return cached
+  }
+
+  const data = await downloadBank(id)
+  if (!data || !data.words) return null
+
+  const bank = { id, name: data.name, words: data.words }
+  await dataManager.saveBank(id, bank)
+  return bank
+}
+
+module.exports = {
+  getBankList, getBankPkg, getBank,
+  getFileMap, getExampleFileID,
+  downloadExamples, downloadCommonExamples
+}

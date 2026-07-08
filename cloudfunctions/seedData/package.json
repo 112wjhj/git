@@ -1,8 +1,0 @@
-{
-  "name": "seedData",
-  "version": "1.0.0",
-  "description": "导入示例词库数据（仅开发阶段使用）",
-  "dependencies": {
-    "wx-server-sdk": "latest"
-  }
-}

@@ -1,0 +1,438 @@
+/* =============================================
+   七遍词 · 极速自测 — 轻量快速答题体验
+   ============================================= */
+
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   1️⃣ 通用状态容器
+   ============================================ */
+.status-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-lg);
+  text-align: center;
+}
+
+.loading-text {
+  font-size: var(--font-md);
+  color: var(--color-text-hint);
+}
+
+/* 空状态 */
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: var(--space-lg);
+  opacity: 0.7;
+}
+
+.empty-title {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+}
+
+.empty-desc {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* ============================================
+   2️⃣ 答题区域
+   ============================================ */
+.quiz-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-lg);
+}
+
+/* 顶部进度 */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+}
+
+.quiz-progress {
+  flex: 1;
+  height: 8rpx;
+  background: var(--color-divider);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #F59E0B, #F97316);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.quiz-counter {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  padding: 6rpx 18rpx;
+  border-radius: var(--radius-round);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 单词展示 */
+.quiz-word-wrap {
+  text-align: center;
+  padding: var(--space-xl) 0 var(--space-lg);
+}
+
+.quiz-word {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  transition: background 0.2s;
+}
+
+.quiz-word:active {
+  background: var(--color-primary-light);
+}
+
+.quiz-word-text {
+  font-size: 68rpx;
+  font-weight: 900;
+  color: var(--color-text);
+  letter-spacing: 4rpx;
+}
+
+.quiz-sound-icon {
+  font-size: 40rpx;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.quiz-word:active .quiz-sound-icon {
+  opacity: 1;
+}
+
+.quiz-phonetic {
+  display: block;
+  font-size: var(--font-md);
+  color: var(--color-text-hint);
+  margin-top: var(--space-sm);
+  font-style: italic;
+}
+
+/* 选项 */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  border: 2rpx solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-option:active {
+  transform: scale(0.98);
+  border-color: var(--color-primary-lighter);
+}
+
+/* 选对 */
+.quiz-option.correct {
+  border-color: #10B981;
+  background: #ECFDF5;
+  box-shadow: 0 0 0 2rpx rgba(16, 185, 129, 0.2);
+}
+
+/* 选错 */
+.quiz-option.wrong {
+  border-color: #EF4444;
+  background: #FEF2F2;
+  box-shadow: 0 0 0 2rpx rgba(239, 68, 68, 0.2);
+}
+
+/* 正确答案揭示（用户选错时，正确的选项亮起） */
+.quiz-option.reveal-correct {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+
+.opt-letter {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: var(--color-divider);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.quiz-option.correct .opt-letter {
+  background: #10B981;
+  color: #fff;
+}
+
+.quiz-option.wrong .opt-letter {
+  background: #EF4444;
+  color: #fff;
+}
+
+.quiz-option.reveal-correct .opt-letter {
+  background: #10B981;
+  color: #fff;
+}
+
+.opt-text {
+  flex: 1;
+  font-size: var(--font-md);
+  color: var(--color-text);
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.opt-mark {
+  font-size: 36rpx;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.quiz-option.correct .opt-mark {
+  color: #10B981;
+}
+
+.quiz-option.wrong .opt-mark {
+  color: #EF4444;
+}
+
+.quiz-option.reveal-correct .opt-mark.reveal {
+  color: #10B981;
+}
+
+/* 底部提示 */
+.quiz-footer {
+  text-align: center;
+  padding: var(--space-lg) 0 var(--space-2xl);
+}
+
+.quiz-hint {
+  font-size: var(--font-sm);
+  color: var(--color-text-hint);
+}
+
+.quiz-hint.feedback {
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-round);
+  display: inline-block;
+}
+
+.quiz-hint.feedback.right {
+  color: #10B981;
+  background: #ECFDF5;
+}
+
+.quiz-hint.feedback.wrong {
+  color: #EF4444;
+  background: #FEF2F2;
+}
+
+/* ============================================
+   3️⃣ 结果页
+   ============================================ */
+.result-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 600rpx;
+}
+
+/* 结果图标 */
+.result-icon-wrap {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: var(--space-xl);
+}
+
+.result-icon-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: resultPulse 2s ease-in-out infinite;
+}
+
+.result-icon-bg.rating-god {
+  background: linear-gradient(135deg, #F59E0B, #F97316);
+}
+
+.result-icon-bg.rating-good {
+  background: linear-gradient(135deg, var(--color-primary), #818CF8);
+}
+
+.result-icon-bg.rating-up {
+  background: linear-gradient(135deg, #10B981, #34D399);
+}
+
+.result-icon {
+  position: relative;
+  font-size: 100rpx;
+  z-index: 1;
+}
+
+/* 标题 */
+.result-title {
+  font-size: var(--font-xl);
+  font-weight: 900;
+  color: var(--color-text);
+  margin-bottom: var(--space-lg);
+}
+
+/* 分数 */
+.result-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.result-num {
+  font-size: 100rpx;
+  font-weight: 900;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.result-num.total {
+  font-size: 60rpx;
+  color: var(--color-text-hint);
+  font-weight: 700;
+}
+
+.result-slash {
+  font-size: 60rpx;
+  color: var(--color-text-hint);
+  font-weight: 300;
+}
+
+/* 描述 */
+.result-desc {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+}
+
+/* 统计 */
+.result-meta {
+  display: flex;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.result-meta-item {
+  font-size: var(--font-sm);
+  color: var(--color-text-hint);
+  background: var(--color-divider);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-round);
+}
+
+/* 按钮组 */
+.result-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.btn-retry {
+  width: 100%;
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F59E0B, #F97316);
+  color: #fff;
+  font-size: var(--font-md);
+  font-weight: 700;
+  border-radius: var(--radius-round);
+  box-shadow: 0 4rpx 16rpx rgba(245,158,11,0.3);
+  transition: all 0.2s;
+}
+
+.btn-retry:active {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 12rpx rgba(245,158,11,0.4);
+}
+
+.btn-home {
+  width: 100%;
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-card);
+  color: var(--color-text-secondary);
+  font-size: var(--font-md);
+  font-weight: 600;
+  border-radius: var(--radius-round);
+  border: 2rpx solid var(--color-border);
+  transition: all 0.2s;
+}
+
+.btn-home:active {
+  background: var(--color-divider);
+  color: var(--color-text);
+  transform: scale(0.96);
+}
+
+/* ============================================
+   4️⃣ 动画
+   ============================================ */
+@keyframes resultPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}

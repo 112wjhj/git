@@ -1,61 +1,146 @@
 <view class="page">
-  <block wx:if="{{mode === 'reviewing' && currentWord}}">
-    <!-- 进度 -->
-    <view class="meter-info" style="margin-bottom: var(--space-2);">
-      <text style="font-size: var(--text-sm); color: var(--text-secondary);">{{reviewedCount}} / {{totalCount}}</text>
-      <text style="font-size: var(--text-xs); color: var(--accent); font-weight: 700;">{{progressPercent}}%</text>
+  <!-- ===== 顶部导航 ===== -->
+  <view class="top-bar">
+    <view class="top-left">
+      <text class="top-back" bindtap="onBackHome">← 返回</text>
+      <text class="top-title">{{reviewTitle}}</text>
     </view>
-    <view class="progress-track" style="margin-bottom: var(--space-4);">
-      <view class="progress-bar accent" style="width: {{progressPercent}}%"></view>
+    <view class="top-right">
+      <text class="top-progress">{{reviewedCount}}/{{totalCount}}</text>
     </view>
+  </view>
 
-    <!-- 单词卡 — 点击显示释义（简单切换，无翻转动画） -->
-    <view class="exam-card" bindtap="onReveal">
-      <block wx:if="{{!revealed}}">
-        <view class="exam-word-wrap">
-          <text class="exam-word">{{currentWord.word}}</text>
-          <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+  <!-- ===== 倒计时等待 ===== -->
+  <view class="waiting-area" wx:if="{{showWaiting}}">
+    <view class="waiting-card">
+      <view class="waiting-ring">
+        <view class="waiting-ring-bg"></view>
+        <view class="waiting-ring-center">
+          <text class="waiting-ring-icon">⏰</text>
         </view>
-        <text class="reveal-hint">点击显示释义</text>
-      </block>
-      <block wx:else>
-        <view class="exam-word-wrap">
-          <text class="exam-word">{{currentWord.word}}</text>
-          <text class="speaker" catchtap="onPlaySound" data-word="{{currentWord.word}}">🔊</text>
+      </view>
+      <text class="waiting-title">还没到复习时间</text>
+      <text class="waiting-countdown">{{waitingTimeText}}</text>
+      <text class="waiting-hint">倒计时结束后即可开始复习</text>
+      <view class="waiting-btns">
+        <view class="btn btn-primary btn-lg" bindtap="onStartEarly">提前复习</view>
+        <view class="btn btn-ghost btn-lg" bindtap="onBackHome">返回首页</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 音节拆分 WXS -->
+  <wxs module="sy">
+    function split(str) {
+      if (!str) return [];
+      return str.split('-');
+    }
+    module.exports = { split: split };
+  </wxs>
+
+  <!-- ===== 学习区：进度条（与学习页 global-bar-wrap 同级直排） ===== -->
+  <view class="progress-compact" wx:if="{{!showDone && !showWaiting}}">
+    <view class="progress-track-compact">
+      <view class="progress-fill-compact" style="width: {{progressPercent}}%"></view>
+    </view>
+    <text class="progress-text-compact">{{reviewedCount}}/{{totalCount}}</text>
+  </view>
+
+  <!-- ===== 单词卡片滚动区 ===== -->
+  <scroll-view class="word-card-wrap" scroll-y wx:if="{{!showDone && !showWaiting && currentWord}}">
+    <view class="word-card">
+      <!-- 卡片顶部光效 -->
+      <view class="word-card-glow"></view>
+
+      <!-- 单词主体区 -->
+      <view class="word-main">
+        <text class="word-text" bindtap="onPlaySound">{{currentWord.word}}</text>
+        <text class="word-sound-icon" bindtap="onPlaySound">🔊</text>
+      </view>
+
+      <!-- 自然拼读音节划分 -->
+      <view class="word-syllables" wx:if="{{currentWord.syllables}}">
+        <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
+          <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
+          <text class="syl-dot" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
+        </block>
+      </view>
+
+      <!-- 音标 -->
+      <text class="word-phonetic" wx:if="{{currentWord.phonetic}}">{{currentWord.phonetic}}</text>
+
+      <!-- 释义区：点击翻转揭示 -->
+      <view class="meaning-area" bindtap="onReveal">
+        <view class="meaning-content" wx:if="{{revealed}}">
+          <text class="meaning-label">释义</text>
+          <text class="meaning-text">{{currentWord.meaning}}</text>
+          <!-- 相似词小标签 -->
+          <view class="cf-tags" wx:if="{{confusables.length > 0}}">
+            <block wx:for="{{confusables}}" wx:key="word">
+              <text class="cf-tag"><text class="cf-tag-word">{{item.word}}</text> <text class="cf-tag-brief">{{item.brief}}</text></text>
+              <text class="cf-tag-sep" wx:if="{{index < confusables.length - 1}}"> </text>
+            </block>
+          </view>
         </view>
-        <text class="exam-phonetic">{{currentWord.phonetic}}</text>
-        <view class="reveal-defs">
-          <text class="def" wx:for="{{currentWord.definitions}}" wx:key="index">{{item}}</text>
+        <view class="meaning-placeholder" wx:else>
+          <text class="placeholder-icon">👀</text>
+          <text class="placeholder-text">点击查看释义</text>
+          <text class="placeholder-hint">先自己回忆一下</text>
         </view>
-        <view class="btn btn-primary" catchtap="onRemember" style="margin-top: var(--space-3); height: 80rpx; font-size: var(--text-sm);">😎 记住了</view>
-      </block>
-    </view>
-  </block>
+      </view>
 
-  <!-- 完成 -->
-  <block wx:elif="{{mode === 'done'}}">
-    <view class="result-hero">
-      <text class="result-emoji">✅</text>
-      <text class="result-title">复习完成</text>
-      <text class="result-desc">本次复习 {{reviewedCount}} 个单词</text>
-    </view>
+      <!-- 例句 -->
+      <view class="word-example" wx:if="{{revealed && exampleEn}}">
+        <view class="example-label">💬 例句</view>
+        <text class="example-en">{{exampleEn}}</text>
+        <text class="example-zh">{{exampleZh}}</text>
+      </view>
 
-    <view class="result-plan" style="text-align: center;">
-      <text style="font-size: var(--text-base); font-weight: 700; color: var(--accent); display: block; margin-bottom: var(--space-2);">⏰ 下次复习</text>
-      <text style="font-size: var(--text-lg); font-weight: 800; color: var(--text);">{{nextReviewTime}}</text>
+      <!-- 标记按钮 -->
+      <view class="mark-bar {{currentWord.marked ? 'on' : ''}}" bindtap="onToggleMark">
+        <text class="mark-icon">{{currentWord.marked ? '🏷️' : '🏷'}}</text>
+        <text class="mark-text">{{currentWord.marked ? '已标记·没印象' : '标记为没印象'}}</text>
+      </view>
     </view>
+  </scroll-view>
 
-    <view class="btn btn-soft" bindtap="onSubscribe" style="margin-bottom: var(--space-2);">🔔 开启复习提醒</view>
-    <view class="btn btn-primary" bindtap="onBackHome">返回首页</view>
-  </block>
-
-  <!-- 空 -->
-  <block wx:elif="{{mode === 'empty'}}">
-    <view class="empty">
-      <view class="empty-icon">🎉</view>
-      <text class="empty-title">暂无到期复习</text>
-      <text class="empty-desc">继续保持！系统会在需要时提醒您</text>
-      <view class="btn btn-primary" bindtap="onBackHome" style="margin-top: var(--space-4);">返回首页</view>
+  <!-- ===== 底部固定操作栏（与学习页 bottom-bar 完全同级直排） ===== -->
+  <view class="action-bar" wx:if="{{!showDone && !showWaiting}}">
+    <view class="btn btn-outline btn-prev" bindtap="onPrevious">上一个</view>
+    <view class="btn btn-primary btn-lg btn-remember" bindtap="onRemember">
+      <text class="btn-icon">✓</text>
+      <text>记得了</text>
     </view>
-  </block>
+  </view>
+
+  <!-- ===== 完成面板 ===== -->
+  <view class="done-area" wx:if="{{showDone}}">
+    <view class="done-card">
+      <view class="done-icon-wrap">
+        <view class="done-icon-bg"></view>
+        <text class="done-icon">🎉</text>
+      </view>
+      <text class="done-title">🎉 今日打卡成功！</text>
+      <view class="done-streak-wrap" wx:if="{{streakDays > 0}}">
+        <text class="done-streak-fire">🔥</text>
+        <text class="done-streak-num">连续打卡 {{streakDays}} 天</text>
+      </view>
+      <view class="done-streak-wrap" wx:else>
+        <text class="done-streak-fire">🔥</text>
+        <text class="done-streak-num">开始你的打卡之旅</text>
+      </view>
+      <text class="done-stat">今日已学 {{todayWords}} 个单词</text>
+      <view class="btn btn-quick-test" bindtap="onQuickTest">
+        <text class="qt-icon">⚡</text>
+        <view class="qt-text">
+          <text class="qt-title">极速自测</text>
+          <text class="qt-desc">30秒检测今日记忆效果</text>
+        </view>
+      </view>
+      <view class="btn btn-primary btn-lg" bindtap="onBackHome" style="width: 100%; margin-top: var(--space-lg)">
+        返回首页
+      </view>
+      <view class="btn btn-share-lg" bindtap="onSharePoster" wx:if="{{posterData}}" style="width: 100%; margin-top: 24rpx;">📮 分享打卡海报</view>
+    </view>
+  </view>
 </view>

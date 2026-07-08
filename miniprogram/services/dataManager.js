@@ -25,7 +25,8 @@ const KEYS = {
   STUDY_PLAN: 'qb_study_plan_',
   PROGRESS: 'qb_progress_',
   UNKNOWN_WORDS: 'qb_unknown_words_',
-  BANK_PREFIX: 'qb_bank_'
+  BANK_PREFIX: 'qb_bank_',
+  MAKEUP_DAYS: 'qb_makeup_days'
 }
 
 // ===== 当前活跃词库 =====
@@ -67,8 +68,53 @@ function migrateOldData() {
 try { migrateOldData() } catch (e) {}
 
 // ===== 当前词库管理 =====
-function setCurrentBankId(bankId) { _currentBankId = bankId }
-function getCurrentBankId() { return _currentBankId }
+function setCurrentBankId(bankId) {
+  console.log('[dataManager] setCurrentBankId:', bankId)
+  _currentBankId = bankId
+}
+
+/**
+ * 获取当前词库 ID，如果内存变量为空则自动从 storage 恢复。
+ * 解决热重载、分享链接直达 study/review 等场景下 _currentBankId 丢失问题。
+ */
+function getCurrentBankId() {
+  if (_currentBankId) return _currentBankId
+  // 自动恢复：从 storage 中找第一个有学习计划的词库
+  try {
+    const keys = wx.getStorageInfoSync().keys || []
+    for (const k of keys) {
+      if (k.startsWith(KEYS.STUDY_PLAN)) {
+        const bankId = k.substring(KEYS.STUDY_PLAN.length)
+        if (bankId) {
+          console.log('[dataManager] 自动恢复 bankId:', bankId)
+          _currentBankId = bankId
+          return bankId
+        }
+      }
+    }
+  } catch (e) { /* 静默降级 */ }
+  console.warn('[dataManager] getCurrentBankId 返回空字符串，无可用词库')
+  return ''
+}
+
+/** 调试用：打印当前所有 storage key 状态 */
+function debugStorageState() {
+  try {
+    const keys = wx.getStorageInfoSync().keys || []
+    const bankKeys = keys.filter(k => k.startsWith('qb_'))
+    console.log('[dataManager debug] storage keys:', JSON.stringify(bankKeys))
+    for (const k of bankKeys) {
+      try {
+        const val = wx.getStorageSync(k)
+        const parsed = val ? JSON.parse(val) : val
+        const summary = typeof parsed === 'object'
+          ? (Array.isArray(parsed) ? `Array(${parsed.length})` : `Object{keys:${Object.keys(parsed).length}}`)
+          : typeof parsed
+        console.log(`[dataManager debug]   ${k}: ${summary}`)
+      } catch (e) { console.log(`[dataManager debug]   ${k}: parse error`) }
+    }
+  } catch (e) { console.log('[dataManager debug] 读取 storage 失败') }
+}
 
 // ===== 学习计划 =====
 function getStudyPlan(bankId) {
@@ -137,6 +183,25 @@ function saveUnknownWords(w, bankId) {
   const id = bankId || _currentBankId
   if (!id) return
   set(KEYS.UNKNOWN_WORDS + id, w)
+}
+
+// ===== 今日复习单词（用于极速自测）=====
+function getTodayReviewedWords(bankId) {
+  const id = bankId || _currentBankId
+  if (!id) return []
+  const progress = getProgress(id)
+  const bank = get(KEYS.BANK_PREFIX + id)
+  if (!bank || !bank.words) return []
+
+  const now = new Date()
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  const todayEnd = todayStart + 24 * 60 * 60 * 1000 - 1
+
+  return (bank.words || []).filter(w => {
+    const wp = progress[w.id]
+    if (!wp) return false
+    return wp.lastReviewedAt >= todayStart && wp.lastReviewedAt <= todayEnd
+  })
 }
 
 // ===== 词库 =====
@@ -603,14 +668,355 @@ function fixStaleTimestamps(bankId) {
   return { fixed, details }
 }
 
+/** 导出所有词库的学习进度 */
+function exportAllProgress() {
+  var allPlans = getAllStudyPlans()
+  var data = {
+    version: 1,
+    exportTime: Date.now(),
+    type: 'full_progress',
+    plans: []
+  }
+  for (var i = 0; i < allPlans.length; i++) {
+    var p = allPlans[i]
+    var planData = {
+      bankId: p.bankId,
+      bankName: p.plan.bankName,
+      plan: p.plan,
+      progress: getProgress(p.bankId),
+      unknownWords: getUnknownWords(p.bankId)
+    }
+    data.plans.push(planData)
+  }
+  return JSON.stringify(data, null, 2)
+}
+
+/** 导出当前词库中不认识/没记住的单词（stage<7） */
+function exportUnknownWords(bankId) {
+  var id = bankId || _currentBankId
+  if (!id) return null
+  var unknownWords = getUnknownWords(id)
+  var progress = getProgress(id)
+  var result = []
+  for (var i = 0; i < unknownWords.length; i++) {
+    var w = unknownWords[i]
+    var wp = progress[w.id]
+    var stage = wp ? (wp.stage || 0) : 0
+    if (stage < 7) {
+      result.push({
+        word: w.word,
+        phonetic: w.phonetic || '',
+        meaning: w.meaning || '',
+        stage: stage,
+        part: w.part || 1
+      })
+    }
+  }
+  var data = {
+    version: 1,
+    exportTime: Date.now(),
+    type: 'unknown_words',
+    bankName: result.length > 0 ? '' : id,
+    words: result
+  }
+  return JSON.stringify(data, null, 2)
+}
+
+/** 导入学习进度（从 exportAllProgress 导出的文件恢复）*/
+function importProgress(jsonStr) {
+  try {
+    var data = JSON.parse(jsonStr)
+    if (!data || !data.version || data.type !== 'full_progress') {
+      return { success: false, message: '文件格式不正确' }
+    }
+    var imported = 0
+    for (var i = 0; i < data.plans.length; i++) {
+      var p = data.plans[i]
+      if (p.bankId && p.plan) {
+        saveStudyPlan(p.plan)
+        if (p.progress) saveProgress(p.progress, p.bankId)
+        if (p.unknownWords) saveUnknownWords(p.unknownWords, p.bankId)
+        imported++
+      }
+    }
+    return { success: true, count: imported }
+  } catch (e) {
+    return { success: false, message: '解析失败: ' + e.message }
+  }
+}
+
+/** 导入自定义词库 */
+function importCustomBank(jsonStr) {
+  try {
+    var data = JSON.parse(jsonStr)
+    var bankId, bankName, words
+
+    if (data.id && data.words) {
+      bankId = data.id
+      bankName = data.name || data.id
+      words = data.words
+    } else if (Array.isArray(data)) {
+      bankId = 'custom_' + Date.now()
+      bankName = '自定义词库'
+      words = data
+    } else {
+      return { success: false, message: '文件格式不正确，请使用 [{word, phonetic, meaning}] 格式' }
+    }
+
+    if (!words || words.length === 0) {
+      return { success: false, message: '词库为空' }
+    }
+
+    var wordList = []
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i]
+      wordList.push({
+        id: bankId + '_' + String(10000 + i + 1).slice(1),
+        word: w.word || '',
+        phonetic: w.phonetic || '',
+        meaning: w.meaning || ''
+      })
+    }
+
+    var bankData = {
+      id: bankId,
+      name: bankName,
+      count: wordList.length,
+      words: wordList
+    }
+    saveBank(bankId, bankData)
+
+    return { success: true, bankId: bankId, bankName: bankName, count: wordList.length }
+  } catch (e) {
+    return { success: false, message: '解析失败: ' + e.message }
+  }
+}
+
+/**
+ * 获取打卡连续天数和今日学习状态
+ * @param {string} [bankId] - 可选，缺省时用 getCurrentBankId()
+ * @returns {{ streakDays: number, checkedInToday: boolean, todayWords: number }}
+ */
+function getStreakInfo(bankId) {
+  const id = bankId || _currentBankId
+  if (!id) return { streakDays: 0, checkedInToday: false, todayWords: 0 }
+
+  const progress = getProgress(id)
+  if (!progress) return { streakDays: 0, checkedInToday: false, todayWords: 0 }
+
+  const now = new Date()
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  const todayEnd = todayStart + 24 * 60 * 60 * 1000 - 1
+
+  // 收集所有学习日期和今日单词数
+  const studyDates = new Set()
+  let todayWords = 0
+
+  for (const wordId of Object.keys(progress)) {
+    const wp = progress[wordId]
+    if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
+      const d = new Date(wp.firstStudyAt)
+      const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+      studyDates.add(dateStr)
+
+      if (wp.firstStudyAt >= todayStart && wp.firstStudyAt <= todayEnd) {
+        todayWords++
+      }
+    }
+  }
+
+  // 注入补签日期，使 streak 计算自然包含补签
+  try {
+    const makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
+    if (Array.isArray(makeupDays)) {
+      for (const day of makeupDays) {
+        studyDates.add(day)
+      }
+    }
+  } catch (e) { /* 静默降级 */ }
+
+  // 计算连续打卡天数
+  const dates = Array.from(studyDates).sort().reverse()
+  let streakDays = 0
+  if (dates.length > 0) {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const yesterday = new Date(today.getTime() - 24 * 3600 * 1000)
+    const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+
+    if (dates[0] === todayStr || dates[0] === yesterdayStr) {
+      streakDays = 1
+      for (let i = 1; i < dates.length; i++) {
+        const prev = new Date(dates[i - 1]), curr = new Date(dates[i])
+        const diff = (prev.getTime() - curr.getTime()) / (24 * 3600 * 1000)
+        if (Math.abs(diff - 1) < 0.1) streakDays++
+        else break
+      }
+    }
+  }
+
+  const checkedInToday = todayWords > 0
+
+  return { streakDays, checkedInToday, todayWords }
+}
+
+/**
+ * 获取补签状态信息
+ * @returns {{ canMakeup: boolean, makeupCountThisMonth: number, missedDays: string[] }}
+ */
+function getMakeupInfo() {
+  const makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
+  const makeupDaysArr = Array.isArray(makeupDays) ? makeupDays : []
+
+  // 当月补签次数统计
+  const now = new Date()
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  const makeupCountThisMonth = makeupDaysArr.filter(d => String(d).startsWith(thisMonth)).length
+
+  // 重新构建学习日期集合（含补签），用于判断断签
+  const id = getCurrentBankId()
+  const progress = id ? getProgress(id) : null
+  const studyDates = new Set()
+  if (progress) {
+    for (const wordId of Object.keys(progress)) {
+      const wp = progress[wordId]
+      if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
+        const d = new Date(wp.firstStudyAt)
+        studyDates.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)
+      }
+    }
+  }
+  // 注入补签日期
+  for (const d of makeupDaysArr) studyDates.add(d)
+
+  const dates = Array.from(studyDates).sort().reverse()
+
+  // 判断连续打卡是否中断
+  let streakBroken = true
+  if (dates.length > 0) {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const yesterday = new Date(today.getTime() - 24 * 3600 * 1000)
+    const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+
+    if (dates[0] === todayStr || dates[0] === yesterdayStr) {
+      let sd = 1
+      for (let i = 1; i < dates.length; i++) {
+        const prev = new Date(dates[i - 1]), curr = new Date(dates[i])
+        const diff = (prev.getTime() - curr.getTime()) / (24 * 3600 * 1000)
+        if (Math.abs(diff - 1) < 0.1) sd++
+        else break
+      }
+      if (sd > 0) streakBroken = false
+    }
+  }
+
+  // 计算断签日期（最近连续缺失的日期）
+  const missedDays = []
+  if (streakBroken && dates.length > 0) {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+
+    const lastDateStr = dates[0]
+    const lastDate = new Date(lastDateStr)
+    const checkDate = new Date(lastDate)
+    checkDate.setDate(checkDate.getDate() + 1)
+
+    while (checkDate <= today) {
+      const ds = `${checkDate.getFullYear()}-${String(checkDate.getMonth() + 1).padStart(2, '0')}-${String(checkDate.getDate()).padStart(2, '0')}`
+      if (!studyDates.has(ds)) {
+        missedDays.push(ds)
+      }
+      checkDate.setDate(checkDate.getDate() + 1)
+    }
+  }
+
+  const canMakeup = makeupCountThisMonth < 3 && streakBroken && missedDays.length > 0
+
+  return { canMakeup, makeupCountThisMonth, missedDays }
+}
+
+/**
+ * 执行一次补签操作
+ * @param {string} dateStr - 补签的日期，格式 'YYYY-MM-DD'
+ * @returns {{ success: boolean, message: string }}
+ */
+function doMakeup(dateStr) {
+  try {
+    const info = getMakeupInfo()
+    if (!info.canMakeup) {
+      return { success: false, message: '本月补签次数已达上限或无需补签' }
+    }
+
+    let makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
+    if (!Array.isArray(makeupDays)) makeupDays = []
+
+    // 避免重复补签同一天
+    if (makeupDays.indexOf(dateStr) !== -1) {
+      return { success: false, message: '该日期已补签' }
+    }
+
+    makeupDays.push(dateStr)
+    wx.setStorageSync(KEYS.MAKEUP_DAYS, makeupDays)
+    return { success: true, message: '补签成功' }
+  } catch (e) {
+    console.error('[dataManager] doMakeup 失败:', e)
+    return { success: false, message: '补签失败: ' + e.message }
+  }
+}
+
+/**
+ * 获取所有学习日期集合（含补签）
+ * @param {string} [bankId] - 可选，缺省时用 getCurrentBankId()
+ * @returns {Set<string>} 所有学习日期的 "YYYY-MM-DD" 集合
+ */
+function getMonthStudyDates(bankId) {
+  const id = bankId || getCurrentBankId()
+  const studyDates = new Set()
+
+  // 1. 遍历学习进度的 firstStudyAt
+  const progress = getProgress(id)
+  if (progress) {
+    for (const wordId of Object.keys(progress)) {
+      const wp = progress[wordId]
+      if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
+        const d = new Date(wp.firstStudyAt)
+        studyDates.add(
+          `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+        )
+      }
+    }
+  }
+
+  // 2. 注入补签日期
+  try {
+    const makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
+    if (Array.isArray(makeupDays)) {
+      for (const day of makeupDays) {
+        studyDates.add(day)
+      }
+    }
+  } catch (e) { /* 静默降级 */ }
+
+  return studyDates
+}
+
 module.exports = {
   setCurrentBankId, getCurrentBankId,
   getStudyPlan, saveStudyPlan, removeStudyPlan, getAllStudyPlans,
   getProgress, saveProgress, getWordProgress, updateWordProgress,
   getUnknownWords, saveUnknownWords,
+  getTodayReviewedWords,
+  getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates,
   getBank, saveBank,
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
   calcNextReview, getStats, splitIntoParts,
   reshuffleFromPart, resetCurrentPart,
-  fixStaleTimestamps
+  fixStaleTimestamps,
+  exportAllProgress, exportUnknownWords,
+  importProgress, importCustomBank,
+  debugStorageState
 }

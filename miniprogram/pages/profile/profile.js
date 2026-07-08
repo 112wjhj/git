@@ -1,0 +1,494 @@
+/**
+ * 成长足迹 · 学习数据统计 + 意见反馈 + 结业推荐
+ */
+const dataManager = require('../../services/dataManager')
+const BANK_STYLE = require('../../utils/bankStyles')
+const { submitFeedback } = require('../../utils/feedback')
+const { getRecommendation } = require('../../utils/recommend')
+const { getTabBarPad } = require('../../utils/tabBarPad')
+
+// 激励视频广告实例（闭包变量，供 onMakeup 访问）
+let videoAd = null
+
+Page({
+  data: {
+    totalWords: 0,
+    streakDays: 0,
+    checkedInToday: false,
+    totalStudyDays: 0,
+    completedBanks: 0,
+    currentBank: null,
+    dueReviewCount: 0,
+    bankList: [],
+    // 意见反馈
+    feedbackText: '',
+    feedbackSubmitting: false,
+    // 结业推荐
+    recommendation: null,
+    showRecommendation: false,
+    // ★ 底部 TabBar 动态留白（px）
+    tabBarPad: 60,
+    // ★ 补签相关
+    makeupInfo: { canMakeup: false, makeupCountThisMonth: 0, missedDays: [] },
+    makeupDone: false,
+    // ★ 日历相关
+    calendarData: null,
+    calendarYear: 0,
+    calendarMonth: 0,
+    // ★ 日历折叠
+    calendarOpen: false
+  },
+
+  onLoad() {
+    // 创建激励视频广告实例（onClose 在 onMakeup 中按需绑定，避免重复）
+    if (wx.createRewardedVideoAd) {
+      videoAd = wx.createRewardedVideoAd({ adUnitId: 'adunit-a0220a0845e630aa' })
+      videoAd.onLoad(() => {})
+      videoAd.onError((err) => { console.error('激励视频广告加载失败', err) })
+    }
+  },
+
+  onShow() {
+    this.updateTabBar()
+    this.computeStats()
+    this.checkRecommendation()
+    this.setData({ tabBarPad: getTabBarPad() })
+  },
+
+  /** 同步自定义 TabBar 选中态 */
+  updateTabBar() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 2 })
+    }
+  },
+
+  computeStats() {
+    const allPlans = dataManager.getAllStudyPlans()
+    const nowMs = Date.now()
+
+    let totalWords = 0
+    let completedBanks = 0
+    let dueReviewCount = 0
+    const allStudyDates = new Set()
+    const bankList = []
+    const currentBankId = dataManager.getCurrentBankId()
+    let currentBank = null
+
+    for (const { bankId, plan } of allPlans) {
+      const stats = dataManager.getStats(bankId)
+      const style = BANK_STYLE[bankId] || {}
+      totalWords += (stats.masteredWords || 0)
+
+      if (plan.currentPart > plan.partCount) {
+        completedBanks++
+      }
+
+      const progress = dataManager.getProgress(bankId)
+      if (progress) {
+        for (const id of Object.keys(progress)) {
+          const wp = progress[id]
+          if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
+            const d = new Date(wp.firstStudyAt)
+            allStudyDates.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)
+          }
+          if (wp && wp.stage >= 2 && wp.stage < 7 && wp.nextReviewAt > 0 && wp.nextReviewAt <= nowMs) {
+            dueReviewCount++
+          }
+        }
+      }
+
+      const bankItem = {
+        bankId,
+        bankName: stats.bankName || plan.bankName,
+        icon: style.icon || '📖',
+        color: style.color || '#6366F1',
+        mastered: stats.masteredWords || 0,
+        total: stats.totalWords || 0,
+        percent: stats.totalPercent || 0,
+        currentPart: plan.currentPart,
+        partCount: plan.partCount,
+        completed: plan.currentPart > plan.partCount
+      }
+
+      if (bankId === currentBankId) currentBank = bankItem
+      bankList.push(bankItem)
+    }
+
+    // 注入补签日期
+    try {
+      const makeupDays = wx.getStorageSync('qb_makeup_days') || []
+      if (Array.isArray(makeupDays)) {
+        for (const day of makeupDays) allStudyDates.add(day)
+      }
+    } catch (e) { /* 静默降级 */ }
+
+    const dates = Array.from(allStudyDates).sort().reverse()
+    let streakDays = 0
+    if (dates.length > 0) {
+      const streakBase = new Date(); streakBase.setHours(0, 0, 0, 0)
+      const yesterday = new Date(streakBase.getTime() - 24 * 3600 * 1000)
+      const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`
+      const streakTodayStr = `${streakBase.getFullYear()}-${String(streakBase.getMonth() + 1).padStart(2, '0')}-${String(streakBase.getDate()).padStart(2, '0')}`
+      if (dates[0] === streakTodayStr || dates[0] === yesterdayStr) {
+        streakDays = 1
+        for (let i = 1; i < dates.length; i++) {
+          const prev = new Date(dates[i - 1]), curr = new Date(dates[i])
+          const diff = (prev.getTime() - curr.getTime()) / (24 * 3600 * 1000)
+          if (Math.abs(diff - 1) < 0.1) streakDays++
+          else break
+        }
+      }
+    }
+
+    // 检查今日是否已打卡
+    const todayDate = new Date()
+    const todayDateStr = `${todayDate.getFullYear()}-${String(todayDate.getMonth() + 1).padStart(2, '0')}-${String(todayDate.getDate()).padStart(2, '0')}`
+    const checkedInToday = allStudyDates.has(todayDateStr)
+
+    this.setData({
+      totalWords, streakDays, checkedInToday, totalStudyDays: dates.length,
+      completedBanks, currentBank, dueReviewCount, bankList
+    })
+
+    // 获取补签状态
+    const makeupInfo = dataManager.getMakeupInfo()
+    this.setData({ makeupInfo })
+
+    // 生成当月日历数据
+    const calBase = new Date()
+    const calYear = this.data.calendarYear || calBase.getFullYear()
+    const calMonth = this.data.calendarMonth || (calBase.getMonth() + 1)
+    const calendarData = this.buildCalendarData(calYear, calMonth)
+    this.setData({ calendarData, calendarYear: calYear, calendarMonth: calMonth })
+  },
+
+  /* ======== 打卡日历 ======== */
+
+  /**
+   * 生成某月的日历数据
+   * @param {number} year
+   * @param {number} month - 1~12
+   * @returns {{ year: number, month: number, days: Array }}
+   */
+  buildCalendarData(year, month) {
+    const studyDates = dataManager.getMonthStudyDates()
+    const now = new Date()
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+
+    const daysInMonth = new Date(year, month, 0).getDate()
+    const firstDayOfWeek = new Date(year, month - 1, 1).getDay() // 0=周日
+
+    const days = []
+
+    // 填充空白
+    for (let i = 0; i < firstDayOfWeek; i++) {
+      days.push({ date: '', day: 0, isPlaceholder: true })
+    }
+
+    // 填充日期
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+      const isToday = dateStr === todayStr
+      const isFuture = dateStr > todayStr
+      const hasStudy = studyDates.has(dateStr)
+      const isMakeup = hasStudy && this._isMakeupDate(dateStr)
+
+      days.push({
+        date: dateStr,
+        day: d,
+        isToday,
+        hasStudy: hasStudy && !isFuture,
+        isMakeup,
+        isFuture
+      })
+    }
+
+    return { year, month, days }
+  },
+
+  /** 检查某日期是否为补签日期 */
+  _isMakeupDate(dateStr) {
+    try {
+      const makeupDays = wx.getStorageSync('qb_makeup_days') || []
+      return Array.isArray(makeupDays) && makeupDays.indexOf(dateStr) !== -1
+    } catch (e) {
+      return false
+    }
+  },
+
+  /** 上个月 */
+  onPrevMonth() {
+    let { calendarYear, calendarMonth } = this.data
+    calendarMonth--
+    if (calendarMonth < 1) {
+      calendarMonth = 12
+      calendarYear--
+    }
+    const calendarData = this.buildCalendarData(calendarYear, calendarMonth)
+    this.setData({ calendarData, calendarYear, calendarMonth })
+  },
+
+  /** 下个月（不能超过当前月） */
+  onNextMonth() {
+    const now = new Date()
+    let { calendarYear, calendarMonth } = this.data
+    const nextMonth = calendarMonth + 1
+    const nextYear = nextMonth > 12 ? calendarYear + 1 : calendarYear
+    const nextM = nextMonth > 12 ? 1 : nextMonth
+
+    // 不能超过当前月
+    if (nextYear > now.getFullYear() || (nextYear === now.getFullYear() && nextM > now.getMonth() + 1)) {
+      wx.showToast({ title: '不能查看未来月份', icon: 'none' })
+      return
+    }
+
+    calendarMonth = nextM
+    calendarYear = nextYear
+    const calendarData = this.buildCalendarData(calendarYear, calendarMonth)
+    this.setData({ calendarData, calendarYear, calendarMonth })
+  },
+
+  /* ======== 结业推荐 ======== */
+  checkRecommendation() {
+    // 避免重复弹出
+    if (this.data.showRecommendation) return
+
+    const rec = getRecommendation()
+    if (!rec) return
+
+    // 检查是否已经对该完成词库推荐过
+    const dismissedKey = `qb_rec_dismissed_${rec.completedBankId}`
+    if (wx.getStorageSync(dismissedKey)) return
+
+    this.setData({ recommendation: rec, showRecommendation: true })
+  },
+
+  onStartNewBank() {
+    const { suggestedBankId } = this.data.recommendation
+    const wordBanks = require('../../services/wordBanks')
+    this.setData({ showRecommendation: false })
+    wx.navigateTo({
+      url: '/' + wordBanks.getBankPkg(suggestedBankId) + '/pages/exam/exam?bankId=' + suggestedBankId
+    })
+  },
+
+  onRestLater() {
+    const rec = this.data.recommendation
+    wx.setStorageSync(`qb_rec_dismissed_${rec.completedBankId}`, Date.now())
+    this.setData({ showRecommendation: false })
+    wx.showToast({ title: '好好休息，随时回来 🌿', icon: 'none', duration: 2500 })
+  },
+
+  onSkipForNow() {
+    const rec = this.data.recommendation
+    wx.setStorageSync(`qb_rec_dismissed_${rec.completedBankId}`, Date.now())
+    this.setData({ showRecommendation: false })
+  },
+
+  /** 生成成长足迹海报 */
+  onDailyPoster(e) {
+    const params = {
+      mode: 'profile',
+      totalWords: this.data.totalWords,
+      streakDays: this.data.streakDays,
+      totalStudyDays: this.data.totalStudyDays
+    }
+    const q = Object.entries(params).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
+    wx.navigateTo({ url: '/pages/poster/poster?' + q })
+  },
+
+  /** 生成结业海报 */
+  onGraduatePoster(e) {
+    const { bankid, bankname, wordscount } = e.currentTarget.dataset
+    const params = {
+      mode: 'graduate',
+      bankId: bankid,
+      bankName: bankname,
+      wordsCount: wordscount,
+      totalWords: this.data.totalWords,
+      streakDays: this.data.streakDays,
+      totalStudyDays: this.data.totalStudyDays,
+      percent: 100
+    }
+    const q = Object.entries(params).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
+    wx.navigateTo({ url: '/pages/poster/poster?' + q })
+  },
+
+  onSwitchBank(e) {
+    const bankId = e.currentTarget.dataset.bankid
+    if (!bankId) return
+    dataManager.setCurrentBankId(bankId)
+    this.computeStats()
+  },
+
+  /* ======== 意见反馈 ======== */
+  onFeedbackInput(e) {
+    this.setData({ feedbackText: e.detail.value })
+  },
+
+  async onSubmitFeedback() {
+    const content = this.data.feedbackText
+    if (!content || !content.trim()) { wx.showToast({ title: '请输入反馈内容', icon: 'none' }); return }
+    if (content.trim().length < 4) { wx.showToast({ title: '反馈内容至少 4 个字', icon: 'none' }); return }
+    this.setData({ feedbackSubmitting: true })
+    const result = await submitFeedback({ content })
+    this.setData({ feedbackSubmitting: false })
+    if (result.success) {
+      wx.showToast({ title: '感谢反馈！', icon: 'success' })
+      this.setData({ feedbackText: '' })
+    } else {
+      wx.showToast({ title: result.message || '提交失败', icon: 'none' })
+    }
+  },
+
+  /* ======== 补签：看广告补打卡 ======== */
+  onMakeup() {
+    const { canMakeup } = this.data.makeupInfo
+    if (!canMakeup) {
+      wx.showToast({ title: '当前无需补签或已达本月上限', icon: 'none' })
+      return
+    }
+
+    if (!videoAd) {
+      wx.showToast({ title: '广告加载中，请稍后重试', icon: 'none' })
+      return
+    }
+
+    // 显示广告
+    videoAd.show().catch(() => {
+      // 如果 show 失败则尝试 load 后再 show
+      videoAd.load().then(() => videoAd.show())
+    })
+
+    // 先解绑旧的 onClose 监听，避免重复绑定
+    videoAd.offClose()
+
+    // 监听广告关闭
+    videoAd.onClose((res) => {
+      if (res && res.isEnded) {
+        // 完整看完广告 → 执行补签
+        const today = new Date()
+        const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+        const result = dataManager.doMakeup(dateStr)
+        if (result.success) {
+          this.setData({ makeupDone: true })
+          wx.showToast({ title: '✅ 补签成功！', icon: 'none' })
+          this.computeStats()
+          // 刷新日历数据
+          const { calendarYear, calendarMonth } = this.data
+          const calendarData = this.buildCalendarData(calendarYear, calendarMonth)
+          this.setData({ calendarData })
+        } else {
+          wx.showToast({ title: result.message || '补签失败', icon: 'none' })
+        }
+      } else {
+        wx.showToast({ title: '看完广告才能补签哦', icon: 'none' })
+      }
+    })
+  },
+
+  /* ======== 补签入口（打卡卡片底部常驻） ======== */
+  onMakeupEntry() {
+    const { canMakeup, makeupCountThisMonth, missedDays } = this.data.makeupInfo
+    if (canMakeup) {
+      wx.showModal({
+        title: '补签',
+        content: '看广告补签今天，恢复连续打卡？',
+        confirmText: '看广告补签',
+        success: (res) => {
+          if (res.confirm) {
+            this.onMakeup()
+          }
+        }
+      })
+    } else {
+      if (makeupCountThisMonth >= 3) {
+        wx.showToast({ title: '本月补签次数已用完', icon: 'none' })
+      } else if (!missedDays || missedDays.length === 0) {
+        wx.showToast({ title: '连续打卡未中断，暂时无需补签', icon: 'none' })
+      }
+    }
+  },
+
+  /* ======== 日历折叠切换 ======== */
+  onToggleCalendar() {
+    this.setData({ calendarOpen: !this.data.calendarOpen })
+  },
+
+  /* ======== 点击日历日期 ======== */
+  onTapDay(e) {
+    const dateStr = e.currentTarget.dataset.date
+    if (!dateStr) return
+
+    const { calendarData } = this.data
+    if (!calendarData || !calendarData.days) return
+
+    const dayObj = calendarData.days.find(d => d.date === dateStr)
+    if (!dayObj) return
+
+    // 未来日期 → 不处理
+    if (dayObj.isFuture) return
+
+    // 已打卡 → 提示
+    if (dayObj.hasStudy) {
+      wx.showToast({ title: '已打卡 ✅', icon: 'none' })
+      return
+    }
+
+    // 未打卡 → 询问补签
+    wx.showModal({
+      title: '漏打卡了？',
+      content: `看广告补签 ${dateStr}，恢复连续打卡`,
+      confirmText: '看广告补签',
+      success: (res) => {
+        if (res.confirm) {
+          this._doMakeupAndRefresh(dateStr)
+        }
+      }
+    })
+  },
+
+  /** 补签指定日期：播放广告 → 补签 → 刷新 */
+  _doMakeupAndRefresh(dateStr) {
+    const { canMakeup } = this.data.makeupInfo
+    if (!canMakeup) {
+      wx.showToast({ title: '本月补签次数已用完', icon: 'none' })
+      return
+    }
+
+    if (!videoAd) {
+      wx.showToast({ title: '广告加载中，请稍后重试', icon: 'none' })
+      return
+    }
+
+    videoAd.show().catch(() => {
+      videoAd.load().then(() => videoAd.show())
+    })
+
+    videoAd.offClose()
+    videoAd.onClose((res) => {
+      if (res && res.isEnded) {
+        const result = dataManager.doMakeup(dateStr)
+        if (result.success) {
+          wx.showToast({ title: '✅ 补签成功！', icon: 'none' })
+          // 刷新所有统计 + 日历数据
+          this.computeStats()
+          const { calendarYear, calendarMonth } = this.data
+          const calendarData = this.buildCalendarData(calendarYear, calendarMonth)
+          this.setData({ calendarData })
+        } else {
+          wx.showToast({ title: result.message || '补签失败', icon: 'none' })
+        }
+      } else {
+        wx.showToast({ title: '看完广告才能补签哦', icon: 'none' })
+      }
+    })
+  },
+
+  onShareAppMessage() {
+    return {
+      title: `七遍词 · 我已累计学习 ${this.data.totalWords} 个单词`,
+      path: '/pages/index/index'
+    }
+  }
+})

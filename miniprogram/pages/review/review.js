@@ -1,7 +1,8 @@
 const dataManager = require('../../services/dataManager')
 const ttsService = require('../../services/ttsService')
 const wordBanks = require('../../services/wordBanks')
-const syllables = require('../../services/syllables')
+const exampleLookup = require('../../utils/exampleLookup')
+const { editDist, lcsLen, jaccard, guessSyllables } = require('../../utils/stringDistance')
 
 // 复习类型 → 对应 stage（即已完成第几遍，当前要复习下一遍）
 const TYPE_STAGE = { '30min': 2, '12h': 3, '36h': 4, '84h': 5, '168h': 6 }
@@ -19,76 +20,24 @@ function formatCountdown(ms) {
   return `${s} 秒`
 }
 
-/** 编辑距离 */
-function editDist(a, b) {
-  const m = a.length, n = b.length
-  if (m === 0) return n; if (n === 0) return m
-  let prev = []; for (let j = 0; j <= n; j++) prev[j] = j
-  let curr = new Array(n + 1)
-  for (let i = 1; i <= m; i++) {
-    curr[0] = i
-    for (let j = 1; j <= n; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1
-      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost)
-    }
-    ;[prev, curr] = [curr, prev]
-  }
-  return prev[n]
-}
-
-/** 最长公共子序列长度 */
-function lcsLen(a, b) {
-  const m = a.length, n = b.length
-  let prev = new Array(n + 1).fill(0)
-  for (let i = 1; i <= m; i++) {
-    const curr = new Array(n + 1)
-    curr[0] = 0
-    for (let j = 1; j <= n; j++) {
-      curr[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], curr[j - 1])
-    }
-    prev = curr
-  }
-  return prev[n]
-}
-
-/** Jaccard 相似度 */
-function jaccard(setA, setB) {
-  const a = new Set(setA), b = new Set(setB)
-  let intersect = 0
-  for (const x of a) { if (b.has(x)) intersect++ }
-  const union = a.size + b.size - intersect
-  return union === 0 ? 0 : intersect / union
-}
-
-/** 缺音节表时的兜底分词（简单规则） */
-function guessSyllables(word) {
-  if (!word || word.length < 2) return word
-  const w = word.toLowerCase()
-  const vowels = 'aeiouy'
-  const parts = []
-  let i = 0
-  while (i < w.length) {
-    let seg = w[i++]
-    while (i < w.length && vowels.indexOf(w[i]) === -1) seg += w[i++]
-    while (i < w.length && vowels.indexOf(w[i]) >= 0) seg += w[i++]
-    if (i < w.length && vowels.indexOf(w[i]) === -1) seg += w[i++]
-    parts.push(seg)
-  }
-  return parts.length <= 1 ? word : parts.join('-')
-}
-
 Page({
   data: {
     reviewType: '', reviewTitle: '', part: 1,
     words: [], currentWord: null, wordIndex: 0,
     totalCount: 0, reviewedCount: 0, progressPercent: 0,
     revealed: false, showDone: false, nextHint: '',
+    // 打卡信息
+    streakDays: 0,
+    todayWords: 0,
+    // 例句
+    exampleEn: '', exampleZh: '',
     // 等待倒计时
     showWaiting: true,
     waitingTimeText: '',
     waitingPercent: 0,
     waitingTotalMs: 0,
-    confusables: []
+    confusables: [],
+    posterData: null
   },
 
   _nextReviewAt: 0,
@@ -98,10 +47,18 @@ Page({
   _initialTotal: 0,       // 本轮最初的总单词数（用于进度条持久化）
 
   onLoad(options) {
+    console.log('===== [review debug] onLoad 开始 =====')
+    console.log('[review debug] options:', JSON.stringify(options))
     const type = options.type || '12h'
     const part = parseInt(options.part || '1')
     const nextReviewAt = parseInt(options.nextReviewAt || '0')
     const bankId = dataManager.getCurrentBankId() || ''
+    console.log('[review debug] type:', type, 'part:', part,
+      'nextReviewAt:', nextReviewAt, 'bankId:', bankId || '(空)')
+    if (!bankId) {
+      dataManager.debugStorageState()
+      console.error('[review debug] bankId 为空！页面将无法加载数据')
+    }
 
     this._nextReviewAt = nextReviewAt > 0 ? nextReviewAt : 0
     this._saveKey = `${SAVE_KEY}_${bankId}_${part}_${type}`
@@ -180,9 +137,14 @@ Page({
       return
     }
 
+    const bankId = dataManager.getCurrentBankId()
     const allWords = dataManager.getUnknownWords()
     const progress = dataManager.getProgress()
     const now = Date.now()
+    console.log('[review debug] loadWords — bankId:', bankId,
+      'allWords:', (allWords || []).length,
+      'progressKeys:', Object.keys(progress).length,
+      'expectedStage:', expectedStage)
 
     // 按个体 nextReviewAt 加载：stage>=3 时只纳入 review time 已到的词，
     // 避免把不同天学的词混在同一批复习里（每词独立计算复习时间）
@@ -194,6 +156,8 @@ Page({
       if (!skipTimeCheck && !stage2Only && wp.nextReviewAt > 0 && wp.nextReviewAt > now) return false
       return true
     })
+    console.log('[review debug] 过滤后 words:', words.length,
+      '(stage2Only:', stage2Only, 'skipTimeCheck:', !!skipTimeCheck, ')')
 
     // 从主包音节表补充 syllables 字段
     this._enrichWords(words)
@@ -225,6 +189,20 @@ Page({
     }
 
     if (words.length === 0) {
+      console.error('[review debug] 无到期单词！')
+      console.log('[review debug] 所有词 stage 分布:',
+        (allWords || []).reduce((acc, w) => {
+          const wp = progress[w.id]
+          const s = wp ? wp.stage : 'noProgress'
+          acc['stage' + s] = (acc['stage' + s] || 0) + 1
+          return acc
+        }, {}))
+      console.log('[review debug] 所有词 part 分布:',
+        (allWords || []).reduce((acc, w) => {
+          acc['part' + w.part] = (acc['part' + w.part] || 0) + 1
+          return acc
+        }, {}))
+      dataManager.debugStorageState()
       wx.showToast({ title: '无到期单词', icon: 'none' })
       // 清除旧进度
       try { wx.removeStorageSync(this._saveKey) } catch (e) {}
@@ -250,22 +228,16 @@ Page({
       this.setData({ showWaiting: false, words, totalCount: this._initialTotal, currentWord: words[0], wordIndex: 0, reviewedCount: 0, progressPercent: 0 })
     }
     this._playCurrentWord()
+    this._updateCurrentExample()
   },
 
-  /** 从主包音节表补充 syllables 字段 */
+  /** 用规则算法补充 syllables 字段 */
   _enrichWords(words) {
-    let added = 0
     for (const pw of words) {
       if (!pw.syllables) {
-        if (syllables[pw.word]) {
-          pw.syllables = syllables[pw.word]
-          added++
-        } else {
-          pw.syllables = guessSyllables(pw.word)
-        }
+        pw.syllables = guessSyllables(pw.word)
       }
     }
-    if (added) console.log('[review] 补充音节:', added, '个')
   },
 
   async _initConfusableIndex() {
@@ -284,6 +256,23 @@ Page({
         this._refreshCurrentConfusables()
       }
     } catch(e) {}
+  },
+
+  /** 更新当前单词例句 — 统一按词查询云函数 */
+  _updateCurrentExample() {
+    const cw = this.data.currentWord
+    if (!cw || !cw.word) {
+      this.setData({ exampleEn: '', exampleZh: '' })
+      return
+    }
+    // 先清空（避免显示上一个单词的例句）
+    this.setData({ exampleEn: '', exampleZh: '' })
+    // 异步按需查询（不阻塞 UI）
+    exampleLookup.fetchExample(cw.word).then(({ en, zh }) => {
+      if (this.data.currentWord && this.data.currentWord.word === cw.word) {
+        this.setData({ exampleEn: en, exampleZh: zh })
+      }
+    }).catch(() => {})
   },
 
   _buildPrefixIndex(words) {
@@ -311,7 +300,8 @@ Page({
 
     // 当前词音节 & 释义词集合
     const cw = this.data.currentWord
-    const mySyl = (cw && cw.syllables ? cw.syllables : guessSyllables(word)).split('-').filter(Boolean)
+    const sylStr = cw && cw.syllables ? cw.syllables : (guessSyllables(word) || '')
+    const mySyl = String(sylStr).split('-').filter(Boolean)
     const myMeaningRaw = (cw && cw.meaning ? cw.meaning : '').toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean)
 
     for (const item of candidates) {
@@ -338,7 +328,8 @@ Page({
       if (w[w.length - 1] === iw[iw.length - 1]) score += 0.5
 
       // 4) 音节相似
-      const itemSyl = (item.syllables || guessSyllables(item.word)).split('-').filter(Boolean)
+      const itemSylStr = item.syllables || (guessSyllables(item.word) || '')
+      const itemSyl = String(itemSylStr).split('-').filter(Boolean)
       if (mySyl.length > 1 && itemSyl.length > 1 && jaccard(mySyl, itemSyl) >= 0.3) score += 1
 
       // 5) 释义相似
@@ -417,7 +408,7 @@ Page({
 
   onPlaySound() {
     const w = this.data.currentWord
-    if (w) ttsService.playWord(w.word)
+    if (w) ttsService.playWord(w.word, { throttle: true, showError: true })
   },
 
   onReveal() { this.setData({ revealed: true }) },
@@ -458,6 +449,7 @@ Page({
         // firstStudyAt 缺省时从当前时间算起，避免 nextReviewAt=0 导致立即到期
         wp.nextReviewAt = dataManager.calcNextReview(newStage, wp.firstStudyAt || Date.now())
         if (!wp.firstStudyAt) wp.firstStudyAt = Date.now()
+        wp.lastReviewedAt = Date.now()  // 极速自测：记录当日复习时间
         dataManager.saveProgress(progress)
       }
     }
@@ -471,9 +463,14 @@ Page({
     const initialTotal = this._initialTotal || words.length
 
     if (nextIdx >= words.length) {
+      // 获取打卡信息
+      const streakInfo = dataManager.getStreakInfo()
+      const todayWords = Math.max(streakInfo.todayWords, initialTotal)
       this.setData({
         showDone: true, reviewedCount: initialTotal, totalCount: initialTotal, progressPercent: 100,
-        nextHint: '复习完成！七遍过后，永不相忘'
+        streakDays: streakInfo.streakDays,
+        todayWords: todayWords,
+        nextHint: ''
       })
       try { wx.removeStorageSync(this._saveKey) } catch (e) {}
       return
@@ -489,6 +486,7 @@ Page({
     this._refreshCurrentConfusables()
     this._playCurrentWord()
     this._saveProgress(newRC)
+    this._updateCurrentExample()
   },
 
   /** 回退到上一个单词 */
@@ -503,14 +501,39 @@ Page({
     })
     this._refreshCurrentConfusables()
     this._playCurrentWord()
+    this._updateCurrentExample()
   },
 
   onBackHome() { wx.navigateBack() },
+
+  /** 跳转极速自测 */
+  onQuickTest() {
+    wx.navigateTo({ url: '/pages/quicktest/quicktest' })
+  },
 
   onShareAppMessage() {
     return {
       title: `七遍词 · ${this.data.reviewTitle}`,
       path: `/pages/review/review?type=${this.data.reviewType}&part=${this.data.part}`
     }
+  },
+
+  onSharePoster() {
+    const bankId = dataManager.getCurrentBankId() || ''
+    const plan = dataManager.getStudyPlan(bankId)
+    this.setData({
+      posterData: {
+        bankId: bankId,
+        bankName: (plan && plan.bankName) || '',
+        wordsCount: this.data.reviewedCount,
+        dayDone: plan ? plan.currentPart : this.data.part,
+        dayTotal: plan ? plan.partCount : 10,
+        percent: plan ? Math.round((plan.currentPart / plan.partCount) * 100) : 0
+      }
+    }, () => {
+      const pd = this.data.posterData
+      const q = Object.entries(pd).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
+      wx.navigateTo({ url: `/pages/poster/poster?${q}` })
+    })
   }
 })

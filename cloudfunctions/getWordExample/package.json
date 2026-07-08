@@ -1,0 +1,9 @@
+{
+  "name": "getWordExample",
+  "version": "1.0.0",
+  "description": "按单词文本查询公共例句，按需返回单个单词例句",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

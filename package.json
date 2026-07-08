@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@cloudbase/node-sdk": "^3.18.3",
+    "csv-parse": "^7.0.0",
+    "ecdict": "^0.0.4"
+  }
+}

@@ -1,0 +1,324 @@
+const dataManager = require('../../services/dataManager')
+const tts = require('../../services/ttsService')
+
+/** 从完整释义中剥离词性、切分首要/次要意思 */
+function parseMeaning(raw) {
+  if (!raw) return { primary: '', rest: '', hasMore: false, pos: '' }
+  let s = raw.trim()
+  let pos = ''
+  const posMatch = s.match(/^([a-z]+\.)\s*/i)
+  if (posMatch) {
+    pos = posMatch[1]
+    s = s.substring(posMatch[0].length)
+  }
+  let cut = -1
+  const i1 = s.indexOf('；')
+  const i2 = s.indexOf('; ')
+  if (i1 >= 0 && i2 >= 0) cut = Math.min(i1, i2)
+  else if (i1 >= 0) cut = i1
+  else if (i2 >= 0) cut = i2
+  if (cut > 0 && cut < s.length - 1) {
+    const sepLen = s.charAt(cut) === '；' ? 1 : 2
+    return { primary: s.substring(0, cut), rest: s.substring(cut + sepLen), hasMore: true, pos }
+  }
+  return { primary: s, rest: '', hasMore: false, pos }
+}
+
+Page({
+  data: {
+    bankName: '',
+    partCount: 10,
+    wlPart: 1,
+    showWord: true,
+    showMeaning: true,
+    wlFilter: 'all',    // 'all' | 'marked'
+    markedCount: 0,
+    words: [],          // [{idx, word, ...}]
+    isMastered: false,   // 是否"已掌握"模式
+
+    // 速刷模式
+    quickMode: false,
+    quickWords: [],
+    quickIdx: 0,
+    quickRevealed: false,
+    quickTitle: '',
+
+  },
+
+  _allWords: [],        // 全量未知词（含 part 字段）或已掌握词
+  _bankId: '',
+  _mode: 'unlearned',   // 'unlearned' | 'mastered'
+
+  onLoad(options) {
+    const bankId = options.bankId || dataManager.getCurrentBankId()
+    this._bankId = bankId
+    this._mode = options.mode || 'unlearned'
+    dataManager.setCurrentBankId(bankId)
+
+    if (this._mode === 'mastered') {
+      this._initMastered(bankId)
+    } else {
+      this._initUnlearned(bankId)
+    }
+  },
+
+  /** 未学词模式 */
+  _initUnlearned(bankId) {
+    const plan = dataManager.getStudyPlan(bankId)
+    const rawWords = dataManager.getUnknownWords(bankId)
+    this._allWords = rawWords || []
+
+    this.setData({
+      bankName: (plan && plan.bankName) || '',
+      partCount: (plan && plan.partCount) || 10,
+      isMastered: false
+    })
+    this._loadPart(1)
+  },
+
+  /** 已掌握模式 */
+  async _initMastered(bankId) {
+    const wordBanks = require('../../services/wordBanks')
+    wx.showLoading({ title: '加载中...' })
+    try {
+      let bank = await dataManager.getBank(bankId)
+      if (!bank || !bank.words) {
+        bank = await wordBanks.getBank(bankId)
+      }
+      if (!bank || !bank.words) {
+        wx.showToast({ title: '词库数据未加载', icon: 'none' })
+        return
+      }
+      const progress = dataManager.getProgress(bankId)
+      const plan = dataManager.getStudyPlan(bankId)
+      const masteredWords = bank.words.filter(w => {
+        const wp = progress[w.id]
+        return wp && wp.stage >= 7
+      })
+
+      this._allWords = masteredWords
+
+      const words = masteredWords.map((w, i) => {
+        const parsed = parseMeaning(w.meaning || '')
+        return {
+          idx: i + 1,
+          word: w.word || '',
+          phonetic: w.phonetic || '',
+          primary: parsed.primary,
+          rest: parsed.rest,
+          hasMore: parsed.hasMore,
+          pos: parsed.pos,
+          open: false,
+          marked: false,
+          id: w.id,
+          letter: ((w.word || '')[0] || '').toUpperCase()
+        }
+      })
+
+      this.setData({
+        bankName: ((plan && plan.bankName) || bank.name) + ' · 已掌握',
+        partCount: 0, wlPart: 0, isMastered: true, words
+      })
+    } catch (e) {
+      console.error(e)
+      wx.showToast({ title: '加载失败', icon: 'none' })
+    } finally {
+      wx.hideLoading()
+    }
+  },
+
+
+
+  /** 切换份号 */
+  onPartTap(e) {
+    const part = parseInt(e.currentTarget.dataset.part || '1')
+    if (part === this.data.wlPart) return
+    this._loadPart(part)
+  },
+
+  /** 加载某一份的单词 */
+  _loadPart(part) {
+    const progress = dataManager.getProgress()
+    const partWords = this._allWords.filter(w => w.part === part)
+    let words = partWords.map((w, i) => {
+      const parsed = parseMeaning(w.meaning || '')
+      const idx = i + 1
+      const marked = !!(progress[w.id] && progress[w.id].marked)
+      return {
+        idx,
+        word: w.word || '',
+        phonetic: w.phonetic || '',
+        primary: parsed.primary,
+        rest: parsed.rest,
+        hasMore: parsed.hasMore,
+        pos: parsed.pos,
+        open: false,
+        marked,
+        id: w.id,
+        letter: ((w.word || '')[0] || '').toUpperCase()
+      }
+    })
+    // 标记的词排前面
+    const markedWords = words.filter(w => w.marked)
+    const normalWords = words.filter(w => !w.marked)
+    const filter = this.data.wlFilter
+    if (filter === 'marked') {
+      words = markedWords
+    } else {
+      words = markedWords.concat(normalWords)
+    }
+
+    this.setData({ wlPart: part, words, markedCount: markedWords.length })
+  },
+
+  /** 点击释义行：展开/收起 */
+  onExpand(e) {
+    const idx = parseInt(e.currentTarget.dataset.idx || '0')
+    if (!idx) return
+    const words = this.data.words
+    const item = words[idx - 1]
+    if (!item || !item.hasMore) return
+    const newOpen = !item.open
+    // 用路径 setData 只更新单行，避免全列表重渲染
+    this.setData({ ['words[' + (idx - 1) + '].open']: newOpen })
+  },
+
+  /** 切换单词列 */
+  onToggleWord() {
+    this.setData({ showWord: !this.data.showWord })
+  },
+
+  /** 切换释义列 */
+  onToggleMeaning() {
+    this.setData({ showMeaning: !this.data.showMeaning })
+  },
+
+  /** 切换筛选：全部 / 标记 */
+  onFilter(e) {
+    const filter = e.currentTarget.dataset.filter || 'all'
+    if (filter === this.data.wlFilter) return
+    this.setData({ wlFilter: filter })
+    this._loadPart(this.data.wlPart)
+  },
+
+  /** 点击单词朗读 */
+  onWordTap(e) {
+    let word = e.currentTarget.dataset.word
+    if (!word) return
+    word = word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
+    if (!word) return
+    tts.playWord(word, { throttle: true, showError: true })
+  },
+
+  onBack() {
+    wx.navigateBack()
+  },
+
+  // ===== 速刷模式 =====
+
+  /** 点击速刷按钮 */
+  onQuickStart() {
+    wx.showActionSheet({
+      itemList: ['标记单词', '当前份全部单词'],
+      success: res => {
+        const filter = res.tapIndex === 0 ? 'marked' : 'all'
+        this._startQuick(filter)
+      }
+    })
+  },
+
+  _startQuick(filter) {
+    let list
+    const progress = dataManager.getProgress()
+    const part = this.data.wlPart
+
+    if (this._mode === 'mastered') {
+      // 已掌握模式：用全部已掌握词
+      list = this._allWords.map((w, i) => {
+        const parsed = parseMeaning(w.meaning || '')
+        return {
+          idx: i + 1,
+          id: w.id,
+          word: w.word || '',
+          phonetic: w.phonetic || '',
+          meaning: w.meaning || '',
+          primary: parsed.primary,
+          rest: parsed.rest,
+          pos: parsed.pos,
+          marked: false
+        }
+      })
+    } else {
+      const rawWords = this._allWords.filter(w => w.part === part)
+      list = rawWords.map((w, i) => {
+        const parsed = parseMeaning(w.meaning || '')
+        return {
+          idx: i + 1,
+          id: w.id,
+          word: w.word || '',
+          phonetic: w.phonetic || '',
+          meaning: w.meaning || '',
+          primary: parsed.primary,
+          rest: parsed.rest,
+          pos: parsed.pos,
+          marked: !!(progress[w.id] && progress[w.id].marked)
+        }
+      })
+    }
+
+    if (filter === 'marked') {
+      list = list.filter(w => w.marked)
+    }
+
+    if (list.length === 0) {
+      wx.showToast({ title: filter === 'marked' ? '没有标记单词' : '没有单词', icon: 'none' })
+      return
+    }
+
+    this.setData({
+      quickMode: true,
+      quickWords: list,
+      quickIdx: 0,
+      quickRevealed: true,
+      quickTitle: (filter === 'marked' ? '标记' : '全部') + ' · 速刷 ' + list.length + ' 词'
+    })
+    this._playQuickWord()
+  },
+
+  onExitQuick() { this.setData({ quickMode: false }) },
+
+  onQuickNext() {
+    const { quickIdx, quickWords } = this.data
+    const next = quickIdx + 1
+    if (next >= quickWords.length) {
+      wx.showToast({ title: '已完成速刷', icon: 'none' })
+      return
+    }
+    this.setData({ quickIdx: next, quickRevealed: false })
+    this._playQuickWord()
+  },
+
+  onQuickPrev() {
+    const { quickIdx } = this.data
+    if (quickIdx <= 0) return
+    this.setData({ quickIdx: quickIdx - 1, quickRevealed: false })
+    this._playQuickWord()
+  },
+
+  _playQuickWord() {
+    const w = this.data.quickWords[this.data.quickIdx]
+    if (w && w.word) {
+      const word = w.word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
+      if (word) {
+        setTimeout(() => tts.playWord(word), 100)
+      }
+    }
+  },
+
+  onShareAppMessage() {
+    return {
+      title: '七遍词 · 词表',
+      path: `/pages/wordlist/wordlist?bankId=${this.data.bankId || ''}`
+    }
+  }
+})

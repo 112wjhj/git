@@ -2,6 +2,7 @@ const dataManager = require('../../../services/dataManager')
 const ttsService = require('../../../services/ttsService')
 const wordBanks = require('../../../services/wordBanks')
 const sylMap = require('../../services/syllables')
+const exampleLookup = require('../../../utils/exampleLookup')
 
 /**
  * 流式学习：5分钟背 + 2分钟微复习循环，单词不重复
@@ -94,12 +95,19 @@ Page({
     wordIndex: 0,
     localTotal: 0,
     globalProgress: 0,
+    showMeaning: false,
     showFinish: false,
     finishTitle: '',
     finishDesc: '',
+    exampleLoading: true,  // 例句是否正在加载
     upcomingReviews: [],
     markedHint: '',    // 标记词提示
-    confusables: []    // 当前单词易混词
+    confusables: [],    // 当前单词易混词
+    exampleEn: '',      // 当前单词例句（英文）
+    exampleZh: '',      // 当前单词例句（中文）
+    exampleLoading: true,
+    azIndex: [],
+    activeLetter: '',
   },
 
   _allWords: [],
@@ -120,11 +128,19 @@ Page({
   SAVE_KEY: '',
 
   onLoad(options) {
+    console.log('===== [study debug] onLoad 开始 =====')
+    console.log('[study debug] options:', JSON.stringify(options))
     const part = parseInt(options.part || '1')
     const bankId = dataManager.getCurrentBankId() || ''
+    console.log('[study debug] part:', part, 'bankId:', bankId || '(空)')
+    if (!bankId) {
+      dataManager.debugStorageState()
+      console.error('[study debug] bankId 为空！页面将无法加载数据')
+    }
     this.SAVE_KEY = `qb_study_save_${bankId}_${part}`
     this.setData({ part })
     this.loadWords(part)
+    console.log('[study debug] _examples 状态:', !!this._examples)
     this._initConfusableIndex()
   },
 
@@ -132,11 +148,27 @@ Page({
   onUnload() { this.saveProgress(); this._commitStudiedWords(); this.stopAllTimers() },
 
   loadWords(part) {
+    const bankId = dataManager.getCurrentBankId()
     const words = dataManager.getUnknownWords()
     const progress = dataManager.getProgress()
+    console.log('[study debug] loadWords — bankId:', bankId,
+      'unknownWords:', (words || []).length,
+      'progressKeys:', Object.keys(progress).length)
+
     // _allWords 保留全量（含已学词），保证 restoreProgress 索引一致
     const partWords = (words || []).filter(w => w.part === part)
+    console.log('[study debug] part:', part, 'partWords:', partWords.length)
+
+    // 增强诊断：如果 partWords 为空，输出更多信息
     if (!partWords || partWords.length === 0) {
+      console.error('[study debug] partWords 为空！')
+      console.log('[study debug] 所有 word.part 分布:',
+        (words || []).reduce((acc, w) => {
+          acc['part' + w.part] = (acc['part' + w.part] || 0) + 1
+          return acc
+        }, {}))
+      console.log('[study debug] 请求的 part:', part)
+      dataManager.debugStorageState()
       wx.showToast({ title: '该份没有单词', icon: 'none' })
       setTimeout(() => wx.navigateBack(), 1500)
       return
@@ -157,6 +189,8 @@ Page({
     console.log('[study] 音节覆盖率:', sylCnt + '/' + partWords.length)
     if (partWords[1]) console.log('[study] 示例:', partWords[1].word, '→', partWords[1].syllables || '(无)')
     this._allWords = partWords  // 全量列表，索引稳定
+    // 构建 A-Z 首字母索引
+    this._buildAZIndex()
     // 补充标记状态
     const prog = dataManager.getProgress()
     for (const w of this._allWords) {
@@ -178,6 +212,24 @@ Page({
     this.enterStudy()
   },
 
+  /** 更新当前单词例句 — 统一按词查询云函数 */
+  _updateCurrentExample() {
+    const cw = this.data.currentWord
+    if (!cw || !cw.word) {
+      this.setData({ exampleEn: '', exampleZh: '' })
+      return
+    }
+    // 先清空（避免显示上一个单词的例句）
+    this.setData({ exampleEn: '', exampleZh: '' })
+    // 异步按需查询（不阻塞 UI）
+    exampleLookup.fetchExample(cw.word).then(({ en, zh }) => {
+      // 确保仍然是同一个单词（防止快速翻页时例句错位）
+      if (this.data.currentWord && this.data.currentWord.word === cw.word) {
+        this.setData({ exampleEn: en, exampleZh: zh })
+      }
+    }).catch(() => {})
+  },
+
   /** 从本地音节表补充 syllables */
   _enrichWords(partWords) {
     for (const pw of partWords) {
@@ -189,7 +241,8 @@ Page({
         }
       }
     }
-  },
+  
+},
 
   /** 异步加载完整词库索引，用于易混词检测 */
   async _initConfusableIndex() {
@@ -207,7 +260,7 @@ Page({
         this._buildPrefixIndex(bank.words)
         this._refreshCurrentConfusables()
       }
-    } catch(e) {}
+    } catch (e) {}
   },
 
   _buildPrefixIndex(words) {
@@ -284,6 +337,68 @@ Page({
     this.setData({ confusables: cf })
   },
 
+  /** 构建 A-Z 首字母索引 */
+  _buildAZIndex: function () {
+    var words = this._allWords || []
+    if (!words || words.length === 0) return
+    var index = []
+    var seen = {}
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i]
+      var word = (w.word || '').toLowerCase()
+      if (!word) continue
+      var letter = word.charAt(0)
+      if (letter >= 'a' && letter <= 'z' && !seen[letter]) {
+        seen[letter] = true
+        index.push(letter.toUpperCase())
+      }
+    }
+    this.setData({ azIndex: index })
+  },
+
+  /** A-Z 索引点击 */
+  onAZTap: function (e) {
+    var letter = e.currentTarget.dataset.letter
+    if (!letter) return
+    this.setData({ activeLetter: letter })
+    var targetIndex = -1
+    for (var i = 0; i < this._allWords.length; i++) {
+      var w = this._allWords[i]
+      var word = (w.word || '').toLowerCase()
+      if (word.charAt(0) === letter.toLowerCase()) {
+        targetIndex = i
+        break
+      }
+    }
+    if (targetIndex >= 0) {
+      this._jumpToAZWord(targetIndex)
+    }
+  },
+
+  /** 跳转到 A-Z 索引指定的单词 */
+  _jumpToAZWord: function (targetIndex) {
+    if (targetIndex < 0 || targetIndex >= this._allWords.length) return
+    // 更新 _cursor 和 _localIdx
+    this._cursor = targetIndex
+    this._localIdx = 0
+    this._displayWords = this._allWords.slice(targetIndex)
+    var w = this._allWords[targetIndex]
+
+    var gi = Math.max(1, Math.ceil((this._cursor + 1) / Math.ceil(this._allWords.length / 5)))
+    this.setData({
+      phaseLabel: this._phase === 'review' ? '微复习' : '学习',
+      stageTitle: '第 ' + gi + ' 组 · ' + (this._phase === 'review' ? '2分钟复习' : '5分钟学习'),
+      currentWord: w,
+      wordIndex: 0,
+      localTotal: this._displayWords.length,
+      showMeaning: false,
+      globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
+    })
+    this._updateCurrentExample()
+    this._refreshCurrentConfusables()
+    this._playCurrentWord()
+  },
+
   /** 保存学习进度到 storage */
   saveProgress() {
     if (this._phase === 'done' || this.data.showFinish) return
@@ -347,11 +462,12 @@ Page({
         countdownText: formatTime(saved.phaseRemaining || 0),
         totalTimeText: formatTime(saved.totalRemaining || 0),
         currentWord: displayWords[localIdx],
+        showMeaning: false,
         wordIndex: localIdx,
         localTotal: displayWords.length,
         globalProgress: Math.round((cursor / Math.max(1, this._allWords.length)) * 100)
       })
-
+      this._updateCurrentExample()
       this._refreshCurrentConfusables()
       this._playCurrentWord()
 
@@ -385,8 +501,10 @@ Page({
       currentWord: this._displayWords[0] || null,
       wordIndex: 0,
       localTotal: this._displayWords.length,
+      showMeaning: false,
       globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
     })
+    this._updateCurrentExample()
     this._refreshCurrentConfusables()
     this._playCurrentWord()
     if (this._displayWords.length > 0) {
@@ -417,8 +535,10 @@ Page({
       currentWord: groupWords[0] || null,
       wordIndex: 0,
       localTotal: groupWords.length,
+      showMeaning: false,
       globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
     })
+    this._updateCurrentExample()
     this._refreshCurrentConfusables()
     this._playCurrentWord()
     if (groupWords.length > 0) {
@@ -547,7 +667,7 @@ Page({
 
   onPlaySound() {
     const w = this.data.currentWord
-    if (w && w.word) ttsService.playWord(w.word)
+    if (w && w.word) ttsService.playWord(w.word, { throttle: true, showError: true })
   },
 
   onRemember() {
@@ -563,8 +683,10 @@ Page({
       this.setData({
         wordIndex: nextLocal,
         currentWord: this._displayWords[nextLocal],
+        showMeaning: false,
         globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
       })
+      this._updateCurrentExample()
       this._refreshCurrentConfusables()
       this._playCurrentWord()
       return
@@ -616,8 +738,10 @@ Page({
     this.setData({
       wordIndex: this._localIdx,
       currentWord: w,
+      showMeaning: false,
       globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
     })
+    this._updateCurrentExample()
     this._refreshCurrentConfusables()
     this._playCurrentWord()
   },
@@ -697,9 +821,35 @@ Page({
       finishTitle: `学完 ${done} 个单词`,
       finishDesc: desc,
       upcomingReviews,
-      markedHint
+      markedHint,
+      posterData: {
+        bankId: plan.bankId || '',
+        bankName: plan.bankName || '',
+        wordsCount: done,
+        dayDone: plan.currentPart,
+        dayTotal: plan.partCount,
+        percent: Math.round((plan.currentPart / plan.partCount) * 100)
+      }
     })
   },
 
-  onBackHome() { wx.navigateBack() }
+  onShowMeaning: function () {
+    this.setData({ showMeaning: true })
+  },
+
+  onBackHome() { wx.navigateBack() },
+
+  onShareAppMessage() {
+    return {
+      title: `七遍词 · 第${this.data.part}份学习`,
+      path: `/subpkg_bank1/pages/study/study?part=${this.data.part}`
+    }
+  },
+
+  onSharePoster() {
+    const pd = this.data.posterData
+    if (!pd) return
+    const q = Object.entries(pd).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
+    wx.navigateTo({ url: `/pages/poster/poster?${q}` })
+  }
 })

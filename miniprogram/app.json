@@ -1,39 +1,79 @@
 {
   "pages": [
-    "pages/home/home",
-    "pages/exam/exam",
-    "pages/study/study",
+    "pages/index/index",
+    "pages/banks/banks",
+    "pages/profile/profile",
     "pages/review/review",
-    "pages/stats/stats"
+    "pages/wordlist/wordlist",
+    "pages/debug/debug",
+    "pages/poster/poster",
+    "pages/quicktest/quicktest"
   ],
-  "window": {
-    "backgroundColor": "#F5F7FA",
-    "backgroundTextStyle": "dark",
-    "navigationBarBackgroundColor": "#FFFFFF",
-    "navigationBarTitleText": "七遍词",
-    "navigationBarTextStyle": "black"
-  },
+  "subpackages": [
+    {
+      "root": "subpkg_bank1",
+      "name": "bank1",
+      "pages": [
+        "pages/exam/exam",
+        "pages/study/study"
+      ]
+    },
+    {
+      "root": "subpkg_bank2",
+      "name": "bank2",
+      "pages": [
+        "pages/exam/exam",
+        "pages/study/study"
+      ]
+    },
+    {
+      "root": "subpkg_bank3",
+      "name": "bank3",
+      "pages": [
+        "pages/exam/exam",
+        "pages/study/study"
+      ]
+    },
+    {
+      "root": "subpkg_bank4",
+      "name": "bank4",
+      "pages": [
+        "pages/exam/exam",
+        "pages/study/study"
+      ]
+    }
+  ],
+  "preloadRule": {},
+  "lazyCodeLoading": "requiredComponents",
+  "resizable": true,
   "tabBar": {
-    "color": "#86868B",
-    "selectedColor": "#4A90D9",
+    "custom": true,
+    "color": "#9CA3AF",
+    "selectedColor": "#6366F1",
     "backgroundColor": "#FFFFFF",
-    "borderStyle": "black",
+    "borderStyle": "white",
     "list": [
       {
-        "pagePath": "pages/home/home",
-        "text": "首页",
-        "iconPath": "images/icons/home.png",
-        "selectedIconPath": "images/icons/home-active.png"
+        "pagePath": "pages/index/index",
+        "text": "首页"
       },
       {
-        "pagePath": "pages/stats/stats",
-        "text": "统计",
-        "iconPath": "images/icons/stat.png",
-        "selectedIconPath": "images/icons/stat-active.png"
+        "pagePath": "pages/banks/banks",
+        "text": "词库广场"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "成长足迹"
       }
     ]
   },
-  "sitemapLocation": "sitemap.json",
-  "style": "v2",
-  "lazyCodeLoading": "requiredComponents"
+  "window": {
+    "backgroundColor": "#F2F3F5",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "七遍词",
+    "navigationBarTextStyle": "black",
+    "pageOrientation": "auto"
+  },
+  "sitemapLocation": "sitemap.json"
 }

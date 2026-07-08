@@ -1,0 +1,736 @@
+/* =============================================
+   七遍词 · 首页
+   ============================================= */
+
+.page {
+  min-height: 100vh;
+  background: #F5F5F7;
+}
+
+/* =============================================
+   Header
+   ============================================= */
+.header {
+  padding: 80rpx 40rpx 40rpx;
+  text-align: center;
+}
+
+.h-brand {
+  display: flex;
+  justify-content: center;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.h-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #C7D2FE;
+}
+
+.h-dot:nth-child(4) {
+  background: #6366F1;
+  width: 12rpx;
+  height: 12rpx;
+}
+
+.h-title {
+  display: block;
+  font-size: 60rpx;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 6rpx;
+}
+
+.h-sub {
+  display: block;
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-top: 12rpx;
+  font-weight: 400;
+}
+
+/* =============================================
+   使用说明入口
+   ============================================= */
+.manual-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 14rpx 0 6rpx;
+  margin: 0 32rpx 16rpx;
+  background: #EEF2FF;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #6366F1;
+}
+.manual-entry:active {
+  background: #E0E7FF;
+}
+.manual-entry-icon {
+  font-size: 30rpx;
+}
+.manual-entry-label {
+  font-size: 28rpx;
+}
+
+/* =============================================
+   Section
+   ============================================= */
+.sec {
+  padding: 0 32rpx;
+  margin-bottom: 44rpx;
+}
+
+.sec-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #374151;
+  padding: 8rpx 0 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.sec-sub {
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #9CA3AF;
+}
+
+.sec-badge {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #6B7280;
+  background: #E5E7EB;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.sec-badge.warn {
+  color: #EF4444;
+  background: #FEE2E2;
+}
+
+/* =============================================
+   空状态引导
+   ============================================= */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 60rpx 80rpx;
+  text-align: center;
+}
+
+.empty-icon-wrap {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: #EEF2FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+}
+
+.empty-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #9CA3AF;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+  max-width: 480rpx;
+}
+
+.empty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22rpx 56rpx;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  letter-spacing: 2rpx;
+}
+
+.empty-btn:active {
+  transform: scale(0.96);
+}
+
+/* =============================================
+   多词库横滑
+   ============================================= */
+.chip-track {
+  width: 100%;
+  padding-bottom: 8rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  width: 160rpx;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.04);
+  border: 2rpx solid transparent;
+  transition: border 0.2s;
+}
+
+.chip.active {
+  border-color: #6366F1;
+  box-shadow: 0 2rpx 14rpx rgba(99, 102, 241, 0.12);
+}
+
+.chip-icon-wrap {
+  position: relative;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.chip-badge {
+  position: absolute;
+  top: -10rpx;
+  right: -14rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  text-align: center;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #fff;
+  background: #EF4444;
+  border-radius: 15rpx;
+  padding: 0 8rpx;
+}
+
+.chip-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.chip-bar {
+  width: 100%;
+  height: 6rpx;
+  background: #F3F4F6;
+  border-radius: 3rpx;
+}
+
+.chip-fill {
+  height: 100%;
+  border-radius: 3rpx;
+  transition: width 0.4s;
+}
+
+.chip-pct {
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+/* =============================================
+   统计卡片
+   ============================================= */
+.stat-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 14rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 20rpx;
+}
+
+.stat-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+}
+
+.stat-left {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.stat-pct {
+  font-size: 64rpx;
+  font-weight: 800;
+  color: #6366F1;
+  line-height: 1;
+}
+
+.stat-pct-unit {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #9CA3AF;
+}
+
+.stat-right {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 8rpx 12rpx;
+  border-radius: 12rpx;
+  transition: background 0.15s;
+}
+
+.stat-item:active {
+  background: #F3F4F6;
+}
+
+.stat-val {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1F2937;
+  line-height: 1.2;
+}
+
+.stat-label {
+  display: block;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 40rpx;
+  background: #F3F4F6;
+}
+
+.stat-bar {
+  height: 10rpx;
+  background: #F3F4F6;
+  border-radius: 5rpx;
+  margin-bottom: 16rpx;
+}
+
+.stat-fill {
+  height: 100%;
+  background: #6366F1;
+  border-radius: 5rpx;
+  transition: width 0.6s ease;
+}
+
+.stat-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.stat-dots {
+  display: flex;
+  gap: 8rpx;
+}
+
+.sd {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #E5E7EB;
+}
+
+.sd.on {
+  background: #6366F1;
+}
+
+/* =============================================
+   任务卡片
+   ============================================= */
+.task-card {
+  position: relative;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.04);
+}
+
+.task-card:active {
+  transform: scale(0.985);
+  transition: transform 0.15s;
+}
+
+.task-accent {
+  position: absolute;
+  left: 0;
+  top: 12rpx;
+  bottom: 12rpx;
+  width: 6rpx;
+  border-radius: 3rpx;
+  background: #6366F1;
+}
+
+.task-accent.ok {
+  background: #10B981;
+}
+
+.task-accent.wait {
+  background: #F59E0B;
+}
+
+.task-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 28rpx 28rpx 42rpx;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-main {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 4rpx;
+}
+
+.task-hint {
+  display: block;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.task-go {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #fff;
+  background: #6366F1;
+  padding: 12rpx 32rpx;
+  border-radius: 24rpx;
+  flex-shrink: 0;
+}
+
+.task-go:active {
+  background: #4F46E5;
+}
+
+/* =============================================
+   复习列表
+   ============================================= */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.r-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.04);
+}
+
+.r-item:active {
+  transform: scale(0.985);
+  transition: transform 0.15s;
+}
+
+.r-item.due {
+  background: #FEF2F2;
+  box-shadow: 0 2rpx 10rpx rgba(239, 68, 68, 0.08);
+}
+
+.r-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #D1D5DB;
+  margin-top: 8rpx;
+  flex-shrink: 0;
+}
+
+.r-dot.hot {
+  background: #EF4444;
+}
+
+.r-body {
+  flex: 1;
+}
+
+.r-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.r-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.r-count {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6B7280;
+  background: #F3F4F6;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+}
+
+.r-count.hot {
+  color: #fff;
+  background: #EF4444;
+}
+
+.r-time {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.r-time.hot {
+  color: #EF4444;
+}
+
+/* =============================================
+   全部完成
+   ============================================= */
+.done-banner {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.done-icon {
+  font-size: 64rpx;
+  color: #F59E0B;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.done-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 8rpx;
+}
+
+.done-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #9CA3AF;
+}
+
+/* =============================================
+   底部
+   ============================================= */
+.foot {
+  text-align: center;
+  padding: 32rpx 0 60rpx;
+}
+
+.foot-link {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  padding: 12rpx 32rpx;
+}
+
+/* =============================================
+   飞行模式提示
+   ============================================= */
+.ft-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 24rpx 32rpx;
+  margin: 0 32rpx 32rpx;
+  background: #EEF2FF;
+  border-radius: 16rpx;
+}
+.ft-hint-icon {
+  font-size: 28rpx;
+}
+.ft-hint-text {
+  font-size: 24rpx;
+  color: #6366F1;
+  font-weight: 500;
+}
+
+/* =============================================
+   词表入口（sec-title 内）
+   ============================================= */
+.wl-entry {
+  margin-left: auto;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6366F1;
+  background: #EEF2FF;
+  padding: 6rpx 20rpx;
+  border-radius: 16rpx;
+}
+
+.wl-entry:active {
+  background: #E0E7FF;
+}
+
+/* =============================================
+   功能引导弹窗
+   ============================================= */
+.guide-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+.guide-card {
+  background: #FFF;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  max-width: 640rpx;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.15);
+}
+.guide-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  text-align: center;
+  color: #1F2937;
+  margin-bottom: 12rpx;
+}
+.guide-quote {
+  font-size: 24rpx;
+  color: #6366F1;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 28rpx;
+  padding: 16rpx 20rpx;
+  background: #EEF2FF;
+  border-radius: 12rpx;
+  line-height: 1.6;
+}
+.guide-content {
+  margin-bottom: 24rpx;
+}
+.guide-step {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 14rpx;
+  gap: 14rpx;
+}
+.guide-step-num {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #6366F1;
+  flex-shrink: 0;
+  width: 80rpx;
+  text-align: right;
+  margin-top: 2rpx;
+}
+.guide-step-text {
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.6;
+  flex: 1;
+}
+.guide-tip {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  text-align: center;
+  margin-top: 16rpx;
+  padding: 14rpx;
+  background: #F9FAFB;
+  border-radius: 12rpx;
+}
+.guide-btn {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFF;
+  text-align: center;
+  padding: 22rpx 0;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+.guide-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== 使用说明弹窗 ===== */
+.manual-card {
+  padding-bottom: 28rpx !important;
+}
+
+.manual-block {
+  margin-bottom: 28rpx;
+}
+
+.manual-block-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 14rpx;
+}
+
+.manual-block-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.manual-line {
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.manual-line.sub {
+  color: #6B7280;
+  padding-left: 20rpx;
+  font-size: 24rpx;
+}
+
+.manual-line.emphasize {
+  color: #6366F1;
+  font-weight: 600;
+  margin-top: 6rpx;
+}
