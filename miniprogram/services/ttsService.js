@@ -31,20 +31,41 @@ function _cleanup() {
   }
 }
 
-/** 将云存储 fileID 存入 localStorage */
-function _setStorage(word, fileID) {
+/** 将云存储 fileID + 临时链接存入 localStorage */
+function _setStorage(word, fileID, tempURL) {
   try {
-    wx.setStorageSync(STORAGE_PREFIX + word, fileID)
+    wx.setStorageSync(STORAGE_PREFIX + word, JSON.stringify({ fileID, tempURL, t: Date.now() }))
   } catch (e) { /* 存储满则静默失败 */ }
 }
 
-/** 从 localStorage 读取历史 fileID，超过 2 天视为过期 */
+/** 从 localStorage 读取缓存 */
 function _getStorage(word) {
   try {
-    return wx.getStorageSync(STORAGE_PREFIX + word) || null
+    const raw = wx.getStorageSync(STORAGE_PREFIX + word)
+    if (!raw) return null
+    const data = typeof raw === 'string' && raw.startsWith('{') ? JSON.parse(raw) : { fileID: raw }
+    return data
   } catch (e) {
     return null
   }
+}
+
+/**
+ * 直接播放已有 URL（不调 getTempFileURL，零网络开销）
+ * @returns {Promise<boolean>} 是否播放成功
+ */
+function _playFromURL(word, url, seq) {
+  return new Promise(resolve => {
+    if (!url) { resolve(false); return }
+    audioCtx = wx.createInnerAudioContext()
+    audioCtx.obeyMuteSwitch = false
+    let settled = false
+    const finish = (ok) => { if (!settled) { settled = true; resolve(ok) } }
+    audioCtx.onError(err => { console.warn('[TTS] URL播放失败:', word, err.errCode); finish(false) })
+    audioCtx.src = url
+    audioCtx.play()
+    setTimeout(() => finish(true), 300)
+  })
 }
 
 /**
@@ -86,7 +107,11 @@ function _playFromFileID(word, fileID, seq) {
         audioCtx.play()
 
         // 300ms 宽限期：若未报错则认为播放成功启动
-        setTimeout(() => finish(true), 300)
+        setTimeout(() => {
+          // 缓存临时链接，下次直接播放（零网络开销）
+          _setStorage(word, fileID, url)
+          finish(true)
+        }, 300)
       },
       fail: err => {
         console.warn('[TTS] getTempFileURL 失败:', word, err)
@@ -119,35 +144,30 @@ async function playWord(word, options = {}) {
   const seq = _seq
 
   // ====== L1：localStorage 缓存 ======
-  const storedID = _getStorage(word)
-  if (storedID) {
-    const ok = await _playFromFileID(word, storedID, seq)
+  const storedData = _getStorage(word)
+  if (storedData && storedData.tempURL) {
+    const ok = await _playFromURL(word, storedData.tempURL, seq)
     if (ok) return
-    // fileID 过期/失效，清除旧缓存，继续往下走
     try { wx.removeStorageSync(STORAGE_PREFIX + word) } catch (e) {}
   }
 
-  // ====== L2：云数据库缓存 ======
+  // ====== L1.5：云数据库缓存 → 客户端自己取临时链接 ======
+  if (storedData && storedData.fileID) {
+    const ok = await _playFromFileID(word, storedData.fileID, seq)
+    if (ok) return
+  }
   if (DB) {
     try {
-      const { data: rows } = await DB.collection(COLLECTION)
-        .where({ word })
-        .limit(1)
-        .get()
+      const { data: rows } = await DB.collection(COLLECTION).where({ word }).limit(1).get()
       if (rows && rows.length > 0 && rows[0].cloudFileID) {
-        const fileID = rows[0].cloudFileID
-        _setStorage(word, fileID)           // 同步到 localStorage
-        const ok = await _playFromFileID(word, fileID, seq)
-        if (ok) return
-        // ★ L2 失败：清除脏缓存，退到 L3 重新下载
-        try { wx.removeStorageSync(STORAGE_PREFIX + word) } catch (e) {}
+        const ok = await _playFromFileID(word, rows[0].cloudFileID, seq)
+        if (ok) { _setStorage(word, rows[0].cloudFileID); return }
+        try { await DB.collection(COLLECTION).where({ word }).remove() } catch (e) {}
       }
-    } catch (e) {
-      // 集合不存在或查询失败，静默回退到 L3
-    }
+    } catch (e) {}
   }
 
-  // ====== L3：云函数代理（首次下载 + 写库）======
+  // ====== L2：云函数（有道直链下载 + 后台缓存）======
   // 客户端超时设 15s（默认 3s 不够有道下载 + 云存储上传）
   try {
     const cfRes = await wx.cloud.callFunction({
@@ -158,7 +178,7 @@ async function playWord(word, options = {}) {
 
     if (_seq !== seq) return  // 用户已切到下一个单词
 
-    if (!cfRes.result || cfRes.result.err || !cfRes.result.url) {
+    if (!cfRes.result || cfRes.result.err || (!cfRes.result.url && !cfRes.result.directUrl)) {
       console.warn('[TTS] 云函数返回错误:', word, cfRes.result && cfRes.result.err || '')
       if (options.showError) {
         wx.showToast({ title: '发音加载失败', icon: 'none', duration: 1500 })
@@ -166,23 +186,50 @@ async function playWord(word, options = {}) {
       return
     }
 
-    const { url: playUrl } = cfRes.result
+    const { url: playUrl, directUrl, fileID } = cfRes.result
 
-    // 播放
+    // 播放：三级降级 → 云存储链接 → 客户端重取 → 有道直链兜底
     audioCtx = wx.createInnerAudioContext()
     audioCtx.obeyMuteSwitch = false
-    audioCtx.src = playUrl
-    audioCtx.play()
-    audioCtx.onError(err => {
+
+    let retries = 0
+    audioCtx.onError(async err => {
       console.warn('[TTS] 播放失败:', word, err.errCode)
+      retries++
+      // 第1次降级：客户端重新取临时链接
+      if (retries === 1 && fileID) {
+        console.log('[TTS] 客户端重取临时链接:', word)
+        wx.cloud.getTempFileURL({
+          fileList: [fileID],
+          success: res => {
+            const newUrl = res.fileList[0] && res.fileList[0].tempFileURL
+            if (newUrl && res.fileList[0].status !== 403) {
+              audioCtx.src = newUrl
+              audioCtx.play()
+              return
+            }
+            // 客户端重取也 403 → 继续走 retries=2 降级到有道
+          }
+        })
+        return
+      }
+      // 第2次降级：有道直链（慢但可靠）
+      if (retries === 2 && directUrl) {
+        console.log('[TTS] 降级有道直链:', word)
+        audioCtx.src = directUrl
+        audioCtx.play()
+        return
+      }
       if (options.showError) {
         wx.showToast({ title: '发音播放失败', icon: 'none', duration: 1500 })
       }
     })
 
-    // 后台异步：缓存 fileID 到 localStorage（下次秒开）
-    // 同时查数据库获取 fileID 写入 localStorage，确保第二次播放走 L1
-    _cacheFileIDToLocal(word)
+    audioCtx.src = playUrl || (directUrl || '')
+    audioCtx.play()
+
+    // 后台异步：缓存 fileID + 临时链接到 localStorage
+    if (fileID) _cacheToLocal(word, fileID, playUrl)
 
   } catch (e) {
     console.warn('[TTS] 云函数调用异常:', word, e)
@@ -193,20 +240,11 @@ async function playWord(word, options = {}) {
 }
 
 /**
- * 后台异步：从数据库获取 fileID 存入 localStorage
- * 首次用户调用云函数后，数据库已有记录，异步同步到本地
+ * 后台异步：缓存 fileID + 临时链接到 localStorage
  */
-async function _cacheFileIDToLocal(word) {
-  if (!DB) return
-  try {
-    const { data: rows } = await DB.collection(COLLECTION)
-      .where({ word })
-      .limit(1)
-      .get()
-    if (rows && rows.length > 0 && rows[0].cloudFileID) {
-      _setStorage(word, rows[0].cloudFileID)
-    }
-  } catch (e) { /* 静默 */ }
+async function _cacheToLocal(word, fileID, tempURL) {
+  if (!fileID) return
+  _setStorage(word, fileID, tempURL)
 }
 
 /**

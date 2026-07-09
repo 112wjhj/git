@@ -72,12 +72,18 @@ exports.main = async (event) => {
       }
     }
 
-    // ====== 5. 获取临时链接并返回 ======
+    // ====== 5. 返回 fileID + 有道直链双重保险 ======
     const urlRes = await cloud.getTempFileURL({
       fileList: [uploadRes.fileID]
     })
     const playUrl = urlRes.fileList[0] && urlRes.fileList[0].tempFileURL
-    return playUrl ? { url: playUrl, word, cached: false } : { err: '获取链接失败', word }
+    return {
+      url: playUrl || '',
+      directUrl: youdaoUrl,          // 有道直链兜底（慢但可靠）
+      fileID: uploadRes.fileID,      // 客户端重取临时链接
+      word,
+      cached: false
+    }
 
   } catch (e) {
     return { err: e.message, word }
