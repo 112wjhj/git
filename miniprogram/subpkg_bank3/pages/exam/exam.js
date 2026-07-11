@@ -27,7 +27,9 @@ Page({
     letterIndex: [],
     activePickerLetter: '',
     letterPickerActive: false,
-    scrollToWordlistTop: 0
+    scrollToWordlistTop: 0,
+    // 自动保存定时器
+    _autoSaveTimer: null
   },
 
   _unknownWords: null,
@@ -41,10 +43,21 @@ Page({
     this._unknownWords = []
     this._history = []
     this.loadWords(bankId)
+    // 启动自动保存定时器（每5秒存一次，防止onHide不可靠）
+    this._autoSaveTimer = setInterval(() => {
+      this.saveProgress()
+    }, 5000)
   },
 
   onHide() { this.saveProgress() },
-  onUnload() { this.saveProgress() },
+  onUnload() {
+    this.saveProgress()
+    // 清除定时器
+    if (this._autoSaveTimer) {
+      clearInterval(this._autoSaveTimer)
+      this._autoSaveTimer = null
+    }
+  },
 
   /** 从本地音节表补充 syllables */
   _enrichWords(partWords) {
@@ -256,6 +269,16 @@ Page({
     if (w && w.word) {
       setTimeout(() => ttsService.playWord(w.word), 150)
     }
+    // ★ 后台预取下一个单词的音频 URL（趁当前词播放时偷偷加载）
+    this._prefetchNext()
+  },
+
+  _prefetchNext() {
+    const words = this._words
+    const nextIdx = this.data.wordIndex + 1
+    if (nextIdx < this.data.totalWords && words && words[nextIdx]) {
+      ttsService.prefetch(words[nextIdx].word)
+    }
   },
 
   onRemember() {
@@ -267,6 +290,7 @@ Page({
 
     const nextIdx = wordIndex + 1
     if (nextIdx >= totalWords) {
+      this.saveProgress()  // 先保存进度再显示结果
       this.showResult(rememberedCount + 1)
       return
     }
@@ -295,6 +319,7 @@ Page({
 
     const nextIdx = wordIndex + 1
     if (nextIdx >= totalWords) {
+      this.saveProgress()  // 先保存进度再显示结果
       this.showResult(this.data.rememberedCount)
       return
     }
@@ -514,11 +539,12 @@ Page({
 
   showResult(rememberedCount) {
     this.setData({ showResult: true, rememberedCount, progressPercent: 100 })
-    // 清除保存的进度
-    try { wx.removeStorageSync(this.SAVE_KEY) } catch (e) {}
+    // ★ 不再清除 SAVE_KEY —— 移到了 onFinish 中
   },
 
   onFinish() {
+    // ★ 真正提交时才清除保存的进度
+    try { wx.removeStorageSync(this.SAVE_KEY) } catch (e) {}
     wx.showLoading({ title: '准备学习...' })
     const { bankId, bankName } = this.data
     const unknownWords = this._unknownWords || []

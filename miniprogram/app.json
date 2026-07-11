@@ -5,7 +5,6 @@
     "pages/profile/profile",
     "pages/review/review",
     "pages/wordlist/wordlist",
-    "pages/debug/debug",
     "pages/poster/poster",
     "pages/quicktest/quicktest"
   ],

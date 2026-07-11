@@ -4,9 +4,21 @@
  * version 递增，lastSeenVersion 存于 wx storage key: qb_changelog_seen
  */
 
-const CURRENT_VERSION = '1.0.7'
+const CURRENT_VERSION = '1.08'
 
 const CHANGELOG = [
+  {
+    version: '1.08',
+    date: '2026-07-10',
+    title: '语音预加载 + 选词保存 + 词库名称修正',
+    items: [
+      '⚡ 学习/复习/词表语音预加载：进入时批量预取发音，切词秒播',
+      '💾 选词进度保存：选词页面中途退出不再丢进度，自动每 5 秒保存一次',
+      '📛 词库名称修正',
+      '🏠 词库广场「学习中」卡片点击跳转首页'
+    ],
+    note: '今天空闲时间一直在做跨设备同步的问题，但是很遗憾没有做出来。这几天有些忙，过几天再集中精力做这个功能。大家的反馈我都有认真看，可以解决的我都会尽快解决，但是有些实在复杂，就只能再等等了。'
+  },
   {
     version: '1.0.7',
     date: '2026-07-08',
@@ -16,7 +28,7 @@ const CHANGELOG = [
       '📅 打卡日历：查看每月的学习记录，漏打卡可点击日期直接补签',
       '📺 看广告补签：断签后看激励视频就能恢复连续打卡（每月3次）',
       '📮 打卡海报：一键生成分享图，晒出你的坚持',
-      '📦 修复专八词库加载失败问题：已确认原因为大词库超过云函数返回限制，后续将优化加载方案',
+      '📦 修复专八词库加载失败问题',
       '💪 成长足迹页面改版：打卡天数更突出，页面更清爽'
     ],
     note: '由于突发的一些限制导致有较多词汇的词库无法下载，感谢向我反馈的朋友让我及时看到了这个问题，今天上午就开始了紧急修复。谢谢。'
@@ -46,10 +58,4 @@ function getLatestChangelog() {
   return CHANGELOG[0] || null
 }
 
-module.exports = {
-  CURRENT_VERSION,
-  CHANGELOG,
-  checkChangelog,
-  markChangelogSeen,
-  getLatestChangelog
-}
+module.exports = { checkChangelog, markChangelogSeen, getLatestChangelog }

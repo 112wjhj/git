@@ -28,7 +28,8 @@ Page({
     showGuide: false,
     showManual: false,
     // ★ 底部 TabBar 动态留白（px）
-    tabBarPad: 60
+    // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
+    tabBarPad: 80
   },
 
   onLoad() { this.loadData() },
@@ -51,12 +52,14 @@ Page({
     if (!guideShown) this.setData({ showGuide: true })
 
     const allPlans = dataManager.getAllStudyPlans()
+    console.log('[index.loadData] allPlans:', allPlans.length, '个词库')
 
     if (allPlans.length > 0) {
       let currentBankId = dataManager.getCurrentBankId()
       if (!currentBankId || !allPlans.find(p => p.bankId === currentBankId)) {
         currentBankId = allPlans[0].bankId
-        dataManager.setCurrentBankId(currentBankId)
+        const fallbackPlan = allPlans[0].plan
+        dataManager.setCurrentBankId(currentBankId, fallbackPlan ? fallbackPlan.bankName : '')
       }
 
       // 多词库卡片
@@ -86,6 +89,15 @@ Page({
       const lastTime = getLastStudyTime(currentBankId)
       const nextPartAvailable = plan && partLearned && plan.plan.currentPart < plan.plan.partCount
         && Date.now() - lastTime > 20 * 3600 * 1000
+
+      // ★ 诊断日志：输出当前份的完成状态计算详情
+      console.log('[index.loadData] bankId=', currentBankId,
+        'part=', plan ? plan.plan.currentPart : 'N/A',
+        '/', plan ? plan.plan.partCount : 'N/A',
+        'partLearned=', partLearned,
+        'nextPartAvailable=', nextPartAvailable,
+        'mastered=', stats.masteredWords, '/', stats.totalWords,
+        '(pending:', stats.pendingWords, 'learning:', stats.learningWords, ')')
 
       const reviewTasks = calcUpcomingReviews(currentBankId)
 
@@ -127,7 +139,10 @@ Page({
   onSwitchBank(e) {
     const bankId = e.currentTarget.dataset.bankid
     if (!bankId || bankId === this.data._currentBankId) return
-    dataManager.setCurrentBankId(bankId)
+    // ★ 查找词库名称用于持久化
+    const planItem = (this.data.allPlans || []).find(p => p.bankId === bankId)
+    const bankName = planItem ? planItem.bankName : ''
+    dataManager.setCurrentBankId(bankId, bankName)
     this.loadData()
   },
 
@@ -136,11 +151,15 @@ Page({
     const { type, part, nextReviewAt, bankid } = e.currentTarget.dataset
     const bankId = bankid || this.data._currentBankId
     if (type === 'study') {
-      dataManager.setCurrentBankId(bankId)
+      const planItem = (this.data.allPlans || []).find(p => p.bankId === bankId)
+      const bankName = planItem ? planItem.bankName : ''
+      dataManager.setCurrentBankId(bankId, bankName)
       const pkg = wordBanks.getBankPkg(bankId) || 'subpkg_bank1'
       wx.navigateTo({ url: '/' + pkg + '/pages/study/study?part=' + part })
     } else if (type && type.startsWith('review')) {
-      dataManager.setCurrentBankId(bankId)
+      const planItem = (this.data.allPlans || []).find(p => p.bankId === bankId)
+      const bankName = planItem ? planItem.bankName : ''
+      dataManager.setCurrentBankId(bankId, bankName)
       const reviewType = type.replace('review', '').replace(/_\d+$/, '')
       const dueParam = nextReviewAt ? '&nextReviewAt=' + nextReviewAt : ''
       wx.navigateTo({ url: '/pages/review/review?type=' + reviewType + '&part=' + part + dueParam })

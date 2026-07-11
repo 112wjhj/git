@@ -1,5 +1,0 @@
-<view class="page">
-  <view class="log-area" wx:for="{{logs}}" wx:key="index">
-    <text>{{item}}</text>
-  </view>
-</view>

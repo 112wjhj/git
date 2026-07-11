@@ -210,6 +210,9 @@ Page({
     this._groupStart = this._cursor
     this.startTotalTimer()
     this.enterStudy()
+    // 预取单词音频链接
+    const wordsToPrefetch = this._allWords.map(w => w.word)
+    ttsService.prefetchTempUrls(wordsToPrefetch).catch(() => {})
   },
 
   /** 更新当前单词例句 — 统一按词查询云函数 */
@@ -689,6 +692,13 @@ Page({
       this._updateCurrentExample()
       this._refreshCurrentConfusables()
       this._playCurrentWord()
+      // 预取后面 3~5 个单词
+      const prefetchStart = this._cursor + 3
+      const prefetchCount = 5
+      const upcomingWords = this._allWords.slice(prefetchStart, prefetchStart + prefetchCount).map(w => w.word)
+      if (upcomingWords.length > 0) {
+        ttsService.prefetchTempUrls(upcomingWords).catch(() => {})
+      }
       return
     }
 
@@ -753,22 +763,37 @@ Page({
     if (this._cursor <= 0) return
     const progress = dataManager.getProgress()
     const now = Date.now()
+    let committedNew = 0  // ★ 本次新标记 stage=2 的单词数
+    let alreadyDone = 0   // ★ 已经有 stage>=2 的单词数（跳过）
     // 使用当前时间而非 _sessionStart：跨天续学时确保复习时间线从实际学习日算起
     for (let i = 0; i < this._cursor; i++) {
       const w = this._allWords[i]
       const wp = progress[w.id]
       if (!wp) {
         // 尚无进度条目 → 新建并直接设 stage=2
-        progress[w.id] = { part: this.data.part, stage: 2, firstStudyAt: now, nextReviewAt: now + 30 * 60 * 1000 }
+        progress[w.id] = { part: this.data.part, stage: 2, firstStudyAt: now, nextReviewAt: now + 30 * 60 * 1000, modifiedAt: now }
+        committedNew++
       } else if (wp.stage < 2) {
         wp.stage = 2
+        wp.modifiedAt = now  // ★ 词级合并时间戳
         // 跨天残留的 firstStudyAt（>12h 前）用当前时间替换
         if (!wp.firstStudyAt || (now - wp.firstStudyAt > 12 * 3600 * 1000)) {
           wp.firstStudyAt = now
         }
         wp.nextReviewAt = (wp.firstStudyAt || now) + 30 * 60 * 1000
+        committedNew++
+      } else {
+        alreadyDone++
       }
     }
+    // ★ 诊断日志：输出本次提交的详细统计
+    console.log('[study._commitStudiedWords] cursor=', this._cursor,
+      'totalAllWords=', this._allWords.length,
+      'phase=', this._phase,
+      'part=', this.data.part,
+      'newlyCommitted=', committedNew,
+      'alreadyDone=', alreadyDone,
+      'progressKeys=', Object.keys(progress).filter(k => progress[k].stage >= 2).length, 'at stage>=2')
     dataManager.saveProgress(progress)
   },
 

@@ -7,21 +7,28 @@
 
 /* ── 底部容器 ── */
 .tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-around;
   /* ★ 手机端栏高 */
   height: 100rpx;
-  background: #FFFFFF;
+  /* ★ 纯实色背景 + 高不透明度，防止 backdrop-filter 半透明穿透 */
+  background: rgba(255, 255, 255, 0.95);
   border-top: 1rpx solid #F1F5F9;
 
   /* 底部安全区兼容（刘海屏 iPhone / iPad Pro） */
   padding-bottom: constant(safe-area-inset-bottom);
   padding-bottom: env(safe-area-inset-bottom);
 
-  /* 毛玻璃效果 */
-  backdrop-filter: blur(20rpx);
-  -webkit-backdrop-filter: blur(20rpx);
+  /* ★ 已移除 backdrop-filter：
+     - 某些设备/系统上与框架定位冲突导致背景半透明
+     - 页面底部内容（如"冷却中"卡片）文字从背后穿透可见
+     - 改用 rgba(255,255,255,0.95) 纯实色替代 */
 
   box-sizing: border-box;
 }

@@ -16,15 +16,27 @@ exports.main = async (event) => {
   try {
     const { data: rows } = await collection.where({ word }).limit(1).get()
     if (rows && rows.length > 0 && rows[0].cloudFileID) {
-      // 数据库命中 → 直接返回云存储临时链接（不消耗有道下载）
+      // 数据库命中 → 获取临时链接并验证有效性
       const urlRes = await cloud.getTempFileURL({
         fileList: [rows[0].cloudFileID]
       })
-      const playUrl = urlRes.fileList[0] && urlRes.fileList[0].tempFileURL
-      if (playUrl) {
+      const item = urlRes.fileList[0]
+      const playUrl = item && item.tempFileURL
+
+      // ★ 关键修复：检查 status 字段，403/404 表示云存储文件已失效
+      // 此时必须删除数据库缓存记录并重新下载，否则所有设备都会反复拿到无效链接
+      if (playUrl && item.status !== 403 && item.status !== 404) {
         return { url: playUrl, word, cached: true }
       }
-      // tempFileURL 过期或失败，继续走下载流程
+
+      // ★ 云存储文件已失效 → 清除数据库中的过期记录
+      console.warn('[ttsAudio] 云存储文件已失效，清理缓存:', word, item && item.status)
+      try {
+        await collection.where({ word }).remove()
+      } catch (e) {
+        console.warn('[ttsAudio] 清理缓存失败:', e.message)
+      }
+      // 继续走下载流程
     }
   } catch (e) {
     // 集合可能不存在或查询失败，继续走下载流程
@@ -62,12 +74,24 @@ exports.main = async (event) => {
         data: {
           word,
           cloudFileID: uploadRes.fileID,
+          updatedAt: db.serverDate(),
           createdAt: db.serverDate()
         }
       })
     } catch (e) {
-      // 唯一索引冲突 → 单词已被其他调用写入，忽略即可
-      if (e.errCode !== -502003) {
+      // 唯一索引冲突 → 单词已被其他调用写入，更新 fileID
+      if (e.errCode === -502003) {
+        try {
+          await collection.where({ word }).update({
+            data: {
+              cloudFileID: uploadRes.fileID,
+              updatedAt: db.serverDate()
+            }
+          })
+        } catch (updateErr) {
+          console.warn('[ttsAudio] 更新数据库失败:', updateErr.message)
+        }
+      } else {
         console.warn('[ttsAudio] 写入数据库失败:', e.message)
       }
     }

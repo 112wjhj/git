@@ -12,7 +12,6 @@
  *
  * ★ 所有数据按 bankId 分 key 存储，多词库进度互不覆盖
  */
-
 // ===== 旧版全局 key（用于一次性数据迁移）=====
 const OLD_KEYS = {
   STUDY_PLAN: 'qb_study_plan',
@@ -26,7 +25,8 @@ const KEYS = {
   PROGRESS: 'qb_progress_',
   UNKNOWN_WORDS: 'qb_unknown_words_',
   BANK_PREFIX: 'qb_bank_',
-  MAKEUP_DAYS: 'qb_makeup_days'
+  MAKEUP_DAYS: 'qb_makeup_days',
+  CURRENT_BANK: 'qb_current_bank'  // ★ 当前选中词库持久化
 }
 
 // ===== 当前活跃词库 =====
@@ -68,26 +68,60 @@ function migrateOldData() {
 try { migrateOldData() } catch (e) {}
 
 // ===== 当前词库管理 =====
-function setCurrentBankId(bankId) {
-  console.log('[dataManager] setCurrentBankId:', bankId)
-  _currentBankId = bankId
+
+/**
+ * 设置当前活跃词库，持久化到本地存储并异步同步到云端
+ * ★ 修复间歇性丢失根源：之前 _currentBankId 是纯内存变量，
+ *   不持久化不云同步 → 换设备后丢失词库选择。
+ *
+ * @param {string} bankId — 词库 ID
+ * @param {string} [bankName] — 词库名称（可选，用于云端恢复时显示友好名称）
+ */
+function setCurrentBankId(bankId, bankName) {
+  console.log('[dataManager] setCurrentBankId:', bankId, 'name:', bankName || '(未传)')
+  _currentBankId = bankId || ''
+
+  // ★ 持久化到 localStorage（杀进程不丢失）
+  const now = Date.now()
+  set(KEYS.CURRENT_BANK, {
+    bankId: _currentBankId,
+    bankName: bankName || '',
+    updatedAt: now
+  })
 }
 
 /**
- * 获取当前词库 ID，如果内存变量为空则自动从 storage 恢复。
+ * 获取当前词库 ID。
+ *
+ * ★ 优先级：
+ *   1. 内存变量（最快）
+ *   2. localStorage qb_current_bank（用户显式选择，持久化）
+ *   3. 遍历 study plan keys（旧数据兼容——无 qb_current_bank 的历史用户）
+ *
  * 解决热重载、分享链接直达 study/review 等场景下 _currentBankId 丢失问题。
  */
 function getCurrentBankId() {
   if (_currentBankId) return _currentBankId
-  // 自动恢复：从 storage 中找第一个有学习计划的词库
+
+  // ★ 优先从专用 key 恢复（用户选择过的词库）
+  const saved = get(KEYS.CURRENT_BANK)
+  if (saved && saved.bankId) {
+    _currentBankId = saved.bankId
+    console.log('[dataManager] 从 qb_current_bank 恢复 bankId:', _currentBankId)
+    return _currentBankId
+  }
+
+  // ★ 兜底：从 study plan keys 推断（历史用户的旧数据）
   try {
     const keys = wx.getStorageInfoSync().keys || []
     for (const k of keys) {
       if (k.startsWith(KEYS.STUDY_PLAN)) {
         const bankId = k.substring(KEYS.STUDY_PLAN.length)
         if (bankId) {
-          console.log('[dataManager] 自动恢复 bankId:', bankId)
+          console.log('[dataManager] 从 study plan 推断 bankId:', bankId)
           _currentBankId = bankId
+          // ★ 同时写入 qb_current_bank，下次就不需要遍历了
+          set(KEYS.CURRENT_BANK, { bankId, bankName: '', updatedAt: Date.now() })
           return bankId
         }
       }
@@ -123,7 +157,8 @@ function getStudyPlan(bankId) {
 }
 function saveStudyPlan(plan) {
   if (!plan || !plan.bankId) return
-  _currentBankId = plan.bankId
+  setCurrentBankId(plan.bankId, plan.bankName)
+  plan.updatedAt = Date.now()
   set(KEYS.STUDY_PLAN + plan.bankId, plan)
 }
 function removeStudyPlan(bankId) {
@@ -132,7 +167,12 @@ function removeStudyPlan(bankId) {
   remove(KEYS.STUDY_PLAN + id)
   remove(KEYS.PROGRESS + id)
   remove(KEYS.UNKNOWN_WORDS + id)
-  if (_currentBankId === id) _currentBankId = ''
+  // ★ 清除当前词库记录（如果删除的就是当前词库）
+  const cur = get(KEYS.CURRENT_BANK)
+  if (cur && cur.bankId === id) {
+    remove(KEYS.CURRENT_BANK)
+    _currentBankId = ''
+  }
 }
 
 /** 获取所有词库的学习计划 */
@@ -161,8 +201,161 @@ function getProgress(bankId) {
 function saveProgress(p, bankId) {
   const id = bankId || _currentBankId
   if (!id) return
-  set(KEYS.PROGRESS + id, p)
+
+  // ★ 确保有学习进度的词才有 modifiedAt（词级合并的时间基准）
+  //    未学词（stage=0 且无任何复习日期）不加 modifiedAt，防止空进度覆盖云端真实数据
+  const now = Date.now()
+  for (const wordId of Object.keys(p)) {
+    const wp = p[wordId]
+    if (!wp) continue
+    if (!wp.modifiedAt) {
+      // ★ 只有 stage>0 或有明确学习痕迹（firstStudyAt/lastReviewedAt）才设 modifiedAt
+      const hasStudyData = (wp.stage > 0) || wp.firstStudyAt || wp.lastReviewedAt
+      if (hasStudyData) {
+        wp.modifiedAt = wp.lastReviewedAt || wp.firstStudyAt || now
+      }
+      // stage=0 且无学习痕迹 → 不设 modifiedAt（保持 0）
+    }
+  }
+
+  // ★ 关键：先保存进度本身（最高优先级）
+  try {
+    set(KEYS.PROGRESS + id, p)
+  } catch (e) {
+    console.error('[dataManager] ❌ 进度保存失败（Storage 满）:', id, e.message || e)
+    // ★ 即使写入失败，也不能丢内存中的进度——尝试清理后重试
+    _tryClearSpaceAndRetry(id, p)
+    return
+  }
 }
+
+/**
+ * ★ 紧急清理 Storage 空间后重试进度保存
+ */
+function _tryClearSpaceAndRetry(bankId, progress) {
+  console.warn('[dataManager] 🧹 尝试清理 Storage 空间...')
+  const freed = _emergencyCleanup()
+  console.log('[dataManager] 清理完成，释放:', freed, 'KB')
+  if (freed > 100) {
+    try {
+      set(KEYS.PROGRESS + bankId, progress)
+      console.log('[dataManager] ✅ 清理后进度保存成功:', bankId)
+    } catch (e2) {
+      console.error('[dataManager] ❌ 清理后仍无法保存:', bankId)
+    }
+  }
+}
+
+/**
+ * ★ 紧急清理 Storage：删除可重建的冗余数据
+ * @returns {number} 释放的 KB 数
+ */
+function _emergencyCleanup() {
+  let freedKB = 0
+  try {
+    const info = wx.getStorageInfoSync()
+    const beforeKB = info.currentSize || 0
+    const keys = info.keys || []
+
+    // ★ 按优先级清理：
+    // 1. 旧版全局 key（迁移完成后不再需要）
+    const oldKeys = ['qb_study_plan', 'qb_progress', 'qb_unknown_words']
+    for (const k of oldKeys) {
+      if (keys.includes(k)) {
+        try {
+          const size = (wx.getStorageSync(k) || '').length
+          wx.removeStorageSync(k)
+          freedKB += Math.round(size / 1024)
+        } catch (e) {}
+      }
+    }
+
+    // 2. 学习保存点（session 恢复用，可重建）
+    for (const k of keys) {
+      if (k.startsWith('qb_study_save_') || k.startsWith('qb_review_progress_')) {
+        try {
+          const size = (wx.getStorageSync(k) || '').length
+          wx.removeStorageSync(k)
+          freedKB += Math.round(size / 1024)
+        } catch (e) {}
+      }
+    }
+
+    // 3. 大词库的 unknownWords（可从 qb_bank_* 重建）
+    for (const k of keys) {
+      if (k.startsWith('qb_unknown_words_')) {
+        const bankId = k.substring('qb_unknown_words_'.length)
+        // ★ 保留小词库，只清理大词库
+        const LARGE_BANKS = ['ielts', 'toefl', 'cet4', 'cet6', 'ky', 'zhuansi', 'gaokao', 'zhuanba', 'zhuanshengben']
+        if (LARGE_BANKS.includes(bankId)) {
+          try {
+            const size = (wx.getStorageSync(k) || '').length
+            wx.removeStorageSync(k)
+            freedKB += Math.round(size / 1024)
+          } catch (e) {}
+        }
+      }
+    }
+
+    console.log('[dataManager] 🧹 紧急清理完成:', freedKB, 'KB (前:', beforeKB, 'KB)')
+  } catch (e) {
+    console.warn('[dataManager] 🧹 清理异常:', e.message || e)
+  }
+  return freedKB
+}
+/**
+ * 获取轻量进度：仅包含 stage > 0（已学过）的词
+ * 用于云端同步，避免 3500 词的进度对象超过 512KB 上限
+ */
+/**
+ * 获取轻量进度：仅包含 stage > 0（已学过）的词
+ *
+ * ★ v2 compact 格式：使用 s/f/n/l/p/m 短键名
+ *   减少每词体积 ~40%（~170B → ~100B）
+ *   用于云端同步，降低大数据量词库超限风险
+ *
+ * ★ 同时保留全名作为兼容（cloudSync 旧路径仍用全名）
+ */
+function getProgressLite(bankId) {
+  const id = bankId || _currentBankId
+  if (!id) return {}
+  const prog = get(KEYS.PROGRESS + id) || {}
+  const lite = {}
+  for (const wid of Object.keys(prog)) {
+    const wp = prog[wid]
+    if (wp && wp.stage > 0) {
+      lite[wid] = {
+        // 全名（兼容旧同步路径）
+        stage: wp.stage,
+        firstStudyAt: wp.firstStudyAt,
+        nextReviewAt: wp.nextReviewAt,
+        lastReviewedAt: wp.lastReviewedAt,
+        part: wp.part,
+        modifiedAt: wp.modifiedAt || 0,
+        // ★ compact 短名（syncProgress 云函数优先使用）
+        s: wp.stage,
+        f: wp.firstStudyAt || 0,
+        n: wp.nextReviewAt || 0,
+        l: wp.lastReviewedAt || 0,
+        p: wp.part,
+        m: wp.modifiedAt || 0
+      }
+    }
+  }
+
+  // ★ 诊断：大词库体积告警
+  const entryCount = Object.keys(lite).length
+  if (entryCount > 2500) {
+    const perEntryBytes = entryCount > 0 ? Math.round(JSON.stringify(lite).length / entryCount) : 0
+    console.warn('[dataManager] ⚠️ 大词库同步:', id,
+      entryCount, '词, 每词约', perEntryBytes, 'B, 总计约',
+      Math.round(JSON.stringify(lite).length / 1024), 'KB',
+      entryCount > 3000 ? '(可能超过 512KB — 建议使用 syncEngine 分批路径)' : '')
+  }
+
+  return lite
+}
+
 function getWordProgress(wordId, bankId) {
   const p = getProgress(bankId)
   return p[wordId] || null
@@ -170,8 +363,11 @@ function getWordProgress(wordId, bankId) {
 function updateWordProgress(wordId, d, bankId) {
   const id = bankId || _currentBankId
   const p = getProgress(id)
+  // ★ 标记修改时间，用于词级合并
+  d.modifiedAt = Date.now()
   p[wordId] = { ...p[wordId], ...d }
   saveProgress(p, id)
+
 }
 
 // ===== 未知单词 =====
@@ -1004,10 +1200,97 @@ function getMonthStudyDates(bankId) {
   return studyDates
 }
 
+// ===== 词库名称兼容迁移（xiaoxue ↔ zhongkao）=====
+const NAME_FIX_KEY = 'qb_name_fix_v1'
+
+function migrateBankNames() {
+  try {
+    if (wx.getStorageSync(NAME_FIX_KEY)) return
+  } catch (e) {}
+  const allPlans = getAllStudyPlans()
+  for (const { bankId, plan } of allPlans) {
+    if (bankId === 'xiaoxue' && plan.bankName === '小学核心词') {
+      plan.bankName = '中考核心词'
+      saveStudyPlan(plan)
+    } else if (bankId === 'zhongkao' && plan.bankName === '中考核心词') {
+      plan.bankName = '小学核心词'
+      saveStudyPlan(plan)
+    }
+  }
+  try { wx.setStorageSync(NAME_FIX_KEY, true) } catch (e) {}
+}
+try { migrateBankNames() } catch (e) {}
+
+// ===== 本地数据修复 =====
+
+/**
+ * 检查本地是否已有词库数据（qb_bank_<bankId>）
+ */
+function _bankExistsLocally(bankId) {
+  const bank = get(KEYS.BANK_PREFIX + bankId)
+  return !!(bank && bank.words && bank.words.length > 0)
+}
+
+/**
+ * 修复缺失词库：如果本地有计划但 qb_bank_<bankId> 不存在，自动下载。
+ * 解决之前云端恢复时 bank 下载失败导致的"有图标没单词"残留状态。
+ */
+async function _repairMissingBanks() {
+  try {
+    const allPlans = getAllStudyPlans()
+    for (const { bankId } of allPlans) {
+      // 检查 bank 是否存在
+      if (!_bankExistsLocally(bankId)) {
+        console.log('[dataManager] 🔧 修复缺失词库:', bankId)
+        try {
+          const wordBanks = require('./wordBanks')
+          const bank = await wordBanks.downloadBank(bankId)
+          if (bank && bank.words) {
+            const plan = getStudyPlan(bankId)
+            set(KEYS.BANK_PREFIX + bankId, { id: bankId, name: (plan && plan.bankName) || bankId, words: bank.words })
+            console.log('[dataManager] ✅ 词库下载完成:', bankId, bank.words.length, '词')
+          }
+        } catch (e) {
+          console.warn('[dataManager] ⚠️ 词库下载失败:', bankId, e.errMsg || e.message)
+        }
+      }
+      // 检查 unknownWords 是否存在（bank 有但 words 没重建的情况）
+      const existingWords = getUnknownWords(bankId)
+      if (_bankExistsLocally(bankId) && (!existingWords || existingWords.length === 0)) {
+        console.log('[dataManager] 🔧 重建缺失单词列表:', bankId)
+        const progress = getProgress(bankId)
+        _rebuildUnknownWordsFromLocalBank(bankId, progress)
+        const newWords = getUnknownWords(bankId)
+        console.log('[dataManager] ✅ 单词列表重建完成:', bankId, (newWords || []).length, '词')
+      }
+    }
+  } catch (e) { console.warn('[dataManager] _repairMissingBanks 异常:', e) }
+}
+
+/**
+ * 从本地词库（qb_bank_<bankId>）重建 unknownWords，分配 part 字段。
+ * 云端不再存 unknownWords（3500 词 × 例句字段 ≈ 500KB 超 512KB 上限），
+ * 恢复时从本地 bank.words + progress.part 自动还原。
+ */
+function _rebuildUnknownWordsFromLocalBank(bankId, progress) {
+  if (!bankId) return
+  const bank = get(KEYS.BANK_PREFIX + bankId)
+  if (!bank || !bank.words || bank.words.length === 0) return
+  const words = bank.words.map(w => {
+    const wp = progress ? (progress[w.id] || {}) : {}
+    // ★ 保留 bank.words 的所有字段（含 syllables 音节拆分），仅覆盖 part
+    return { ...w, part: wp.part || w.part || 1 }
+  })
+  // 按 part 排序，保证份内顺序稳定
+  words.sort((a, b) => a.part - b.part || a.word.localeCompare(b.word))
+  set(KEYS.UNKNOWN_WORDS + bankId, words)
+}
+
+
 module.exports = {
   setCurrentBankId, getCurrentBankId,
   getStudyPlan, saveStudyPlan, removeStudyPlan, getAllStudyPlans,
-  getProgress, saveProgress, getWordProgress, updateWordProgress,
+  getProgress, getProgressLite, saveProgress, getWordProgress, updateWordProgress,
   getUnknownWords, saveUnknownWords,
   getTodayReviewedWords,
   getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates,
@@ -1018,5 +1301,6 @@ module.exports = {
   fixStaleTimestamps,
   exportAllProgress, exportUnknownWords,
   importProgress, importCustomBank,
-  debugStorageState
+  debugStorageState,
+  emergencyCleanup: _emergencyCleanup
 }

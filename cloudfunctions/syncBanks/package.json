@@ -1,8 +1,0 @@
-{
-  "name": "syncBanks",
-  "version": "1.0.0",
-  "description": "扫描云存储 cloudBanks/ 目录，返回所有词库的 fileID 映射",
-  "dependencies": {
-    "wx-server-sdk": "latest"
-  }
-}

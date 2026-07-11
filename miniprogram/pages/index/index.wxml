@@ -39,7 +39,7 @@
         <text class="sec-badge">{{allPlans.length}}</text>
       </view>
 
-      <scroll-view class="chip-track" scroll-x enhanced show-scrollbar="{{false}}">
+      <scroll-view class="chip-track" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
         <view
           class="chip {{item.active ? 'active' : ''}}"
           wx:for="{{allPlans}}"

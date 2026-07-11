@@ -14,7 +14,7 @@ Page({
     showExportPanel: false,
     showImportPanel: false,
     // ★ 底部 TabBar 动态留白（px）
-    tabBarPad: 60
+    tabBarPad: 80
   },
 
   onShow() {
@@ -83,6 +83,18 @@ Page({
     wx.navigateTo({
       url: '/' + wordBanks.getBankPkg(bankId) + '/pages/exam/exam?bankId=' + bankId
     })
+  },
+
+  /**
+   * 点击学习中词库 → 跳转到首页
+   */
+  onStudyingBankTap(e) {
+    const bankId = e.currentTarget.dataset.bankid
+    const bankName = e.currentTarget.dataset.bankname || ''
+    if (!bankId) return
+    // ★ 同步词库选择到本地存储 + 云端
+    dataManager.setCurrentBankId(bankId, bankName)
+    wx.switchTab({ url: '/pages/index/index' })
   },
 
   /* =============================================

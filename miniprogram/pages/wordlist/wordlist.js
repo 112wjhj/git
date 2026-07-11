@@ -119,6 +119,12 @@ Page({
         bankName: ((plan && plan.bankName) || bank.name) + ' · 已掌握',
         partCount: 0, wlPart: 0, isMastered: true, words
       })
+      // 后台预加载已掌握单词的 tempURL
+      const masteredWordTexts = words.map(w => w.word).filter(Boolean)
+      if (masteredWordTexts.length > 0) {
+        const tts = require('../../services/ttsService')
+        tts.prefetchTempUrls(masteredWordTexts).catch(() => {})
+      }
     } catch (e) {
       console.error(e)
       wx.showToast({ title: '加载失败', icon: 'none' })
@@ -169,6 +175,12 @@ Page({
     }
 
     this.setData({ wlPart: part, words, markedCount: markedWords.length })
+    // 后台预加载当前份所有单词的 tempURL（解决点击喇叭声音延迟）
+    const wordTexts = words.map(w => w.word).filter(Boolean)
+    if (wordTexts.length > 0) {
+      const tts = require('../../services/ttsService')
+      tts.prefetchTempUrls(wordTexts).catch(() => {})
+    }
   },
 
   /** 点击释义行：展开/收起 */

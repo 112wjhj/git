@@ -1,24 +1,8 @@
 {
+  "appid": "wxdc49f8391d23d436",
   "miniprogramRoot": "miniprogram/",
   "cloudfunctionRoot": "cloudfunctions/",
   "setting": {
-    "urlCheck": false,
-    "es6": true,
-    "enhance": true,
-    "postcss": true,
     "minified": true
-  },
-  "appid": "wxdc49f8391d23d436",
-  "projectname": "miniprogram",
-  "compileType": "miniprogram",
-  "libVersion": "2.20.1",
-  "packOptions": {
-    "ignore": [],
-    "include": []
-  },
-  "editorSetting": {
-    "tabIndent": "insertSpaces",
-    "tabSize": 2
-  },
-  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
+  }
 }

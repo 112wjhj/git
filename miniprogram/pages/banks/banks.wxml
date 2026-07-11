@@ -11,6 +11,9 @@
         wx:for="{{studyingBanks}}"
         wx:key="bankId"
         style="border-color:{{item.color}}; background:{{item.bg}}"
+        data-bankid="{{item.bankId}}"
+        data-bankname="{{item.bankName}}"
+        bindtap="onStudyingBankTap"
       >
         <view class="bc-top">
           <text class="bc-icon">{{item.icon}}</text>

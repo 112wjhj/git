@@ -229,6 +229,9 @@ Page({
     }
     this._playCurrentWord()
     this._updateCurrentExample()
+    // 预取单词音频链接
+    const wordsToPrefetch = (this.data.words || []).map(w => w.word)
+    ttsService.prefetchTempUrls(wordsToPrefetch).catch(() => {})
   },
 
   /** 用规则算法补充 syllables 字段 */
@@ -440,16 +443,18 @@ Page({
     const progress = dataManager.getProgress()
     const wp = progress[currentWord.id]
     const expectedStage = TYPE_STAGE[reviewType]
+    const now = Date.now()
 
     if (wp) {
       // 安全防护：只有 stage 匹配才递增，防止阶段跳跃
       if (wp.stage === expectedStage) {
         const newStage = wp.stage + 1
         wp.stage = Math.min(newStage, 7)
+        wp.modifiedAt = now  // ★ 词级合并时间戳
         // firstStudyAt 缺省时从当前时间算起，避免 nextReviewAt=0 导致立即到期
-        wp.nextReviewAt = dataManager.calcNextReview(newStage, wp.firstStudyAt || Date.now())
-        if (!wp.firstStudyAt) wp.firstStudyAt = Date.now()
-        wp.lastReviewedAt = Date.now()  // 极速自测：记录当日复习时间
+        wp.nextReviewAt = dataManager.calcNextReview(newStage, wp.firstStudyAt || now)
+        if (!wp.firstStudyAt) wp.firstStudyAt = now
+        wp.lastReviewedAt = now  // 极速自测：记录当日复习时间
         dataManager.saveProgress(progress)
       }
     }

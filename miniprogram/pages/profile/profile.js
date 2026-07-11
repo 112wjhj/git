@@ -27,7 +27,7 @@ Page({
     recommendation: null,
     showRecommendation: false,
     // ★ 底部 TabBar 动态留白（px）
-    tabBarPad: 60,
+    tabBarPad: 80,
     // ★ 补签相关
     makeupInfo: { canMakeup: false, makeupCountThisMonth: 0, missedDays: [] },
     makeupDone: false,
@@ -317,7 +317,11 @@ Page({
   onSwitchBank(e) {
     const bankId = e.currentTarget.dataset.bankid
     if (!bankId) return
-    dataManager.setCurrentBankId(bankId)
+    // ★ 查找词库名称用于持久化
+    const plans = dataManager.getAllStudyPlans()
+    const planItem = plans.find(p => p.bankId === bankId)
+    const bankName = planItem ? planItem.plan.bankName : ''
+    dataManager.setCurrentBankId(bankId, bankName)
     this.computeStats()
   },
 
