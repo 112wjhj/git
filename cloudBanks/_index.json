@@ -100,8 +100,14 @@
       "id": "xuewei",
       "name": "学位英语核心词",
       "count": 3831
+    },
+    {
+      "id": "pets3",
+      "name": "公共英语三级",
+      "count": 3559,
+      "sizeKB": 497
     }
   ],
-  "updated": "2026-07-03T08:00:00.000Z",
-  "version": 6
+  "updated": "2026-07-11T08:00:00.000Z",
+  "version": 7
 }
