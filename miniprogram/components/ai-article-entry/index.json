@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "paywall": "/components/paywall/index"
+  }
+}

@@ -6,7 +6,9 @@
     "pages/review/review",
     "pages/wordlist/wordlist",
     "pages/poster/poster",
-    "pages/quicktest/quicktest"
+    "pages/quicktest/quicktest",
+    "pages/ai-reader/ai-reader",
+    "pages/report/report"
   ],
   "subpackages": [
     {
@@ -40,6 +42,13 @@
         "pages/exam/exam",
         "pages/study/study"
       ]
+    },
+    {
+      "root": "subpkg_ai",
+      "name": "ai",
+      "pages": [
+        "pages/reader/reader"
+      ]
     }
   ],
   "preloadRule": {},
@@ -63,6 +72,10 @@
       {
         "pagePath": "pages/profile/profile",
         "text": "成长足迹"
+      },
+      {
+        "pagePath": "pages/ai-reader/ai-reader",
+        "text": "AI短文"
       }
     ]
   },

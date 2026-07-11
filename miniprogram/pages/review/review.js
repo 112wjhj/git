@@ -37,7 +37,8 @@ Page({
     waitingPercent: 0,
     waitingTotalMs: 0,
     confusables: [],
-    posterData: null
+    posterData: null,
+    aiEntryWords: []  // ★ AI 语境短文入口：本次复习的单词列表
   },
 
   _nextReviewAt: 0,
@@ -471,10 +472,15 @@ Page({
       // 获取打卡信息
       const streakInfo = dataManager.getStreakInfo()
       const todayWords = Math.max(streakInfo.todayWords, initialTotal)
+      // ★ 组装本次复习的单词，供 AI 语境短文入口使用
+      const aiEntryWords = (words || []).map(function (w) {
+        return { word: w.word, meaning: w.meaning || '' }
+      })
       this.setData({
         showDone: true, reviewedCount: initialTotal, totalCount: initialTotal, progressPercent: 100,
         streakDays: streakInfo.streakDays,
         todayWords: todayWords,
+        aiEntryWords: aiEntryWords,
         nextHint: ''
       })
       try { wx.removeStorageSync(this._saveKey) } catch (e) {}

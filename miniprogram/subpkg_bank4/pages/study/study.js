@@ -837,12 +837,22 @@ Page({
       markedHint = `🏷️ 有 ${markedCount} 个标记词，可在词表中筛选查看并重点复习`
     }
 
+    // ★ 组装本次所学单词，供 AI 语境短文入口使用
+    const aiEntryWords = []
+    for (let ai = 0; ai < this._cursor && ai < this._allWords.length; ai++) {
+      const aw = this._allWords[ai]
+      if (aw && aw.word) {
+        aiEntryWords.push({ word: aw.word, meaning: aw.meaning || '' })
+      }
+    }
+
     this.setData({
       showFinish: true,
       finishTitle: `学完 ${done} 个单词`,
       finishDesc: desc,
       upcomingReviews,
       markedHint,
+      aiEntryWords,
       posterData: {
         bankId: plan.bankId || '',
         bankName: plan.bankName || '',

@@ -93,6 +93,9 @@
     <view class="finish-title">{{finishTitle}}</view>
     <view class="finish-desc">{{finishDesc}}</view>
 
+    <!-- ★ AI 语境短文入口（每日盲盒，学完自动出现）-->
+    <ai-article-entry words="{{aiEntryWords}}" wx:if="{{aiEntryWords.length >= 3}}"></ai-article-entry>
+
     <!-- 标记词提示 -->
     <view class="marked-hint" wx:if="{{markedHint}}">
       <text>{{markedHint}}</text>

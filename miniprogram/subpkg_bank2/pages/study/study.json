@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "ai-article-entry": "/components/ai-article-entry/index"
+  },
   "disableScroll": true
 }

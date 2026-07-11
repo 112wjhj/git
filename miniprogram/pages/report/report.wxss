@@ -1,0 +1,204 @@
+/* =============================================
+   学习报告页 · 样式
+   ============================================= */
+
+.page {
+  min-height: 100vh;
+  background: var(--color-bg-gradient);
+  padding-bottom: var(--space-2xl);
+}
+
+/* ===== 标题 ===== */
+.report-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2xl) var(--space-lg) var(--space-lg);
+  gap: 8rpx;
+}
+
+.report-month {
+  font-size: var(--font-sm);
+  color: var(--color-text-hint);
+}
+
+.report-title {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+/* ===== 通用 Section ===== */
+.section {
+  padding: 0 var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.section-title {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.lock-icon {
+  font-size: var(--font-sm);
+}
+
+/* ===== 统计卡片 ===== */
+.stats-grid {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-num {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: var(--font-xs);
+  color: var(--color-text-hint);
+}
+
+/* ===== 付费锁定区域 ===== */
+.section.locked {
+  position: relative;
+}
+
+/* ===== 详情卡片 ===== */
+.detail-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-sm);
+  box-shadow: var(--shadow-xs);
+}
+
+.detail-label {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.detail-value {
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+/* ===== 风格分布 ===== */
+.genre-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-top: var(--space-xs);
+}
+
+.genre-bar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12rpx var(--space-md);
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+}
+
+.genre-bar-emoji {
+  font-size: 28rpx;
+}
+
+.genre-bar-label {
+  flex: 1;
+  font-size: var(--font-sm);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.genre-bar-count {
+  font-size: var(--font-xs);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ===== 空状态 ===== */
+.empty-detail {
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.empty-detail-text {
+  font-size: var(--font-sm);
+  color: var(--color-text-hint);
+}
+
+/* ===== 解锁提示 ===== */
+.unlock-hint {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  border: 2rpx dashed var(--color-primary);
+}
+
+.unlock-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.unlock-icon {
+  font-size: 48rpx;
+}
+
+.unlock-text-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.unlock-title {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.unlock-desc {
+  font-size: var(--font-xs);
+  color: var(--color-text-hint);
+}
+
+.unlock-arrow {
+  font-size: var(--font-lg);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .page {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+}

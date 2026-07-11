@@ -1,0 +1,76 @@
+<view class="page">
+
+  <!-- ===== 标题 ===== -->
+  <view class="report-header">
+    <text class="report-month">{{monthLabel}}</text>
+    <text class="report-title">学习报告</text>
+  </view>
+
+  <!-- ===== 免费部分：本月概览 ===== -->
+  <view class="section">
+    <view class="section-title">本月概览</view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <text class="stat-num">{{newWords}}</text>
+        <text class="stat-label">新学单词</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{studyDays}}</text>
+        <text class="stat-label">学习天数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{articlesGenerated}}</text>
+        <text class="stat-label">AI 短文</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 付费部分：AI 短文分析 ===== -->
+  <view class="section {{!isPro ? 'locked' : ''}}">
+    <view class="section-title">
+      AI 短文分析
+      <text class="lock-icon" wx:if="{{!isPro}}">🔒</text>
+    </view>
+
+    <!-- 付费用户看到完整内容 -->
+    <block wx:if="{{isPro}}">
+      <view class="detail-card">
+        <text class="detail-label">最佳文章评分</text>
+        <text class="detail-value">{{bestScore}} 分</text>
+      </view>
+      <view class="detail-card">
+        <text class="detail-label">单词覆盖率</text>
+        <text class="detail-value">{{coverageRate}}%</text>
+      </view>
+      <view class="detail-card" wx:if="{{genreList.length > 0}}">
+        <text class="detail-label">风格分布</text>
+        <view class="genre-bars">
+          <view class="genre-bar-item" wx:for="{{genreList}}" wx:key="key">
+            <text class="genre-bar-emoji">{{item.emoji}}</text>
+            <text class="genre-bar-label">{{item.label}}</text>
+            <text class="genre-bar-count">{{item.count}} 篇</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-detail" wx:if="{{articlesGenerated === 0}}">
+        <text class="empty-detail-text">本月尚未生成 AI 短文</text>
+      </view>
+    </block>
+
+    <!-- 免费用户看到锁定提示 -->
+    <view class="unlock-hint" wx:if="{{!isPro}}" bindtap="onUnlockReport">
+      <view class="unlock-content">
+        <text class="unlock-icon">📊</text>
+        <view class="unlock-text-wrap">
+          <text class="unlock-title">开通会员，查看完整报告</text>
+          <text class="unlock-desc">评分分析 · 词覆盖率 · 风格分布</text>
+        </view>
+        <text class="unlock-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 付费弹窗 -->
+  <paywall show="{{showPaywall}}" bind:paid="onPaywallPaid" bind:close="onPaywallClose" bind:share="onPaywallShare" />
+
+</view>

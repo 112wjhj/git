@@ -20,7 +20,8 @@ Component({
     list: [
       { pagePath: '/pages/index/index', text: '首页', icon: '🏠', dot: false },
       { pagePath: '/pages/banks/banks', text: '词库广场', icon: '📚', dot: false },
-      { pagePath: '/pages/profile/profile', text: '成长足迹', icon: '🌱', dot: false }
+      { pagePath: '/pages/profile/profile', text: '成长足迹', icon: '🌱', dot: false },
+      { pagePath: '/pages/ai-reader/ai-reader', text: 'AI短文', icon: '✨', dot: false }
     ]
   },
 
@@ -50,7 +51,7 @@ Component({
       }
 
       const route = pages[pages.length - 1].route || ''
-      const tabRoutes = ['pages/index/index', 'pages/banks/banks', 'pages/profile/profile']
+      const tabRoutes = ['pages/index/index', 'pages/banks/banks', 'pages/profile/profile', 'pages/ai-reader/ai-reader']
       const isTab = tabRoutes.some(r => route === r)
       this.setData({ visible: isTab })
     },

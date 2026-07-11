@@ -1,0 +1,216 @@
+.reader-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #EEF2FF 0%, #F8FAFC 20%);
+  padding: 32rpx 32rpx calc(env(safe-area-inset-bottom) + 64rpx);
+}
+
+/* ====== 文体标签 ====== */
+.reader-genre {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-primary-light);
+  border-radius: 999rpx;
+  padding: 8rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+.genre-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ====== 标题 ====== */
+.reader-title {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.4;
+  margin-bottom: 40rpx;
+}
+
+/* ====== 正文卡片 ====== */
+.reader-content {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 32rpx;
+}
+.reader-para {
+  font-size: 32rpx;
+  line-height: 2;
+  color: var(--color-text);
+  margin-bottom: 28rpx;
+  text-align: justify;
+}
+.reader-para:last-child {
+  margin-bottom: 0;
+}
+.hl-word {
+  color: var(--color-primary);
+  font-weight: 700;
+  border-bottom: 2rpx solid var(--color-primary);
+}
+.hl-text {
+  color: var(--color-text);
+}
+
+/* ====== 金句 ====== */
+.reader-golden {
+  background: linear-gradient(135deg, #FFF8EC 0%, #FFFBEB 100%);
+  border-left: 6rpx solid #F59E0B;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+}
+.golden-quote {
+  font-size: 56rpx;
+  color: #F59E0B;
+  font-weight: 800;
+  line-height: 1;
+}
+.golden-text {
+  font-size: 30rpx;
+  color: #92400E;
+  font-style: italic;
+  line-height: 1.8;
+  flex: 1;
+  margin-top: 12rpx;
+}
+
+/* ====== 引导语 ====== */
+.reader-hint {
+  background: var(--color-success-light);
+  border: 1rpx solid #A7F3D0;
+  border-radius: 16rpx;
+  padding: 24rpx 32rpx;
+  margin-bottom: 32rpx;
+  font-size: 26rpx;
+  color: #065F46;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ====== 用词统计 ====== */
+.reader-stats {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+.stats-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 16rpx;
+  display: block;
+}
+.stats-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.stats-word {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-weight: 600;
+}
+
+/* ====== 未用词 ====== */
+.reader-unused {
+  background: #F9FAFB;
+  border-radius: 16rpx;
+  padding: 24rpx 32rpx;
+  margin-bottom: 24rpx;
+}
+.unused-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text-hint);
+  margin-bottom: 12rpx;
+  display: block;
+}
+.unused-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 8rpx 0;
+}
+.unused-word {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+.unused-reason {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  flex: 1;
+}
+
+/* ====== 加载态 ====== */
+.reader-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  background: var(--color-bg);
+}
+.loading-icon {
+  font-size: 80rpx;
+  animation: pulse 2s ease-in-out infinite;
+}
+.loading-text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ====== 生词释义弹窗 ====== */
+.word-popup-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.word-popup {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx 32rpx;
+  width: 72%;
+  max-width: 600rpx;
+  text-align: center;
+  box-shadow: var(--shadow-hover);
+}
+.popup-word {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 20rpx;
+}
+.popup-meaning {
+  font-size: 30rpx;
+  color: var(--color-text);
+  line-height: 1.8;
+  margin-bottom: 32rpx;
+}
+.popup-close {
+  display: inline-block;
+  padding: 16rpx 64rpx;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}

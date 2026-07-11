@@ -1,0 +1,259 @@
+<view class="page" style="padding-bottom: {{tabBarPad}}px;">
+
+  <!-- ===== 1. 状态区 ===== -->
+  <view class="status-section">
+    <view class="status-card">
+      <view class="status-item">
+        <text class="status-num">{{masteredCount}}</text>
+        <text class="status-label">已掌握词汇</text>
+      </view>
+      <view class="status-divider"></view>
+      <view class="status-item">
+        <text class="status-num">{{totalLearned}}</text>
+        <text class="status-label">已学习单词</text>
+      </view>
+      <view class="status-divider"></view>
+      <view class="status-item">
+        <text class="status-num">{{isPro ? '∞' : (canGenerate ? '1' : '0')}}</text>
+        <text class="status-label">{{isPro ? '会员无限' : '免费剩余'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 空状态 ===== -->
+  <view class="empty-state" wx:if="{{totalLearned === 0}}">
+    <text class="empty-icon">📚</text>
+    <text class="empty-title">还没有学习记录</text>
+    <text class="empty-desc">先去学习一些单词，再来生成 AI 语境短文吧</text>
+  </view>
+
+  <block wx:if="{{totalLearned > 0}}">
+
+    <!-- ===== 2. 单词选择 Tab ===== -->
+    <view class="section">
+      <view class="section-title">选择单词</view>
+      <view class="tab-row">
+        <view class="tab-btn {{activeTab === 'recent' ? 'active' : ''}}" bindtap="onTabChange" data-tab="recent">
+          <text>最近学习</text>
+        </view>
+        <view class="tab-btn {{activeTab === 'weak' ? 'active' : ''}} {{!isPro ? 'locked' : ''}}" bindtap="onTabChange" data-tab="weak">
+          <text>掌握不牢{{!isPro ? ' 🔒' : ''}}</text>
+        </view>
+        <view class="tab-btn {{activeTab === 'random' ? 'active' : ''}} {{!isPro ? 'locked' : ''}}" bindtap="onTabChange" data-tab="random">
+          <text>随机抽取{{!isPro ? ' 🔒' : ''}}</text>
+        </view>
+        <view class="tab-btn {{activeTab === 'custom' ? 'active' : ''}} {{!isPro ? 'locked' : ''}}" bindtap="onTabChange" data-tab="custom">
+          <text>自定义{{!isPro ? ' 🔒' : ''}}</text>
+        </view>
+      </view>
+      <view class="tab-info">
+        <text class="tab-info-num">{{selectedCount}}</text>
+        <text class="tab-info-text">个单词已选中</text>
+      </view>
+
+      <!-- 词预览（非自定义 Tab） -->
+      <view class="word-preview" wx:if="{{activeTab !== 'custom' && previewWords.length > 0}}">
+        <text class="preview-chip" wx:for="{{previewWords}}" wx:key="*this">{{item}}</text>
+        <text class="preview-more" wx:if="{{selectedCount > 15}}">+{{selectedCount - 15}}</text>
+      </view>
+    </view>
+
+    <!-- 自定义选择列表 -->
+    <view class="section" wx:if="{{activeTab === 'custom'}}">
+      <input class="search-input" placeholder="搜索单词或释义..." bindinput="onCustomSearch" value="{{customSearchKey}}" />
+      <scroll-view class="custom-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="custom-item" wx:for="{{customWords}}" wx:key="word" data-word="{{item.word}}" bindtap="onCustomToggle">
+          <view class="custom-check {{customSelectedMap[item.word] ? 'checked' : ''}}">
+            <text wx:if="{{customSelectedMap[item.word]}}">✓</text>
+          </view>
+          <view class="custom-word-info">
+            <text class="custom-word">{{item.word}}</text>
+            <text class="custom-meaning ellipsis">{{item.meaning}}</text>
+          </view>
+          <text class="custom-stage">第{{item.stage}}遍</text>
+        </view>
+      </scroll-view>
+      <view class="custom-actions">
+        <text class="custom-count">已选 {{customSelectedCount}} 个</text>
+        <view class="custom-action-btn" bindtap="onCustomSelectAll">全选</view>
+        <view class="custom-action-btn" bindtap="onCustomClearAll">清空</view>
+      </view>
+    </view>
+
+    <!-- ===== 3. 数量滑块 ===== -->
+    <view class="section">
+      <view class="section-title">
+        单词数量
+        <text class="count-badge">{{wordCount}}</text>
+      </view>
+      <slider class="word-slider" min="{{minCount}}" max="{{maxCount}}" value="{{wordCount}}" block-size="24" activeColor="#6366F1" backgroundColor="#E2E8F0" bindchange="onSliderChange" disabled="{{!isPro}}" />
+      <view class="slider-hint">
+        <text wx:if="{{!isPro}}">🔒 免费用户固定 20 个，开通会员可调至 100 个</text>
+        <text wx:else>滑动选择 {{minCount}}-{{maxCount}} 个单词</text>
+      </view>
+    </view>
+
+    <!-- ===== 4. 风格选择 ===== -->
+    <view class="section">
+      <view class="section-title">文体风格</view>
+      <scroll-view class="genre-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="genre-card {{selectedGenre === 'random' ? 'active' : ''}}" bindtap="onGenreSelect" data-key="random">
+          <text class="genre-emoji">🎲</text>
+          <text class="genre-label">随机</text>
+        </view>
+        <view class="genre-card {{selectedGenre === item.key ? 'active' : ''}}" wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
+          <text class="genre-emoji">{{item.emoji}}</text>
+          <text class="genre-label">{{item.label}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- ===== 5. 生成按钮 ===== -->
+    <view class="section">
+      <!-- ★ 每日盲盒提示 -->
+      <view class="blind-box-hint" wx:if="{{selectedGenre === 'random' && todayGenre}}">
+        🎲 今日盲盒：{{todayGenre.emoji}} {{todayGenre.label}}
+      </view>
+      <view class="generate-btn {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
+        <text wx:if="{{!generating}}">✨ 生成我的专属短文</text>
+        <view wx:else class="generating-wrap">
+          <view class="loading-dot"></view>
+          <view class="loading-dot"></view>
+          <view class="loading-dot"></view>
+          <text class="generating-text">AI 创作中</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 6. 文章展示 ===== -->
+    <view class="article-section animate-fadeIn" wx:if="{{showArticle && article}}" id="article-section">
+      <view class="article-genre-tag" wx:if="{{articleGenre}}">
+        <text>{{articleGenre.label}}</text>
+      </view>
+      <view class="article-title">{{article.title}}</view>
+
+      <!-- 逐句翻译模式（新数据有 sentences） -->
+      <view class="article-content" wx:if="{{article.hasSentences}}">
+        <view class="sentence-hint">生词已标注释义 · 点击 ▼ 查看翻译</view>
+        <view class="sentence-toolbar">
+          <text class="read-progress" wx:if="{{totalSentences > 0}}">已读 {{readCount}}/{{totalSentences}} 句</text>
+          <text class="sentence-toggle-all" bindtap="onToggleAllTranslations">{{expandAll ? '收起全部翻译' : '展开全部翻译'}}</text>
+        </view>
+        <view class="sentence-block" wx:for="{{article.sentences}}" wx:key="index">
+          <view class="sentence-en">
+            <text wx:for="{{item.tokens}}" wx:for-item="tok" wx:key="idx"
+              class="{{tok.highlight ? 'hl-word' : (tok.annotation ? 'hl-annotation' : 'hl-text')}}">{{tok.text}}</text>
+            <text class="sentence-arrow" data-index="{{index}}" bindtap="onSentenceTap">{{expandedIndex === index || expandAll ? '▲' : '▼'}}</text>
+          </view>
+          <view class="sentence-zh" wx:if="{{expandedIndex === index || expandAll}}">{{item.zh}}</view>
+        </view>
+      </view>
+
+      <!-- 段落模式（旧数据兼容，无 sentences 字段） -->
+      <view class="article-content" wx:else>
+        <view class="article-para" wx:for="{{article.paragraphs}}" wx:for-item="para" wx:key="index">
+          <text wx:for="{{para}}" wx:for-item="seg" wx:for-index="idx" wx:key="idx"
+            class="{{seg.highlight ? 'hl-word' : (seg.annotation ? 'hl-annotation' : 'hl-text')}}">{{seg.text}}</text>
+        </view>
+      </view>
+
+      <!-- 金句 + 中文翻译 -->
+      <view class="article-golden" wx:if="{{article.goldenLine}}">
+        <text class="golden-quote">"</text>
+        <text class="golden-text">{{article.goldenLine}}</text>
+        <text class="golden-quote">"</text>
+        <text class="golden-zh" wx:if="{{article.goldenLineZh}}">{{article.goldenLineZh}}</text>
+      </view>
+
+      <!-- 用词统计（折叠） -->
+      <view class="stats-toggle" bindtap="onToggleStats">
+        <text>本文使用了 {{usedWordCount}} 个已学单词</text>
+        <text class="toggle-arrow">{{showStats ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+      <view class="stats-detail" wx:if="{{showStats}}">
+        <view class="stats-words">
+          <text class="stats-word" wx:for="{{article.usedWords}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="unused-list" wx:if="{{article.unusedWords.length > 0}}">
+          <text class="unused-label">未使用：</text>
+          <text class="unused-word" wx:for="{{article.unusedWords}}" wx:key="word">{{item.word}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 操作按钮 ===== -->
+    <view class="section" wx:if="{{showArticle}}">
+      <view class="action-row">
+        <view class="action-btn" bindtap="onRegenerate">🔄 重新生成</view>
+        <view class="action-btn" bindtap="onChangeWords">🔀 换一批</view>
+        <view class="action-btn" bindtap="onPoster">🖼️ 炫耀一下</view>
+      </view>
+    </view>
+
+    <!-- ===== 成就图鉴 ===== -->
+    <view class="section" wx:if="{{achievementInfo}}">
+      <view class="section-title">
+        风格图鉴
+        <text class="collection-count">{{achievementInfo.collectionCount}}/{{achievementInfo.totalGenres}}</text>
+      </view>
+      <view class="genre-collection">
+        <view class="genre-collected {{achievementInfo.genreCollection[item.key] ? 'got' : ''}}"
+              wx:for="{{genres}}" wx:key="key">
+          <text class="genre-collected-emoji">{{item.emoji}}</text>
+          <text class="genre-collected-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="collection-hint">
+        已解锁 {{achievementInfo.collectionCount}} 种风格，继续探索更多故事类型
+      </view>
+    </view>
+
+    <!-- ===== 学习报告入口 ===== -->
+    <view class="section">
+      <view class="report-entry" bindtap="onReport">
+        <text class="report-entry-icon">📊</text>
+        <view class="report-entry-text">
+          <text class="report-entry-title">学习报告</text>
+          <text class="report-entry-desc">查看本月学习数据</text>
+        </view>
+        <text class="report-entry-arrow">→</text>
+      </view>
+    </view>
+
+    <!-- ===== 7. 历史记录 ===== -->
+    <view class="section" wx:if="{{history.length > 0}}">
+      <view class="section-title">历史记录</view>
+      <view class="history-list">
+        <view class="history-item" wx:for="{{history}}" wx:key="date" data-index="{{index}}" bindtap="onHistoryTap">
+          <view class="history-info">
+            <text class="history-title ellipsis">{{item.title}}</text>
+            <text class="history-meta">{{item.genre}} · {{item.dateText}}</text>
+          </view>
+          <text class="history-arrow">→</text>
+        </view>
+      </view>
+    </view>
+
+  </block>
+
+  <!-- ===== 连续打卡礼包 ===== -->
+  <view class="gift-mask" wx:if="{{showStreakGift}}" bindtap="onStreakGiftClose">
+    <view class="gift-card" catchtap="noop">
+      <view class="gift-title">🎁 学习成就礼包</view>
+      <view class="gift-body">
+        <text class="gift-desc">恭喜你坚持连续打卡！这是对你努力的奖励：</text>
+        <view class="gift-coupon">
+          <text class="gift-coupon-title">{{streakGiftCoupon.title}}</text>
+          <text class="gift-coupon-desc">月卡仅 {{streakGiftCoupon.fee / 100}}元（原价{{streakGiftCoupon.originalFee / 100}}元）</text>
+          <text class="gift-coupon-time">⏰ 限时 1 小时有效</text>
+        </view>
+      </view>
+      <view class="gift-btn" catchtap="onStreakGiftClaim">立即领取</view>
+      <view class="gift-close" catchtap="onStreakGiftClose">稍后再说</view>
+    </view>
+  </view>
+
+  <!-- ===== 付费弹窗 ===== -->
+  <paywall show="{{showPaywall}}" bind:paid="onPaywallPaid" bind:close="onPaywallClose" bind:share="onPaywallShare" />
+
+</view>

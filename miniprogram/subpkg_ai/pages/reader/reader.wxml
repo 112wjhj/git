@@ -1,0 +1,68 @@
+<view class="reader-page" wx:if="{{!loading && article}}">
+  <!-- 文体标签 -->
+  <view class="reader-genre" wx:if="{{genre}}">
+    <text class="genre-label">{{genre.label}}</text>
+  </view>
+
+  <!-- 标题 -->
+  <view class="reader-title">{{article.title}}</view>
+
+  <!-- 文章正文（生词高亮，点击查看释义） -->
+  <view class="reader-content">
+    <view class="reader-para" wx:for="{{article.paragraphs}}" wx:for-item="para" wx:key="index">
+      <text
+        wx:for="{{para}}"
+        wx:for-item="seg"
+        wx:for-index="idx"
+        wx:key="idx"
+        class="{{seg.highlight ? 'hl-word' : 'hl-text'}}"
+        data-word="{{seg.word}}"
+        bindtap="onWordTap"
+      >{{seg.text}}</text>
+    </view>
+  </view>
+
+  <!-- 金句 -->
+  <view class="reader-golden" wx:if="{{article.goldenLine}}">
+    <text class="golden-quote">"</text>
+    <text class="golden-text">{{article.goldenLine}}</text>
+    <text class="golden-quote">"</text>
+  </view>
+
+  <!-- 引导语（免费体验「啊哈时刻」） -->
+  <view class="reader-hint">
+    恭喜！你已能读懂 AI 为你专属打造的故事。
+  </view>
+
+  <!-- 用词统计 -->
+  <view class="reader-stats" wx:if="{{article.usedWords.length > 0}}">
+    <text class="stats-label">本文用到 {{article.usedWords.length}} 个所学单词</text>
+    <view class="stats-words">
+      <text class="stats-word" wx:for="{{article.usedWords}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 未用词及原因 -->
+  <view class="reader-unused" wx:if="{{article.unusedWords.length > 0}}">
+    <text class="unused-label">未使用的单词</text>
+    <view class="unused-item" wx:for="{{article.unusedWords}}" wx:key="word">
+      <text class="unused-word">{{item.word}}</text>
+      <text class="unused-reason">{{item.reason}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="reader-loading" wx:if="{{loading}}">
+  <text class="loading-icon">✨</text>
+  <text class="loading-text">AI 正在为你创作...</text>
+</view>
+
+<!-- 生词释义弹窗 -->
+<view class="word-popup-mask" wx:if="{{showWordPopup}}" bindtap="closeWordPopup">
+  <view class="word-popup" catchtap="noop">
+    <view class="popup-word">{{popupWord}}</view>
+    <view class="popup-meaning">{{popupMeaning}}</view>
+    <view class="popup-close" bindtap="closeWordPopup">知道了</view>
+  </view>
+</view>

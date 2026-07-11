@@ -130,6 +130,10 @@
         <text class="done-streak-num">开始你的打卡之旅</text>
       </view>
       <text class="done-stat">今日已学 {{todayWords}} 个单词</text>
+
+      <!-- ★ AI 语境短文入口（每日盲盒，复习完自动出现）-->
+      <ai-article-entry words="{{aiEntryWords}}" wx:if="{{aiEntryWords.length >= 3}}"></ai-article-entry>
+
       <view class="btn btn-quick-test" bindtap="onQuickTest">
         <text class="qt-icon">⚡</text>
         <view class="qt-text">

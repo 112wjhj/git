@@ -1,5 +1,6 @@
 const dataManager = require('./services/dataManager')
 const changelog = require('./utils/changelog')
+const membershipService = require('./services/membershipService')
 
 App({
   globalData: {
@@ -16,11 +17,16 @@ App({
     })
     // 启用分享功能
     wx.showShareMenu({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] })
+    // ★ 初始化会员状态（云端为权威源，失败则本地兜底）
+    membershipService.init().catch(function (e) { console.warn('[app] 会员初始化失败:', e) })
     this.seedDemoIfNeededAsync()
     this.showChangelogIfNeeded()
 
     // ★ 启动时 Storage 自动清理：删除从未学过的词库数据
     this._autoCleanStorage()
+
+    // ★ 【沉没成本促单】连续打卡 7/14 天触发月卡 5 折券
+    this._checkStreakGift()
   },
 
   /**
@@ -129,6 +135,26 @@ App({
       return { freedKB: freedKB, removedBanks: removedBanks, beforeKB: beforeKB, afterKB: after.currentSize }
     } catch (e) {
       console.warn('[app] _autoCleanStorage 异常:', e.message || e)
+    }
+  },
+
+  /**
+   * 【沉没成本促单】连续打卡 7/14 天 → 发放月卡 5 折券
+   * 优惠券存入 qb_pending_streak_gift，AI 阅读器页弹出领取
+   */
+  _checkStreakGift() {
+    try {
+      var streakCalculator = require('./utils/streakCalculator')
+      var streakDays = streakCalculator.computeStreakDays()
+      if (streakDays !== 7 && streakDays !== 14) return
+
+      var result = membershipService.checkStreakGift(streakDays)
+      if (result.gift) {
+        wx.setStorageSync('qb_pending_streak_gift', result.coupon)
+        console.log('[app] 🎁 连续打卡', streakDays, '天，发放月卡5折券')
+      }
+    } catch (e) {
+      console.warn('[app] streak gift check failed:', e.message)
     }
   },
 

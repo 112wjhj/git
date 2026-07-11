@@ -1,0 +1,74 @@
+<!-- ===== 付费弹窗（价格锚定布局）===== -->
+<view class="paywall-mask" wx:if="{{show}}" bindtap="onClose">
+  <view class="paywall-card" catchtap="noop">
+
+    <!-- 关闭按钮 -->
+    <view class="paywall-close-btn" catchtap="onClose">✕</view>
+
+    <!-- 场景化标题（★ 连点 5 次触发测试解锁）-->
+    <view class="paywall-title" bindtap="onTitleTap">开启你的 AI 小说家之旅</view>
+    <view class="paywall-subtitle">用你的单词，写属于你的故事</view>
+
+    <!-- 优惠券提示 -->
+    <view class="coupon-banner" wx:if="{{coupon}}">
+      <text class="coupon-icon">🎁</text>
+      <text class="coupon-text">{{coupon.title}} · 限时1小时</text>
+    </view>
+
+    <!-- ===== 价格列表（锚定效应）===== -->
+    <view class="price-list">
+
+      <!-- 永久卡（锚定项 · 淡化在上）-->
+      <view class="price-card anchor {{selectedId === 'lifetime' ? 'selected' : ''}}"
+            catchtap="onSelect" data-id="lifetime">
+        <view class="price-left">
+          <text class="price-name">永久卡</text>
+          <text class="price-desc">一次购买，终身使用</text>
+        </view>
+        <text class="price-fee">{{lifetimeFee}}</text>
+      </view>
+
+      <!-- 月卡（★ 推荐 · 高亮放大）-->
+      <view class="price-card recommend {{selectedId === 'monthly' ? 'selected' : ''}}"
+            catchtap="onSelect" data-id="monthly">
+        <view class="recommend-badge">🔥 推荐</view>
+        <view class="price-left">
+          <text class="price-name">月卡</text>
+          <text class="price-desc">每天只需 0.6 元 · 30天无限</text>
+        </view>
+        <view class="price-right">
+          <text class="price-fee {{monthlyDiscounted ? 'fee-discount' : ''}}">{{monthlyFee}}</text>
+          <text class="price-original" wx:if="{{monthlyDiscounted}}">{{monthlyOriginalFee}}</text>
+        </view>
+      </view>
+
+      <!-- 周卡 + 单次（小卡并排）-->
+      <view class="price-row">
+        <view class="price-card small {{selectedId === 'weekly' ? 'selected' : ''}}"
+              catchtap="onSelect" data-id="weekly">
+          <text class="price-name-sm">周卡</text>
+          <text class="price-fee-sm">{{weeklyFee}}</text>
+          <text class="price-desc-sm">7天无限</text>
+        </view>
+        <view class="price-card small {{selectedId === 'single' ? 'selected' : ''}}"
+              catchtap="onSelect" data-id="single">
+          <text class="price-name-sm">单次</text>
+          <text class="price-fee-sm">{{singleFee}}</text>
+          <text class="price-desc-sm">解锁1篇</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 分享解锁入口 ===== -->
+    <button class="share-btn" open-type="share" bindtap="onShareTap">
+      📤 分享给好友，免费解锁 1 篇
+    </button>
+
+    <!-- ===== 开通按钮 ===== -->
+    <view class="pay-btn {{paying ? 'disabled' : ''}}" catchtap="onPay">
+      <text wx:if="{{!paying}}">立即{{selectedId === 'single' ? '解锁' : '开通'}}</text>
+      <text wx:else>处理中...</text>
+    </view>
+
+  </view>
+</view>

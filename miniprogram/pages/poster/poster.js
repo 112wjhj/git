@@ -11,6 +11,7 @@ const W = 750
 const H_DAILY = 1050
 const H_GRADUATE = 1100
 const H_PROFILE = 1050
+const H_AI_ARTICLE = 1100
 
 Page({
   data: {
@@ -24,6 +25,7 @@ Page({
   _wordsCount: 0, _dayDone: 1, _dayTotal: 10, _percent: 0,
   _totalWords: 0, _streakDays: 0, _totalStudyDays: 0,
   _date: '',
+  _articleTitle: '', _goldenLine: '', _genreLabel: '',
 
   onLoad(options) {
     const mode = options.mode || 'daily'
@@ -46,6 +48,11 @@ Page({
       this._totalWords = parseInt(options.totalWords) || 0
       this._streakDays = parseInt(options.streakDays) || 0
       this._totalStudyDays = parseInt(options.totalStudyDays) || 0
+    } else if (mode === 'ai-article') {
+      this._articleTitle = decodeURIComponent(options.articleTitle || 'AI 专属短文')
+      this._goldenLine = decodeURIComponent(options.goldenLine || '')
+      this._genreLabel = decodeURIComponent(options.genreLabel || '')
+      this._totalStudyDays = parseInt(options.totalStudyDays) || 0
     } else {
       this._dayDone = parseInt(options.dayDone) || 1
       this._dayTotal = parseInt(options.dayTotal) || 10
@@ -54,7 +61,7 @@ Page({
     const d = new Date()
     this._date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`
 
-    const canvasH = mode === 'graduate' ? H_GRADUATE : mode === 'profile' ? H_PROFILE : H_DAILY
+    const canvasH = mode === 'graduate' ? H_GRADUATE : mode === 'profile' ? H_PROFILE : mode === 'ai-article' ? H_AI_ARTICLE : H_DAILY
     const dpr = wx.getSystemInfoSync().pixelRatio || 2
     this.setData({ canvasWpx: W / dpr, canvasHpx: canvasH / dpr }, () => {
       this._drawPoster()
@@ -77,7 +84,7 @@ Page({
         const canvas = res[0].node
         const ctx = canvas.getContext('2d')
         const dpr = wx.getSystemInfoSync().pixelRatio || 2
-        const canvasH = this._mode === 'graduate' ? H_GRADUATE : this._mode === 'profile' ? H_PROFILE : H_DAILY
+        const canvasH = this._mode === 'graduate' ? H_GRADUATE : this._mode === 'profile' ? H_PROFILE : this._mode === 'ai-article' ? H_AI_ARTICLE : H_DAILY
         // 缓冲区 = 逻辑尺寸 × dpr，确保 ctx.scale(dpr) 后逻辑坐标系(0~750)完整映射到设备像素
         canvas.width = W * dpr
         canvas.height = canvasH * dpr
@@ -142,6 +149,8 @@ Page({
       this._renderGraduate(ctx)
     } else if (this._mode === 'profile') {
       this._renderProfile(ctx)
+    } else if (this._mode === 'ai-article') {
+      this._renderAiArticle(ctx)
     } else {
       this._renderDaily(ctx)
     }
@@ -297,6 +306,147 @@ Page({
   },
 
   /* =============================================
+     AI 短文海报
+     ============================================= */
+  _renderAiArticle(ctx) {
+    const w = W, h = H_AI_ARTICLE
+    const color = '#6366F1'
+    const title = this._articleTitle || 'AI 专属短文'
+    const golden = this._goldenLine || ''
+    const genre = this._genreLabel || ''
+    const studyDays = this._totalStudyDays || 0
+    const date = this._date
+
+    // 背景
+    ctx.fillStyle = '#FFFFFF'
+    ctx.fillRect(0, 0, w, h)
+
+    // 顶部渐变条
+    const grad = ctx.createLinearGradient(0, 0, w, 0)
+    grad.addColorStop(0, color)
+    grad.addColorStop(1, this._lightenColor(color, 0.3))
+    ctx.fillStyle = grad
+    ctx.beginPath()
+    ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, 220)
+    ctx.quadraticCurveTo(w / 2, 300, 0, 220)
+    ctx.closePath(); ctx.fill()
+
+    // 标题区
+    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 52px sans-serif'; ctx.textAlign = 'center'
+    ctx.fillText('✨ AI 语境短文', w / 2, 100)
+    ctx.font = 'bold 28px sans-serif'
+    ctx.fillText('七遍词 · 用你的单词写故事', w / 2, 145)
+    ctx.font = '22px sans-serif'
+    ctx.fillText(genre ? '文体：' + genre : '', w / 2, 185)
+
+    // 日期
+    ctx.fillStyle = '#9CA3AF'; ctx.font = '24px sans-serif'; ctx.fillText(date, w / 2, 255)
+
+    // 文章标题
+    ctx.fillStyle = '#1F2937'; ctx.font = 'bold 40px sans-serif'
+    // 标题过长时截断
+    let displayTitle = title
+    if (ctx.measureText(displayTitle).width > w - 120) {
+      while (ctx.measureText(displayTitle + '...').width > w - 120 && displayTitle.length > 0) {
+        displayTitle = displayTitle.slice(0, -1)
+      }
+      displayTitle += '...'
+    }
+    ctx.fillText(displayTitle, w / 2, 340)
+
+    // 分隔线
+    ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1
+    ctx.beginPath(); ctx.moveTo(80, 390); ctx.lineTo(w - 80, 390); ctx.stroke()
+
+    // 金句区
+    if (golden) {
+      // 金句背景
+      ctx.fillStyle = '#FFF8EC'
+      this._roundRect(ctx, 80, 420, w - 160, 180, 16)
+      ctx.fill()
+
+      // 左侧竖线
+      ctx.fillStyle = '#F59E0B'
+      ctx.fillRect(80, 420, 6, 180)
+
+      // 引号
+      ctx.fillStyle = '#F59E0B'; ctx.font = 'bold 48px serif'; ctx.textAlign = 'left'
+      ctx.fillText('"', 100, 470)
+
+      // 金句文字（自动换行）
+      ctx.fillStyle = '#92400E'; ctx.font = 'italic 26px sans-serif'
+      this._drawWrappedText(ctx, golden, 130, 480, w - 220, 40)
+
+      ctx.textAlign = 'center'
+    }
+
+    // 学习天数
+    const statsY = golden ? 650 : 440
+    ctx.fillStyle = '#6366F1'; ctx.font = 'bold 48px sans-serif'; ctx.textAlign = 'center'
+    ctx.fillText(studyDays + ' 天', w / 2, statsY)
+    ctx.fillStyle = '#6B7280'; ctx.font = '24px sans-serif'
+    ctx.fillText('坚持学习', w / 2, statsY + 35)
+
+    // 激励语
+    ctx.fillStyle = '#9CA3AF'; ctx.font = 'italic 24px sans-serif'
+    ctx.fillText('每一个单词，都是通往世界的钥匙', w / 2, statsY + 100)
+
+    // 品牌
+    const brandY = statsY + 140
+    ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1
+    ctx.beginPath(); ctx.moveTo(80, brandY); ctx.lineTo(w - 80, brandY); ctx.stroke()
+    ctx.fillStyle = '#6B7280'; ctx.font = '22px sans-serif'
+    ctx.fillText('七遍词 · AI 语境短文', w / 2, brandY + 35)
+
+    // 小程序码
+    const qrSize = 160
+    const qrX = (w - qrSize) / 2
+    const qrY = brandY + 55
+    if (this._qrImage) {
+      ctx.drawImage(this._qrImage, qrX, qrY, qrSize, qrSize)
+    } else {
+      ctx.save()
+      ctx.fillStyle = '#F9FAFB'
+      ctx.strokeStyle = '#D1D5DB'
+      ctx.lineWidth = 2
+      ctx.setLineDash([8, 6])
+      this._roundRect(ctx, qrX, qrY, qrSize, qrSize, 16)
+      ctx.fill(); ctx.stroke()
+      ctx.setLineDash([])
+      ctx.fillStyle = '#9CA3AF'
+      ctx.font = '32px sans-serif'; ctx.textAlign = 'center'
+      ctx.fillText('☁', qrX + qrSize / 2, qrY + 50)
+      ctx.font = '20px sans-serif'
+      ctx.fillText('扫一扫', qrX + qrSize / 2, qrY + 82)
+      ctx.fillText('一起背单词', qrX + qrSize / 2, qrY + 110)
+      ctx.restore()
+    }
+    ctx.fillStyle = '#B0B7C3'; ctx.font = '18px sans-serif'; ctx.textAlign = 'center'
+    ctx.fillText('长按识别小程序码，一起背单词', w / 2, qrY + qrSize + 30)
+
+    this._exportImage()
+  },
+
+  /** Canvas 文字自动换行 */
+  _drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+    const chars = text.split('')
+    let line = ''
+    let lineY = y
+    for (let i = 0; i < chars.length; i++) {
+      const testLine = line + chars[i]
+      if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+        ctx.fillText(line, x, lineY)
+        line = chars[i]
+        lineY += lineHeight
+        if (lineY > y + lineHeight * 3) break // 最多 4 行
+      } else {
+        line = testLine
+      }
+    }
+    if (line) ctx.fillText(line, x, lineY)
+  },
+
+  /* =============================================
      每日打卡海报
      ============================================= */
   _renderDaily(ctx) {
@@ -445,7 +595,9 @@ Page({
       ? `🎓 我已完成「${this._bankName}」十七天完整周期！累计背诵 ${this._totalWords} 个单词`
       : this._mode === 'profile'
         ? `📊 成长足迹 · 累计学习 ${this._totalWords} 个单词，连续打卡 ${this._streakDays} 天`
-        : `我已完成「${this._bankName}」第 ${this._dayDone} 天打卡 · 进度 ${this._percent}%`
+        : this._mode === 'ai-article'
+          ? `✨ AI 用我学的单词写了篇英语短文，快来看看！`
+          : `我已完成「${this._bankName}」第 ${this._dayDone} 天打卡 · 进度 ${this._percent}%`
     return {
       title,
       path: '/pages/index/index',
