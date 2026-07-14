@@ -26,14 +26,30 @@ const TEMP_URL_TTL = 50 * 60 * 1000  // 50 分钟（云存储签名有效期 2 �
 
 // ==================== 内部工具 ====================
 
-/** 销毁当前音频实例 */
+/** 停止当前播放并清除回调（★ 不销毁，复用全局 AudioContext） */
 function _cleanup() {
   _seq++
   if (audioCtx) {
     try { audioCtx.stop() } catch (e) {}
-    try { audioCtx.destroy() } catch (e) {}
-    audioCtx = null
+    try { audioCtx.offError() } catch (e) {}
+    try { audioCtx.offCanplay() } catch (e) {}
+    try { audioCtx.offEnded() } catch (e) {}
+    // ★ 不 destroy，复用全局实例，减少创建开销
   }
+}
+
+/** ★ 获取可复用的 AudioContext（优先复用全局实例，无则创建） */
+function _getAudioCtx() {
+  if (audioCtx) {
+    try { audioCtx.stop() } catch (e) {}
+    try { audioCtx.offError() } catch (e) {}
+    try { audioCtx.offCanplay() } catch (e) {}
+    try { audioCtx.offEnded() } catch (e) {}
+    return audioCtx
+  }
+  audioCtx = wx.createInnerAudioContext()
+  audioCtx.obeyMuteSwitch = false
+  return audioCtx
 }
 
 /** 将云存储 fileID 存入 localStorage */
@@ -107,37 +123,25 @@ function _playFromURL(word, url, seq) {
       return
     }
     try {
-      audioCtx = wx.createInnerAudioContext()
-      audioCtx.obeyMuteSwitch = false
+      const ctx = _getAudioCtx()
       let settled = false
       const finish = (ok) => {
         if (!settled) {
           settled = true
-          // ★ 播放失败时主动清理，避免残留损坏的 AudioContext
-          if (!ok) {
-            try { audioCtx.stop() } catch (e) {}
-            try { audioCtx.destroy() } catch (e) {}
-            audioCtx = null
-          }
+          if (!ok) { try { ctx.stop() } catch (e) {} }
           resolve(ok)
         }
       }
-      audioCtx.onError(err => {
+      ctx.onError(err => {
         console.warn('[TTS] URL播放失败:', word, err.errCode || err.errMsg)
         finish(false)
       })
-      // ★ 用 onCanplay 作为真正的成功信号（音频缓冲区就绪 = 解码成功）
-      // 不依赖盲目的超时——超时应该在 onError 之前还是之后是不确定的
-      audioCtx.onCanplay(() => {
-        if (!settled) finish(true)
-      })
-      audioCtx.src = url
-      audioCtx.play()
-      // ★ 2s 兜底超时：如果 onCanplay 和 onError 都没触发（极端情况），
-      // 视为失败以让 playWord 降级到 L1.5/L2
-      setTimeout(() => finish(false), 2000)
+      ctx.src = url
+      ctx.play()
+      // ★ 不等 onCanplay，play() 后 500ms 即认为成功（音频已在后台缓冲播放）
+      setTimeout(() => { if (!settled) finish(true) }, 500)
     } catch (e) {
-      console.warn('[TTS] 创建音频实例失败:', word, e)
+      console.warn('[TTS] 音频实例异常:', word, e)
       resolve(false)
     }
   })
@@ -155,16 +159,13 @@ function _playFromFileID(word, fileID, seq) {
     const cached = _getCachedTempURL(fileID)
     if (cached && typeof cached === 'string' && cached.startsWith('http')) {
       try {
-        audioCtx = wx.createInnerAudioContext()
-        audioCtx.obeyMuteSwitch = false
+        const ctx = _getAudioCtx()
         let settled = false
         const finish = (ok) => {
           if (!settled) {
             settled = true
             if (!ok) {
-              try { audioCtx.stop() } catch (e) {}
-              try { audioCtx.destroy() } catch (e) {}
-              audioCtx = null
+              try { ctx.stop() } catch (e) {}
               // ★ 缓存 URL 失效，清除缓存+localStorage 中的 tempURL 标记
               _tempUrlCache.delete(fileID)
               _markTempURLStale(word)
@@ -172,16 +173,16 @@ function _playFromFileID(word, fileID, seq) {
             resolve(ok)
           }
         }
-        audioCtx.onError(err => {
+        ctx.onError(err => {
           console.warn('[TTS] 缓存URL播放失败:', word, err.errCode || err.errMsg)
           finish(false)
         })
-        audioCtx.src = cached
-        audioCtx.play()
-        setTimeout(() => finish(true), 400)
+        ctx.src = cached
+        ctx.play()
+        setTimeout(() => { if (!settled) finish(true) }, 500)
         return
       } catch (e) {
-        console.warn('[TTS] 缓存URL创建音频失败:', word, e)
+        console.warn('[TTS] 缓存URL音频异常:', word, e)
         _tempUrlCache.delete(fileID)
       }
     }
@@ -207,37 +208,34 @@ function _playFromFileID(word, fileID, seq) {
         _setCachedTempURL(fileID, url)
 
         try {
-          audioCtx = wx.createInnerAudioContext()
-          audioCtx.obeyMuteSwitch = false
+          const ctx = _getAudioCtx()
 
           let settled = false
           const finish = (ok) => {
             if (settled) return
             settled = true
             if (!ok) {
-              try { audioCtx.stop() } catch (e) {}
-              try { audioCtx.destroy() } catch (e) {}
-              audioCtx = null
+              try { ctx.stop() } catch (e) {}
               _tempUrlCache.delete(fileID)
             }
             resolve(ok)
           }
 
-          audioCtx.onError(err => {
+          ctx.onError(err => {
             console.warn('[TTS] 云端播放失败:', word, err.errCode || err.errMsg)
             finish(false)
           })
 
-          audioCtx.src = url
-          audioCtx.play()
+          ctx.src = url
+          ctx.play()
 
-          // 300ms 宽限期后保存 tempURL 到 localStorage
+          // 500ms 后保存 tempURL 到 localStorage 并返回成功
           setTimeout(() => {
             _setStorageWithTempURL(word, fileID, url)
             finish(true)
-          }, 400)
+          }, 500)
         } catch (e) {
-          console.warn('[TTS] 云端创建音频失败:', word, e)
+          console.warn('[TTS] 云端音频异常:', word, e)
           resolve(false)
         }
       },
@@ -299,6 +297,7 @@ async function playWord(word, options = {}) {
   }
 
   _cleanup()
+  _lastPlayTime = Date.now()  // ★ 记录每次播放时间（供切后台恢复检查用）
   const seq = _seq
 
   // ====== L1：localStorage 缓存 → 直接播放 tempURL ======
@@ -357,16 +356,10 @@ async function playWord(word, options = {}) {
     const { url: playUrl, directUrl, fileID } = cfRes.result
 
     // ★ 降级顺序：云存储链接 → 客户端重取 → 有道直链兜底
-    try {
-      audioCtx = wx.createInnerAudioContext()
-    } catch (e) {
-      console.warn('[TTS] 创建 AudioContext 失败:', word, e)
-      return
-    }
-    audioCtx.obeyMuteSwitch = false
+    const ctx = _getAudioCtx()
 
     let retries = 0
-    audioCtx.onError(async err => {
+    ctx.onError(async err => {
       console.warn('[TTS] 播放失败:', word, err.errCode || err.errMsg)
       retries++
       // 第1次降级：客户端重新取临时链接
@@ -377,8 +370,8 @@ async function playWord(word, options = {}) {
           const item = res.fileList[0]
           const newUrl = item && item.tempFileURL
           if (newUrl && item.status !== 403 && item.status !== 404) {
-            audioCtx.src = newUrl
-            audioCtx.play()
+            ctx.src = newUrl
+            ctx.play()
             return
           }
         } catch (e) {}
@@ -386,8 +379,8 @@ async function playWord(word, options = {}) {
       // 第2次降级：有道直链（慢但可靠）
       if (retries >= 2 && directUrl) {
         console.log('[TTS] 降级有道直链:', word)
-        audioCtx.src = directUrl
-        audioCtx.play()
+        ctx.src = directUrl
+        ctx.play()
         return
       }
       if (options.showError) {
@@ -395,8 +388,8 @@ async function playWord(word, options = {}) {
       }
     })
 
-    audioCtx.src = playUrl || directUrl || ''
-    audioCtx.play()
+    ctx.src = playUrl || directUrl || ''
+    ctx.play()
 
     // 后台异步：缓存 fileID + 临时链接
     if (fileID) _cacheToLocal(word, fileID, playUrl)
@@ -541,4 +534,57 @@ async function prefetchTempUrls(words) {
   }
 }
 
-module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls }
+/**
+ * ★ 预载发音组合函数：先从数据库批量获取 fileID，再批量预取 tempURL
+ * 完成后播放时 L1（tempURL 直接播放）可命中，零网络开销，秒播
+ * @param {string[]} words 单词数组
+ * @param {function} [onProgress] 进度回调 (loaded, total)
+ */
+async function preloadAndPrefetch(words, onProgress) {
+  if (!words || words.length === 0) return
+
+  // 第 1 步：从数据库批量获取 fileID → 存 localStorage
+  await preloadAudio(words, onProgress)
+
+  // 第 2 步：批量预取 tempURL → 存内存缓存 + localStorage
+  await prefetchTempUrls(words)
+}
+
+/** ★ 切后台回来时检查是否需要重建 AudioContext（超过 5 分钟未播放则重建） */
+function checkAndRebuild() {
+  if (audioCtx && _lastPlayTime && Date.now() - _lastPlayTime > 5 * 60 * 1000) {
+    console.log('[TTS] 切后台超 5 分钟，重建 AudioContext')
+    try { audioCtx.stop() } catch (e) {}
+    try { audioCtx.destroy() } catch (e) {}
+    audioCtx = null
+  }
+}
+
+/** ★ 定期清理过期的 TTS localStorage 缓存（超过 7 天未访问） */
+function _cleanupOldStorage() {
+  try {
+    const info = wx.getStorageInfoSync()
+    const keys = info.keys || []
+    const now = Date.now()
+    const MAX_AGE = 7 * 24 * 60 * 60 * 1000  // 7 天
+    let cleaned = 0
+    for (const key of keys) {
+      if (!key.startsWith(STORAGE_PREFIX)) continue
+      try {
+        const raw = wx.getStorageSync(key)
+        if (!raw) continue
+        const data = typeof raw === 'string' ? JSON.parse(raw) : raw
+        if (data && data.t && (now - data.t > MAX_AGE)) {
+          wx.removeStorageSync(key)
+          cleaned++
+        }
+      } catch (e) {}
+    }
+    if (cleaned > 0) console.log('[TTS] 清理过期缓存:', cleaned, '条')
+  } catch (e) {}
+}
+
+// ★ 模块加载时执行一次缓存清理
+try { _cleanupOldStorage() } catch (e) {}
+
+module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls, preloadAndPrefetch, checkAndRebuild }

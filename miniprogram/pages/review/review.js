@@ -229,9 +229,9 @@ Page({
     }
     this._playCurrentWord()
     this._updateCurrentExample()
-    // 预取单词音频链接
+    // 预载发音：先获取 fileID，再预取 tempURL，播放时秒播
     const wordsToPrefetch = (this.data.words || []).map(w => w.word)
-    ttsService.prefetchTempUrls(wordsToPrefetch).catch(() => {})
+    ttsService.preloadAndPrefetch(wordsToPrefetch).catch(() => {})
   },
 
   /** 用规则算法补充 syllables 字段 */

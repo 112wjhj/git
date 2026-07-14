@@ -1,0 +1,107 @@
+.pp-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+.pp-sheet {
+  background: #FFF;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  max-width: 640rpx;
+  width: 100%;
+  box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.15);
+}
+.pp-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  text-align: center;
+  color: #1F2937;
+  margin-bottom: 8rpx;
+}
+.pp-desc {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+.pp-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  justify-content: center;
+  margin-bottom: 28rpx;
+}
+.pp-option {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #374151;
+  background: #F3F4F6;
+  border-radius: 16rpx;
+  border: 2rpx solid transparent;
+}
+.pp-option.active {
+  color: #6366F1;
+  background: #EEF2FF;
+  border-color: #6366F1;
+}
+.pp-option:active { transform: scale(0.95); }
+.pp-custom {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #F3F4F6;
+  border-bottom: 1rpx solid #F3F4F6;
+  margin-bottom: 24rpx;
+}
+.pp-custom-label {
+  font-size: 26rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+.pp-custom-input {
+  flex: 1;
+  height: 64rpx;
+  background: #F3F4F6;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+}
+.pp-custom-btn {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #6366F1;
+  background: #EEF2FF;
+  padding: 12rpx 24rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+.pp-custom-btn:active { background: #E0E7FF; }
+.pp-preview {
+  font-size: 26rpx;
+  color: #6366F1;
+  text-align: center;
+  margin-bottom: 28rpx;
+  font-weight: 600;
+}
+.pp-confirm {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFF;
+  text-align: center;
+  padding: 22rpx 0;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+.pp-confirm:active { transform: scale(0.97); }

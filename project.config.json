@@ -3,6 +3,8 @@
   "miniprogramRoot": "miniprogram/",
   "cloudfunctionRoot": "cloudfunctions/",
   "setting": {
-    "minified": true
+    "minified": true,
+    "enhance": true,
+    "es6": true
   }
 }

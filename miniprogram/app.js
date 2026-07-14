@@ -23,6 +23,13 @@ App({
     this._autoCleanStorage()
   },
 
+  /** ★ 切后台回来时检查 TTS AudioContext 是否需要重建 */
+  onShow() {
+    try {
+      require('./services/ttsService').checkAndRebuild()
+    } catch (e) {}
+  },
+
   /**
    * ★ Storage 自动清理：删除无学习进度的词库以释放空间
    *

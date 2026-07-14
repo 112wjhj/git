@@ -9,10 +9,16 @@
     <text class="h-sub">基于艾宾浩斯遗忘曲线 · 七遍永久记忆</text>
   </view>
 
-  <!-- 使用说明入口 -->
-  <view class="manual-entry" bindtap="onShowManual">
-    <text class="manual-entry-icon">📋</text>
-    <text class="manual-entry-label">使用说明</text>
+  <!-- 使用说明 + 使用教程入口 -->
+  <view class="manual-row">
+    <view class="manual-entry" bindtap="onShowManual">
+      <text class="manual-entry-icon">📋</text>
+      <text class="manual-entry-label">使用说明</text>
+    </view>
+    <view class="manual-entry" bindtap="onShowTutorial">
+      <text class="manual-entry-icon">📖</text>
+      <text class="manual-entry-label">使用教程</text>
+    </view>
   </view>
 
   <!-- ======== 无学习计划：引导前往词库广场 ======== -->
@@ -221,7 +227,7 @@
 
   <!-- 使用说明弹窗 -->
   <view class="guide-overlay" wx:if="{{showManual}}" catchtap="onHideManual">
-    <view class="guide-card manual-card" catchtap="">
+    <view class="guide-card manual-card" catchtap="noop">
       <view class="guide-title">使用说明</view>
 
       <view class="manual-block">
@@ -262,6 +268,30 @@
       </view>
 
       <view class="guide-btn" bindtap="onHideManual">知道了</view>
+    </view>
+  </view>
+
+  <!-- ===== 使用教程弹窗（与使用说明同结构） ===== -->
+  <view class="guide-overlay" wx:if="{{showTutorial}}" catchtap="onHideTutorial">
+    <view class="guide-card manual-card" catchtap="noop">
+      <view class="tut-close" bindtap="onHideTutorial">✕</view>
+      <view class="guide-title">📖 使用教程</view>
+
+      <!-- 教程步骤列表 -->
+      <view class="tut-step" wx:for="{{tutorialSteps}}" wx:key="title">
+        <view class="tut-step-head">
+          <text class="tut-step-icon">{{item.icon}}</text>
+          <text class="tut-step-title">{{item.title}}</text>
+        </view>
+        <text class="tut-step-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+        <!-- 要点列表 -->
+        <view class="tut-tip" wx:for="{{item.tips}}" wx:for-item="tip" wx:key="*this">
+          <text class="tut-tip-dot">·</text>
+          <text class="tut-tip-text">{{tip}}</text>
+        </view>
+      </view>
+
+      <view class="guide-btn" bindtap="onHideTutorial">我知道了</view>
     </view>
   </view>
 </view>

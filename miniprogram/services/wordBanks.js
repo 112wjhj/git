@@ -14,10 +14,10 @@ const BANK_META = [
   { id: 'b2',      name: 'B2核心词',    count: 3740, pkg: 'subpkg_bank4' },
   { id: 'c1',      name: 'C1核心词',    count: 2905, pkg: 'subpkg_bank4' },
   { id: 'c2',       name: 'C2核心词',     count: 7213, pkg: 'subpkg_bank4' },
-  { id: 'zhongkao', name: '小学核心词',  count: 1616, pkg: 'subpkg_bank4' },
+  { id: 'zhongkao', name: '中考核心词',  count: 1616, pkg: 'subpkg_bank4' },
   { id: 'gaozhikao',name: '高职考核心词',count: 1610, pkg: 'subpkg_bank4' },
   { id: 'zhuanshengben', name: '专升本核心词', count: 4985, pkg: 'subpkg_bank4' },
-  { id: 'xiaoxue',       name: '中考核心词',   count: 2419, pkg: 'subpkg_bank4' },
+  { id: 'xiaoxue',       name: '小学核心词',   count: 2419, pkg: 'subpkg_bank4' },
   { id: 'xuewei',       name: '学位英语核心词', count: 3831, pkg: 'subpkg_bank1' },
   { id: 'pets3',       name: '公共英语三级',   count: 3559,  pkg: 'subpkg_bank4' },
 ]

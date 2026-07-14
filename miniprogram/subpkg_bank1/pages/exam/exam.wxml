@@ -106,7 +106,7 @@
     <view class="result-desc">
       已认识 {{rememberedCount}} 个，剩余 {{forgottenCount}} 个需要学习
     </view>
-    <view class="btn btn-primary btn-lg" bindtap="onFinish">
+    <view class="btn btn-primary btn-lg" bindtap="onShowPartPicker">
       开始学习
     </view>
   </view>
@@ -139,4 +139,8 @@
       </view>
     </view>
   </view>
+
+  <!-- ★ 份数选择器组件（独立组件，catch:tap 防冒泡） -->
+  <part-picker show="{{showPartPicker}}" word-count="{{unknownCount}}"
+               bind:confirm="onPartConfirm" bind:close="onPartPickerClose" />
 </view>

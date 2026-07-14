@@ -24,7 +24,14 @@ Page({
     exampleEn: '',
     exampleZh: '',
     // 自动保存定时器
-    _autoSaveTimer: null
+    _autoSaveTimer: null,
+    // ★ 份数选择器
+    showPartPicker: false,
+    selectedParts: 10,
+    customParts: '',
+    partOptions: [5, 10, 15, 20, 25, 30],
+    unknownCount: 0,
+    wordsPerPart: 0
   },
 
   _unknownWords: null,
@@ -493,53 +500,86 @@ Page({
     // ★ 不再清除 SAVE_KEY —— 移到了 onFinish 中
   },
 
-  onFinish() {
-    // ★ 真正提交时才清除保存的进度
-    try { wx.removeStorageSync(this.SAVE_KEY) } catch (e) {}
-    wx.showLoading({ title: '准备学习...' })
-    const { bankId, bankName } = this.data
-    const unknownWords = this._unknownWords || []
+  // ===== ★ 份数选择器（使用独立组件，catch:tap 防冒泡） =====
 
+  /** 点击"开始学习"→ 弹出份数选择器组件 */
+  onShowPartPicker() {
+    var unknownWords = this._unknownWords || []
     if (unknownWords.length === 0) {
-      wx.hideLoading()
       wx.showModal({
         title: '太厉害了！',
         content: '这个词库中的单词你全认识了！试试其他词库吧。',
         showCancel: false,
-        success: () => wx.navigateBack()
+        success: function () { wx.navigateBack() }
       })
       return
     }
+    console.log('[exam] onShowPartPicker, unknownCount:', unknownWords.length)
+    this.setData({ showPartPicker: true, unknownCount: unknownWords.length })
+  },
 
-    const parts = dataManager.splitIntoParts(unknownWords, 10)
-    const wordsWithPart = []
-    parts.forEach((partWords, partIdx) => {
-      partWords.forEach(w => {
-        wordsWithPart.push({
-          id: w.id, word: w.word, phonetic: w.phonetic, meaning: w.meaning,
-          part: partIdx + 1
+  /** ★ 组件确认回调 — 收到份数后：保存计划 → 跳转学习页 */
+  onPartConfirm(e) {
+    var partCount = parseInt(e.detail.count) || 10
+    console.log('[exam] onPartConfirm, count:', partCount)
+    this.setData({ showPartPicker: false })
+
+    try {
+      // 第一步：清除旧保存点
+      try { wx.removeStorageSync(this.SAVE_KEY) } catch (e2) {}
+
+      var bankId = this.data.bankId
+      var bankName = this.data.bankName
+      var unknownWords = this._unknownWords || []
+
+      if (unknownWords.length === 0) {
+        wx.showModal({ title: '提示', content: '没有需要学习的单词', showCancel: false })
+        return
+      }
+
+      // 第二步：分份 + 保存学习计划到 Storage
+      var parts = dataManager.splitIntoParts(unknownWords, partCount)
+      var wordsWithPart = []
+      parts.forEach(function (partWords, partIdx) {
+        partWords.forEach(function (w) {
+          wordsWithPart.push({
+            id: w.id, word: w.word, phonetic: w.phonetic, meaning: w.meaning,
+            part: partIdx + 1
+          })
         })
       })
-    })
 
-    dataManager.saveStudyPlan({
-      bankId, bankName, totalWords: unknownWords.length,
-      partCount: 10, currentPart: 1, createdAt: Date.now()
-    })
+      dataManager.saveStudyPlan({
+        bankId: bankId, bankName: bankName, totalWords: unknownWords.length,
+        partCount: partCount, currentPart: 1, createdAt: Date.now()
+      })
 
-    const progress = {}
-    wordsWithPart.forEach(w => {
-      progress[w.id] = {
-        wordId: w.id, part: w.part, stage: 0,
-        nextReviewAt: 0, forgottenCount: 0
-      }
-    })
-    dataManager.saveProgress(progress)
-    dataManager.saveUnknownWords(wordsWithPart)
+      var progress = {}
+      wordsWithPart.forEach(function (w) {
+        progress[w.id] = {
+          wordId: w.id, part: w.part, stage: 0,
+          nextReviewAt: 0, forgottenCount: 0
+        }
+      })
+      dataManager.saveProgress(progress)
+      dataManager.saveUnknownWords(wordsWithPart)
 
-    wx.hideLoading()
-    wx.showToast({ title: `保留 ${unknownWords.length} 个单词`, icon: 'success', duration: 2000 })
-    setTimeout(() => wx.navigateBack(), 1000)
+      console.log('[exam] 学习计划已保存，bankId:', bankId, 'parts:', partCount)
+
+      // 第三步：直接跳转学习页（redirectTo 替换 exam 页，返回时回到词库广场）
+      var pkg = wordBanks.getBankPkg(bankId) || 'subpkg_bank1'
+      var studyUrl = '/' + pkg + '/pages/study/study?part=1'
+      console.log('[exam] 跳转学习页:', studyUrl)
+      wx.redirectTo({ url: studyUrl })
+    } catch (err) {
+      console.error('[exam] 创建学习计划异常:', err)
+      wx.showModal({ title: '创建失败', content: err.message || String(err), showCancel: false })
+    }
+  },
+
+  /** 组件关闭回调（点蒙层或关闭） */
+  onPartPickerClose() {
+    this.setData({ showPartPicker: false })
   },
 
   onPlaySound() {

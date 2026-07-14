@@ -1,0 +1,34 @@
+<!-- ★ catch:tap="onClose" → 点蒙层关闭，且不冒泡到页面 -->
+<view class="pp-overlay" wx:if="{{show && _visible}}" catch:tap="onClose">
+
+  <!-- ★ catch:tap="noop" → 阻断点击弹窗主体的冒泡，不会触发 onClose -->
+  <view class="pp-sheet" catch:tap="noop">
+    <view class="pp-title">选择学习份数</view>
+    <view class="pp-desc">将 {{wordCount}} 个单词分为若干份，每天学一份新词</view>
+
+    <!-- 预设选项 -->
+    <view class="pp-options">
+      <view class="pp-option {{selectedParts === item ? 'active' : ''}}"
+            wx:for="{{partOptions}}" wx:key="*this"
+            catch:tap="onSelectParts" data-parts="{{item}}">
+        {{item}}
+      </view>
+    </view>
+
+    <!-- 自定义输入 -->
+    <view class="pp-custom">
+      <text class="pp-custom-label">自定义</text>
+      <input class="pp-custom-input" type="number" placeholder="输入份数"
+             bindinput="onCustomPartsInput" value="{{customParts}}" />
+      <view class="pp-custom-btn" catch:tap="onApplyCustomParts">应用</view>
+    </view>
+
+    <!-- 实时预览 -->
+    <view class="pp-preview">
+      分为 {{selectedParts}} 份，每份约 {{wordsPerPart}} 个单词
+    </view>
+
+    <!-- ★ catch:tap="onConfirm" → 确认按钮，阻断一切冒泡 -->
+    <view class="pp-confirm" catch:tap="onConfirm">建立</view>
+  </view>
+</view>
