@@ -4,9 +4,19 @@
  * version 递增，lastSeenVersion 存于 wx storage key: qb_changelog_seen
  */
 
-const CURRENT_VERSION = '1.0.10'
+const CURRENT_VERSION = '1.0.11'
 
 const CHANGELOG = [
+  {
+    version: '1.0.11',
+    date: '2026-07-14',
+    title: '词库扩充 + 使用教程更新',
+    items: [
+      '📚 多个词库大幅扩充词汇量，中考、高职考、小学、B1、公共英语三级均有新增',
+      '📖 使用教程新增「数据导入导出」详细指导，换机不丢进度'
+    ],
+    note: '如果你之前正在学这些词库，学习进度不会丢失，学完旧词后会提示升级到新版词库。换设备的同学记得先看看使用教程里的数据导入导出说明。'
+  },
   {
     version: '1.0.10',
     date: '2026-07-13',

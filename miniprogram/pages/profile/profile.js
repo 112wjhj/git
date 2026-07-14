@@ -6,6 +6,7 @@ const BANK_STYLE = require('../../utils/bankStyles')
 const { submitFeedback } = require('../../utils/feedback')
 const { getRecommendation } = require('../../utils/recommend')
 const { getTabBarPad } = require('../../utils/tabBarPad')
+const { getMotivationalText } = require('../../utils/motivationalTexts')
 
 // 激励视频广告实例（闭包变量，供 onMakeup 访问）
 let videoAd = null
@@ -122,6 +123,12 @@ Page({
       }
     } catch (e) { /* 静默降级 */ }
 
+    // ★ 注入显式打卡记录（新打卡系统）
+    try {
+      const checkinRecords = wx.getStorageSync('qb_checkin_records') || {}
+      for (const dateStr in checkinRecords) allStudyDates.add(dateStr)
+    } catch (e) {}
+
     const dates = Array.from(allStudyDates).sort().reverse()
     let streakDays = 0
     if (dates.length > 0) {
@@ -147,7 +154,10 @@ Page({
 
     this.setData({
       totalWords, streakDays, checkedInToday, totalStudyDays: dates.length,
-      completedBanks, currentBank, dueReviewCount, bankList
+      completedBanks, currentBank, dueReviewCount, bankList,
+      dailyGoal: dataManager.getDailyGoal(),
+      todayLearnCount: dataManager.getTodayLearnCount(),
+      comebackText: (!checkedInToday && streakDays === 0 && totalWords > 0) ? getMotivationalText('COMEBACK') : ''
     })
 
     // 获取补签状态
@@ -283,6 +293,22 @@ Page({
     const rec = this.data.recommendation
     wx.setStorageSync(`qb_rec_dismissed_${rec.completedBankId}`, Date.now())
     this.setData({ showRecommendation: false })
+  },
+
+  /** ★ 设置每日学习目标 */
+  onSetDailyGoal() {
+    var self = this
+    var current = this.data.dailyGoal || 10
+    wx.showActionSheet({
+      itemList: ['5 个', '10 个', '15 个', '20 个', '30 个', '50 个'],
+      success: function (res) {
+        var goals = [5, 10, 15, 20, 30, 50]
+        var goal = goals[res.tapIndex] || 10
+        dataManager.setDailyGoal(goal)
+        self.setData({ dailyGoal: goal })
+        wx.showToast({ title: '已设为每日 ' + goal + ' 词', icon: 'none' })
+      }
+    })
   },
 
   /** 生成成长足迹海报 */

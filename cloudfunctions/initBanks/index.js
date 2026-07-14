@@ -19,7 +19,11 @@ const FILES = [
   'c1',         'c1_examples',
   'c2',         'c2_examples',
   'gaozhikao',  'gaozhikao_examples',
-  'zhongkao',   'zhongkao_examples'
+  'zhongkao',   'zhongkao_examples',
+  'xiaoxue',    'xiaoxue_examples',
+  'pets3',
+  'zhuanshengben','zhuanshengben_examples',
+  'xuewei',     'xuewei_examples'
 ]
 
 /** 分批并行上传，4 个一批，避免超时 */

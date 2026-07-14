@@ -277,18 +277,20 @@
       <view class="tut-close" bindtap="onHideTutorial">✕</view>
       <view class="guide-title">📖 使用教程</view>
 
-      <!-- 教程步骤列表 -->
+      <!-- 教程步骤列表（可展开/收起） -->
       <view class="tut-step" wx:for="{{tutorialSteps}}" wx:key="title">
-        <view class="tut-step-head">
+        <view class="tut-step-head" bindtap="onToggleStep" data-index="{{index}}">
           <text class="tut-step-icon">{{item.icon}}</text>
           <text class="tut-step-title">{{item.title}}</text>
+          <text class="tut-step-arrow {{expandedStep === index ? 'open' : ''}}">›</text>
         </view>
-        <text class="tut-step-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
-        <!-- 要点列表 -->
-        <view class="tut-tip" wx:for="{{item.tips}}" wx:for-item="tip" wx:key="*this">
-          <text class="tut-tip-dot">·</text>
-          <text class="tut-tip-text">{{tip}}</text>
-        </view>
+        <block wx:if="{{expandedStep === index}}">
+          <text class="tut-step-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+          <view class="tut-tip" wx:for="{{item.tips}}" wx:for-item="tip" wx:key="*this">
+            <text class="tut-tip-dot">·</text>
+            <text class="tut-tip-text">{{tip}}</text>
+          </view>
+        </block>
       </view>
 
       <view class="guide-btn" bindtap="onHideTutorial">我知道了</view>

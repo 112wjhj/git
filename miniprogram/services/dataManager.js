@@ -942,14 +942,37 @@ function importProgress(jsonStr) {
 }
 
 /** 导入自定义词库 */
+// ===== 自定义词库 =====
+var CUSTOM_BANKS_KEY = 'qb_custom_banks'
+
+/** 将自定义词库加入列表（去重） */
+function _addToCustomBanksList(bankId, bankName, count) {
+  try {
+    var list = wx.getStorageSync(CUSTOM_BANKS_KEY) || []
+    list = list.filter(function (b) { return b.id !== bankId })
+    list.push({ id: bankId, name: bankName, count: count })
+    wx.setStorageSync(CUSTOM_BANKS_KEY, list)
+  } catch (e) {}
+}
+
+/** 获取自定义词库列表 */
+function getCustomBanksList() {
+  try {
+    return wx.getStorageSync(CUSTOM_BANKS_KEY) || []
+  } catch (e) {
+    return []
+  }
+}
+
 function importCustomBank(jsonStr) {
   try {
     var data = JSON.parse(jsonStr)
     var bankId, bankName, words
 
-    if (data.id && data.words) {
-      bankId = data.id
-      bankName = data.name || data.id
+    if (data.words) {
+      // ★ 支持三种格式：系统词库{id,name,words}、导出的不认识单词{type,words}、带words的对象
+      bankId = data.id || ('custom_' + Date.now())
+      bankName = data.name || data.bankName || '自定义词库'
       words = data.words
     } else if (Array.isArray(data)) {
       bankId = 'custom_' + Date.now()
@@ -959,6 +982,12 @@ function importCustomBank(jsonStr) {
       return { success: false, message: '文件格式不正确，请使用 [{word, phonetic, meaning}] 格式' }
     }
 
+    // ★ 防止覆盖系统词库：系统 ID 加 custom_ 前缀
+    var systemIds = ['gaokao','cet4','cet6','ky','zhuanba','zhuansi','ielts','toefl','b1','b2','c1','c2','zhongkao','gaozhikao','zhuanshengben','xiaoxue','xuewei','pets3']
+    if (systemIds.indexOf(bankId) >= 0) {
+      bankId = 'custom_' + bankId
+    }
+
     if (!words || words.length === 0) {
       return { success: false, message: '词库为空' }
     }
@@ -966,12 +995,18 @@ function importCustomBank(jsonStr) {
     var wordList = []
     for (var i = 0; i < words.length; i++) {
       var w = words[i]
+      // ★ 跳过空单词
+      if (!w.word || !String(w.word).trim()) continue
       wordList.push({
         id: bankId + '_' + String(10000 + i + 1).slice(1),
-        word: w.word || '',
+        word: String(w.word).trim(),
         phonetic: w.phonetic || '',
         meaning: w.meaning || ''
       })
+    }
+
+    if (wordList.length === 0) {
+      return { success: false, message: '没有有效的单词（word 字段为空）' }
     }
 
     var bankData = {
@@ -982,10 +1017,88 @@ function importCustomBank(jsonStr) {
     }
     saveBank(bankId, bankData)
 
+    // ★ 记录到自定义词库列表，使词库广场能显示
+    _addToCustomBanksList(bankId, bankName, wordList.length)
+
     return { success: true, bankId: bankId, bankName: bankName, count: wordList.length }
   } catch (e) {
     return { success: false, message: '解析失败: ' + e.message }
   }
+}
+
+// ===== ★ 每日目标打卡系统 =====
+var DAILY_GOAL_KEY = 'qb_daily_goal'
+var CHECKIN_RECORDS_KEY = 'qb_checkin_records'
+
+/** 获取每日学习目标（默认 10） */
+function getDailyGoal() {
+  try { return wx.getStorageSync(DAILY_GOAL_KEY) || 10 } catch (e) { return 10 }
+}
+
+/** 设置每日学习目标 */
+function setDailyGoal(n) {
+  try { wx.setStorageSync(DAILY_GOAL_KEY, n) } catch (e) {}
+}
+
+/** 获取今日已学单词数（新学 + 复习，跨所有词库） */
+function getTodayLearnCount() {
+  var allPlans = getAllStudyPlans()
+  var now = new Date()
+  var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  var todayEnd = todayStart + 86400000 - 1
+  var count = 0
+  for (var i = 0; i < allPlans.length; i++) {
+    var progress = getProgress(allPlans[i].bankId)
+    if (!progress) continue
+    for (var id in progress) {
+      var wp = progress[id]
+      if (!wp) continue
+      var isNewToday = wp.firstStudyAt && wp.firstStudyAt >= todayStart && wp.firstStudyAt <= todayEnd
+      var isReviewedToday = wp.lastReviewedAt && wp.lastReviewedAt >= todayStart && wp.lastReviewedAt <= todayEnd
+      if (isNewToday) count++
+      else if (isReviewedToday) count++
+    }
+  }
+  return count
+}
+
+/** 获取打卡记录 */
+function _getCheckinRecords() {
+  try { return wx.getStorageSync(CHECKIN_RECORDS_KEY) || {} } catch (e) { return {} }
+}
+
+/** 今日日期字符串 */
+function _getTodayStr() {
+  var d = new Date()
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+}
+
+/**
+ * ★ 尝试每日打卡 — 学满目标即打卡，同一天只触发一次
+ * @returns {{ checkedIn, count, goal, newlyCheckedIn, streakDays }}
+ */
+function tryDailyCheckin() {
+  var count = getTodayLearnCount()
+  var goal = getDailyGoal()
+  var todayStr = _getTodayStr()
+  var records = _getCheckinRecords()
+
+  // 已打卡
+  if (records[todayStr]) {
+    return { checkedIn: true, count: count, goal: goal, newlyCheckedIn: false }
+  }
+
+  // 未达标
+  if (count < goal) {
+    return { checkedIn: false, count: count, goal: goal, newlyCheckedIn: false }
+  }
+
+  // ★ 达标 + 首次 → 记录打卡
+  records[todayStr] = { count: count, time: Date.now() }
+  try { wx.setStorageSync(CHECKIN_RECORDS_KEY, records) } catch (e) {}
+
+  var streakInfo = getStreakInfo()
+  return { checkedIn: true, count: count, goal: goal, newlyCheckedIn: true, streakDays: streakInfo.streakDays }
 }
 
 /**
@@ -1030,6 +1143,14 @@ function getStreakInfo(bankId) {
       }
     }
   } catch (e) { /* 静默降级 */ }
+
+  // ★ 注入显式打卡记录（新打卡系统）
+  try {
+    var checkinRecords = wx.getStorageSync(CHECKIN_RECORDS_KEY) || {}
+    for (var dateStr in checkinRecords) {
+      studyDates.add(dateStr)
+    }
+  } catch (e) {}
 
   // 计算连续打卡天数
   const dates = Array.from(studyDates).sort().reverse()
@@ -1294,6 +1415,7 @@ module.exports = {
   getUnknownWords, saveUnknownWords,
   getTodayReviewedWords,
   getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates,
+  getDailyGoal, setDailyGoal, getTodayLearnCount, tryDailyCheckin,
   getBank, saveBank,
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
   calcNextReview, getStats, splitIntoParts,

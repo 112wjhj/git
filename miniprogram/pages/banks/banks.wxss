@@ -3,6 +3,23 @@
   background: #F5F5F7;
 }
 
+/* ★ 版本标签 */
+.bc-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.bc-version-tag {
+  display: inline-block;
+  font-size: 18rpx;
+  font-weight: 600;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  background: #FEF3C7;
+  color: #92400E;
+  white-space: nowrap;
+}
+
 /* ===== 分区 ===== */
 .section {
   padding: 32rpx 28rpx 0;

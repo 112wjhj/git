@@ -549,7 +549,8 @@ Page({
 
       dataManager.saveStudyPlan({
         bankId: bankId, bankName: bankName, totalWords: unknownWords.length,
-        partCount: partCount, currentPart: 1, createdAt: Date.now()
+        partCount: partCount, currentPart: 1, createdAt: Date.now(),
+        bankVersion: wordBanks.getBankVersion(bankId)
       })
 
       var progress = {}

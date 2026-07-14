@@ -2,6 +2,7 @@ const dataManager = require('../../services/dataManager')
 const ttsService = require('../../services/ttsService')
 const wordBanks = require('../../services/wordBanks')
 const exampleLookup = require('../../utils/exampleLookup')
+const { getMotivationalText } = require('../../utils/motivationalTexts')
 const { editDist, lcsLen, jaccard, guessSyllables } = require('../../utils/stringDistance')
 
 // 复习类型 → 对应 stage（即已完成第几遍，当前要复习下一遍）
@@ -456,6 +457,27 @@ Page({
         if (!wp.firstStudyAt) wp.firstStudyAt = now
         wp.lastReviewedAt = now  // 极速自测：记录当日复习时间
         dataManager.saveProgress(progress)
+
+      // ★ 每日目标打卡检查
+      var ci = dataManager.tryDailyCheckin()
+      if (ci.newlyCheckedIn) {
+        var streak = ci.streakDays || 1
+        var milestone = [3, 7, 14, 30, 100].indexOf(streak) >= 0
+        var msg = milestone
+          ? getMotivationalText('STREAK_MILESTONE', { streakDays: streak })
+          : getMotivationalText('DAILY_CHECKIN')
+        wx.showModal({
+          title: milestone ? ('🎉 连续打卡 ' + streak + ' 天！') : '🎉 今日打卡完成！',
+          content: msg,
+          confirmText: '去分享',
+          cancelText: '知道了',
+          success: function (res) {
+            if (res.confirm) {
+              wx.navigateTo({ url: '/pages/poster/poster?mode=daily&wordsCount=' + ci.count })
+            }
+          }
+        })
+      }
       }
     }
 

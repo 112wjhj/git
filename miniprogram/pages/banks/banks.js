@@ -39,6 +39,18 @@ Page({
     const studyingBanks = allPlans.map(({ bankId, plan }) => {
       const s = BANK_STYLE[bankId] || {}
       const stats = dataManager.getStats(bankId)
+      // ★ 版本标签：旧版显示"学习中（旧版）"，已通关且有新版显示"有新词！"
+      const currentVer = wordBanks.getBankVersion(bankId)
+      const userVer = plan.bankVersion || 1
+      const isOldVersion = userVer < currentVer
+      const isCompleted = plan.currentPart > plan.partCount
+      const newWords = wordBanks.getNewWordsCount(bankId)
+      let versionTag = ''
+      if (isOldVersion && isCompleted && newWords > 0) {
+        versionTag = '有新词！+' + newWords
+      } else if (isOldVersion) {
+        versionTag = '学习中（旧版）'
+      }
       return {
         bankId,
         bankName: stats.bankName || plan.bankName,
@@ -51,7 +63,8 @@ Page({
         color: s.color || '#6366F1',
         bg: s.bg || '#EEF2FF',
         desc: s.desc || '',
-        studying: true
+        studying: true,
+        versionTag: versionTag
       }
     })
 

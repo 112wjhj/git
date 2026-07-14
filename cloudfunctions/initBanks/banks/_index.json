@@ -3,7 +3,7 @@
     {
       "id": "b1",
       "name": "B1核心词",
-      "count": 1108,
+      "count": 1267,
       "sizeKB": 190
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "gaozhikao",
       "name": "高职考核心词",
-      "count": 1610,
+      "count": 2200,
       "sizeKB": 229
     },
     {
@@ -68,8 +68,8 @@
     },
     {
       "id": "zhongkao",
-      "name": "小学核心词",
-      "count": 1616,
+      "name": "中考核心词",
+      "count": 2016,
       "sizeKB": 211
     },
     {
@@ -92,16 +92,22 @@
     },
     {
       "id": "xiaoxue",
-      "name": "中考核心词",
-      "count": 2419,
+      "name": "小学核心词",
+      "count": 2577,
       "sizeKB": 229
     },
     {
       "id": "xuewei",
       "name": "学位英语核心词",
       "count": 3831
+    },
+    {
+      "id": "pets3",
+      "name": "公共英语三级",
+      "count": 3590,
+      "sizeKB": 497
     }
   ],
-  "updated": "2026-07-03T08:00:00.000Z",
-  "version": 6
+  "updated": "2026-07-11T08:00:00.000Z",
+  "version": 7
 }

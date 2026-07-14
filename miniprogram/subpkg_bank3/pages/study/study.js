@@ -3,6 +3,7 @@ const ttsService = require('../../../services/ttsService')
 const wordBanks = require('../../../services/wordBanks')
 const sylMap = require('../../services/syllables')
 const exampleLookup = require('../../../utils/exampleLookup')
+const { getMotivationalText } = require('../../../utils/motivationalTexts')
 
 /**
  * 流式学习：5分钟背 + 2分钟微复习循环，单词不重复
@@ -791,6 +792,27 @@ Page({
       'alreadyDone=', alreadyDone,
       'progressKeys=', Object.keys(progress).filter(k => progress[k].stage >= 2).length, 'at stage>=2')
     dataManager.saveProgress(progress)
+
+    // ★ 每日目标打卡检查
+    var ci = dataManager.tryDailyCheckin()
+    if (ci.newlyCheckedIn) {
+      var streak = ci.streakDays || 1
+      var milestone = [3, 7, 14, 30, 100].indexOf(streak) >= 0
+      var msg = milestone
+        ? getMotivationalText('STREAK_MILESTONE', { streakDays: streak })
+        : getMotivationalText('DAILY_CHECKIN')
+      wx.showModal({
+        title: milestone ? ('🎉 连续打卡 ' + streak + ' 天！') : '🎉 今日打卡完成！',
+        content: msg,
+        confirmText: '去分享',
+        cancelText: '知道了',
+        success: function (res) {
+          if (res.confirm) {
+            wx.navigateTo({ url: '/pages/poster/poster?mode=daily&bankId=' + (this.data.bankId || '') + '&wordsCount=' + ci.count })
+          }
+        }.bind(this)
+      })
+    }
   },
 
   // ===== 完成 =====
@@ -840,7 +862,7 @@ Page({
     this.setData({
       showFinish: true,
       finishTitle: `学完 ${done} 个单词`,
-      finishDesc: desc,
+      finishDesc: desc + '\n' + getMotivationalText('PROGRESS', { progressType: 'PART_DONE' }),
       upcomingReviews,
       markedHint,
       posterData: {

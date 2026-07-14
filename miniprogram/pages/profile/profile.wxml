@@ -10,6 +10,11 @@
       <text class="streak-status {{checkedInToday ? 'checked' : ''}}">
         {{checkedInToday ? '今日已打卡 ✅' : '今日尚未打卡'}}
       </text>
+      <view class="comeback-hint" wx:if="{{comebackText}}">{{comebackText}}</view>
+      <view class="daily-goal-row" bindtap="onSetDailyGoal">
+        <text class="daily-goal-text">今日已学 {{todayLearnCount}}/{{dailyGoal}} 词</text>
+        <text class="daily-goal-setting">设置目标 ›</text>
+      </view>
       <view class="streak-poster-btn" bindtap="onDailyPoster">📮 生成打卡海报</view>
       <view class="makeup-link" bindtap="onMakeupEntry">🔥 补签记录</view>
     </view>

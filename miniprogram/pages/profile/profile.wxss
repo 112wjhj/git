@@ -433,6 +433,38 @@
   color: #2E7D32;
   background: rgba(76, 175, 80, 0.12);
 }
+
+/* ★ 召回文案 */
+.comeback-hint {
+  margin: 12rpx 0;
+  padding: 16rpx 24rpx;
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #92400E;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ★ 每日目标进度 */
+.daily-goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12rpx 0;
+  padding: 16rpx 24rpx;
+  background: rgba(99, 102, 241, 0.08);
+  border-radius: 12rpx;
+}
+.daily-goal-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6366F1;
+}
+.daily-goal-setting {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
 .streak-poster-btn {
   display: flex;
   align-items: center;

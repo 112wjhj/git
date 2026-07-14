@@ -1,7 +1,7 @@
 {
   "id": "zhongkao",
   "name": "中考核心词",
-  "count": 1616,
+  "count": 2016,
   "words": [
     {
       "id": "zk_0002",
@@ -3864,12 +3864,12 @@
     {
       "id": "zk_0670",
       "word": "general",
-      "phonetic": "",
-      "meaning": "[ˈd"
+      "phonetic": "ˈdʒenrəl",
+      "meaning": "a.一般的,普通的;总的n.将军"
     },
     {
       "id": "zk_0674",
-      "word": "left)",
+      "word": "leave",
       "phonetic": "liːv",
       "meaning": "v.离开;把...留下,剩下"
     },
@@ -6341,7 +6341,7 @@
     },
     {
       "id": "zk_1117",
-      "word": "really v",
+      "word": "really",
       "phonetic": "ˈrɪəlɪ",
       "meaning": "ad.真正地;到底;确实"
     },
@@ -9698,6 +9698,2406 @@
       "word": "zoo",
       "phonetic": "zuː",
       "meaning": "n.动物园"
+    },
+    {
+      "id": "zk_1712",
+      "word": "gentle",
+      "phonetic": "ˈdʒentl",
+      "meaning": "a.温和的;轻柔的"
+    },
+    {
+      "id": "zk_1713",
+      "word": "gentleman",
+      "phonetic": "ˈdʒentlmən",
+      "meaning": "n.绅士;先生"
+    },
+    {
+      "id": "zk_1714",
+      "word": "geography",
+      "phonetic": "dʒɪˈɒɡrəfɪ",
+      "meaning": "n.地理(学)"
+    },
+    {
+      "id": "zk_1715",
+      "word": "get",
+      "phonetic": "ɡet",
+      "meaning": "vt.成为;得到;到达"
+    },
+    {
+      "id": "zk_1716",
+      "word": "giant",
+      "phonetic": "ˈdʒaɪənt",
+      "meaning": "n.巨人a.巨大的"
+    },
+    {
+      "id": "zk_1717",
+      "word": "gift",
+      "phonetic": "ɡɪft",
+      "meaning": "n.礼物;天赋"
+    },
+    {
+      "id": "zk_1718",
+      "word": "girl",
+      "phonetic": "ɡɜːl",
+      "meaning": "n.女孩"
+    },
+    {
+      "id": "zk_1719",
+      "word": "give",
+      "phonetic": "ɡɪv",
+      "meaning": "vt.给;授予"
+    },
+    {
+      "id": "zk_1720",
+      "word": "glad",
+      "phonetic": "ɡlæd",
+      "meaning": "a.高兴的,乐意的"
+    },
+    {
+      "id": "zk_1721",
+      "word": "glass",
+      "phonetic": "ɡlɑːs",
+      "meaning": "n.玻璃;玻璃杯;(复)眼镜"
+    },
+    {
+      "id": "zk_1722",
+      "word": "glasses",
+      "phonetic": "ˈɡlɑːsɪz",
+      "meaning": "n.眼镜"
+    },
+    {
+      "id": "zk_1723",
+      "word": "globe",
+      "phonetic": "ɡləʊb",
+      "meaning": "n.地球;地球仪"
+    },
+    {
+      "id": "zk_1724",
+      "word": "glove",
+      "phonetic": "ɡlʌv",
+      "meaning": "n.手套"
+    },
+    {
+      "id": "zk_1725",
+      "word": "go",
+      "phonetic": "ɡəʊ",
+      "meaning": "vi.去;走;变为"
+    },
+    {
+      "id": "zk_1726",
+      "word": "goal",
+      "phonetic": "ɡəʊl",
+      "meaning": "n.目标;球门"
+    },
+    {
+      "id": "zk_1727",
+      "word": "goat",
+      "phonetic": "ɡəʊt",
+      "meaning": "n.山羊"
+    },
+    {
+      "id": "zk_1728",
+      "word": "god",
+      "phonetic": "ɡɒd",
+      "meaning": "n.神;上帝"
+    },
+    {
+      "id": "zk_1729",
+      "word": "gold",
+      "phonetic": "ɡəʊld",
+      "meaning": "n.黄金a.金的"
+    },
+    {
+      "id": "zk_1730",
+      "word": "golden",
+      "phonetic": "ˈɡəʊldən",
+      "meaning": "a.金色的;黄金的"
+    },
+    {
+      "id": "zk_1731",
+      "word": "good",
+      "phonetic": "ɡʊd",
+      "meaning": "a.好的n.好处"
+    },
+    {
+      "id": "zk_1732",
+      "word": "goodbye",
+      "phonetic": "ˌɡʊdˈbaɪ",
+      "meaning": "int.再见"
+    },
+    {
+      "id": "zk_1733",
+      "word": "goose",
+      "phonetic": "ɡuːs",
+      "meaning": "n.鹅"
+    },
+    {
+      "id": "zk_1734",
+      "word": "grade",
+      "phonetic": "ɡreɪd",
+      "meaning": "n.等级;年级;分数"
+    },
+    {
+      "id": "zk_1735",
+      "word": "graduate",
+      "phonetic": "ˈɡrædʒʊeɪt",
+      "meaning": "v.毕业n.毕业生"
+    },
+    {
+      "id": "zk_1736",
+      "word": "grain",
+      "phonetic": "ɡreɪn",
+      "meaning": "n.谷物;谷粒"
+    },
+    {
+      "id": "zk_1737",
+      "word": "grand",
+      "phonetic": "ɡrænd",
+      "meaning": "a.宏伟的;重大的"
+    },
+    {
+      "id": "zk_1738",
+      "word": "grandchild",
+      "phonetic": "ˈɡræntʃaɪld",
+      "meaning": "n.孙子;孙女"
+    },
+    {
+      "id": "zk_1739",
+      "word": "granddaughter",
+      "phonetic": "ˈɡrændɔːtə(r)",
+      "meaning": "n.孙女"
+    },
+    {
+      "id": "zk_1740",
+      "word": "grandfather",
+      "phonetic": "ˈɡrænfɑːðə(r)",
+      "meaning": "n.祖父;外祖父"
+    },
+    {
+      "id": "zk_1741",
+      "word": "grandmother",
+      "phonetic": "ˈɡrænmʌðə(r)",
+      "meaning": "n.祖母;外祖母"
+    },
+    {
+      "id": "zk_1742",
+      "word": "grandparent",
+      "phonetic": "ˈɡrænpeərənt",
+      "meaning": "n.祖父(母);外祖父(母)"
+    },
+    {
+      "id": "zk_1743",
+      "word": "grandson",
+      "phonetic": "ˈɡrænsʌn",
+      "meaning": "n.孙子"
+    },
+    {
+      "id": "zk_1744",
+      "word": "grape",
+      "phonetic": "ɡreɪp",
+      "meaning": "n.葡萄"
+    },
+    {
+      "id": "zk_1745",
+      "word": "grass",
+      "phonetic": "ɡrɑːs",
+      "meaning": "n.草;草地"
+    },
+    {
+      "id": "zk_1746",
+      "word": "grateful",
+      "phonetic": "ˈɡreɪtfʊl",
+      "meaning": "a.感激的"
+    },
+    {
+      "id": "zk_1747",
+      "word": "great",
+      "phonetic": "ɡreɪt",
+      "meaning": "a.伟大的;很好的"
+    },
+    {
+      "id": "zk_1748",
+      "word": "green",
+      "phonetic": "ɡriːn",
+      "meaning": "a.绿色的n.绿色"
+    },
+    {
+      "id": "zk_1749",
+      "word": "greet",
+      "phonetic": "ɡriːt",
+      "meaning": "vt.问候;迎接"
+    },
+    {
+      "id": "zk_1750",
+      "word": "greeting",
+      "phonetic": "ˈɡriːtɪŋ",
+      "meaning": "n.问候;祝贺"
+    },
+    {
+      "id": "zk_1751",
+      "word": "grey",
+      "phonetic": "ɡreɪ",
+      "meaning": "a.灰色的n.灰色"
+    },
+    {
+      "id": "zk_1752",
+      "word": "ground",
+      "phonetic": "ɡraʊnd",
+      "meaning": "n.地面;场地"
+    },
+    {
+      "id": "zk_1753",
+      "word": "group",
+      "phonetic": "ɡruːp",
+      "meaning": "n.组;群"
+    },
+    {
+      "id": "zk_1754",
+      "word": "grow",
+      "phonetic": "ɡrəʊ",
+      "meaning": "v.生长;成长;种植"
+    },
+    {
+      "id": "zk_1755",
+      "word": "guard",
+      "phonetic": "ɡɑːd",
+      "meaning": "n.守卫v.保卫"
+    },
+    {
+      "id": "zk_1756",
+      "word": "guess",
+      "phonetic": "ɡes",
+      "meaning": "v./n.猜;猜测"
+    },
+    {
+      "id": "zk_1757",
+      "word": "guest",
+      "phonetic": "ɡest",
+      "meaning": "n.客人;宾客"
+    },
+    {
+      "id": "zk_1758",
+      "word": "guide",
+      "phonetic": "ɡaɪd",
+      "meaning": "n.向导;指南v.引导"
+    },
+    {
+      "id": "zk_1759",
+      "word": "gun",
+      "phonetic": "ɡʌn",
+      "meaning": "n.枪;炮"
+    },
+    {
+      "id": "zk_1760",
+      "word": "habit",
+      "phonetic": "ˈhæbɪt",
+      "meaning": "n.习惯"
+    },
+    {
+      "id": "zk_1761",
+      "word": "hair",
+      "phonetic": "heə(r)",
+      "meaning": "n.头发"
+    },
+    {
+      "id": "zk_1762",
+      "word": "half",
+      "phonetic": "hɑːf",
+      "meaning": "n./a./ad.一半"
+    },
+    {
+      "id": "zk_1763",
+      "word": "hall",
+      "phonetic": "hɔːl",
+      "meaning": "n.大厅;走廊"
+    },
+    {
+      "id": "zk_1764",
+      "word": "hamburger",
+      "phonetic": "ˈhæmbɜːɡə(r)",
+      "meaning": "n.汉堡包"
+    },
+    {
+      "id": "zk_1765",
+      "word": "hand",
+      "phonetic": "hænd",
+      "meaning": "n.手vt.交;递"
+    },
+    {
+      "id": "zk_1766",
+      "word": "handbag",
+      "phonetic": "ˈhændbæɡ",
+      "meaning": "n.手提包"
+    },
+    {
+      "id": "zk_1767",
+      "word": "handsome",
+      "phonetic": "ˈhænsəm",
+      "meaning": "a.英俊的"
+    },
+    {
+      "id": "zk_1768",
+      "word": "hang",
+      "phonetic": "hæŋ",
+      "meaning": "v.悬挂;吊"
+    },
+    {
+      "id": "zk_1769",
+      "word": "happen",
+      "phonetic": "ˈhæpən",
+      "meaning": "vi.发生;碰巧"
+    },
+    {
+      "id": "zk_1770",
+      "word": "happiness",
+      "phonetic": "ˈhæpɪnɪs",
+      "meaning": "n.幸福;快乐"
+    },
+    {
+      "id": "zk_1771",
+      "word": "happy",
+      "phonetic": "ˈhæpɪ",
+      "meaning": "a.快乐的;幸福的"
+    },
+    {
+      "id": "zk_1772",
+      "word": "hard",
+      "phonetic": "hɑːd",
+      "meaning": "a.硬的;困难的ad.努力地"
+    },
+    {
+      "id": "zk_1773",
+      "word": "hardly",
+      "phonetic": "ˈhɑːdlɪ",
+      "meaning": "ad.几乎不"
+    },
+    {
+      "id": "zk_1774",
+      "word": "hat",
+      "phonetic": "hæt",
+      "meaning": "n.帽子"
+    },
+    {
+      "id": "zk_1775",
+      "word": "hate",
+      "phonetic": "heɪt",
+      "meaning": "v./n.恨;讨厌"
+    },
+    {
+      "id": "zk_1776",
+      "word": "have",
+      "phonetic": "hæv",
+      "meaning": "v.有;吃;做"
+    },
+    {
+      "id": "zk_1777",
+      "word": "he",
+      "phonetic": "hiː",
+      "meaning": "pron.他"
+    },
+    {
+      "id": "zk_1778",
+      "word": "head",
+      "phonetic": "hed",
+      "meaning": "n.头;头脑v.前往"
+    },
+    {
+      "id": "zk_1779",
+      "word": "headache",
+      "phonetic": "ˈhedeɪk",
+      "meaning": "n.头痛"
+    },
+    {
+      "id": "zk_1780",
+      "word": "health",
+      "phonetic": "helθ",
+      "meaning": "n.健康"
+    },
+    {
+      "id": "zk_1781",
+      "word": "healthy",
+      "phonetic": "ˈhelθɪ",
+      "meaning": "a.健康的"
+    },
+    {
+      "id": "zk_1782",
+      "word": "hear",
+      "phonetic": "hɪə(r)",
+      "meaning": "v.听见;听说"
+    },
+    {
+      "id": "zk_1783",
+      "word": "heart",
+      "phonetic": "hɑːt",
+      "meaning": "n.心;心脏"
+    },
+    {
+      "id": "zk_1784",
+      "word": "heat",
+      "phonetic": "hiːt",
+      "meaning": "n.热v.加热"
+    },
+    {
+      "id": "zk_1785",
+      "word": "heavy",
+      "phonetic": "ˈhevɪ",
+      "meaning": "a.重的"
+    },
+    {
+      "id": "zk_1786",
+      "word": "height",
+      "phonetic": "haɪt",
+      "meaning": "n.高度"
+    },
+    {
+      "id": "zk_1787",
+      "word": "hello",
+      "phonetic": "həˈləʊ",
+      "meaning": "int.喂;你好"
+    },
+    {
+      "id": "zk_1788",
+      "word": "help",
+      "phonetic": "help",
+      "meaning": "n./v.帮助"
+    },
+    {
+      "id": "zk_1789",
+      "word": "helpful",
+      "phonetic": "ˈhelpfʊl",
+      "meaning": "a.有帮助的;有用的"
+    },
+    {
+      "id": "zk_1790",
+      "word": "her",
+      "phonetic": "hɜː(r)",
+      "meaning": "pron.她(宾格);她的"
+    },
+    {
+      "id": "zk_1791",
+      "word": "here",
+      "phonetic": "hɪə(r)",
+      "meaning": "ad.这里"
+    },
+    {
+      "id": "zk_1792",
+      "word": "hero",
+      "phonetic": "ˈhɪərəʊ",
+      "meaning": "n.英雄"
+    },
+    {
+      "id": "zk_1793",
+      "word": "hide",
+      "phonetic": "haɪd",
+      "meaning": "v.藏;隐藏"
+    },
+    {
+      "id": "zk_1794",
+      "word": "high",
+      "phonetic": "haɪ",
+      "meaning": "a./ad.高的(地)"
+    },
+    {
+      "id": "zk_1795",
+      "word": "hill",
+      "phonetic": "hɪl",
+      "meaning": "n.小山"
+    },
+    {
+      "id": "zk_1796",
+      "word": "him",
+      "phonetic": "hɪm",
+      "meaning": "pron.他(宾格)"
+    },
+    {
+      "id": "zk_1797",
+      "word": "himself",
+      "phonetic": "hɪmˈself",
+      "meaning": "pron.他自己"
+    },
+    {
+      "id": "zk_1798",
+      "word": "his",
+      "phonetic": "hɪz",
+      "meaning": "pron.他的"
+    },
+    {
+      "id": "zk_1799",
+      "word": "history",
+      "phonetic": "ˈhɪstərɪ",
+      "meaning": "n.历史"
+    },
+    {
+      "id": "zk_1800",
+      "word": "hit",
+      "phonetic": "hɪt",
+      "meaning": "v.打;击;撞"
+    },
+    {
+      "id": "zk_1801",
+      "word": "hold",
+      "phonetic": "həʊld",
+      "meaning": "v.拿;握;举行"
+    },
+    {
+      "id": "zk_1802",
+      "word": "hole",
+      "phonetic": "həʊl",
+      "meaning": "n.洞;坑"
+    },
+    {
+      "id": "zk_1803",
+      "word": "holiday",
+      "phonetic": "ˈhɒlɪdeɪ",
+      "meaning": "n.假日;节日"
+    },
+    {
+      "id": "zk_1804",
+      "word": "home",
+      "phonetic": "həʊm",
+      "meaning": "n.家ad.回家"
+    },
+    {
+      "id": "zk_1805",
+      "word": "homework",
+      "phonetic": "ˈhəʊmwɜːk",
+      "meaning": "n.家庭作业"
+    },
+    {
+      "id": "zk_1806",
+      "word": "honest",
+      "phonetic": "ˈɒnɪst",
+      "meaning": "a.诚实的"
+    },
+    {
+      "id": "zk_1807",
+      "word": "honour",
+      "phonetic": "ˈɒnə(r)",
+      "meaning": "n.荣誉vt.尊敬"
+    },
+    {
+      "id": "zk_1808",
+      "word": "hope",
+      "phonetic": "həʊp",
+      "meaning": "n./v.希望"
+    },
+    {
+      "id": "zk_1809",
+      "word": "horse",
+      "phonetic": "hɔːs",
+      "meaning": "n.马"
+    },
+    {
+      "id": "zk_1810",
+      "word": "hospital",
+      "phonetic": "ˈhɒspɪtl",
+      "meaning": "n.医院"
+    },
+    {
+      "id": "zk_1811",
+      "word": "hot",
+      "phonetic": "hɒt",
+      "meaning": "a.热的;辣的"
+    },
+    {
+      "id": "zk_1812",
+      "word": "hotel",
+      "phonetic": "həʊˈtel",
+      "meaning": "n.旅馆"
+    },
+    {
+      "id": "zk_1813",
+      "word": "hour",
+      "phonetic": "ˈaʊə(r)",
+      "meaning": "n.小时"
+    },
+    {
+      "id": "zk_1814",
+      "word": "house",
+      "phonetic": "haʊs",
+      "meaning": "n.房子"
+    },
+    {
+      "id": "zk_1815",
+      "word": "how",
+      "phonetic": "haʊ",
+      "meaning": "ad.怎样;多少"
+    },
+    {
+      "id": "zk_1816",
+      "word": "however",
+      "phonetic": "haʊˈevə(r)",
+      "meaning": "ad.然而conj.无论如何"
+    },
+    {
+      "id": "zk_1817",
+      "word": "huge",
+      "phonetic": "hjuːdʒ",
+      "meaning": "a.巨大的"
+    },
+    {
+      "id": "zk_1818",
+      "word": "human",
+      "phonetic": "ˈhjuːmən",
+      "meaning": "a.人的n.人"
+    },
+    {
+      "id": "zk_1819",
+      "word": "hundred",
+      "phonetic": "ˈhʌndrəd",
+      "meaning": "num.百"
+    },
+    {
+      "id": "zk_1820",
+      "word": "hungry",
+      "phonetic": "ˈhʌŋɡrɪ",
+      "meaning": "a.饥饿的"
+    },
+    {
+      "id": "zk_1821",
+      "word": "hurry",
+      "phonetic": "ˈhʌrɪ",
+      "meaning": "v./n.匆忙;赶忙"
+    },
+    {
+      "id": "zk_1822",
+      "word": "hurt",
+      "phonetic": "hɜːt",
+      "meaning": "v.伤害;疼痛"
+    },
+    {
+      "id": "zk_1823",
+      "word": "husband",
+      "phonetic": "ˈhʌzbənd",
+      "meaning": "n.丈夫"
+    },
+    {
+      "id": "zk_1824",
+      "word": "ice",
+      "phonetic": "aɪs",
+      "meaning": "n.冰"
+    },
+    {
+      "id": "zk_1825",
+      "word": "idea",
+      "phonetic": "aɪˈdɪə",
+      "meaning": "n.主意;想法"
+    },
+    {
+      "id": "zk_1826",
+      "word": "if",
+      "phonetic": "ɪf",
+      "meaning": "conj.如果;是否"
+    },
+    {
+      "id": "zk_1827",
+      "word": "ill",
+      "phonetic": "ɪl",
+      "meaning": "a.有病的"
+    },
+    {
+      "id": "zk_1828",
+      "word": "illness",
+      "phonetic": "ˈɪlnɪs",
+      "meaning": "n.疾病"
+    },
+    {
+      "id": "zk_1829",
+      "word": "imagine",
+      "phonetic": "ɪˈmædʒɪn",
+      "meaning": "vt.想象"
+    },
+    {
+      "id": "zk_1830",
+      "word": "important",
+      "phonetic": "ɪmˈpɔːtnt",
+      "meaning": "a.重要的"
+    },
+    {
+      "id": "zk_1831",
+      "word": "improve",
+      "phonetic": "ɪmˈpruːv",
+      "meaning": "v.改善;提高"
+    },
+    {
+      "id": "zk_1832",
+      "word": "in",
+      "phonetic": "ɪn",
+      "meaning": "prep.在...里ad.进"
+    },
+    {
+      "id": "zk_1833",
+      "word": "inch",
+      "phonetic": "ɪntʃ",
+      "meaning": "n.英寸"
+    },
+    {
+      "id": "zk_1834",
+      "word": "include",
+      "phonetic": "ɪnˈkluːd",
+      "meaning": "vt.包括"
+    },
+    {
+      "id": "zk_1835",
+      "word": "increase",
+      "phonetic": "ɪnˈkriːs",
+      "meaning": "v./n.增加"
+    },
+    {
+      "id": "zk_1836",
+      "word": "indeed",
+      "phonetic": "ɪnˈdiːd",
+      "meaning": "ad.确实;真正地"
+    },
+    {
+      "id": "zk_1837",
+      "word": "industry",
+      "phonetic": "ˈɪndəstrɪ",
+      "meaning": "n.工业"
+    },
+    {
+      "id": "zk_1838",
+      "word": "information",
+      "phonetic": "ˌɪnfəˈmeɪʃn",
+      "meaning": "n.信息"
+    },
+    {
+      "id": "zk_1839",
+      "word": "ink",
+      "phonetic": "ɪŋk",
+      "meaning": "n.墨水"
+    },
+    {
+      "id": "zk_1840",
+      "word": "inside",
+      "phonetic": "ˌɪnˈsaɪd",
+      "meaning": "prep./ad.在...里面"
+    },
+    {
+      "id": "zk_1841",
+      "word": "instead",
+      "phonetic": "ɪnˈsted",
+      "meaning": "ad.代替;反而"
+    },
+    {
+      "id": "zk_1842",
+      "word": "interest",
+      "phonetic": "ˈɪntrəst",
+      "meaning": "n.兴趣v.使感兴趣"
+    },
+    {
+      "id": "zk_1843",
+      "word": "interesting",
+      "phonetic": "ˈɪntrəstɪŋ",
+      "meaning": "a.有趣的"
+    },
+    {
+      "id": "zk_1844",
+      "word": "Internet",
+      "phonetic": "ˈɪntənet",
+      "meaning": "n.互联网"
+    },
+    {
+      "id": "zk_1845",
+      "word": "interview",
+      "phonetic": "ˈɪntəvjuː",
+      "meaning": "n./v.面试;采访"
+    },
+    {
+      "id": "zk_1846",
+      "word": "into",
+      "phonetic": "ˈɪntʊ",
+      "meaning": "prep.到...里"
+    },
+    {
+      "id": "zk_1847",
+      "word": "introduce",
+      "phonetic": "ˌɪntrəˈdjuːs",
+      "meaning": "vt.介绍"
+    },
+    {
+      "id": "zk_1848",
+      "word": "invent",
+      "phonetic": "ɪnˈvent",
+      "meaning": "vt.发明"
+    },
+    {
+      "id": "zk_1849",
+      "word": "invite",
+      "phonetic": "ɪnˈvaɪt",
+      "meaning": "vt.邀请"
+    },
+    {
+      "id": "zk_1850",
+      "word": "iron",
+      "phonetic": "ˈaɪən",
+      "meaning": "n.铁;熨斗v.熨"
+    },
+    {
+      "id": "zk_1851",
+      "word": "island",
+      "phonetic": "ˈaɪlənd",
+      "meaning": "n.岛"
+    },
+    {
+      "id": "zk_1852",
+      "word": "it",
+      "phonetic": "ɪt",
+      "meaning": "pron.它"
+    },
+    {
+      "id": "zk_1853",
+      "word": "its",
+      "phonetic": "ɪts",
+      "meaning": "pron.它的"
+    },
+    {
+      "id": "zk_1854",
+      "word": "itself",
+      "phonetic": "ɪtˈself",
+      "meaning": "pron.它自己"
+    },
+    {
+      "id": "zk_1855",
+      "word": "jacket",
+      "phonetic": "ˈdʒækɪt",
+      "meaning": "n.短上衣;夹克"
+    },
+    {
+      "id": "zk_1856",
+      "word": "jam",
+      "phonetic": "dʒæm",
+      "meaning": "n.果酱;堵塞"
+    },
+    {
+      "id": "zk_1857",
+      "word": "January",
+      "phonetic": "ˈdʒænjuərɪ",
+      "meaning": "n.1月"
+    },
+    {
+      "id": "zk_1858",
+      "word": "Japan",
+      "phonetic": "dʒəˈpæn",
+      "meaning": "n.日本"
+    },
+    {
+      "id": "zk_1859",
+      "word": "Japanese",
+      "phonetic": "ˌdʒæpəˈniːz",
+      "meaning": "a.日本的n.日本人;日语"
+    },
+    {
+      "id": "zk_1860",
+      "word": "jar",
+      "phonetic": "dʒɑː(r)",
+      "meaning": "n.罐子;坛子"
+    },
+    {
+      "id": "zk_1861",
+      "word": "jazz",
+      "phonetic": "dʒæz",
+      "meaning": "n.爵士乐"
+    },
+    {
+      "id": "zk_1862",
+      "word": "jeans",
+      "phonetic": "dʒiːnz",
+      "meaning": "n.牛仔裤"
+    },
+    {
+      "id": "zk_1863",
+      "word": "job",
+      "phonetic": "dʒɒb",
+      "meaning": "n.工作"
+    },
+    {
+      "id": "zk_1864",
+      "word": "join",
+      "phonetic": "dʒɔɪn",
+      "meaning": "v.加入;参加"
+    },
+    {
+      "id": "zk_1865",
+      "word": "joke",
+      "phonetic": "dʒəʊk",
+      "meaning": "n./v.笑话;开玩笑"
+    },
+    {
+      "id": "zk_1866",
+      "word": "journey",
+      "phonetic": "ˈdʒɜːnɪ",
+      "meaning": "n.旅行;旅程"
+    },
+    {
+      "id": "zk_1867",
+      "word": "joy",
+      "phonetic": "dʒɔɪ",
+      "meaning": "n.欢乐;高兴"
+    },
+    {
+      "id": "zk_1868",
+      "word": "juice",
+      "phonetic": "dʒuːs",
+      "meaning": "n.果汁"
+    },
+    {
+      "id": "zk_1869",
+      "word": "July",
+      "phonetic": "dʒʊˈlaɪ",
+      "meaning": "n.7月"
+    },
+    {
+      "id": "zk_1870",
+      "word": "jump",
+      "phonetic": "dʒʌmp",
+      "meaning": "v./n.跳"
+    },
+    {
+      "id": "zk_1871",
+      "word": "June",
+      "phonetic": "dʒuːn",
+      "meaning": "n.6月"
+    },
+    {
+      "id": "zk_1872",
+      "word": "just",
+      "phonetic": "dʒʌst",
+      "meaning": "ad.刚才;恰好;仅仅"
+    },
+    {
+      "id": "zk_1873",
+      "word": "keep",
+      "phonetic": "kiːp",
+      "meaning": "v.保持;保留"
+    },
+    {
+      "id": "zk_1874",
+      "word": "key",
+      "phonetic": "kiː",
+      "meaning": "n.钥匙;关键"
+    },
+    {
+      "id": "zk_1875",
+      "word": "keyboard",
+      "phonetic": "ˈkiːbɔːd",
+      "meaning": "n.键盘"
+    },
+    {
+      "id": "zk_1876",
+      "word": "kick",
+      "phonetic": "kɪk",
+      "meaning": "v./n.踢"
+    },
+    {
+      "id": "zk_1877",
+      "word": "kid",
+      "phonetic": "kɪd",
+      "meaning": "n.小孩v.开玩笑"
+    },
+    {
+      "id": "zk_1878",
+      "word": "kill",
+      "phonetic": "kɪl",
+      "meaning": "v.杀死;消磨(时间)"
+    },
+    {
+      "id": "zk_1879",
+      "word": "kilo",
+      "phonetic": "ˈkiːləʊ",
+      "meaning": "n.公斤;千克"
+    },
+    {
+      "id": "zk_1880",
+      "word": "kilogram",
+      "phonetic": "ˈkɪləɡræm",
+      "meaning": "n.千克"
+    },
+    {
+      "id": "zk_1881",
+      "word": "kilometre",
+      "phonetic": "ˈkɪləmiːtə(r)",
+      "meaning": "n.千米"
+    },
+    {
+      "id": "zk_1882",
+      "word": "kind",
+      "phonetic": "kaɪnd",
+      "meaning": "n.种类a.善良的"
+    },
+    {
+      "id": "zk_1883",
+      "word": "king",
+      "phonetic": "kɪŋ",
+      "meaning": "n.国王"
+    },
+    {
+      "id": "zk_1884",
+      "word": "kiss",
+      "phonetic": "kɪs",
+      "meaning": "v./n.吻"
+    },
+    {
+      "id": "zk_1885",
+      "word": "kitchen",
+      "phonetic": "ˈkɪtʃɪn",
+      "meaning": "n.厨房"
+    },
+    {
+      "id": "zk_1886",
+      "word": "kite",
+      "phonetic": "kaɪt",
+      "meaning": "n.风筝"
+    },
+    {
+      "id": "zk_1887",
+      "word": "knee",
+      "phonetic": "niː",
+      "meaning": "n.膝盖"
+    },
+    {
+      "id": "zk_1888",
+      "word": "knife",
+      "phonetic": "naɪf",
+      "meaning": "n.刀"
+    },
+    {
+      "id": "zk_1889",
+      "word": "knock",
+      "phonetic": "nɒk",
+      "meaning": "v./n.敲;撞"
+    },
+    {
+      "id": "zk_1890",
+      "word": "know",
+      "phonetic": "nəʊ",
+      "meaning": "v.知道;认识"
+    },
+    {
+      "id": "zk_1891",
+      "word": "knowledge",
+      "phonetic": "ˈnɒlɪdʒ",
+      "meaning": "n.知识"
+    },
+    {
+      "id": "zk_1892",
+      "word": "lab",
+      "phonetic": "læb",
+      "meaning": "n.实验室"
+    },
+    {
+      "id": "zk_1893",
+      "word": "labour",
+      "phonetic": "ˈleɪbə(r)",
+      "meaning": "n.劳动"
+    },
+    {
+      "id": "zk_1894",
+      "word": "lack",
+      "phonetic": "læk",
+      "meaning": "n./v.缺乏"
+    },
+    {
+      "id": "zk_1895",
+      "word": "ladder",
+      "phonetic": "ˈlædə(r)",
+      "meaning": "n.梯子"
+    },
+    {
+      "id": "zk_1896",
+      "word": "lake",
+      "phonetic": "leɪk",
+      "meaning": "n.湖"
+    },
+    {
+      "id": "zk_1897",
+      "word": "lamp",
+      "phonetic": "læmp",
+      "meaning": "n.灯"
+    },
+    {
+      "id": "zk_1898",
+      "word": "land",
+      "phonetic": "lænd",
+      "meaning": "n.陆地v.降落"
+    },
+    {
+      "id": "zk_1899",
+      "word": "language",
+      "phonetic": "ˈlæŋɡwɪdʒ",
+      "meaning": "n.语言"
+    },
+    {
+      "id": "zk_1900",
+      "word": "large",
+      "phonetic": "lɑːdʒ",
+      "meaning": "a.大的"
+    },
+    {
+      "id": "zk_1901",
+      "word": "last",
+      "phonetic": "lɑːst",
+      "meaning": "a.最后的ad.最后v.持续"
+    },
+    {
+      "id": "zk_1902",
+      "word": "late",
+      "phonetic": "leɪt",
+      "meaning": "a./ad.迟的(地);晚的(地)"
+    },
+    {
+      "id": "zk_1903",
+      "word": "laugh",
+      "phonetic": "lɑːf",
+      "meaning": "v./n.笑"
+    },
+    {
+      "id": "zk_1904",
+      "word": "law",
+      "phonetic": "lɔː",
+      "meaning": "n.法律;法则"
+    },
+    {
+      "id": "zk_1905",
+      "word": "lay",
+      "phonetic": "leɪ",
+      "meaning": "v.放;产卵"
+    },
+    {
+      "id": "zk_1906",
+      "word": "lazy",
+      "phonetic": "ˈleɪzɪ",
+      "meaning": "a.懒惰的"
+    },
+    {
+      "id": "zk_1907",
+      "word": "lead",
+      "phonetic": "liːd",
+      "meaning": "v.引导;领先"
+    },
+    {
+      "id": "zk_1908",
+      "word": "leaf",
+      "phonetic": "liːf",
+      "meaning": "n.叶子"
+    },
+    {
+      "id": "zk_1909",
+      "word": "learn",
+      "phonetic": "lɜːn",
+      "meaning": "v.学;学会"
+    },
+    {
+      "id": "zk_1910",
+      "word": "accent",
+      "phonetic": "ˈæksənt",
+      "meaning": "n.口音;重音"
+    },
+    {
+      "id": "zk_1911",
+      "word": "address",
+      "phonetic": "əˈdres",
+      "meaning": "n.地址vt.演讲"
+    },
+    {
+      "id": "zk_1912",
+      "word": "adult",
+      "phonetic": "ˈædʌlt",
+      "meaning": "n.成年人a.成年的"
+    },
+    {
+      "id": "zk_1913",
+      "word": "adventure",
+      "phonetic": "ədˈventʃə(r)",
+      "meaning": "n.冒险;奇遇"
+    },
+    {
+      "id": "zk_1914",
+      "word": "aid",
+      "phonetic": "eɪd",
+      "meaning": "n./v.帮助;援助"
+    },
+    {
+      "id": "zk_1915",
+      "word": "aim",
+      "phonetic": "eɪm",
+      "meaning": "n.目标v.瞄准"
+    },
+    {
+      "id": "zk_1916",
+      "word": "alarm",
+      "phonetic": "əˈlɑːm",
+      "meaning": "n.警报;闹钟"
+    },
+    {
+      "id": "zk_1917",
+      "word": "anger",
+      "phonetic": "ˈæŋɡə(r)",
+      "meaning": "n.愤怒"
+    },
+    {
+      "id": "zk_1918",
+      "word": "angle",
+      "phonetic": "ˈæŋɡl",
+      "meaning": "n.角度"
+    },
+    {
+      "id": "zk_1919",
+      "word": "ankle",
+      "phonetic": "ˈæŋkl",
+      "meaning": "n.脚踝"
+    },
+    {
+      "id": "zk_1920",
+      "word": "anxious",
+      "phonetic": "ˈæŋkʃəs",
+      "meaning": "a.焦虑的;担心的"
+    },
+    {
+      "id": "zk_1921",
+      "word": "apartment",
+      "phonetic": "əˈpɑːtmənt",
+      "meaning": "n.公寓"
+    },
+    {
+      "id": "zk_1922",
+      "word": "appear",
+      "phonetic": "əˈpɪə(r)",
+      "meaning": "vi.出现;显得"
+    },
+    {
+      "id": "zk_1923",
+      "word": "apply",
+      "phonetic": "əˈplaɪ",
+      "meaning": "v.申请;应用"
+    },
+    {
+      "id": "zk_1924",
+      "word": "athlete",
+      "phonetic": "ˈæθliːt",
+      "meaning": "n.运动员"
+    },
+    {
+      "id": "zk_1925",
+      "word": "attempt",
+      "phonetic": "əˈtempt",
+      "meaning": "n./vt.尝试;企图"
+    },
+    {
+      "id": "zk_1926",
+      "word": "average",
+      "phonetic": "ˈævərɪdʒ",
+      "meaning": "a.平均的n.平均"
+    },
+    {
+      "id": "zk_1927",
+      "word": "avoid",
+      "phonetic": "əˈvɔɪd",
+      "meaning": "vt.避免;躲避"
+    },
+    {
+      "id": "zk_1928",
+      "word": "aware",
+      "phonetic": "əˈweə(r)",
+      "meaning": "a.意识到的"
+    },
+    {
+      "id": "zk_1929",
+      "word": "African",
+      "phonetic": "ˈæfrɪkən",
+      "meaning": "a.非洲的n.非洲人"
+    },
+    {
+      "id": "zk_1930",
+      "word": "bacon",
+      "phonetic": "ˈbeɪkən",
+      "meaning": "n.咸肉;熏肉"
+    },
+    {
+      "id": "zk_1931",
+      "word": "baggage",
+      "phonetic": "ˈbæɡɪdʒ",
+      "meaning": "n.行李"
+    },
+    {
+      "id": "zk_1932",
+      "word": "balance",
+      "phonetic": "ˈbæləns",
+      "meaning": "n.平衡v.使平衡"
+    },
+    {
+      "id": "zk_1933",
+      "word": "barbecue",
+      "phonetic": "ˈbɑːbɪkjuː",
+      "meaning": "n.烤肉v.烧烤"
+    },
+    {
+      "id": "zk_1934",
+      "word": "battle",
+      "phonetic": "ˈbætl",
+      "meaning": "n.战斗v.搏斗"
+    },
+    {
+      "id": "zk_1935",
+      "word": "bay",
+      "phonetic": "beɪ",
+      "meaning": "n.海湾"
+    },
+    {
+      "id": "zk_1936",
+      "word": "bean",
+      "phonetic": "biːn",
+      "meaning": "n.豆"
+    },
+    {
+      "id": "zk_1937",
+      "word": "belief",
+      "phonetic": "bɪˈliːf",
+      "meaning": "n.信念;信仰"
+    },
+    {
+      "id": "zk_1938",
+      "word": "belt",
+      "phonetic": "belt",
+      "meaning": "n.腰带"
+    },
+    {
+      "id": "zk_1939",
+      "word": "bench",
+      "phonetic": "bentʃ",
+      "meaning": "n.长凳"
+    },
+    {
+      "id": "zk_1940",
+      "word": "beyond",
+      "phonetic": "bɪˈjɒnd",
+      "meaning": "prep.超过;在...另一边"
+    },
+    {
+      "id": "zk_1941",
+      "word": "biscuit",
+      "phonetic": "ˈbɪskɪt",
+      "meaning": "n.饼干"
+    },
+    {
+      "id": "zk_1942",
+      "word": "blame",
+      "phonetic": "bleɪm",
+      "meaning": "vt.责备n.过失"
+    },
+    {
+      "id": "zk_1943",
+      "word": "blanket",
+      "phonetic": "ˈblæŋkɪt",
+      "meaning": "n.毯子"
+    },
+    {
+      "id": "zk_1944",
+      "word": "block",
+      "phonetic": "blɒk",
+      "meaning": "n.街区;大块vt.阻塞"
+    },
+    {
+      "id": "zk_1945",
+      "word": "calendar",
+      "phonetic": "ˈkælɪndə(r)",
+      "meaning": "n.日历"
+    },
+    {
+      "id": "zk_1946",
+      "word": "cancel",
+      "phonetic": "ˈkænsl",
+      "meaning": "vt.取消"
+    },
+    {
+      "id": "zk_1947",
+      "word": "carbon",
+      "phonetic": "ˈkɑːbən",
+      "meaning": "n.碳"
+    },
+    {
+      "id": "zk_1948",
+      "word": "carpet",
+      "phonetic": "ˈkɑːpɪt",
+      "meaning": "n.地毯"
+    },
+    {
+      "id": "zk_1949",
+      "word": "cash",
+      "phonetic": "kæʃ",
+      "meaning": "n.现金"
+    },
+    {
+      "id": "zk_1950",
+      "word": "castle",
+      "phonetic": "ˈkɑːsl",
+      "meaning": "n.城堡"
+    },
+    {
+      "id": "zk_1951",
+      "word": "champion",
+      "phonetic": "ˈtʃæmpɪən",
+      "meaning": "n.冠军"
+    },
+    {
+      "id": "zk_1952",
+      "word": "charge",
+      "phonetic": "tʃɑːdʒ",
+      "meaning": "v.收费n.费用;充电"
+    },
+    {
+      "id": "zk_1953",
+      "word": "chat",
+      "phonetic": "tʃæt",
+      "meaning": "v./n.聊天"
+    },
+    {
+      "id": "zk_1954",
+      "word": "cheer",
+      "phonetic": "tʃɪə(r)",
+      "meaning": "v./n.欢呼"
+    },
+    {
+      "id": "zk_1955",
+      "word": "chemical",
+      "phonetic": "ˈkemɪkl",
+      "meaning": "a.化学的n.化学品"
+    },
+    {
+      "id": "zk_1956",
+      "word": "chest",
+      "phonetic": "tʃest",
+      "meaning": "n.胸部;箱子"
+    },
+    {
+      "id": "zk_1957",
+      "word": "citizen",
+      "phonetic": "ˈsɪtɪzn",
+      "meaning": "n.公民;市民"
+    },
+    {
+      "id": "zk_1958",
+      "word": "climate",
+      "phonetic": "ˈklaɪmət",
+      "meaning": "n.气候"
+    },
+    {
+      "id": "zk_1959",
+      "word": "clinic",
+      "phonetic": "ˈklɪnɪk",
+      "meaning": "n.诊所"
+    },
+    {
+      "id": "zk_1960",
+      "word": "coach",
+      "phonetic": "kəʊtʃ",
+      "meaning": "n.教练;长途汽车"
+    },
+    {
+      "id": "zk_1961",
+      "word": "coast",
+      "phonetic": "kəʊst",
+      "meaning": "n.海岸"
+    },
+    {
+      "id": "zk_1962",
+      "word": "collar",
+      "phonetic": "ˈkɒlə(r)",
+      "meaning": "n.衣领"
+    },
+    {
+      "id": "zk_1963",
+      "word": "comment",
+      "phonetic": "ˈkɒment",
+      "meaning": "n./v.评论"
+    },
+    {
+      "id": "zk_1964",
+      "word": "complete",
+      "phonetic": "kəmˈpliːt",
+      "meaning": "a.完整的vt.完成"
+    },
+    {
+      "id": "zk_1965",
+      "word": "concern",
+      "phonetic": "kənˈsɜːn",
+      "meaning": "vt.关心n.关心"
+    },
+    {
+      "id": "zk_1966",
+      "word": "courage",
+      "phonetic": "ˈkʌrɪdʒ",
+      "meaning": "n.勇气"
+    },
+    {
+      "id": "zk_1967",
+      "word": "court",
+      "phonetic": "kɔːt",
+      "meaning": "n.法庭;球场"
+    },
+    {
+      "id": "zk_1968",
+      "word": "create",
+      "phonetic": "krɪˈeɪt",
+      "meaning": "vt.创造"
+    },
+    {
+      "id": "zk_1969",
+      "word": "credit",
+      "phonetic": "ˈkredɪt",
+      "meaning": "n.信用;学分"
+    },
+    {
+      "id": "zk_1970",
+      "word": "deadline",
+      "phonetic": "ˈdedlaɪn",
+      "meaning": "n.截止日期"
+    },
+    {
+      "id": "zk_1971",
+      "word": "debate",
+      "phonetic": "dɪˈbeɪt",
+      "meaning": "n./v.辩论"
+    },
+    {
+      "id": "zk_1972",
+      "word": "degree",
+      "phonetic": "dɪˈɡriː",
+      "meaning": "n.程度;学位"
+    },
+    {
+      "id": "zk_1973",
+      "word": "delay",
+      "phonetic": "dɪˈleɪ",
+      "meaning": "n./v.延迟"
+    },
+    {
+      "id": "zk_1974",
+      "word": "document",
+      "phonetic": "ˈdɒkjumənt",
+      "meaning": "n.文件"
+    },
+    {
+      "id": "zk_1975",
+      "word": "drama",
+      "phonetic": "ˈdrɑːmə",
+      "meaning": "n.戏剧"
+    },
+    {
+      "id": "zk_1976",
+      "word": "depth",
+      "phonetic": "depθ",
+      "meaning": "n.深度"
+    },
+    {
+      "id": "zk_1977",
+      "word": "disability",
+      "phonetic": "ˌdɪsəˈbɪlətɪ",
+      "meaning": "n.残疾"
+    },
+    {
+      "id": "zk_1978",
+      "word": "discount",
+      "phonetic": "ˈdɪskaʊnt",
+      "meaning": "n.折扣"
+    },
+    {
+      "id": "zk_1979",
+      "word": "dynamic",
+      "phonetic": "daɪˈnæmɪk",
+      "meaning": "a.动态的;有活力的"
+    },
+    {
+      "id": "zk_1980",
+      "word": "effect",
+      "phonetic": "ɪˈfekt",
+      "meaning": "n.效果;影响"
+    },
+    {
+      "id": "zk_1981",
+      "word": "effort",
+      "phonetic": "ˈefət",
+      "meaning": "n.努力"
+    },
+    {
+      "id": "zk_1982",
+      "word": "emotion",
+      "phonetic": "ɪˈməʊʃn",
+      "meaning": "n.情感"
+    },
+    {
+      "id": "zk_1983",
+      "word": "energy",
+      "phonetic": "ˈenədʒɪ",
+      "meaning": "n.能量;精力"
+    },
+    {
+      "id": "zk_1984",
+      "word": "engine",
+      "phonetic": "ˈendʒɪn",
+      "meaning": "n.发动机;引擎"
+    },
+    {
+      "id": "zk_1985",
+      "word": "entire",
+      "phonetic": "ɪnˈtaɪə(r)",
+      "meaning": "a.整个的"
+    },
+    {
+      "id": "zk_1986",
+      "word": "eager",
+      "phonetic": "ˈiːɡə(r)",
+      "meaning": "a.渴望的"
+    },
+    {
+      "id": "zk_1987",
+      "word": "earn",
+      "phonetic": "ɜːn",
+      "meaning": "vt.赚得;获得"
+    },
+    {
+      "id": "zk_1988",
+      "word": "elect",
+      "phonetic": "ɪˈlekt",
+      "meaning": "v.选举"
+    },
+    {
+      "id": "zk_1989",
+      "word": "evaluate",
+      "phonetic": "ɪˈvæljʊeɪt",
+      "meaning": "vt.评价"
+    },
+    {
+      "id": "zk_1990",
+      "word": "factor",
+      "phonetic": "ˈfæktə(r)",
+      "meaning": "n.因素"
+    },
+    {
+      "id": "zk_1991",
+      "word": "failure",
+      "phonetic": "ˈfeɪljə(r)",
+      "meaning": "n.失败"
+    },
+    {
+      "id": "zk_1992",
+      "word": "familiar",
+      "phonetic": "fəˈmɪlɪə(r)",
+      "meaning": "a.熟悉的"
+    },
+    {
+      "id": "zk_1993",
+      "word": "fantasy",
+      "phonetic": "ˈfæntəsɪ",
+      "meaning": "n.幻想"
+    },
+    {
+      "id": "zk_1994",
+      "word": "fare",
+      "phonetic": "feə(r)",
+      "meaning": "n.车费"
+    },
+    {
+      "id": "zk_1995",
+      "word": "fault",
+      "phonetic": "fɔːlt",
+      "meaning": "n.过错;缺点"
+    },
+    {
+      "id": "zk_1996",
+      "word": "figure",
+      "phonetic": "ˈfɪɡə(r)",
+      "meaning": "n.数字;人物;身材"
+    },
+    {
+      "id": "zk_1997",
+      "word": "finance",
+      "phonetic": "ˈfaɪnæns",
+      "meaning": "n.财政;金融"
+    },
+    {
+      "id": "zk_1998",
+      "word": "fishing",
+      "phonetic": "ˈfɪʃɪŋ",
+      "meaning": "n.钓鱼"
+    },
+    {
+      "id": "zk_1999",
+      "word": "flavor",
+      "phonetic": "ˈfleɪvə(r)",
+      "meaning": "n.味道"
+    },
+    {
+      "id": "zk_2000",
+      "word": "garbage",
+      "phonetic": "ˈɡɑːbɪdʒ",
+      "meaning": "n.垃圾"
+    },
+    {
+      "id": "zk_2001",
+      "word": "gas",
+      "phonetic": "ɡæs",
+      "meaning": "n.气体;汽油"
+    },
+    {
+      "id": "zk_2002",
+      "word": "ghost",
+      "phonetic": "ɡəʊst",
+      "meaning": "n.鬼"
+    },
+    {
+      "id": "zk_2003",
+      "word": "grace",
+      "phonetic": "ɡreɪs",
+      "meaning": "n.优雅"
+    },
+    {
+      "id": "zk_2004",
+      "word": "grant",
+      "phonetic": "ɡrɑːnt",
+      "meaning": "vt.授予n.拨款"
+    },
+    {
+      "id": "zk_2005",
+      "word": "hammer",
+      "phonetic": "ˈhæmə(r)",
+      "meaning": "n.锤子"
+    },
+    {
+      "id": "zk_2006",
+      "word": "handle",
+      "phonetic": "ˈhændl",
+      "meaning": "n.把手v.处理"
+    },
+    {
+      "id": "zk_2007",
+      "word": "harvest",
+      "phonetic": "ˈhɑːvɪst",
+      "meaning": "n./v.收获"
+    },
+    {
+      "id": "zk_2008",
+      "word": "headline",
+      "phonetic": "ˈhedlaɪn",
+      "meaning": "n.标题"
+    },
+    {
+      "id": "zk_2009",
+      "word": "helmet",
+      "phonetic": "ˈhelmɪt",
+      "meaning": "n.头盔"
+    },
+    {
+      "id": "zk_2010",
+      "word": "independent",
+      "phonetic": "ˌɪndɪˈpendənt",
+      "meaning": "a.独立的"
+    },
+    {
+      "id": "zk_2011",
+      "word": "indicate",
+      "phonetic": "ˈɪndɪkeɪt",
+      "meaning": "vt.表明"
+    },
+    {
+      "id": "zk_2012",
+      "word": "individual",
+      "phonetic": "ˌɪndɪˈvɪdʒʊəl",
+      "meaning": "a.个人的n.个人"
+    },
+    {
+      "id": "zk_2013",
+      "word": "influence",
+      "phonetic": "ˈɪnflʊəns",
+      "meaning": "n./vt.影响"
+    },
+    {
+      "id": "zk_2014",
+      "word": "injury",
+      "phonetic": "ˈɪndʒərɪ",
+      "meaning": "n.伤害"
+    },
+    {
+      "id": "zk_2015",
+      "word": "inner",
+      "phonetic": "ˈɪnə(r)",
+      "meaning": "a.内部的"
+    },
+    {
+      "id": "zk_2016",
+      "word": "instance",
+      "phonetic": "ˈɪnstəns",
+      "meaning": "n.实例"
+    },
+    {
+      "id": "zk_2017",
+      "word": "intelligent",
+      "phonetic": "ɪnˈtelɪdʒənt",
+      "meaning": "a.聪明的"
+    },
+    {
+      "id": "zk_2018",
+      "word": "intention",
+      "phonetic": "ɪnˈtenʃn",
+      "meaning": "n.意图"
+    },
+    {
+      "id": "zk_2019",
+      "word": "issue",
+      "phonetic": "ˈɪʃuː",
+      "meaning": "n.问题;发行"
+    },
+    {
+      "id": "zk_2020",
+      "word": "jewel",
+      "phonetic": "ˈdʒuːəl",
+      "meaning": "n.宝石"
+    },
+    {
+      "id": "zk_2021",
+      "word": "journal",
+      "phonetic": "ˈdʒɜːnl",
+      "meaning": "n.日志;杂志"
+    },
+    {
+      "id": "zk_2022",
+      "word": "judge",
+      "phonetic": "dʒʌdʒ",
+      "meaning": "n.法官v.判断"
+    },
+    {
+      "id": "zk_2023",
+      "word": "junior",
+      "phonetic": "ˈdʒuːnɪə(r)",
+      "meaning": "a.初级的"
+    },
+    {
+      "id": "zk_2024",
+      "word": "justice",
+      "phonetic": "ˈdʒʌstɪs",
+      "meaning": "n.正义;公正"
+    },
+    {
+      "id": "zk_2025",
+      "word": "karate",
+      "phonetic": "kəˈrɑːtɪ",
+      "meaning": "n.空手道"
+    },
+    {
+      "id": "zk_2026",
+      "word": "kettle",
+      "phonetic": "ˈketl",
+      "meaning": "n.水壶"
+    },
+    {
+      "id": "zk_2027",
+      "word": "kit",
+      "phonetic": "kɪt",
+      "meaning": "n.工具箱"
+    },
+    {
+      "id": "zk_2028",
+      "word": "latter",
+      "phonetic": "ˈlætə(r)",
+      "meaning": "a.后面的;后者的"
+    },
+    {
+      "id": "zk_2029",
+      "word": "launch",
+      "phonetic": "lɔːntʃ",
+      "meaning": "v.发射;发起"
+    },
+    {
+      "id": "zk_2030",
+      "word": "leather",
+      "phonetic": "ˈleðə(r)",
+      "meaning": "n.皮革"
+    },
+    {
+      "id": "zk_2031",
+      "word": "lecture",
+      "phonetic": "ˈlektʃə(r)",
+      "meaning": "n.讲座"
+    },
+    {
+      "id": "zk_2032",
+      "word": "lettuce",
+      "phonetic": "ˈletɪs",
+      "meaning": "n.生菜"
+    },
+    {
+      "id": "zk_2033",
+      "word": "manual",
+      "phonetic": "ˈmænjuəl",
+      "meaning": "a.手工的n.手册"
+    },
+    {
+      "id": "zk_2034",
+      "word": "mask",
+      "phonetic": "mɑːsk",
+      "meaning": "n.面具;口罩"
+    },
+    {
+      "id": "zk_2035",
+      "word": "medal",
+      "phonetic": "ˈmedl",
+      "meaning": "n.奖章"
+    },
+    {
+      "id": "zk_2036",
+      "word": "media",
+      "phonetic": "ˈmiːdɪə",
+      "meaning": "n.媒体"
+    },
+    {
+      "id": "zk_2037",
+      "word": "medical",
+      "phonetic": "ˈmedɪkl",
+      "meaning": "a.医学的"
+    },
+    {
+      "id": "zk_2038",
+      "word": "mental",
+      "phonetic": "ˈmentl",
+      "meaning": "a.精神的;心理的"
+    },
+    {
+      "id": "zk_2039",
+      "word": "method",
+      "phonetic": "ˈmeθəd",
+      "meaning": "n.方法"
+    },
+    {
+      "id": "zk_2040",
+      "word": "microphone",
+      "phonetic": "ˈmaɪkrəfəʊn",
+      "meaning": "n.麦克风"
+    },
+    {
+      "id": "zk_2041",
+      "word": "mineral",
+      "phonetic": "ˈmɪnərəl",
+      "meaning": "n.矿物"
+    },
+    {
+      "id": "zk_2042",
+      "word": "moral",
+      "phonetic": "ˈmɒrəl",
+      "meaning": "a.道德的n.寓意"
+    },
+    {
+      "id": "zk_2043",
+      "word": "nephew",
+      "phonetic": "ˈnefjuː",
+      "meaning": "n.侄子;外甥"
+    },
+    {
+      "id": "zk_2044",
+      "word": "noble",
+      "phonetic": "ˈnəʊbl",
+      "meaning": "a.高贵的"
+    },
+    {
+      "id": "zk_2045",
+      "word": "nuclear",
+      "phonetic": "ˈnjuːklɪə(r)",
+      "meaning": "a.核的"
+    },
+    {
+      "id": "zk_2046",
+      "word": "nutrient",
+      "phonetic": "ˈnjuːtrɪənt",
+      "meaning": "n.营养物"
+    },
+    {
+      "id": "zk_2047",
+      "word": "nutrition",
+      "phonetic": "njuːˈtrɪʃn",
+      "meaning": "n.营养"
+    },
+    {
+      "id": "zk_2048",
+      "word": "occasion",
+      "phonetic": "əˈkeɪʒn",
+      "meaning": "n.场合"
+    },
+    {
+      "id": "zk_2049",
+      "word": "official",
+      "phonetic": "əˈfɪʃl",
+      "meaning": "a.官方的n.官员"
+    },
+    {
+      "id": "zk_2050",
+      "word": "online",
+      "phonetic": "ˌɒnˈlaɪn",
+      "meaning": "a./ad.在线的"
+    },
+    {
+      "id": "zk_2051",
+      "word": "optimistic",
+      "phonetic": "ˌɒptɪˈmɪstɪk",
+      "meaning": "a.乐观的"
+    },
+    {
+      "id": "zk_2052",
+      "word": "organ",
+      "phonetic": "ˈɔːɡən",
+      "meaning": "n.器官"
+    },
+    {
+      "id": "zk_2053",
+      "word": "package",
+      "phonetic": "ˈpækɪdʒ",
+      "meaning": "n.包裹"
+    },
+    {
+      "id": "zk_2054",
+      "word": "panic",
+      "phonetic": "ˈpænɪk",
+      "meaning": "n./v.恐慌"
+    },
+    {
+      "id": "zk_2055",
+      "word": "parcel",
+      "phonetic": "ˈpɑːsl",
+      "meaning": "n.包裹"
+    },
+    {
+      "id": "zk_2056",
+      "word": "partner",
+      "phonetic": "ˈpɑːtnə(r)",
+      "meaning": "n.搭档"
+    },
+    {
+      "id": "zk_2057",
+      "word": "passion",
+      "phonetic": "ˈpæʃn",
+      "meaning": "n.激情"
+    },
+    {
+      "id": "zk_2058",
+      "word": "pattern",
+      "phonetic": "ˈpætn",
+      "meaning": "n.模式;图案"
+    },
+    {
+      "id": "zk_2059",
+      "word": "payment",
+      "phonetic": "ˈpeɪmənt",
+      "meaning": "n.付款"
+    },
+    {
+      "id": "zk_2060",
+      "word": "percent",
+      "phonetic": "pəˈsent",
+      "meaning": "n.百分之..."
+    },
+    {
+      "id": "zk_2061",
+      "word": "period",
+      "phonetic": "ˈpɪərɪəd",
+      "meaning": "n.时期;一节课"
+    },
+    {
+      "id": "zk_2062",
+      "word": "permission",
+      "phonetic": "pəˈmɪʃn",
+      "meaning": "n.许可"
+    },
+    {
+      "id": "zk_2063",
+      "word": "qualification",
+      "phonetic": "ˌkwɒlɪfɪˈkeɪʃn",
+      "meaning": "n.资格"
+    },
+    {
+      "id": "zk_2064",
+      "word": "quantity",
+      "phonetic": "ˈkwɒntətɪ",
+      "meaning": "n.数量"
+    },
+    {
+      "id": "zk_2065",
+      "word": "query",
+      "phonetic": "ˈkwɪərɪ",
+      "meaning": "n./v.查询"
+    },
+    {
+      "id": "zk_2066",
+      "word": "racial",
+      "phonetic": "ˈreɪʃl",
+      "meaning": "a.种族的"
+    },
+    {
+      "id": "zk_2067",
+      "word": "rapid",
+      "phonetic": "ˈræpɪd",
+      "meaning": "a.迅速的"
+    },
+    {
+      "id": "zk_2068",
+      "word": "rate",
+      "phonetic": "reɪt",
+      "meaning": "n.比率;速度"
+    },
+    {
+      "id": "zk_2069",
+      "word": "ratio",
+      "phonetic": "ˈreɪʃɪəʊ",
+      "meaning": "n.比率"
+    },
+    {
+      "id": "zk_2070",
+      "word": "raw",
+      "phonetic": "rɔː",
+      "meaning": "a.生的;原始的"
+    },
+    {
+      "id": "zk_2071",
+      "word": "sake",
+      "phonetic": "seɪk",
+      "meaning": "n.缘故"
+    },
+    {
+      "id": "zk_2072",
+      "word": "salary",
+      "phonetic": "ˈsælərɪ",
+      "meaning": "n.薪水"
+    },
+    {
+      "id": "zk_2073",
+      "word": "sample",
+      "phonetic": "ˈsɑːmpl",
+      "meaning": "n.样品"
+    },
+    {
+      "id": "zk_2074",
+      "word": "savings",
+      "phonetic": "ˈseɪvɪŋz",
+      "meaning": "n.储蓄"
+    },
+    {
+      "id": "zk_2075",
+      "word": "scholar",
+      "phonetic": "ˈskɒlə(r)",
+      "meaning": "n.学者"
+    },
+    {
+      "id": "zk_2076",
+      "word": "senior",
+      "phonetic": "ˈsiːnɪə(r)",
+      "meaning": "a.年长的n.学长"
+    },
+    {
+      "id": "zk_2077",
+      "word": "series",
+      "phonetic": "ˈsɪəriːz",
+      "meaning": "n.系列"
+    },
+    {
+      "id": "zk_2078",
+      "word": "session",
+      "phonetic": "ˈseʃn",
+      "meaning": "n.会议;一节"
+    },
+    {
+      "id": "zk_2079",
+      "word": "shift",
+      "phonetic": "ʃɪft",
+      "meaning": "v./n.转移;变换"
+    },
+    {
+      "id": "zk_2080",
+      "word": "signal",
+      "phonetic": "ˈsɪɡnl",
+      "meaning": "n.信号"
+    },
+    {
+      "id": "zk_2081",
+      "word": "sketch",
+      "phonetic": "sketʃ",
+      "meaning": "n./v.素描"
+    },
+    {
+      "id": "zk_2082",
+      "word": "slope",
+      "phonetic": "sləʊp",
+      "meaning": "n.斜坡"
+    },
+    {
+      "id": "zk_2083",
+      "word": "solar",
+      "phonetic": "ˈsəʊlə(r)",
+      "meaning": "a.太阳的"
+    },
+    {
+      "id": "zk_2084",
+      "word": "species",
+      "phonetic": "ˈspiːʃiːz",
+      "meaning": "n.物种"
+    },
+    {
+      "id": "zk_2085",
+      "word": "stadium",
+      "phonetic": "ˈsteɪdɪəm",
+      "meaning": "n.体育场"
+    },
+    {
+      "id": "zk_2086",
+      "word": "talent",
+      "phonetic": "ˈtælənt",
+      "meaning": "n.才能;人才"
+    },
+    {
+      "id": "zk_2087",
+      "word": "target",
+      "phonetic": "ˈtɑːɡɪt",
+      "meaning": "n.目标"
+    },
+    {
+      "id": "zk_2088",
+      "word": "technique",
+      "phonetic": "tekˈniːk",
+      "meaning": "n.技术;技巧"
+    },
+    {
+      "id": "zk_2089",
+      "word": "tender",
+      "phonetic": "ˈtendə(r)",
+      "meaning": "a.温柔的;嫩的"
+    },
+    {
+      "id": "zk_2090",
+      "word": "territory",
+      "phonetic": "ˈterətrɪ",
+      "meaning": "n.领土"
+    },
+    {
+      "id": "zk_2091",
+      "word": "therapy",
+      "phonetic": "ˈθerəpɪ",
+      "meaning": "n.治疗"
+    },
+    {
+      "id": "zk_2092",
+      "word": "threat",
+      "phonetic": "θret",
+      "meaning": "n.威胁"
+    },
+    {
+      "id": "zk_2093",
+      "word": "thrill",
+      "phonetic": "θrɪl",
+      "meaning": "n./v.激动"
+    },
+    {
+      "id": "zk_2094",
+      "word": "tissue",
+      "phonetic": "ˈtɪʃuː",
+      "meaning": "n.纸巾;组织"
+    },
+    {
+      "id": "zk_2095",
+      "word": "tunnel",
+      "phonetic": "ˈtʌnl",
+      "meaning": "n.隧道"
+    },
+    {
+      "id": "zk_2096",
+      "word": "ultimate",
+      "phonetic": "ˈʌltɪmət",
+      "meaning": "a.最终的"
+    },
+    {
+      "id": "zk_2097",
+      "word": "unique",
+      "phonetic": "juːˈniːk",
+      "meaning": "a.独特的"
+    },
+    {
+      "id": "zk_2098",
+      "word": "universal",
+      "phonetic": "ˌjuːnɪˈvɜːsl",
+      "meaning": "a.普遍的"
+    },
+    {
+      "id": "zk_2099",
+      "word": "update",
+      "phonetic": "ʌpˈdeɪt",
+      "meaning": "v.更新"
+    },
+    {
+      "id": "zk_2100",
+      "word": "urban",
+      "phonetic": "ˈɜːbən",
+      "meaning": "a.城市的"
+    },
+    {
+      "id": "zk_2101",
+      "word": "vague",
+      "phonetic": "veɪɡ",
+      "meaning": "a.模糊的"
+    },
+    {
+      "id": "zk_2102",
+      "word": "valid",
+      "phonetic": "ˈvælɪd",
+      "meaning": "a.有效的"
+    },
+    {
+      "id": "zk_2103",
+      "word": "value",
+      "phonetic": "ˈvæljuː",
+      "meaning": "n.价值vt.重视"
+    },
+    {
+      "id": "zk_2104",
+      "word": "vehicle",
+      "phonetic": "ˈviːəkl",
+      "meaning": "n.车辆"
+    },
+    {
+      "id": "zk_2105",
+      "word": "version",
+      "phonetic": "ˈvɜːʃn",
+      "meaning": "n.版本"
+    },
+    {
+      "id": "zk_2106",
+      "word": "warehouse",
+      "phonetic": "ˈweəhaʊs",
+      "meaning": "n.仓库"
+    },
+    {
+      "id": "zk_2107",
+      "word": "waterfall",
+      "phonetic": "ˈwɔːtəfɔːl",
+      "meaning": "n.瀑布"
+    },
+    {
+      "id": "zk_2108",
+      "word": "web",
+      "phonetic": "web",
+      "meaning": "n.网络"
+    },
+    {
+      "id": "zk_2109",
+      "word": "welfare",
+      "phonetic": "ˈwelfeə(r)",
+      "meaning": "n.福利"
+    },
+    {
+      "id": "zk_2110",
+      "word": "whistle",
+      "phonetic": "ˈwɪsl",
+      "meaning": "n.哨子v.吹哨"
+    },
+    {
+      "id": "zk_2112",
+      "word": "yoga",
+      "phonetic": "ˈjəʊɡə",
+      "meaning": "n.瑜伽"
     }
   ]
 }

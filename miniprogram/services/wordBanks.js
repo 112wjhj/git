@@ -10,20 +10,47 @@ const BANK_META = [
   { id: 'zhuansi', name: '专四核心词', count: 4025, pkg: 'subpkg_bank3' },
   { id: 'ielts',   name: '雅思核心词', count: 3427, pkg: 'subpkg_bank3' },
   { id: 'toefl',   name: '托福核心词', count: 9213, pkg: 'subpkg_bank2' },
-  { id: 'b1',      name: 'B1核心词',    count: 1108, pkg: 'subpkg_bank4' },
+  { id: 'b1',      name: 'B1核心词',    count: 1267, pkg: 'subpkg_bank4' },
   { id: 'b2',      name: 'B2核心词',    count: 3740, pkg: 'subpkg_bank4' },
   { id: 'c1',      name: 'C1核心词',    count: 2905, pkg: 'subpkg_bank4' },
   { id: 'c2',       name: 'C2核心词',     count: 7213, pkg: 'subpkg_bank4' },
-  { id: 'zhongkao', name: '中考核心词',  count: 1616, pkg: 'subpkg_bank4' },
-  { id: 'gaozhikao',name: '高职考核心词',count: 1610, pkg: 'subpkg_bank4' },
+  { id: 'zhongkao', name: '中考核心词',  count: 2016, pkg: 'subpkg_bank4' },
+  { id: 'gaozhikao',name: '高职考核心词',count: 2200, pkg: 'subpkg_bank4' },
   { id: 'zhuanshengben', name: '专升本核心词', count: 4985, pkg: 'subpkg_bank4' },
-  { id: 'xiaoxue',       name: '小学核心词',   count: 2419, pkg: 'subpkg_bank4' },
+  { id: 'xiaoxue',       name: '小学核心词',   count: 2577, pkg: 'subpkg_bank4' },
   { id: 'xuewei',       name: '学位英语核心词', count: 3831, pkg: 'subpkg_bank1' },
-  { id: 'pets3',       name: '公共英语三级',   count: 3559,  pkg: 'subpkg_bank4' },
+  { id: 'pets3',       name: '公共英语三级',   count: 3590,  pkg: 'subpkg_bank4' },
 ]
 
 const PKG_MAP = {}
 BANK_META.forEach(b => { PKG_MAP[b.id] = b.pkg })
+
+// ★ 词库版本管理 — 默认 v1，扩充单词后递增
+// 只需在此添加已更新的词库，未列出的默认 version=1
+var BANK_VERSIONS = {
+  'zhongkao': 2,
+  'gaozhikao': 2,
+  'xiaoxue': 2,
+  'b1': 2,
+  'pets3': 2,
+}
+var BANK_NEW_WORDS = {
+  'zhongkao': 400,
+  'gaozhikao': 590,
+  'xiaoxue': 158,
+  'b1': 159,
+  'pets3': 31,
+}
+
+/** 获取词库当前版本号 */
+function getBankVersion(bankId) {
+  return BANK_VERSIONS[bankId] || 1
+}
+
+/** 获取词库新增单词数（相比 v1） */
+function getNewWordsCount(bankId) {
+  return BANK_NEW_WORDS[bankId] || 0
+}
 
 const FILE_MAP_KEY = 'qb_cloud_file_map'
 
@@ -51,14 +78,26 @@ function buildDefaultFileMap() {
 }
 
 function getBankList() {
-  return BANK_META.map(b => ({
+  var list = BANK_META.map(b => ({
     id: b.id, name: b.name, count: b.count,
     subpkgName: PKG_MAP[b.id]
   }))
+  // ★ 合并自定义词库（从 localStorage 读取）
+  try {
+    var customBanks = wx.getStorageSync('qb_custom_banks') || []
+    customBanks.forEach(b => {
+      list.push({
+        id: b.id, name: b.name, count: b.count,
+        subpkgName: 'subpkg_bank1'
+      })
+    })
+  } catch (e) {}
+  return list
 }
 
 function getBankPkg(bankId) {
-  return PKG_MAP[bankId] || null
+  // ★ 自定义词库默认分配到 subpkg_bank1（4 个分包 exam/study 页完全一致）
+  return PKG_MAP[bankId] || 'subpkg_bank1'
 }
 
 /** 获取例句文件的 cloud fileID */
@@ -322,5 +361,6 @@ async function getBank(id) {
 module.exports = {
   getBankList, getBankPkg, getBank,
   getFileMap, getExampleFileID,
-  downloadExamples, downloadCommonExamples
+  downloadExamples, downloadCommonExamples,
+  getBankVersion, getNewWordsCount
 }

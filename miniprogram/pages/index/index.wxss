@@ -773,7 +773,8 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
-  margin-bottom: 12rpx;
+  margin-bottom: 0;
+  padding: 16rpx 0;
 }
 .tut-step-icon {
   font-size: 36rpx;
@@ -782,6 +783,17 @@
   font-size: 30rpx;
   font-weight: 700;
   color: #1F2937;
+  flex: 1;
+}
+.tut-step-arrow {
+  font-size: 36rpx;
+  color: #9CA3AF;
+  font-weight: 700;
+  transition: transform 0.2s;
+  transform: rotate(0deg);
+}
+.tut-step-arrow.open {
+  transform: rotate(90deg);
 }
 .tut-step-desc {
   display: block;
@@ -789,6 +801,7 @@
   color: #4B5563;
   line-height: 1.7;
   margin-bottom: 10rpx;
+  padding-top: 4rpx;
 }
 
 /* 要点列表 */

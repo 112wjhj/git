@@ -28,6 +28,7 @@ Page({
     showGuide: false,
     showManual: false,
     showTutorial: false,
+    expandedStep: 0,
     // ★ 使用教程内容数据（写死在 data 中，便于后期修改文案）
     tutorialSteps: [
       {
@@ -79,14 +80,37 @@ Page({
         tips: [
           '预载发音：首页底部点击「预载发音」，提前下载音频，飞行模式也能用',
           '词表：首页点击「词表」查看所有单词，支持搜索和筛选',
-          '数据导出：词库广场底部可导出学习进度，换设备时导入即可恢复',
-          '导出TXT版：数据导出旁边有「导出TXT版」按钮，方便导出后打印，这个功能还在测试中，大家用完有意见可以提',
           '标记功能：复习时可标记没印象的词，方便重点突破'
         ]
       },
       {
+        icon: '📤',
+        title: '⑥ 数据导入导出',
+        desc: '换手机、换设备时不用怕丢进度。在「词库广场」底部有导出和导入按钮，可以备份和恢复你的全部学习记录。',
+        tips: [
+          '导出全部进度：点击「导出」→「全部学习进度」，会生成一个文件，发送到微信文件传输助手或保存到聊天',
+          '导入进度：在新设备上打开「词库广场」→「导入」→「导入学习进度」，选择之前导出的文件即可恢复',
+          '导出TXT打印版：可以导出不认识单词的TXT版本，方便打印出来复习，这个功能还在测试中，有意见可以提',
+          '导入自定义词库：「导入」→「导入自定义词库」，支持 JSON 格式文件，需包含 words 数组，每个单词至少有 word 字段（英文），phonetic（音标）和 meaning（释义）可选。也支持纯数组格式如 [{\"word\":\"apple\",\"meaning\":\"n.苹果\"}]',
+          '自定义词库文件编码必须是 UTF-8，否则中文会乱码。word 为空的条目会自动跳过'
+        ]
+      },
+      {
+        icon: '🔧',
+        title: '⑦ 首页工具按钮',
+        desc: '首页底部有一排小字按钮，是学习管理工具，用好了能解决很多问题：',
+        tips: [
+          '预载发音：提前下载当前词库所有单词的发音，下载后飞行模式也能正常发音',
+          '重置当前及之后份：把当前份和后面未学的份的进度清零并重新打乱，已学完的份不受影响',
+          '重分剩余份：把未学单词重新随机打乱分配到剩余份数中，已学的不变，适合觉得当前分配不均匀时用',
+          '修复复习时间线：如果复习时间计算异常（比如跨天学习导致复习时间错乱），点这个可以自动修复',
+          '重置今日新词：把今天新学的单词退回待学习状态，其他天的不受影响，适合今天状态不好想重来',
+          '清空当前词库进度：彻底删除当前词库的所有学习记录，慎用！清空后需要重新筛选和选择份数'
+        ]
+      },
+      {
         icon: '❓',
-        title: '⑥ 常见问题',
+        title: '⑧ 常见问题',
         desc: '',
         tips: [
           'Q：如何重置进度？首页底部有「重置当前及之后份」和「清空当前词库进度」',
@@ -248,7 +272,8 @@ Page({
     if (!plan) return
     const next = plan.currentPart + 1
     if (next > plan.partCount) {
-      wx.showToast({ title: '已完成所有份！', icon: 'none' })
+      // ★ 通关检测：检查是否有新版本词库
+      this._checkNewVersion(bankId, plan)
       return
     }
     wx.showModal({
@@ -262,6 +287,33 @@ Page({
         }
       }
     })
+  },
+
+  /** ★ 通关后检测新版本，提示用户学习新词 */
+  _checkNewVersion(bankId, plan) {
+    var currentVer = wordBanks.getBankVersion(bankId)
+    var userVer = plan.bankVersion || 1
+    var newWords = wordBanks.getNewWordsCount(bankId)
+
+    if (userVer < currentVer && newWords > 0) {
+      // 有新版本 → 弹出学习新词提示
+      wx.showModal({
+        title: '🎉 恭喜学完！',
+        content: '这个词库新增了 ' + newWords + ' 个单词，要一起学吗？',
+        confirmText: '学习新词',
+        cancelText: '暂时跳过',
+        success: function (res) {
+          if (res.confirm) {
+            // 跳转到 exam 页重新筛选（会自动加载最新版本词库）
+            var pkg = wordBanks.getBankPkg(bankId) || 'subpkg_bank1'
+            wx.navigateTo({ url: '/' + pkg + '/pages/exam/exam?bankId=' + bankId + '&upgrade=1' })
+          }
+        }
+      })
+    } else {
+      // 无新版本
+      wx.showToast({ title: '已完成所有份！', icon: 'none' })
+    }
   },
 
   /* =============================================
@@ -428,11 +480,17 @@ Page({
   noop() {},
 
   /** ★ 显示使用教程弹窗 */
-  onShowTutorial() { this.setData({ showTutorial: true }) },
+  onShowTutorial() { this.setData({ showTutorial: true, expandedStep: 0 }) },
   /** ★ 关闭使用教程弹窗，并标记已读（首次自动弹出后不再自动弹） */
   onHideTutorial() {
     wx.setStorageSync('tutorialShown', true)
     this.setData({ showTutorial: false })
+  },
+
+  /** ★ 展开/收起教程步骤 */
+  onToggleStep(e) {
+    var idx = e.currentTarget.dataset.index
+    this.setData({ expandedStep: this.data.expandedStep === idx ? -1 : idx })
   },
 
   /* =============================================

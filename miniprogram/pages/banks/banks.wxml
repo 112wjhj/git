@@ -18,7 +18,10 @@
         <view class="bc-top">
           <text class="bc-icon">{{item.icon}}</text>
           <view class="bc-info">
-            <text class="bc-name">{{item.bankName}}</text>
+            <view class="bc-name-row">
+              <text class="bc-name">{{item.bankName}}</text>
+              <text class="bc-version-tag" wx:if="{{item.versionTag}}">{{item.versionTag}}</text>
+            </view>
             <text class="bc-desc">{{item.desc}}</text>
           </view>
         </view>
@@ -53,7 +56,10 @@
         <view class="bc-top">
           <text class="bc-icon">{{item.icon}}</text>
           <view class="bc-info">
-            <text class="bc-name">{{item.bankName}}</text>
+            <view class="bc-name-row">
+              <text class="bc-name">{{item.bankName}}</text>
+              <text class="bc-version-tag" wx:if="{{item.versionTag}}">{{item.versionTag}}</text>
+            </view>
             <text class="bc-desc">{{item.desc}}</text>
           </view>
           <text class="bc-count">{{item.displayCount}}</text>
