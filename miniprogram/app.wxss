@@ -1,4 +1,5 @@
 /* ===== 七遍词 · 全局设计系统 ===== */
+@import "./styles/theme.wxss";
 page {
   /* 主色调 - 深邃蓝紫渐变 */
   --color-primary: #6366F1;

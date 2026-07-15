@@ -1,103 +1,27 @@
 /* ============================================================
-   七遍词 · 基于 ColorUI 的全局设计系统 (theme.wxss)
-   在 app.wxss 中 @import 此文件即可启用
+   七遍词 · 全局 UI 组件库（基于现有蓝紫色系统）
+   在 app.wxss 中 @import 此文件即可启用通用组件类
    ============================================================ */
 
-/* ===== 1. ColorUI 绿色系主色调 ===== */
-page {
-  --color-primary: #39b54a;
-  --color-primary-dark: #2d8f3a;
-  --color-primary-darker: #1e6b28;
-  --color-primary-light: #e8f8ed;
-  --color-primary-lighter: #d4f0dc;
+/* ===== 通用按钮组件 ===== */
 
-  /* 辅助色 - 暖橙（打卡火焰、激励） */
-  --color-secondary: #f37b1d;
-  --color-secondary-light: #fef3e7;
-  --color-secondary-dark: #d4660f;
-
-  /* 强调色 - 金色（里程碑、成就） */
-  --color-accent: #f5a623;
-  --color-accent-light: #fef8e8;
-  --color-gold: linear-gradient(135deg, #f5a623, #f7c948);
-
-  /* 功能色 */
-  --color-success: #39b54a;
-  --color-success-light: #e8f8ed;
-  --color-warning: #f37b1d;
-  --color-warning-light: #fef3e7;
-  --color-danger: #e54d42;
-  --color-danger-light: #fde8e6;
-
-  /* 中性色 */
-  --color-bg: #f5f5f7;
-  --color-bg-gradient: linear-gradient(180deg, #e8f8ed 0%, #f5f5f7 30%);
-  --color-card: #ffffff;
-  --color-card-glass: rgba(255, 255, 255, 0.88);
-  --color-text: #1a1a2e;
-  --color-text-secondary: #6b7280;
-  --color-text-hint: #9ca3af;
-  --color-border: #e5e7eb;
-  --color-divider: #f3f4f6;
-
-  /* ===== 2. 圆角规范 ===== */
-  --radius-sm: 8rpx;     /* 按钮 */
-  --radius-md: 12rpx;    /* 卡片 */
-  --radius-lg: 16rpx;    /* 大卡片 */
-  --radius-xl: 24rpx;    /* 弹窗 */
-  --radius-round: 999rpx;
-
-  /* ===== 3. 阴影规范 ===== */
-  --shadow-xs: 0 1rpx 2rpx rgba(0, 0, 0, 0.04);
-  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
-  --shadow-card: 0 4rpx 16rpx rgba(0, 0, 0, 0.06), 0 1rpx 4rpx rgba(0, 0, 0, 0.04);
-  --shadow-hover: 0 8rpx 24rpx rgba(57, 181, 74, 0.15);
-  --shadow-btn: 0 4rpx 12rpx rgba(57, 181, 74, 0.3);
-  --shadow-btn-hover: 0 6rpx 20rpx rgba(57, 181, 74, 0.4);
-
-  /* ===== 4. 间距规范 ===== */
-  --space-xs: 8rpx;
-  --space-sm: 12rpx;
-  --space-md: 20rpx;
-  --space-lg: 28rpx;
-  --space-xl: 40rpx;
-  --space-2xl: 60rpx;
-
-  /* ===== 5. 字体层级 ===== */
-  --font-hero: 56rpx;    /* 打卡大数字 */
-  --font-2xl: 40rpx;     /* 页面大标题 */
-  --font-xl: 36rpx;      /* 页面标题 */
-  --font-lg: 30rpx;      /* 卡片标题 */
-  --font-md: 28rpx;      /* 正文 */
-  --font-sm: 24rpx;      /* 辅助文字 */
-  --font-xs: 20rpx;      /* 最小文字 */
-
-  /* ===== 6. 页面基础 ===== */
-  font-size: var(--font-md);
-  color: var(--color-text);
-  background: var(--color-bg);
-  background: var(--color-bg-gradient);
-}
-
-/* ===== 7. ColorUI 风格通用组件类 ===== */
-
-/* 主色按钮 */
+/* 主色按钮（蓝紫渐变） */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 20rpx 48rpx;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
   color: #fff;
-  font-size: var(--font-md);
+  font-size: 28rpx;
   font-weight: 700;
-  border-radius: var(--radius-round);
-  box-shadow: var(--shadow-btn);
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.3);
   transition: all 0.2s;
 }
 .btn-primary:active {
   transform: scale(0.96);
-  box-shadow: var(--shadow-btn-hover);
+  box-shadow: 0 6rpx 20rpx rgba(99, 102, 241, 0.4);
 }
 
 /* 次要按钮 */
@@ -106,30 +30,30 @@ page {
   align-items: center;
   justify-content: center;
   padding: 18rpx 40rpx;
-  background: var(--color-card);
-  color: var(--color-primary);
-  font-size: var(--font-md);
+  background: #fff;
+  color: #6366F1;
+  font-size: 28rpx;
   font-weight: 600;
-  border-radius: var(--radius-round);
-  border: 2rpx solid var(--color-primary);
+  border-radius: 999rpx;
+  border: 2rpx solid #6366F1;
 }
 .btn-secondary:active {
-  background: var(--color-primary-light);
+  background: #EEF2FF;
   transform: scale(0.96);
 }
 
-/* 暖色按钮（激励/打卡） */
+/* 暖色按钮（打卡火焰、激励） */
 .btn-warm {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 18rpx 40rpx;
-  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-dark) 100%);
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
   color: #fff;
-  font-size: var(--font-md);
+  font-size: 28rpx;
   font-weight: 700;
-  border-radius: var(--radius-round);
-  box-shadow: 0 4rpx 12rpx rgba(243, 123, 29, 0.3);
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 12rpx rgba(245, 158, 11, 0.3);
 }
 .btn-warm:active {
   transform: scale(0.96);
@@ -141,58 +65,104 @@ page {
   align-items: center;
   justify-content: center;
   padding: 18rpx 40rpx;
-  background: var(--color-gold);
+  background: linear-gradient(135deg, #f5a623, #f7c948);
   color: #fff;
-  font-size: var(--font-md);
+  font-size: 28rpx;
   font-weight: 700;
-  border-radius: var(--radius-round);
+  border-radius: 999rpx;
   box-shadow: 0 4rpx 12rpx rgba(245, 166, 35, 0.3);
 }
 .btn-gold:active {
   transform: scale(0.96);
 }
 
-/* 卡片容器 */
+/* 三色学习按钮 */
+.btn-known {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.3);
+  flex: 1;
+}
+.btn-known:active { transform: scale(0.96); }
+
+.btn-blurry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 12rpx rgba(245, 158, 11, 0.3);
+  flex: 1;
+}
+.btn-blurry:active { transform: scale(0.96); }
+
+.btn-unknown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 12rpx rgba(239, 68, 68, 0.3);
+  flex: 1;
+}
+.btn-unknown:active { transform: scale(0.96); }
+
+/* ===== 卡片容器 ===== */
 .card {
-  background: var(--color-card);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: var(--space-md);
-  margin-bottom: var(--space-md);
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06), 0 1rpx 4rpx rgba(0, 0, 0, 0.04);
+  padding: 24rpx;
+  margin-bottom: 20rpx;
 }
 
-/* 胶囊标签 */
+/* ===== 胶囊标签 ===== */
 .tag {
   display: inline-flex;
   align-items: center;
   padding: 4rpx 16rpx;
-  font-size: var(--font-xs);
+  font-size: 20rpx;
   font-weight: 600;
-  border-radius: var(--radius-round);
+  border-radius: 999rpx;
 }
-.tag-green { background: var(--color-primary-light); color: var(--color-primary); }
-.tag-orange { background: var(--color-warning-light); color: var(--color-secondary); }
-.tag-red { background: var(--color-danger-light); color: var(--color-danger); }
-.tag-gold { background: var(--color-accent-light); color: var(--color-accent); }
+.tag-primary { background: #EEF2FF; color: #6366F1; }
+.tag-success { background: #ECFDF5; color: #10B981; }
+.tag-warning { background: #FFFBEB; color: #D97706; }
+.tag-danger { background: #FEF2F2; color: #EF4444; }
 
-/* 空状态 */
+/* ===== 空状态 ===== */
 .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-2xl) var(--space-lg);
+  padding: 64rpx 28rpx;
 }
-.empty-icon { font-size: 96rpx; margin-bottom: var(--space-md); }
-.empty-title { font-size: var(--font-xl); font-weight: 700; color: var(--color-text); }
-.empty-desc { font-size: var(--font-sm); color: var(--color-text-hint); margin-top: var(--space-sm); }
+.empty-icon { font-size: 96rpx; margin-bottom: 20rpx; }
+.empty-title { font-size: 36rpx; font-weight: 700; color: #1F2937; display: block; }
+.empty-desc { font-size: 24rpx; color: #9CA3AF; margin-top: 12rpx; display: block; }
 
-/* 加载动画（ColorUI 绿色风格） */
+/* ===== 加载动画 ===== */
 .loading-spinner {
   width: 48rpx;
   height: 48rpx;
-  border: 4rpx solid var(--color-primary-light);
-  border-top-color: var(--color-primary);
+  border: 4rpx solid #EEF2FF;
+  border-top-color: #6366F1;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -200,23 +170,36 @@ page {
   to { transform: rotate(360deg); }
 }
 
-/* 页面切换动画 */
+/* ===== 页面切换动画 ===== */
 .fade-in { animation: fadeIn 0.3s ease; }
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20rpx); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* 平板适配 */
+/* ===== 句法高亮（短文页用） ===== */
+.highlight-grammar {
+  background: #EEF2FF;
+  border-left: 4rpx solid #6366F1;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+  margin: 8rpx 0;
+}
+.highlight-tense {
+  background: #FFFBEB;
+  border-left: 4rpx solid #F59E0B;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+  margin: 8rpx 0;
+}
+.highlight-word {
+  text-decoration: underline;
+  text-decoration-color: #D1D5DB;
+  text-decoration-style: dotted;
+  text-underline-offset: 4rpx;
+}
+
+/* ===== 平板适配 ===== */
 @media (min-width: 768px) {
-  page {
-    --font-hero: 72rpx;
-    --font-2xl: 52rpx;
-    --font-xl: 44rpx;
-    --font-lg: 34rpx;
-    --font-md: 30rpx;
-    --space-md: 28rpx;
-    --space-lg: 36rpx;
-  }
   .card { max-width: 600rpx; margin-left: auto; margin-right: auto; }
 }
