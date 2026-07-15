@@ -1,13 +1,23 @@
 const dataManager = require('./services/dataManager')
 const changelog = require('./utils/changelog')
 const membershipService = require('./services/membershipService')
+const BASIC_WORD_MAP = require('./utils/basicWordMap')
 
 App({
   globalData: {
     /** ★ 自定义 TabBar 总高度（px），由 custom-tab-bar 组件计算并写入
      *   包含栏自身高度 + 底部安全区，平板/手机自动适配。
      *   tabBar 页面的 padding-bottom 应以此为基准。 */
-    tabBarHeight: 50
+    tabBarHeight: 50,
+
+    /** ★ 全局单词-释义映射表
+     *   格式: { "apple": "n. 苹果", "important": "adj. 重要的", ... }
+     *   键为小写单词，值为释义文本
+     *   由 buildGlobalWordMap() 构建，供任意页面通过 getWordMeaning() 查询 */
+    fullWordMap: {},
+
+    /** 上次构建映射表的时间戳（用于 onShow 节流） */
+    _lastBuildMapTime: 0
   },
 
   onLaunch() {
@@ -25,8 +35,19 @@ App({
     // ★ 启动时 Storage 自动清理：删除从未学过的词库数据
     this._autoCleanStorage()
 
+    // ★ 构建全局单词映射表
+    this.buildGlobalWordMap()
+
     // ★ 【沉没成本促单】连续打卡 7/14 天触发月卡 5 折券
     this._checkStreakGift()
+  },
+
+  onShow() {
+    // ★ 从后台切回前台时重建映射表（节流：5分钟内不重复构建）
+    var now = Date.now()
+    if (now - (this.globalData._lastBuildMapTime || 0) > 5 * 60 * 1000) {
+      this.buildGlobalWordMap()
+    }
   },
 
   /**
@@ -180,6 +201,105 @@ App({
     const plan = dataManager.getStudyPlan()
     if (plan) return
     wx.setStorageSync('__seed_demo_needed', true)
+  },
+
+  /**
+   * ★★ 构建全局单词-释义映射表 ★★
+   *
+   * 从本地 Storage 读取所有已下载词库的单词数据，
+   * 构建 { 小写单词: 释义 } 映射表，供任意页面快速查询。
+   *
+   * 数据来源（按优先级）：
+   *   1. qb_unknown_words_{bankId} — 扁平单词数组（主要来源）
+   *   2. qb_bank_{bankId} — 完整词库数据（兜底）
+   *
+   * 性能：5000 词以内 < 50ms，内存占用 < 500KB
+   */
+  buildGlobalWordMap() {
+    try {
+      var t0 = Date.now()
+      var map = {}
+      var info = wx.getStorageInfoSync()
+      var keys = info.keys || []
+      var bankIdsFromUnknown = {}
+
+      // ★ 1. 从 qb_unknown_words_* 读取（主要来源）
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i]
+        if (k.indexOf('qb_unknown_words_') !== 0) continue
+        var bankId = k.substring('qb_unknown_words_'.length)
+        bankIdsFromUnknown[bankId] = true
+        try {
+          var words = wx.getStorageSync(k)
+          if (!words || !words.length) continue
+          for (var j = 0; j < words.length; j++) {
+            var w = words[j]
+            if (w && w.word) {
+              var key = w.word.toLowerCase().trim()
+              if (key && !map[key]) {
+                map[key] = w.meaning || ''
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      // ★ 2. 从 qb_bank_* 读取（兜底：unknown_words 不存在的词库）
+      for (var m = 0; m < keys.length; m++) {
+        var bk = keys[m]
+        if (bk.indexOf('qb_bank_') !== 0 || bk.indexOf('_version') !== -1) continue
+        var bid = bk.substring('qb_bank_'.length)
+        if (bankIdsFromUnknown[bid]) continue  // 已从 unknown_words 读取
+        try {
+          var bankData = wx.getStorageSync(bk)
+          if (!bankData || !bankData.words || !bankData.words.length) continue
+          for (var n = 0; n < bankData.words.length; n++) {
+            var bw = bankData.words[n]
+            if (bw && bw.word) {
+              var bkey = bw.word.toLowerCase().trim()
+              if (bkey && !map[bkey]) {
+                map[bkey] = bw.meaning || ''
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      // ★ 3. 合并内置基础词表（the/is/was 等常见词）
+      for (var bk2 in BASIC_WORD_MAP) {
+        if (!map[bk2]) {
+          map[bk2] = BASIC_WORD_MAP[bk2]
+        }
+      }
+
+      this.globalData.fullWordMap = map
+      this.globalData._lastBuildMapTime = Date.now()
+
+      var count = Object.keys(map).length
+      var elapsed = Date.now() - t0
+      console.log('[app] 全局词库映射表已构建，共 ' + count + ' 个单词，耗时 ' + elapsed + 'ms')
+    } catch (e) {
+      console.warn('[app] buildGlobalWordMap 异常:', e.message || e)
+      this.globalData.fullWordMap = {}
+    }
+  },
+
+  /**
+   * ★ 查询单词释义（全局映射表）
+   *
+   * @param {string} word - 待查询单词（可为任意大小写、含标点）
+   * @returns {string|null} 释义文本，找不到返回 null
+   *
+   * 使用方式：var meaning = getApp().getWordMeaning('Important')
+   */
+  getWordMeaning(word) {
+    if (!word) return null
+    var map = this.globalData.fullWordMap
+    if (!map) return null
+    // 清理：去首尾非字母字符，转小写
+    var clean = word.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '').toLowerCase()
+    if (!clean) return null
+    return map[clean] || null
   },
 
   onHide() {

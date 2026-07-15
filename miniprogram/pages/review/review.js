@@ -480,9 +480,16 @@ Page({
     var self = this
     var words = this.data.aiSentenceWords.slice()
     try { wx.setStorageSync('qb_ai_pending_words', words) } catch (e) {}
+    // ★ 「笔灵」智能风格匹配
+    var genreMatch = aiArticleService.matchGenre(words)
+    self._genreMatch = genreMatch
+    var bannerText = '✨ 短文正在后台生成中...'
+    if (genreMatch.hitCount > 0) {
+      bannerText = '✨ 笔灵已匹配【' + genreMatch.genreLabel + '】风格，正在生成...'
+    }
     self.setData({
       articleStatus: 'generating',
-      articleBannerText: '✨ 短文正在后台生成中...',
+      articleBannerText: bannerText,
       articleBannerHidden: false
     })
     var check = membershipService.canGenerateToday()
@@ -491,15 +498,27 @@ Page({
       return
     }
     if (check.reason !== 'pro' && check.reason !== 'dev') {
-      membershipService.consumeQuota().then(function () { self._doGenerate(words) }).catch(function () { self._doGenerate(words) })
+      membershipService.consumeQuota().then(function () { self._doGenerate(words, genreMatch) }).catch(function () { self._doGenerate(words, genreMatch) })
     } else {
-      self._doGenerate(words)
+      self._doGenerate(words, genreMatch)
     }
   },
 
-  _doGenerate(words) {
+  _doGenerate(words, genreMatch) {
     var self = this
-    aiArticleService.generateArticle(words).then(function (res) {
+    var opts = {}
+    if (genreMatch && genreMatch.genreKey) {
+      opts.genreKey = genreMatch.genreKey
+    }
+    // ★ 沿用上次保存的语法偏好
+    try {
+      var savedGrammar = wx.getStorageSync('lastGrammarSettings') || {}
+      var grammarKeys = Object.keys(savedGrammar).filter(function (k) { return savedGrammar[k] })
+      if (grammarKeys.length > 0) {
+        opts.grammar = grammarKeys
+      }
+    } catch (e) {}
+    aiArticleService.generateArticle(words, opts).then(function (res) {
       if (res.ok) {
         try { wx.removeStorageSync('qb_ai_pending_words'); wx.setStorageSync('qb_ai_article_new', true) } catch (e) {}
         self.setData({ articleStatus: 'done', articleBannerText: '✅ 短文已生成，点击查看', aiSentenceWords: [] })

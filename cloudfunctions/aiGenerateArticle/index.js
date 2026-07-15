@@ -14,18 +14,21 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 const tasks = db.collection('ai_article_tasks')
 
-// ====== 风格列表（10 种，不含言情）======
+// ====== 风格列表（13 种，含文心新增 3 种）======
 var GENRES = [
-  { key: 'scifi', label: '科幻设定', desc: '未来世界与星际冒险' },
-  { key: 'mystery', label: '悬疑推理', desc: '充满悬念与反转的侦探推理' },
-  { key: 'travel', label: '旅行见闻', desc: '异国他乡的奇遇与发现' },
-  { key: 'comedy', label: '生活喜剧', desc: '日常生活中的幽默故事' },
-  { key: 'campus', label: '校园故事', desc: '校园里的青春与成长' },
-  { key: 'workplace', label: '职场故事', desc: '职场中的挑战与收获' },
-  { key: 'history', label: '历史奇遇', desc: '穿越时空的历史回响' },
-  { key: 'fairy', label: '童话新编', desc: '奇幻纯真的童话世界' },
-  { key: 'friendship', label: '友情故事', desc: '真挚动人的友情故事' },
-  { key: 'family', label: '家庭温情', desc: '温暖感人的家庭故事' }
+  { key: 'scifi', label: '科幻设定', desc: '未来世界与星际冒险', guide: '设定在未来或科技场景，包含科技元素或未来概念，如AI、太空、虚拟现实' },
+  { key: 'mystery', label: '悬疑推理', desc: '充满悬念与反转的侦探推理', guide: '有悬念、反转或推理元素，氛围紧张，可包含调查、线索、意外真相' },
+  { key: 'travel', label: '旅行见闻', desc: '异国他乡的奇遇与发现', guide: '旅途中的风景、文化和意外，有探索感和新鲜感' },
+  { key: 'comedy', label: '生活喜剧', desc: '日常生活中的幽默故事', guide: '生活化场景，对话自然，情节轻松幽默，有意外和巧合' },
+  { key: 'campus', label: '校园故事', desc: '校园里的青春与成长', guide: '校园背景，学生生活，友情与成长，考试与社团' },
+  { key: 'workplace', label: '职场故事', desc: '职场中的挑战与收获', guide: '办公室场景，职业挑战，团队合作，晋升与竞争' },
+  { key: 'history', label: '历史奇遇', desc: '穿越时空的历史回响', guide: '基于历史背景或事件，语言庄重，有时代感' },
+  { key: 'fairy', label: '童话新编', desc: '奇幻纯真的童话世界', guide: '适合儿童或隐喻风格，有寓意或教训，魔法与奇幻元素' },
+  { key: 'friendship', label: '友情故事', desc: '真挚动人的友情故事', guide: '朋友之间的信任、支持与成长，有情感深度' },
+  { key: 'family', label: '家庭温情', desc: '温暖感人的家庭故事', guide: '家庭成员之间的爱与理解，日常生活细节，温暖结尾' },
+  { key: 'academic', label: '学术议论', desc: '严谨的学术论述与思辨', guide: '使用正式用语、逻辑严谨、可包含数据或研究引用，论述观点' },
+  { key: 'lyrical', label: '抒情散文', desc: '细腻深情的散文诗篇', guide: '第一人称或第三人称，情感充沛，语言优美，注重内心感受' },
+  { key: 'business', label: '商业报道', desc: '商业分析与财经报道', guide: '类似新闻或报告风格，客观、简洁，涉及市场、投资、策略' }
 ]
 
 function trimWordList(words, max) {
@@ -40,12 +43,50 @@ function trimWordList(words, max) {
 }
 
 // ====== 课文生成 Prompt（★ 全面提升质量）======
-function buildPrompt(words, genre, count, retryFeedback) {
+function buildPrompt(words, genre, count, retryFeedback, grammar) {
   var wordList = words.map(function (w) {
     return w.word + (w.meaning ? '(' + w.meaning + ')' : '')
   }).join(', ')
   var wordListRaw = words.map(function (w) { return w.word }).join(', ')
   var genreText = genre.label + '（' + genre.desc + '）'
+  var genreGuide = genre.guide || genre.desc
+
+  // ★ 语法名称映射
+  var GRAMMAR_MAP = {
+    'relative': '定语从句',
+    'adverbial': '状语从句',
+    'passive': '被动语态',
+    'subjunctive': '虚拟语气',
+    'inversion': '倒装句',
+    'emphatic': '强调句',
+    'nonfinite': '非谓语动词',
+    'noun_clause': '名词性从句',
+    'parallel': '并列结构',
+    'rhetorical': '修辞问句',
+    'present_simple': '一般现在时',
+    'past_simple': '一般过去时',
+    'present_perfect': '现在完成时',
+    'past_perfect': '过去完成时',
+    'present_continuous': '现在进行时',
+    'future_simple': '一般将来时',
+    'active_voice': '主动语态为主',
+    'passive_voice': '被动语态为主'
+  }
+  // 区分句型和时态
+  var TENSE_KEYS = ['present_simple', 'past_simple', 'present_perfect', 'past_perfect', 'present_continuous', 'future_simple', 'active_voice', 'passive_voice']
+
+  var grammarNames = []
+  var tenseNames = []
+  if (grammar && grammar.length > 0) {
+    for (var gi = 0; gi < grammar.length; gi++) {
+      var name = GRAMMAR_MAP[grammar[gi]] || grammar[gi]
+      if (TENSE_KEYS.indexOf(grammar[gi]) >= 0) {
+        tenseNames.push(name)
+      } else {
+        grammarNames.push(name)
+      }
+    }
+  }
 
   var system = '你是一位才华横溢的英语作家，擅长用生动的故事让读者沉浸其中。你的故事要有鲜活的细节和真实的情绪变化，避免陈词滥调，像微型小说一样吸引人。你的输出必须是严格的 JSON，不要任何 Markdown 包裹。'
 
@@ -73,15 +114,19 @@ function buildPrompt(words, genre, count, retryFeedback) {
     '',
     '4. 风格控制：',
     '   - 用户选择风格：' + genreText,
-    '   - 若为"随机"，从以下列表随机选一个：科幻设定、悬疑推理、旅行见闻、生活喜剧、校园故事、职场故事、历史奇遇、童话新编、友情故事、家庭温情',
+    '   - 风格写作指导：' + genreGuide,
+    '   - 若为"随机"，从以下列表随机选一个：科幻设定、悬疑推理、旅行见闻、生活喜剧、校园故事、职场故事、历史奇遇、童话新编、友情故事、家庭温情、学术议论、抒情散文、商业报道',
     '   - 默认随机不含浪漫言情',
     '',
     '5. 逐句翻译（★ 翻译质量至关重要）：',
-    '   - 将文章按句拆分到 sentences 数组',
-    '   - 每句的 zh 字段必须用流畅的中文重述句意，而非逐字转换',
+    '   - 将文章按句号、问号、感叹号为分隔符拆分到 sentences 数组',
+    '   - 每项包含 en（英文原句，纯文本无释义）和 zh（流畅的中文翻译）',
+    '   - zh 必须用流畅的中文重述句意，而非逐字转换',
     '   - 翻译要符合中文表达习惯，自然准确',
-    '   - sentences 中的 en 字段不含任何释义，为纯英文文本',
-    '   - content 字段含括号释义（非目标难词后标注）',
+    '   - sentences 数组必须返回，不能省略',
+    '   - sentences 中的 en 必须与文章中的句子完全一致（用于后续语法高亮匹配）',
+    '',
+    '6. content 字段为纯文本（不需要 HTML 标记），含括号释义（非目标难词后标注）',
     ''
   ]
 
@@ -93,9 +138,34 @@ function buildPrompt(words, genre, count, retryFeedback) {
   }
 
   userLines.push('7. goldenLine 是文中一句最值得回味的话（英文），goldenLineZh 是它的中文翻译。')
+
+  // ★ 语法句型指令 — AI 直接在 content 中用 HTML 标签标记
+  if (grammarNames.length > 0 || tenseNames.length > 0) {
+    userLines.push('')
+    userLines.push('8. 语法句型要求：')
+    if (grammarNames.length > 0) {
+      userLines.push('   - 请尝试在文章中自然地融入以下语法结构：' + grammarNames.join('、'))
+      userLines.push('   - 只需要 1-2 个句子使用这些语法即可，不必每句都使用')
+    }
+    if (tenseNames.length > 0) {
+      userLines.push('   - 文章的主要时态请使用：' + tenseNames.join('、'))
+      userLines.push('   - 不需要每句话都严格使用，但整体以此时态为主')
+    }
+    userLines.push('   - 流畅度始终是最高优先级，不要为了使用语法而写出不自然的句子')
+    userLines.push('')
+    userLines.push('   ★★★ 语法/时态标注要求（非常重要）：')
+    userLines.push('   - 在 grammarHighlights 数组中标注使用了指定语法句型的句子和名称')
+    userLines.push('   - grammarHighlights 格式：[{"sentence":"完整的英文句子（纯文本）","grammar":"语法名称"}]')
+    userLines.push('   - 在 tenseHighlights 数组中标注使用了指定时态的句子和名称')
+    userLines.push('   - tenseHighlights 格式：[{"sentence":"完整的英文句子（纯文本）","tense":"时态名称"}]')
+    userLines.push('   - 如果某个句子同时使用了语法和时态，在两个数组中都标注')
+    userLines.push('   - 未使用的语法/时态不需要列出')
+  }
+
   userLines.push('')
   userLines.push('【输出格式】严格 JSON：')
-  userLines.push('{"title":"文章标题","content":"文章正文（非目标难词后标注中文释义）","sentences":[{"en":"英文句子（纯文本无释义）","zh":"流畅的中文翻译"}],"usedWords":["实际使用的目标单词"],"unusedWords":[{"word":"未使用词","reason":"原因"}],"goldenLine":"英文金句","goldenLineZh":"金句的中文翻译","style":"实际使用的风格","wordCount":100}')
+  var outputFormat = '{"title":"文章标题","content":"文章正文纯文本（含括号释义）","sentences":[{"en":"英文句子（纯文本）","zh":"流畅的中文翻译"}],"usedWords":["实际使用的目标单词"],"unusedWords":[{"word":"未使用词","reason":"原因"}],"goldenLine":"英文金句","goldenLineZh":"金句的中文翻译","style":"实际使用的风格","wordCount":100,"grammarHighlights":[{"sentence":"英文句子","grammar":"语法名称"}],"tenseHighlights":[{"sentence":"英文句子","tense":"时态名称"}]}'
+  userLines.push(outputFormat)
 
   return {
     messages: [
@@ -220,6 +290,7 @@ exports.main = async function (event, context) {
   var words = event.words
   var genreKey = event.genreKey
   var count = event.count || 30
+  var grammar = event.grammar || []
 
   if (!words || !Array.isArray(words) || words.length === 0) {
     return { ok: false, error: '缺少单词列表' }
@@ -263,11 +334,11 @@ exports.main = async function (event, context) {
       console.log('[aiGenerateArticle] 第' + (attempt + 1) + '次生成 →')
 
       // ★ 生成（重试时带入反馈）
-      var promptData = buildPrompt(trimmed, genre, count, retryFeedback || undefined)
+      var promptData = buildPrompt(trimmed, genre, count, retryFeedback || undefined, grammar)
       var rawText = await callAI({
         provider: 'deepseek',
         messages: promptData.messages,
-        timeout: 25000,
+        timeout: 30000,
         maxRetries: 1
       })
       article = parseArticle(rawText)
@@ -279,8 +350,8 @@ exports.main = async function (event, context) {
       var reviewRaw = await callAI({
         provider: 'deepseek',
         messages: reviewPrompt.messages,
-        timeout: 15000,
-        maxRetries: 0,
+        timeout: 20000,
+        maxRetries: 1,
         temperature: 0.3
       })
       var review = parseReview(reviewRaw)
@@ -333,10 +404,23 @@ exports.main = async function (event, context) {
       generatedAt: result.generatedAt
     }
   } catch (e) {
-    console.error('[aiGenerateArticle] ❌ 失败 | 耗时:', Date.now() - T0, 'ms | 错误:', e.message)
-    if (dbAvailable) {
-      try { await tasks.doc(taskId).update({ data: { status: 'failed', error: e.message } }) } catch (e2) {}
+    console.error('[aiGenerateArticle] ❌ 失败 | 耗时:', Date.now() - T0, 'ms | 错误:', e.message, '| 堆栈:', e.stack)
+    var errMsg = e.message || '生成失败'
+    // 友好化常见错误
+    if (errMsg.indexOf('timeout') >= 0 || errMsg.indexOf('TimeoutError') >= 0) {
+      errMsg = 'AI 响应超时，请稍后重试'
+    } else if (errMsg.indexOf('connect') >= 0 || errMsg.indexOf('ETIMEDOUT') >= 0 || errMsg.indexOf('ECONNRESET') >= 0) {
+      errMsg = '网络连接失败，请稍后重试'
+    } else if (errMsg.indexOf('401') >= 0 || errMsg.indexOf('Unauthorized') >= 0) {
+      errMsg = 'API Key 无效，请联系管理员'
+    } else if (errMsg.indexOf('429') >= 0) {
+      errMsg = 'AI 服务繁忙，请稍后重试'
+    } else if (errMsg.indexOf('JSON') >= 0 || errMsg.indexOf('parse') >= 0) {
+      errMsg = 'AI 返回格式异常，请重试'
     }
-    return { ok: false, error: e.message || '生成失败', taskId: taskId }
+    if (dbAvailable) {
+      try { await tasks.doc(taskId).update({ data: { status: 'failed', error: errMsg } }) } catch (e2) {}
+    }
+    return { ok: false, error: errMsg, taskId: taskId }
   }
 }

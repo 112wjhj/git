@@ -101,6 +101,7 @@
     <view class="sc-card" catchtap="noop">
       <view class="sc-title">已标记 {{aiSentenceWords.length}} 个单词</view>
       <view class="sc-subtitle">要用这些单词生成一篇 AI 语境短文吗？</view>
+      <view class="sc-grammar-hint">{{grammarHintText}}</view>
       <scroll-view class="sc-words" scroll-x enhanced show-scrollbar="{{false}}">
         <text class="sc-word" wx:for="{{aiSentenceWords}}" wx:key="word">{{item.word}}</text>
       </scroll-view>

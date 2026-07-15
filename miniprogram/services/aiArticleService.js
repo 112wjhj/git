@@ -20,8 +20,52 @@ var GENRES = [
   { key: 'history', label: '历史奇遇', emoji: '📜', desc: '穿越时空的历史回响' },
   { key: 'fairy', label: '童话新编', emoji: '🧚', desc: '奇幻纯真的童话世界' },
   { key: 'friendship', label: '友情故事', emoji: '🤝', desc: '真挚动人的友情故事' },
-  { key: 'family', label: '家庭温情', emoji: '🏠', desc: '温暖感人的家庭故事' }
+  { key: 'family', label: '家庭温情', emoji: '🏠', desc: '温暖感人的家庭故事' },
+  { key: 'academic', label: '学术议论', emoji: '📚', desc: '严谨的学术论述与思辨' },
+  { key: 'lyrical', label: '抒情散文', emoji: '🌙', desc: '细腻深情的散文诗篇' },
+  { key: 'business', label: '商业报道', emoji: '📊', desc: '商业分析与财经报道' }
 ]
+
+// ====== ★ 智能风格匹配关键词配置 ======
+// 每个风格对应一组关键词，用户选词命中越多 → 该风格匹配度越高
+var GENRE_KEYWORDS = {
+  'scifi': ['robot', 'digital', 'virtual', 'artificial', 'future', 'technology', 'algorithm',
+    'cyber', 'space', 'galaxy', 'planet', 'computer', 'machine', 'electronic', 'satellite',
+    'laser', 'data', 'network', 'engine', 'innovation', 'experiment'],
+  'mystery': ['shadow', 'whisper', 'secret', 'disappear', 'mysterious', 'hidden', 'detective',
+    'crime', 'murder', 'suspect', 'evidence', 'clue', 'dark', 'midnight', 'silent', 'danger',
+    'threat', 'unknown', 'puzzle', 'investigation'],
+  'history': ['revolution', 'empire', 'dynasty', 'reform', 'constitution', 'ancient', 'kingdom',
+    'war', 'battle', 'emperor', 'king', 'queen', 'knight', 'castle', 'invasion', 'civilization',
+    'heritage', 'tradition', 'ancestor', 'colonial'],
+  'campus': ['student', 'teacher', 'exam', 'homework', 'classroom', 'library', 'campus', 'lesson',
+    'study', 'knowledge', 'graduation', 'textbook', 'scholarship', 'lecture', 'professor',
+    'academic', 'semester', 'degree'],
+  'comedy': ['funny', 'laugh', 'joke', 'humor', 'silly', 'ridiculous', 'awkward', 'embarrassing',
+    'hilarious', 'comedy', 'amusing', 'ridiculous', 'absurd', 'prank'],
+  'workplace': ['office', 'meeting', 'boss', 'employee', 'salary', 'career', 'corporate',
+    'negotiate', 'deadline', 'project', 'colleague', 'interview', 'promotion', 'management',
+    'professional', 'conference'],
+  'family': ['mother', 'father', 'sister', 'brother', 'children', 'home', 'dinner', 'weekend',
+    'kitchen', 'garden', 'breakfast', 'family', 'grandmother', 'grandfather', 'household',
+    'relative', 'marriage', 'parent'],
+  'fairy': ['magic', 'dragon', 'fairy', 'princess', 'prince', 'castle', 'forest', 'witch',
+    'spell', 'enchanted', 'kingdom', 'wonderful', 'dream', 'wand', 'crown', 'legend'],
+  'travel': ['journey', 'adventure', 'explore', 'mountain', 'beach', 'island', 'foreign',
+    'culture', 'tourist', 'passport', 'landscape', 'horizon', 'destination', 'voyage',
+    'wilderness', 'scenic'],
+  'friendship': ['friend', 'trust', 'loyal', 'companion', 'together', 'support', 'share',
+    'bond', 'friendship', 'partner', 'teammate', 'cooperation', 'harmony'],
+  'academic': ['hypothesis', 'analysis', 'methodology', 'empirical', 'theory', 'significant',
+    'concept', 'research', 'data', 'experiment', 'conclusion', 'evidence', 'perspective',
+    'fundamental', 'principle', 'argument', 'thesis', 'rationale', 'implication', 'paradigm'],
+  'lyrical': ['emotion', 'depression', 'anxiety', 'passion', 'sentiment', 'melancholy',
+    'sorrow', 'joy', 'tears', 'heart', 'soul', 'lonely', 'nostalgia', 'tender', 'longing',
+    'grief', 'warmth', 'memory', 'whisper', 'gentle'],
+  'business': ['investment', 'revenue', 'market', 'strategy', 'profit', 'business', 'finance',
+    'economy', 'trade', 'corporation', 'consumer', 'growth', 'venture', 'dividend',
+    'shareholder', 'merger', 'budget', 'forecast']
+}
 
 var CACHE_KEY = 'qb_ai_article_latest'   // 最新一篇文章
 var HISTORY_KEY = 'qb_ai_article_history' // 历史记录列表
@@ -38,6 +82,90 @@ function getTodayGenre() {
 
 function getAllGenres() {
   return GENRES
+}
+
+/**
+ * ★★ 智能风格匹配 ★★
+ * 根据用户选择的单词列表，自动判断最适合的文体风格
+ *
+ * @param {Array} words - [{word, meaning}] 用户选中的单词
+ * @returns {Object} { genreKey, genreLabel, hitKeywords, hitCount }
+ *   - genreKey:    匹配到的风格 key（如 'mystery'）
+ *   - genreLabel:  风格中文名（如 '悬疑推理'）
+ *   - hitKeywords: 命中的关键词列表（如 ['shadow', 'secret']）
+ *   - hitCount:    命中数
+ *   - allScores:   所有风格的命中数（用于调试/展示）
+ */
+function matchGenre(words) {
+  if (!words || words.length === 0) {
+    var fallback = getTodayGenre()
+    return { genreKey: fallback.key, genreLabel: fallback.label, hitKeywords: [], hitCount: 0, allScores: {} }
+  }
+
+  // 统计每种风格的命中数
+  var scores = {}
+  var hitWords = {}  // genreKey → [matched words]
+  for (var gk in GENRE_KEYWORDS) {
+    scores[gk] = 0
+    hitWords[gk] = []
+  }
+
+  for (var i = 0; i < words.length; i++) {
+    var w = (words[i].word || '').toLowerCase().replace(/[^a-z]/g, '')
+    if (!w) continue
+    for (var gk2 in GENRE_KEYWORDS) {
+      var keywords = GENRE_KEYWORDS[gk2]
+      for (var k = 0; k < keywords.length; k++) {
+        if (w === keywords[k]) {
+          scores[gk2]++
+          hitWords[gk2].push(w)
+          break  // 一个词在一种风格中只计一次
+        }
+      }
+    }
+  }
+
+  // 找到命中数最高的风格
+  var bestKey = null
+  var bestScore = 0
+  var tiedKeys = []
+  for (var key in scores) {
+    if (scores[key] > bestScore) {
+      bestScore = scores[key]
+      bestKey = key
+      tiedKeys = [key]
+    } else if (scores[key] === bestScore && bestScore > 0) {
+      tiedKeys.push(key)
+    }
+  }
+
+  // 无命中 → 返回每日盲盒
+  if (bestScore === 0 || !bestKey) {
+    var fb = getTodayGenre()
+    return { genreKey: fb.key, genreLabel: fb.label, hitKeywords: [], hitCount: 0, allScores: scores }
+  }
+
+  // 命中数相同 → 随机选一个
+  if (tiedKeys.length > 1) {
+    bestKey = tiedKeys[Math.floor(Math.random() * tiedKeys.length)]
+  }
+
+  // 查找风格标签
+  var label = bestKey
+  for (var gi = 0; gi < GENRES.length; gi++) {
+    if (GENRES[gi].key === bestKey) {
+      label = GENRES[gi].label
+      break
+    }
+  }
+
+  return {
+    genreKey: bestKey,
+    genreLabel: label,
+    hitKeywords: hitWords[bestKey],
+    hitCount: bestScore,
+    allScores: scores
+  }
 }
 
 /**
@@ -60,11 +188,12 @@ async function generateArticle(words, opts, onProgress) {
 
   console.log('[aiArticleService] 开始生成 | words:', words.length, '| taskId:', taskId)
 
-  // ====== 第一次调用：尝试 3 秒内同步完成 ======
+  // ====== 第一次调用：尝试同步完成（设置 10 秒超时，给云函数冷启动留余量）======
   try {
     var res = await wx.cloud.callFunction({
       name: 'aiGenerateArticle',
-      data: { taskId: taskId, words: words, genreKey: genreKey, count: o.count }
+      data: { taskId: taskId, words: words, genreKey: genreKey, count: o.count, grammar: o.grammar },
+      config: { timeout: 10000 }
     })
 
     if (res && res.result && res.result.ok && res.result.status === 'done') {
@@ -283,55 +412,218 @@ function buildWordTokens(sentence, wordSet) {
 /**
  * 将文章预处理为阅读器可渲染的结构
  * @param {Object} data - generateArticle 返回的 data
- * @returns {Object} { title, paragraphs, usedWords, unusedWords, goldenLine, genre, meaningMap }
- *   paragraphs: Array<Array<{text, highlight, word?}>>
+ * @returns {Object} { title, paragraphs, sentences, ... }
  */
+
+/**
+ * ★ 将纯文本拆分为单词数组
+ * 每个 word: { text, space, word, grammarType, tenseType }
+ *   text: 原始单词（如 "Hello"）
+ *   space: 单词后的标点/空格（如 ", "）
+ *   word: 小写清洗后用于查词（如 "hello"）
+ *   grammarType: 语法名称或 null
+ *   tenseType: 时态名称或 null
+ */
+function _splitContentIntoWords(text) {
+  if (!text) return []
+  var words = []
+  var regex = /([a-zA-Z]+)([^a-zA-Z]*)/g
+  var match
+  while ((match = regex.exec(text)) !== null) {
+    words.push({
+      text: match[1],
+      space: match[2] || '',
+      word: match[1].toLowerCase(),
+      grammarType: null,
+      tenseType: null
+    })
+  }
+  // 处理开头可能有非字母字符（如中文释义前缀）
+  var leadMatch = text.match(/^([^a-zA-Z]+)/)
+  if (leadMatch && words.length > 0) {
+    words[0].space = leadMatch[1] + words[0].space
+  } else if (leadMatch) {
+    // 纯非字母文本，作为一个空 word 项
+    words.push({ text: '', space: leadMatch[1], word: '', grammarType: null, tenseType: null })
+  }
+  return words
+}
+
+/**
+ * ★ 在 token 数组中标记匹配句子的单词
+ * 匹配规则：忽略大小写和标点差异，只比较纯字母序列
+ * 只标记第一次出现
+ *
+ * @param {Array} tokens - _splitContentIntoWords 返回的数组
+ * @param {string} sentence - 要匹配的句子
+ * @param {string} field - 'grammar' 或 'tense'
+ * @param {string} value - 语法/时态名称
+ */
+function _markTokens(tokens, sentence, field, value) {
+  if (!tokens || !sentence || !field || !value) return
+
+  // 将句子也拆分为纯字母序列
+  var sentenceWords = []
+  var sRegex = /([a-zA-Z']+)/g
+  var sMatch
+  while ((sMatch = sRegex.exec(sentence)) !== null) {
+    sentenceWords.push(sMatch[1].toLowerCase())
+  }
+  if (sentenceWords.length === 0) return
+
+  // 在 tokens 中查找连续匹配的单词序列
+  for (var i = 0; i < tokens.length; i++) {
+    if (!tokens[i].word) continue  // 跳过非单词 token
+    // 检查从 i 开始是否连续匹配 sentenceWords
+    var matched = true
+    var matchCount = 0
+    for (var j = 0; j < sentenceWords.length; j++) {
+      // 在 tokens 中跳过非单词 token，找下一个单词
+      var ti = i + matchCount
+      while (ti < tokens.length && !tokens[ti].word) ti++
+      if (ti >= tokens.length) { matched = false; break }
+      if (tokens[ti].word !== sentenceWords[j]) { matched = false; break }
+      matchCount = ti - i + 1
+    }
+    if (matched && matchCount >= sentenceWords.length) {
+      // 标记匹配范围内的所有单词 token
+      var endIdx = i + matchCount
+      for (var k = i; k < endIdx && k < tokens.length; k++) {
+        if (tokens[k].word) {
+          if (field === 'grammar') {
+            tokens[k].grammarType = value
+          } else if (field === 'tense' && !tokens[k].grammarType) {
+            // grammar 优先，已有 grammarType 时不覆盖
+            tokens[k].tenseType = value
+          }
+        }
+      }
+      return  // 只标记第一次出现
+    }
+  }
+}
+
 function prepareForReader(data) {
   var article = data.article
   var inputWords = data.inputWords || []
-  var wordSet = new Set()
   var meaningMap = {}
+  var wordSet = new Set()
   for (var i = 0; i < inputWords.length; i++) {
     var w = inputWords[i]
     if (w && w.word) {
-      wordSet.add(w.word.toLowerCase())
-      meaningMap[w.word.toLowerCase()] = w.meaning || ''
+      var wLower = w.word.toLowerCase()
+      meaningMap[wLower] = w.meaning || ''
+      wordSet.add(wLower)
     }
   }
-  // 也把 AI 标记的 usedWords 加入高亮集合
   var usedWords = article.usedWords || []
-  for (var j = 0; j < usedWords.length; j++) {
-    if (usedWords[j]) wordSet.add(String(usedWords[j]).toLowerCase())
+
+  // ====== ★ 以 sentences 为段落，每句拆词 + 语法/时态标记 ======
+  var rawSentences = article.sentences || []
+  var grammarHighlights = article.grammarHighlights || []
+  var tenseHighlights = article.tenseHighlights || []
+
+  // 构建语法/时态查找表: sentence_en(小写) → type
+  var grammarMap = {}
+  for (var gi = 0; gi < grammarHighlights.length; gi++) {
+    var gh = grammarHighlights[gi]
+    if (gh.sentence && gh.grammar) {
+      grammarMap[gh.sentence.trim().toLowerCase()] = gh.grammar
+    }
+  }
+  var tenseMap = {}
+  for (var ti = 0; ti < tenseHighlights.length; ti++) {
+    var th = tenseHighlights[ti]
+    if (th.sentence) {
+      var tName = th.tense || th.grammar || ''
+      if (tName) tenseMap[th.sentence.trim().toLowerCase()] = tName
+    }
   }
 
-  // ====== 逐句模式（新数据有 sentences 字段）======
-  var sentences = []
-  var hasSentences = Array.isArray(article.sentences) && article.sentences.length > 0
-  if (hasSentences) {
-    sentences = article.sentences.map(function (s) {
-      return {
-        tokens: buildHighlightSegments(s.en, wordSet),
-        zh: s.zh || ''
+  // 遍历 sentences，构建段落数据
+  var paragraphs = []
+  for (var si = 0; si < rawSentences.length; si++) {
+    var s = rawSentences[si]
+    var en = s.en || ''
+    var zh = s.zh || ''
+    var enLower = en.trim().toLowerCase()
+
+    // 查找语法/时态标记
+    var gType = grammarMap[enLower] || null
+    var tType = (!gType) ? (tenseMap[enLower] || null) : null
+
+    // 拆词
+    var words = _splitContentIntoWords(en)
+
+    // 标记每个单词
+    for (var wi = 0; wi < words.length; wi++) {
+      // ★ 句子级标记：语法/时态
+      if (gType) {
+        words[wi].grammarType = gType
+      } else if (tType) {
+        words[wi].tenseType = tType
       }
+      // ★ 单词级标记：用户选词（与语法/时态可共存）
+      words[wi].isInputWord = wordSet.has(words[wi].word)
+    }
+
+    paragraphs.push({
+      en: en,
+      zh: zh,
+      words: words,
+      showZh: false
     })
   }
 
-  // ====== 段落模式（旧数据兼容，无 sentences 时回退）======
-  var paragraphs = (article.content || []).map(function (para) {
-    return buildHighlightSegments(para, wordSet)
-  })
+  // 兜底：如果 AI 没返回 sentences，用 content 按句号拆分
+  if (paragraphs.length === 0 && article.content) {
+    var contentText = typeof article.content === 'string' ? article.content : article.content.join('\n')
+    var sentTexts = contentText.split(/([.!?]+)/)
+    var combined = []
+    for (var ci = 0; ci < sentTexts.length - 1; ci += 2) {
+      combined.push((sentTexts[ci] || '') + (sentTexts[ci + 1] || ''))
+    }
+    if (combined.length === 0) combined.push(contentText)
+    for (var cii = 0; cii < combined.length; cii++) {
+      var cText = combined[cii].trim()
+      if (!cText) continue
+      paragraphs.push({
+        en: cText,
+        zh: '',
+        words: _splitContentIntoWords(cText),
+        showZh: false
+      })
+    }
+  }
+
+  // 语法列表
+  var grammarList = []
+  for (var gli = 0; gli < grammarHighlights.length; gli++) {
+    if (grammarHighlights[gli].sentence && grammarHighlights[gli].grammar) {
+      grammarList.push({ type: grammarHighlights[gli].grammar, sentence: grammarHighlights[gli].sentence })
+    }
+  }
+  var tenseList = []
+  for (var tli = 0; tli < tenseHighlights.length; tli++) {
+    var tName2 = tenseHighlights[tli].tense || tenseHighlights[tli].grammar || ''
+    if (tenseHighlights[tli].sentence && tName2) {
+      tenseList.push({ type: tName2, sentence: tenseHighlights[tli].sentence })
+    }
+  }
+
+  console.log('[prepareForReader] 段落:', paragraphs.length, '| 语法:', grammarList.length, '| 时态:', tenseList.length)
 
   return {
     title: article.title || 'AI 专属短文',
-    hasSentences: hasSentences,
-    sentences: sentences,
     paragraphs: paragraphs,
     usedWords: usedWords,
     unusedWords: article.unusedWords || [],
     goldenLine: article.goldenLine || '',
     goldenLineZh: article.goldenLineZh || '',
     genre: data.genre,
-    meaningMap: meaningMap
+    meaningMap: meaningMap,
+    grammarList: grammarList,
+    tenseList: tenseList
   }
 }
 
@@ -384,6 +676,7 @@ function getAchievementInfo() {
 module.exports = {
   getTodayGenre: getTodayGenre,
   getAllGenres: getAllGenres,
+  matchGenre: matchGenre,
   generateArticle: generateArticle,
   cacheArticle: cacheArticle,
   getCachedArticle: getCachedArticle,
