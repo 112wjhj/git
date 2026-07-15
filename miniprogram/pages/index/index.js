@@ -114,9 +114,9 @@ Page({
         title: '⑧ 三个背词原则',
         desc: '科学背词，事半功倍。理解这三个原则，学习效率翻倍。',
         tips: [
-          '原则一·少量多次：每天学 20 个词 × 7 遍，远比一天背 140 个看一遍效果好。大脑需要重复才能记住',
-          '原则二·主动回忆：遮住释义试着回忆意思，比反复看释义效果强 3 倍。"想不起来"本身就是记忆过程',
-          '原则三·语境记忆：把词放进句子里理解，大脑更容易记住有意义的关联。多读例句，试着用它造句'
+          '原则一·集中深学：与其每天挤 5 分钟，不如一次坐下来 30 分钟。深度投入比浅层重复有效得多',
+          '原则二·主动回忆：遮住释义试着回忆意思，"想不起来"本身就是记忆过程，比反复看强 3 倍',
+          '原则三·语境记忆：把词放进句子里理解，去 AI 短文读读这些词在故事中的用法，记得最牢'
         ]
       },
       {
@@ -133,6 +133,13 @@ Page({
     ],
     // ★ 场景3：3天未学习时的暖心召回提示
     comebackTip: '',
+    // ★ 份数动态调整弹窗
+    showAdjustParts: false,
+    adjustSelectedParts: 10,
+    adjustCustomParts: '',
+    adjustUnlearnedCount: 0,
+    adjustPerPart: 0,
+    adjustPartOptions: [5, 10, 15, 20, 25, 30],
     // ★ 底部 TabBar 动态留白（px）
     // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
     tabBarPad: 80
@@ -186,6 +193,98 @@ Page({
   onDismissComeback() {
     this.setData({ comebackTip: '' })
   },
+
+  /* =============================================
+     份数动态调整
+     ============================================= */
+
+  /** 弹出份数调整弹窗 */
+  onShowAdjustParts() {
+    var bankId = this.data._currentBankId
+    if (!bankId) return
+    var count = dataManager.countUnlearnedWords(bankId)
+    if (count === 0) {
+      wx.showToast({ title: '没有未学的单词', icon: 'none' })
+      return
+    }
+    var plan = dataManager.getStudyPlan(bankId)
+    var currentPart = plan ? plan.currentPart : 1
+    var defaultParts = plan ? plan.partCount : 10
+    var remainingParts = defaultParts - currentPart + 1
+    if (remainingParts < 1) remainingParts = 1
+    this.setData({
+      showAdjustParts: true,
+      adjustUnlearnedCount: count,
+      adjustSelectedParts: defaultParts,
+      adjustCustomParts: '',
+      adjustPerPart: Math.ceil(count / remainingParts)
+    })
+  },
+
+  onAdjustSelectParts(e) {
+    var parts = parseInt(e.currentTarget.dataset.parts) || 10
+    this._updateAdjustPreview(parts)
+  },
+
+  onAdjustCustomInput(e) {
+    this.setData({ adjustCustomParts: e.detail.value })
+  },
+
+  onAdjustApplyCustom() {
+    var parts = parseInt(this.data.adjustCustomParts) || 10
+    if (parts < 1) parts = 1
+    if (parts > 100) parts = 100
+    this._updateAdjustPreview(parts)
+  },
+
+  _updateAdjustPreview(parts) {
+    var plan = dataManager.getStudyPlan(this.data._currentBankId)
+    var currentPart = plan ? plan.currentPart : 1
+    var remainingParts = parts - currentPart + 1
+    if (remainingParts < 1) remainingParts = 1
+    this.setData({
+      adjustSelectedParts: parts,
+      adjustPerPart: Math.ceil(this.data.adjustUnlearnedCount / remainingParts)
+    })
+  },
+
+  onAdjustConfirm() {
+    var newParts = this.data.adjustSelectedParts
+    var plan = dataManager.getStudyPlan(this.data._currentBankId)
+    var currentPart = plan ? plan.currentPart : 1
+
+    if (newParts < currentPart) {
+      wx.showToast({ title: '新份数不能少于 ' + currentPart, icon: 'none' })
+      return
+    }
+
+    var remainingParts = newParts - currentPart + 1
+    var self = this
+    wx.showModal({
+      title: '确认调整份数',
+      content: '调整后，未学的 ' + this.data.adjustUnlearnedCount + ' 个单词将重新分为 ' + remainingParts + ' 份。已完成的进度不受影响。',
+      confirmText: '确认调整',
+      cancelText: '再想想',
+      success: function (res) {
+        if (res.confirm) {
+          var result = dataManager.adjustPartCount(self.data._currentBankId, newParts)
+          if (result.success) {
+            self.setData({ showAdjustParts: false })
+            wx.showToast({ title: '已调整为 ' + newParts + ' 份', icon: 'success' })
+            self.loadData()
+          } else {
+            wx.showModal({ title: '调整失败', content: result.error, showCancel: false })
+          }
+        }
+      }
+    })
+  },
+
+  onAdjustClose() {
+    this.setData({ showAdjustParts: false })
+  },
+
+  noop() {},
 
   onHide() { this.stopReminder() },
   onUnload() { this.stopReminder() },

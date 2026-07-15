@@ -110,6 +110,9 @@
             <view class="sd {{item < currentPart ? 'on' : ''}}" wx:for="{{partArray}}" wx:key="*this"></view>
           </view>
         </view>
+        <view class="adjust-parts-row" wx:if="{{currentPart < partCount}}">
+          <text class="adjust-parts-link" catchtap="onShowAdjustParts">⚙ 调整份数</text>
+        </view>
       </view>
 
       <!-- 今日任务 -->
@@ -301,6 +304,36 @@
       </view>
 
       <view class="guide-btn" bindtap="onHideTutorial">我知道了</view>
+    </view>
+  </view>
+
+  <!-- 份数调整弹窗 -->
+  <view class="ap-overlay" wx:if="{{showAdjustParts}}" catch:tap="onAdjustClose">
+    <view class="ap-sheet" catch:tap="noop">
+      <view class="ap-title">调整学习份数</view>
+      <view class="ap-desc">剩余 {{adjustUnlearnedCount}} 个未学单词，重新分为若干份</view>
+
+      <view class="ap-options">
+        <view class="ap-option {{adjustSelectedParts === item ? 'active' : ''}}"
+              wx:for="{{adjustPartOptions}}" wx:key="*this"
+              catch:tap="onAdjustSelectParts" data-parts="{{item}}">
+          {{item}}
+        </view>
+      </view>
+
+      <view class="ap-custom">
+        <text class="ap-custom-label">自定义</text>
+        <input class="ap-custom-input" type="number" placeholder="输入份数"
+               bindinput="onAdjustCustomInput" value="{{adjustCustomParts}}" />
+        <view class="ap-custom-btn" catch:tap="onAdjustApplyCustom">应用</view>
+      </view>
+
+      <view class="ap-preview">
+        分为 {{adjustSelectedParts}} 份，每份约 {{adjustPerPart}} 个单词
+      </view>
+
+      <view class="ap-confirm" catch:tap="onAdjustConfirm">确认调整</view>
+      <view class="ap-cancel" catch:tap="onAdjustClose">取消</view>
     </view>
   </view>
 </view>

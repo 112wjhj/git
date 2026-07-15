@@ -534,6 +534,105 @@ function reshuffleFromPart(bankId, fromPart = 2, partCount = 10) {
 }
 
 /**
+ * ★ 统计未学单词数（part >= currentPart 且 stage < 2）
+ * 用于份数调整时显示"剩余未学单词数"
+ */
+function countUnlearnedWords(bankId) {
+  var plan = getStudyPlan(bankId)
+  if (!plan) return 0
+  var words = getUnknownWords(bankId)
+  if (!words || words.length === 0) return 0
+  var progress = getProgress(bankId)
+  var currentPart = plan.currentPart
+  var count = 0
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i]
+    if (w.part >= currentPart) {
+      var wp = progress[w.id]
+      if (!wp || wp.stage < 2) count++
+    }
+  }
+  return count
+}
+
+/**
+ * ★ 动态调整份数
+ * - 已完成份（part < currentPart）保持不变
+ * - 当前份及之后已学（stage >= 2）的单词保留原份
+ * - 当前份及之后未学（stage < 2）的单词合并后重新分配到 currentPart ~ newPartCount
+ * - 更新 plan.partCount = newPartCount，currentPart 保持不变
+ *
+ * @param {string} bankId  词库 ID
+ * @param {number} newPartCount  新份数（必须 >= currentPart）
+ * @returns {{ success: boolean, unlearnedCount?: number, newPartCount?: number, perPart?: number, error?: string }}
+ */
+function adjustPartCount(bankId, newPartCount) {
+  try {
+    var plan = getStudyPlan(bankId)
+    if (!plan) return { success: false, error: '学习计划不存在' }
+
+    var currentPart = plan.currentPart
+    if (newPartCount < currentPart) {
+      return { success: false, error: '新份数不能少于当前份号（' + currentPart + '）' }
+    }
+
+    var words = getUnknownWords(bankId)
+    if (!words || words.length === 0) return { success: false, error: '没有单词数据' }
+
+    var progress = getProgress(bankId)
+    var unlearned = []
+
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i]
+      if (w.part >= currentPart) {
+        var wp = progress[w.id]
+        if (!wp || wp.stage < 2) {
+          unlearned.push(w)
+        }
+      }
+    }
+
+    if (unlearned.length === 0) {
+      return { success: false, error: '没有未学的单词需要调整' }
+    }
+
+    // Fisher-Yates 洗牌
+    for (var i = unlearned.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1))
+      var temp = unlearned[i]
+      unlearned[i] = unlearned[j]
+      unlearned[j] = temp
+    }
+
+    // 分配到 currentPart ~ newPartCount
+    var remainingParts = newPartCount - currentPart + 1
+    for (var i = 0; i < unlearned.length; i++) {
+      unlearned[i].part = currentPart + (i % remainingParts)
+      if (progress[unlearned[i].id]) {
+        progress[unlearned[i].id].part = unlearned[i].part
+      } else {
+        progress[unlearned[i].id] = { part: unlearned[i].part, stage: 0 }
+      }
+    }
+
+    saveUnknownWords(words, bankId)
+    saveProgress(progress, bankId)
+
+    plan.partCount = newPartCount
+    saveStudyPlan(plan)
+
+    return {
+      success: true,
+      unlearnedCount: unlearned.length,
+      newPartCount: newPartCount,
+      perPart: Math.ceil(unlearned.length / remainingParts)
+    }
+  } catch (e) {
+    return { success: false, error: e.message || String(e) }
+  }
+}
+
+/**
  * 修复数据：把被错误分散的已学单词归位，未学单词重新打乱。
  * 用于修复旧版 reshuffleFromPart bug 导致的数据散乱。
  * @param {string} bankId 词库 ID
@@ -1420,6 +1519,7 @@ module.exports = {
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
   calcNextReview, getStats, splitIntoParts,
   reshuffleFromPart, resetCurrentPart,
+  countUnlearnedWords, adjustPartCount,
   fixStaleTimestamps,
   exportAllProgress, exportUnknownWords,
   importProgress, importCustomBank,

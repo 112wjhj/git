@@ -1,0 +1,222 @@
+/* ============================================================
+   七遍词 · 基于 ColorUI 的全局设计系统 (theme.wxss)
+   在 app.wxss 中 @import 此文件即可启用
+   ============================================================ */
+
+/* ===== 1. ColorUI 绿色系主色调 ===== */
+page {
+  --color-primary: #39b54a;
+  --color-primary-dark: #2d8f3a;
+  --color-primary-darker: #1e6b28;
+  --color-primary-light: #e8f8ed;
+  --color-primary-lighter: #d4f0dc;
+
+  /* 辅助色 - 暖橙（打卡火焰、激励） */
+  --color-secondary: #f37b1d;
+  --color-secondary-light: #fef3e7;
+  --color-secondary-dark: #d4660f;
+
+  /* 强调色 - 金色（里程碑、成就） */
+  --color-accent: #f5a623;
+  --color-accent-light: #fef8e8;
+  --color-gold: linear-gradient(135deg, #f5a623, #f7c948);
+
+  /* 功能色 */
+  --color-success: #39b54a;
+  --color-success-light: #e8f8ed;
+  --color-warning: #f37b1d;
+  --color-warning-light: #fef3e7;
+  --color-danger: #e54d42;
+  --color-danger-light: #fde8e6;
+
+  /* 中性色 */
+  --color-bg: #f5f5f7;
+  --color-bg-gradient: linear-gradient(180deg, #e8f8ed 0%, #f5f5f7 30%);
+  --color-card: #ffffff;
+  --color-card-glass: rgba(255, 255, 255, 0.88);
+  --color-text: #1a1a2e;
+  --color-text-secondary: #6b7280;
+  --color-text-hint: #9ca3af;
+  --color-border: #e5e7eb;
+  --color-divider: #f3f4f6;
+
+  /* ===== 2. 圆角规范 ===== */
+  --radius-sm: 8rpx;     /* 按钮 */
+  --radius-md: 12rpx;    /* 卡片 */
+  --radius-lg: 16rpx;    /* 大卡片 */
+  --radius-xl: 24rpx;    /* 弹窗 */
+  --radius-round: 999rpx;
+
+  /* ===== 3. 阴影规范 ===== */
+  --shadow-xs: 0 1rpx 2rpx rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 4rpx 16rpx rgba(0, 0, 0, 0.06), 0 1rpx 4rpx rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 8rpx 24rpx rgba(57, 181, 74, 0.15);
+  --shadow-btn: 0 4rpx 12rpx rgba(57, 181, 74, 0.3);
+  --shadow-btn-hover: 0 6rpx 20rpx rgba(57, 181, 74, 0.4);
+
+  /* ===== 4. 间距规范 ===== */
+  --space-xs: 8rpx;
+  --space-sm: 12rpx;
+  --space-md: 20rpx;
+  --space-lg: 28rpx;
+  --space-xl: 40rpx;
+  --space-2xl: 60rpx;
+
+  /* ===== 5. 字体层级 ===== */
+  --font-hero: 56rpx;    /* 打卡大数字 */
+  --font-2xl: 40rpx;     /* 页面大标题 */
+  --font-xl: 36rpx;      /* 页面标题 */
+  --font-lg: 30rpx;      /* 卡片标题 */
+  --font-md: 28rpx;      /* 正文 */
+  --font-sm: 24rpx;      /* 辅助文字 */
+  --font-xs: 20rpx;      /* 最小文字 */
+
+  /* ===== 6. 页面基础 ===== */
+  font-size: var(--font-md);
+  color: var(--color-text);
+  background: var(--color-bg);
+  background: var(--color-bg-gradient);
+}
+
+/* ===== 7. ColorUI 风格通用组件类 ===== */
+
+/* 主色按钮 */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 48rpx;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+  font-size: var(--font-md);
+  font-weight: 700;
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow-btn);
+  transition: all 0.2s;
+}
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 40rpx;
+  background: var(--color-card);
+  color: var(--color-primary);
+  font-size: var(--font-md);
+  font-weight: 600;
+  border-radius: var(--radius-round);
+  border: 2rpx solid var(--color-primary);
+}
+.btn-secondary:active {
+  background: var(--color-primary-light);
+  transform: scale(0.96);
+}
+
+/* 暖色按钮（激励/打卡） */
+.btn-warm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 40rpx;
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-dark) 100%);
+  color: #fff;
+  font-size: var(--font-md);
+  font-weight: 700;
+  border-radius: var(--radius-round);
+  box-shadow: 0 4rpx 12rpx rgba(243, 123, 29, 0.3);
+}
+.btn-warm:active {
+  transform: scale(0.96);
+}
+
+/* 金色按钮（成就） */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 40rpx;
+  background: var(--color-gold);
+  color: #fff;
+  font-size: var(--font-md);
+  font-weight: 700;
+  border-radius: var(--radius-round);
+  box-shadow: 0 4rpx 12rpx rgba(245, 166, 35, 0.3);
+}
+.btn-gold:active {
+  transform: scale(0.96);
+}
+
+/* 卡片容器 */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* 胶囊标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  border-radius: var(--radius-round);
+}
+.tag-green { background: var(--color-primary-light); color: var(--color-primary); }
+.tag-orange { background: var(--color-warning-light); color: var(--color-secondary); }
+.tag-red { background: var(--color-danger-light); color: var(--color-danger); }
+.tag-gold { background: var(--color-accent-light); color: var(--color-accent); }
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-lg);
+}
+.empty-icon { font-size: 96rpx; margin-bottom: var(--space-md); }
+.empty-title { font-size: var(--font-xl); font-weight: 700; color: var(--color-text); }
+.empty-desc { font-size: var(--font-sm); color: var(--color-text-hint); margin-top: var(--space-sm); }
+
+/* 加载动画（ColorUI 绿色风格） */
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--color-primary-light);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 页面切换动画 */
+.fade-in { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 平板适配 */
+@media (min-width: 768px) {
+  page {
+    --font-hero: 72rpx;
+    --font-2xl: 52rpx;
+    --font-xl: 44rpx;
+    --font-lg: 34rpx;
+    --font-md: 30rpx;
+    --space-md: 28rpx;
+    --space-lg: 36rpx;
+  }
+  .card { max-width: 600rpx; margin-left: auto; margin-right: auto; }
+}
