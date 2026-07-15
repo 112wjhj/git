@@ -96,20 +96,44 @@
         <text class="example-zh">{{exampleZh}}</text>
       </view>
 
-      <!-- 标记按钮 -->
+      <!-- 标记按钮 + 造句按钮 -->
       <view class="mark-bar {{currentWord.marked ? 'on' : ''}}" bindtap="onToggleMark">
         <text class="mark-icon">{{currentWord.marked ? '🏷️' : '🏷'}}</text>
         <text class="mark-text">{{currentWord.marked ? '已标记·没印象' : '标记为没印象'}}</text>
       </view>
+      <view class="sentence-bar" bindtap="onMarkForSentence">
+        <text class="sentence-icon">✍️</text>
+        <text class="sentence-text">加入造句{{aiSentenceWords.length > 0 ? ' (' + aiSentenceWords.length + ')' : ''}}</text>
+      </view>
     </view>
   </scroll-view>
 
-  <!-- ===== 底部固定操作栏（与学习页 bottom-bar 完全同级直排） ===== -->
+  <!-- ===== 底部固定操作栏 ===== -->
   <view class="action-bar" wx:if="{{!showDone && !showWaiting}}">
     <view class="btn btn-outline btn-prev" bindtap="onPrevious">上一个</view>
     <view class="btn btn-primary btn-lg btn-remember" bindtap="onRemember">
       <text class="btn-icon">✓</text>
       <text>记得了</text>
+    </view>
+  </view>
+
+  <!-- ===== ★ 短文生成提示条（后台静默） ===== -->
+  <view class="article-banner {{articleStatus}}" wx:if="{{articleStatus && !articleBannerHidden}}" bindtap="onArticleBannerTap">
+    <text>{{articleBannerText}}</text>
+  </view>
+
+  <!-- ===== ★ 造句确认弹窗 ===== -->
+  <view class="sc-mask" wx:if="{{showSentenceConfirm}}" bindtap="onContinueMarking">
+    <view class="sc-card" catchtap="noop">
+      <view class="sc-title">已标记 {{aiSentenceWords.length}} 个单词</view>
+      <view class="sc-subtitle">要用这些单词生成一篇 AI 语境短文吗？</view>
+      <scroll-view class="sc-words" scroll-x enhanced show-scrollbar="{{false}}">
+        <text class="sc-word" wx:for="{{aiSentenceWords}}" wx:key="word">{{item.word}}</text>
+      </scroll-view>
+      <view class="sc-actions">
+        <view class="sc-btn sc-btn-ghost" bindtap="onContinueMarking">继续标记</view>
+        <view class="sc-btn sc-btn-primary" bindtap="onConfirmGenerate">立即生成</view>
+      </view>
     </view>
   </view>
 

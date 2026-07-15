@@ -1,6 +1,7 @@
 {
   "usingComponents": {
-    "ai-article-entry": "/components/ai-article-entry/index"
+    "ai-article-entry": "/components/ai-article-entry/index",
+    "ai-sentence-preview": "/components/ai-sentence-preview/index"
   },
   "disableScroll": true
 }

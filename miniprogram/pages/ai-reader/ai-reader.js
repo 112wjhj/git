@@ -24,21 +24,22 @@ Page({
     canGenerate: false,
     todayGenre: null,
 
-    // ===== 单词选择 =====
-    activeTab: 'recent',
+    // ===== 智能选词 =====
+    activeFilter: 'recommended',   // all / recommended / hard / fuzzy / fresh
+    searchKey: '',
+    selectedMap: {},               // { word: true }
     selectedCount: 0,
-    previewWords: [],
+    recommendedCount: 0,           // 智能推荐自动勾选数
+    showRecommendHint: false,      // "已为你智能推荐 X 个单词" 提示
+    recommendHintText: '',
 
-    // ===== 自定义选择 =====
-    customWords: [],
-    customSelectedMap: {},
-    customSearchKey: '',
-    customSelectedCount: 0,
+    // ===== 列表数据 =====
+    displayWords: [],              // 当前筛选+搜索后展示的词
+    allLearnedWordsRaw: [],        // 全部已学词（带分类标签）
 
-    // ===== 数量滑块 =====
-    wordCount: 30,
-    maxCount: 100,
-    minCount: 20,
+    // ===== 数量提示 =====
+    showWarn15: false,             // 15-20 黄色提醒
+    showWarn20: false,             // >20 红色提醒
 
     // ===== 风格选择 =====
     genres: [],
@@ -72,12 +73,14 @@ Page({
     streakGiftCoupon: null,
 
     // ===== TabBar =====
-    tabBarPad: 80
+    tabBarPad: 80,
+
+    // ===== ★ 单词释义浮动弹窗 =====
+    wordPopup: { show: false, word: '', meaning: '', top: 0, left: 0 }
   },
 
   // 页面级私有变量（不放 data，不触发渲染）
   _allLearnedWords: [],
-  _tabWords: [],
   _meaningMap: {},
   _pendingShareUnlock: false,
 
@@ -96,6 +99,8 @@ Page({
     this.setData({ tabBarPad: getTabBarPad() })
     // 每次显示刷新数据（用户可能从其他页学了新词）
     this._initData()
+    // ★ 清除新短文标记（用户已进入AI短文页）
+    try { wx.removeStorageSync('qb_ai_article_new') } catch (e) {}
     // ★ 【沉没成本促单】连续打卡礼包检查
     this._checkStreakGift()
     // ★ 分享解锁检查：从分享对话框返回时触发
@@ -128,23 +133,24 @@ Page({
       totalLearned: allWords.length,
       isPro: isPro,
       canGenerate: check.ok,
-      maxCount: maxCount,
-      wordCount: Math.min(wordCount, maxCount),
-      skinClass: '',
-      achievementInfo: aiArticleService.getAchievementInfo()
     })
 
-    this._loadTabWords(this.data.activeTab || 'recent')
+    // ★ 执行智能推荐
+    this._smartRecommend()
     this._refreshHistory()
   },
 
   /**
    * ★ 遍历所有词库，收集全部已学单词（stage >= 1）
-   * @returns {Array} [{word, meaning, phonetic, bankId, bankName, stage, firstStudyAt, lastReviewedAt}]
+   * 为每个词附加学习状态(status)和抽象词标记(isAbstract)
+   * @returns {Array} [{word, meaning, phonetic, bankId, stage, status, isAbstract, isHard, isStale, isRecommended}]
    */
   _collectAllLearnedWords() {
     var allPlans = dataManager.getAllStudyPlans()
     var result = []
+    var now = Date.now()
+    var sevenDays = 7 * 24 * 3600 * 1000
+
     for (var i = 0; i < allPlans.length; i++) {
       var p = allPlans[i]
       var bankId = p.bankId
@@ -155,15 +161,26 @@ Page({
         var w = words[j]
         var wp = progress[w.id]
         if (wp && wp.stage >= 1) {
+          // ★ 学习状态分类：🟢认识 / 🟡模糊 / 🔴不认识
+          var stage = wp.stage || 0
+          var status = 'fuzzy'
+          if (stage >= 5) status = 'known'
+          else if (stage <= 2) status = 'unknown'
+
+          var lastReviewed = wp.lastReviewedAt || 0
+
           result.push({
             word: w.word,
             meaning: w.meaning || '',
             phonetic: w.phonetic || '',
             bankId: bankId,
-            bankName: p.plan ? p.plan.bankName : bankId,
-            stage: wp.stage || 0,
+            stage: stage,
+            status: status,                 // known / fuzzy / unknown
+            isAbstract: this._isAbstractWord(w.meaning || ''),
+            isHard: stage <= 2,             // 出错词：stage 1-2
+            isStale: lastReviewed > 0 && (now - lastReviewed) > sevenDays,  // 长期未复习
             firstStudyAt: wp.firstStudyAt || 0,
-            lastReviewedAt: wp.lastReviewedAt || 0
+            lastReviewedAt: lastReviewed
           })
         }
       }
@@ -172,57 +189,222 @@ Page({
   },
 
   /**
-   * 按当前 Tab 筛选/排序单词
-   * ★ 结果缓存在 _tabWords，预览和生成都用同一份数据
+   * ★ 抽象词判断：非具体名词的词汇
+   * 启发式规则：释义不以 "n." 开头，或包含抽象概念关键词
    */
-  _loadTabWords(tab) {
+  _isAbstractWord(meaning) {
+    if (!meaning) return false
+    var m = meaning.toLowerCase()
+    // 抽象概念关键词
+    var abstractKeywords = ['important', 'concept', 'significance', 'quality', 'method',
+      'ability', 'situation', 'attitude', 'opinion', 'influence', 'development',
+      'experience', 'knowledge', 'progress', 'purpose', 'effect', 'effort']
+    // 释义中的抽象词性标记
+    var abstractPos = ['vt.', 'vi.', 'v.', 'a.', 'ad.', 'adj.', 'adv.', 'prep.', 'conj.', 'pron.', 'num.', 'art.', 'int.']
+    
+    // 纯名词且非抽象 → 不是抽象词
+    var startsWithN = m.indexOf('n.') === 0 || m.indexOf('n ') === 0
+    if (startsWithN) {
+      // 检查是否为抽象名词（概念、品质等）
+      var abstractNounHints = ['性质', '状态', '关系', '概念', '原理', '方法', '制度', '主义', '性', '度', '力', '感', '论']
+      for (var k = 0; k < abstractNounHints.length; k++) {
+        if (m.indexOf(abstractNounHints[k]) >= 0) return true
+      }
+      return false
+    }
+    
+    // 动词/形容词/副词等 → 抽象词
+    for (var i = 0; i < abstractPos.length; i++) {
+      if (m.indexOf(abstractPos[i]) === 0) return true
+    }
+    return true
+  },
+
+  /**
+   * ★★ 智能推荐算法 ★★
+   * 优先级：反复出错词 → 抽象难记词 → 长期未复习 → 熟练名词(排除)
+   * 
+   * a) 反复出错词：stage 1-2 (isHard)，全部自动勾选
+   * b) 抽象难记词：isAbstract=true，补足到 8 个
+   * c) 长期未复习：isStale=true，补足到 12 个
+   * d) 已熟练掌握（stage>=5 且非抽象名词）不自动推荐
+   */
+  _smartRecommend() {
     var allWords = this._allLearnedWords
-    var now = Date.now()
-    var sevenDays = 7 * 24 * 3600 * 1000
-    var tabWords = []
+    var selectedMap = {}
+    var recommendedWords = []
 
-    if (tab === 'recent') {
-      // 【最近学习】7 天内学的新词，按时间倒序
-      tabWords = allWords.filter(function (w) {
-        return w.firstStudyAt > 0 && (now - w.firstStudyAt) <= sevenDays
-      }).sort(function (a, b) {
-        return b.firstStudyAt - a.firstStudyAt
-      })
-    } else if (tab === 'weak') {
-      // 【掌握不牢】stage 1-4，仍在早期复习周期
-      tabWords = allWords.filter(function (w) {
-        return w.stage >= 1 && w.stage <= 4
-      }).sort(function (a, b) {
-        return a.stage - b.stage || b.lastReviewedAt - a.lastReviewedAt
-      })
-    } else if (tab === 'random') {
-      // 【随机抽取】打乱全部已学单词
-      tabWords = allWords.slice()
-      this._shuffle(tabWords)
-    } else if (tab === 'custom') {
-      // 【自定义选择】全部已学单词，按字母排序供勾选
-      tabWords = allWords.slice().sort(function (a, b) {
-        return a.word.localeCompare(b.word)
-      })
+    // ★ a) 反复出错词：stage 1-2，全部自动勾选
+    var hardWords = allWords.filter(function (w) { return w.isHard })
+    for (var i = 0; i < hardWords.length; i++) {
+      if (!selectedMap[hardWords[i].word]) {
+        selectedMap[hardWords[i].word] = true
+        recommendedWords.push(hardWords[i])
+      }
     }
 
-    this._tabWords = tabWords
-
-    // 预览：前 15 个词
-    var previewWords = []
-    for (var i = 0; i < Math.min(15, tabWords.length); i++) {
-      previewWords.push(tabWords[i].word)
+    // ★ b) 抽象难记词：补足到 8 个
+    if (recommendedWords.length < 8) {
+      var abstractWords = allWords.filter(function (w) {
+        return w.isAbstract && !selectedMap[w.word]
+      }).sort(function (a, b) { return a.stage - b.stage })  // 优先低 stage
+      for (var i = 0; i < abstractWords.length && recommendedWords.length < 8; i++) {
+        selectedMap[abstractWords[i].word] = true
+        recommendedWords.push(abstractWords[i])
+      }
     }
 
-    var selectedCount = tab === 'custom'
-      ? this.data.customSelectedCount
-      : Math.min(tabWords.length, this.data.wordCount)
+    // ★ c) 长期未复习：补足到 12 个
+    if (recommendedWords.length < 12) {
+      var staleWords = allWords.filter(function (w) {
+        return w.isStale && !selectedMap[w.word]
+      }).sort(function (a, b) { return a.lastReviewedAt - b.lastReviewedAt })  // 最久没复习的优先
+      for (var i = 0; i < staleWords.length && recommendedWords.length < 12; i++) {
+        selectedMap[staleWords[i].word] = true
+        recommendedWords.push(staleWords[i])
+      }
+    }
+
+    // ★ d) 标记推荐词和筛选词列表
+    var recommendedSet = {}
+    for (var i = 0; i < recommendedWords.length; i++) {
+      recommendedSet[recommendedWords[i].word] = true
+    }
+    for (var i = 0; i < allWords.length; i++) {
+      allWords[i].isRecommended = !!recommendedSet[allWords[i].word]
+    }
+
+    var selectedCount = Object.keys(selectedMap).length
+    var hint = '已为你智能推荐 ' + selectedCount + ' 个最适合语境练习的单词'
 
     this.setData({
-      activeTab: tab,
+      selectedMap: selectedMap,
       selectedCount: selectedCount,
-      previewWords: previewWords,
-      customWords: tab === 'custom' ? tabWords : this.data.customWords
+      recommendedCount: selectedCount,
+      showRecommendHint: true,
+      recommendHintText: hint,
+      activeFilter: 'recommended',
+      searchKey: ''
+    })
+
+    this._applyFilter()
+    this._updateWarnings(selectedCount)
+  },
+
+  /**
+   * 根据筛选标签+搜索关键词，过滤展示列表
+   */
+  _applyFilter() {
+    var filter = this.data.activeFilter
+    var key = (this.data.searchKey || '').toLowerCase()
+    var allWords = this._allLearnedWords
+    var self = this
+
+    var filtered = allWords.filter(function (w) {
+      // 搜索过滤
+      if (key) {
+        var matchWord = w.word.toLowerCase().indexOf(key) >= 0
+        var matchMeaning = (w.meaning || '').toLowerCase().indexOf(key) >= 0
+        if (!matchWord && !matchMeaning) return false
+      }
+      // 标签过滤
+      if (filter === 'all') return true
+      if (filter === 'recommended') return w.isRecommended
+      if (filter === 'hard') return w.isHard
+      if (filter === 'fuzzy') return w.status === 'fuzzy'
+      if (filter === 'fresh') return w.status === 'unknown'
+      return true
+    })
+
+    // 排序：推荐词优先，然后按 stage 升序
+    filtered.sort(function (a, b) {
+      if (a.isRecommended && !b.isRecommended) return -1
+      if (!a.isRecommended && b.isRecommended) return 1
+      return a.stage - b.stage
+    })
+
+    this.setData({ displayWords: filtered })
+  },
+
+  // ===== 筛选标签切换 =====
+
+  onFilterChange(e) {
+    this.setData({ activeFilter: e.currentTarget.dataset.filter })
+    this._applyFilter()
+  },
+
+  onSearchInput(e) {
+    this.setData({ searchKey: e.detail.value })
+    this._applyFilter()
+  },
+
+  // ===== 单词勾选 =====
+
+  onWordToggle(e) {
+    // 免费用户不可手动调整
+    if (!this.data.isPro) {
+      this.setData({ showPaywall: true })
+      return
+    }
+    var word = e.currentTarget.dataset.word
+    var map = Object.assign({}, this.data.selectedMap)
+    if (map[word]) {
+      delete map[word]
+    } else {
+      map[word] = true
+    }
+    var count = Object.keys(map).filter(function (k) { return map[k] }).length
+    this.setData({ selectedMap: map, selectedCount: count })
+    this._updateWarnings(count)
+  },
+
+  onSelectAllFiltered() {
+    if (!this.data.isPro) {
+      this.setData({ showPaywall: true })
+      return
+    }
+    var map = Object.assign({}, this.data.selectedMap)
+    var words = this.data.displayWords
+    for (var i = 0; i < words.length; i++) {
+      map[words[i].word] = true
+    }
+    var count = Object.keys(map).filter(function (k) { return map[k] }).length
+    this.setData({ selectedMap: map, selectedCount: count })
+    this._updateWarnings(count)
+  },
+
+  onInvertSelection() {
+    if (!this.data.isPro) {
+      this.setData({ showPaywall: true })
+      return
+    }
+    var map = {}
+    var allWords = this._allLearnedWords
+    var currentMap = this.data.selectedMap
+    for (var i = 0; i < allWords.length; i++) {
+      var w = allWords[i].word
+      if (!currentMap[w]) map[w] = true
+    }
+    var count = Object.keys(map).length
+    this.setData({ selectedMap: map, selectedCount: count })
+    this._updateWarnings(count)
+  },
+
+  onClearSelection() {
+    if (!this.data.isPro) {
+      this.setData({ showPaywall: true })
+      return
+    }
+    this.setData({ selectedMap: {}, selectedCount: 0, showWarn15: false, showWarn20: false })
+  },
+
+  /**
+   * 数量提醒：15-20 黄色，>20 红色
+   */
+  _updateWarnings(count) {
+    this.setData({
+      showWarn15: count > 15 && count <= 20,
+      showWarn20: count > 20
     })
   },
 
@@ -231,28 +413,6 @@ Page({
       var j = Math.floor(Math.random() * (i + 1))
       var t = arr[i]; arr[i] = arr[j]; arr[j] = t
     }
-  },
-
-  // ===== Tab 切换 =====
-
-  onTabChange(e) {
-    var tab = e.currentTarget.dataset.tab
-    // ====== 【免费用户限制】仅"最近学习"可用 ======
-    if (!this.data.isPro && tab !== 'recent') {
-      this.setData({ showPaywall: true })
-      return
-    }
-    this._loadTabWords(tab)
-  },
-
-  // ===== 滑块 =====
-
-  onSliderChange(e) {
-    var val = e.detail.value
-    var selectedCount = this.data.activeTab === 'custom'
-      ? this.data.customSelectedCount
-      : Math.min(this._tabWords.length, val)
-    this.setData({ wordCount: val, selectedCount: selectedCount })
   },
 
   // ===== 风格选择 =====
@@ -265,29 +425,21 @@ Page({
 
   /**
    * 获取最终用于生成的单词列表
-   * 从 _tabWords 取前 count 个（自定义 Tab 用勾选结果）
+   * 从 selectedMap 中取出已勾选的词
    */
   _getSelectedWords() {
-    var tab = this.data.activeTab
-    var count = this.data.wordCount
-
-    if (tab === 'custom') {
-      var map = this.data.customSelectedMap
-      var selected = []
-      for (var i = 0; i < this._tabWords.length; i++) {
-        if (map[this._tabWords[i].word]) {
-          selected.push({
-            word: this._tabWords[i].word,
-            meaning: this._tabWords[i].meaning
-          })
-        }
+    var map = this.data.selectedMap
+    var allWords = this._allLearnedWords
+    var selected = []
+    for (var i = 0; i < allWords.length; i++) {
+      if (map[allWords[i].word]) {
+        selected.push({
+          word: allWords[i].word,
+          meaning: allWords[i].meaning
+        })
       }
-      return selected
     }
-
-    return this._tabWords.slice(0, count).map(function (w) {
-      return { word: w.word, meaning: w.meaning }
-    })
+    return selected
   },
 
   async onGenerate() {
@@ -323,7 +475,7 @@ Page({
     try {
       var opts = {
         genreKey: this.data.selectedGenre === 'random' ? undefined : this.data.selectedGenre,
-        count: this.data.wordCount
+        count: this.data.selectedCount
       }
       var res = await aiArticleService.generateArticle(words, opts, function (poll, max) {
         var elapsed = poll * 2
@@ -427,6 +579,96 @@ Page({
 
   noop() {},
 
+  // ===== ★ 单词点击查词（事件委托）=====
+
+  /**
+   * 点击短文中的单词 → 查释义弹窗
+   * 通过事件委托在父容器上监听，e.target.dataset.word 携带单词
+   */
+  onArticleWordTap(e) {
+    // 获取被点击的元素
+    var target = e.target
+    var word = target.dataset.word
+
+    // 点击的是翻译箭头 → 不处理（由 onSentenceTap 处理）
+    if (target.dataset.arrow) return
+
+    // 没点到高亮单词 → 关闭弹窗
+    if (!word) {
+      if (this.data.wordPopup.show) {
+        this.onCloseWordPopup()
+      }
+      return
+    }
+
+    // 清理单词：去标点、转小写
+    var cleanWord = word.replace(/[^a-zA-Z'-]/g, '').toLowerCase()
+    if (!cleanWord) return
+
+    // 从内存映射表查释义
+    var meaning = this._meaningMap ? (this._meaningMap[cleanWord] || this._meaningMap[word] || '') : ''
+    if (!meaning) {
+      // 不在映射表中，不弹窗
+      return
+    }
+
+    // ★ 计算弹窗位置
+    var tapX = 0, tapY = 0
+    if (e.detail && typeof e.detail.x === 'number') {
+      tapX = e.detail.x
+      tapY = e.detail.y
+    } else if (e.changedTouches && e.changedTouches[0]) {
+      tapX = e.changedTouches[0].clientX
+      tapY = e.changedTouches[0].clientY
+    } else if (e.touches && e.touches[0]) {
+      tapX = e.touches[0].clientX
+      tapY = e.touches[0].clientY
+    }
+
+    // 获取屏幕尺寸
+    var sysInfo = wx.getSystemInfoSync()
+    var screenWidth = sysInfo.windowWidth
+    var screenHeight = sysInfo.windowHeight
+
+    // 弹窗预估尺寸（px）
+    var POPUP_W = screenWidth * 0.7
+    var POPUP_H = 100
+
+    // 水平居中于点击位置，不超出屏幕
+    var left = tapX - POPUP_W / 2
+    if (left < 10) left = 10
+    if (left + POPUP_W > screenWidth - 10) left = screenWidth - POPUP_W - 10
+
+    // 垂直：优先在下方，空间不够放上方
+    var top = tapY + 20
+    if (top + POPUP_H > screenHeight - 10) {
+      top = tapY - POPUP_H - 20
+    }
+    if (top < 10) top = 10
+
+    this.setData({
+      wordPopup: {
+        show: true,
+        word: cleanWord,
+        meaning: meaning,
+        top: top,
+        left: left
+      }
+    })
+  },
+
+  /** 关闭单词弹窗 */
+  onCloseWordPopup() {
+    this.setData({ 'wordPopup.show': false })
+  },
+
+  /** 页面滚动时关闭弹窗 */
+  onPageScroll() {
+    if (this.data.wordPopup.show) {
+      this.setData({ 'wordPopup.show': false })
+    }
+  },
+
   onToggleStats() {
     this.setData({ showStats: !this.data.showStats })
   },
@@ -465,57 +707,6 @@ Page({
     }
   },
 
-  // ===== 自定义选择 =====
-
-  onCustomSearch(e) {
-    var key = (e.detail.value || '').toLowerCase()
-    var allWords = this._allLearnedWords
-    var filtered = allWords.filter(function (w) {
-      return w.word.toLowerCase().indexOf(key) >= 0 ||
-        (w.meaning || '').toLowerCase().indexOf(key) >= 0
-    }).sort(function (a, b) {
-      return a.word.localeCompare(b.word)
-    })
-    this.setData({ customSearchKey: e.detail.value, customWords: filtered })
-  },
-
-  onCustomToggle(e) {
-    var word = e.currentTarget.dataset.word
-    var map = Object.assign({}, this.data.customSelectedMap)
-    if (map[word]) {
-      delete map[word]
-    } else {
-      map[word] = true
-    }
-    var count = Object.keys(map).filter(function (k) { return map[k] }).length
-    this.setData({
-      customSelectedMap: map,
-      customSelectedCount: count,
-      selectedCount: count
-    })
-  },
-
-  onCustomSelectAll() {
-    var map = {}
-    var words = this.data.customWords
-    for (var i = 0; i < words.length; i++) {
-      map[words[i].word] = true
-    }
-    this.setData({
-      customSelectedMap: map,
-      customSelectedCount: words.length,
-      selectedCount: words.length
-    })
-  },
-
-  onCustomClearAll() {
-    this.setData({
-      customSelectedMap: {},
-      customSelectedCount: 0,
-      selectedCount: 0
-    })
-  },
-
   // ===== 操作按钮 =====
 
   /** 重新生成（相同单词和风格） */
@@ -523,10 +714,9 @@ Page({
     this.onGenerate()
   },
 
-  /** 换一批单词（切随机 Tab 并重新生成） */
+  /** 换一批单词（重新执行智能推荐） */
   onChangeWords() {
-    this._loadTabWords('random')
-    this.setData({ activeTab: 'random' })
+    this._smartRecommend()
     this.onGenerate()
   },
 

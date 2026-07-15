@@ -1,4 +1,4 @@
-<view class="page" style="padding-bottom: {{tabBarPad}}px;">
+<view class="page" style="padding-bottom: {{tabBarPad + 120}}px;">
 
   <!-- ===== 1. 状态区 ===== -->
   <view class="status-section">
@@ -29,67 +29,76 @@
 
   <block wx:if="{{totalLearned > 0}}">
 
-    <!-- ===== 2. 单词选择 Tab ===== -->
+    <!-- ===== 2. 智能选词 ===== -->
     <view class="section">
       <view class="section-title">选择单词</view>
-      <view class="tab-row">
-        <view class="tab-btn {{activeTab === 'recent' ? 'active' : ''}}" bindtap="onTabChange" data-tab="recent">
-          <text>最近学习</text>
-        </view>
-        <view class="tab-btn {{activeTab === 'weak' ? 'active' : ''}} {{!isPro ? 'locked' : ''}}" bindtap="onTabChange" data-tab="weak">
-          <text>掌握不牢{{!isPro ? ' 🔒' : ''}}</text>
-        </view>
-        <view class="tab-btn {{activeTab === 'random' ? 'active' : ''}} {{!isPro ? 'locked' : ''}}" bindtap="onTabChange" data-tab="random">
-          <text>随机抽取{{!isPro ? ' 🔒' : ''}}</text>
-        </view>
-        <view class="tab-btn {{activeTab === 'custom' ? 'active' : ''}} {{!isPro ? 'locked' : ''}}" bindtap="onTabChange" data-tab="custom">
-          <text>自定义{{!isPro ? ' 🔒' : ''}}</text>
-        </view>
-      </view>
-      <view class="tab-info">
-        <text class="tab-info-num">{{selectedCount}}</text>
-        <text class="tab-info-text">个单词已选中</text>
+
+      <!-- 智能推荐提示 -->
+      <view class="recommend-hint" wx:if="{{showRecommendHint}}">
+        <text class="recommend-hint-icon">✨</text>
+        <text class="recommend-hint-text">{{recommendHintText}}</text>
       </view>
 
-      <!-- 词预览（非自定义 Tab） -->
-      <view class="word-preview" wx:if="{{activeTab !== 'custom' && previewWords.length > 0}}">
-        <text class="preview-chip" wx:for="{{previewWords}}" wx:key="*this">{{item}}</text>
-        <text class="preview-more" wx:if="{{selectedCount > 15}}">+{{selectedCount - 15}}</text>
-      </view>
-    </view>
+      <!-- 筛选标签栏 -->
+      <scroll-view class="filter-bar" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="filter-tag {{activeFilter === 'recommended' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="recommended">已推荐</view>
+        <view class="filter-tag {{activeFilter === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="all">全部</view>
+        <view class="filter-tag {{activeFilter === 'hard' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="hard">难记词</view>
+        <view class="filter-tag {{activeFilter === 'fuzzy' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="fuzzy">模糊词</view>
+        <view class="filter-tag {{activeFilter === 'fresh' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="fresh">生词</view>
+      </scroll-view>
 
-    <!-- 自定义选择列表 -->
-    <view class="section" wx:if="{{activeTab === 'custom'}}">
-      <input class="search-input" placeholder="搜索单词或释义..." bindinput="onCustomSearch" value="{{customSearchKey}}" />
-      <scroll-view class="custom-list" scroll-y enhanced show-scrollbar="{{false}}">
-        <view class="custom-item" wx:for="{{customWords}}" wx:key="word" data-word="{{item.word}}" bindtap="onCustomToggle">
-          <view class="custom-check {{customSelectedMap[item.word] ? 'checked' : ''}}">
-            <text wx:if="{{customSelectedMap[item.word]}}">✓</text>
+      <!-- 搜索框 -->
+      <input class="search-input" placeholder="搜索单词或释义..." bindinput="onSearchInput" value="{{searchKey}}" />
+
+      <!-- 单词列表 -->
+      <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="word-item {{selectedMap[item.word] ? 'selected' : ''}}" wx:for="{{displayWords}}" wx:key="word" data-word="{{item.word}}" bindtap="onWordToggle">
+          <!-- 勾选框 -->
+          <view class="word-check {{selectedMap[item.word] ? 'checked' : ''}}">
+            <text wx:if="{{selectedMap[item.word]}}">✓</text>
           </view>
-          <view class="custom-word-info">
-            <text class="custom-word">{{item.word}}</text>
-            <text class="custom-meaning ellipsis">{{item.meaning}}</text>
+          <!-- 推荐标识 -->
+          <text class="word-star" wx:if="{{item.isRecommended}}">⭐</text>
+          <!-- 单词信息 -->
+          <view class="word-info">
+            <view class="word-top">
+              <text class="word-text">{{item.word}}</text>
+              <text class="word-phonetic" wx:if="{{item.phonetic}}">{{item.phonetic}}</text>
+            </view>
+            <text class="word-meaning ellipsis">{{item.meaning}}</text>
           </view>
-          <text class="custom-stage">第{{item.stage}}遍</text>
+          <!-- 学习状态标签 -->
+          <text class="word-status status-{{item.status}}">{{item.status === 'known' ? '🟢' : (item.status === 'fuzzy' ? '🟡' : '🔴')}}</text>
+        </view>
+        <view class="word-empty" wx:if="{{displayWords.length === 0}}">
+          <text>没有符合条件的单词</text>
         </view>
       </scroll-view>
-      <view class="custom-actions">
-        <text class="custom-count">已选 {{customSelectedCount}} 个</text>
-        <view class="custom-action-btn" bindtap="onCustomSelectAll">全选</view>
-        <view class="custom-action-btn" bindtap="onCustomClearAll">清空</view>
+
+      <!-- 全选/反选/清空 -->
+      <view class="select-actions">
+        <text class="select-count">已选 {{selectedCount}} 个</text>
+        <view class="select-btn" bindtap="onSelectAllFiltered">全选</view>
+        <view class="select-btn" bindtap="onInvertSelection">反选</view>
+        <view class="select-btn select-btn-warn" bindtap="onClearSelection">清空</view>
       </view>
     </view>
 
-    <!-- ===== 3. 数量滑块 ===== -->
-    <view class="section">
-      <view class="section-title">
-        单词数量
-        <text class="count-badge">{{wordCount}}</text>
-      </view>
-      <slider class="word-slider" min="{{minCount}}" max="{{maxCount}}" value="{{wordCount}}" block-size="24" activeColor="#6366F1" backgroundColor="#E2E8F0" bindchange="onSliderChange" disabled="{{!isPro}}" />
-      <view class="slider-hint">
-        <text wx:if="{{!isPro}}">🔒 免费用户固定 20 个，开通会员可调至 100 个</text>
-        <text wx:else>滑动选择 {{minCount}}-{{maxCount}} 个单词</text>
+    <!-- ===== 数量提醒 ===== -->
+    <view class="warn-bar warn-yellow" wx:if="{{showWarn15}}">
+      ⚠️ 选太多单词可能会让文章不够自然，建议控制在 15 个以内
+    </view>
+    <view class="warn-bar warn-red" wx:if="{{showWarn20}}">
+      ⚠️ 单词太多，文章质量可能受影响。建议分批生成
+    </view>
+
+    <!-- ===== 3. 底部固定栏 ===== -->
+    <view class="bottom-bar" style="bottom: {{tabBarPad}}px;">
+      <text class="bottom-count">已选 {{selectedCount}} 个单词</text>
+      <view class="bottom-generate-btn {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
+        <text wx:if="{{!generating}}">✨ 生成短文</text>
+        <text wx:else>创作中...</text>
       </view>
     </view>
 
@@ -108,24 +117,7 @@
       </scroll-view>
     </view>
 
-    <!-- ===== 5. 生成按钮 ===== -->
-    <view class="section">
-      <!-- ★ 每日盲盒提示 -->
-      <view class="blind-box-hint" wx:if="{{selectedGenre === 'random' && todayGenre}}">
-        🎲 今日盲盒：{{todayGenre.emoji}} {{todayGenre.label}}
-      </view>
-      <view class="generate-btn {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
-        <text wx:if="{{!generating}}">✨ 生成我的专属短文</text>
-        <view wx:else class="generating-wrap">
-          <view class="loading-dot"></view>
-          <view class="loading-dot"></view>
-          <view class="loading-dot"></view>
-          <text class="generating-text">AI 创作中</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- ===== 6. 文章展示 ===== -->
+    <!-- ===== 5. 文章展示 ===== -->
     <view class="article-section animate-fadeIn" wx:if="{{showArticle && article}}" id="article-section">
       <view class="article-genre-tag" wx:if="{{articleGenre}}">
         <text>{{articleGenre.label}}</text>
@@ -134,16 +126,17 @@
 
       <!-- 逐句翻译模式（新数据有 sentences） -->
       <view class="article-content" wx:if="{{article.hasSentences}}">
-        <view class="sentence-hint">生词已标注释义 · 点击 ▼ 查看翻译</view>
+        <view class="sentence-hint">生词已标注释义 · 点击 ▼ 查看翻译 · 点击高亮单词查看释义</view>
         <view class="sentence-toolbar">
           <text class="read-progress" wx:if="{{totalSentences > 0}}">已读 {{readCount}}/{{totalSentences}} 句</text>
           <text class="sentence-toggle-all" bindtap="onToggleAllTranslations">{{expandAll ? '收起全部翻译' : '展开全部翻译'}}</text>
         </view>
         <view class="sentence-block" wx:for="{{article.sentences}}" wx:key="index">
-          <view class="sentence-en">
+          <view class="sentence-en" catch:tap="onArticleWordTap">
             <text wx:for="{{item.tokens}}" wx:for-item="tok" wx:key="idx"
-              class="{{tok.highlight ? 'hl-word' : (tok.annotation ? 'hl-annotation' : 'hl-text')}}">{{tok.text}}</text>
-            <text class="sentence-arrow" data-index="{{index}}" bindtap="onSentenceTap">{{expandedIndex === index || expandAll ? '▲' : '▼'}}</text>
+              class="{{tok.highlight ? 'hl-word' : (tok.annotation ? 'hl-annotation' : 'hl-text')}}"
+              data-word="{{tok.highlight ? tok.text : ''}}">{{tok.text}}</text>
+            <text class="sentence-arrow" data-arrow="1" catch:tap="onSentenceTap">{{expandedIndex === index || expandAll ? '▲' : '▼'}}</text>
           </view>
           <view class="sentence-zh" wx:if="{{expandedIndex === index || expandAll}}">{{item.zh}}</view>
         </view>
@@ -151,9 +144,10 @@
 
       <!-- 段落模式（旧数据兼容，无 sentences 字段） -->
       <view class="article-content" wx:else>
-        <view class="article-para" wx:for="{{article.paragraphs}}" wx:for-item="para" wx:key="index">
+        <view class="article-para" wx:for="{{article.paragraphs}}" wx:for-item="para" wx:key="index" catch:tap="onArticleWordTap">
           <text wx:for="{{para}}" wx:for-item="seg" wx:for-index="idx" wx:key="idx"
-            class="{{seg.highlight ? 'hl-word' : (seg.annotation ? 'hl-annotation' : 'hl-text')}}">{{seg.text}}</text>
+            class="{{seg.highlight ? 'hl-word' : (seg.annotation ? 'hl-annotation' : 'hl-text')}}"
+            data-word="{{seg.highlight ? seg.text : ''}}">{{seg.text}}</text>
         </view>
       </view>
 
@@ -255,5 +249,13 @@
 
   <!-- ===== 付费弹窗 ===== -->
   <paywall show="{{showPaywall}}" bind:paid="onPaywallPaid" bind:close="onPaywallClose" bind:share="onPaywallShare" />
+
+  <!-- ===== ★ 单词释义浮动弹窗 ===== -->
+  <view class="word-popup-mask" wx:if="{{wordPopup.show}}" bindtap="onCloseWordPopup">
+    <view class="word-popup" style="top: {{wordPopup.top}}px; left: {{wordPopup.left}}px;" catch:tap="noop">
+      <view class="word-popup-word">{{wordPopup.word}}</view>
+      <view class="word-popup-meaning">{{wordPopup.meaning}}</view>
+    </view>
+  </view>
 
 </view>

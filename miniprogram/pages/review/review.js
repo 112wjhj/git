@@ -3,6 +3,12 @@ const ttsService = require('../../services/ttsService')
 const wordBanks = require('../../services/wordBanks')
 const exampleLookup = require('../../utils/exampleLookup')
 const { editDist, lcsLen, jaccard, guessSyllables } = require('../../utils/stringDistance')
+const aiArticleService = require('../../services/aiArticleService')
+const membershipService = require('../../services/membershipService')
+
+// ★ 造句功能：标记词阈值
+const SENTENCE_THRESHOLD = 15
+const SENTENCE_THRESHOLD_2 = 20
 
 // 复习类型 → 对应 stage（即已完成第几遍，当前要复习下一遍）
 const TYPE_STAGE = { '30min': 2, '12h': 3, '36h': 4, '84h': 5, '168h': 6 }
@@ -38,7 +44,13 @@ Page({
     waitingTotalMs: 0,
     confusables: [],
     posterData: null,
-    aiEntryWords: []  // ★ AI 语境短文入口：本次复习的单词列表
+    aiEntryWords: [],  // ★ AI 语境短文入口：本次复习的单词列表
+    // ★ AI 造句功能
+    aiSentenceWords: [],
+    showSentenceConfirm: false,
+    articleStatus: '',
+    articleBannerText: '',
+    articleBannerHidden: false,
   },
 
   _nextReviewAt: 0,
@@ -70,6 +82,7 @@ Page({
 
     this.loadWords(type, part)
     this._initConfusableIndex()
+    this._checkPendingGenerate()
   },
 
   onShow() {
@@ -435,6 +448,86 @@ Page({
     // 同步内存数组
     const i = this.data.wordIndex
     if (this.data.words[i]) this.data.words[i].marked = wp.marked
+  },
+
+  // ===== ★ AI 造句功能 =====
+
+  onMarkForSentence() {
+    const w = this.data.currentWord
+    if (!w) return
+    const words = this.data.aiSentenceWords.slice()
+    for (let i = 0; i < words.length; i++) {
+      if (words[i].word === w.word) {
+        wx.showToast({ title: '已添加过这个词', icon: 'none' })
+        return
+      }
+    }
+    words.push({ word: w.word, meaning: w.meaning || '' })
+    this.setData({ aiSentenceWords: words })
+    if (words.length === SENTENCE_THRESHOLD || words.length === SENTENCE_THRESHOLD_2) {
+      this.setData({ showSentenceConfirm: true })
+    } else {
+      wx.showToast({ title: '已添加(' + words.length + ')', icon: 'none' })
+    }
+  },
+
+  onConfirmGenerate() {
+    this.setData({ showSentenceConfirm: false })
+    this._startBackgroundGenerate()
+  },
+
+  _startBackgroundGenerate() {
+    var self = this
+    var words = this.data.aiSentenceWords.slice()
+    try { wx.setStorageSync('qb_ai_pending_words', words) } catch (e) {}
+    self.setData({
+      articleStatus: 'generating',
+      articleBannerText: '✨ 短文正在后台生成中...',
+      articleBannerHidden: false
+    })
+    var check = membershipService.canGenerateToday()
+    if (!check.ok) {
+      self.setData({ articleStatus: 'failed', articleBannerText: '⚠️ 今日额度已用完，开通会员可无限生成' })
+      return
+    }
+    if (check.reason !== 'pro' && check.reason !== 'dev') {
+      membershipService.consumeQuota().then(function () { self._doGenerate(words) }).catch(function () { self._doGenerate(words) })
+    } else {
+      self._doGenerate(words)
+    }
+  },
+
+  _doGenerate(words) {
+    var self = this
+    aiArticleService.generateArticle(words).then(function (res) {
+      if (res.ok) {
+        try { wx.removeStorageSync('qb_ai_pending_words'); wx.setStorageSync('qb_ai_article_new', true) } catch (e) {}
+        self.setData({ articleStatus: 'done', articleBannerText: '✅ 短文已生成，点击查看', aiSentenceWords: [] })
+        setTimeout(function () { if (self.data.articleStatus === 'done') self.setData({ articleBannerHidden: true }) }, 5000)
+      } else {
+        self.setData({ articleStatus: 'failed', articleBannerText: '⚠️ 短文生成失败，点击重试' })
+      }
+    }).catch(function () {
+      self.setData({ articleStatus: 'failed', articleBannerText: '⚠️ 短文生成失败，点击重试' })
+    })
+  },
+
+  onArticleBannerTap() {
+    if (this.data.articleStatus === 'done') {
+      wx.switchTab({ url: '/pages/ai-reader/ai-reader' })
+    } else if (this.data.articleStatus === 'failed') {
+      this._startBackgroundGenerate()
+    }
+  },
+
+  _checkPendingGenerate() {
+    try {
+      var pending = wx.getStorageSync('qb_ai_pending_words')
+      if (pending && pending.length > 0) {
+        this.setData({ aiSentenceWords: pending })
+        this._startBackgroundGenerate()
+      }
+    } catch (e) {}
   },
 
   onRemember() {

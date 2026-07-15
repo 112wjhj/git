@@ -18,6 +18,9 @@
       <!-- 图标 -->
       <text class="tab-icon">{{item.icon}}</text>
 
+      <!-- 红点角标 -->
+      <view class="tab-dot" wx:if="{{item.dot}}"></view>
+
       <!-- 文字 -->
       <text class="tab-text">{{item.text}}</text>
 

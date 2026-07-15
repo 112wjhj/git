@@ -54,6 +54,14 @@ Component({
       const tabRoutes = ['pages/index/index', 'pages/banks/banks', 'pages/profile/profile', 'pages/ai-reader/ai-reader']
       const isTab = tabRoutes.some(r => route === r)
       this.setData({ visible: isTab })
+
+      // ★ 检查 AI 短文新消息红点
+      try {
+        var hasNew = wx.getStorageSync('qb_ai_article_new')
+        var list = this.data.list.slice()
+        list[3].dot = !!hasNew
+        this.setData({ list: list })
+      } catch (e) {}
     },
 
     /**

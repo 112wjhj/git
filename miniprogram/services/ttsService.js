@@ -123,7 +123,7 @@ function _playFromURL(word, url, seq) {
         }
       }
       audioCtx.onError(err => {
-        console.warn('[TTS] URL播放失败:', word, err.errCode || err.errMsg)
+        console.warn('[TTS] URL播放失败:', word, (err && (err.errCode || err.errMsg)) || 'unknown')
         finish(false)
       })
       // ★ 用 onCanplay 作为真正的成功信号（音频缓冲区就绪 = 解码成功）
@@ -173,7 +173,7 @@ function _playFromFileID(word, fileID, seq) {
           }
         }
         audioCtx.onError(err => {
-          console.warn('[TTS] 缓存URL播放失败:', word, err.errCode || err.errMsg)
+          console.warn('[TTS] 缓存URL播放失败:', word, (err && (err.errCode || err.errMsg)) || 'unknown')
           finish(false)
         })
         audioCtx.src = cached
@@ -224,7 +224,7 @@ function _playFromFileID(word, fileID, seq) {
           }
 
           audioCtx.onError(err => {
-            console.warn('[TTS] 云端播放失败:', word, err.errCode || err.errMsg)
+            console.warn('[TTS] 云端播放失败:', word, (err && (err.errCode || err.errMsg)) || 'unknown')
             finish(false)
           })
 
@@ -303,7 +303,9 @@ async function playWord(word, options = {}) {
 
   // ====== L1：localStorage 缓存 → 直接播放 tempURL ======
   const storedData = _getStorage(word)
-  if (storedData && storedData.tempURL) {
+  // ★ 检查 tempURL 是否过期（云存储签名有效期 2 小时，保守取 50 分钟）
+  const TEMP_URL_MAX_AGE = 50 * 60 * 1000
+  if (storedData && storedData.tempURL && storedData.t && (Date.now() - storedData.t < TEMP_URL_MAX_AGE)) {
     const ok = await _playFromURL(word, storedData.tempURL, seq)
     if (ok) return
     // ★ tempURL 过期：清除缓存标记，保留 fileID 供 L1.5 用
@@ -315,6 +317,9 @@ async function playWord(word, options = {}) {
         _removeLocalStorageEntry(word)
       }
     } catch (e) {}
+  } else if (storedData && storedData.tempURL && (!storedData.t || Date.now() - storedData.t >= TEMP_URL_MAX_AGE)) {
+    // ★ tempURL 已过期，主动清除，避免下次再用过期 URL
+    _markTempURLStale(word)
   }
 
   // ====== L1.5：localStorage/DB fileID → _playFromFileID ======
@@ -367,7 +372,7 @@ async function playWord(word, options = {}) {
 
     let retries = 0
     audioCtx.onError(async err => {
-      console.warn('[TTS] 播放失败:', word, err.errCode || err.errMsg)
+      console.warn('[TTS] 播放失败:', word, (err && (err.errCode || err.errMsg)) || 'unknown')
       retries++
       // 第1次降级：客户端重新取临时链接
       if (retries === 1 && fileID) {

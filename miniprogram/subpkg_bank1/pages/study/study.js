@@ -3,6 +3,12 @@ const ttsService = require('../../../services/ttsService')
 const wordBanks = require('../../../services/wordBanks')
 const sylMap = require('../../services/syllables')
 const exampleLookup = require('../../../utils/exampleLookup')
+const aiArticleService = require('../../../services/aiArticleService')
+const membershipService = require('../../../services/membershipService')
+
+// ★ 造句功能：标记词阈值
+const SENTENCE_THRESHOLD = 15
+const SENTENCE_THRESHOLD_2 = 20
 
 /**
  * 流式学习：5分钟背 + 2分钟微复习循环，单词不重复
@@ -108,6 +114,12 @@ Page({
     exampleLoading: true,
     azIndex: [],
     activeLetter: '',
+    // ★ AI 造句功能
+    aiSentenceWords: [],
+    showSentenceConfirm: false,
+    articleStatus: '',         // '' / 'generating' / 'done' / 'failed'
+    articleBannerText: '',
+    articleBannerHidden: false,
   },
 
   _allWords: [],
@@ -142,6 +154,8 @@ Page({
     this.loadWords(part)
     console.log('[study debug] _examples 状态:', !!this._examples)
     this._initConfusableIndex()
+    // ★ 检查未完成的生成任务
+    this._checkPendingGenerate()
   },
 
   onHide() { this.saveProgress(); this._commitStudiedWords() },
@@ -734,6 +748,129 @@ Page({
     // 同步内存数组
     const i = this._localIdx
     if (this._displayWords[i]) this._displayWords[i].marked = wp.marked
+  },
+
+  // ===== ★ AI 造句功能 =====
+
+  /** 标记当前单词用于造句 */
+  onMarkForSentence() {
+    const w = this.data.currentWord
+    if (!w || !w.id) return
+    const words = this.data.aiSentenceWords.slice()
+    // 去重
+    for (let i = 0; i < words.length; i++) {
+      if (words[i].word === w.word) {
+        wx.showToast({ title: '已添加过这个词', icon: 'none' })
+        return
+      }
+    }
+    words.push({ word: w.word, meaning: w.meaning || '' })
+    this.setData({ aiSentenceWords: words })
+
+    // 阈值检测：15 或 20 时弹确认
+    if (words.length === SENTENCE_THRESHOLD || words.length === SENTENCE_THRESHOLD_2) {
+      this.setData({ showSentenceConfirm: true })
+    } else {
+      wx.showToast({ title: '已添加(' + words.length + ')', icon: 'none' })
+    }
+  },
+
+  /** 确认弹窗 - 立即生成（后台静默，不中断学习） */
+  onConfirmGenerate() {
+    this.setData({ showSentenceConfirm: false })
+    this._startBackgroundGenerate()
+  },
+
+  /** ★ 后台静默生成 */
+  _startBackgroundGenerate() {
+    var self = this
+    var words = this.data.aiSentenceWords.slice()
+
+    // 存入 localStorage，防止页面退出丢失
+    try { wx.setStorageSync('qb_ai_pending_words', words) } catch (e) {}
+
+    // 显示提示条
+    self.setData({
+      articleStatus: 'generating',
+      articleBannerText: '✨ 短文正在后台生成中...',
+      articleBannerHidden: false
+    })
+
+    // 会员检查
+    var check = membershipService.canGenerateToday()
+    if (!check.ok) {
+      self.setData({
+        articleStatus: 'failed',
+        articleBannerText: '⚠️ 今日额度已用完，开通会员可无限生成'
+      })
+      return
+    }
+
+    // 消耗额度后生成
+    if (check.reason !== 'pro' && check.reason !== 'dev') {
+      membershipService.consumeQuota().then(function () {
+        self._doGenerate(words)
+      }).catch(function () {
+        self._doGenerate(words)
+      })
+    } else {
+      self._doGenerate(words)
+    }
+  },
+
+  /** 执行生成（Promise 模式，不阻塞 UI） */
+  _doGenerate(words) {
+    var self = this
+    aiArticleService.generateArticle(words).then(function (res) {
+      if (res.ok) {
+        // 生成成功 - cacheArticle 已在 generateArticle 内部调用
+        try {
+          wx.removeStorageSync('qb_ai_pending_words')
+          wx.setStorageSync('qb_ai_article_new', true)
+        } catch (e) {}
+        self.setData({
+          articleStatus: 'done',
+          articleBannerText: '✅ 短文已生成，点击查看',
+          aiSentenceWords: []
+        })
+        // 5 秒后自动收起提示条
+        setTimeout(function () {
+          if (self.data.articleStatus === 'done') {
+            self.setData({ articleBannerHidden: true })
+          }
+        }, 5000)
+      } else {
+        self.setData({
+          articleStatus: 'failed',
+          articleBannerText: '⚠️ 短文生成失败，点击重试'
+        })
+      }
+    }).catch(function () {
+      self.setData({
+        articleStatus: 'failed',
+        articleBannerText: '⚠️ 短文生成失败，点击重试'
+      })
+    })
+  },
+
+  /** 提示条点击 */
+  onArticleBannerTap() {
+    if (this.data.articleStatus === 'done') {
+      wx.switchTab({ url: '/pages/ai-reader/ai-reader' })
+    } else if (this.data.articleStatus === 'failed') {
+      this._startBackgroundGenerate()
+    }
+  },
+
+  /** 页面加载时检查未完成的生成任务 */
+  _checkPendingGenerate() {
+    try {
+      var pending = wx.getStorageSync('qb_ai_pending_words')
+      if (pending && pending.length > 0) {
+        this.setData({ aiSentenceWords: pending })
+        this._startBackgroundGenerate()
+      }
+    } catch (e) {}
   },
 
   /** 回退到上一个单词 */
