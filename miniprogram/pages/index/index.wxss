@@ -824,3 +824,17 @@
   line-height: 1.7;
   flex: 1;
 }
+
+/* ===== 场景3：暖心召回提示 ===== */
+.comeback-banner {
+  display: flex;
+  align-items: center;
+  margin: 0 28rpx 16rpx;
+  padding: 20rpx 24rpx;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border-radius: 16rpx;
+  border: 1rpx solid #FCD34D;
+}
+.comeback-icon { font-size: 36rpx; margin-right: 16rpx; flex-shrink: 0; }
+.comeback-text { flex: 1; font-size: 26rpx; color: #92400E; line-height: 1.6; }
+.comeback-close { font-size: 32rpx; color: #B45309; padding: 0 8rpx; }

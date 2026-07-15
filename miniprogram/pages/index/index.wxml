@@ -9,6 +9,13 @@
     <text class="h-sub">基于艾宾浩斯遗忘曲线 · 七遍永久记忆</text>
   </view>
 
+  <!-- 场景3：暖心召回提示 -->
+  <view class="comeback-banner" wx:if="{{comebackTip}}">
+    <text class="comeback-icon">🌱</text>
+    <text class="comeback-text">{{comebackTip}}</text>
+    <text class="comeback-close" catchtap="onDismissComeback">✕</text>
+  </view>
+
   <!-- 使用说明 + 使用教程入口 -->
   <view class="manual-row">
     <view class="manual-entry" bindtap="onShowManual">

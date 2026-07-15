@@ -54,7 +54,7 @@
         <view class="word-meaning">{{currentWord.meaning}}</view>
         <!-- 例句 -->
         <view class="word-example" wx:if="{{exampleEn}}">
-          <view class="example-label">💬 例句</view>
+          <view class="example-label">💬 例句 <text class="example-sound {{exampleAudioLoading ? 'loading' : ''}} {{exampleAudioPlaying ? 'playing' : ''}}" catchtap="onPlayExample">{{exampleAudioLoading ? '⏳' : (exampleAudioPlaying ? '🎵' : '🔊')}}</text></view>
           <text class="example-en">{{exampleEn}}</text>
           <text class="example-zh">{{exampleZh}}</text>
         </view>
@@ -96,6 +96,12 @@
     <!-- 标记词提示 -->
     <view class="marked-hint" wx:if="{{markedHint}}">
       <text>{{markedHint}}</text>
+    </view>
+
+    <!-- 背词方法提示 -->
+    <view class="study-tip-card" wx:if="{{studyTip}}">
+      <text class="study-tip-icon">💡</text>
+      <text class="study-tip-text">{{studyTip}}</text>
     </view>
 
     <!-- 今日待复习列表 -->

@@ -11,6 +11,7 @@ const dataManager = require('../../services/dataManager')
 const BANK_STYLE = require('../../utils/bankStyles')
 const { calcUpcomingReviews, countDueReviews, checkPartLearned, getLastStudyTime } = require('../../utils/reviewCalc')
 const { getTabBarPad } = require('../../utils/tabBarPad')
+const studyTips = require('../../utils/studyTips')
 
 Page({
   data: {
@@ -109,8 +110,18 @@ Page({
         ]
       },
       {
+        icon: '🧠',
+        title: '⑧ 三个背词原则',
+        desc: '科学背词，事半功倍。理解这三个原则，学习效率翻倍。',
+        tips: [
+          '原则一·少量多次：每天学 20 个词 × 7 遍，远比一天背 140 个看一遍效果好。大脑需要重复才能记住',
+          '原则二·主动回忆：遮住释义试着回忆意思，比反复看释义效果强 3 倍。"想不起来"本身就是记忆过程',
+          '原则三·语境记忆：把词放进句子里理解，大脑更容易记住有意义的关联。多读例句，试着用它造句'
+        ]
+      },
+      {
         icon: '❓',
-        title: '⑧ 常见问题',
+        title: '⑨ 常见问题',
         desc: '',
         tips: [
           'Q：如何重置进度？首页底部有「重置当前及之后份」和「清空当前词库进度」',
@@ -120,6 +131,8 @@ Page({
         ]
       }
     ],
+    // ★ 场景3：3天未学习时的暖心召回提示
+    comebackTip: '',
     // ★ 底部 TabBar 动态留白（px）
     // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
     tabBarPad: 80
@@ -132,7 +145,13 @@ Page({
       this.setData({ showTutorial: true })
     }
   },
-  onShow() { this.syncTabBar(); this.loadData(); this.startReminder(); this.setData({ tabBarPad: getTabBarPad() }) },
+  onShow() {
+    this.syncTabBar()
+    this.loadData()
+    this.startReminder()
+    this.setData({ tabBarPad: getTabBarPad() })
+    this._checkComeback()
+  },
 
   /** 同步自定义 TabBar 选中态 */
   syncTabBar() {
@@ -140,6 +159,34 @@ Page({
       this.getTabBar().setData({ selected: 0 })
     }
   },
+
+  /** ★ 场景3：3天未学习，展示暖心召回提示 */
+  _checkComeback() {
+    try {
+      var records = wx.getStorageSync('qb_checkin_records') || {}
+      var dates = Object.keys(records).sort().reverse()
+      if (dates.length === 0) {
+        this.setData({ comebackTip: '' })
+        return
+      }
+      var lastDate = new Date(dates[0] + 'T00:00:00')
+      var today = new Date()
+      today.setHours(0, 0, 0, 0)
+      var daysDiff = Math.floor((today.getTime() - lastDate.getTime()) / (24 * 3600 * 1000))
+      if (daysDiff >= 3) {
+        this.setData({ comebackTip: studyTips.getComebackTip() })
+      } else {
+        this.setData({ comebackTip: '' })
+      }
+    } catch (e) {
+      this.setData({ comebackTip: '' })
+    }
+  },
+
+  onDismissComeback() {
+    this.setData({ comebackTip: '' })
+  },
+
   onHide() { this.stopReminder() },
   onUnload() { this.stopReminder() },
 

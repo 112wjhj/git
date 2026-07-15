@@ -3,6 +3,8 @@ const ttsService = require('../../../services/ttsService')
 const wordBanks = require('../../../services/wordBanks')
 const sylMap = require('../../services/syllables')
 const exampleLookup = require('../../../utils/exampleLookup')
+const exampleAudioService = require('../../../services/exampleAudioService')
+const studyTips = require('../../../utils/studyTips')
 const { getMotivationalText } = require('../../../utils/motivationalTexts')
 
 /**
@@ -106,6 +108,9 @@ Page({
     confusables: [],    // 当前单词易混词
     exampleEn: '',      // 当前单词例句（英文）
     exampleZh: '',      // 当前单词例句（中文）
+    exampleAudioLoading: false,  // 例句音频加载中
+    exampleAudioPlaying: false,  // 例句音频播放中
+    studyTip: '',           // ★ 场景1：学习结束时的背词方法提示
     exampleLoading: true,
     azIndex: [],
     activeLetter: '',
@@ -220,11 +225,11 @@ Page({
   _updateCurrentExample() {
     const cw = this.data.currentWord
     if (!cw || !cw.word) {
-      this.setData({ exampleEn: '', exampleZh: '' })
+      this.setData({ exampleEn: '', exampleZh: '', exampleAudioLoading: false, exampleAudioPlaying: false })
       return
     }
-    // 先清空（避免显示上一个单词的例句）
-    this.setData({ exampleEn: '', exampleZh: '' })
+    // 先清空（避免显示上一个单词的例句）+ 重置播放状态
+    this.setData({ exampleEn: '', exampleZh: '', exampleAudioLoading: false, exampleAudioPlaying: false })
     // 异步按需查询（不阻塞 UI）
     exampleLookup.fetchExample(cw.word).then(({ en, zh }) => {
       // 确保仍然是同一个单词（防止快速翻页时例句错位）
@@ -232,6 +237,40 @@ Page({
         this.setData({ exampleEn: en, exampleZh: zh })
       }
     }).catch(() => {})
+  },
+
+  /** 播放例句音频 */
+  onPlayExample() {
+    const cw = this.data.currentWord
+    if (!cw || !cw.word || !this.data.exampleEn) return
+    if (this.data.exampleAudioPlaying) {
+      exampleAudioService.stopExample()
+      this.setData({ exampleAudioPlaying: false })
+      return
+    }
+    exampleAudioService.playExample(cw.word, {
+      onLoading: () => {
+        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
+          this.setData({ exampleAudioLoading: true, exampleAudioPlaying: false })
+        }
+      },
+      onPlay: () => {
+        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
+          this.setData({ exampleAudioLoading: false, exampleAudioPlaying: true })
+        }
+      },
+      onEnded: () => {
+        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
+          this.setData({ exampleAudioPlaying: false })
+        }
+      },
+      onError: (msg) => {
+        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
+          this.setData({ exampleAudioLoading: false, exampleAudioPlaying: false })
+          wx.showToast({ title: msg || '音频加载失败', icon: 'none' })
+        }
+      }
+    })
   },
 
   /** 从本地音节表补充 syllables */
@@ -670,6 +709,7 @@ Page({
   },
 
   onPlaySound() {
+    this.setData({ exampleAudioLoading: false, exampleAudioPlaying: false })
     const w = this.data.currentWord
     if (w && w.word) ttsService.playWord(w.word, { throttle: true, showError: true })
   },
@@ -805,6 +845,13 @@ Page({
       var msg = milestone
         ? getMotivationalText('STREAK_MILESTONE', { streakDays: streak })
         : getMotivationalText('DAILY_CHECKIN')
+
+      // ★ 场景2/5：打卡弹窗增加背词小贴士
+      var tip = (streak === 7 || streak === 14 || streak === 30)
+        ? studyTips.getStreak7Tip()
+        : studyTips.getDailyTip()
+      msg = msg + '\n\n💡 ' + tip
+
       wx.showModal({
         title: milestone ? ('🎉 连续打卡 ' + streak + ' 天！') : '🎉 今日打卡完成！',
         content: msg,
@@ -863,12 +910,19 @@ Page({
       markedHint = `🏷️ 有 ${markedCount} 个标记词，可在词表中筛选查看并重点复习`
     }
 
+    // ★ 场景1：标记词占比 ≥40% 时，提示语境记忆法
+    let studyTip = ''
+    if (markedCount >= Math.max(3, Math.round(done * 0.4))) {
+      studyTip = studyTips.getMarkedManyTip().text
+    }
+
     this.setData({
       showFinish: true,
       finishTitle: `学完 ${done} 个单词`,
       finishDesc: desc + '\n' + getMotivationalText('PROGRESS', { progressType: 'PART_DONE' }),
       upcomingReviews,
       markedHint,
+      studyTip,
       posterData: {
         bankId: plan.bankId || '',
         bankName: plan.bankName || '',

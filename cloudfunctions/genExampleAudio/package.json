@@ -1,0 +1,9 @@
+{
+  "name": "genExampleAudio",
+  "version": "1.0.0",
+  "description": "例句音频预生成：遍历例句库，TTS合成音频，上传云存储",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

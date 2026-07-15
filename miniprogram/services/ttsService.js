@@ -133,7 +133,8 @@ function _playFromURL(word, url, seq) {
         }
       }
       ctx.onError(err => {
-        console.warn('[TTS] URL播放失败:', word, err.errCode || err.errMsg)
+        try { console.warn('[TTS] URL播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
+        try { ctx.stop() } catch (e) {}
         finish(false)
       })
       ctx.src = url
@@ -174,7 +175,8 @@ function _playFromFileID(word, fileID, seq) {
           }
         }
         ctx.onError(err => {
-          console.warn('[TTS] 缓存URL播放失败:', word, err.errCode || err.errMsg)
+          try { console.warn('[TTS] 缓存URL播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
+          try { ctx.stop() } catch (e) {}
           finish(false)
         })
         ctx.src = cached
@@ -222,7 +224,8 @@ function _playFromFileID(word, fileID, seq) {
           }
 
           ctx.onError(err => {
-            console.warn('[TTS] 云端播放失败:', word, err.errCode || err.errMsg)
+            try { console.warn('[TTS] 云端播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
+            try { ctx.stop() } catch (e) {}
             finish(false)
           })
 
@@ -360,7 +363,8 @@ async function playWord(word, options = {}) {
 
     let retries = 0
     ctx.onError(async err => {
-      console.warn('[TTS] 播放失败:', word, err.errCode || err.errMsg)
+      try { console.warn('[TTS] 播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
+      try { ctx.stop() } catch (e) {}
       retries++
       // 第1次降级：客户端重新取临时链接
       if (retries === 1 && fileID) {
@@ -587,4 +591,10 @@ function _cleanupOldStorage() {
 // ★ 模块加载时执行一次缓存清理
 try { _cleanupOldStorage() } catch (e) {}
 
-module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls, preloadAndPrefetch, checkAndRebuild }
+/** ★ 暴露全局 audioCtx 供其他模块复用（如例句音频播放）
+ *  调用时会先 stop + 清除回调，确保干净的播放状态 */
+function getAudioCtx() {
+  return _getAudioCtx()
+}
+
+module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls, preloadAndPrefetch, checkAndRebuild, getAudioCtx }

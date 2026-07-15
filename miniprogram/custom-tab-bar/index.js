@@ -27,7 +27,11 @@ Component({
   lifetimes: {
     attached() {
       this.detectDevice()
-      this.updateVisibility()
+      // ★ 不在 attached 中调用 updateVisibility()
+      // attached 触发时 getCurrentPages() 可能尚未更新（页面栈仍包含上一个页面），
+      // 若上一个页面是非 tabBar 页面（study/review），isTab 会错误地为 false，
+      // 导致 visible 被设为 false，TabBar 消失。
+      // visible 默认 true，TabBar 组件只在 tabBar 页面存在（微信自动注入），无需在此检查。
     }
   },
 
@@ -45,14 +49,19 @@ Component({
     updateVisibility() {
       const pages = getCurrentPages()
       if (!pages || pages.length === 0) {
-        this.setData({ visible: true })
+        if (!this.data.visible) this.setData({ visible: true })
         return
       }
 
-      const route = pages[pages.length - 1].route || ''
+      // ★ 容错：去掉前导 /，统一格式（部分版本 route 可能带前导斜杠）
+      const route = (pages[pages.length - 1].route || '').replace(/^\//, '')
       const tabRoutes = ['pages/index/index', 'pages/banks/banks', 'pages/profile/profile']
       const isTab = tabRoutes.some(r => route === r)
-      this.setData({ visible: isTab })
+
+      // ★ 只在状态变化时才 setData，避免不必要的重新渲染导致 TabBar 闪烁/消失
+      if (this.data.visible !== isTab) {
+        this.setData({ visible: isTab })
+      }
     },
 
     /**
