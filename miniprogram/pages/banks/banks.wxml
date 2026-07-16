@@ -132,9 +132,10 @@
         <view class="modal-btn" bindtap="onImportBank">
           <text class="modal-btn-icon">📚</text>
           <text class="modal-btn-text">导入自定义词库</text>
-          <text class="modal-btn-sub">导入自己的单词本</text>
+          <text class="modal-btn-sub">支持 JSON / TXT / CSV 格式</text>
         </view>
       </view>
+      <view style="font-size:22rpx;color:#9CA3AF;line-height:1.6;padding:8rpx 12rpx 4rpx;">💡 TXT/CSV 建议每行含"单词+释义"（如 apple n.苹果），仅有单词无释义会影响学习效果。Excel 请先另存为 CSV。</view>
       <view class="modal-cancel" bindtap="onHideImport">取消</view>
     </view>
   </view>

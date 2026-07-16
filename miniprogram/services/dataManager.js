@@ -1072,22 +1072,74 @@ function getCustomBanksList() {
   }
 }
 
-function importCustomBank(jsonStr) {
+/**
+ * ★ 文本格式词库解析（TXT/CSV），自动检测分隔符
+ * 支持：每行一词 / word+释义（空格） / word,释义（逗号） / word,音标,释义（CSV三列） / word\t释义（制表符）
+ */
+function parseTextBank(text) {
+  var lines = text.split(/\r?\n/)
+  var words = []
+  // 检测表头（第一行含 word/单词 等关键词则跳过）
+  var firstLine = (lines[0] || '').toLowerCase()
+  var hasHeader = firstLine.indexOf('word') >= 0 || firstLine.indexOf('单词') >= 0
+  var start = hasHeader ? 1 : 0
+
+  for (var i = start; i < lines.length; i++) {
+    var line = (lines[i] || '').trim()
+    if (!line) continue
+    var word = '', phonetic = '', meaning = ''
+
+    if (line.indexOf('\t') >= 0) {
+      // 制表符分隔
+      var p = line.split('\t')
+      word = (p[0] || '').trim()
+      meaning = (p.slice(1).join(' ')).trim()
+    } else if (line.indexOf(',') >= 0) {
+      // 逗号分隔（CSV），3列时第2列为音标
+      var p = line.split(',')
+      word = (p[0] || '').trim()
+      if (p.length >= 3) { phonetic = (p[1] || '').trim(); meaning = (p.slice(2).join(',')).trim() }
+      else { meaning = (p.slice(1).join(',')).trim() }
+    } else {
+      // 空格分隔：首词为 word，其余为释义；或仅一个词
+      var p = line.split(/\s+/)
+      word = p[0]
+      if (p.length > 1) meaning = p.slice(1).join(' ')
+    }
+    if (word) words.push({ word: word, phonetic: phonetic, meaning: meaning })
+  }
+  return words
+}
+
+function importCustomBank(content) {
   try {
-    var data = JSON.parse(jsonStr)
     var bankId, bankName, words
 
-    if (data.words) {
-      // ★ 支持三种格式：系统词库{id,name,words}、导出的不认识单词{type,words}、带words的对象
-      bankId = data.id || ('custom_' + Date.now())
-      bankName = data.name || data.bankName || '自定义词库'
-      words = data.words
-    } else if (Array.isArray(data)) {
-      bankId = 'custom_' + Date.now()
-      bankName = '自定义词库'
-      words = data
+    // ★ 先尝试 JSON 格式
+    var data = null
+    try { data = JSON.parse(content) } catch (e) { data = null }
+
+    if (data) {
+      // JSON 格式（原有三种结构：{id,name,words} / {type,words} / [数组]）
+      if (data.words) {
+        bankId = data.id || ('custom_' + Date.now())
+        bankName = data.name || data.bankName || '自定义词库'
+        words = data.words
+      } else if (Array.isArray(data)) {
+        bankId = 'custom_' + Date.now()
+        bankName = '自定义词库'
+        words = data
+      } else {
+        return { success: false, message: 'JSON 格式不正确，需包含 words 数组' }
+      }
     } else {
-      return { success: false, message: '文件格式不正确，请使用 [{word, phonetic, meaning}] 格式' }
+      // ★ 文本格式（TXT/CSV）自动解析
+      words = parseTextBank(content)
+      bankName = '导入的词库'
+      bankId = 'custom_' + Date.now()
+      if (words.length === 0) {
+        return { success: false, message: '未识别到有效单词，支持 JSON/TXT/CSV（如 apple n.苹果）' }
+      }
     }
 
     // ★ 防止覆盖系统词库：系统 ID 加 custom_ 前缀
