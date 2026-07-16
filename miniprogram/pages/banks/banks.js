@@ -242,8 +242,23 @@ Page({
           const content = wx.getFileSystemManager().readFileSync(file.path, 'utf-8')
           const result = dataManager.importCustomBank(content)
           if (result.success) {
-            wx.showToast({ title: '已导入「' + result.bankName + '」(' + result.count + '词)', icon: 'success' })
-            self.loadBanks()
+            // ★ 用文件名（去扩展名）作为默认词库名，弹窗让用户自定义
+            var fileName = (file.name || '').replace(/\.[^.]+$/, '').trim() || result.bankName
+            wx.showModal({
+              title: '导入成功（' + result.count + ' 词）',
+              editable: true,
+              content: fileName,
+              placeholderText: '请输入词库名称',
+              success(modalRes) {
+                var finalName = result.bankName
+                if (modalRes.confirm) {
+                  finalName = (modalRes.content || '').trim() || fileName
+                  dataManager.renameCustomBank(result.bankId, finalName)
+                }
+                wx.showToast({ title: '已导入「' + finalName + '」', icon: 'success' })
+                self.loadBanks()
+              }
+            })
           } else {
             wx.showToast({ title: result.message || '导入失败', icon: 'none' })
           }

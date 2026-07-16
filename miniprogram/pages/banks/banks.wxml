@@ -135,7 +135,7 @@
           <text class="modal-btn-sub">支持 JSON / TXT / CSV 格式</text>
         </view>
       </view>
-      <view style="font-size:22rpx;color:#9CA3AF;line-height:1.6;padding:8rpx 12rpx 4rpx;">💡 TXT/CSV 建议每行含"单词+释义"（如 apple n.苹果），仅有单词无释义会影响学习效果。Excel 请先另存为 CSV。</view>
+      <view style="font-size:22rpx;color:#9CA3AF;line-height:1.6;padding:8rpx 12rpx 4rpx;">💡 TXT/CSV 建议每行含"单词+释义"（如 apple n.苹果），仅有单词无释义会影响学习效果。文件无音标则学习中不显示音标（发音不受影响）。Excel 请先另存为 CSV。</view>
       <view class="modal-cancel" bindtap="onHideImport">取消</view>
     </view>
   </view>

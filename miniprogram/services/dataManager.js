@@ -1072,6 +1072,29 @@ function getCustomBanksList() {
   }
 }
 
+/** ★ 重命名自定义词库（更新词库数据 + 列表） */
+function renameCustomBank(bankId, newName) {
+  newName = (newName || '').trim()
+  if (!newName) return { success: false, message: '名称不能为空' }
+  // 更新词库数据的 name
+  try {
+    var bank = get(KEYS.BANK_PREFIX + bankId)
+    if (bank) {
+      bank.name = newName
+      set(KEYS.BANK_PREFIX + bankId, bank)
+    }
+  } catch (e) {}
+  // 更新自定义词库列表
+  try {
+    var list = wx.getStorageSync(CUSTOM_BANKS_KEY) || []
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === bankId) { list[i].name = newName; break }
+    }
+    wx.setStorageSync(CUSTOM_BANKS_KEY, list)
+  } catch (e) {}
+  return { success: true }
+}
+
 /**
  * ★ 文本格式词库解析（TXT/CSV），自动检测分隔符
  * 支持：每行一词 / word+释义（空格） / word,释义（逗号） / word,音标,释义（CSV三列） / word\t释义（制表符）
@@ -1583,7 +1606,7 @@ module.exports = {
   countUnlearnedWords, adjustPartCount,
   fixStaleTimestamps,
   exportAllProgress, exportUnknownWords,
-  importProgress, importCustomBank,
+  importProgress, importCustomBank, renameCustomBank,
   debugStorageState,
   emergencyCleanup: _emergencyCleanup
 }
