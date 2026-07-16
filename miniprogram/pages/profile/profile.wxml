@@ -15,8 +15,10 @@
         <text class="daily-goal-text">今日已学 {{todayLearnCount}}/{{dailyGoal}} 词</text>
         <text class="daily-goal-setting">设置目标 ›</text>
       </view>
-      <view class="streak-poster-btn" bindtap="onDailyPoster">📮 生成打卡海报</view>
-      <view class="makeup-link" bindtap="onMakeupEntry">🔥 补签记录</view>
+      <view class="streak-actions">
+        <view class="streak-action-btn primary" bindtap="onDailyPoster">📮 打卡海报</view>
+        <view class="streak-action-btn secondary" bindtap="onMakeupEntry">补签</view>
+      </view>
     </view>
   </view>
 
@@ -65,7 +67,7 @@
           bindtap="onTapDay"
           data-date="{{item.date}}"
         >
-          <text class="cal-day-num" wx:if="{{!item.isPlaceholder}}">{{item.day}}</text>
+          <view class="cal-day-num" wx:if="{{!item.isPlaceholder}}">{{item.day}}</view>
         </view>
       </view>
     </view>

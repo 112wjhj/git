@@ -4,9 +4,20 @@
  * version 递增，lastSeenVersion 存于 wx storage key: qb_changelog_seen
  */
 
-const CURRENT_VERSION = '1.0.11'
+const CURRENT_VERSION = '1.0.12'
 
 const CHANGELOG = [
+  {
+    version: '1.0.12',
+    date: '2026-07-15',
+    title: '陶然高考词库 + 份数调整 + Bug 修复',
+    items: [
+      '📚 新增陶然老师的高考核心词库，按考频排序',
+      '📦 新增「调整份数」功能，学习过程中可随时调整剩余单词的份数',
+      '🐛 修复了一些已知问题'
+    ],
+    note: '有问题请点击右上角「···」→「反馈」留言。'
+  },
   {
     version: '1.0.11',
     date: '2026-07-14',

@@ -306,9 +306,13 @@ async function playWord(word, options = {}) {
   // ====== L1：localStorage 缓存 → 直接播放 tempURL ======
   const storedData = _getStorage(word)
   if (storedData && storedData.tempURL) {
-    const ok = await _playFromURL(word, storedData.tempURL, seq)
-    if (ok) return
-    // ★ tempURL 过期：清除缓存标记，保留 fileID 供 L1.5 用
+    // ★ 检查 tempURL 是否过期（签名有效期约 2 小时，保守取 TEMP_URL_TTL）
+    const urlAge = Date.now() - (storedData.t || 0)
+    if (urlAge < TEMP_URL_TTL) {
+      const ok = await _playFromURL(word, storedData.tempURL, seq)
+      if (ok) return
+    }
+    // ★ tempURL 过期或播放失败：清除缓存标记，保留 fileID 供 L1.5 用
     try {
       if (storedData.fileID) {
         _tempUrlCache.delete(storedData.fileID)

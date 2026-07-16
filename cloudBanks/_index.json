@@ -106,8 +106,14 @@
       "name": "公共英语三级",
       "count": 3590,
       "sizeKB": 497
+    },
+    {
+      "id": "taoran",
+      "name": "陶然高考核心词",
+      "count": 2050,
+      "sizeKB": 251
     }
   ],
-  "updated": "2026-07-11T08:00:00.000Z",
-  "version": 7
+  "updated": "2026-07-16T08:00:00.000Z",
+  "version": 8
 }

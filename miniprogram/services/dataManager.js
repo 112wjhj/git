@@ -458,12 +458,17 @@ function getStats(bankId) {
   }
 }
 
-function splitIntoParts(words, n = 10) {
-  // 随机打乱后再分布，避免字母顺序集中
+// ★ 按考频/特殊顺序设计的词库，不乱序
+var NO_SHUFFLE_BANKS = ['taoran']
+
+function splitIntoParts(words, n = 10, bankId) {
   const shuffled = [...words]
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  // ★ 部分词库（如陶然高考）按考频排序，保持原序不乱序
+  if (NO_SHUFFLE_BANKS.indexOf(bankId) === -1) {
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+    }
   }
   const parts = Array.from({ length: n }, () => [])
   shuffled.forEach((w, i) => parts[i % n].push(w))
@@ -506,10 +511,12 @@ function reshuffleFromPart(bankId, fromPart = 2, partCount = 10) {
     return 0
   }
 
-  // Fisher-Yates 洗牌
-  for (let i = toShuffle.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [toShuffle[i], toShuffle[j]] = [toShuffle[j], toShuffle[i]]
+  // Fisher-Yates 洗牌（部分词库跳过）
+  if (NO_SHUFFLE_BANKS.indexOf(bankId) === -1) {
+    for (let i = toShuffle.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [toShuffle[i], toShuffle[j]] = [toShuffle[j], toShuffle[i]]
+    }
   }
 
   // 重新分配到 fromPart ~ partCount
@@ -596,12 +603,14 @@ function adjustPartCount(bankId, newPartCount) {
       return { success: false, error: '没有未学的单词需要调整' }
     }
 
-    // Fisher-Yates 洗牌
-    for (var i = unlearned.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1))
-      var temp = unlearned[i]
-      unlearned[i] = unlearned[j]
-      unlearned[j] = temp
+    // Fisher-Yates 洗牌（部分词库跳过）
+    if (NO_SHUFFLE_BANKS.indexOf(bankId) === -1) {
+      for (var i = unlearned.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1))
+        var temp = unlearned[i]
+        unlearned[i] = unlearned[j]
+        unlearned[j] = temp
+      }
     }
 
     // 分配到 currentPart ~ newPartCount

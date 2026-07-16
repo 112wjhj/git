@@ -3,7 +3,6 @@ const ttsService = require('../../../services/ttsService')
 const wordBanks = require('../../../services/wordBanks')
 const sylMap = require('../../services/syllables')
 const exampleLookup = require('../../../utils/exampleLookup')
-const exampleAudioService = require('../../../services/exampleAudioService')
 const studyTips = require('../../../utils/studyTips')
 const { getMotivationalText } = require('../../../utils/motivationalTexts')
 
@@ -108,8 +107,6 @@ Page({
     confusables: [],    // 当前单词易混词
     exampleEn: '',      // 当前单词例句（英文）
     exampleZh: '',      // 当前单词例句（中文）
-    exampleAudioLoading: false,  // 例句音频加载中
-    exampleAudioPlaying: false,  // 例句音频播放中
     studyTip: '',           // ★ 场景1：学习结束时的背词方法提示
     exampleLoading: true,
     azIndex: [],
@@ -225,11 +222,11 @@ Page({
   _updateCurrentExample() {
     const cw = this.data.currentWord
     if (!cw || !cw.word) {
-      this.setData({ exampleEn: '', exampleZh: '', exampleAudioLoading: false, exampleAudioPlaying: false })
+      this.setData({ exampleEn: '', exampleZh: '' })
       return
     }
-    // 先清空（避免显示上一个单词的例句）+ 重置播放状态
-    this.setData({ exampleEn: '', exampleZh: '', exampleAudioLoading: false, exampleAudioPlaying: false })
+    // 先清空（避免显示上一个单词的例句）
+    this.setData({ exampleEn: '', exampleZh: '' })
     // 异步按需查询（不阻塞 UI）
     exampleLookup.fetchExample(cw.word).then(({ en, zh }) => {
       // 确保仍然是同一个单词（防止快速翻页时例句错位）
@@ -239,39 +236,6 @@ Page({
     }).catch(() => {})
   },
 
-  /** 播放例句音频 */
-  onPlayExample() {
-    const cw = this.data.currentWord
-    if (!cw || !cw.word || !this.data.exampleEn) return
-    if (this.data.exampleAudioPlaying) {
-      exampleAudioService.stopExample()
-      this.setData({ exampleAudioPlaying: false })
-      return
-    }
-    exampleAudioService.playExample(cw.word, {
-      onLoading: () => {
-        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-          this.setData({ exampleAudioLoading: true, exampleAudioPlaying: false })
-        }
-      },
-      onPlay: () => {
-        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-          this.setData({ exampleAudioLoading: false, exampleAudioPlaying: true })
-        }
-      },
-      onEnded: () => {
-        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-          this.setData({ exampleAudioPlaying: false })
-        }
-      },
-      onError: (msg) => {
-        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-          this.setData({ exampleAudioLoading: false, exampleAudioPlaying: false })
-          wx.showToast({ title: msg || '音频加载失败', icon: 'none' })
-        }
-      }
-    })
-  },
 
   /** 从本地音节表补充 syllables */
   _enrichWords(partWords) {
@@ -434,7 +398,7 @@ Page({
       currentWord: w,
       wordIndex: 0,
       localTotal: this._displayWords.length,
-      showMeaning: false,
+      showMeaning: this._isFirstEncounter(w),
       globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
     })
     this._updateCurrentExample()
@@ -505,7 +469,7 @@ Page({
         countdownText: formatTime(saved.phaseRemaining || 0),
         totalTimeText: formatTime(saved.totalRemaining || 0),
         currentWord: displayWords[localIdx],
-        showMeaning: false,
+        showMeaning: phase === 'study' && this._isFirstEncounter(displayWords[localIdx]),
         wordIndex: localIdx,
         localTotal: displayWords.length,
         globalProgress: Math.round((cursor / Math.max(1, this._allWords.length)) * 100)
@@ -544,7 +508,7 @@ Page({
       currentWord: this._displayWords[0] || null,
       wordIndex: 0,
       localTotal: this._displayWords.length,
-      showMeaning: false,
+      showMeaning: this._isFirstEncounter(this._displayWords[0]),
       globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
     })
     this._updateCurrentExample()
@@ -709,7 +673,6 @@ Page({
   },
 
   onPlaySound() {
-    this.setData({ exampleAudioLoading: false, exampleAudioPlaying: false })
     const w = this.data.currentWord
     if (w && w.word) ttsService.playWord(w.word, { throttle: true, showError: true })
   },
@@ -727,7 +690,7 @@ Page({
       this.setData({
         wordIndex: nextLocal,
         currentWord: this._displayWords[nextLocal],
-        showMeaning: false,
+        showMeaning: this._isFirstEncounter(this._displayWords[nextLocal]),
         globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
       })
       this._updateCurrentExample()
@@ -789,7 +752,7 @@ Page({
     this.setData({
       wordIndex: this._localIdx,
       currentWord: w,
-      showMeaning: false,
+      showMeaning: this._isFirstEncounter(w),
       globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
     })
     this._updateCurrentExample()
@@ -932,6 +895,14 @@ Page({
         percent: Math.round((plan.currentPart / plan.partCount) * 100)
       }
     })
+  },
+
+  /** ★ 判断单词是否第一次遇到（无学习记录且无标记） */
+  _isFirstEncounter(word) {
+    if (!word || !word.id) return false
+    const progress = dataManager.getProgress()
+    const wp = progress[word.id]
+    return !wp || (wp.stage === 0 && !wp.marked)
   },
 
   onShowMeaning: function () {

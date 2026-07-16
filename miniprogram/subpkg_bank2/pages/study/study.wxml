@@ -54,7 +54,7 @@
         <view class="word-meaning">{{currentWord.meaning}}</view>
         <!-- 例句 -->
         <view class="word-example" wx:if="{{exampleEn}}">
-          <view class="example-label">💬 例句 <text class="example-sound {{exampleAudioLoading ? 'loading' : ''}} {{exampleAudioPlaying ? 'playing' : ''}}" catchtap="onPlayExample">{{exampleAudioLoading ? '⏳' : (exampleAudioPlaying ? '🎵' : '🔊')}}</text></view>
+          <view class="example-label">💬 例句</view>
           <text class="example-en">{{exampleEn}}</text>
           <text class="example-zh">{{exampleZh}}</text>
         </view>

@@ -2,7 +2,6 @@ const dataManager = require('../../services/dataManager')
 const ttsService = require('../../services/ttsService')
 const wordBanks = require('../../services/wordBanks')
 const exampleLookup = require('../../utils/exampleLookup')
-const exampleAudioService = require('../../services/exampleAudioService')
 const { getMotivationalText } = require('../../utils/motivationalTexts')
 const { editDist, lcsLen, jaccard, guessSyllables } = require('../../utils/stringDistance')
 
@@ -33,8 +32,6 @@ Page({
     todayWords: 0,
     // 例句
     exampleEn: '', exampleZh: '',
-    exampleAudioLoading: false,  // 例句音频加载中
-    exampleAudioPlaying: false,  // 例句音频播放中
     // 等待倒计时
     showWaiting: true,
     waitingTimeText: '',
@@ -269,11 +266,11 @@ Page({
   _updateCurrentExample() {
     const cw = this.data.currentWord
     if (!cw || !cw.word) {
-      this.setData({ exampleEn: '', exampleZh: '', exampleAudioLoading: false, exampleAudioPlaying: false })
+      this.setData({ exampleEn: '', exampleZh: '' })
       return
     }
-    // 先清空（避免显示上一个单词的例句）+ 重置播放状态
-    this.setData({ exampleEn: '', exampleZh: '', exampleAudioLoading: false, exampleAudioPlaying: false })
+    // 先清空（避免显示上一个单词的例句）
+    this.setData({ exampleEn: '', exampleZh: '' })
     // 异步按需查询（不阻塞 UI）
     exampleLookup.fetchExample(cw.word).then(({ en, zh }) => {
       if (this.data.currentWord && this.data.currentWord.word === cw.word) {
@@ -282,39 +279,6 @@ Page({
     }).catch(() => {})
   },
 
-  /** 播放例句音频 */
-  onPlayExample() {
-    const cw = this.data.currentWord
-    if (!cw || !cw.word || !this.data.exampleEn) return
-    if (this.data.exampleAudioPlaying) {
-      exampleAudioService.stopExample()
-      this.setData({ exampleAudioPlaying: false })
-      return
-    }
-    exampleAudioService.playExample(cw.word, {
-      onLoading: () => {
-        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-          this.setData({ exampleAudioLoading: true, exampleAudioPlaying: false })
-        }
-      },
-      onPlay: () => {
-        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-          this.setData({ exampleAudioLoading: false, exampleAudioPlaying: true })
-        }
-      },
-      onEnded: () => {
-        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-          this.setData({ exampleAudioPlaying: false })
-        }
-      },
-      onError: (msg) => {
-        if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-          this.setData({ exampleAudioLoading: false, exampleAudioPlaying: false })
-          wx.showToast({ title: msg || '音频加载失败', icon: 'none' })
-        }
-      }
-    })
-  },
 
   _buildPrefixIndex(words) {
     const idx = {}
@@ -448,7 +412,6 @@ Page({
   },
 
   onPlaySound() {
-    this.setData({ exampleAudioLoading: false, exampleAudioPlaying: false })
     const w = this.data.currentWord
     if (w) ttsService.playWord(w.word, { throttle: true, showError: true })
   },

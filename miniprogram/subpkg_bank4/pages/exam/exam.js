@@ -536,7 +536,7 @@ Page({
         return
       }
 
-      var parts = dataManager.splitIntoParts(unknownWords, partCount)
+      var parts = dataManager.splitIntoParts(unknownWords, partCount, bankId)
       var wordsWithPart = []
       parts.forEach(function (partWords, partIdx) {
         partWords.forEach(function (w) {

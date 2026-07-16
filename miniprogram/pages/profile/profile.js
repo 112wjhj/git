@@ -152,9 +152,16 @@ Page({
     const todayDateStr = `${todayDate.getFullYear()}-${String(todayDate.getMonth() + 1).padStart(2, '0')}-${String(todayDate.getDate()).padStart(2, '0')}`
     const checkedInToday = allStudyDates.has(todayDateStr)
 
+    // 统计当月学习天数
+    const currentMonthStr = `${todayDate.getFullYear()}-${String(todayDate.getMonth() + 1).padStart(2, '0')}`
+    let monthStudyDays = 0
+    for (const dateStr of allStudyDates) {
+      if (dateStr.startsWith(currentMonthStr)) monthStudyDays++
+    }
+
     this.setData({
       totalWords, streakDays, checkedInToday, totalStudyDays: dates.length,
-      completedBanks, currentBank, dueReviewCount, bankList,
+      monthStudyDays, completedBanks, currentBank, dueReviewCount, bankList,
       dailyGoal: dataManager.getDailyGoal(),
       todayLearnCount: dataManager.getTodayLearnCount(),
       comebackText: (!checkedInToday && streakDays === 0 && totalWords > 0) ? getMotivationalText('COMEBACK') : ''

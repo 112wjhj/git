@@ -81,19 +81,18 @@
               <text class="cf-tag-sep" wx:if="{{index < confusables.length - 1}}"> </text>
             </block>
           </view>
+        <!-- 例句（融入释义区域） -->
+        <view class="word-example" wx:if="{{exampleEn}}">
+          <view class="example-label">💬 例句</view>
+          <text class="example-en">{{exampleEn}}</text>
+          <text class="example-zh">{{exampleZh}}</text>
+        </view>
         </view>
         <view class="meaning-placeholder" wx:else>
           <text class="placeholder-icon">👀</text>
           <text class="placeholder-text">点击查看释义</text>
           <text class="placeholder-hint">先自己回忆一下</text>
         </view>
-      </view>
-
-      <!-- 例句 -->
-      <view class="word-example" wx:if="{{revealed && exampleEn}}">
-        <view class="example-label">💬 例句 <text class="example-sound {{exampleAudioLoading ? 'loading' : ''}} {{exampleAudioPlaying ? 'playing' : ''}}" catchtap="onPlayExample">{{exampleAudioLoading ? '⏳' : (exampleAudioPlaying ? '🎵' : '🔊')}}</text></view>
-        <text class="example-en">{{exampleEn}}</text>
-        <text class="example-zh">{{exampleZh}}</text>
       </view>
 
       <!-- 标记按钮 -->

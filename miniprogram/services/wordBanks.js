@@ -20,6 +20,7 @@ const BANK_META = [
   { id: 'xiaoxue',       name: '小学核心词',   count: 2577, pkg: 'subpkg_bank4' },
   { id: 'xuewei',       name: '学位英语核心词', count: 3831, pkg: 'subpkg_bank1' },
   { id: 'pets3',       name: '公共英语三级',   count: 3590,  pkg: 'subpkg_bank4' },
+  { id: 'taoran',      name: '陶然高考核心词', count: 2050,  pkg: 'subpkg_bank4' },
 ]
 
 const PKG_MAP = {}
@@ -58,7 +59,7 @@ const FILE_MAP_KEY = 'qb_cloud_file_map'
 const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
 const ENV_ID = 'cloud1-d8gj73kil262dd09a'
 
-const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3']
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran']
 const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
 // 公共例句文件 key（单独存储，多词库共享）
 const COMMON_EXAMPLES_KEY = '_common_examples'
