@@ -23,11 +23,6 @@ Page({
     // 例句（公共例句库按需查询）
     exampleEn: '',
     exampleZh: '',
-    // bank3 词表字母索引导航
-    letterIndex: [],
-    activePickerLetter: '',
-    letterPickerActive: false,
-    scrollToWordlistTop: 0,
     // 自动保存定时器
     _autoSaveTimer: null
   },
@@ -63,6 +58,19 @@ Page({
   _enrichWords(partWords) {
     for (const pw of partWords) {
       if (!pw.syllables && sylMap[pw.word]) pw.syllables = sylMap[pw.word]
+    }
+  },
+
+  /** 从全局 etymologyMap 补充词根词缀字段 */
+  _enrichEtymology(words) {
+    const app = getApp()
+    const map = app && app.globalData && app.globalData.etymologyMap
+    if (!map) return
+    for (const w of words) {
+      const key = (w.word || '').toLowerCase().trim()
+      if (map[key] && !w.etymology) {
+        w.etymology = map[key]
+      }
     }
   },
 
@@ -124,6 +132,7 @@ Page({
 
     // 诊断 + 音节补充
     this._enrichWords(words)
+    _enrichEtymology(words)
     const sylCnt = words.filter(w => w.syllables).length
     console.log('[exam] 音节覆盖率:', sylCnt + '/' + words.length)
     if (words[1]) console.log('[exam] 示例:', words[1].word, '→', words[1].syllables || '(无)')
@@ -493,50 +502,6 @@ Page({
     }).catch(() => {})
   },
 
-  // =========== bank3 词表字母索引导航 ===========
-  _scrollToLetter(letter) {
-    var that = this
-    var q = wx.createSelectorQuery().in(this)
-    q.select('#wl-letter-' + letter).boundingClientRect()
-    q.select('.wordlist-scroll').fields({ rect: true, scrollOffset: true })
-    q.exec(function(res) {
-      if (!res[0] || !res[1]) return
-      var targetTop = res[0].top
-      var svTop = res[1].rect ? res[1].rect.top : res[1].top
-      var svScrollTop = res[1].scrollTop
-      var top = Math.max(0, svScrollTop + targetTop - svTop - 20)
-      that.setData({ scrollToWordlistTop: top + Math.random() * 0.01, activePickerLetter: letter })
-    })
-  },
-  onWordlistLetterTap(e) {
-    const letter = e.currentTarget.dataset.letter
-    if (!letter) return
-    this._scrollToLetter(letter)
-  },
-  onWordlistLetterTouchStart(e) {
-    this.setData({ letterPickerActive: true })
-    this.onWordlistLetterTouchMove(e)
-  },
-  onWordlistLetterTouchMove(e) {
-    if (!this.data.letterPickerActive) return
-    const touch = e.touches[0]
-    if (!touch) return
-    const query = wx.createSelectorQuery()
-    query.select('.exam-wl-index-sidebar').boundingClientRect(rect => {
-      if (!rect) return
-      const relY = touch.clientY - rect.top
-      const ratio = relY / rect.height
-      const letters = this.data.letterIndex
-      if (!letters || letters.length === 0) return
-      const idx = Math.max(0, Math.min(letters.length - 1, Math.round(ratio * (letters.length - 1))))
-      const letter = letters[idx]
-      this._scrollToLetter(letter)
-    }).exec()
-  },
-  onWordlistLetterTouchEnd() {
-    this.setData({ letterPickerActive: false })
-  },
-
   showResult(rememberedCount) {
     this.setData({ showResult: true, rememberedCount, progressPercent: 100 })
     // ★ 不再清除 SAVE_KEY —— 移到了 onFinish 中
@@ -599,7 +564,7 @@ Page({
   onShareAppMessage() {
     return {
       title: `七遍词 · ${this.data.bankName || '选词'}`,
-      path: `/subpkg_bank3/pages/exam/exam?bankId=${this.data.bankId || ''}`
+      path: `/subpkg_bank1/pages/exam/exam?bankId=${this.data.bankId || ''}`
     }
   }
 })

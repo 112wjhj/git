@@ -1072,3 +1072,9 @@
 .article-banner.generating { background: #EEF2FF; color: #6366F1; }
 .article-banner.done { background: #ECFDF5; color: #10B981; }
 .article-banner.failed { background: #FEF2F2; color: #EF4444; }
+
+
+/* 词根词缀拆解 */
+.etymology-row{display:flex;align-items:flex-start;justify-content:center;gap:8rpx;margin-top:10rpx;padding:8rpx 14rpx;background:rgba(99,102,241,0.06);border-radius:8rpx;border:1rpx solid rgba(99,102,241,0.12);}
+.ety-label{font-size:22rpx;color:#6366F1;font-weight:700;background:#EEF2FF;padding:4rpx 14rpx;border-radius:6rpx;flex-shrink:0;line-height:1.4;}
+.ety-text{font-size:24rpx;color:#6B7280;line-height:1.6;flex:1;}

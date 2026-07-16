@@ -6,9 +6,16 @@ const { editDist, lcsLen, jaccard, guessSyllables } = require('../../utils/strin
 const aiArticleService = require('../../services/aiArticleService')
 const membershipService = require('../../services/membershipService')
 
-// ★ 造句功能：标记词阈值
-const SENTENCE_THRESHOLD = 15
-const SENTENCE_THRESHOLD_2 = 20
+// ★ 造句功能：动态推荐选词工具
+const SENTENCE_MAX = 15
+const SENTENCE_MIN = 3
+
+function getRecommendedCount(todayMarkedTotal) {
+  if (todayMarkedTotal >= 20) return 12
+  if (todayMarkedTotal >= 10) return 8
+  if (todayMarkedTotal >= SENTENCE_MIN) return todayMarkedTotal
+  return 0
+}
 
 // 复习类型 → 对应 stage（即已完成第几遍，当前要复习下一遍）
 const TYPE_STAGE = { '30min': 2, '12h': 3, '36h': 4, '84h': 5, '168h': 6 }
@@ -48,6 +55,10 @@ Page({
     // ★ AI 造句功能
     aiSentenceWords: [],
     showSentenceConfirm: false,
+    sentenceSelectOpen: false,
+    sentenceSelectWords: [],
+    sentenceSelectedMap: {},
+    sentenceSelectedCount: 0,
     articleStatus: '',
     articleBannerText: '',
     articleBannerHidden: false,
@@ -464,17 +475,48 @@ Page({
     }
     words.push({ word: w.word, meaning: w.meaning || '' })
     this.setData({ aiSentenceWords: words })
-    if (words.length === SENTENCE_THRESHOLD || words.length === SENTENCE_THRESHOLD_2) {
-      this.setData({ showSentenceConfirm: true })
-    } else {
-      wx.showToast({ title: '已添加(' + words.length + ')', icon: 'none' })
-    }
+    wx.showToast({ title: '已添加(' + words.length + ')', icon: 'none' })
   },
 
-  onConfirmGenerate() {
-    this.setData({ showSentenceConfirm: false })
+  onOpenSentenceSelect() {
+    var words = this.data.aiSentenceWords.slice()
+    if (words.length < SENTENCE_MIN) {
+      wx.showToast({ title: '至少标记 ' + SENTENCE_MIN + ' 个单词才能生成', icon: 'none' })
+      return
+    }
+    var recCount = getRecommendedCount(words.length)
+    var selectedMap = {}
+    for (var i = 0; i < Math.min(recCount, words.length); i++) { selectedMap[i] = true }
+    this.setData({
+      sentenceSelectOpen: true, sentenceSelectWords: words,
+      sentenceSelectedMap: selectedMap, sentenceSelectedCount: Math.min(recCount, words.length)
+    })
+  },
+
+  onToggleWordSelect(e) {
+    var idx = parseInt(e.currentTarget.dataset.idx)
+    var map = this.data.sentenceSelectedMap
+    var keys = Object.keys(map).filter(function(k) { return map[k] })
+    var selCount = keys.length
+    if (map[idx]) { map[idx] = false; selCount-- }
+    else {
+      if (selCount >= SENTENCE_MAX) { wx.showToast({ title: '最多选择 ' + SENTENCE_MAX + ' 个单词', icon: 'none' }); return }
+      map[idx] = true; selCount++
+    }
+    this.setData({ sentenceSelectedMap: map, sentenceSelectedCount: selCount })
+  },
+
+  onConfirmSentenceSelect() {
+    var words = this.data.sentenceSelectWords
+    var map = this.data.sentenceSelectedMap
+    var selected = []
+    for (var i = 0; i < words.length; i++) { if (map[i]) selected.push(words[i]) }
+    if (selected.length < SENTENCE_MIN) { wx.showToast({ title: '至少选择 ' + SENTENCE_MIN + ' 个单词', icon: 'none' }); return }
+    this.setData({ sentenceSelectOpen: false, aiSentenceWords: selected })
     this._startBackgroundGenerate()
   },
+
+  onCloseSentenceSelect() { this.setData({ sentenceSelectOpen: false }) },
 
   _startBackgroundGenerate() {
     var self = this

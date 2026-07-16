@@ -52,6 +52,10 @@
       <!-- 释义隐藏开关 -->
       <view wx:if="{{showMeaning}}" class="meaning-section">
         <view class="word-meaning">{{currentWord.meaning}}</view>
+        <view class="etymology-row" wx:if="{{currentWord.etymology}}">
+          <text class="ety-label">词根</text>
+          <text class="ety-text">{{currentWord.etymology.r}} · {{currentWord.etymology.m}}</text>
+        </view>
         <!-- 例句 -->
         <view class="word-example" wx:if="{{exampleEn}}">
           <view class="example-label">💬 例句</view>
@@ -75,9 +79,14 @@
         <text class="mark-icon">{{currentWord.marked ? '🏷️' : '🏷'}}</text>
         <text class="mark-text">{{currentWord.marked ? '已标记·没印象' : '标记为没印象'}}</text>
       </view>
-      <view class="sentence-bar" bindtap="onMarkForSentence">
-        <text class="sentence-icon">✍️</text>
-        <text class="sentence-text">加入造句{{aiSentenceWords.length > 0 ? ' (' + aiSentenceWords.length + ')' : ''}}</text>
+      <view class="sentence-row">
+        <view class="sentence-bar" bindtap="onMarkForSentence">
+          <text class="sentence-icon">✍️</text>
+          <text class="sentence-text">加入造句{{aiSentenceWords.length > 0 ? ' (' + aiSentenceWords.length + ')' : ''}}</text>
+        </view>
+        <view class="sentence-gen-btn {{aiSentenceWords.length >= 3 ? 'ready' : ''}}" bindtap="onOpenSentenceSelect" wx:if="{{aiSentenceWords.length > 0}}">
+          <text>生成短文 ›</text>
+        </view>
       </view>
     </view>
     </view>
@@ -96,18 +105,35 @@
     <text>{{articleBannerText}}</text>
   </view>
 
-  <!-- ===== ★ 造句确认弹窗 ===== -->
-  <view class="sc-mask" wx:if="{{showSentenceConfirm}}" bindtap="onContinueMarking">
+  <!-- ===== ★ 选词弹窗（动态推荐+用户调整）===== -->
+  <view class="sc-mask" wx:if="{{sentenceSelectOpen}}" bindtap="onCloseSentenceSelect">
     <view class="sc-card" catchtap="noop">
-      <view class="sc-title">已标记 {{aiSentenceWords.length}} 个单词</view>
-      <view class="sc-subtitle">要用这些单词生成一篇 AI 语境短文吗？</view>
-      <view class="sc-grammar-hint">{{grammarHintText}}</view>
-      <scroll-view class="sc-words" scroll-x enhanced show-scrollbar="{{false}}">
-        <text class="sc-word" wx:for="{{aiSentenceWords}}" wx:key="word">{{item.word}}</text>
+      <view class="sc-header">
+        <text class="sc-title">选择单词生成短文</text>
+        <text class="sc-close" bindtap="onCloseSentenceSelect">✕</text>
+      </view>
+      <view class="sc-hint">已选 {{sentenceSelectedCount}} 个 · 最多 15 个</view>
+      <scroll-view class="sc-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view
+          class="sc-item {{sentenceSelectedMap[idx] ? 'on' : ''}}"
+          wx:for="{{sentenceSelectWords}}"
+          wx:key="word"
+          data-idx="{{idx}}"
+          wx:for-index="idx"
+          bindtap="onToggleWordSelect"
+        >
+          <view class="sc-check {{sentenceSelectedMap[idx] ? 'checked' : ''}}">
+            <text wx:if="{{sentenceSelectedMap[idx]}}">✓</text>
+          </view>
+          <view class="sc-word-info">
+            <text class="sc-word-text">{{item.word}}</text>
+            <text class="sc-word-meaning">{{item.meaning}}</text>
+          </view>
+        </view>
       </scroll-view>
       <view class="sc-actions">
-        <view class="sc-btn sc-btn-ghost" bindtap="onContinueMarking">继续标记</view>
-        <view class="sc-btn sc-btn-primary" bindtap="onConfirmGenerate">立即生成</view>
+        <view class="sc-btn sc-btn-ghost" bindtap="onOpenSentenceSelect">推荐勾选</view>
+        <view class="sc-btn sc-btn-primary" bindtap="onConfirmSentenceSelect">确认生成</view>
       </view>
     </view>
   </view>
@@ -138,4 +164,6 @@
     <view class="btn btn-primary btn-lg" bindtap="onBackHome">返回首页</view>
     <view class="btn btn-share" bindtap="onSharePoster" wx:if="{{posterData}}">📮 分享打卡海报</view>
   </view>
+
+
 </view>

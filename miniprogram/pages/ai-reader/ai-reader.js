@@ -127,6 +127,13 @@ Page({
     this.setData({ tabBarPad: getTabBarPad() })
     // 每次显示刷新数据（用户可能从其他页学了新词）
     this._initData()
+    // ★ 检测是否有外部传入的待勾选单词（来自单词详解弹窗"生成短文"按钮）
+    var app = getApp()
+    if (app.globalData.pendingAiWordList && app.globalData.pendingAiWordList.length > 0) {
+      var pendingList = app.globalData.pendingAiWordList
+      app.globalData.pendingAiWordList = null
+      this._autoSelectWords(pendingList)
+    }
     // ★ 清除新短文标记（用户已进入AI短文页）
     try { wx.removeStorageSync('qb_ai_article_new') } catch (e) {}
     // ★ 【沉没成本促单】连续打卡礼包检查
@@ -480,6 +487,29 @@ Page({
 
   onClearSelection() {
     this.setData({ selectedMap: {}, selectedCount: 0, showWarn15: false, showWarn20: false })
+  },
+
+  /** ★ 从外部传入单词列表，自动勾选（仅勾选已学过的词） */
+  _autoSelectWords(wordList) {
+    var map = Object.assign({}, this.data.selectedMap)
+    var hit = 0
+    if (this._allLearnedWords) {
+      for (var i = 0; i < wordList.length; i++) {
+        var w = (wordList[i] || '').toString()
+        if (!w) continue
+        for (var j = 0; j < this._allLearnedWords.length; j++) {
+          if (this._allLearnedWords[j].word === w) { map[w] = true; hit++; break }
+        }
+      }
+    }
+    var count = Object.keys(map).filter(function (k) { return map[k] }).length
+    this.setData({ selectedMap: map, selectedCount: count })
+    this._updateWarnings(count)
+    if (hit > 0) {
+      wx.showToast({ title: '已勾选 ' + hit + ' 个难词', icon: 'none' })
+    } else {
+      wx.showToast({ title: '这些词尚未学习', icon: 'none' })
+    }
   },
 
   /**

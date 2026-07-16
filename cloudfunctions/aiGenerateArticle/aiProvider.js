@@ -3,26 +3,30 @@
  * ─────────────────────────────
  * 使用 got@11（CommonJS），API Key 从环境变量读取
  *
+ * ★ 当前供应商：腾讯混元（经微信云开发 AI 网关，OpenAI 兼容）
+ * ★ 免费额度绑定云开发环境 cloud1-d8gj73kil262dd09a
  * ★ 超时：单次 25s，重试 2 次，指数退避 2s → 4s
  * ★ 日志：全链路记录请求/响应/耗时
+ * ★ API Key：环境变量 HUNYUAN_API_KEY
  */
 const got = require('got')
 
 // ====== 供应商配置 ======
 const PROVIDERS = {
-  deepseek: {
-    name: 'DeepSeek',
-    url: 'https://api.deepseek.com/chat/completions',
-    model: 'deepseek-chat',
-    // ★ API Key 优先读环境变量 AI_API_KEY，回退到内置值
-    apiKey: process.env.AI_API_KEY || process.env.DEEPSEEK_API_KEY || 'sk-18e419d036cd47d18933c7c03290f189'
+  hunyuan: {
+    name: '混元',
+    // ★ 微信云开发 AI 网关（OpenAI 兼容），免费额度绑定云开发环境
+    url: 'https://cloud1-d8gj73kil262dd09a.api.tcloudbasegateway.com/v1/ai/cloudbase/chat/completions',
+    model: 'hy3',
+    // ★ API Key 优先读环境变量 HUNYUAN_API_KEY，回退到内置值
+    apiKey: process.env.HUNYUAN_API_KEY || process.env.AI_API_KEY || 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjlkMWRjMzFlLWI0ZDAtNDQ4Yi1hNzZmLWIwY2M2M2Q4MTQ5OCJ9.eyJhdWQiOiJjbG91ZDEtZDhnajcza2lsMjYyZGQwOWEiLCJleHAiOjI1MzQwMjMwMDc5OSwiaWF0IjoxNzg0MTg5MTU0LCJhdF9oYXNoIjoidWxzVTFQWERTQ1NVblFUcmZtUFVydyIsInByb2plY3RfaWQiOiJjbG91ZDEtZDhnajcza2lsMjYyZGQwOWEiLCJtZXRhIjp7InBsYXRmb3JtIjoiQXBpS2V5In0sImFkbWluaXN0cmF0b3JfaWQiOiIyMDYyNzg3MjU3MjcyOTQyNTkzIiwidXNlcl90eXBlIjoiIiwiY2xpZW50X3R5cGUiOiJjbGllbnRfc2VydmVyIiwiaXNfc3lzdGVtX2FkbWluIjp0cnVlfQ.MBRM9A8cCLssDqMeopcD8IJy_EYBfF5TSmerjvQPdNbJCZpu-T0FEcd0cer5j1NMkLWTcSvPv0_iWmFjBvFLW_Y71eSCq74w-8ul3DZ-5TDqDdjO5JQVwW1BGP5kG2oqwUR4KlKf8ToMyOjVfbY--fYrqq8RqXERA1WGXxyzt_8Pbl0U5V56KsapjkFULeV96JTIy9v7xukcbDVhedJ9q2i56oNXarUEHRDkru6MfvMtZG3F__bgJibE3RB0KAnl6CTqyGDCp2pgZNlP1x-EIu40tSBB6cviUPS6skkPuuhqa2cWsguNeVX42Lnl29Ujm5TCvf9G-o5DrF_Ub_PqJg'
   }
 }
 
 /**
  * 调用大模型，返回纯文本响应
  * @param {Object} opts
- * @param {string}   [opts.provider='deepseek']
+ * @param {string}   [opts.provider='hunyuan']
  * @param {Array}    opts.messages   - [{role, content}]
  * @param {number}   [opts.timeout=25000]  - 单次请求超时 ms
  * @param {number}   [opts.maxRetries=2]   - 失败重试次数
@@ -31,20 +35,20 @@ const PROVIDERS = {
  */
 async function callAI(opts) {
   const o = opts || {}
-  const provider = o.provider || 'deepseek'
+  const provider = o.provider || 'hunyuan'
   const messages = o.messages || []
   const timeout = o.timeout || 25000
   const maxRetries = o.maxRetries == null ? 2 : o.maxRetries
   const temperature = o.temperature == null ? 0.8 : o.temperature
 
-  const cfg = PROVIDERS[provider] || PROVIDERS.deepseek
+  const cfg = PROVIDERS[provider] || PROVIDERS.hunyuan
+  // ★ 混元网关不保证支持 response_format，改为靠 prompt 约束 + parseJSON 容错
   const reqBody = {
     model: cfg.model,
     messages: messages,
     temperature: temperature,
     max_tokens: 4000,
-    stream: false,
-    response_format: { type: 'json_object' }
+    stream: false
   }
 
   console.log('[aiProvider] 请求准备 | model:', cfg.model,

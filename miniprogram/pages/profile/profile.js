@@ -10,8 +10,20 @@ const { getTabBarPad } = require('../../utils/tabBarPad')
 // 激励视频广告实例（闭包变量，供 onMakeup 访问）
 let videoAd = null
 
+// ★ 调试面板工具（debugTapTimer 存最后一次点击的时间戳）
+let debugTapCount = 0
+let debugTapTimer = 0
+const debugPanel = require('../../utils/debugPanel')
+
 Page({
   data: {
+    // ★ 调试面板（仅 DEBUG_MODE=true 时可用）
+    debugPanelOpen: false,
+    // ★ 单词详解弹窗
+    wordDetailOpen: false,
+    wordDetailData: [],
+    canRegenerate: false,
+    showWdPaywall: false,
     totalWords: 0,
     streakDays: 0,
     checkedInToday: false,
@@ -487,6 +499,160 @@ Page({
         wx.showToast({ title: '看完广告才能补签哦', icon: 'none' })
       }
     })
+  },
+
+  // ===== 🛠 开发者调试面板 =====
+
+  /** 连续点击触发（1500ms 内 5 次，第 3 次有震动反馈） */
+  onDebugTap() {
+    var app = getApp()
+    if (!app || !app.globalData.DEBUG_MODE) return
+
+    var now = Date.now()
+    // 初始化或超时（>1500ms）→ 重置
+    if (!debugTapTimer || now - debugTapTimer > 1500) {
+      debugTapCount = 0
+      debugTapTimer = now
+    }
+
+    debugTapCount++
+    // 第 3 次点击给震动反馈，让用户知道"你点对了"
+    if (debugTapCount === 3) {
+      wx.vibrateShort({ type: 'light' })
+    }
+    // 第 5 次点击打开面板
+    if (debugTapCount >= 5) {
+      debugTapCount = 0
+      debugTapTimer = null
+      this.setData({ debugPanelOpen: true })
+      wx.vibrateShort({ type: 'medium' })
+    }
+  },
+
+  onDebugClose() { this.setData({ debugPanelOpen: false }) },
+
+  onDebugSimulateFew() { debugPanel.simulateFewMarks() },
+  onDebugSimulateMany() { debugPanel.simulateManyMarks() },
+  onDebugSimulateNone() { debugPanel.simulateNone() },
+  onDebugClear() { debugPanel.clearDebugData() },
+  onDebugShowMarked() { debugPanel.showMarkedWords() },
+  onDebugForceGenerate() { debugPanel.forceGenerate() },
+  noop() {},  // catchtap 防冒泡空方法
+  onDebugDemoDetail() { debugPanel.openWordDetailDemo(this) },
+  onDebugE2ETest() { debugPanel.e2eTestWordDetail(this) },
+  /** 测试五维详解（用户给的测试代码） */
+  onDebugTestDetail() {
+    var word = 'abandon'
+    var meaning = 'v. 放弃；抛弃'
+    // ★ 模拟一组难词，用于联动例句生成
+    var wordGroup = ['abandon', 'concept', 'significant', 'approach', 'analysis', 'theory', 'evidence', 'interpret']
+    wx.showLoading({ title: '加载基础详解...', mask: true })
+    // ① 基础三维度（aiWordDetail，免费）
+    wx.cloud.callFunction({
+      name: 'aiWordDetail',
+      data: { words: [{ word: word, meaning: meaning }] }
+    }).then(res1 => {
+      var r1 = res1.result || {}
+      var base = (r1.ok && r1.data && r1.data[0]) ? r1.data[0] : { word: word, meaning: meaning, root: '', synonymDiff: '', collocations: '' }
+      var baseData = [{
+        word: word, meaning: meaning,
+        root: base.root || '', synonymDiff: base.synonymDiff || '', collocations: base.collocations || '',
+        memoryTip: '', example: '', exampleZh: '',
+        dynamicLoaded: false, dynamicLocked: false
+      }]
+      this.setData({ wordDetailOpen: true, wordDetailData: baseData })
+      wx.hideLoading()
+      // ② 动态两维度（aiGenerateWordDetail，融入难词组联动）
+      wx.showLoading({ title: '生成联动例句...', mask: true })
+      return wx.cloud.callFunction({
+        name: 'aiGenerateWordDetail',
+        data: { words: [{ word: word, meaning: meaning }], wordGroup: wordGroup }
+      })
+    }).then(res2 => {
+      wx.hideLoading()
+      var r2 = res2.result || {}
+      if (r2.success && r2.data && r2.data[0]) {
+        var d = r2.data[0]
+        console.log('========== 动态详解 ==========')
+        console.log('🧠 联想记忆:', d.memoryTip)
+        console.log('📝 联动例句:', d.example)
+        console.log('   中文翻译:', d.exampleZh)
+        console.log('==============================')
+        var merged = this.data.wordDetailData.slice()
+        merged[0].memoryTip = d.memoryTip || ''
+        merged[0].example = d.example || ''
+        merged[0].exampleZh = d.exampleZh || ''
+        merged[0].dynamicLoaded = true
+        this.setData({ wordDetailData: merged })
+      } else {
+        var failed = this.data.wordDetailData.slice()
+        failed[0].dynamicLocked = true
+        this.setData({ wordDetailData: failed })
+        wx.showToast({ title: '动态生成失败', icon: 'none' })
+      }
+    }).catch(err => {
+      wx.hideLoading()
+      console.error('调用失败:', err)
+      wx.showToast({ title: '调用失败，请重试', icon: 'none' })
+    })
+  },
+  onCloseWordDetail() {
+    this._wdCancelled = true  // ★ 标记取消：异步动态生成完成后不再更新已关闭的弹窗
+    this.setData({ wordDetailOpen: false })
+  },
+
+  /* ====== ★ 单词详解弹窗底部按钮 ====== */
+
+  /** 是否付费用户 */
+  _isPaidUser() {
+    var membershipService = require('../../services/membershipService')
+    return membershipService.isPro() || membershipService.isDevUnlocked()
+  },
+
+  /** 按钮一：用这些词生成短文 → 跳转 AI 短文页，携带难词列表自动勾选 */
+  onWdGenArticle() {
+    if (!this._isPaidUser()) { this.setData({ showWdPaywall: true }); return }
+    var words = (this.data.wordDetailData || []).map(function (d) { return d.word })
+    if (words.length === 0) return
+    getApp().globalData.pendingAiWordList = words
+    this.setData({ wordDetailOpen: false })
+    wx.switchTab({ url: '/pages/ai-reader/ai-reader' })
+  },
+
+  /** 按钮二：再生成一批详解 → 重新抽取难词生成 */
+  onWdRegenerate() {
+    if (!this._isPaidUser()) { this.setData({ showWdPaywall: true }); return }
+    if (!this.data.canRegenerate) {
+      wx.showToast({ title: '已无更多难词', icon: 'none' })
+      return
+    }
+    var excludeWords = (this.data.wordDetailData || []).map(function (d) { return d.word })
+    debugPanel.regenerateWordDetail(this, excludeWords)
+  },
+
+  /* ====== 付费引导弹窗 ====== */
+  onCloseWdPaywall() { this.setData({ showWdPaywall: false }) },
+
+  async onWdPaywallOpen() {
+    this.setData({ showWdPaywall: false })
+    var membershipService = require('../../services/membershipService')
+    var res = await membershipService.payOrder('monthly')
+    if (res.ok) wx.showToast({ title: '开通成功！', icon: 'success' })
+    else wx.showToast({ title: res.error || '开通失败', icon: 'none' })
+  },
+
+  onWdPaywallTry() {
+    // ★ 免费体验仅限一次，标记存本地（换设备会丢失，个人主体可接受；如需持久化改云数据库）
+    var used = wx.getStorageSync('free_trial_used')
+    if (used) {
+      wx.showToast({ title: '免费体验已用过，请开通会员', icon: 'none' })
+      return
+    }
+    this.setData({ showWdPaywall: false })
+    var membershipService = require('../../services/membershipService')
+    membershipService.triggerDevUnlock()
+    wx.setStorageSync('free_trial_used', true)
+    wx.showToast({ title: '已开启体验', icon: 'success' })
   },
 
   onShareAppMessage() {

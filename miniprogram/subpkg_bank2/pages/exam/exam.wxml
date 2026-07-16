@@ -66,6 +66,10 @@
           <view class="mr-content">
             <text class="mr-label">释义</text>
             <text class="mr-text">{{currentWord.meaning}}</text>
+            <view class="etymology-row" wx:if="{{currentWord.etymology}}">
+              <text class="ety-label">词根</text>
+              <text class="ety-text">{{currentWord.etymology.r}} · {{currentWord.etymology.m}}</text>
+            </view>
           </view>
         </block>
         <view class="mr-placeholder" wx:else>

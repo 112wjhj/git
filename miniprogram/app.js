@@ -2,9 +2,13 @@ const dataManager = require('./services/dataManager')
 const changelog = require('./utils/changelog')
 const membershipService = require('./services/membershipService')
 const BASIC_WORD_MAP = require('./utils/basicWordMap')
+const ETYMOLOGY_MAP = require('./data/etymology')
 
 App({
   globalData: {
+    /** ★ 开发者调试模式 — 上线前改为 false 即可关闭所有调试入口 */
+    DEBUG_MODE: true,
+
     /** ★ 自定义 TabBar 总高度（px），由 custom-tab-bar 组件计算并写入
      *   包含栏自身高度 + 底部安全区，平板/手机自动适配。
      *   tabBar 页面的 padding-bottom 应以此为基准。 */
@@ -17,7 +21,12 @@ App({
     fullWordMap: {},
 
     /** 上次构建映射表的时间戳（用于 onShow 节流） */
-    _lastBuildMapTime: 0
+    _lastBuildMapTime: 0,
+
+    /** ★ 全局词根词缀映射表
+     *   格式: { "concept": { r:"con- + cept", m:"把东西拿到一起→概念" }, ... }
+     *   启动时从 static data 加载，运行期通过 etymologyLookup 补充 AI 数据 */
+    etymologyMap: ETYMOLOGY_MAP,
   },
 
   onLaunch() {

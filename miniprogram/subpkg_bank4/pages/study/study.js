@@ -6,9 +6,17 @@ const exampleLookup = require('../../../utils/exampleLookup')
 const aiArticleService = require('../../../services/aiArticleService')
 const membershipService = require('../../../services/membershipService')
 
-// ★ 造句功能：标记词阈值
-const SENTENCE_THRESHOLD = 15
-const SENTENCE_THRESHOLD_2 = 20
+// ★ 造句功能：动态推荐选词工具
+const SENTENCE_MAX = 15
+const SENTENCE_MIN = 3
+
+/** 动态推荐数量 */
+function getRecommendedCount(todayMarkedTotal) {
+  if (todayMarkedTotal >= 20) return 12
+  if (todayMarkedTotal >= 10) return 8
+  if (todayMarkedTotal >= SENTENCE_MIN) return todayMarkedTotal
+  return 0
+}
 
 /**
  * 流式学习：5分钟背 + 2分钟微复习循环，单词不重复
@@ -120,7 +128,11 @@ Page({
     articleStatus: '',
     articleBannerText: '',
     articleBannerHidden: false,
-    grammarHintText: '',
+    // ★ 选词弹窗
+    sentenceSelectOpen: false,
+    sentenceSelectWords: [],
+    sentenceSelectedMap: {},
+    sentenceSelectedCount: 0,
   },
 
   _allWords: [],
@@ -200,6 +212,7 @@ Page({
     }
     // 从本地音节表补充 syllables 字段
     this._enrichWords(partWords)
+    this._enrichEtymology(partWords)
     const sylCnt = partWords.filter(w => w.syllables).length
     console.log('[study] 音节覆盖率:', sylCnt + '/' + partWords.length)
     if (partWords[1]) console.log('[study] 示例:', partWords[1].word, '→', partWords[1].syllables || '(无)')
@@ -261,6 +274,19 @@ Page({
     }
   
 },
+
+  /** 从全局 etymologyMap 补充词根词缀字段 */
+  _enrichEtymology(words) {
+    const app = getApp()
+    const map = app && app.globalData && app.globalData.etymologyMap
+    if (!map) return
+    for (const w of words) {
+      const key = (w.word || '').toLowerCase().trim()
+      if (map[key] && !w.etymology) {
+        w.etymology = map[key]
+      }
+    }
+  },
 
   /** 异步加载完整词库索引，用于易混词检测 */
   async _initConfusableIndex() {
@@ -758,7 +784,6 @@ Page({
     const w = this.data.currentWord
     if (!w || !w.id) return
     const words = this.data.aiSentenceWords.slice()
-    // 去重
     for (let i = 0; i < words.length; i++) {
       if (words[i].word === w.word) {
         wx.showToast({ title: '已添加过这个词', icon: 'none' })
@@ -767,26 +792,72 @@ Page({
     }
     words.push({ word: w.word, meaning: w.meaning || '' })
     this.setData({ aiSentenceWords: words })
+    wx.showToast({ title: '已添加(' + words.length + ')', icon: 'none' })
+  },
 
-    // 阈值检测：15 或 20 时弹确认
-    if (words.length === SENTENCE_THRESHOLD || words.length === SENTENCE_THRESHOLD_2) {
-      // ★ 生成语法提示文字
-      var grammarHint = ''
-      try {
-        var savedG = wx.getStorageSync('lastGrammarSettings') || {}
-        var gKeys = Object.keys(savedG).filter(function (k) { return savedG[k] })
-        if (gKeys.length > 0) {
-          var GL = { relative:'定语从句',adverbial:'状语从句',passive:'被动语态',subjunctive:'虚拟语气',inversion:'倒装句',emphatic:'强调句',nonfinite:'非谓语动词',noun_clause:'名词性从句',parallel:'并列结构',rhetorical:'修辞问句',present_simple:'一般现在时',past_simple:'一般过去时',present_perfect:'现在完成时',past_perfect:'过去完成时',present_continuous:'现在进行时',future_simple:'一般将来时',active_voice:'主动语态',passive_voice:'被动语态为主' }
-          var gLabels = gKeys.map(function (k) { return GL[k] || k })
-          grammarHint = '语法设置：沿用上次设置（' + gLabels.join('、') + '）'
-        } else {
-          grammarHint = '语法设置：未指定，去AI短文页可设置语法偏好'
-        }
-      } catch (e) { grammarHint = '语法设置：未指定' }
-      this.setData({ showSentenceConfirm: true, grammarHintText: grammarHint })
-    } else {
-      wx.showToast({ title: '已添加(' + words.length + ')', icon: 'none' })
+  /** 打开选词弹窗（手动触发，由用户主动点击） */
+  onOpenSentenceSelect() {
+    var words = this.data.aiSentenceWords.slice()
+    if (words.length < SENTENCE_MIN) {
+      wx.showToast({ title: '至少标记 ' + SENTENCE_MIN + ' 个单词才能生成', icon: 'none' })
+      return
     }
+    var recCount = getRecommendedCount(words.length)
+    var selectedMap = {}
+    for (var i = 0; i < Math.min(recCount, words.length); i++) {
+      selectedMap[i] = true
+    }
+    this.setData({
+      sentenceSelectOpen: true,
+      sentenceSelectWords: words,
+      sentenceSelectedMap: selectedMap,
+      sentenceSelectedCount: Math.min(recCount, words.length)
+    })
+  },
+
+  /** 切换选词弹窗中的单词勾选 */
+  onToggleWordSelect(e) {
+    var idx = parseInt(e.currentTarget.dataset.idx)
+    var map = this.data.sentenceSelectedMap
+    var keys = Object.keys(map).filter(function(k) { return map[k] })
+    var selCount = keys.length
+    if (map[idx]) {
+      map[idx] = false
+      selCount--
+    } else {
+      if (selCount >= SENTENCE_MAX) {
+        wx.showToast({ title: '最多选择 ' + SENTENCE_MAX + ' 个单词', icon: 'none' })
+        return
+      }
+      map[idx] = true
+      selCount++
+    }
+    this.setData({ sentenceSelectedMap: map, sentenceSelectedCount: selCount })
+  },
+
+  /** 确认选词并生成 */
+  onConfirmSentenceSelect() {
+    var words = this.data.sentenceSelectWords
+    var map = this.data.sentenceSelectedMap
+    var selected = []
+    for (var i = 0; i < words.length; i++) {
+      if (map[i]) selected.push(words[i])
+    }
+    if (selected.length < SENTENCE_MIN) {
+      wx.showToast({ title: '至少选择 ' + SENTENCE_MIN + ' 个单词', icon: 'none' })
+      return
+    }
+    // 重置弹窗并开始生成
+    this.setData({
+      sentenceSelectOpen: false,
+      aiSentenceWords: selected,
+    })
+    this._startBackgroundGenerate()
+  },
+
+  /** 关闭选词弹窗 */
+  onCloseSentenceSelect() {
+    this.setData({ sentenceSelectOpen: false })
   },
 
   /** 确认弹窗 - 立即生成（后台静默，不中断学习） */
@@ -795,120 +866,53 @@ Page({
     this._startBackgroundGenerate()
   },
 
-  /** ★ 后台静默生成（集成「笔灵」风格匹配） */
+  /** ★ AI 短文生成（「笔灵」风格匹配） */
   _startBackgroundGenerate() {
     var self = this
     var words = this.data.aiSentenceWords.slice()
-
-    // 存入 localStorage，防止页面退出丢失
     try { wx.setStorageSync('qb_ai_pending_words', words) } catch (e) {}
 
-    // ★ 「笔灵」智能风格匹配
-    var genreMatch = aiArticleService.matchGenre(words)
-    self._genreMatch = genreMatch
-
-    // ★ 读取语法设置
-    var grammarLabel = ''
-    try {
-      var savedGrammar = wx.getStorageSync('lastGrammarSettings') || {}
-      var grammarKeys = Object.keys(savedGrammar).filter(function (k) { return savedGrammar[k] })
-      if (grammarKeys.length > 0) {
-        var GRAMMAR_LABELS = {
-          relative: '定语从句', adverbial: '状语从句', passive: '被动语态', subjunctive: '虚拟语气',
-          inversion: '倒装句', emphatic: '强调句', nonfinite: '非谓语动词', noun_clause: '名词性从句',
-          parallel: '并列结构', rhetorical: '修辞问句',
-          present_simple: '一般现在时', past_simple: '一般过去时', present_perfect: '现在完成时',
-          past_perfect: '过去完成时', present_continuous: '现在进行时', future_simple: '一般将来时',
-          active_voice: '主动语态', passive_voice: '被动语态为主'
-        }
-        var labels = grammarKeys.map(function (k) { return GRAMMAR_LABELS[k] || k })
-        grammarLabel = '语法：' + labels.join('、')
-      } else {
-        grammarLabel = '语法：未指定'
-      }
-    } catch (e) { grammarLabel = '语法：未指定' }
-
-    var bannerText = '✨ 短文正在后台生成中...'
-    if (genreMatch.hitCount > 0) {
-      bannerText = '✨ 笔灵已匹配【' + genreMatch.genreLabel + '】风格，正在生成...'
-    }
-    if (grammarLabel && grammarLabel !== '语法：未指定') {
-      bannerText += '（' + grammarLabel + '）'
-    }
-
-    // 显示提示条
+    var bannerText = '✨ 短文正在后台生成...'
     self.setData({
       articleStatus: 'generating',
       articleBannerText: bannerText,
       articleBannerHidden: false
     })
 
-    // 会员检查
     var check = membershipService.canGenerateToday()
     if (!check.ok) {
-      self.setData({
-        articleStatus: 'failed',
-        articleBannerText: '⚠️ 今日额度已用完，开通会员可无限生成'
-      })
+      self.setData({ articleStatus: 'failed', articleBannerText: '⚠️ 今日额度已用完' })
       return
     }
 
-    // 消耗额度后生成
     if (check.reason !== 'pro' && check.reason !== 'dev') {
       membershipService.consumeQuota().then(function () {
-        self._doGenerate(words, genreMatch)
+        self._doGenerate(words)
       }).catch(function () {
-        self._doGenerate(words, genreMatch)
+        self._doGenerate(words)
       })
     } else {
-      self._doGenerate(words, genreMatch)
+      self._doGenerate(words)
     }
   },
 
-  /** 执行生成（Promise 模式，不阻塞 UI） */
-  _doGenerate(words, genreMatch) {
+  /** 执行短文生成 */
+  _doGenerate(words) {
     var self = this
-    var opts = {}
-    if (genreMatch && genreMatch.genreKey) {
-      opts.genreKey = genreMatch.genreKey
-    }
-    // ★ 沿用上次保存的语法偏好（付费用户）
-    try {
-      var savedGrammar = wx.getStorageSync('lastGrammarSettings') || {}
-      var grammarKeys = Object.keys(savedGrammar).filter(function (k) { return savedGrammar[k] })
-      if (grammarKeys.length > 0) {
-        opts.grammar = grammarKeys
-      }
-    } catch (e) {}
-    aiArticleService.generateArticle(words, opts).then(function (res) {
+    aiArticleService.generateArticle(words, {}).then(function (res) {
       if (res.ok) {
-        // 生成成功 - cacheArticle 已在 generateArticle 内部调用
-        try {
-          wx.removeStorageSync('qb_ai_pending_words')
-          wx.setStorageSync('qb_ai_article_new', true)
-        } catch (e) {}
+        try { wx.removeStorageSync('qb_ai_pending_words') } catch (e) {}
+        try { wx.setStorageSync('qb_ai_article_new', true) } catch (e) {}
         self.setData({
           articleStatus: 'done',
           articleBannerText: '✅ 短文已生成，点击查看',
           aiSentenceWords: []
         })
-        // 5 秒后自动收起提示条
-        setTimeout(function () {
-          if (self.data.articleStatus === 'done') {
-            self.setData({ articleBannerHidden: true })
-          }
-        }, 5000)
       } else {
-        self.setData({
-          articleStatus: 'failed',
-          articleBannerText: '⚠️ 短文生成失败，点击重试'
-        })
+        self.setData({ articleStatus: 'failed', articleBannerText: '❌ 短文生成失败，点击重试' })
       }
     }).catch(function () {
-      self.setData({
-        articleStatus: 'failed',
-        articleBannerText: '⚠️ 短文生成失败，点击重试'
-      })
+      self.setData({ articleStatus: 'failed', articleBannerText: '❌ 网络错误，请重试' })
     })
   },
 
@@ -921,7 +925,6 @@ Page({
     }
   },
 
-  /** 页面加载时检查未完成的生成任务 */
   _checkPendingGenerate() {
     try {
       var pending = wx.getStorageSync('qb_ai_pending_words')

@@ -61,6 +61,19 @@ Page({
     }
   },
 
+  /** 从全局 etymologyMap 补充词根词缀字段 */
+  _enrichEtymology(words) {
+    const app = getApp()
+    const map = app && app.globalData && app.globalData.etymologyMap
+    if (!map) return
+    for (const w of words) {
+      const key = (w.word || '').toLowerCase().trim()
+      if (map[key] && !w.etymology) {
+        w.etymology = map[key]
+      }
+    }
+  },
+
   /** 保存进度到 storage */
   saveProgress() {
     if (this.data.showResult) return
@@ -119,6 +132,7 @@ Page({
 
     // 诊断 + 音节补充
     this._enrichWords(words)
+    _enrichEtymology(words)
     const sylCnt = words.filter(w => w.syllables).length
     console.log('[exam] 音节覆盖率:', sylCnt + '/' + words.length)
     if (words[1]) console.log('[exam] 示例:', words[1].word, '→', words[1].syllables || '(无)')
@@ -550,7 +564,7 @@ Page({
   onShareAppMessage() {
     return {
       title: `七遍词 · ${this.data.bankName || '选词'}`,
-      path: `/subpkg_bank4/pages/exam/exam?bankId=${this.data.bankId || ''}`
+      path: `/subpkg_bank1/pages/exam/exam?bankId=${this.data.bankId || ''}`
     }
   }
 })

@@ -12,8 +12,8 @@
  * ★ 属性：
  *   words: [{word, meaning}] — 本次学过的单词列表
  */
-var membershipService = require('../../../services/membershipService')
-var aiArticleService = require('../../../services/aiArticleService')
+var membershipService = require('../../services/membershipService')
+var aiArticleService = require('../../services/aiArticleService')
 
 Component({
   properties: {

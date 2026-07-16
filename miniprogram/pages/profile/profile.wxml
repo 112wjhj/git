@@ -5,7 +5,7 @@
     <view class="streak-card">
       <view class="streak-fire">🔥</view>
       <text class="streak-num">{{streakDays}}</text>
-      <text class="streak-label">连续打卡天数</text>
+      <text class="streak-label" data-debugtap="1" bindtap="onDebugTap">连续打卡天数</text>
       <text class="streak-sub">每一次坚持，都在让未来更清晰</text>
       <text class="streak-status {{checkedInToday ? 'checked' : ''}}">
         {{checkedInToday ? '今日已打卡 ✅' : '今日尚未打卡'}}
@@ -190,5 +190,109 @@
   <view class="footer-quote">
     <text class="fq-line">不积跬步，无以至千里</text>
     <text class="fq-line">不积小流，无以成江海</text>
+  </view>
+
+  <!-- ===== 🛠 开发者调试面板 ===== -->
+  <view class="debug-mask" wx:if="{{debugPanelOpen}}" bindtap="onDebugClose">
+    <view class="debug-card" catchtap="noop">
+      <view class="debug-header">
+        <text class="debug-title">🛠 开发者调试面板</text>
+        <text class="debug-close" bindtap="onDebugClose">✕</text>
+      </view>
+      <view class="debug-body">
+        <view class="debug-btn debug-btn-demo" bindtap="onDebugDemoDetail">🖼 演示详解弹窗（本地假数据）</view>
+        <view class="debug-btn debug-btn-e2e" bindtap="onDebugE2ETest">🚀 端到端测试：混元AI详解（真实）</view>
+        <view class="debug-btn debug-btn-test" bindtap="onDebugTestDetail">🔬 测试：五维详解生成（abandon）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateFew">📝 模拟完成学习（少量标记：5 词）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateMany">📚 模拟完成学习（大量标记：25 词）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateNone">🚫 模拟完成学习（无标记）</view>
+        <view class="debug-btn debug-btn-danger" bindtap="onDebugClear">🗑 清空测试数据</view>
+        <view class="debug-btn" bindtap="onDebugShowMarked">👁 查看今日标记单词</view>
+        <view class="debug-btn debug-btn-warn" bindtap="onDebugForceGenerate">⚡ 强制生成详解</view>
+      </view>
+      <view class="debug-footer">
+        <text class="debug-note">DEBUG_MODE=true · 上线前关闭</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== ★ 单词详解弹窗（基础免费 + 动态付费） ===== -->
+  <view class="wd-mask" wx:if="{{wordDetailOpen}}" bindtap="onCloseWordDetail">
+    <view class="wd-panel" catchtap="noop">
+      <view class="wd-header">
+        <text class="wd-title">🔍 单词详解</text>
+        <text class="wd-close" bindtap="onCloseWordDetail">✕</text>
+      </view>
+      <scroll-view class="wd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="wd-card" wx:for="{{wordDetailData}}" wx:key="word">
+          <text class="wd-word">{{item.word}}</text>
+          <text class="wd-meaning">{{item.meaning}}</text>
+
+          <!-- ★ 基础三维度全空时的兜底提示（DB无缓存+AI失败） -->
+          <view class="wd-section" wx:if="{{!item.root && !item.synonymDiff && !item.collocations}}">
+            <view class="wd-locked">暂无基础数据，请稍后重试</view>
+          </view>
+
+          <!-- ① 词根词缀拆解（基础·免费） -->
+          <view class="wd-section" wx:if="{{item.root}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">①</text><text class="wd-label">词根词缀拆解</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.root}}</text>
+          </view>
+
+          <!-- ② 常见搭配（基础·免费） -->
+          <view class="wd-section" wx:if="{{item.collocations}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">②</text><text class="wd-label">常见搭配</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.collocations}}</text>
+          </view>
+
+          <!-- ③ 近义词辨析（基础·免费） -->
+          <view class="wd-section" wx:if="{{item.synonymDiff}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">③</text><text class="wd-label">近义词辨析</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.synonymDiff}}</text>
+          </view>
+
+          <!-- ④ AI 联想记忆（动态·付费） -->
+          <view class="wd-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">④</text><text class="wd-label">AI 联想记忆</text><text class="wd-paid-tag">付费</text></view>
+            <text class="wd-value" wx:if="{{item.dynamicLoaded}}">{{item.memoryTip}}</text>
+            <view class="wd-loading" wx:else>生成中...</view>
+          </view>
+
+          <!-- ⑤ 联动例句（动态·付费·融入难词组） -->
+          <view class="wd-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">⑤</text><text class="wd-label">联动例句</text><text class="wd-paid-tag">付费</text></view>
+            <block wx:if="{{item.dynamicLoaded && item.example}}">
+              <text class="wd-value en">{{item.example}}</text>
+              <text class="wd-value zh" wx:if="{{item.exampleZh}}">{{item.exampleZh}}</text>
+            </block>
+            <view class="wd-loading" wx:else>生成中...</view>
+          </view>
+
+          <!-- ★ 统一付费引导（放最下方，仅未付费时显示） -->
+          <view class="wd-section" wx:if="{{item.dynamicLocked}}">
+            <view class="wd-locked">🔒 开通会员，解锁 AI 联想记忆 + 联动例句</view>
+          </view>
+        </view>
+
+        <!-- ★ 底部操作按钮（付费功能） -->
+        <view class="wd-actions">
+          <view class="wd-btn wd-btn-primary" bindtap="onWdGenArticle">📝 用这些词生成短文</view>
+          <view class="wd-btn wd-btn-text {{canRegenerate ? '' : 'wd-btn-disabled'}}" bindtap="onWdRegenerate">🔄 再生成一批</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ★ 付费引导弹窗 -->
+  <view class="wd-paywall-mask" wx:if="{{showWdPaywall}}" bindtap="onCloseWdPaywall">
+    <view class="wd-paywall" catchtap="noop">
+      <text class="wd-paywall-title">💎 会员专属功能</text>
+      <text class="wd-paywall-desc">「生成短文」和「再生成一批」是会员专属功能。开通月卡（18元/月），解锁全部 AI 能力，每天 AI 帮你攻克难词。</text>
+      <view class="wd-paywall-btns">
+        <view class="wd-paywall-btn wd-paywall-primary" bindtap="onWdPaywallOpen">立即开通</view>
+        <view class="wd-paywall-btn wd-paywall-text" bindtap="onWdPaywallTry">免费体验一次</view>
+        <view class="wd-paywall-btn wd-paywall-cancel" bindtap="onCloseWdPaywall">暂不需要</view>
+      </view>
+    </view>
   </view>
 </view>

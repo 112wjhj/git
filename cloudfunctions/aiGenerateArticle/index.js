@@ -336,7 +336,7 @@ exports.main = async function (event, context) {
       // ★ 生成（重试时带入反馈）
       var promptData = buildPrompt(trimmed, genre, count, retryFeedback || undefined, grammar)
       var rawText = await callAI({
-        provider: 'deepseek',
+        provider: 'hunyuan',
         messages: promptData.messages,
         timeout: 30000,
         maxRetries: 1
@@ -348,7 +348,7 @@ exports.main = async function (event, context) {
       var T2 = Date.now()
       var reviewPrompt = buildReviewPrompt(article)
       var reviewRaw = await callAI({
-        provider: 'deepseek',
+        provider: 'hunyuan',
         messages: reviewPrompt.messages,
         timeout: 20000,
         maxRetries: 1,
@@ -414,7 +414,7 @@ exports.main = async function (event, context) {
     } else if (errMsg.indexOf('401') >= 0 || errMsg.indexOf('Unauthorized') >= 0) {
       errMsg = 'API Key 无效，请联系管理员'
     } else if (errMsg.indexOf('429') >= 0) {
-      errMsg = 'AI 服务繁忙，请稍后重试'
+      errMsg = 'AI 服务繁忙或额度不足，请稍后重试'
     } else if (errMsg.indexOf('JSON') >= 0 || errMsg.indexOf('parse') >= 0) {
       errMsg = 'AI 返回格式异常，请重试'
     }
