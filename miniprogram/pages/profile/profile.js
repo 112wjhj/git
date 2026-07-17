@@ -24,6 +24,11 @@ Page({
     wordDetailData: [],
     canRegenerate: false,
     showWdPaywall: false,
+    // ★ 存储管理
+    storagePercent: 0,
+    storageCurrentKB: 0,
+    storageLimitKB: 0,
+    cleanableKB: 0,
     totalWords: 0,
     streakDays: 0,
     checkedInToday: false,
@@ -65,6 +70,50 @@ Page({
     this.computeStats()
     this.checkRecommendation()
     this.setData({ tabBarPad: getTabBarPad() })
+    // ★ 加载存储状态
+    this._loadStorageStatus()
+  },
+
+  /** ★ 存储管理 */
+  _loadStorageStatus() {
+    try {
+      var storageCleaner = require('../../utils/storageCleaner')
+      var status = storageCleaner.getStorageStatus()
+      var cleanable = storageCleaner.getCleanableSize()
+      this.setData({
+        storagePercent: status.percent,
+        storageCurrentKB: status.currentKB,
+        storageLimitKB: status.limitKB,
+        cleanableKB: cleanable.totalKB
+      })
+    } catch (e) {}
+  },
+
+  onCleanCache() {
+    var self = this
+    var cleanable = this.data.cleanableKB
+    wx.showModal({
+      title: '清理缓存',
+      content: cleanable > 0
+        ? '预计可释放约 ' + cleanable + 'KB 空间，包括过期的AI缓存和音频缓存。学习进度不受影响。'
+        : '将清理所有AI缓存和音频缓存。学习进度不受影响。',
+      confirmText: '立即清理',
+      cancelText: '取消',
+      success: function (res) {
+        if (!res.confirm) return
+        wx.showLoading({ title: '清理中...', mask: true })
+        try {
+          var storageCleaner = require('../../utils/storageCleaner')
+          var freedKB = storageCleaner.manualClean()
+          wx.hideLoading()
+          wx.showToast({ title: '已释放 ' + freedKB + 'KB', icon: 'none', duration: 2000 })
+          self._loadStorageStatus()
+        } catch (e) {
+          wx.hideLoading()
+          wx.showToast({ title: '清理失败', icon: 'none' })
+        }
+      }
+    })
   },
 
   /** 同步自定义 TabBar 选中态 */
@@ -653,6 +702,24 @@ Page({
     membershipService.triggerDevUnlock()
     wx.setStorageSync('free_trial_used', true)
     wx.showToast({ title: '已开启体验', icon: 'success' })
+  },
+
+  /** ★ 语境练习入口（已完成词库） */
+  onGoPractice(e) {
+    var membershipService = require('../../services/membershipService')
+    if (!membershipService.isPro() && !membershipService.isDevUnlocked()) {
+      wx.showModal({
+        title: '💎 会员专属功能',
+        content: '语境练习场是会员专属功能。开通月卡（18元/月），解锁全部语境练习模式。',
+        confirmText: '去开通',
+        cancelText: '暂不需要',
+        success: function (res) { if (res.confirm) wx.switchTab({ url: '/pages/ai-reader/ai-reader' }) }
+      })
+      return
+    }
+    var bankId = e.currentTarget.dataset.bankid
+    var bankName = e.currentTarget.dataset.bankname || '词库'
+    wx.navigateTo({ url: '/pages/practice/practice?bankId=' + bankId + '&bankName=' + encodeURIComponent(bankName) })
   },
 
   onShareAppMessage() {

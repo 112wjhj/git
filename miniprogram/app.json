@@ -8,7 +8,13 @@
     "pages/poster/poster",
     "pages/quicktest/quicktest",
     "pages/ai-reader/ai-reader",
-    "pages/report/report"
+    "pages/report/report",
+    "pages/practice/practice",
+    "pages/practice-article/practice-article",
+    "pages/practice-cloze/practice-cloze",
+    "pages/practice-sentence/practice-sentence",
+    "pages/practice-dialogue/practice-dialogue",
+    "pages/review-reminder/review-reminder"
   ],
   "subpackages": [
     {

@@ -32,6 +32,10 @@
           <text class="bc-meta-item">{{item.mastered}}/{{item.total}} 词</text>
           <text class="bc-meta-item">第{{item.currentPart}}/{{item.partCount}} 份</text>
         </view>
+        <!-- 已完成词库：语境练习入口 -->
+        <view class="bc-practice" wx:if="{{item.currentPart > item.partCount}}" catchtap="onGoPractice" data-bankid="{{item.bankId}}" data-bankname="{{item.bankName}}">
+          <text>🎯 语境练习</text>
+        </view>
       </view>
     </view>
   </view>

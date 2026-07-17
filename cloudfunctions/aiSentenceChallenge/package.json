@@ -1,0 +1,1 @@
+{ "name": "aiSentenceChallenge", "version": "1.0.0", "main": "index.js", "dependencies": { "request-promise": "^4.2.6", "request": "^2.88.2" } }

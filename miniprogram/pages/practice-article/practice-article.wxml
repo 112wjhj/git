@@ -1,0 +1,185 @@
+<view class="page">
+  <view class="pa-header">
+    <text class="pa-title">{{bankName}} · 语境短文</text>
+    <text class="pa-sub">AI 自由选取词库单词，生成高质量英语文章</text>
+  </view>
+
+  <view class="genre-section" wx:if="{{!article}}">
+    <text class="genre-section-title">选择体裁</text>
+    <view class="genre-grid">
+      <view class="genre-item {{selectedGenre === item.key ? 'active' : ''}}" wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
+        <text class="genre-item-icon">{{item.icon}}</text>
+        <text class="genre-item-label">{{item.label}}</text>
+      </view>
+    </view>
+    <view class="generate-btn {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
+      <text>{{generating ? 'AI 创作中...' : '✨ 生成语境短文'}}</text>
+    </view>
+    <text class="generate-hint">AI 将从词库中自由选取单词，融入一篇完整文章</text>
+  </view>
+
+  <view class="loading-area" wx:if="{{generating}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">AI 正在创作中，约需 15-30 秒...</text>
+  </view>
+
+  <view class="article-area" wx:if="{{article && !generating}}">
+    <text class="article-title">{{article.title}}</text>
+    <view class="article-meta">
+      <text class="article-genre">{{genreLabel}}</text>
+      <text class="article-words">{{article.wordCount}} 词</text>
+    </view>
+
+    <!-- ★ 全局开关：显示/收起所有知识卡片 -->
+    <view class="translation-toggle" bindtap="onToggleAllCards">
+      <text class="tt-text">{{showAllCards ? '📌 收起全部讲解' : '👁 显示全部讲解'}}</text>
+    </view>
+
+    <!-- 正文 -->
+    <view class="article-content">
+      <view class="article-sentence" wx:for="{{article.sentences}}" wx:key="index">
+        <view class="sentence-en-row">
+          <view class="sentence-en-words">
+            <text wx:for="{{item.tokens}}" wx:for-item="token" wx:for-index="tIdx" wx:key="tIdx">
+              <text wx:if="{{token.isBankWord}}" class="word-bank" bindtap="onWordTap" data-word="{{token.text}}">{{token.text}}</text>
+              <text wx:elif="{{token.isWord}}" class="word-clickable" bindtap="onWordTap" data-word="{{token.text}}">{{token.text}}</text>
+              <text wx:else>{{token.text}}</text>
+            </text>
+          </view>
+          <!-- ★ 小圆点 -->
+          <view class="sentence-dot {{(showAllCards && individualCardIdx !== index) || (!showAllCards && individualCardIdx === index) ? 'active' : ''}}" bindtap="onDotTap" data-idx="{{index}}"></view>
+        </view>
+
+        <!-- ★ 知识卡片（全局开关+单句控制联动） -->
+        <view class="knowledge-card" wx:if="{{(showAllCards && individualCardIdx !== index) || (!showAllCards && individualCardIdx === index)}}">
+          <!-- 翻译 -->
+          <view class="kc-section">
+            <text class="kc-label">翻译</text>
+            <text class="kc-text">{{item.zh}}</text>
+          </view>
+          <!-- 语法 -->
+          <block wx:if="{{item.labelGroups.grammar.length > 0}}">
+            <view class="kc-divider"></view>
+            <view class="kc-section" wx:for="{{item.labelGroups.grammar}}" wx:for-item="g" wx:key="*this">
+              <view class="kc-tag-row"><text class="kc-tag grammar">语法</text><text class="kc-name">{{g.name}}</text></view>
+              <text class="kc-explanation" wx:if="{{g.explanation}}">{{g.explanation}}</text>
+              <text class="kc-example" wx:if="{{g.example}}">例：{{g.example}}</text>
+            </view>
+          </block>
+          <!-- 时态 -->
+          <block wx:if="{{item.labelGroups.tense.length > 0}}">
+            <view class="kc-divider"></view>
+            <view class="kc-section" wx:for="{{item.labelGroups.tense}}" wx:for-item="t" wx:key="*this">
+              <view class="kc-tag-row"><text class="kc-tag tense">时态</text><text class="kc-name">{{t.name}}</text></view>
+              <text class="kc-explanation" wx:if="{{t.explanation}}">{{t.explanation}}</text>
+              <text class="kc-example" wx:if="{{t.example}}">例：{{t.example}}</text>
+            </view>
+          </block>
+          <!-- 句型 -->
+          <block wx:if="{{item.labelGroups.pattern.length > 0}}">
+            <view class="kc-divider"></view>
+            <view class="kc-section" wx:for="{{item.labelGroups.pattern}}" wx:for-item="p" wx:key="*this">
+              <view class="kc-tag-row"><text class="kc-tag pattern">句型</text><text class="kc-name">{{p.name}}{{p.patternCn ? '（' + p.patternCn + '）' : ''}}</text></view>
+              <text class="kc-structure" wx:if="{{p.structure}}">结构：{{p.structure}}</text>
+              <text class="kc-explanation" wx:if="{{p.explanation}}">{{p.explanation}}</text>
+              <text class="kc-example" wx:if="{{p.example}}">例：{{p.example}}</text>
+            </view>
+          </block>
+          <!-- ★ 句子精讲 -->
+          <block wx:if="{{item.analysis}}">
+            <view class="kc-divider"></view>
+            <view class="kc-section">
+              <text class="kc-label">句子精讲</text>
+              <text class="kc-analysis">{{item.analysis}}</text>
+            </view>
+          </block>
+          <!-- ★ 笔记区域 -->
+          <view class="kc-divider"></view>
+          <view class="kc-section kc-note-section">
+            <!-- 已有笔记 -->
+            <block wx:if="{{sentenceNotes[index]}}">
+              <text class="kc-note-label">我的笔记：</text>
+              <text class="kc-note-text">{{sentenceNotes[index].text}}</text>
+              <view class="kc-note-actions">
+                <text class="kc-note-edit" bindtap="onWriteNote" data-idx="{{index}}">编辑</text>
+                <text class="kc-note-del" bindtap="onDeleteNote" data-idx="{{index}}">删除</text>
+              </view>
+            </block>
+            <!-- 无笔记 → 写笔记按钮 -->
+            <view wx:else class="kc-note-btn" bindtap="onWriteNote" data-idx="{{index}}">📝 写笔记</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 覆盖率 -->
+    <view class="coverage-section">
+      <view class="coverage-header" bindtap="onToggleCoverage">
+        <text class="coverage-title">本文使用了词库中 {{article.usedWords.length}} 个单词，覆盖率 {{article.coverage}}%</text>
+        <text class="coverage-arrow">{{showCoverage ? '▼' : '▶'}}</text>
+      </view>
+      <view class="coverage-words" wx:if="{{showCoverage}}">
+        <text class="coverage-word" wx:for="{{article.usedWords}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 本轮进度 -->
+    <view class="rotation-progress">
+      <text class="rp-text">本轮已练习 {{rotationProgress.used}}/{{rotationProgress.total}} 个单词（{{rotationProgress.percent}}%），第 {{rotationProgress.round}} 轮</text>
+    </view>
+
+    <!-- 核心单词 -->
+    <view class="core-words-section" wx:if="{{article.coreWords.length > 0}}">
+      <text class="cw-section-title">核心单词</text>
+      <view class="cw-list">
+        <view class="cw-item" wx:for="{{article.coreWords}}" wx:key="word">
+          <view class="cw-item-header">
+            <text class="cw-word">{{item.word}}</text>
+            <text class="cw-freq {{item.frequency}}">{{item.frequency === 'high' ? '高频' : (item.frequency === 'medium' ? '中频' : '低频')}}</text>
+          </view>
+          <text class="cw-reason">{{item.reason}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作 -->
+    <view class="article-actions">
+      <view class="action-btn" bindtap="onFavorite">{{isFavorited ? '★ 已收藏' : '☆ 收藏'}}</view>
+    </view>
+    <view class="continue-practice" bindtap="onContinuePractice">
+      <view class="cp-info">
+        <text class="cp-title">继续练习 · 完形填空</text>
+        <text class="cp-desc">基于这篇文章，挖空核心单词来挑战自己</text>
+      </view>
+      <text class="cp-arrow">›</text>
+    </view>
+    <view class="action-btn back-btn" bindtap="onBack">返回语境练习场</view>
+  </view>
+
+  <view class="error-area" wx:if="{{errorMsg && !generating && !article}}">
+    <text class="error-text">{{errorMsg}}</text>
+    <view class="retry-btn" bindtap="onGenerate">重新生成</view>
+  </view>
+
+  <!-- 单词查词弹窗 -->
+  <view class="word-popup-mask" wx:if="{{wordPopup.show}}" bindtap="onClosePopup">
+    <view class="word-popup-card" catchtap="noop">
+      <view class="wp-close" bindtap="onClosePopup">✕</view>
+      <text class="wp-word">{{wordPopup.word}}</text>
+      <text class="wp-meaning" wx:if="{{wordPopup.meaning}}">{{wordPopup.meaning}}</text>
+      <text class="wp-meaning empty" wx:else>该单词不在你的词库中</text>
+    </view>
+  </view>
+
+  <!-- ★ 笔记弹窗 -->
+  <view class="note-popup-mask" wx:if="{{notePopup.show}}" bindtap="onCloseNote">
+    <view class="note-popup-card" catchtap="noop">
+      <text class="np-title">写笔记</text>
+      <textarea class="np-input" placeholder="记下你的理解、疑问或记忆方法..." bindinput="onNoteInput" value="{{notePopup.text}}" maxlength="200" />
+      <view class="np-actions">
+        <view class="np-btn" bindtap="onCloseNote">取消</view>
+        <view class="np-btn primary" bindtap="onSaveNote">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

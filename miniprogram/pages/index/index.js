@@ -29,11 +29,40 @@ Page({
     showManual: false,
     // ★ 底部 TabBar 动态留白（px）
     // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
-    tabBarPad: 80
+    tabBarPad: 80,
+    // ★ 词库完成庆祝弹窗
+    showComplete: false,
+    completeData: null,
+    // ★ 词库是否已完成（控制首页入口切换）
+    bankCompleted: false,
+    debugPanelOpen: false,
+    // ★ 复习提醒
+    reviewReminder: null
   },
 
   onLoad() { this.loadData() },
-  onShow() { this.syncTabBar(); this.loadData(); this.startReminder(); this.setData({ tabBarPad: getTabBarPad() }) },
+  onShow() { this.syncTabBar(); this.loadData(); this.startReminder(); this.setData({ tabBarPad: getTabBarPad() }); this._checkReviewReminder() },
+
+  /** ★ 检测今天的复习提醒 */
+  _checkReviewReminder() {
+    try {
+      var reviewReminder = require('../../utils/reviewReminder')
+      var reminders = reviewReminder.getTodayReminders()
+      if (reminders.length > 0) {
+        this.setData({ reviewReminder: reminders[0] })
+      } else {
+        this.setData({ reviewReminder: null })
+      }
+    } catch (e) {}
+  },
+
+  /** ★ 开始复习 */
+  onGoReview() {
+    var r = this.data.reviewReminder
+    if (!r) return
+    getApp().globalData.reviewData = r
+    wx.navigateTo({ url: '/pages/review-reminder/review-reminder?sessionId=' + r.sessionId })
+  },
 
   /** 同步自定义 TabBar 选中态 */
   syncTabBar() {
@@ -113,11 +142,189 @@ Page({
         partCount: stats.partCount || 10,
         partLearned, nextPartAvailable,
         reviewTasks,
-        partArray: Array.from({ length: stats.partCount || 10 }, (_, i) => i)
+        partArray: Array.from({ length: stats.partCount || 10 }, (_, i) => i),
+        bankCompleted: plan && plan.plan.currentPart > (stats.partCount || 10)
       })
+      // ★ 调试日志：词库完成状态
+      console.log('[index] 词库状态:', this.data.bankCompleted ? '✅ 已完成' : '未完成',
+        '| currentPart:', this.data.currentPart, '/', this.data.partCount,
+        '| partLearned:', this.data.partLearned)
     } else {
       this.setData({ hasPlan: false, reviewTasks: [], allPlans: [] })
     }
+    // ★ 检测词库学完 → 庆祝弹窗
+    if (this.data._currentBankId) this._checkBankComplete(this.data._currentBankId)
+  },
+
+  /* ===== ★ 词库完成庆祝弹窗 ===== */
+  _checkBankComplete(bankId) {
+    var plan = dataManager.getStudyPlan(bankId)
+    if (!plan || plan.currentPart <= plan.partCount) return
+    var key = 'qb_celebrated_' + bankId
+    try { if (wx.getStorageSync(key)) return } catch (e) {}
+    try { wx.setStorageSync(key, Date.now()) } catch (e) {}
+    var stats = dataManager.getStats(bankId)
+    this.setData({
+      showComplete: true,
+      completeData: {
+        bankName: (stats && stats.bankName) || plan.bankName || '词库',
+        totalWords: (stats && stats.totalWords) || 0,
+        mastered: (stats && stats.masteredWords) || 0,
+        percent: (stats && stats.totalPercent) || 0
+      }
+    })
+  },
+
+  onUnlockPractice() {
+    var membershipService = require('../../services/membershipService')
+    if (!membershipService.isPro() && !membershipService.isDevUnlocked()) {
+      wx.showModal({
+        title: '💎 会员专属功能',
+        content: '语境练习场是会员专属功能。开通会员，解锁全部 AI 沉浸式练习能力。',
+        confirmText: '去开通',
+        cancelText: '暂不需要',
+        success: (res) => {
+          if (res.confirm) wx.switchTab({ url: '/pages/ai-reader/ai-reader' })
+        }
+      })
+      return
+    }
+    var d = this.data.completeData || {}
+    this.setData({ showComplete: false })
+    wx.navigateTo({
+      url: '/pages/practice/practice?bankId=' + this.data._currentBankId + '&bankName=' + encodeURIComponent(d.bankName || '词库')
+    })
+  },
+
+  onCloseComplete() { this.setData({ showComplete: false }) },
+
+  /** ★ 首页"语境练习"入口（词库完成后显示） */
+  onGoPractice() {
+    var membershipService = require('../../services/membershipService')
+    if (!membershipService.isPro() && !membershipService.isDevUnlocked()) {
+      wx.showModal({
+        title: '💎 会员专属功能',
+        content: '语境练习场是会员专属功能。开通月卡（18元/月），解锁全部语境练习模式。',
+        confirmText: '去开通',
+        cancelText: '暂不需要',
+        success: function (res) { if (res.confirm) wx.switchTab({ url: '/pages/ai-reader/ai-reader' }) }
+      })
+      return
+    }
+    wx.navigateTo({
+      url: '/pages/practice/practice?bankId=' + this.data._currentBankId + '&bankName=' + encodeURIComponent(this.data.bankName || '词库')
+    })
+  },
+
+  noop() {},
+
+  /* ===== ★ 开发者调试面板（连点标题5次开启） ===== */
+  onTitleTap() {
+    var app = getApp()
+    if (!app || !app.globalData || !app.globalData.DEBUG_MODE) return
+    this._debugTapCount = (this._debugTapCount || 0) + 1
+    if (this._debugTapTimer) clearTimeout(this._debugTapTimer)
+    var self = this
+    this._debugTapTimer = setTimeout(function () { self._debugTapCount = 0 }, 500)
+    if (this._debugTapCount >= 5) {
+      this._debugTapCount = 0
+      this.setData({ debugPanelOpen: true })
+      if (wx.vibrateShort) wx.vibrateShort({ type: 'light' })
+    }
+  },
+
+  onDebugClose() { this.setData({ debugPanelOpen: false }) },
+
+  /** 一键完成词库 */
+  onDebugCompleteBank() {
+    var allPlans = dataManager.getAllStudyPlans()
+    if (allPlans.length === 0) { wx.showToast({ title: '没有词库', icon: 'none' }); return }
+    var self = this
+    wx.showActionSheet({
+      itemList: allPlans.map(function (p) { return p.plan.bankName || p.bankId }),
+      success: function (res) {
+        var plan = allPlans[res.tapIndex]
+        var count = self._debugCompleteBank(plan.bankId)
+        wx.showToast({ title: (plan.plan.bankName || plan.bankId) + ' 已标记完成(' + count + '词)', icon: 'none', duration: 2500 })
+        self.setData({ debugPanelOpen: false })
+        self.loadData()
+      }
+    })
+  },
+
+  _debugCompleteBank(bankId) {
+    var words = dataManager.getUnknownWords(bankId) || []
+    var progress = dataManager.getProgress(bankId) || {}
+    var now = Date.now()
+    var thirtyDaysAgo = now - 30 * 24 * 3600 * 1000
+    var yesterday = now - 24 * 3600 * 1000
+    var tomorrow = now + 24 * 3600 * 1000
+    var count = 0
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i]
+      progress[w.id] = {
+        stage: 7,
+        part: 1,
+        marked: false,
+        firstStudyAt: thirtyDaysAgo,
+        lastReviewedAt: yesterday,
+        nextReviewAt: tomorrow,
+        reviewCount: 3 + Math.floor(Math.random() * 5),
+        _debug: true
+      }
+      count++
+    }
+    dataManager.saveProgress(progress, bankId)
+    var plan = dataManager.getStudyPlan(bankId)
+    if (plan) { plan.currentPart = plan.partCount + 1; dataManager.saveStudyPlan(plan) }
+    console.log('[debug] 一键完成词库:', bankId, '| 标记', count, '词')
+    return count
+  },
+
+  /** 清空词库进度（只删 _debug 标记的） */
+  onDebugClearBank() {
+    var allPlans = dataManager.getAllStudyPlans()
+    if (allPlans.length === 0) { wx.showToast({ title: '没有词库', icon: 'none' }); return }
+    var self = this
+    wx.showActionSheet({
+      itemList: allPlans.map(function (p) { return p.plan.bankName || p.bankId }),
+      success: function (res) {
+        var plan = allPlans[res.tapIndex]
+        var count = self._debugClearBank(plan.bankId)
+        wx.showToast({ title: (plan.plan.bankName || plan.bankId) + ' 进度已清空(' + count + '条)', icon: 'none', duration: 2500 })
+        self.setData({ debugPanelOpen: false })
+        self.loadData()
+      }
+    })
+  },
+
+  _debugClearBank(bankId) {
+    var progress = dataManager.getProgress(bankId) || {}
+    var count = 0
+    for (var wid in progress) {
+      if (progress[wid] && progress[wid]._debug) { delete progress[wid]; count++ }
+    }
+    dataManager.saveProgress(progress, bankId)
+    var plan = dataManager.getStudyPlan(bankId)
+    if (plan) { plan.currentPart = 1; dataManager.saveStudyPlan(plan) }
+    console.log('[debug] 清空词库进度:', bankId, '| 删除', count, '条_debug记录')
+    return count
+  },
+
+  /** 查看词库状态（控制台输出） */
+  onDebugPrintStatus() {
+    var allPlans = dataManager.getAllStudyPlans()
+    console.log('========== 词库状态 ==========')
+    allPlans.forEach(function (p) {
+      var stats = dataManager.getStats(p.bankId)
+      var completed = p.plan.currentPart > p.plan.partCount
+      console.log(p.bankId + ':', (stats.bankName || p.plan.bankName),
+        '| 总词:', stats.totalWords,
+        '| 已学:', stats.masteredWords,
+        '| 完成:', completed ? '✅' : '❌')
+    })
+    console.log('==============================')
+    wx.showToast({ title: '已打印到控制台', icon: 'none' })
   },
 
   /** 同步自定义 TabBar 选中态 */

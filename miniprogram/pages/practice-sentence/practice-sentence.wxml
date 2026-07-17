@@ -1,0 +1,69 @@
+<view class="page">
+  <!-- 进度 -->
+  <view class="sc-header">
+    <text class="sc-title">造句挑战（第 {{currentGroup + 1}}/{{totalGroups}} 组）</text>
+    <text class="sc-score">已得分：{{totalScore}}/{{currentGroup * 10}}</text>
+  </view>
+
+  <!-- 当前组单词 -->
+  <view class="word-cards">
+    <view class="word-card" wx:for="{{currentWords}}" wx:key="word">
+      <text class="wc-word">{{item.word}}</text>
+      <text class="wc-meaning" wx:if="{{item.meaning}}">{{item.meaning}}</text>
+    </view>
+  </view>
+
+  <!-- 文章参考（折叠） -->
+  <view class="reference-area" wx:if="{{referenceSentences.length > 0}}">
+    <view class="ref-header" bindtap="onToggleRef">
+      <text class="ref-title">📖 文章参考</text>
+      <text class="ref-arrow">{{showRef ? '▼' : '▶'}}</text>
+    </view>
+    <view class="ref-body" wx:if="{{showRef}}">
+      <view class="ref-sentence" wx:for="{{referenceSentences}}" wx:key="index">
+        <text class="rs-en">{{item.en}}</text>
+        <text class="rs-zh">{{item.zh}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入区 -->
+  <view class="input-area" wx:if="{{!feedback}}">
+    <textarea class="sc-input" placeholder="用上面的单词造一个通顺的英语句子..." bindinput="onInput" value="{{userSentence}}" maxlength="500" />
+    <view class="sc-submit {{userSentence ? '' : 'disabled'}}" bindtap="onSubmit">提交</view>
+  </view>
+
+  <!-- 生成中 -->
+  <view class="loading-area" wx:if="{{grading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">AI 批改中...</text>
+  </view>
+
+  <!-- AI 反馈 -->
+  <view class="feedback-area" wx:if="{{feedback && !grading}}">
+    <view class="fb-header {{feedback.correct ? 'ok' : 'no'}}">
+      <text class="fb-icon">{{feedback.correct ? '✅' : '❌'}}</text>
+      <text class="fb-score">{{feedback.score}}/10 分</text>
+    </view>
+    <text class="fb-feedback">{{feedback.feedback}}</text>
+    <view class="fb-section" wx:if="{{feedback.grammarErrors.length > 0}}">
+      <text class="fb-label">语法问题：</text>
+      <text class="fb-text" wx:for="{{feedback.grammarErrors}}" wx:key="*this">• {{item}}</text>
+    </view>
+    <view class="fb-section" wx:if="{{feedback.wordUsage}}">
+      <text class="fb-label">单词使用：</text>
+      <text class="fb-text">{{feedback.wordUsage}}</text>
+    </view>
+    <view class="fb-section" wx:if="{{feedback.suggestion}}">
+      <text class="fb-label">示范句子：</text>
+      <text class="fb-suggestion">{{feedback.suggestion}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="sc-actions" wx:if="{{feedback && !grading}}">
+    <view class="action-btn" bindtap="onRetry">重新造句</view>
+    <view class="action-btn primary" bindtap="onNext" wx:if="{{currentGroup + 1 < totalGroups}}">下一组</view>
+    <view class="action-btn primary" bindtap="onFinish" wx:else>完成挑战</view>
+  </view>
+</view>

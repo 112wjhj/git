@@ -1,0 +1,103 @@
+<view class="page">
+  <!-- 标题 -->
+  <view class="cloze-header">
+    <text class="cloze-title">{{articleTitle}}</text>
+    <text class="cloze-sub">请填写文章中缺失的单词（{{blankCount}} 个空）</text>
+  </view>
+
+  <!-- 得分（批改后） -->
+  <view class="score-bar" wx:if="{{submitted}}">
+    <text class="sb-score">{{score}}/{{blankCount}} 正确</text>
+    <text class="sb-text">{{scoreText}}</text>
+  </view>
+
+  <!-- 无文章数据 -->
+  <view class="empty-area" wx:if="{{!hasData}}">
+    <text class="empty-text">需要先生成文章才能做完形填空</text>
+    <view class="empty-btn" bindtap="onGoGenerate">去生成文章</view>
+  </view>
+
+  <!-- 逐句渲染 -->
+  <view class="article-area" wx:if="{{hasData}}">
+    <view class="sentence-block" wx:for="{{renderedSentences}}" wx:key="index" wx:for-index="sIdx">
+      <view class="sentence-content">
+        <block wx:for="{{item.segments}}" wx:for-item="seg" wx:key="sSegIdx" wx:for-index="sSegIdx">
+          <!-- 普通文本 -->
+          <text wx:if="{{seg.type === 'text'}}" class="seg-text">{{seg.content}}</text>
+          <!-- 可点击单词 -->
+          <text wx:elif="{{seg.type === 'word'}}" class="word-clickable" bindtap="onWordTap" data-word="{{seg.content}}">{{seg.content}}</text>
+          <!-- 填空输入框 -->
+          <view wx:elif="{{seg.type === 'blank'}}" class="blank-wrap">
+            <input
+              class="cloze-input {{submitted && results[seg.blankIndex].correct ? 'correct' : ''}} {{submitted && !results[seg.blankIndex].correct ? 'wrong' : ''}}"
+              data-idx="{{seg.blankIndex}}"
+              bindinput="onInput"
+              value="{{userAnswers[seg.blankIndex]}}"
+              placeholder="_____"
+              placeholder-class="cloze-placeholder"
+              style="width: {{seg.width}};"
+              disabled="{{submitted}}"
+            />
+            <!-- 批改后：正确答案 + 状态图标 -->
+            <text wx:if="{{submitted && results[seg.blankIndex].correct}}" class="blank-icon ok">✓</text>
+            <text wx:if="{{submitted && !results[seg.blankIndex].correct}}" class="blank-icon no">✗</text>
+            <text wx:if="{{submitted && !results[seg.blankIndex].correct}}" class="blank-answer">{{seg.answer}}</text>
+            <!-- 笔记按钮 -->
+            <text wx:if="{{submitted}}" class="note-btn" bindtap="onWriteNote" data-idx="{{seg.blankIndex}}">✏️</text>
+          </view>
+        </block>
+        <!-- 译按钮 -->
+        <text class="translate-btn {{item.showTranslation ? 'active' : ''}}" bindtap="onToggleTranslation" data-idx="{{sIdx}}">译</text>
+        <!-- ★ 笔记标记（只读，有笔记时显示） -->
+        <text wx:if="{{clozeNotes[sIdx]}}" class="note-marker" bindtap="onViewNote" data-idx="{{sIdx}}">📝</text>
+      </view>
+      <!-- 翻译 + 笔记（同时展示） -->
+      <view wx:if="{{item.showTranslation}}">
+        <text class="sentence-zh">{{item.zh}}</text>
+        <view wx:if="{{clozeNotes[sIdx]}}" class="cloze-note-inline" bindtap="onViewNote" data-idx="{{sIdx}}">
+          <text class="cni-label">我的笔记：</text>
+          <text class="cni-text">{{clozeNotes[sIdx].text}}</text>
+        </view>
+      </view>
+      <!-- 填空详细解释（批改后） -->
+      <block wx:if="{{submitted}}">
+        <view class="blank-explanation" wx:for="{{item.segments}}" wx:for-item="seg" wx:key="expIdx" wx:for-index="expIdx">
+          <view wx:if="{{seg.type === 'blank'}}" class="exp-card">
+            <text class="exp-word">{{seg.answer}}</text>
+            <text class="exp-text">{{results[seg.blankIndex].explanation}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="cloze-actions" wx:if="{{hasData}}">
+    <block wx:if="{{!submitted}}">
+      <view class="action-btn primary {{allFilled ? '' : 'disabled'}}" bindtap="onSubmit">提交</view>
+    </block>
+    <block wx:else>
+      <view class="action-btn" bindtap="onRetry">重新填写</view>
+      <view class="action-btn primary" bindtap="onContinueSentence">继续 · 造句挑战</view>
+    </block>
+  </view>
+
+  <!-- 单词查词弹窗 -->
+  <view class="word-popup-mask" wx:if="{{wordPopup.show}}" bindtap="onClosePopup">
+    <view class="word-popup-card" catchtap="noop">
+      <view class="wp-close" bindtap="onClosePopup">✕</view>
+      <text class="wp-word">{{wordPopup.word}}</text>
+      <text class="wp-meaning" wx:if="{{wordPopup.meaning}}">{{wordPopup.meaning}}</text>
+      <text class="wp-meaning empty" wx:else>该单词不在你的词库中</text>
+    </view>
+  </view>
+
+  <!-- ★ 笔记查看弹窗（只读） -->
+  <view class="note-popup-mask" wx:if="{{noteViewPopup.show}}" bindtap="onCloseNoteView">
+    <view class="note-popup-card" catchtap="noop">
+      <text class="np-title">📖 我的笔记</text>
+      <text class="np-text">{{noteViewPopup.text}}</text>
+      <view class="np-btn primary" bindtap="onCloseNoteView">关闭</view>
+    </view>
+  </view>
+</view>

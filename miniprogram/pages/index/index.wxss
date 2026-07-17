@@ -734,3 +734,47 @@
   font-weight: 600;
   margin-top: 6rpx;
 }
+
+/* ===== 词库完成庆祝弹窗 ===== */
+.complete-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:40rpx;}
+.complete-card{width:100%;max-width:560rpx;background:#FFF;border-radius:24rpx;padding:40rpx 32rpx;display:flex;flex-direction:column;align-items:center;animation:completeUp 0.3s ease;}
+@keyframes completeUp{from{transform:translateY(40rpx);opacity:0}to{transform:translateY(0);opacity:1}}
+.complete-emoji{font-size:72rpx;}
+.complete-title{font-size:34rpx;font-weight:800;color:#1A1A2E;margin-top:8rpx;text-align:center;}
+.complete-sub{font-size:24rpx;color:#9CA3AF;margin-top:4rpx;}
+.complete-stats{display:flex;justify-content:space-around;width:100%;margin:28rpx 0;}
+.complete-stat{display:flex;flex-direction:column;align-items:center;}
+.cs-num{font-size:44rpx;font-weight:800;color:#6366F1;}
+.cs-label{font-size:22rpx;color:#9CA3AF;margin-top:4rpx;}
+.complete-unlock{width:100%;text-align:center;background:linear-gradient(135deg,#6366F1,#4F46E5);color:#FFF;padding:24rpx 0;border-radius:14rpx;font-size:28rpx;font-weight:600;box-shadow:0 4rpx 12rpx rgba(99,102,241,0.3);}
+.complete-unlock:active{transform:scale(0.97);}
+.complete-close{font-size:24rpx;color:#9CA3AF;margin-top:16rpx;padding:8rpx;}
+/* 首页语境练习入口 */
+.practice-entry{display:flex;align-items:center;background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border-radius:16rpx;padding:28rpx 24rpx;margin-top:16rpx;border:2rpx solid #C7D2FE;}
+.practice-entry:active{transform:scale(0.98);}
+.pe-icon{font-size:44rpx;margin-right:20rpx;flex-shrink:0;}
+.pe-info{flex:1;display:flex;flex-direction:column;gap:4rpx;}
+.pe-title{font-size:30rpx;font-weight:700;color:#4F46E5;}
+.pe-desc{font-size:24rpx;color:#6366F1;}
+.pe-arrow{font-size:36rpx;color:#A5B4FC;flex-shrink:0;}
+/* ★ 复习提醒卡片 */
+.review-card{display:flex;align-items:center;gap:16rpx;background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-radius:16rpx;padding:24rpx;margin-bottom:16rpx;border:1rpx solid #FBBF24;box-shadow:0 2rpx 8rpx rgba(251,191,36,0.15);}
+.review-card:active{transform:scale(0.98);}
+.rc-icon{font-size:40rpx;flex-shrink:0;}
+.rc-info{flex:1;min-width:0;}
+.rc-title{font-size:28rpx;font-weight:700;color:#92400E;display:block;}
+.rc-desc{font-size:22rpx;color:#B45309;margin-top:4rpx;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rc-btn{font-size:24rpx;font-weight:600;color:#92400E;flex-shrink:0;}
+/* 开发者调试面板 */
+.debug-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:10000;display:flex;align-items:center;justify-content:center;padding:40rpx;}
+.debug-card{width:100%;max-width:500rpx;background:#FFF;border-radius:20rpx;padding:32rpx 24rpx;}
+.debug-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20rpx;padding-bottom:12rpx;border-bottom:1rpx solid #F1F5F9;}
+.debug-title{font-size:32rpx;font-weight:800;color:#1A1A2E;}
+.debug-close{font-size:36rpx;color:#9CA3AF;padding:8rpx;}
+.debug-body{display:flex;flex-direction:column;gap:12rpx;}
+.debug-btn{background:#F3F4F6;border-radius:12rpx;padding:22rpx;text-align:center;font-size:28rpx;font-weight:600;color:#374151;}
+.debug-btn:active{background:#E5E7EB;}
+.debug-btn-danger{background:#FEF2F2;color:#EF4444;}
+.debug-btn-danger:active{background:#FEE2E2;}
+.debug-footer{margin-top:16rpx;text-align:center;}
+.debug-note{font-size:20rpx;color:#D1D5DB;}

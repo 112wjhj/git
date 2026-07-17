@@ -265,3 +265,6 @@
   margin-top: 16rpx;
   border-top: 1rpx solid #F3F4F6;
 }
+/* 语境练习入口 */
+.bc-practice{margin-top:12rpx;padding:12rpx 20rpx;background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border-radius:12rpx;text-align:center;font-size:24rpx;color:#4F46E5;font-weight:600;border:1rpx solid #C7D2FE;}
+.bc-practice:active{transform:scale(0.97);}

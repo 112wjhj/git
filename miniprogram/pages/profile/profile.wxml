@@ -129,6 +129,16 @@
         >
           <text>🎓</text>
         </view>
+        <!-- 已完成词库：语境练习入口 -->
+        <view
+          class="bl-badge practice"
+          wx:if="{{item.completed}}"
+          catchtap="onGoPractice"
+          data-bankid="{{item.bankId}}"
+          data-bankname="{{item.bankName}}"
+        >
+          <text>🎯</text>
+        </view>
       </view>
     </view>
   </view>
@@ -178,6 +188,18 @@
           <text>{{feedbackSubmitting ? '提交中…' : '提交反馈'}}</text>
         </view>
       </view>
+    </view>
+  </view>
+
+  <!-- ★ 存储管理 -->
+  <view class="section">
+    <view class="section-title">📦 存储管理</view>
+    <view class="storage-card">
+      <view class="storage-info">
+        <text class="si-text">当前使用：{{storagePercent}}%（{{storageCurrentKB}}KB / {{storageLimitKB}}KB）</text>
+        <text class="si-hint" wx:if="{{cleanableKB > 0}}">可释放约 {{cleanableKB}}KB 缓存空间</text>
+      </view>
+      <view class="storage-btn" bindtap="onCleanCache">🧹 清理缓存</view>
     </view>
   </view>
 

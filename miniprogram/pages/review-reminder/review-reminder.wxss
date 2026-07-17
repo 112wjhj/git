@@ -1,0 +1,26 @@
+.page { min-height: 100vh; background: #F5F0FF; padding: 24rpx; box-sizing: border-box; padding-bottom: 120rpx; }
+.rr-header { text-align: center; padding: 20rpx 0; }
+.rr-title { font-size: 32rpx; font-weight: 800; color: #1A1A2E; display: block; }
+.rr-hint { font-size: 24rpx; color: #92400E; margin-top: 8rpx; display: block; background: #FEF3C7; padding: 12rpx 20rpx; border-radius: 12rpx; }
+.article-area { background: #FFF; border-radius: 16rpx; padding: 32rpx 24rpx; }
+.sentence-block { margin-bottom: 24rpx; }
+.sentence-content { display: flex; flex-wrap: wrap; align-items: flex-start; line-height: 2.4; }
+.seg-text { font-size: 30rpx; color: #374151; white-space: pre-wrap; word-break: break-word; }
+.word-clickable { font-size: 30rpx; color: #374151; }
+.word-clickable:active { background: #F3F4F6; border-radius: 4rpx; }
+/* ★ 复习单词高亮（浅黄色） */
+.word-review { font-size: 30rpx; font-weight: 700; color: #92400E; background: #FEF3C7; border-radius: 4rpx; padding: 0 4rpx; border-bottom: 2rpx solid #FBBF24; }
+.word-review:active { background: #FDE68A; }
+.translate-btn { font-size: 20rpx; color: #9CA3AF; background: #F3F4F6; border-radius: 50%; width: 40rpx; height: 40rpx; line-height: 40rpx; text-align: center; flex-shrink: 0; margin-top: 16rpx; margin-left: 4rpx; }
+.translate-btn.active { background: #6366F1; color: #FFF; }
+.sentence-zh { font-size: 24rpx; color: #9CA3AF; margin-top: 6rpx; display: block; padding-left: 12rpx; border-left: 3rpx solid #E5E7EB; }
+.rr-actions { position: fixed; bottom: 0; left: 0; right: 0; padding: 16rpx 24rpx; background: #FFF; box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06); z-index: 100; box-sizing: border-box; }
+.rr-complete-btn { background: linear-gradient(135deg, #10B981, #059669); color: #FFF; text-align: center; padding: 22rpx; border-radius: 14rpx; font-size: 28rpx; font-weight: 600; }
+.rr-complete-btn:active { transform: scale(0.98); }
+/* 弹窗 */
+.word-popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); z-index: 10000; display: flex; align-items: center; justify-content: center; }
+.word-popup-card { position: relative; width: 80%; max-width: 400rpx; background: #FFF; border-radius: 20rpx; padding: 40rpx 32rpx 32rpx; box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.12); }
+.wp-close { position: absolute; right: 16rpx; top: 16rpx; font-size: 32rpx; color: #9CA3AF; padding: 8rpx; }
+.wp-word { font-size: 40rpx; font-weight: 800; color: #1A1A2E; display: block; margin-bottom: 12rpx; }
+.wp-meaning { font-size: 28rpx; color: #374151; line-height: 1.6; display: block; }
+.wp-meaning.empty { color: #9CA3AF; font-style: italic; }

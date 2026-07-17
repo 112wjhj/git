@@ -113,7 +113,7 @@
 
       <!-- ★ 「笔灵」智能风格匹配提示 -->
       <view class="genre-match-hint" wx:if="{{showGenreMatch && autoGenreMatch}}">
-        <text class="genre-match-icon">🧠</text>
+        <text class="genre-match-icon">✨</text>
         <view class="genre-match-text">
           <text class="genre-match-title">「笔灵」已根据你的单词，自动匹配了【{{autoGenreMatch.genreLabel}}】风格</text>
           <text class="genre-match-detail" wx:if="{{autoGenreMatch.hitKeywords.length > 0}}">命中关键词：{{autoGenreMatch.hitKeywords}}</text>
@@ -123,7 +123,7 @@
       <scroll-view class="genre-scroll" scroll-x enhanced show-scrollbar="{{false}}">
         <!-- ★ 笔灵自动匹配（默认选中） -->
         <view class="genre-card {{selectedGenre === 'biling' ? 'active' : ''}}" bindtap="onGenreSelect" data-key="biling">
-          <text class="genre-emoji">🧠</text>
+          <text class="genre-emoji">✨</text>
           <text class="genre-label">笔灵</text>
         </view>
         <!-- 手动选择风格 -->

@@ -105,6 +105,24 @@ Page({
   onShowImport() { this.setData({ showImportPanel: true }) },
   onHideImport() { this.setData({ showImportPanel: false }) },
 
+  /** ★ 语境练习入口（已完成词库） */
+  onGoPractice(e) {
+    var membershipService = require('../../services/membershipService')
+    if (!membershipService.isPro() && !membershipService.isDevUnlocked()) {
+      wx.showModal({
+        title: '💎 会员专属功能',
+        content: '语境练习场是会员专属功能。开通月卡（18元/月），解锁全部语境练习模式。',
+        confirmText: '去开通',
+        cancelText: '暂不需要',
+        success: function (res) { if (res.confirm) wx.switchTab({ url: '/pages/ai-reader/ai-reader' }) }
+      })
+      return
+    }
+    var bankId = e.currentTarget.dataset.bankid
+    var bankName = e.currentTarget.dataset.bankname || '词库'
+    wx.navigateTo({ url: '/pages/practice/practice?bankId=' + bankId + '&bankName=' + encodeURIComponent(bankName) })
+  },
+
   onExportAll() {
     const jsonStr = dataManager.exportAllProgress()
     if (!jsonStr) { wx.showToast({ title: '没有数据可导出', icon: 'none' }); return }

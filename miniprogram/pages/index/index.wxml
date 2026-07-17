@@ -5,8 +5,18 @@
     <view class="h-brand">
       <text class="h-dot" wx:for="{{[0,1,2,3,4,5,6]}}" wx:key="*this"></text>
     </view>
-    <text class="h-title">七遍词</text>
+    <text class="h-title" bindtap="onTitleTap">七遍词</text>
     <text class="h-sub">基于艾宾浩斯遗忘曲线 · 七遍永久记忆</text>
+  </view>
+
+  <!-- ★ 复习提醒卡片 -->
+  <view class="review-card" wx:if="{{reviewReminder}}" bindtap="onGoReview">
+    <text class="rc-icon">📖</text>
+    <view class="rc-info">
+      <text class="rc-title">你有一篇文章需要复习</text>
+      <text class="rc-desc">{{reviewReminder.articleTitle}} · {{reviewReminder.words.length}} 个单词</text>
+    </view>
+    <text class="rc-btn">开始复习 →</text>
   </view>
 
   <!-- 使用说明入口 -->
@@ -99,8 +109,8 @@
         </view>
       </view>
 
-      <!-- 今日任务 -->
-      <view class="task-card" wx:if="{{!partLearned}}" bindtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">
+      <!-- 今日任务（词库未完成时显示） -->
+      <view class="task-card" wx:if="{{!partLearned && currentPart <= partCount}}" bindtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">
         <view class="task-accent"></view>
         <view class="task-body">
           <view class="task-info">
@@ -129,6 +139,18 @@
             <text class="task-main">第 {{currentPart}} 份 · 已完成</text>
             <text class="task-hint">冷却中，约 20 小时后解锁下一份</text>
           </view>
+        </view>
+      </view>
+
+      <!-- ★ 词库已完成：语境练习入口（替换"开始学习"卡片） -->
+      <view class="task-card" wx:if="{{bankCompleted}}" bindtap="onGoPractice" style="background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border:1rpx solid #C7D2FE;">
+        <view class="task-accent" style="background:#6366F1;"></view>
+        <view class="task-body">
+          <view class="task-info">
+            <text class="task-main">{{bankName}} <text style="font-size:24rpx;color:#6366F1;font-weight:600;">· 语境练习</text></text>
+            <text class="task-hint">词库已全部学完，开始沉浸式输出练习</text>
+          </view>
+          <text class="task-go" style="color:#6366F1;">进入</text>
         </view>
       </view>
     </view>
@@ -162,15 +184,6 @@
             </text>
           </view>
         </view>
-      </view>
-    </view>
-
-    <!-- 全部完成 -->
-    <view class="sec" wx:if="{{currentPart > partCount}}">
-      <view class="done-banner">
-        <text class="done-icon">✦</text>
-        <text class="done-title">全部完成，太棒了</text>
-        <text class="done-desc">你已经完成了 {{partCount}} 份全部学习</text>
       </view>
     </view>
 
@@ -262,6 +275,49 @@
       </view>
 
       <view class="guide-btn" bindtap="onHideManual">知道了</view>
+    </view>
+  </view>
+
+  <!-- ★ 词库完成庆祝弹窗 + 学习报告 -->
+  <view class="complete-mask" wx:if="{{showComplete}}" bindtap="onCloseComplete">
+    <view class="complete-card" catchtap="noop">
+      <text class="complete-emoji">🎉</text>
+      <text class="complete-title">恭喜完成{{completeData.bankName}}！</text>
+      <text class="complete-sub">这是你的学习报告</text>
+      <view class="complete-stats">
+        <view class="complete-stat">
+          <text class="cs-num">{{completeData.mastered}}</text>
+          <text class="cs-label">掌握单词</text>
+        </view>
+        <view class="complete-stat">
+          <text class="cs-num">{{completeData.percent}}%</text>
+          <text class="cs-label">掌握程度</text>
+        </view>
+        <view class="complete-stat">
+          <text class="cs-num">{{completeData.totalWords}}</text>
+          <text class="cs-label">总单词数</text>
+        </view>
+      </view>
+      <view class="complete-unlock" catchtap="onUnlockPractice">解锁沉浸式语境练习</view>
+      <view class="complete-close" bindtap="onCloseComplete">稍后再说</view>
+    </view>
+  </view>
+
+  <!-- ★ 开发者调试面板 -->
+  <view class="debug-mask" wx:if="{{debugPanelOpen}}" bindtap="onDebugClose">
+    <view class="debug-card" catchtap="noop">
+      <view class="debug-header">
+        <text class="debug-title">🛠 开发者调试面板</text>
+        <text class="debug-close" bindtap="onDebugClose">✕</text>
+      </view>
+      <view class="debug-body">
+        <view class="debug-btn" bindtap="onDebugCompleteBank">✅ 一键完成词库</view>
+        <view class="debug-btn debug-btn-danger" bindtap="onDebugClearBank">🗑 清空词库进度（仅_debug）</view>
+        <view class="debug-btn" bindtap="onDebugPrintStatus">📊 查看词库状态（控制台）</view>
+      </view>
+      <view class="debug-footer">
+        <text class="debug-note">DEBUG_MODE=true · 上线前关闭</text>
+      </view>
     </view>
   </view>
 </view>
