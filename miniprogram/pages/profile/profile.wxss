@@ -673,3 +673,13 @@
   font-style: italic;
   line-height: 2;
 }
+/* ★ 复习提醒开关 */
+.notify-card{display:flex;align-items:center;justify-content:space-between;background:#FFF;border-radius:16rpx;padding:24rpx;margin:16rpx 0;box-shadow:0 2rpx 8rpx rgba(0,0,0,0.04);}
+.nc-info{flex:1;}
+.nc-title{font-size:28rpx;font-weight:600;color:#1A1A2E;display:block;}
+.nc-desc{font-size:22rpx;color:#9CA3AF;margin-top:4rpx;display:block;}
+.nc-switch{width:80rpx;height:44rpx;border-radius:22rpx;background:#E5E7EB;position:relative;transition:all 0.3s;flex-shrink:0;}
+.nc-switch.on{background:#10B981;}
+.nc-dot{width:36rpx;height:36rpx;border-radius:50%;background:#FFF;position:absolute;top:4rpx;left:4rpx;transition:all 0.3s;box-shadow:0 1rpx 4rpx rgba(0,0,0,0.15);}
+.nc-switch.on .nc-dot{left:40rpx;}
+.nc-arrow{font-size:36rpx;color:#D1D5DB;flex-shrink:0;}

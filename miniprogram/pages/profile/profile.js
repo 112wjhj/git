@@ -39,6 +39,11 @@ Page({
     calendarMonth: 0,
     // ★ 日历折叠
     calendarOpen: false,
+    // ★ 复习提醒订阅
+    reviewNotifyEnabled: false,
+    reminderTime: '20:00',
+    timeOptions: ['08:00', '12:00', '14:00', '18:00', '20:00', '21:00'],
+    isAutoTime: true,
     // ★ 数据备份
     lastBackupText: '',
     hasBackup: false
@@ -57,6 +62,16 @@ Page({
     this.updateTabBar()
     this.computeStats()
     this.checkRecommendation()
+    // ★ 加载订阅状态
+    try {
+      var subscribeMessage = require('../../utils/subscribeMessage')
+      var settings = subscribeMessage.getSettings()
+      this.setData({
+        reviewNotifyEnabled: settings.subscribed,
+        reminderTime: settings.reminderTime,
+        isAutoTime: settings.isAutoTime
+      })
+    } catch (e) {}
     this.setData({ tabBarPad: getTabBarPad() })
     // ★ 加载上次备份时间（本地快速判断）
     this.setData({
@@ -590,6 +605,85 @@ Page({
         }
       } else {
         wx.showToast({ title: '看完广告才能补签哦', icon: 'none' })
+      }
+    })
+  },
+
+  /** ★ 复习提醒订阅开关 — 必须在点击事件中同步调用 wx.requestSubscribeMessage */
+  onToggleReviewNotify() {
+    var self = this
+    var subscribeMessage = require('../../utils/subscribeMessage')
+    var current = subscribeMessage.isSubscribed()
+
+    if (current) {
+      // 关闭
+      subscribeMessage.setSubscribed(false)
+      this.setData({ reviewNotifyEnabled: false })
+      wx.showToast({ title: '已关闭复习提醒', icon: 'none' })
+      return
+    }
+
+    // ★ 开启：直接在点击事件中同步调用，不能用 Promise 包裹
+    var tmplId = subscribeMessage.TEMPLATE_ID
+    console.log('[profile] 请求订阅 | tmplId:', tmplId)
+
+    wx.requestSubscribeMessage({
+      tmplIds: [tmplId],
+      success: function (res) {
+        console.log('[profile] 订阅结果:', JSON.stringify(res))
+        if (res[tmplId] === 'accept') {
+          wx.setStorageSync('review_subscribe_status', true)
+          wx.setStorageSync('last_subscribe_time', Date.now())
+          wx.removeStorageSync('last_subscribe_reject_time')
+          self.setData({ reviewNotifyEnabled: true })
+          wx.showToast({ title: '已开启复习提醒', icon: 'success' })
+        } else if (res[tmplId] === 'reject') {
+          wx.setStorageSync('review_subscribe_status', false)
+          wx.setStorageSync('last_subscribe_reject_time', Date.now())
+          self.setData({ reviewNotifyEnabled: false })
+          wx.showToast({ title: '已取消订阅', icon: 'none' })
+        } else if (res[tmplId] === 'ban') {
+          // 用户已禁止订阅，需要引导去设置开启
+          self.setData({ reviewNotifyEnabled: false })
+          wx.showModal({
+            title: '订阅被禁止',
+            content: '您已禁止订阅消息。请打开微信 → 设置 → 隐私 → 订阅消息授权，重新开启后重试。',
+            showCancel: false,
+            confirmText: '知道了'
+          })
+        }
+      },
+      fail: function (err) {
+        console.error('[profile] 订阅调用失败:', JSON.stringify(err))
+        self.setData({ reviewNotifyEnabled: false })
+        if (err.errMsg && err.errMsg.indexOf('cancel') >= 0) {
+          wx.showToast({ title: '已取消', icon: 'none' })
+        } else {
+          wx.showToast({ title: '订阅失败：' + (err.errMsg || '').substring(0, 20), icon: 'none' })
+        }
+      }
+    })
+  },
+
+  /** ★ 选择提醒时间 */
+  onSelectReminderTime() {
+    var self = this
+    var subscribeMessage = require('../../utils/subscribeMessage')
+    wx.showActionSheet({
+      itemList: this.data.timeOptions.concat(['自动（根据学习习惯）']),
+      success: function (res) {
+        if (res.tapIndex < self.data.timeOptions.length) {
+          var time = self.data.timeOptions[res.tapIndex]
+          subscribeMessage.setReminderTime(time)
+          self.setData({ reminderTime: time, isAutoTime: false })
+          wx.showToast({ title: '已设为 ' + time, icon: 'none' })
+        } else {
+          // 自动
+          wx.removeStorageSync('reminder_time')
+          var auto = subscribeMessage.getReminderTime()
+          self.setData({ reminderTime: auto, isAutoTime: true })
+          wx.showToast({ title: '已设为自动（' + auto + '）', icon: 'none' })
+        }
       }
     })
   },

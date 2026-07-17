@@ -1,0 +1,10 @@
+{
+  "timeout": 60,
+  "triggers": [
+    {
+      "name": "reviewReminderLoop",
+      "type": "timer",
+      "config": "0 */30 * * * * *"
+    }
+  ]
+}

@@ -202,6 +202,27 @@
     </view>
   </view>
 
+  <!-- ★ 复习提醒设置 -->
+  <view class="section">
+    <view class="section-title">🔔 复习提醒</view>
+    <view class="notify-card" bindtap="onToggleReviewNotify">
+      <view class="nc-info">
+        <text class="nc-title">订阅消息提醒</text>
+        <text class="nc-desc">完成学习后提醒你复习单词</text>
+      </view>
+      <view class="nc-switch {{reviewNotifyEnabled ? 'on' : ''}}">
+        <view class="nc-dot"></view>
+      </view>
+    </view>
+    <view class="notify-card" bindtap="onSelectReminderTime">
+      <view class="nc-info">
+        <text class="nc-title">提醒时间</text>
+        <text class="nc-desc">{{isAutoTime ? '自动（根据学习习惯）' : '手动设置'}} · 当前 {{reminderTime}}</text>
+      </view>
+      <text class="nc-arrow">›</text>
+    </view>
+  </view>
+
   <!-- 联系方式（弱化展示，仅反馈通道） -->
   <view class="contact-hint">
     <text class="ch-text">交流反馈 · 微信号 Ww057854</text>

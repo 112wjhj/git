@@ -815,6 +815,16 @@ Page({
           if (res.confirm) {
             wx.navigateTo({ url: '/pages/poster/poster?mode=daily&bankId=' + (this.data.bankId || '') + '&wordsCount=' + ci.count })
           }
+          // ★ 打卡成功后请求订阅消息（不打扰用户）
+          if (res.cancel || res.confirm) {
+            try {
+              var subscribeMessage = require('../../../utils/subscribeMessage')
+              subscribeMessage.recordStudyTime()  // ★ 记录学习时间（用于自动推荐提醒时间）
+              if (subscribeMessage.shouldRequest()) {
+                setTimeout(function () { subscribeMessage.requestSubscribe() }, 500)
+              }
+            } catch (e) {}
+          }
         }.bind(this)
       })
     }
