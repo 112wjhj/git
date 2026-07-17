@@ -112,6 +112,8 @@ Page({
     exampleLoading: true,
     azIndex: [],
     activeLetter: '',
+    // ★ 学习完成面板的"开启复习提醒"按钮数据
+    finishReminder: null,
   },
 
   _allWords: [],
@@ -805,27 +807,37 @@ Page({
     var ci = dataManager.tryDailyCheckin()
     if (ci.newlyCheckedIn) {
       var streak = ci.streakDays || 1
-      // ★ 删除大段激励文案，只保留打卡天数
+      var subscribeMessage = require('../../../utils/subscribeMessage')
+      // ★ 记录学习时间（用于自动推荐提醒时间）
+      try { subscribeMessage.recordStudyTime() } catch (e) {}
+      // ★ 打卡弹窗：增加复习提醒引导，confirm 按钮同步触发订阅授权
       wx.showModal({
         title: '🎉 今日打卡完成',
-        content: '连续打卡 ' + streak + ' 天',
-        confirmText: '去分享',
-        cancelText: '知道了',
+        content: '连续打卡 ' + streak + ' 天\n💡 开启复习提醒，每天准时背词不遗忘',
+        confirmText: '开启提醒',
+        cancelText: '稍后',
         success: function (res) {
           if (res.confirm) {
-            wx.navigateTo({ url: '/pages/poster/poster?mode=daily&bankId=' + (this.data.bankId || '') + '&wordsCount=' + ci.count })
-          }
-          // ★ 打卡成功后请求订阅消息（不打扰用户）
-          if (res.cancel || res.confirm) {
-            try {
-              var subscribeMessage = require('../../../utils/subscribeMessage')
-              subscribeMessage.recordStudyTime()  // ★ 记录学习时间（用于自动推荐提醒时间）
-              if (subscribeMessage.shouldRequest()) {
-                setTimeout(function () { subscribeMessage.requestSubscribe() }, 500)
+            // ★ 同步调用订阅授权（confirm 点击事件中，符合微信要求）
+            subscribeMessage.requestReviewReminder({
+              skipCooldown: true,
+              onSuccess: function () {
+                var status = subscribeMessage.getReminderStatus()
+                wx.showToast({ title: '已开启（每天 ' + status.time + '）', icon: 'none' })
+              },
+              onReject: function () {
+                wx.showToast({ title: '已取消，可在首页卡片开启', icon: 'none' })
+              },
+              onFail: function (err) {
+                if (err && err.reason === 'ban') {
+                  wx.showModal({ title: '订阅被禁止', content: '请打开微信→设置→隐私→订阅消息授权后重试', showCancel: false })
+                } else {
+                  wx.showToast({ title: '可在首页卡片开启提醒', icon: 'none' })
+                }
               }
-            } catch (e) {}
+            })
           }
-        }.bind(this)
+        }
       })
     }
   },
@@ -880,6 +892,15 @@ Page({
       studyTip = studyTips.getMarkedManyTip().text
     }
 
+    // ★ 学习完成：未订阅用户显示"开启复习提醒"按钮
+    var finishReminder = null
+    try {
+      var sub1 = require('../../../utils/subscribeMessage')
+      if (!sub1.isSubscribed()) {
+        finishReminder = { time: sub1.getReminderTime() }
+      }
+    } catch (e) {}
+
     this.setData({
       showFinish: true,
       finishTitle: `学完 ${done} 个单词`,
@@ -887,6 +908,7 @@ Page({
       upcomingReviews,
       markedHint,
       studyTip,
+      finishReminder,
       posterData: {
         bankId: plan.bankId || '',
         bankName: plan.bankName || '',
@@ -924,5 +946,27 @@ Page({
     if (!pd) return
     const q = Object.entries(pd).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
     wx.navigateTo({ url: `/pages/poster/poster?${q}` })
+  },
+
+  /** ★ 学习完成面板：一键开启复习提醒（点击事件同步调用） */
+  onEnableReminderInFinish() {
+    var self = this
+    var sub = require('../../../utils/subscribeMessage')
+    sub.requestReviewReminder({
+      skipCooldown: true,
+      onSuccess: function () {
+        var status = sub.getReminderStatus()
+        wx.showToast({ title: '已开启（每天 ' + status.time + '）', icon: 'none' })
+        self.setData({ finishReminder: null })
+      },
+      onReject: function () {
+        wx.showToast({ title: '已取消', icon: 'none' })
+        self.setData({ finishReminder: null })
+      },
+      onFail: function () {
+        wx.showToast({ title: '开启失败，可在首页开启', icon: 'none' })
+        self.setData({ finishReminder: null })
+      }
+    })
   }
 })

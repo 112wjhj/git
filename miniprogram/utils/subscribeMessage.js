@@ -127,9 +127,72 @@ function getSettings() {
   }
 }
 
+/**
+ * ★ 通用订阅授权函数（必须在点击事件中同步调用）
+ * @param {Object} opts - { onSuccess, onReject, onFail, skipCooldown }
+ */
+function requestReviewReminder(opts) {
+  opts = opts || {}
+  // 冷却检查（手动开关可跳过）
+  if (!opts.skipCooldown) {
+    var lastReject = wx.getStorageSync(KEY_LAST_REJECT) || 0
+    if (lastReject && (Date.now() - lastReject < REJECT_COOLDOWN)) {
+      console.log('[subscribe] 冷却期中，跳过')
+      if (opts.onFail) opts.onFail({ reason: 'cooldown' })
+      return
+    }
+  }
+
+  // ★ 直接同步调用，不用 Promise 包裹
+  wx.requestSubscribeMessage({
+    tmplIds: [TEMPLATE_ID],
+    success: function (res) {
+      console.log('[subscribe] 结果:', JSON.stringify(res))
+      if (res[TEMPLATE_ID] === 'accept') {
+        wx.setStorageSync(KEY_SUBSCRIBED, true)
+        wx.setStorageSync(KEY_LAST_SUBSCRIBE, Date.now())
+        wx.removeStorageSync(KEY_LAST_REJECT)
+        // ★ 上报订阅记录到云数据库，供定时触发器发送提醒
+        try {
+          wx.cloud.callFunction({
+            name: 'upsertReviewSubscriber',
+            data: { reminderTime: getReminderTime() }
+          })
+        } catch (e) {}
+        if (opts.onSuccess) opts.onSuccess()
+      } else if (res[TEMPLATE_ID] === 'reject') {
+        wx.setStorageSync(KEY_SUBSCRIBED, false)
+        wx.setStorageSync(KEY_LAST_REJECT, Date.now())
+        if (opts.onReject) opts.onReject()
+      } else if (res[TEMPLATE_ID] === 'ban') {
+        if (opts.onFail) opts.onFail({ reason: 'ban' })
+      } else {
+        if (opts.onFail) opts.onFail({ reason: 'unknown', res: res })
+      }
+    },
+    fail: function (err) {
+      console.error('[subscribe] 调用失败:', JSON.stringify(err))
+      if (opts.onFail) opts.onFail(err)
+    }
+  })
+}
+
+/**
+ * ★ 获取提醒状态（供 UI 展示）
+ * @returns {{enabled:boolean, time:string}}
+ */
+function getReminderStatus() {
+  return {
+    enabled: isSubscribed(),
+    time: getReminderTime()
+  }
+}
+
 module.exports = {
   TEMPLATE_ID: TEMPLATE_ID,
   requestSubscribe: requestSubscribe,
+  requestReviewReminder: requestReviewReminder,
+  getReminderStatus: getReminderStatus,
   shouldRequest: shouldRequest,
   isSubscribed: isSubscribed,
   setSubscribed: setSubscribed,

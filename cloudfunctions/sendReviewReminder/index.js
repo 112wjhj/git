@@ -18,26 +18,26 @@ exports.main = async (event, context) => {
   console.log('[sendReviewReminder] 执行 | 当前:', currentHM, '| 日期:', today)
 
   try {
-    // 1. 查询今天到期的复习提醒
-    var reminderRes = await db.collection('review_reminders')
-      .where({ reminderDate: today, completed: false })
+    // 1. 查询所有已订阅用户（每用户一条记录）
+    var subRes = await db.collection('review_subscribers')
+      .where({ subscribed: true })
       .limit(100)
       .get()
 
-    if (!reminderRes.data || reminderRes.data.length === 0) {
-      return { sent: 0, message: 'no_reminders' }
+    if (!subRes.data || subRes.data.length === 0) {
+      return { sent: 0, message: 'no_subscribers' }
     }
 
     // 2. 逐个检查是否在当前时间窗口内
     var sentCount = 0
     var skipCount = 0
 
-    for (var i = 0; i < reminderRes.data.length; i++) {
-      var reminder = reminderRes.data[i]
-      if (!reminder._openid) { skipCount++; continue }
+    for (var i = 0; i < subRes.data.length; i++) {
+      var sub = subRes.data[i]
+      if (!sub._openid) { skipCount++; continue }
 
-      // 获取用户设定的提醒时间（从 reminder 字段或默认）
-      var userTime = reminder.reminderTime || '20:00'
+      // 获取用户设定的提醒时间
+      var userTime = sub.reminderTime || '20:00'
 
       // 检查当前时间是否在用户提醒时间的 ±30分钟内
       if (!_isInTimeWindow(currentHM, userTime, 30)) {
@@ -45,19 +45,17 @@ exports.main = async (event, context) => {
       }
 
       // 检查今天是否已发送过
-      if (reminder.lastSentDate === today) {
+      if (sub.lastSentDate === today) {
         continue
       }
 
-      var wordCount = (reminder.words || []).length
-
       try {
         var result = await cloud.openapi.subscribeMessage.send({
-          touser: reminder._openid,
+          touser: sub._openid,
           templateId: TEMPLATE_ID,
           page: 'pages/index/index',
           data: {
-            thing1: { value: '你有 ' + wordCount + ' 个单词需要复习，快来巩固吧！' },
+            thing1: { value: '该复习单词啦，快来巩固记忆！' },
             time2: { value: '今天 ' + userTime },
             thing3: { value: '打开七遍词，开始复习' }
           }
@@ -67,7 +65,7 @@ exports.main = async (event, context) => {
           sentCount++
           // 标记今天已发送
           try {
-            await db.collection('review_reminders').doc(reminder._id).update({
+            await db.collection('review_subscribers').doc(sub._id).update({
               data: { lastSentDate: today }
             })
           } catch (e) {}
@@ -78,13 +76,13 @@ exports.main = async (event, context) => {
         }
       }
 
-      if (i < reminderRes.data.length - 1) {
+      if (i < subRes.data.length - 1) {
         await new Promise(function (r) { setTimeout(r, 200) })
       }
     }
 
     console.log('[sendReviewReminder] 完成 | 发送:', sentCount, '| 跳过:', skipCount)
-    return { sent: sentCount, skipped: skipCount, total: reminderRes.data.length }
+    return { sent: sentCount, skipped: skipCount, total: subRes.data.length }
 
   } catch (err) {
     console.error('[sendReviewReminder] ❌ 失败:', err.message)

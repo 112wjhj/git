@@ -117,6 +117,10 @@
     </view>
 
     <view class="btn btn-primary btn-lg" bindtap="onBackHome">返回首页</view>
+    <!-- ★ 学习完成：未订阅时引导开启复习提醒 -->
+    <view class="btn btn-reminder" wx:if="{{finishReminder}}" bindtap="onEnableReminderInFinish">
+      🔔 开启复习提醒（每天 {{finishReminder.time}}）
+    </view>
     <view class="btn btn-share" bindtap="onSharePoster" wx:if="{{posterData}}">📮 分享打卡海报</view>
   </view>
 </view>

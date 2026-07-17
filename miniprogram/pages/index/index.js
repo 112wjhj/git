@@ -142,7 +142,15 @@ Page({
     adjustPartOptions: [5, 10, 15, 20, 25, 30],
     // ★ 底部 TabBar 动态留白（px）
     // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
-    tabBarPad: 80
+    tabBarPad: 80,
+    // ★ 复习提醒引导
+    reminderStatus: { enabled: false, time: '20:00' },
+    showReminderPrompt: false,
+    // ★ 复习提醒卡片文案（动态：普通引导 / 召回引导）
+    reminderPromptTitle: '开启复习提醒',
+    reminderPromptDesc: '每天准时提醒你复习单词',
+    // ★ 开发者调试面板
+    showDebug: false
   },
 
   onLoad() {
@@ -158,7 +166,61 @@ Page({
     this.startReminder()
     this.setData({ tabBarPad: getTabBarPad() })
     this._checkComeback()
+    this._checkReminderStatus()
   },
+
+  /** ★ 检查订阅状态，决定是否显示提醒引导 */
+  _checkReminderStatus() {
+    try {
+      var subscribeMessage = require('../../utils/subscribeMessage')
+      var status = subscribeMessage.getReminderStatus()
+      var shouldShow = !status.enabled && subscribeMessage.shouldRequest()
+      // ★ 长时间未登录（>3天）且未订阅 → 切换为召回文案
+      var lastStudy = wx.getStorageSync('lastStudyTime') || 0
+      var daysSince = lastStudy ? Math.floor((Date.now() - lastStudy) / (24 * 3600 * 1000)) : 0
+      var isInactive = daysSince >= 3
+      var title = '开启复习提醒'
+      var desc = '每天准时提醒你复习单词'
+      if (isInactive) {
+        title = '别再忘啦'
+        desc = '你已 ' + daysSince + ' 天没学习了，开启复习提醒'
+      }
+      this.setData({
+        reminderStatus: status,
+        showReminderPrompt: shouldShow,
+        reminderPromptTitle: title,
+        reminderPromptDesc: desc
+      })
+    } catch (e) {}
+  },
+
+  /** ★ 一键开启复习提醒 */
+  onEnableReminder() {
+    var self = this
+    var subscribeMessage = require('../../utils/subscribeMessage')
+    subscribeMessage.requestReviewReminder({
+      skipCooldown: true,
+      onSuccess: function () {
+        var status = subscribeMessage.getReminderStatus()
+        self.setData({ reminderStatus: status, showReminderPrompt: false })
+        wx.showToast({ title: '已开启（每天 ' + status.time + '）', icon: 'none' })
+      },
+      onReject: function () {
+        wx.showToast({ title: '已取消，可稍后在设置中开启', icon: 'none' })
+        self.setData({ showReminderPrompt: false })
+      },
+      onFail: function (err) {
+        if (err && err.reason === 'ban') {
+          wx.showModal({ title: '订阅被禁止', content: '请打开微信→设置→隐私→订阅消息授权，重新开启后重试。', showCancel: false })
+        } else {
+          wx.showToast({ title: '开启失败，请在设置中开启', icon: 'none' })
+        }
+        self.setData({ showReminderPrompt: false })
+      }
+    })
+  },
+
+  onCloseReminderPrompt() { this.setData({ showReminderPrompt: false }) },
 
   /** 同步自定义 TabBar 选中态 */
   syncTabBar() {
@@ -690,5 +752,146 @@ Page({
   },
   onShareTimeline() {
     return { title: '七遍词 · 七遍永久记忆', query: '' }
+  },
+
+  /* =============================================
+     ★ 开发者调试面板
+     ============================================= */
+  /** 连续点击标题5次（500ms内）打开调试面板 */
+  onTitleTap() {
+    var now = Date.now()
+    if (now - (this._titleTapLast || 0) > 500) {
+      this._titleTapCount = 1
+    } else {
+      this._titleTapCount = (this._titleTapCount || 0) + 1
+    }
+    this._titleTapLast = now
+    if (this._titleTapCount >= 5) {
+      this._titleTapCount = 0
+      this.setData({ showDebug: !this.data.showDebug })
+      wx.vibrateShort({ type: 'light' })
+    }
+  },
+
+  onDebugClose() { this.setData({ showDebug: false }) },
+
+  /** ① 模拟完成打卡 */
+  onDebugSimulateCheckin() {
+    var subscribeMessage = require('../../utils/subscribeMessage')
+    var status = subscribeMessage.getReminderStatus()
+    var streak = 7          // 模拟连续打卡 7 天
+    var monthDays = 18      // 模拟本月打卡 18 天
+    var content = '连续打卡 ' + streak + ' 天 · 本月 ' + monthDays + ' 天\n'
+    if (status.enabled) {
+      content += '✅ 已开启提醒（每晚 ' + status.time + '）'
+      wx.showModal({ title: '🎉 今日打卡完成', content: content, showCancel: false, confirmText: '知道了' })
+    } else {
+      content += '🔔 明天同一时间提醒我复习'
+      wx.showModal({
+        title: '🎉 今日打卡完成',
+        content: content,
+        confirmText: '开启提醒',
+        cancelText: '稍后',
+        success: function (res) {
+          if (res.confirm) {
+            subscribeMessage.requestReviewReminder({
+              skipCooldown: true,
+              onSuccess: function () {
+                var s = subscribeMessage.getReminderStatus()
+                wx.showToast({ title: '已开启（每天 ' + s.time + '）', icon: 'none' })
+              },
+              onReject: function () { wx.showToast({ title: '已取消', icon: 'none' }) },
+              onFail: function () { wx.showToast({ title: '开启失败', icon: 'none' }) }
+            })
+          }
+        }
+      })
+    }
+  },
+
+  /** ② 模拟完成学习流 */
+  onDebugSimulateFinish() {
+    var subscribeMessage = require('../../utils/subscribeMessage')
+    var status = subscribeMessage.getReminderStatus()
+    var learned = 35       // 模拟学完 35 个单词
+    var part = 3           // 模拟第 3 份
+    var partCount = 10
+    var nextReview = '20:30'   // 模拟下次复习时间
+    var content = '学完 ' + learned + ' 个单词（第 ' + part + '/' + partCount + ' 份）\n下次复习：' + nextReview + '（30分钟后）\n'
+    if (status.enabled) {
+      content += '✅ 已开启提醒（每晚 ' + status.time + '）'
+      wx.showModal({ title: '🎉 学习完成', content: content, showCancel: false, confirmText: '知道了' })
+    } else {
+      content += '🔔 下次复习时提醒我'
+      wx.showModal({
+        title: '🎉 学习完成',
+        content: content,
+        confirmText: '开启提醒',
+        cancelText: '稍后',
+        success: function (res) {
+          if (res.confirm) {
+            subscribeMessage.requestReviewReminder({
+              skipCooldown: true,
+              onSuccess: function () {
+                var s = subscribeMessage.getReminderStatus()
+                wx.showToast({ title: '已开启（每天 ' + s.time + '）', icon: 'none' })
+              },
+              onReject: function () { wx.showToast({ title: '已取消', icon: 'none' }) },
+              onFail: function () { wx.showToast({ title: '开启失败', icon: 'none' }) }
+            })
+          }
+        }
+      })
+    }
+  },
+
+  /** ③ 模拟长时间未登录（4天） */
+  onDebugSimulateInactive() {
+    var fourDaysAgo = Date.now() - 4 * 24 * 3600 * 1000
+    wx.setStorageSync('lastStudyTime', fourDaysAgo)
+    console.log('[debug] 上次学习时间已修改为 4 天前，请返回首页查看是否有复习提醒卡片。')
+    wx.showToast({ title: '已模拟4天未学习，刷新中', icon: 'none' })
+    var self = this
+    setTimeout(function () {
+      self._checkReminderStatus()
+      self._checkComeback()
+    }, 800)
+  },
+
+  /** ④ 重置订阅状态 */
+  onDebugResetSubscribe() {
+    wx.removeStorageSync('review_subscribe_status')
+    wx.removeStorageSync('last_subscribe_time')
+    wx.removeStorageSync('last_subscribe_reject_time')
+    wx.showToast({ title: '订阅状态已重置，可以重新测试订阅授权弹窗。', icon: 'none' })
+    this._checkReminderStatus()
+  },
+
+  /** ⑤ 查看提醒状态（控制台打印） */
+  onDebugViewStatus() {
+    var subscribeMessage = require('../../utils/subscribeMessage')
+    var status = subscribeMessage.getReminderStatus()
+    var lastSub = wx.getStorageSync('last_subscribe_time') || 0
+    var lastReject = wx.getStorageSync('last_subscribe_reject_time') || 0
+    var lastStudy = wx.getStorageSync('lastStudyTime') || 0
+    var dueCount = 0
+    try {
+      var bankId = this.data._currentBankId
+      if (bankId) dueCount = countDueReviews(bankId)
+    } catch (e) {}
+    function fmt(ts) {
+      if (!ts) return '无'
+      var d = new Date(ts)
+      return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0')
+    }
+    console.log('========== 复习提醒状态 ==========')
+    console.log('订阅状态：' + (status.enabled ? '已开启' : '未开启'))
+    console.log('提醒时间：' + status.time)
+    console.log('上次订阅时间：' + fmt(lastSub))
+    console.log('上次拒绝时间：' + fmt(lastReject))
+    console.log('上次学习时间：' + fmt(lastStudy))
+    console.log('待复习单词数：' + dueCount)
+    console.log('==================================')
+    wx.showToast({ title: '状态已打印到控制台', icon: 'none' })
   }
 })

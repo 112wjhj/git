@@ -4,9 +4,20 @@
  * version 递增，lastSeenVersion 存于 wx storage key: qb_changelog_seen
  */
 
-const CURRENT_VERSION = '1.0.12'
+const CURRENT_VERSION = '1.0.13'
 
 const CHANGELOG = [
+  {
+    version: '1.0.13',
+    date: '2026-07-18',
+    title: '复习提醒上线 + 导入安全加固',
+    items: [
+      '🔔 新增复习提醒：每天定时推送消息提醒你背单词，首页卡片或学习完成时一键开启',
+      '🌱 长时间没学习时，首页会显示召回提醒，帮你找回节奏',
+      '🛡 导入学习进度时增加二次确认，防止误操作覆盖现有进度'
+    ],
+    note: '复习提醒需要授权订阅消息，点「开启提醒」后会弹出微信授权框，同意即可。提醒时间会根据你的学习习惯自动推荐，也可以在设置里手动调整。'
+  },
   {
     version: '1.0.12',
     date: '2026-07-15',

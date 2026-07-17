@@ -5,8 +5,25 @@
     <view class="h-brand">
       <text class="h-dot" wx:for="{{[0,1,2,3,4,5,6]}}" wx:key="*this"></text>
     </view>
-    <text class="h-title">七遍词</text>
+    <text class="h-title" bindtap="onTitleTap">七遍词</text>
     <text class="h-sub">基于艾宾浩斯遗忘曲线 · 七遍永久记忆</text>
+  </view>
+
+  <!-- ★ 复习提醒引导卡片（未开启时显示） -->
+  <view class="reminder-prompt" wx:if="{{showReminderPrompt}}" bindtap="onEnableReminder">
+    <text class="rp-icon">🔔</text>
+    <view class="rp-info">
+      <text class="rp-title">{{reminderPromptTitle}}</text>
+      <text class="rp-desc">{{reminderPromptDesc}}</text>
+    </view>
+    <text class="rp-close" catchtap="onCloseReminderPrompt">✕</text>
+  </view>
+  <!-- ★ 已开启提醒状态卡片 -->
+  <view class="reminder-prompt enabled" wx:elif="{{reminderStatus.enabled}}">
+    <text class="rp-icon">✅</text>
+    <view class="rp-info">
+      <text class="rp-title">下次提醒：{{reminderStatus.time}}</text>
+    </view>
   </view>
 
   <!-- 场景3：暖心召回提示 -->
@@ -334,6 +351,27 @@
 
       <view class="ap-confirm" catch:tap="onAdjustConfirm">确认调整</view>
       <view class="ap-cancel" catch:tap="onAdjustClose">取消</view>
+    </view>
+  </view>
+
+  <!-- ★ 开发者调试面板 -->
+  <view class="dbg-overlay" wx:if="{{showDebug}}" catchtap="onDebugClose">
+    <view class="dbg-sheet" catchtap="noop">
+      <view class="dbg-header">
+        <text class="dbg-title">开发者调试面板</text>
+        <text class="dbg-close" bindtap="onDebugClose">✕</text>
+      </view>
+      <scroll-view class="dbg-body" scroll-y>
+        <view class="dbg-section">
+          <text class="dbg-section-title">复习提醒测试</text>
+          <view class="dbg-btn" bindtap="onDebugSimulateCheckin">① 模拟完成打卡</view>
+          <view class="dbg-btn" bindtap="onDebugSimulateFinish">② 模拟完成学习流</view>
+          <view class="dbg-btn" bindtap="onDebugSimulateInactive">③ 模拟长时间未登录（4天）</view>
+          <view class="dbg-btn" bindtap="onDebugResetSubscribe">④ 重置订阅状态</view>
+          <view class="dbg-btn" bindtap="onDebugViewStatus">⑤ 查看提醒状态（控制台）</view>
+        </view>
+        <text class="dbg-tip">点击遮罩或右上角 ✕ 关闭</text>
+      </scroll-view>
     </view>
   </view>
 </view>

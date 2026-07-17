@@ -843,6 +843,63 @@
 .adjust-parts-row { text-align: right; margin-top: 8rpx; }
 .adjust-parts-link { font-size: 24rpx; color: #6366F1; padding: 4rpx 12rpx; }
 
+/* =============================================
+   ★ 复习提醒引导卡片
+   ============================================= */
+.reminder-prompt {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 0 32rpx 16rpx;
+  padding: 24rpx 28rpx;
+  background: linear-gradient(135deg, #EEF2FF 0%, #FAE8FF 100%);
+  border-radius: 16rpx;
+  border: 1rpx solid #C7D2FE;
+  transition: transform 0.15s;
+}
+.reminder-prompt:active {
+  transform: scale(0.98);
+}
+.reminder-prompt.enabled {
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  border-color: #A7F3D0;
+}
+.rp-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+.rp-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.rp-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+.rp-desc {
+  font-size: 22rpx;
+  color: #6B7280;
+  line-height: 1.4;
+}
+.rp-close {
+  font-size: 28rpx;
+  color: #9CA3AF;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+}
+.rp-close:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
 /* ===== 份数调整弹窗 ===== */
 .ap-overlay {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
@@ -887,4 +944,49 @@
 .ap-cancel {
   height: 80rpx; line-height: 80rpx; text-align: center;
   font-size: 28rpx; color: #6B7280;
+}
+
+/* =============================================
+   ★ 开发者调试面板
+   ============================================= */
+.dbg-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); z-index: 1200;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.dbg-sheet {
+  width: 100%; max-width: 750rpx;
+  background: #fff; border-radius: 28rpx 28rpx 0 0;
+  padding: 32rpx 32rpx calc(env(safe-area-inset-bottom) + 32rpx);
+  animation: dbgSlideUp 0.25s ease-out;
+  max-height: 80vh; display: flex; flex-direction: column;
+}
+@keyframes dbgSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.dbg-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.dbg-title { font-size: 32rpx; font-weight: 700; color: #1F2937; }
+.dbg-close {
+  width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx; color: #9CA3AF; border-radius: 50%; background: #F3F4F6;
+}
+.dbg-close:active { background: #E5E7EB; }
+.dbg-body { flex: 1; overflow-y: auto; }
+.dbg-section { margin-bottom: 16rpx; }
+.dbg-section-title {
+  display: block; font-size: 26rpx; font-weight: 600; color: #6366F1;
+  margin-bottom: 16rpx; padding: 8rpx 16rpx; background: #EEF2FF; border-radius: 8rpx;
+}
+.dbg-btn {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 24rpx 28rpx; margin-bottom: 14rpx;
+  background: #F9FAFB; border: 1rpx solid #E5E7EB; border-radius: 14rpx;
+  font-size: 28rpx; color: #1F2937; font-weight: 500;
+  transition: all 0.12s;
+}
+.dbg-btn:active { background: #EEF2FF; border-color: #6366F1; color: #6366F1; transform: scale(0.98); }
+.dbg-tip {
+  display: block; text-align: center; font-size: 22rpx; color: #9CA3AF;
+  margin-top: 12rpx;
 }

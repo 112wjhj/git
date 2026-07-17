@@ -214,18 +214,42 @@ Page({
       success(res) {
         const file = res.tempFiles[0]
         if (!file || !file.path) return
+        var content
         try {
-          const content = wx.getFileSystemManager().readFileSync(file.path, 'utf-8')
-          const result = dataManager.importProgress(content)
-          if (result.success) {
-            wx.showToast({ title: '已恢复 ' + result.count + ' 个词库', icon: 'success' })
-            self.loadBanks()
-          } else {
-            wx.showToast({ title: result.message || '导入失败', icon: 'none' })
-          }
+          content = wx.getFileSystemManager().readFileSync(file.path, 'utf-8')
         } catch (e) {
           wx.showToast({ title: '读取文件失败', icon: 'none' })
+          self.setData({ showImportPanel: false })
+          return
         }
+        // ★ 覆盖前二次确认，避免误操作丢失现有进度
+        wx.showModal({
+          title: '确认恢复进度',
+          content: '将覆盖当前所有学习进度，此操作不可撤销。确认恢复？',
+          confirmText: '确认恢复',
+          confirmColor: '#EF4444',
+          success: function (modalRes) {
+            if (!modalRes.confirm) {
+              self.setData({ showImportPanel: false })
+              return
+            }
+            try {
+              const result = dataManager.importProgress(content)
+              if (result.success) {
+                wx.showToast({ title: '已恢复 ' + result.count + ' 个词库', icon: 'success' })
+                self.loadBanks()
+              } else {
+                wx.showToast({ title: result.message || '导入失败', icon: 'none' })
+              }
+            } catch (e) {
+              wx.showToast({ title: '导入失败：' + (e.message || '未知错误'), icon: 'none' })
+            }
+            self.setData({ showImportPanel: false })
+          }
+        })
+      },
+      fail() {
+        // ★ 用户取消选文件时关闭导入面板
         self.setData({ showImportPanel: false })
       }
     })
