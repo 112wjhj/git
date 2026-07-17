@@ -5,6 +5,7 @@ const sylMap = require('../../services/syllables')
 const exampleLookup = require('../../../utils/exampleLookup')
 const studyTips = require('../../../utils/studyTips')
 const { getMotivationalText } = require('../../../utils/motivationalTexts')
+const motivation = require('../../../utils/motivation')
 
 /**
  * 流式学习：5分钟背 + 2分钟微复习循环，单词不重复
@@ -141,7 +142,7 @@ Page({
       console.error('[study debug] bankId 为空！页面将无法加载数据')
     }
     this.SAVE_KEY = `qb_study_save_${bankId}_${part}`
-    this.setData({ part })
+    this.setData({ part, studyTip: motivation.getStudyTip() })
     this.loadWords(part)
     console.log('[study debug] _examples 状态:', !!this._examples)
     this._initConfusableIndex()
@@ -800,20 +801,10 @@ Page({
     var ci = dataManager.tryDailyCheckin()
     if (ci.newlyCheckedIn) {
       var streak = ci.streakDays || 1
-      var milestone = [3, 7, 14, 30, 100].indexOf(streak) >= 0
-      var msg = milestone
-        ? getMotivationalText('STREAK_MILESTONE', { streakDays: streak })
-        : getMotivationalText('DAILY_CHECKIN')
-
-      // ★ 场景2/5：打卡弹窗增加背词小贴士
-      var tip = (streak === 7 || streak === 14 || streak === 30)
-        ? studyTips.getStreak7Tip()
-        : studyTips.getDailyTip()
-      msg = msg + '\n\n💡 ' + tip
-
+      // ★ 删除大段激励文案，只保留打卡天数
       wx.showModal({
-        title: milestone ? ('🎉 连续打卡 ' + streak + ' 天！') : '🎉 今日打卡完成！',
-        content: msg,
+        title: '🎉 今日打卡完成',
+        content: '连续打卡 ' + streak + ' 天',
         confirmText: '去分享',
         cancelText: '知道了',
         success: function (res) {

@@ -26,10 +26,8 @@
     <text class="progress-text">{{wordIndex + 1}} / {{totalWords}}</text>
   </view>
 
-  <!-- 加油标语 -->
-  <view class="slogan" wx:if="{{slogan}}">
-    <text class="slogan-text">{{slogan}}</text>
-  </view>
+  <!-- 标记激励文案（颜色按标记类型：认识浅绿/不认识浅灰） -->
+  <view wx:if="{{markText}}" style="text-align:center;padding:8rpx 24rpx;font-size:24rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{markType==='known'?'#10B981':(markType==='fuzzy'?'#F59E0B':'#9CA3AF')}};">{{markText}}</view>
 
   <!-- 音节拆分 WXS -->
   <wxs module="sy">

@@ -46,6 +46,9 @@
     <text class="progress-text-compact">{{reviewedCount}}/{{totalCount}}</text>
   </view>
 
+  <!-- ★ 顶部激励文案 -->
+  <view style="font-size:24rpx;color:#9CA3AF;text-align:center;padding:10rpx 24rpx 4rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" wx:if="{{studyTip && !showDone && !showWaiting}}">{{studyTip}}</view>
+
   <!-- ===== 单词卡片滚动区 ===== -->
   <scroll-view class="word-card-wrap" scroll-y wx:if="{{!showDone && !showWaiting && currentWord}}">
     <view class="word-card">

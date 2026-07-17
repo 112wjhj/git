@@ -3,6 +3,7 @@ const ttsService = require('../../services/ttsService')
 const wordBanks = require('../../services/wordBanks')
 const exampleLookup = require('../../utils/exampleLookup')
 const { getMotivationalText } = require('../../utils/motivationalTexts')
+const motivation = require('../../utils/motivation')
 const { editDist, lcsLen, jaccard, guessSyllables } = require('../../utils/stringDistance')
 
 // 复习类型 → 对应 stage（即已完成第几遍，当前要复习下一遍）
@@ -65,7 +66,8 @@ Page({
     this._saveKey = `${SAVE_KEY}_${bankId}_${part}_${type}`
     this.setData({
       reviewType: type, part,
-      reviewTitle: TITLES[type] || '复习'
+      reviewTitle: TITLES[type] || '复习',
+      studyTip: motivation.getStudyTip()
     })
 
     this.loadWords(type, part)
@@ -463,13 +465,10 @@ Page({
       var ci = dataManager.tryDailyCheckin()
       if (ci.newlyCheckedIn) {
         var streak = ci.streakDays || 1
-        var milestone = [3, 7, 14, 30, 100].indexOf(streak) >= 0
-        var msg = milestone
-          ? getMotivationalText('STREAK_MILESTONE', { streakDays: streak })
-          : getMotivationalText('DAILY_CHECKIN')
+        // ★ 删除大段激励文案，只保留打卡天数
         wx.showModal({
-          title: milestone ? ('🎉 连续打卡 ' + streak + ' 天！') : '🎉 今日打卡完成！',
-          content: msg,
+          title: '🎉 今日打卡完成',
+          content: '连续打卡 ' + streak + ' 天',
           confirmText: '去分享',
           cancelText: '知道了',
           success: function (res) {

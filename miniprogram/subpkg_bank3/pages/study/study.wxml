@@ -24,6 +24,9 @@
     <text class="global-text">{{wordIndex}}/{{localTotal}}（本阶段）</text>
   </view>
 
+  <!-- ★ 顶部激励文案 -->
+  <view style="font-size:24rpx;color:#9CA3AF;text-align:center;padding:10rpx 24rpx 4rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" wx:if="{{studyTip}}">{{studyTip}}</view>
+
   <!-- 音节拆分 WXS -->
   <wxs module="sy">
     function split(str) {

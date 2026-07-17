@@ -5,6 +5,7 @@ const sylMap = require('../../services/syllables')
 const SLOGANS = ['加油！每一遍都在加深记忆 💪','坚持下去，七遍之后就是你的词库 🎯','别急，慢慢来，扎实最重要 🌱','今天多记一个词，明天少一分烦恼 ✨','你已经很棒了，继续前进！🚀','语感就是这样一遍遍磨出来的 🔥','千里之行，始于一词 📖','每认识一个词都是一次胜利 🏆']
 const randomSlogan = () => SLOGANS[Math.floor(Math.random() * SLOGANS.length)]
 const exampleLookup = require('../../../utils/exampleLookup')
+const motivation = require('../../../utils/motivation')
 
 Page({
   data: {
@@ -45,7 +46,7 @@ Page({
 
   onLoad(options) {
     const bankId = options.bankId || ''
-    this.setData({ bankId, slogan: randomSlogan() })
+    this.setData({ bankId, markText: motivation.getStudyTip(), markType: '' })
     this.SAVE_KEY = `qb_exam_save_${bankId}`
     this._unknownWords = []
     this._history = []
@@ -306,7 +307,7 @@ Page({
     this.setData({
       wordIndex: nextIdx, currentWord: words[nextIdx],
       rememberedCount: rememberedCount + 1, progressPercent: pct,
-      slogan: randomSlogan(),
+      markText: motivation.getMarkText('known'), markType: 'known',
       revealed: false
     })
     this._playWord()
@@ -335,7 +336,7 @@ Page({
     this.setData({
       wordIndex: nextIdx, currentWord: words[nextIdx],
       forgottenCount: forgottenCount + 1, progressPercent: pct,
-      slogan: randomSlogan(),
+      markText: motivation.getMarkText('unknown'), markType: 'unknown',
       revealed: false
     })
     this._playWord()
