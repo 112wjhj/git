@@ -188,6 +188,20 @@
     </view>
   </view>
 
+  <!-- ★ 数据备份恢复 -->
+  <view class="section">
+    <view class="section-title">💾 数据备份</view>
+    <view class="backup-card">
+      <view class="backup-desc">备份学习数据到云端，换设备后可恢复</view>
+      <view class="backup-time" wx:if="{{lastBackupText}}">上次备份：{{lastBackupText}}</view>
+      <view class="backup-time" wx:else>尚未备份</view>
+      <view class="backup-btns">
+        <view class="backup-btn backup-btn-primary" bindtap="onBackup">📤 备份</view>
+        <view class="backup-btn backup-btn-text" bindtap="onRestore">📥 恢复</view>
+      </view>
+    </view>
+  </view>
+
   <!-- 联系方式（弱化展示，仅反馈通道） -->
   <view class="contact-hint">
     <text class="ch-text">交流反馈 · 微信号 Ww057854</text>

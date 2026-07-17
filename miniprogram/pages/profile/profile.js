@@ -7,6 +7,7 @@ const { submitFeedback } = require('../../utils/feedback')
 const { getRecommendation } = require('../../utils/recommend')
 const { getTabBarPad } = require('../../utils/tabBarPad')
 const { getMotivationalText } = require('../../utils/motivationalTexts')
+const backupService = require('../../utils/backupService')
 
 // 激励视频广告实例（闭包变量，供 onMakeup 访问）
 let videoAd = null
@@ -37,7 +38,10 @@ Page({
     calendarYear: 0,
     calendarMonth: 0,
     // ★ 日历折叠
-    calendarOpen: false
+    calendarOpen: false,
+    // ★ 数据备份
+    lastBackupText: '',
+    hasBackup: false
   },
 
   onLoad() {
@@ -54,6 +58,74 @@ Page({
     this.computeStats()
     this.checkRecommendation()
     this.setData({ tabBarPad: getTabBarPad() })
+    // ★ 加载上次备份时间（本地快速判断）
+    this.setData({
+      lastBackupText: backupService.formatTime(backupService.getLastBackupTime()),
+      hasBackup: backupService.hasBackup()
+    })
+    // ★ 异步检测云端备份（换设备后本地无记录，但云端有备份）
+    this._checkCloudBackup()
+  },
+
+  async _checkCloudBackup() {
+    try {
+      var cloud = await backupService.checkCloudBackup()
+      if (cloud.has && !this.data.hasBackup) {
+        this.setData({ hasBackup: true })
+      }
+    } catch (e) {}
+  },
+
+  /* ====== ★ 数据备份恢复 ====== */
+  async onBackup() {
+    wx.showLoading({ title: '备份中...', mask: true })
+    try {
+      var res = await backupService.backup()
+      wx.hideLoading()
+      if (res.ok) {
+        this.setData({
+          lastBackupText: backupService.formatTime(res.time),
+          hasBackup: true
+        })
+        wx.showToast({ title: '备份成功', icon: 'success' })
+      } else {
+        wx.showModal({ title: '备份失败', content: res.error || '请稍后重试', showCancel: false })
+      }
+    } catch (e) {
+      wx.hideLoading()
+      wx.showModal({ title: '备份失败', content: '网络错误，请稍后重试', showCancel: false })
+    }
+  },
+
+  onRestore() {
+    var tip = this.data.lastBackupText ? ('\n\n云端备份时间：' + this.data.lastBackupText) : ''
+    wx.showModal({
+      title: '恢复数据',
+      content: '将用云端备份的数据覆盖当前所有学习数据。此操作不可撤销，确定继续吗？' + tip,
+      confirmText: '确定恢复',
+      cancelText: '取消',
+      success: async (res) => {
+        if (!res.confirm) return
+        wx.showLoading({ title: '恢复中...', mask: true })
+        try {
+          var r = await backupService.restore()
+          wx.hideLoading()
+          if (r.ok) {
+            wx.showModal({
+              title: '恢复成功',
+              content: '数据已恢复，请重新打开小程序',
+              showCancel: false,
+              success: () => { wx.restartMiniProgram() }
+            })
+          } else {
+            wx.showModal({ title: '恢复失败', content: r.error || '请稍后重试', showCancel: false })
+          }
+        } catch (e) {
+          wx.hideLoading()
+          wx.showModal({ title: '恢复失败', content: '网络错误，请稍后重试', showCancel: false })
+        }
+      }
+    })
   },
 
   /** 同步自定义 TabBar 选中态 */

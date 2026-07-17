@@ -579,6 +579,18 @@
 .rc-btn.primary { background: linear-gradient(135deg, var(--color-warning) 0%, #F97316 100%); color: #FFF; }
 .rc-btn.accent { background: linear-gradient(135deg, var(--color-primary) 0%, #818CF8 100%); color: #FFF; }
 
+/* ===== 数据备份 ===== */
+.backup-card{background:#FFF;border-radius:16rpx;padding:24rpx;margin:16rpx 0;box-shadow:0 2rpx 8rpx rgba(0,0,0,0.04);}
+.backup-desc{font-size:24rpx;color:#6B7280;line-height:1.6;margin-bottom:8rpx;}
+.backup-time{font-size:22rpx;color:#9CA3AF;margin-bottom:16rpx;}
+.backup-btns{display:flex;gap:16rpx;}
+.backup-btn{flex:1;text-align:center;border-radius:12rpx;padding:20rpx 0;font-size:26rpx;font-weight:600;}
+.backup-btn-primary{background:linear-gradient(135deg,#6366F1,#4F46E5);color:#FFF;}
+.backup-btn-primary:active{transform:scale(0.97);}
+.backup-btn-text{background:#F3F4F6;color:#6366F1;}
+.backup-btn-text:active{background:#E5E7EB;}
+.backup-btn-disabled{color:#D1D5DB;background:#F9FAFB;}
+
 /* ===== 空状态 ===== */
 .empty-state {
   display: flex;
