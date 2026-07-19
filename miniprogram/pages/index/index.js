@@ -893,5 +893,35 @@ Page({
     console.log('待复习单词数：' + dueCount)
     console.log('==================================')
     wx.showToast({ title: '状态已打印到控制台', icon: 'none' })
+  },
+
+  /** ⑥ 测试音频播放（诊断外放无声问题） */
+  onDebugTestAudio() {
+    wx.showActionSheet({
+      itemList: ['测试单词发音(hello)', '测试标准MP3文件'],
+      success: function (res) {
+        if (res.tapIndex === 0) {
+          var tts = require('../../services/ttsService')
+          console.log('[debug] 测试单词发音: hello')
+          wx.showToast({ title: '正在播放 hello...', icon: 'none', duration: 2000 })
+          tts.playWord('hello', {
+            showError: true,
+            onLoading: function (l) { console.log('[debug] 音频加载中:', l) }
+          })
+        } else if (res.tapIndex === 1) {
+          console.log('[debug] 测试标准MP3文件')
+          var ctx = wx.createInnerAudioContext()
+          ctx.obeyMuteSwitch = false
+          ctx.volume = 1
+          ctx.onError(function (err) {
+            console.error('[debug] 标准MP3播放失败:', err)
+            wx.showToast({ title: '播放失败: ' + (err.errMsg || JSON.stringify(err)), icon: 'none', duration: 3000 })
+          })
+          ctx.src = 'https://www.w3schools.com/html/horse.mp3'
+          ctx.play()
+          wx.showToast({ title: '正在播放标准MP3...', icon: 'none', duration: 2000 })
+        }
+      }
+    })
   }
 })

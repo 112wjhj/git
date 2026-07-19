@@ -49,6 +49,7 @@ function _getAudioCtx() {
   }
   audioCtx = wx.createInnerAudioContext()
   audioCtx.obeyMuteSwitch = false
+  audioCtx.volume = 1
   return audioCtx
 }
 
@@ -323,90 +324,96 @@ async function playWord(word, options = {}) {
     } catch (e) {}
   }
 
-  // ====== L1.5：localStorage/DB fileID → _playFromFileID ======
-  if (storedData && storedData.fileID) {
-    const ok = await _playFromFileID(word, storedData.fileID, seq)
-    if (ok) return
-    // ★ fileID 可能已失效（403/404），_playFromFileID 已做内部清理
-    _tempUrlCache.delete(storedData.fileID)
-  }
-  if (DB) {
-    try {
-      const { data: rows } = await DB.collection(COLLECTION).where({ word }).limit(1).get()
-      if (rows && rows.length > 0 && rows[0].cloudFileID) {
-        const ok = await _playFromFileID(word, rows[0].cloudFileID, seq)
-        if (ok) { _setStorage(word, rows[0].cloudFileID); return }
-        // ★ DB 记录可能已失效，_playFromFileID 已做内部清理
-        _tempUrlCache.delete(rows[0].cloudFileID)
-      }
-    } catch (e) {}
-  }
-
-  // ====== L2：云函数（有道直链下载 + 后台缓存）======
+  // ====== L1.5 起：需要网络请求，触发加载状态 ======
+  if (options.onLoading) options.onLoading(true)
   try {
-    const cfRes = await wx.cloud.callFunction({
-      name: 'ttsAudio',
-      data: { word },
-      config: { timeout: 15000 }
-    })
-
-    if (_seq !== seq) return
-
-    if (!cfRes.result || cfRes.result.err || (!cfRes.result.url && !cfRes.result.directUrl)) {
-      console.warn('[TTS] 云函数返回为空:', word, cfRes.result && cfRes.result.err || '')
-      if (options.showError) {
-        wx.showToast({ title: '暂无发音数据', icon: 'none', duration: 1500 })
-      }
-      return
+    // ====== L1.5：localStorage/DB fileID → _playFromFileID ======
+    if (storedData && storedData.fileID) {
+      const ok = await _playFromFileID(word, storedData.fileID, seq)
+      if (ok) return
+      // ★ fileID 可能已失效（403/404），_playFromFileID 已做内部清理
+      _tempUrlCache.delete(storedData.fileID)
+    }
+    if (DB) {
+      try {
+        const { data: rows } = await DB.collection(COLLECTION).where({ word }).limit(1).get()
+        if (rows && rows.length > 0 && rows[0].cloudFileID) {
+          const ok = await _playFromFileID(word, rows[0].cloudFileID, seq)
+          if (ok) { _setStorage(word, rows[0].cloudFileID); return }
+          // ★ DB 记录可能已失效，_playFromFileID 已做内部清理
+          _tempUrlCache.delete(rows[0].cloudFileID)
+        }
+      } catch (e) {}
     }
 
-    const { url: playUrl, directUrl, fileID } = cfRes.result
+    // ====== L2：云函数（有道直链下载 + 后台缓存）======
+    try {
+      const cfRes = await wx.cloud.callFunction({
+        name: 'ttsAudio',
+        data: { word },
+        config: { timeout: 15000 }
+      })
 
-    // ★ 降级顺序：云存储链接 → 客户端重取 → 有道直链兜底
-    const ctx = _getAudioCtx()
+      if (_seq !== seq) return
 
-    let retries = 0
-    ctx.onError(async err => {
-      try { console.warn('[TTS] 播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
-      try { ctx.stop() } catch (e) {}
-      retries++
-      // 第1次降级：客户端重新取临时链接
-      if (retries === 1 && fileID) {
-        console.log('[TTS] 客户端重取临时链接:', word)
-        try {
-          const res = await wx.cloud.getTempFileURL({ fileList: [fileID] })
-          const item = res.fileList[0]
-          const newUrl = item && item.tempFileURL
-          if (newUrl && item.status !== 403 && item.status !== 404) {
-            ctx.src = newUrl
-            ctx.play()
-            return
-          }
-        } catch (e) {}
-      }
-      // 第2次降级：有道直链（慢但可靠）
-      if (retries >= 2 && directUrl) {
-        console.log('[TTS] 降级有道直链:', word)
-        ctx.src = directUrl
-        ctx.play()
+      if (!cfRes.result || cfRes.result.err || (!cfRes.result.url && !cfRes.result.directUrl)) {
+        console.warn('[TTS] 云函数返回为空:', word, cfRes.result && cfRes.result.err || '')
+        if (options.showError) {
+          wx.showToast({ title: '音频加载失败，请检查网络', icon: 'none', duration: 1500 })
+        }
         return
       }
+
+      const { url: playUrl, directUrl, fileID } = cfRes.result
+
+      // ★ 降级顺序：云存储链接 → 客户端重取 → 有道直链兜底
+      const ctx = _getAudioCtx()
+
+      let retries = 0
+      ctx.onError(async err => {
+        try { console.warn('[TTS] 播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
+        try { ctx.stop() } catch (e) {}
+        retries++
+        // 第1次降级：客户端重新取临时链接
+        if (retries === 1 && fileID) {
+          console.log('[TTS] 客户端重取临时链接:', word)
+          try {
+            const res = await wx.cloud.getTempFileURL({ fileList: [fileID] })
+            const item = res.fileList[0]
+            const newUrl = item && item.tempFileURL
+            if (newUrl && item.status !== 403 && item.status !== 404) {
+              ctx.src = newUrl
+              ctx.play()
+              return
+            }
+          } catch (e) {}
+        }
+        // 第2次降级：有道直链（慢但可靠）
+        if (retries >= 2 && directUrl) {
+          console.log('[TTS] 降级有道直链:', word)
+          ctx.src = directUrl
+          ctx.play()
+          return
+        }
+        if (options.showError) {
+          wx.showToast({ title: '音频加载失败，请检查网络', icon: 'none', duration: 1500 })
+        }
+      })
+
+      ctx.src = playUrl || directUrl || ''
+      ctx.play()
+
+      // 后台异步：缓存 fileID + 临时链接
+      if (fileID) _cacheToLocal(word, fileID, playUrl)
+
+    } catch (e) {
+      console.warn('[TTS] 云函数调用异常:', word, e.errMsg || e.message)
       if (options.showError) {
-        wx.showToast({ title: '发音播放失败', icon: 'none', duration: 1500 })
+        wx.showToast({ title: '音频加载失败，请检查网络', icon: 'none', duration: 1500 })
       }
-    })
-
-    ctx.src = playUrl || directUrl || ''
-    ctx.play()
-
-    // 后台异步：缓存 fileID + 临时链接
-    if (fileID) _cacheToLocal(word, fileID, playUrl)
-
-  } catch (e) {
-    console.warn('[TTS] 云函数调用异常:', word, e.errMsg || e.message)
-    if (options.showError) {
-      wx.showToast({ title: '发音服务异常', icon: 'none', duration: 1500 })
     }
+  } finally {
+    if (options.onLoading) options.onLoading(false)
   }
 }
 

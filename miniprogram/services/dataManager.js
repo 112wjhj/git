@@ -33,7 +33,7 @@ const KEYS = {
 let _currentBankId = ''
 
 function get(key) { try { const r = wx.getStorageSync(key); return r ? JSON.parse(r) : null } catch (e) { return null } }
-function set(key, d) { try { wx.setStorageSync(key, JSON.stringify(d)) } catch (e) {} }
+function set(key, d) { try { wx.setStorageSync(key, JSON.stringify(d)) } catch (e) { console.error('[dataManager] 写入失败:', key, e.message || e) } }
 function remove(key) { try { wx.removeStorageSync(key) } catch (e) {} }
 
 // ===== 一次性数据迁移：旧全局 key → 新按词库 key =====
@@ -159,7 +159,13 @@ function saveStudyPlan(plan) {
   if (!plan || !plan.bankId) return
   setCurrentBankId(plan.bankId, plan.bankName)
   plan.updatedAt = Date.now()
-  set(KEYS.STUDY_PLAN + plan.bankId, plan)
+  try {
+    set(KEYS.STUDY_PLAN + plan.bankId, plan)
+  } catch (e) {
+    console.error('[dataManager] ❌ 学习计划保存失败:', plan.bankId, e.message || e)
+    _emergencyCleanup()
+    try { set(KEYS.STUDY_PLAN + plan.bankId, plan) } catch (e2) { console.error('[dataManager] ❌ 清理后仍无法保存学习计划:', plan.bankId) }
+  }
 }
 function removeStudyPlan(bankId) {
   const id = bankId || _currentBankId

@@ -688,6 +688,27 @@ Page({
     })
   },
 
+  /** ★ 发音测试与排查（普通用户可见，听不到声音时自助诊断） */
+  onTestAudio() {
+    var tts = require('../../services/ttsService')
+    wx.showToast({ title: '正在播放测试音频...', icon: 'none', duration: 2000 })
+    tts.playWord('hello', { showError: true })
+    setTimeout(function () {
+      wx.showModal({
+        title: '🔊 发音测试',
+        content: '刚才播放了单词 hello 的发音。\n\n如果能听到：发音功能正常。\n\n如果听不到，请检查：\n1. 手机是否连了蓝牙耳机/音箱（声音可能输出到蓝牙设备）\n2. 手机是否开了静音模式（iOS 侧边静音键）\n3. 按音量上键调大媒体音量\n4. 退出小程序重新进入\n\n仍有问题请点右上角「···」反馈。',
+        confirmText: '再测一次',
+        cancelText: '知道了',
+        success: function (res) {
+          if (res.confirm) {
+            tts.playWord('hello', { showError: true })
+            wx.showToast({ title: '正在播放...', icon: 'none', duration: 2000 })
+          }
+        }
+      })
+    }, 1500)
+  },
+
   onShareAppMessage() {
     return {
       title: `七遍词 · 我已累计学习 ${this.data.totalWords} 个单词`,

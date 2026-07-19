@@ -223,6 +223,18 @@
     </view>
   </view>
 
+  <!-- ★ 发音测试与帮助（普通用户可见） -->
+  <view class="section">
+    <view class="section-title">🔊 发音测试</view>
+    <view class="notify-card" bindtap="onTestAudio">
+      <view class="nc-info">
+        <text class="nc-title">测试单词发音</text>
+        <text class="nc-desc">听不到声音？点这里测试和排查</text>
+      </view>
+      <text class="nc-arrow">›</text>
+    </view>
+  </view>
+
   <!-- 联系方式（弱化展示，仅反馈通道） -->
   <view class="contact-hint">
     <text class="ch-text">交流反馈 · 微信号 Ww057854</text>

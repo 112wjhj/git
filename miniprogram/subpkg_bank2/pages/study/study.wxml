@@ -42,7 +42,7 @@
     <view class="word-card" wx:if="{{currentWord}}">
       <view class="word-main" bindtap="onPlaySound">
         <text class="word-text">{{currentWord.word}}</text>
-        <text class="word-sound">🔊</text>
+        <text class="word-sound">{{audioLoading ? '⏳' : '🔊'}}</text>
       </view>
       <!-- 自然拼读音节划分 -->
       <view class="word-syllables" wx:if="{{currentWord.syllables}}">

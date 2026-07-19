@@ -369,6 +369,7 @@
           <view class="dbg-btn" bindtap="onDebugSimulateInactive">③ 模拟长时间未登录（4天）</view>
           <view class="dbg-btn" bindtap="onDebugResetSubscribe">④ 重置订阅状态</view>
           <view class="dbg-btn" bindtap="onDebugViewStatus">⑤ 查看提醒状态（控制台）</view>
+          <view class="dbg-btn" bindtap="onDebugTestAudio">⑥ 测试音频播放</view>
         </view>
         <text class="dbg-tip">点击遮罩或右上角 ✕ 关闭</text>
       </scroll-view>

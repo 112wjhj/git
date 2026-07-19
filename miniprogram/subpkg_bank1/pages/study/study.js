@@ -148,6 +148,11 @@ Page({
     this.loadWords(part)
     console.log('[study debug] _examples 状态:', !!this._examples)
     this._initConfusableIndex()
+    // ★ 首次进入学习页：发音使用引导
+    if (!wx.getStorageSync('audio_guide_shown')) {
+      wx.showToast({ title: '点击🔊可听发音，听不到请检查蓝牙或静音', icon: 'none', duration: 3500 })
+      wx.setStorageSync('audio_guide_shown', 1)
+    }
   },
 
   onHide() { this.saveProgress(); this._commitStudiedWords() },
@@ -671,13 +676,23 @@ Page({
   _playCurrentWord() {
     const w = this.data.currentWord
     if (w && w.word) {
-      setTimeout(() => ttsService.playWord(w.word), 150)
+      var self = this
+      setTimeout(() => ttsService.playWord(w.word, {
+        onLoading: function (l) { self.setData({ audioLoading: l }) }
+      }), 150)
     }
   },
 
   onPlaySound() {
     const w = this.data.currentWord
-    if (w && w.word) ttsService.playWord(w.word, { throttle: true, showError: true })
+    if (w && w.word) {
+      var self = this
+      ttsService.playWord(w.word, {
+        throttle: true,
+        showError: true,
+        onLoading: function (l) { self.setData({ audioLoading: l }) }
+      })
+    }
   },
 
   onRemember() {

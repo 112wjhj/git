@@ -21,6 +21,8 @@ App({
 
     // ★ 启动时 Storage 自动清理：删除从未学过的词库数据
     this._autoCleanStorage()
+    // ★ 数据完整性检查：检测学习数据是否异常丢失
+    this._checkDataIntegrity()
   },
 
   /** ★ 切后台回来时检查 TTS AudioContext 是否需要重建 */
@@ -70,43 +72,54 @@ App({
         }
       }
 
-      // 2. 找出有进度的词库
+      // 2. ★ 三重保护：收集「有学习计划」「有进度」「当前词库」的词库，均不删除
+      var banksWithPlan = {}
       var banksWithProgress = {}
+      var currentBankId = ''
+      try {
+        var cur = wx.getStorageSync('qb_current_bank')
+        if (cur) {
+          try { var curObj = typeof cur === 'string' ? JSON.parse(cur) : cur; currentBankId = curObj.bankId || '' } catch (e) {}
+        }
+      } catch (e) {}
+
       for (var j = 0; j < keys.length; j++) {
         var k2 = keys[j]
+        if (k2.indexOf('qb_study_plan_') === 0) {
+          var pid = k2.replace('qb_study_plan_', '')
+          if (pid) banksWithPlan[pid] = true
+        }
         if (k2.indexOf('qb_progress_') === 0) {
-          var id = k2.replace('qb_progress_', '')
-          try {
-            var raw = wx.getStorageSync(k2) || ''
-            // 有非空进度数据的才算
-            if (raw.length > 2) {  // '{}' = 2
-              banksWithProgress[id] = true
-            }
-          } catch (e) {}
+          var prid = k2.replace('qb_progress_', '')
+          // ★ 只要 progress key 存在就保护（无论内容是否为空）
+          //   用户可能刚筛选完还没开始学，progress 可能是空对象，但已建立学习计划
+          if (prid) banksWithProgress[prid] = true
         }
       }
 
-      console.log('[app] 有进度的词库:', Object.keys(banksWithProgress).join(', ') || '无')
+      console.log('[app] 受保护词库 - 有计划:', Object.keys(banksWithPlan).join(',') || '无',
+        '| 有进度:', Object.keys(banksWithProgress).join(',') || '无',
+        '| 当前:', currentBankId || '无')
 
-      // 3. 删除无进度的词库
+      // 3. 只删除「既无计划、又无进度、且非当前」的孤儿词库数据
       var removedBanks = []
       for (var m = 0; m < keys.length; m++) {
         var k3 = keys[m]
         if (k3.indexOf('qb_bank_') === 0 && k3.indexOf('_version') === -1) {
           var bankId = k3.replace('qb_bank_', '')
-          if (!banksWithProgress[bankId]) {
-            try {
-              var s3 = (wx.getStorageSync(k3) || '').length
-              wx.removeStorageSync(k3)
-              freedKB += Math.round(s3 / 1024)
-              removedBanks.push(bankId)
-
-              // 同时删关联数据
-              try { wx.removeStorageSync('qb_unknown_words_' + bankId) } catch (e) {}
-              try { wx.removeStorageSync('qb_study_plan_' + bankId) } catch (e) {}
-              try { wx.removeStorageSync('qb_syncq_' + bankId) } catch (e) {}
-            } catch (e) {}
+          // ★ 三重保护：有计划 / 有进度 / 是当前词库 → 一律不删
+          if (banksWithPlan[bankId] || banksWithProgress[bankId] || bankId === currentBankId) {
+            continue
           }
+          try {
+            var s3 = (wx.getStorageSync(k3) || '').length
+            wx.removeStorageSync(k3)
+            freedKB += Math.round(s3 / 1024)
+            removedBanks.push(bankId)
+            // 同时删关联的孤儿数据（study_plan 已被保护条件过滤，此处不会存在）
+            try { wx.removeStorageSync('qb_unknown_words_' + bankId) } catch (e) {}
+            try { wx.removeStorageSync('qb_syncq_' + bankId) } catch (e) {}
+          } catch (e) {}
         }
       }
 
@@ -137,6 +150,33 @@ App({
     } catch (e) {
       console.warn('[app] _autoCleanStorage 异常:', e.message || e)
     }
+  },
+
+  /** ★ 数据完整性检查：检测当前词库学习数据是否异常丢失 */
+  _checkDataIntegrity() {
+    try {
+      var cur = wx.getStorageSync('qb_current_bank')
+      if (!cur) return
+      var curObj = typeof cur === 'string' ? JSON.parse(cur) : cur
+      var bankId = curObj && curObj.bankId
+      if (!bankId) return
+      var plan = wx.getStorageSync('qb_study_plan_' + bankId)
+      // 当前词库有记录但学习计划缺失 → 数据异常，引导用户从备份恢复
+      if (!plan) {
+        console.error('[app] ⚠️ 数据完整性异常: 当前词库', bankId, '的学习计划缺失！')
+        wx.showModal({
+          title: '数据异常',
+          content: '检测到当前词库的学习数据可能丢失。如果之前做过云端备份，可以在「成长足迹」页面点「恢复」找回数据。',
+          confirmText: '去恢复',
+          cancelText: '知道了',
+          success: function (res) {
+            if (res.confirm) {
+              wx.switchTab({ url: '/pages/profile/profile' })
+            }
+          }
+        })
+      }
+    } catch (e) {}
   },
 
   showChangelogIfNeeded() {
