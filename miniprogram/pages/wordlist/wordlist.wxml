@@ -14,18 +14,23 @@
   <view class="filter-bar" wx:if="{{!isMastered && !quickMode}}">
     <text class="ft {{wlFilter === 'all' ? 'on' : ''}}" data-filter="all" bindtap="onFilter">全部</text>
     <text class="ft {{wlFilter === 'marked' ? 'on' : ''}}" data-filter="marked" bindtap="onFilter">🏷️ 标记 {{markedCount > 0 ? markedCount : ''}}</text>
-    <text class="ft ft-quick" bindtap="onQuickStart">⚡ 速刷</text>
+    <text class="ft ft-quick" catchtap="onQuickPickPart">⚡ 速刷</text>
+    <text class="ft ft-test" catchtap="onSelfTestPickPart">📝 自测</text>
   </view>
 
-  <!-- 份号标签（折行，已掌握时隐藏） -->
+  <!-- 份号标签（折行，已掌握时隐藏）-->
   <view class="parts-bar" wx:if="{{!isMastered && !quickMode}}">
-    <text
-      class="pt {{wlPart === index + 1 ? 'on' : ''}}"
-      wx:for="{{partCount}}"
-      wx:key="*this"
-      data-part="{{index + 1}}"
+    <view
+      class="pt {{wlPart === item.part ? 'on' : ''}}"
+      wx:for="{{partInfos}}" wx:key="part"
+      data-part="{{item.part}}"
       bindtap="onPartTap"
-    >第{{index + 1}}份</text>
+    >
+      <text>第{{item.part}}份</text>
+      <view class="pt-frq" wx:if="{{item.high || item.mid || item.low}}">
+        <text class="frq-h">{{item.high}}</text>·<text class="frq-m">{{item.mid}}</text>·<text class="frq-l">{{item.low}}</text>
+      </view>
+    </view>
   </view>
 
   <!-- 空态 -->
@@ -35,12 +40,13 @@
 
   <!-- 双列词表 -->
   <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && words.length > 0}}">
-    <view class="w-row" wx:for="{{words}}" wx:for-item="w" wx:key="idx">
+    <view class="w-row" wx:for="{{words}}" wx:for-item="w" wx:for-index="i" wx:key="idx">
         <text class="w-idx">{{w.idx}}</text>
       <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
         <view class="w-word-wrap" bindtap="onWordTap" data-word="{{w.word}}">
-          <text class="w-mark" wx:if="{{w.marked}}">🏷️</text>
-          <view class="w-word-info">
+      <text class="w-mark" wx:if="{{w.marked}}">🏷️</text>
+      <text class="w-frq frq-{{w.frq}}" wx:if="{{w.frq}}">●</text>
+      <view class="w-word-info">
             <text class="w-word">{{w.word}}</text>
             <text class="w-phonetic" wx:if="{{w.phonetic}}">{{w.phonetic}}</text>
           </view>
@@ -49,7 +55,7 @@
       </view>
       <view class="w-divider" wx:if="{{showWord && showMeaning}}"></view>
       <view class="w-mean-col {{showMeaning ? '' : 'hide'}} {{!showWord ? 'full' : ''}}">
-        <view class="w-mean-wrap" wx:if="{{w.hasMore}}" data-idx="{{w.idx}}" bindtap="onExpand">
+        <view class="w-mean-wrap" wx:if="{{w.hasMore}}" data-idx="{{i}}" catchtap="onExpand">
           <text class="w-pos" wx:if="{{w.pos}}">{{w.pos}}</text>
           <text class="w-mean-primary">{{w.primary}}</text>
           <text class="w-mean-rest" wx:if="{{w.open && w.rest}}">；{{w.rest}}</text>

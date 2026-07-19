@@ -41,6 +41,7 @@
     <view class="card-area-inner">
     <view class="word-card" wx:if="{{currentWord}}">
       <view class="word-main" bindtap="onPlaySound">
+        <text class="word-frq frq-{{currentWord.frq}}" wx:if="{{currentWord.frq}}">{{currentWord.frq === 1 ? '高' : currentWord.frq === 2 ? '中' : '低'}}</text>
         <text class="word-text">{{currentWord.word}}</text>
         <text class="word-sound">{{audioLoading ? '⏳' : '🔊'}}</text>
       </view>

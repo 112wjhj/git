@@ -98,6 +98,12 @@
 .word-sound { font-size: 44rpx; opacity: 0.35; transition: all 0.15s; }
 .word-main:active .word-sound { opacity: 1; transform: scale(1.15); }
 
+/* 考频标签 */
+.word-frq { font-size: var(--font-xxs); font-weight: 700; padding: 4rpx 14rpx; border-radius: var(--radius-round); line-height: 1.4; align-self: center; color: #fff; }
+.frq-1 { background: #EF4444; }
+.frq-2 { background: #F59E0B; }
+.frq-3 { background: #9CA3AF; }
+
 /* 音节划分 */
 .word-syllables { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rpx; margin-bottom: var(--space-xs); }
 .syl-a { font-size: var(--font-lg); font-weight: 700; color: var(--color-primary-dark); }

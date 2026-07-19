@@ -88,7 +88,18 @@ async function checkCloudBackup() {
     console.log('[backup] getTempFileURL 返回: status=' + (item ? item.status : '无'), '| errMsg=' + (item ? item.errMsg : ''))
     if (item && item.status === 0) {
       console.log('[backup] ✅ 云端有备份')
-      return { has: true, fileID: fileID }
+      // ★ 下载备份文件获取 backupTime
+      try {
+        var dlRes = await wx.cloud.downloadFile({ fileID: fileID })
+        var content = wx.getFileSystemManager().readFileSync(dlRes.tempFilePath, 'utf-8')
+        var parsed = JSON.parse(content)
+        var cloudTime = parsed.backupTime || 0
+        console.log('[backup] 云端备份时间:', formatTime(cloudTime))
+        return { has: true, fileID: fileID, cloudTime: cloudTime }
+      } catch (e) {
+        console.warn('[backup] 下载备份文件获取时间失败:', e.message || e)
+        return { has: true, fileID: fileID, cloudTime: 0 }
+      }
     }
   } catch (e) {
     console.error('[backup] getTempFileURL 异常:', e.errMsg || e.message || e)

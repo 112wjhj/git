@@ -90,17 +90,39 @@
 }
 
 .pt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-size: 24rpx;
   font-weight: 500;
   color: #6B7280;
   background: #F3F4F6;
-  padding: 8rpx 22rpx;
-  border-radius: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
 }
 
 .pt.on {
   color: #fff;
   background: #6366F1;
+}
+
+.pt-frq {
+  font-size: 18rpx;
+  line-height: 1.2;
+  margin-top: 2rpx;
+}
+.frq-h { color: #EF4444; }
+.frq-m { color: #F59E0B; }
+.frq-l { color: #9CA3AF; }
+.pt.on .frq-h { color: #FECACA; }
+.pt.on .frq-m { color: #FDE68A; }
+.pt.on .frq-l { color: #D1D5DB; }
+
+/* ===== 自测按钮（筛选栏，与速刷并排） ===== */
+.ft-test {
+  color: #F59E0B;
+  background: #FEF3C7;
+  font-weight: 600;
 }
 
 /* ===== 空态 ===== */
@@ -166,6 +188,12 @@
   flex-shrink: 0;
   margin-top: 2rpx;
 }
+
+/* 考频色点 */
+.w-frq { font-size: 14rpx; flex-shrink: 0; margin-top: 6rpx; }
+.frq-1 { color: #EF4444; }
+.frq-2 { color: #F59E0B; }
+.frq-3 { color: #9CA3AF; }
 
 .w-word-info {
   display: flex;

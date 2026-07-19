@@ -43,6 +43,8 @@ Page({
     quickRevealed: false,
     quickTitle: '',
 
+    currentPart: 1,   // ★ 当前已学到第几份（自测按钮置灰判断）
+    partInfos: [],    // ★ 每份考频分布 [{part, high, mid, low}]
   },
 
   _allWords: [],        // 全量未知词（含 part 字段）或已掌握词
@@ -53,6 +55,8 @@ Page({
     const bankId = options.bankId || dataManager.getCurrentBankId()
     this._bankId = bankId
     this._mode = options.mode || 'unlearned'
+    this._initPart = options.part ? parseInt(options.part) : 0
+    this._autoQuick = options.quick === '1'
     dataManager.setCurrentBankId(bankId)
 
     if (this._mode === 'mastered') {
@@ -67,13 +71,33 @@ Page({
     const plan = dataManager.getStudyPlan(bankId)
     const rawWords = dataManager.getUnknownWords(bankId)
     this._allWords = rawWords || []
+    this._frqMap = {}
 
     this.setData({
       bankName: (plan && plan.bankName) || '',
       partCount: (plan && plan.partCount) || 10,
+      currentPart: (plan && plan.currentPart) || 1,
       isMastered: false
     })
-    this._loadPart(1)
+    this._loadPart(this._initPart || 1)
+    this._buildPartInfos()
+    // ★ 异步加载词库，补充 frq 字段（旧版 unknown_words 缓存没有 frq）
+    var self = this
+    require('../../services/wordBanks').getBank(bankId).then(function(bank) {
+      if (bank && bank.words) {
+        var fm = {}
+        bank.words.forEach(function(w) { if (w.frq) fm[w.id] = w.frq })
+        self._frqMap = fm
+        if (self.data.wlPart) self._loadPart(self.data.wlPart)
+        self._buildPartInfos()
+      }
+    }).catch(function(e){})
+    // ★ 从首页"速刷"跳入：自动进入该份速刷模式
+    if (this._autoQuick) {
+      this._autoQuick = false
+      var self2 = this
+      setTimeout(function () { self2._startQuick('all') }, 120)
+    }
   },
 
   /** 已掌握模式 */
@@ -100,11 +124,12 @@ Page({
 
       const words = masteredWords.map((w, i) => {
         const parsed = parseMeaning(w.meaning || '')
-        return {
-          idx: i + 1,
-          word: w.word || '',
-          phonetic: w.phonetic || '',
-          primary: parsed.primary,
+      return {
+        idx: i + 1,
+        word: w.word || '',
+        phonetic: w.phonetic || '',
+        frq: w.frq || 0,
+        primary: parsed.primary,
           rest: parsed.rest,
           hasMore: parsed.hasMore,
           pos: parsed.pos,
@@ -142,7 +167,61 @@ Page({
     this._loadPart(part)
   },
 
+  /** ★ 右上角"速刷"：选份后进入该份速刷模式 */
+  onQuickPickPart() {
+    var self = this
+    this._pickPart(function (part) {
+      self._loadPart(part)
+      self._startQuick('all')
+    })
+  },
+
+  /** ★ 右上角"自测"：选份后跳转极速自测 */
+  onSelfTestPickPart() {
+    var self = this
+    this._pickPart(function (part) {
+      wx.navigateTo({ url: '/pages/quicktest/quicktest?part=' + part + '&bankId=' + self._bankId })
+    })
+  },
+
+  /** ★ 选择份数弹窗（只列出已学到的份） */
+  _pickPart(cb) {
+    var cur = this.data.currentPart || 1
+    var items = []
+    for (var i = 1; i <= cur && i <= this.data.partCount; i++) {
+      items.push('第' + i + '份')
+    }
+    if (items.length === 0) {
+      wx.showToast({ title: '还没有已学的份', icon: 'none' })
+      return
+    }
+    wx.showActionSheet({
+      itemList: items,
+      success: function (res) { cb(res.tapIndex + 1) },
+      fail: function () {}
+    })
+  },
+
   /** 加载某一份的单词 */
+  /** ★ 计算每份的考频分布 */
+  _buildPartInfos() {
+    var self = this
+    var partCount = this.data.partCount || 10
+    var partInfos = []
+    for (var p = 1; p <= partCount; p++) {
+      var partWords = (this._allWords || []).filter(function(w) { return w.part === p })
+      var high = 0, mid = 0, low = 0
+      partWords.forEach(function(w) {
+        var frq = w.frq || (self._frqMap && self._frqMap[w.id]) || 0
+        if (frq === 1) high++
+        else if (frq === 2) mid++
+        else if (frq === 3) low++
+      })
+      partInfos.push({ part: p, high: high, mid: mid, low: low })
+    }
+    this.setData({ partInfos: partInfos })
+  },
+
   _loadPart(part) {
     const progress = dataManager.getProgress()
     const partWords = this._allWords.filter(w => w.part === part)
@@ -154,6 +233,7 @@ Page({
         idx,
         word: w.word || '',
         phonetic: w.phonetic || '',
+        frq: w.frq || (this._frqMap && this._frqMap[w.id]) || 0,
         primary: parsed.primary,
         rest: parsed.rest,
         hasMore: parsed.hasMore,
@@ -185,14 +265,14 @@ Page({
 
   /** 点击释义行：展开/收起 */
   onExpand(e) {
-    const idx = parseInt(e.currentTarget.dataset.idx || '0')
-    if (!idx) return
+    const idx = parseInt(e.currentTarget.dataset.idx || '-1')
+    if (idx < 0) return
     const words = this.data.words
-    const item = words[idx - 1]
+    const item = words[idx]
     if (!item || !item.hasMore) return
     const newOpen = !item.open
     // 用路径 setData 只更新单行，避免全列表重渲染
-    this.setData({ ['words[' + (idx - 1) + '].open']: newOpen })
+    this.setData({ ['words[' + idx + '].open']: newOpen })
   },
 
   /** 切换单词列 */

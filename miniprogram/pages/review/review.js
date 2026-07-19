@@ -428,10 +428,11 @@ Page({
     let wp = progress[w.id]
     if (!wp) {
       // 首次标记时自动创建进度记录
-      wp = { stage: 0, part: this.data.part, marked: true }
+      wp = { stage: 0, part: this.data.part, marked: true, markedAt: Date.now() }
       progress[w.id] = wp
     } else {
       wp.marked = !wp.marked
+      if (wp.marked) { wp.markedAt = Date.now() } else { wp.markedAt = 0 }
     }
     dataManager.saveProgress(progress)
     this.setData({ 'currentWord.marked': wp.marked })

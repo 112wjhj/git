@@ -454,7 +454,8 @@ Page({
       } else {
         this._unknownWords.push({
           id: fullWord.id, word: fullWord.word,
-          phonetic: fullWord.phonetic, meaning: fullWord.meaning
+          phonetic: fullWord.phonetic, meaning: fullWord.meaning,
+          frq: fullWord.frq || 0
         })
         this._history.push({ word: fullWord, action: 'forgot' })
         forgottenCount++
@@ -571,7 +572,8 @@ Page({
   /** ★ 组件确认回调 — 收到份数后：保存计划 → 跳转学习页 */
   onPartConfirm(e) {
     var partCount = parseInt(e.detail.count) || 10
-    console.log('[exam] onPartConfirm, count:', partCount)
+    var freqMode = e.detail.freqMode || 'concentrate'
+    console.log('[exam] onPartConfirm, count:', partCount, 'freqMode:', freqMode)
     this.setData({ showPartPicker: false })
 
     try {
@@ -586,13 +588,13 @@ Page({
         return
       }
 
-      var parts = dataManager.splitIntoParts(unknownWords, partCount, bankId)
+      var parts = dataManager.splitIntoParts(unknownWords, partCount, bankId, freqMode)
       var wordsWithPart = []
       parts.forEach(function (partWords, partIdx) {
         partWords.forEach(function (w) {
           wordsWithPart.push({
             id: w.id, word: w.word, phonetic: w.phonetic, meaning: w.meaning,
-            part: partIdx + 1
+            frq: w.frq || 0, part: partIdx + 1
           })
         })
       })

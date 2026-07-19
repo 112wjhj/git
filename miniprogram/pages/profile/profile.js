@@ -8,6 +8,7 @@ const { getRecommendation } = require('../../utils/recommend')
 const { getTabBarPad } = require('../../utils/tabBarPad')
 const { getMotivationalText } = require('../../utils/motivationalTexts')
 const backupService = require('../../utils/backupService')
+const wordBanks = require('../../services/wordBanks')
 
 // 激励视频广告实例（闭包变量，供 onMakeup 访问）
 let videoAd = null
@@ -46,7 +47,15 @@ Page({
     isAutoTime: true,
     // ★ 数据备份
     lastBackupText: '',
-    hasBackup: false
+    hasBackup: false,
+    cloudBackupText: '加载中...',
+    cloudBackupTime: 0,
+    syncStatus: '',
+    // ★ 数据管理中心
+    cacheSize: '0 MB',
+    storageUsed: '0 MB',
+    storageTotal: '10 MB',
+    storagePercent: 0
   },
 
   onLoad() {
@@ -76,17 +85,47 @@ Page({
     // ★ 加载上次备份时间（本地快速判断）
     this.setData({
       lastBackupText: backupService.formatTime(backupService.getLastBackupTime()),
-      hasBackup: backupService.hasBackup()
+      hasBackup: backupService.hasBackup(),
+      cloudBackupText: '加载中...',
+      cloudBackupTime: 0,
+      syncStatus: ''
     })
     // ★ 异步检测云端备份（换设备后本地无记录，但云端有备份）
     this._checkCloudBackup()
+    // ★ 加载存储空间与缓存大小
+    this._loadStorageInfo()
   },
 
   async _checkCloudBackup() {
     try {
       var cloud = await backupService.checkCloudBackup()
-      if (cloud.has && !this.data.hasBackup) {
-        this.setData({ hasBackup: true })
+      if (cloud.has) {
+        var cloudTime = cloud.cloudTime || 0
+        var localTime = backupService.getLastBackupTime()
+        var syncStatus = ''
+        if (cloudTime === 0) {
+          syncStatus = 'unknown'
+        } else if (localTime === 0) {
+          syncStatus = 'newer'
+        } else if (cloudTime > localTime) {
+          syncStatus = 'newer'
+        } else if (cloudTime === localTime) {
+          syncStatus = 'synced'
+        } else {
+          syncStatus = 'local'
+        }
+        this.setData({
+          hasBackup: true,
+          cloudBackupText: cloudTime ? backupService.formatTime(cloudTime) : '有备份（时间未知）',
+          cloudBackupTime: cloudTime,
+          syncStatus: syncStatus
+        })
+      } else {
+        this.setData({
+          cloudBackupText: '云端暂无备份',
+          cloudBackupTime: 0,
+          syncStatus: 'none'
+        })
       }
     } catch (e) {}
   },
@@ -100,7 +139,10 @@ Page({
       if (res.ok) {
         this.setData({
           lastBackupText: backupService.formatTime(res.time),
-          hasBackup: true
+          hasBackup: true,
+          cloudBackupText: backupService.formatTime(res.time),
+          cloudBackupTime: res.time,
+          syncStatus: 'synced'
         })
         wx.showToast({ title: '备份成功', icon: 'success' })
       } else {
@@ -113,10 +155,18 @@ Page({
   },
 
   onRestore() {
-    var tip = this.data.lastBackupText ? ('\n\n云端备份时间：' + this.data.lastBackupText) : ''
+    var cloudText = this.data.cloudBackupText
+    var tip = ''
+    if (this.data.syncStatus === 'newer' && cloudText) {
+      tip = '将恢复以下备份：' + cloudText + '（云端最新）\n\n此操作会覆盖当前所有学习数据，确定继续吗？'
+    } else if (cloudText && cloudText !== '加载中...' && cloudText !== '云端暂无备份') {
+      tip = '将恢复以下备份：' + cloudText + '\n\n此操作会覆盖当前所有学习数据，确定继续吗？'
+    } else {
+      tip = '将从云端恢复学习数据，覆盖当前所有数据。此操作不可撤销，确定继续吗？'
+    }
     wx.showModal({
       title: '恢复数据',
-      content: '将用云端备份的数据覆盖当前所有学习数据。此操作不可撤销，确定继续吗？' + tip,
+      content: tip,
       confirmText: '确定恢复',
       cancelText: '取消',
       success: async (res) => {
@@ -139,6 +189,262 @@ Page({
           wx.hideLoading()
           wx.showModal({ title: '恢复失败', content: '网络错误，请稍后重试', showCancel: false })
         }
+      }
+    })
+  },
+
+  /* ====== ★ 数据管理中心 ====== */
+
+  /** 加载存储空间与可清理缓存大小 */
+  _loadStorageInfo() {
+    try {
+      var info = wx.getStorageInfoSync()
+      var usedKB = info.currentSize || 0
+      var limitKB = info.limitSize || 10240
+      var cacheBytes = 0
+      var keys = info.keys || []
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i]
+        if (k.indexOf('tts_addr_') === 0 || k.indexOf('qb_study_save_') === 0 || k.indexOf('qb_review_progress_') === 0) {
+          try {
+            var raw = wx.getStorageSync(k) || ''
+            cacheBytes += (typeof raw === 'string' ? raw.length : JSON.stringify(raw).length)
+          } catch (e) {}
+        }
+      }
+      this.setData({
+        storageUsed: (usedKB / 1024).toFixed(1) + ' MB',
+        storageTotal: (limitKB / 1024).toFixed(0) + ' MB',
+        storagePercent: Math.min(100, Math.round(usedKB / limitKB * 100)),
+        cacheSize: (cacheBytes / 1024 / 1024).toFixed(1) + ' MB'
+      })
+    } catch (e) {}
+  },
+
+  /** 清理缓存（音频/学习保存点，不碰核心数据） */
+  onCleanCache() {
+    var self = this
+    wx.showModal({
+      title: '清理缓存',
+      content: '将清理音频缓存和学习保存点（不影响学习进度），预计释放 ' + this.data.cacheSize + '。确认？',
+      confirmText: '清理',
+      success: function (res) {
+        if (!res.confirm) return
+        var freed = 0
+        try {
+          var info = wx.getStorageInfoSync()
+          var keys = info.keys || []
+          for (var i = 0; i < keys.length; i++) {
+            var k = keys[i]
+            if (k.indexOf('tts_addr_') === 0 || k.indexOf('qb_study_save_') === 0 || k.indexOf('qb_review_progress_') === 0) {
+              try {
+                var raw = wx.getStorageSync(k) || ''
+                freed += (typeof raw === 'string' ? raw.length : JSON.stringify(raw).length)
+                wx.removeStorageSync(k)
+              } catch (e) {}
+            }
+          }
+        } catch (e) {}
+        wx.showToast({ title: '已释放 ' + (freed / 1024 / 1024).toFixed(1) + ' MB', icon: 'none' })
+        self._loadStorageInfo()
+      }
+    })
+  },
+
+/** ★ 导出词库入口 — 先选词库，再选导出类型 */
+onExportBank() {
+    var self = this
+    var plans = dataManager.getAllStudyPlans() || []
+    if (plans.length === 0) { wx.showToast({ title: '暂无词库可导出', icon: 'none' }); return }
+    var availableBanks = []
+    for (var i = 0; i < plans.length; i++) {
+      var p = plans[i]
+      availableBanks.push({ id: p.bankId, name: (p.plan && p.plan.bankName) || p.bankId })
+    }
+    wx.showActionSheet({
+      itemList: availableBanks.map(function (b) { return b.name }),
+      success: function (res) {
+        var bank = availableBanks[res.tapIndex]
+        wx.showActionSheet({
+          itemList: ['导出全部单词', '导出不认识的词', '导出标记词'],
+          success: function (res2) {
+            if (res2.tapIndex === 0) self._exportAllWords(bank.id, bank.name)
+            else if (res2.tapIndex === 1) self._exportUnknownWords(bank.id, bank.name)
+            else if (res2.tapIndex === 2) self._doExportTxt(bank.id, bank.name)
+          }
+        })
+      }
+    })
+  },
+
+  /** ★ 导出全部单词 */
+  _exportAllWords(bankId, bankName) {
+    var self = this
+    var words = this._getAllBankWords(bankId)
+    if (!words || words.length === 0) { wx.showToast({ title: '词库未加载，请先在词表页打开', icon: 'none' }); return }
+    var list = []
+    for (var i = 0; i < words.length; i++) {
+      list.push({ word: words[i].word || '', meaning: words[i].meaning || '' })
+    }
+    if (list.length === 0) { wx.showToast({ title: '暂无数据可导出', icon: 'none' }); return }
+    self._writeAndShareTxt(self._buildSimpleTxtContent(list), bankId, bankName, '全部单词')
+  },
+
+  /** ★ 导出不认识词（stage < 7） */
+  _exportUnknownWords(bankId, bankName) {
+    var self = this
+    var unknownWords = dataManager.getUnknownWords(bankId) || []
+    var progress = dataManager.getProgress(bankId)
+    var list = []
+    for (var i = 0; i < unknownWords.length; i++) {
+      var w = unknownWords[i]
+      var wp = progress[w.id]
+      var stage = wp ? (wp.stage || 0) : 0
+      if (stage < 7) {
+        list.push({ word: w.word || '', meaning: w.meaning || '' })
+      }
+    }
+    if (list.length === 0) { wx.showToast({ title: '暂无数据可导出', icon: 'none' }); return }
+    self._writeAndShareTxt(self._buildSimpleTxtContent(list), bankId, bankName, '不认识词')
+  },
+
+  /** ★ 构建简单 TXT 内容（每行"单词 释义"） */
+  _buildSimpleTxtContent(wordList) {
+    var lines = []
+    for (var i = 0; i < wordList.length; i++) {
+      lines.push(wordList[i].word + '  ' + wordList[i].meaning)
+    }
+    return lines.join('\n')
+  },
+
+  _doExportTxt(bankId, bankName) {
+    var self = this
+    var progress = dataManager.getProgress(bankId)
+    if (!progress) { wx.showToast({ title: '暂无标记词可导出', icon: 'none' }); return }
+    // ★ 优先从 unknown_words 建词信息映射（筛选时存，一定存在），qb_bank_ 兜底
+    var unknownWords = dataManager.getUnknownWords(bankId) || []
+    var wordMap = {}
+    for (var i = 0; i < unknownWords.length; i++) wordMap[unknownWords[i].id] = unknownWords[i]
+    if (unknownWords.length === 0) {
+      var allBankWords = self._getAllBankWords(bankId) || []
+      for (var j = 0; j < allBankWords.length; j++) wordMap[allBankWords[j].id] = allBankWords[j]
+    }
+    // ★ 只导出用户主动点"没印象"标记的词（marked=true）
+    var markedList = []
+    for (var id in progress) {
+      var wp = progress[id]
+      if (wp && wp.marked) {
+        var detail = wordMap[id]
+        // ★ 即使 wordMap 没有详情也不丢弃标记词，用 id 兜底（避免因词库缓存缺失丢词）
+        markedList.push({
+          word: (detail && detail.word) || ('词ID:' + id),
+          phonetic: (detail && detail.phonetic) || '',
+          meaning: (detail && detail.meaning) || '',
+          markedAt: wp.markedAt || 0
+        })
+      }
+    }
+    if (markedList.length === 0) { wx.showToast({ title: '暂无标记词可导出', icon: 'none' }); return }
+    // 按标记时间倒序（最近标记在前）
+    markedList.sort(function (a, b) { return (b.markedAt || 0) - (a.markedAt || 0) })
+    if (markedList.length < 10) { self._writeAndShareTxt(self._buildTxtContent(markedList, 'merge'), bankId, bankName, '标记词'); return }
+    wx.showActionSheet({
+      itemList: ['合并为一份', '分成 10 份'],
+      success: function (res) { var mode = res.tapIndex === 0 ? 'merge' : 'split'; self._writeAndShareTxt(self._buildTxtContent(markedList, mode), bankId, bankName, '标记词') }
+    })
+  },
+
+  _getAllBankWords(bankId) {
+    try { var bank = wx.getStorageSync('qb_bank_' + bankId); if (bank && bank.words) return bank.words } catch (e) {}
+    return null
+  },
+
+  _shuffle(arr) {
+    var a = arr.slice()
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t }
+    return a
+  },
+
+  _buildTxtContent(wordList, mode) {
+    var list = wordList
+    var lines = []
+    if (mode === 'merge' || list.length < 10) {
+      for (var i = 0; i < list.length; i++) {
+        var w = list[i]
+        lines.push(w.word + '  ' + w.meaning + (w.markedAt ? '  [标记于 ' + this._fmtDate(w.markedAt) + ']' : ''))
+        lines.push('')
+      }
+      return lines.join('\n')
+    }
+    var partCount = 10, partSizes = [], remaining = list.length
+    for (var p = 0; p < partCount; p++) { var size = Math.ceil(remaining / (partCount - p)); partSizes.push(size); remaining -= size }
+    var idx = 0
+    for (var p2 = 0; p2 < partCount; p2++) {
+      if (p2 > 0) lines.push('')
+      lines.push('==================== 第' + (p2 + 1) + '份 ====================')
+      lines.push('')
+      for (var k = 0; k < partSizes[p2] && idx < list.length; k++, idx++) {
+        var ww = list[idx]
+        lines.push(ww.word + '  ' + ww.meaning + (ww.markedAt ? '  [标记于 ' + this._fmtDate(ww.markedAt) + ']' : ''))
+        lines.push('')
+      }
+    }
+    return lines.join('\n')
+  },
+
+  _fmtDate(ts) {
+    var d = new Date(ts)
+    function pad(n) { return n < 10 ? '0' + n : '' + n }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+  },
+
+  _writeAndShareTxt(content, bankId, bankName, type) {
+    wx.showLoading({ title: '正在导出…' })
+    try {
+      var fs = wx.getFileSystemManager()
+      var safeName = (bankName || bankId).replace(/[\\/:*?"<>|]/g, '_')
+      var d = new Date()
+      function pad(n) { return n < 10 ? '0' + n : '' + n }
+      var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+      var typeStr = type || '标记词'
+      var filePath = wx.env.USER_DATA_PATH + '/' + safeName + '_' + typeStr + '_' + dateStr + '.txt'
+      fs.writeFileSync(filePath, content, 'utf-8')
+      wx.hideLoading()
+      wx.shareFileMessage({
+        filePath: filePath,
+        success: function () {},
+        fail: function () {
+          try { wx.setClipboardData({ data: content }); wx.showModal({ title: '导出提示', content: '内容已复制到剪贴板，请粘贴到备忘录中打印', showCancel: false }) } catch (e) { wx.showToast({ title: '导出失败', icon: 'none' }) }
+        }
+      })
+    } catch (e) { wx.hideLoading(); wx.showToast({ title: '导出失败：' + e.message, icon: 'none' }) }
+  },
+
+  /** 导入自定义词库 */
+  onImportBank() {
+    wx.chooseMessageFile({
+      count: 1, type: 'file',
+      success: function (res) {
+        var file = res.tempFiles[0]
+        if (!file || !file.path) return
+        try {
+          var content = wx.getFileSystemManager().readFileSync(file.path, 'utf-8')
+          var result = dataManager.importCustomBank(content)
+          if (result.success) {
+            var fileName = (file.name || '').replace(/\.[^.]+$/, '').trim() || result.bankName
+            wx.showModal({
+              title: '导入成功（' + result.count + ' 词）',
+              editable: true,
+              content: fileName,
+              placeholderText: '请输入词库名称',
+              success: function (modalRes) {
+                var finalName = result.bankName
+                if (modalRes.confirm) { finalName = (modalRes.content || '').trim() || fileName; dataManager.renameCustomBank(result.bankId, finalName) }
+                wx.showToast({ title: '已导入「' + finalName + '」', icon: 'success' })
+              }
+            })
+          } else { wx.showToast({ title: result.message || '导入失败', icon: 'none' }) }
+        } catch (e) { wx.showToast({ title: '读取文件失败', icon: 'none' }) }
       }
     })
   },

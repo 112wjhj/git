@@ -467,17 +467,109 @@ function getStats(bankId) {
 // ★ 按考频/特殊顺序设计的词库，不乱序
 var NO_SHUFFLE_BANKS = ['taoran']
 
-function splitIntoParts(words, n = 10, bankId) {
-  const shuffled = [...words]
-  // ★ 部分词库（如陶然高考）按考频排序，保持原序不乱序
-  if (NO_SHUFFLE_BANKS.indexOf(bankId) === -1) {
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-    }
+/** Fisher-Yates 洗牌（原地修改） */
+function _shuffleArr(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
   }
-  const parts = Array.from({ length: n }, () => [])
-  shuffled.forEach((w, i) => parts[i % n].push(w))
+  return arr
+}
+
+function splitIntoParts(words, n = 10, bankId, freqMode) {
+  // 兼容旧 boolean 参数：true→concentrate, false/undefined→even
+  if (freqMode === true) freqMode = 'concentrate'
+  else if (freqMode === false || freqMode === undefined) freqMode = 'even'
+
+  var arr = [...words]
+  console.log('[splitIntoParts] words:', arr.length, 'n:', n, 'bankId:', bankId, 'freqMode:', freqMode)
+
+  // ★ 精心编排的词库保持原序，不排序不乱序
+  if (NO_SHUFFLE_BANKS.indexOf(bankId) !== -1) {
+    var keepParts = Array.from({ length: n }, () => [])
+    arr.forEach((w, i) => keepParts[i % n].push(w))
+    return keepParts
+  }
+
+  // ★ 随机乱序模式：不按考频，纯随机
+  if (freqMode === 'random') {
+    _shuffleArr(arr)
+    var randomParts = Array.from({ length: n }, () => [])
+    arr.forEach((w, i) => randomParts[i % n].push(w))
+    return randomParts
+  }
+
+  // ★ 按考频分组
+  var groups = { high: [], mid: [], low: [], none: [] }
+  arr.forEach(function(w) {
+    var frq = w.frq || 0
+    if (frq === 1) groups.high.push(w)
+    else if (frq === 2) groups.mid.push(w)
+    else if (frq === 3) groups.low.push(w)
+    else groups.none.push(w)
+  })
+  console.log('[splitIntoParts] frq分布: high=' + groups.high.length + ' mid=' + groups.mid.length + ' low=' + groups.low.length + ' none=' + groups.none.length)
+
+  // ★ 每组内部随机乱序（防止A开头排列）
+  _shuffleArr(groups.high)
+  _shuffleArr(groups.mid)
+  _shuffleArr(groups.low)
+  _shuffleArr(groups.none)
+
+  if (freqMode === 'concentrate') {
+    // ★ 高频集中：每组独立切分，一份只含一种考频
+    var groupList = [
+      { words: groups.high, parts: 0 },
+      { words: groups.mid, parts: 0 },
+      { words: groups.low, parts: 0 },
+      { words: groups.none, parts: 0 }
+    ].filter(function(g) { return g.words.length > 0 })
+
+    // 按比例分配份数，每组至少1份，但不超过词数（避免空份）
+    groupList.forEach(function(g) {
+      g.parts = Math.max(1, Math.min(g.words.length, Math.round(g.words.length / arr.length * n)))
+    })
+
+    // 调整使总和为 n
+    var diff = n - groupList.reduce(function(s, g) { return s + g.parts }, 0)
+    while (diff > 0) {
+      var maxTarget = groupList[0]
+      for (var i = 1; i < groupList.length; i++) {
+        if (groupList[i].words.length / groupList[i].parts > maxTarget.words.length / maxTarget.parts) maxTarget = groupList[i]
+      }
+      maxTarget.parts++
+      diff--
+    }
+    while (diff < 0) {
+      var minTarget = null
+      for (var j = 0; j < groupList.length; j++) {
+        if (groupList[j].parts > 1 && (!minTarget || groupList[j].words.length / groupList[j].parts < minTarget.words.length / minTarget.parts)) minTarget = groupList[j]
+      }
+      if (!minTarget) break
+      minTarget.parts--
+      diff++
+    }
+
+    // 每组独立切分
+    var allParts = []
+    groupList.forEach(function(g) {
+      var perPart = Math.ceil(g.words.length / g.parts)
+      for (var k = 0; k < g.parts; k++) {
+        var start = k * perPart
+        var end = Math.min(start + perPart, g.words.length)
+        if (start < end) allParts.push(g.words.slice(start, end))
+      }
+    })
+    return allParts
+  }
+
+  // ★ 均匀分配：每份比例相近，内部高频在前
+  // 先分配高频（轮询），再中频，再低频 → 每份内部自然高频在前
+  var parts = Array.from({ length: n }, () => [])
+  groups.high.forEach((w, i) => parts[i % n].push(w))
+  groups.mid.forEach((w, i) => parts[i % n].push(w))
+  groups.low.forEach((w, i) => parts[i % n].push(w))
+  groups.none.forEach((w, i) => parts[i % n].push(w))
   return parts
 }
 
@@ -579,7 +671,10 @@ function countUnlearnedWords(bankId) {
  * @param {number} newPartCount  新份数（必须 >= currentPart）
  * @returns {{ success: boolean, unlearnedCount?: number, newPartCount?: number, perPart?: number, error?: string }}
  */
-function adjustPartCount(bankId, newPartCount) {
+function adjustPartCount(bankId, newPartCount, freqMode) {
+  // 兼容旧 boolean 参数
+  if (freqMode === true) freqMode = 'concentrate'
+  else if (freqMode === false || freqMode === undefined) freqMode = 'even'
   try {
     var plan = getStudyPlan(bankId)
     if (!plan) return { success: false, error: '学习计划不存在' }
@@ -609,24 +704,21 @@ function adjustPartCount(bankId, newPartCount) {
       return { success: false, error: '没有未学的单词需要调整' }
     }
 
-    // Fisher-Yates 洗牌（部分词库跳过）
-    if (NO_SHUFFLE_BANKS.indexOf(bankId) === -1) {
-      for (var i = unlearned.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1))
-        var temp = unlearned[i]
-        unlearned[i] = unlearned[j]
-        unlearned[j] = temp
-      }
-    }
-
-    // 分配到 currentPart ~ newPartCount
+    // ★ 复用 splitIntoParts 的分组+洗牌逻辑
     var remainingParts = newPartCount - currentPart + 1
-    for (var i = 0; i < unlearned.length; i++) {
-      unlearned[i].part = currentPart + (i % remainingParts)
-      if (progress[unlearned[i].id]) {
-        progress[unlearned[i].id].part = unlearned[i].part
-      } else {
-        progress[unlearned[i].id] = { part: unlearned[i].part, stage: 0 }
+    var parts = splitIntoParts(unlearned, remainingParts, bankId, freqMode || 'even')
+
+    // 给每个词分配 part 号
+    for (var p = 0; p < parts.length; p++) {
+      var partNum = currentPart + p
+      for (var q = 0; q < parts[p].length; q++) {
+        var word = parts[p][q]
+        word.part = partNum
+        if (progress[word.id]) {
+          progress[word.id].part = partNum
+        } else {
+          progress[word.id] = { part: partNum, stage: 0 }
+        }
       }
     }
 

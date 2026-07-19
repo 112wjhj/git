@@ -448,6 +448,24 @@
   background: #4F46E5;
 }
 
+/* ★ 任务卡片三按钮并排 */
+.task-btns {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-shrink: 0;
+}
+.task-btn {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #fff;
+  padding: 12rpx 22rpx;
+  border-radius: 24rpx;
+}
+.task-btn:active { opacity: 0.7; }
+.task-quick { background: #3B82F6; }
+.task-test { background: #F59E0B; }
+
 /* =============================================
    复习列表
    ============================================= */
@@ -945,6 +963,26 @@
   height: 80rpx; line-height: 80rpx; text-align: center;
   font-size: 28rpx; color: #6B7280;
 }
+
+/* ★ 考频分配方式三选一 */
+.ap-freq-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+.ap-freq-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  padding: 14rpx 20rpx;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 12rpx;
+}
+.ap-freq-item.active { border-color: #6366F1; background: #EEF2FF; }
+.ap-freq-item-title { font-size: 28rpx; font-weight: 600; color: #1F2937; }
+.ap-freq-item.active .ap-freq-item-title { color: #6366F1; }
+.ap-freq-item-desc { font-size: 22rpx; color: #9CA3AF; }
 
 /* =============================================
    ★ 开发者调试面板

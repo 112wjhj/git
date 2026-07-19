@@ -67,12 +67,15 @@ Page({
     elapsed: 0,
     // 空状态
     emptyMsg: '',
+    emptyTitle: '',
   },
 
   _startTime: 0,
   _timer: null,
 
-  onLoad() {
+  onLoad(options) {
+    this._part = options && options.part ? parseInt(options.part) : 0
+    this._bankId = (options && options.bankId) || ''
     this.loadQuiz()
   },
 
@@ -83,42 +86,66 @@ Page({
   loadQuiz() {
     this.setData({ phase: 'loading' })
 
-    // 获取今日复习单词
-    const todayWords = dataManager.getTodayReviewedWords()
+    let quizWords = []
+    let poolWords = []
+    let emptyMsg = ''
+    let emptyTitle = ''
 
-    if (!todayWords || todayWords.length === 0) {
-      this.setData({
-        phase: 'empty',
-        emptyMsg: '今日还没有复习记录\n先完成今日复习再来测吧'
-      })
+    if (this._part) {
+      // ★ 自测模式：指定份的全部单词（仅临时检验，不写入学习数据）
+      const bankId = this._bankId || dataManager.getCurrentBankId()
+      // 优先从 unknown_words 读（筛选时存，study/wordlist 都用这个，保证存在）
+      const unknownWords = dataManager.getUnknownWords(bankId) || []
+      quizWords = unknownWords.filter(w => w.part === this._part)
+      poolWords = unknownWords
+      // 兜底：从完整词库读
+      if (quizWords.length === 0) {
+        try {
+          const raw = wx.getStorageSync('qb_bank_' + bankId)
+          if (raw) {
+            const bank = JSON.parse(raw)
+            if (bank && bank.words) {
+              poolWords = bank.words
+              quizWords = bank.words.filter(w => w.part === this._part)
+            }
+          }
+        } catch (e) {}
+      }
+      emptyTitle = '该份暂无单词数据'
+      emptyMsg = '请先在词表加载该份'
+    } else {
+      // 原模式：今日复习词
+      const todayWords = dataManager.getTodayReviewedWords()
+      quizWords = todayWords || []
+      poolWords = quizWords
+      const bankId = dataManager.getCurrentBankId()
+      if (bankId) {
+        try {
+          const raw = wx.getStorageSync('qb_bank_' + bankId)
+          if (raw) {
+            const bank = JSON.parse(raw)
+            if (bank && bank.words && bank.words.length > poolWords.length) {
+              poolWords = bank.words
+            }
+          }
+        } catch (e) {}
+      }
+      emptyTitle = '今日还没有复习记录'
+      emptyMsg = '先完成今日复习再来测吧'
+    }
+
+    if (!quizWords || quizWords.length === 0) {
+      this.setData({ phase: 'empty', emptyMsg, emptyTitle })
       return
     }
 
-    // 抽题：最多 10 题
-    const maxCount = Math.min(todayWords.length, 10)
-    const quizWords = shuffle(todayWords).slice(0, maxCount)
-
-    // 准备干扰项池：整个词库所有单词
-    const bankId = dataManager.getCurrentBankId()
-    let poolWords = todayWords
-    // 尝试从缓存词库扩展池
-    if (bankId) {
-      // 用 dataManager 的同步读取（getBank 是 async，这里用同步 get）
-      try {
-        const cacheKey = 'qb_bank_' + bankId
-        const raw = wx.getStorageSync(cacheKey)
-        if (raw) {
-          const bank = JSON.parse(raw)
-          if (bank && bank.words && bank.words.length > poolWords.length) {
-            poolWords = bank.words
-          }
-        }
-      } catch (e) {}
-    }
+    // 抽题：自测模式最多 15 题，原模式最多 10 题
+    const maxCount = Math.min(quizWords.length, this._part ? 15 : 10)
+    const pickedWords = shuffle(quizWords).slice(0, maxCount)
 
     // 为每题生成选项
-    const questions = quizWords.map(w => {
-      const distractors = pickDistractors(w, quizWords, poolWords, 3)
+    const questions = pickedWords.map(w => {
+      const distractors = pickDistractors(w, pickedWords, poolWords, 3)
       const options = shuffle([
         { text: w.meaning, correct: true },
         ...distractors.map(d => ({ text: d, correct: false }))
@@ -134,7 +161,7 @@ Page({
 
     this.setData({
       phase: 'quizzing',
-      words: todayWords,
+      words: quizWords,
       questions,
       totalCount: questions.length,
       currentIndex: 0,

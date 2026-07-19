@@ -133,25 +133,33 @@
       </view>
 
       <!-- 今日任务 -->
-      <view class="task-card" wx:if="{{!partLearned}}" bindtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">
+      <view class="task-card" wx:if="{{!partLearned}}">
         <view class="task-accent"></view>
         <view class="task-body">
-          <view class="task-info">
+          <view class="task-info" bindtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">
             <text class="task-main">第 {{currentPart}} 份 · 开始学习</text>
             <text class="task-hint">今天的新单词背诵任务</text>
           </view>
-          <text class="task-go">开始</text>
+          <view class="task-btns">
+            <text class="task-go" catchtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">开始</text>
+            <text class="task-btn task-quick" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷</text>
+            <text class="task-btn task-test" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">自测</text>
+          </view>
         </view>
       </view>
 
-      <view class="task-card ok" wx:if="{{partLearned && nextPartAvailable}}" bindtap="onNextPart">
+      <view class="task-card ok" wx:if="{{partLearned && nextPartAvailable}}">
         <view class="task-accent ok"></view>
         <view class="task-body">
-          <view class="task-info">
+          <view class="task-info" bindtap="onNextPart">
             <text class="task-main">第 {{currentPart}} 份 · 已完成</text>
             <text class="task-hint">可以开始下一份了</text>
           </view>
-          <text class="task-go">继续</text>
+          <view class="task-btns">
+            <text class="task-go" catchtap="onNextPart">继续</text>
+            <text class="task-btn task-quick" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷</text>
+            <text class="task-btn task-test" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">自测</text>
+          </view>
         </view>
       </view>
 
@@ -161,6 +169,10 @@
           <view class="task-info">
             <text class="task-main">第 {{currentPart}} 份 · 已完成</text>
             <text class="task-hint">冷却中，约 20 小时后解锁下一份</text>
+          </view>
+          <view class="task-btns">
+            <text class="task-btn task-quick" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷</text>
+            <text class="task-btn task-test" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">自测</text>
           </view>
         </view>
       </view>
@@ -347,6 +359,25 @@
 
       <view class="ap-preview">
         分为 {{adjustSelectedParts}} 份，每份约 {{adjustPerPart}} 个单词
+      </view>
+
+      <!-- ★ 考频分配方式（三选一） -->
+      <view class="ap-freq-group">
+        <view class="ap-freq-item {{adjustFreqMode === 'concentrate' ? 'active' : ''}}"
+              catch:tap="onAdjustSelectFreqMode" data-mode="concentrate">
+          <text class="ap-freq-item-title">高频词集中前几份</text>
+          <text class="ap-freq-item-desc">高频在前，中频在中，低频在后</text>
+        </view>
+        <view class="ap-freq-item {{adjustFreqMode === 'even' ? 'active' : ''}}"
+              catch:tap="onAdjustSelectFreqMode" data-mode="even">
+          <text class="ap-freq-item-title">均匀分配到每份</text>
+          <text class="ap-freq-item-desc">每份的高中低频数量相近</text>
+        </view>
+        <view class="ap-freq-item {{adjustFreqMode === 'random' ? 'active' : ''}}"
+              catch:tap="onAdjustSelectFreqMode" data-mode="random">
+          <text class="ap-freq-item-title">随机乱序</text>
+          <text class="ap-freq-item-desc">不按考频，纯随机分配</text>
+        </view>
       </view>
 
       <view class="ap-confirm" catch:tap="onAdjustConfirm">确认调整</view>

@@ -589,6 +589,29 @@
 .backup-btn-primary:active{transform:scale(0.97);}
 .backup-btn-text{background:#F3F4F6;color:#6366F1;}
 .backup-btn-text:active{background:#E5E7EB;}
+
+/* ===== ★ 数据管理中心 ===== */
+.dm-card{background:#FFF;border-radius:16rpx;padding:8rpx 24rpx;}
+.dm-row{display:flex;align-items:center;justify-content:space-between;padding:24rpx 0;border-bottom:1rpx solid #F3F4F6;}
+.dm-row:last-child{border-bottom:none;}
+.dm-row-storage{border-bottom:none;}
+.dm-info{flex:1;display:flex;flex-direction:column;gap:4rpx;padding-right:16rpx;}
+.dm-name{font-size:28rpx;font-weight:600;color:#1F2937;}
+.dm-desc{font-size:22rpx;color:#9CA3AF;line-height:1.4;}
+/* ★ 云端/本地时间对比 */
+.dm-sync-info{padding:12rpx 0 16rpx;border-bottom:1rpx solid #F3F4F6;}
+.dm-sync-row{display:flex;align-items:center;gap:12rpx;padding:6rpx 0;}
+.dm-sync-label{font-size:22rpx;color:#6B7280;flex-shrink:0;width:150rpx;}
+.dm-sync-time{font-size:22rpx;color:#374151;font-weight:500;}
+.dm-sync-tag{font-size:18rpx;font-weight:600;padding:2rpx 12rpx;border-radius:8rpx;flex-shrink:0;}
+.dm-sync-newer{color:#fff;background:#EF4444;}
+.dm-sync-synced{color:#10B981;background:#D1FAE5;}
+.dm-btn{font-size:26rpx;font-weight:600;border-radius:12rpx;padding:14rpx 28rpx;flex-shrink:0;}
+.dm-btn:active{transform:scale(0.96);}
+.dm-btn-primary{color:#fff;background:linear-gradient(135deg,#6366F1,#8B5CF6);}
+.dm-btn-text{color:#6366F1;background:#EEF2FF;}
+.dm-storage-bar{height:8rpx;background:#F3F4F6;border-radius:4rpx;margin:8rpx 0 20rpx;overflow:hidden;}
+.dm-storage-fill{height:100%;background:linear-gradient(90deg,#6366F1,#8B5CF6);border-radius:4rpx;transition:width 0.4s;}
 .backup-btn-disabled{color:#D1D5DB;background:#F9FAFB;}
 
 /* ===== 空状态 ===== */

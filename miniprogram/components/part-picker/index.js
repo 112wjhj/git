@@ -19,7 +19,7 @@ Component({
       observer: function (newVal) {
         // show 变 true 时，同步内部 _visible
         if (newVal) {
-          this.setData({ _visible: true, selectedParts: 10 })
+          this.setData({ _visible: true, selectedParts: 10, freqMode: 'concentrate' })
           this._updatePreview()
         }
       }
@@ -39,7 +39,8 @@ Component({
     selectedParts: 10,
     customParts: '',
     partOptions: [5, 10, 15, 20, 25, 30],
-    wordsPerPart: 0
+    wordsPerPart: 0,
+    freqMode: 'concentrate'
   },
 
   methods: {
@@ -79,9 +80,15 @@ Component({
      */
     onConfirm: function () {
       var count = parseInt(this.data.selectedParts) || 10
-      console.log('[part-picker] confirm, count:', count)
+      var freqMode = this.data.freqMode
+      console.log('[part-picker] confirm, count:', count, 'freqMode:', freqMode)
       this.setData({ _visible: false })
-      this.triggerEvent('confirm', { count: count })
+      this.triggerEvent('confirm', { count: count, freqMode: freqMode })
+    },
+
+    /** ★ 选择考频分配方式 */
+    onSelectFreqMode: function (e) {
+      this.setData({ freqMode: e.currentTarget.dataset.mode })
     },
 
     /** 关闭弹窗 */

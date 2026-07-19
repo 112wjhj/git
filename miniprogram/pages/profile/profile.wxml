@@ -188,16 +188,66 @@
     </view>
   </view>
 
-  <!-- ★ 数据备份恢复 -->
+  <!-- ★ 数据管理中心 -->
   <view class="section">
-    <view class="section-title">💾 数据备份</view>
-    <view class="backup-card">
-      <view class="backup-desc">备份学习数据到云端，换设备后可恢复</view>
-      <view class="backup-time" wx:if="{{lastBackupText}}">上次备份：{{lastBackupText}}</view>
-      <view class="backup-time" wx:else>尚未备份</view>
-      <view class="backup-btns">
-        <view class="backup-btn backup-btn-primary" bindtap="onBackup">📤 备份</view>
-        <view class="backup-btn backup-btn-text" bindtap="onRestore">📥 恢复</view>
+    <view class="section-title">💾 数据管理中心</view>
+    <view class="dm-card">
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">数据备份</text>
+          <text class="dm-desc">上次备份：{{lastBackupText || '尚未备份'}}</text>
+        </view>
+        <view class="dm-btn dm-btn-primary" bindtap="onBackup">备份</view>
+      </view>
+      <!-- ★ 云端/本地时间对比 -->
+      <view class="dm-sync-info" wx:if="{{cloudBackupText && cloudBackupText !== '加载中...'}}">
+        <view class="dm-sync-row">
+          <text class="dm-sync-label">☁️ 云端备份</text>
+          <text class="dm-sync-time">{{cloudBackupText}}</text>
+          <text class="dm-sync-tag dm-sync-newer" wx:if="{{syncStatus === 'newer'}}">最新</text>
+          <text class="dm-sync-tag dm-sync-synced" wx:if="{{syncStatus === 'synced'}}">✅ 已同步</text>
+        </view>
+        <view class="dm-sync-row">
+          <text class="dm-sync-label">📱 本地记录</text>
+          <text class="dm-sync-time">{{lastBackupText || '无记录'}}</text>
+        </view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">数据恢复</text>
+          <text class="dm-desc">从云端恢复学习数据</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onRestore">恢复</view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">导出词库</text>
+          <text class="dm-desc">导出全部单词 / 不认识词 / 标记词</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onExportBank">导出</view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">导入词库</text>
+          <text class="dm-desc">支持 JSON / TXT / CSV 格式</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onImportBank">导入</view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">清理缓存</text>
+          <text class="dm-desc">预计可释放 {{cacheSize}}</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onCleanCache">清理</view>
+      </view>
+      <view class="dm-row dm-row-storage">
+        <view class="dm-info">
+          <text class="dm-name">存储空间</text>
+          <text class="dm-desc">已用 {{storageUsed}} / {{storageTotal}}</text>
+        </view>
+      </view>
+      <view class="dm-storage-bar">
+        <view class="dm-storage-fill" style="width: {{storagePercent}}%"></view>
       </view>
     </view>
   </view>

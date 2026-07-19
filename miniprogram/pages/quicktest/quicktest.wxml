@@ -16,7 +16,7 @@
   <!-- ===== 空状态 ===== -->
   <view class="status-box" wx:elif="{{phase === 'empty'}}">
     <text class="empty-icon">📭</text>
-    <text class="empty-title">今日还没有复习记录</text>
+    <text class="empty-title">{{emptyTitle}}</text>
     <text class="empty-desc">{{emptyMsg}}</text>
     <view class="btn btn-primary btn-lg" bindtap="onBackHome" style="margin-top: var(--space-xl)">
       返回首页

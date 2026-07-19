@@ -168,6 +168,20 @@ Page({
     const partWords = (words || []).filter(w => w.part === part)
     console.log('[study debug] part:', part, 'partWords:', partWords.length)
 
+    // ★ 同步读取词库缓存，补充 frq 字段（旧版 unknown_words 没有 frq）
+    var frqMap = {}
+    try {
+      var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
+      if (bankRaw) {
+        var bankObj = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
+        if (bankObj && bankObj.words) {
+          bankObj.words.forEach(function(w) { if (w.frq) frqMap[w.id] = w.frq })
+        }
+      }
+    } catch (e) {}
+    partWords.forEach(function(w) { if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id] })
+    console.log('[study] 同步frqMap:', Object.keys(frqMap).length, '有frq词数:', partWords.filter(function(w){return w.frq}).length)
+
     // 增强诊断：如果 partWords 为空，输出更多信息
     if (!partWords || partWords.length === 0) {
       console.error('[study debug] partWords 为空！')
@@ -198,6 +212,25 @@ Page({
     console.log('[study] 音节覆盖率:', sylCnt + '/' + partWords.length)
     if (partWords[1]) console.log('[study] 示例:', partWords[1].word, '→', partWords[1].syllables || '(无)')
     this._allWords = partWords  // 全量列表，索引稳定
+
+    // ★ 异步加载词库，补充 frq 字段（缓存为空时兜底）
+    var self = this
+    require('../../../services/wordBanks').getBank(bankId).then(function(bank) {
+      console.log('[study] 异步词库:', bank && bank.words ? bank.words.length + '词' : '空')
+      if (bank && bank.words) {
+        var fm = {}
+        bank.words.forEach(function(w) { if (w.frq) fm[w.id] = w.frq })
+        var updated = false
+        console.log('[study] 异步frqMap:', Object.keys(fm).length)
+        for (var i = 0; i < self._allWords.length; i++) {
+          var w = self._allWords[i]
+          if (!w.frq && fm[w.id]) { w.frq = fm[w.id]; updated = true }
+        }
+        if (updated && self._displayWords[self._localIdx]) {
+          self.setData({ 'currentWord.frq': self._displayWords[self._localIdx].frq || 0 })
+        }
+      }
+    }).catch(function(e){})
     // 构建 A-Z 首字母索引
     this._buildAZIndex()
     // 补充标记状态
@@ -744,10 +777,11 @@ Page({
     let wp = progress[w.id]
     if (!wp) {
       // 首次标记时自动创建进度记录
-      wp = { stage: 0, part: this.data.part, marked: true }
+      wp = { stage: 0, part: this.data.part, marked: true, markedAt: Date.now() }
       progress[w.id] = wp
     } else {
       wp.marked = !wp.marked
+      if (wp.marked) { wp.markedAt = Date.now() } else { wp.markedAt = 0 }
     }
     dataManager.saveProgress(progress)
     this.setData({ 'currentWord.marked': wp.marked })

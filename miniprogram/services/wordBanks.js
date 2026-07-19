@@ -322,7 +322,7 @@ async function downloadBank(id) {
 }
 
 // 词库数据版本号 — 升级后自动刷新所有缓存
-const BANK_DATA_VERSION = 7
+const BANK_DATA_VERSION = 8
 const BANK_VERSION_KEY = 'qb_bank_version'
 
 function _getCachedVersion() {

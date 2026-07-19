@@ -140,6 +140,7 @@ Page({
     adjustUnlearnedCount: 0,
     adjustPerPart: 0,
     adjustPartOptions: [5, 10, 15, 20, 25, 30],
+    adjustFreqMode: 'concentrate',
     // ★ 底部 TabBar 动态留白（px）
     // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
     tabBarPad: 80,
@@ -279,6 +280,7 @@ Page({
       adjustUnlearnedCount: count,
       adjustSelectedParts: defaultParts,
       adjustCustomParts: '',
+      adjustFreqMode: 'concentrate',
       adjustPerPart: Math.ceil(count / remainingParts)
     })
   },
@@ -312,6 +314,7 @@ Page({
 
   onAdjustConfirm() {
     var newParts = this.data.adjustSelectedParts
+    var freqMode = this.data.adjustFreqMode
     var plan = dataManager.getStudyPlan(this.data._currentBankId)
     var currentPart = plan ? plan.currentPart : 1
 
@@ -329,7 +332,7 @@ Page({
       cancelText: '再想想',
       success: function (res) {
         if (res.confirm) {
-          var result = dataManager.adjustPartCount(self.data._currentBankId, newParts)
+          var result = dataManager.adjustPartCount(self.data._currentBankId, newParts, freqMode)
           if (result.success) {
             self.setData({ showAdjustParts: false })
             wx.showToast({ title: '已调整为 ' + newParts + ' 份', icon: 'success' })
@@ -344,6 +347,10 @@ Page({
 
   onAdjustClose() {
     this.setData({ showAdjustParts: false })
+  },
+
+  onAdjustSelectFreqMode(e) {
+    this.setData({ adjustFreqMode: e.currentTarget.dataset.mode })
   },
 
   noop() {},
@@ -471,6 +478,20 @@ Page({
       const dueParam = nextReviewAt ? '&nextReviewAt=' + nextReviewAt : ''
       wx.navigateTo({ url: '/pages/review/review?type=' + reviewType + '&part=' + part + dueParam })
     }
+  },
+
+  /** ★ 速刷当前份：跳转词表并自动进入速刷模式 */
+  onQuickBrush(e) {
+    const part = e.currentTarget.dataset.part
+    const bankId = e.currentTarget.dataset.bankid || this.data._currentBankId
+    wx.navigateTo({ url: '/pages/wordlist/wordlist?bankId=' + bankId + '&part=' + part + '&quick=1' })
+  },
+
+  /** ★ 自测当前份：跳转极速自测 */
+  onSelfTest(e) {
+    const part = e.currentTarget.dataset.part
+    const bankId = e.currentTarget.dataset.bankid || this.data._currentBankId
+    wx.navigateTo({ url: '/pages/quicktest/quicktest?part=' + part + '&bankId=' + bankId })
   },
 
   /** 进入下一份 */
