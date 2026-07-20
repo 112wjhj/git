@@ -83,6 +83,51 @@ Page({
     console.log('[practice] 学习流: 总', sessions.length, '| 当前:', current ? '第' + current.currentStep + '步' : '无')
   },
 
+  /** ★ 查看历史文章（语境练习场生成的） */
+  onViewArticleHistory() {
+    var sessions = learningSession.getSessions(this.data.bankId) || []
+    var articles = []
+    sessions.forEach(function (s) {
+      if (s.article && s.article.title) {
+        console.log('[practice] 文章数据:', s.article.title, '| content:', (s.article.content||'').length, '字符 | sentences:', (s.article.sentences||[]).length, '句')
+        articles.push({
+          title: s.article.title,
+          content: s.article.content,
+          sentences: s.article.sentences || [],
+          coreWords: s.article.coreWords || [],
+          usedWords: s.article.usedWords || [],
+          grammarHighlights: s.article.grammarHighlights || [],
+          tenseHighlights: s.article.tenseHighlights || [],
+          createdStr: s.createdStr || ''
+        })
+      }
+    })
+    if (articles.length === 0) {
+      wx.showToast({ title: '暂无文章，先开始新学习流', icon: 'none' })
+      return
+    }
+    var self = this
+    wx.showActionSheet({
+      itemList: articles.map(function (a) { return a.title + ' · ' + a.createdStr }),
+      success: function (res) {
+        var article = articles[res.tapIndex]
+        var app = getApp()
+        app.globalData.clozeArticleData = {
+          title: article.title,
+          content: article.content,
+          sentences: article.sentences,
+          coreWords: article.coreWords,
+          usedWords: article.usedWords,
+          grammarHighlights: article.grammarHighlights || [],
+          tenseHighlights: article.tenseHighlights || [],
+          bankId: self.data.bankId,
+          bankName: self.data.bankName
+        }
+        wx.navigateTo({ url: '/subpkg_ai/pages/reader/reader' })
+      }
+    })
+  },
+
   /** ★ 开始新学习流 */
   onStartNewSession() {
     // 付费判断

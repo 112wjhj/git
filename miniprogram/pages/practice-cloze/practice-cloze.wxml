@@ -2,7 +2,19 @@
   <!-- 标题 -->
   <view class="cloze-header">
     <text class="cloze-title">{{articleTitle}}</text>
-    <text class="cloze-sub">请填写文章中缺失的单词（{{blankCount}} 个空）</text>
+    <view class="cloze-sub-row">
+      <text class="cloze-sub">请填写文章中缺失的单词（{{blankCount}} 个空）</text>
+      <text class="cloze-set-badge" wx:if="{{totalSets > 1}}">第 {{currentSet}}/{{totalSets}} 套</text>
+    </view>
+  </view>
+
+  <!-- ★ 套题切换条（多套时显示） -->
+  <view class="set-switcher" wx:if="{{totalSets > 1}}">
+    <view class="set-dot {{setCompleted[index] ? 'done' : ''}} {{currentSet === index + 1 ? 'current' : ''}}"
+          wx:for="{{totalSets}}" wx:key="*this"
+          data-set="{{index + 1}}" bindtap="onSelectSet">
+      <text>{{index + 1}}</text>
+    </view>
   </view>
 
   <!-- 得分（批改后） -->
@@ -78,7 +90,10 @@
     </block>
     <block wx:else>
       <view class="action-btn" bindtap="onRetry">重新填写</view>
-      <view class="action-btn primary" bindtap="onContinueSentence">继续 · 造句挑战</view>
+      <!-- ★ 还有下一套时显示"下一套" -->
+      <view class="action-btn primary" wx:if="{{currentSet < totalSets}}" bindtap="onNextSet">下一套 →</view>
+      <!-- ★ 所有套完成时显示"继续·造句" -->
+      <view class="action-btn primary" wx:if="{{allSetsDone}}" bindtap="onContinueSentence">继续 · 造句挑战</view>
     </block>
   </view>
 

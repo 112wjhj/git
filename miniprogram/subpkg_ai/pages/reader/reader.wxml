@@ -1,53 +1,143 @@
 <view class="reader-page" wx:if="{{!loading && article}}">
-  <!-- 文体标签 -->
-  <view class="reader-genre" wx:if="{{genre}}">
-    <text class="genre-label">{{genre.label}}</text>
+  <!-- 标题 -->
+  <text class="article-title">{{article.title}}</text>
+  <view class="article-meta" wx:if="{{genre}}">
+    <text class="article-genre">{{genre.label}}</text>
   </view>
 
-  <!-- 标题 -->
-  <view class="reader-title">{{article.title}}</view>
+  <!-- ★ 全局开关：显示/收起所有知识卡片 -->
+  <view class="translation-toggle" bindtap="onToggleAllCards">
+    <text class="tt-text">{{showAllCards ? '📌 收起全部讲解' : '👁 显示全部讲解'}}</text>
+  </view>
 
-  <!-- 文章正文（生词高亮，点击查看释义） -->
-  <view class="reader-content">
-    <view class="reader-para" wx:for="{{article.paragraphs}}" wx:for-item="para" wx:key="index">
-      <text
-        wx:for="{{para}}"
-        wx:for-item="seg"
-        wx:for-index="idx"
-        wx:key="idx"
-        class="{{seg.highlight ? 'hl-word' : 'hl-text'}}"
-        data-word="{{seg.word}}"
-        bindtap="onWordTap"
-      >{{seg.text}}</text>
+  <!-- ★ 正文：逐句展示 + 分词高亮 + 小圆点 + 知识卡片 -->
+  <view class="article-content">
+    <view class="article-sentence" wx:for="{{article.sentences}}" wx:key="index">
+      <view class="sentence-en-row">
+        <view class="sentence-en-words">
+          <text wx:for="{{item.tokens}}" wx:for-item="token" wx:for-index="tIdx" wx:key="tIdx">
+            <text wx:if="{{token.isBankWord}}" class="word-bank" bindtap="onWordTap" data-word="{{token.text}}">{{token.text}}</text>
+            <text wx:elif="{{token.isWord}}" class="word-clickable" bindtap="onWordTap" data-word="{{token.text}}">{{token.text}}</text>
+            <text wx:else>{{token.text}}</text>
+          </text>
+        </view>
+        <view class="sentence-dot {{(showAllCards && individualCardIdx !== index) || (!showAllCards && individualCardIdx === index) ? 'active' : ''}}" bindtap="onDotTap" data-idx="{{index}}"></view>
+      </view>
+
+      <!-- ★ 知识卡片 -->
+      <view class="knowledge-card" wx:if="{{(showAllCards && individualCardIdx !== index) || (!showAllCards && individualCardIdx === index)}}">
+        <view class="kc-section">
+          <text class="kc-label">翻译</text>
+          <text class="kc-text">{{item.zh}}</text>
+        </view>
+        <block wx:if="{{item.labelGroups.grammar.length > 0}}">
+          <view class="kc-divider"></view>
+          <view class="kc-section" wx:for="{{item.labelGroups.grammar}}" wx:for-item="g" wx:key="*this">
+            <view class="kc-tag-row"><text class="kc-tag grammar">语法</text><text class="kc-name">{{g.name}}</text></view>
+            <text class="kc-explanation" wx:if="{{g.explanation}}">{{g.explanation}}</text>
+            <text class="kc-example" wx:if="{{g.example}}">例：{{g.example}}</text>
+          </view>
+        </block>
+        <block wx:if="{{item.labelGroups.tense.length > 0}}">
+          <view class="kc-divider"></view>
+          <view class="kc-section" wx:for="{{item.labelGroups.tense}}" wx:for-item="t" wx:key="*this">
+            <view class="kc-tag-row"><text class="kc-tag tense">时态</text><text class="kc-name">{{t.name}}</text></view>
+            <text class="kc-explanation" wx:if="{{t.explanation}}">{{t.explanation}}</text>
+            <text class="kc-example" wx:if="{{t.example}}">例：{{t.example}}</text>
+          </view>
+        </block>
+        <block wx:if="{{item.labelGroups.pattern.length > 0}}">
+          <view class="kc-divider"></view>
+          <view class="kc-section" wx:for="{{item.labelGroups.pattern}}" wx:for-item="p" wx:key="*this">
+            <view class="kc-tag-row"><text class="kc-tag pattern">句型</text><text class="kc-name">{{p.name}}{{p.patternCn ? '（' + p.patternCn + '）' : ''}}</text></view>
+            <text class="kc-structure" wx:if="{{p.structure}}">结构：{{p.structure}}</text>
+            <text class="kc-explanation" wx:if="{{p.explanation}}">{{p.explanation}}</text>
+            <text class="kc-example" wx:if="{{p.example}}">例：{{p.example}}</text>
+          </view>
+        </block>
+        <block wx:if="{{item.analysis}}">
+          <view class="kc-divider"></view>
+          <view class="kc-section">
+            <text class="kc-label">句子精讲</text>
+            <text class="kc-analysis">{{item.analysis}}</text>
+          </view>
+        </block>
+      </view>
     </view>
   </view>
 
-  <!-- 金句 -->
+  <!-- ★ 金句 -->
   <view class="reader-golden" wx:if="{{article.goldenLine}}">
     <text class="golden-quote">"</text>
     <text class="golden-text">{{article.goldenLine}}</text>
     <text class="golden-quote">"</text>
+    <text class="golden-zh" wx:if="{{article.goldenLineZh}}">{{article.goldenLineZh}}</text>
   </view>
 
-  <!-- 引导语（免费体验「啊哈时刻」） -->
-  <view class="reader-hint">
-    恭喜！你已能读懂 AI 为你专属打造的故事。
-  </view>
-
-  <!-- 用词统计 -->
-  <view class="reader-stats" wx:if="{{article.usedWords.length > 0}}">
-    <text class="stats-label">本文用到 {{article.usedWords.length}} 个所学单词</text>
-    <view class="stats-words">
-      <text class="stats-word" wx:for="{{article.usedWords}}" wx:key="*this">{{item}}</text>
+  <!-- ★ 用词统计 -->
+  <view class="coverage-section">
+    <text class="coverage-title">本文使用了词库中 {{article.usedWords.length}} 个单词</text>
+    <view class="coverage-words">
+      <text class="coverage-word" wx:for="{{article.usedWords}}" wx:key="*this">{{item}}</text>
     </view>
   </view>
 
-  <!-- 未用词及原因 -->
-  <view class="reader-unused" wx:if="{{article.unusedWords.length > 0}}">
-    <text class="unused-label">未使用的单词</text>
-    <view class="unused-item" wx:for="{{article.unusedWords}}" wx:key="word">
-      <text class="unused-word">{{item.word}}</text>
-      <text class="unused-reason">{{item.reason}}</text>
+  <!-- ★ 核心单词 -->
+  <view class="core-words-section" wx:if="{{article.coreWords.length > 0}}">
+    <text class="cw-section-title">核心单词</text>
+    <view class="cw-list">
+      <view class="cw-item" wx:for="{{article.coreWords}}" wx:key="word">
+        <view class="cw-item-header">
+          <text class="cw-word">{{item.word}}</text>
+          <text class="cw-freq {{item.frequency}}" wx:if="{{item.frequency}}">{{item.frequency === 'high' ? '高频' : (item.frequency === 'medium' ? '中频' : '低频')}}</text>
+        </view>
+        <text class="cw-reason" wx:if="{{item.reason}}">{{item.reason}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ★ 语法折叠列表 -->
+  <view class="grammar-list-section" wx:if="{{article.grammarList.length > 0}}">
+    <view class="grammar-list-header" bindtap="onToggleGrammarList">
+      <text>📐 本文使用的语法（{{article.grammarList.length}} 处）</text>
+      <text class="grammar-list-arrow">{{showGrammarList ? '▲' : '▼'}}</text>
+    </view>
+    <view class="grammar-list-body" wx:if="{{showGrammarList}}">
+      <view class="grammar-list-item" wx:for="{{article.grammarList}}" wx:key="index">
+        <text class="grammar-list-type">{{item.type}}</text>
+        <text class="grammar-list-sentence">{{item.sentence}}</text>
+        <text class="grammar-list-explanation" wx:if="{{item.explanation}}">{{item.explanation}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ★ 时态折叠列表 -->
+  <view class="grammar-list-section" wx:if="{{article.tenseList.length > 0}}">
+    <view class="grammar-list-header" bindtap="onToggleTenseList">
+      <text>⏳ 本文使用的时态（{{article.tenseList.length}} 处）</text>
+      <text class="grammar-list-arrow">{{showTenseList ? '▲' : '▼'}}</text>
+    </view>
+    <view class="grammar-list-body" wx:if="{{showTenseList}}">
+      <view class="grammar-list-item" wx:for="{{article.tenseList}}" wx:key="index">
+        <text class="grammar-list-type tense-type">{{item.type}}</text>
+        <text class="grammar-list-sentence">{{item.sentence}}</text>
+        <text class="grammar-list-explanation" wx:if="{{item.explanation}}">{{item.explanation}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ★ 句型折叠列表 -->
+  <view class="grammar-list-section" wx:if="{{article.patternList.length > 0}}">
+    <view class="grammar-list-header" bindtap="onTogglePatternList">
+      <text>🔗 本文使用的句型（{{article.patternList.length}} 处）</text>
+      <text class="grammar-list-arrow">{{showPatternList ? '▲' : '▼'}}</text>
+    </view>
+    <view class="grammar-list-body" wx:if="{{showPatternList}}">
+      <view class="grammar-list-item" wx:for="{{article.patternList}}" wx:key="index">
+        <text class="grammar-list-type pattern-type">{{item.type}}</text>
+        <text class="grammar-list-sentence">{{item.sentence}}</text>
+        <text class="grammar-list-explanation" wx:if="{{item.explanation}}">{{item.explanation}}</text>
+      </view>
     </view>
   </view>
 </view>
@@ -55,14 +145,15 @@
 <!-- 加载中 -->
 <view class="reader-loading" wx:if="{{loading}}">
   <text class="loading-icon">✨</text>
-  <text class="loading-text">AI 正在为你创作...</text>
+  <text class="loading-text">加载中...</text>
 </view>
 
-<!-- 生词释义弹窗 -->
+<!-- 单词查词弹窗 -->
 <view class="word-popup-mask" wx:if="{{showWordPopup}}" bindtap="closeWordPopup">
-  <view class="word-popup" catchtap="noop">
-    <view class="popup-word">{{popupWord}}</view>
-    <view class="popup-meaning">{{popupMeaning}}</view>
-    <view class="popup-close" bindtap="closeWordPopup">知道了</view>
+  <view class="word-popup-card" catchtap="noop">
+    <view class="wp-close" bindtap="closeWordPopup">✕</view>
+    <text class="wp-word">{{popupWord}}</text>
+    <text class="wp-meaning" wx:if="{{popupMeaning}}">{{popupMeaning}}</text>
+    <text class="wp-meaning empty" wx:else>该单词不在你的词库中</text>
   </view>
 </view>

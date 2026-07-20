@@ -1,16 +1,18 @@
 <view class="page">
   <!-- 进度 -->
   <view class="sc-header">
-    <text class="sc-title">造句挑战（第 {{currentGroup + 1}}/{{totalGroups}} 组）</text>
-    <text class="sc-score">已得分：{{totalScore}}/{{currentGroup * 10}}</text>
+    <text class="sc-title">造句挑战（第 {{currentIdx + 1}}/{{totalWords}} 个单词）</text>
+    <text class="sc-score">已得分：{{totalScore}}/{{currentIdx * 10}}</text>
   </view>
 
-  <!-- 当前组单词 -->
-  <view class="word-cards">
-    <view class="word-card" wx:for="{{currentWords}}" wx:key="word">
-      <text class="wc-word">{{item.word}}</text>
-      <text class="wc-meaning" wx:if="{{item.meaning}}">{{item.meaning}}</text>
+  <!-- ★ 当前单词卡片（单个大卡片） -->
+  <view class="word-card-single" wx:if="{{currentWord}}">
+    <text class="wcs-word">{{currentWord.word}}</text>
+    <view class="wcs-info">
+      <text class="wcs-phonetic" wx:if="{{currentWord.phonetic}}">{{currentWord.phonetic}}</text>
+      <text class="wcs-pos" wx:if="{{currentWord.pos}}">{{currentWord.pos}}</text>
     </view>
+    <text class="wcs-meaning" wx:if="{{currentWord.meaning}}">{{currentWord.meaning}}</text>
   </view>
 
   <!-- 文章参考（折叠） -->
@@ -31,6 +33,58 @@
   <view class="input-area" wx:if="{{!feedback}}">
     <textarea class="sc-input" placeholder="用上面的单词造一个通顺的英语句子..." bindinput="onInput" value="{{userSentence}}" maxlength="500" />
     <view class="sc-submit {{userSentence ? '' : 'disabled'}}" bindtap="onSubmit">提交</view>
+    <view class="sc-skip" bindtap="onSkip">跳过这个单词 →</view>
+  </view>
+
+  <!-- ★ 造句指南（折叠） -->
+  <view class="guide-area">
+    <view class="guide-header" bindtap="onToggleGuide">
+      <text class="guide-title">📝 造句指南 — 6123456</text>
+      <text class="guide-arrow">{{showGuide ? '▼' : '▶'}}</text>
+    </view>
+    <view class="guide-body" wx:if="{{showGuide}}">
+      <view class="guide-item">
+        <text class="gi-num gi-6">6</text>
+        <text class="gi-label">⏰ 时间</text>
+        <text class="gi-q">什么时候？</text>
+        <text class="gi-ex">yesterday / now / every day / already</text>
+      </view>
+      <view class="guide-item">
+        <text class="gi-num gi-1">1</text>
+        <text class="gi-label">👤 主语</text>
+        <text class="gi-q">谁？</text>
+        <text class="gi-ex">I / She / The cat / My mother</text>
+      </view>
+      <view class="guide-item">
+        <text class="gi-num gi-2">2</text>
+        <text class="gi-label">🏃 谓语</text>
+        <text class="gi-q">做什么？</text>
+        <text class="gi-ex">run / think / eat / is</text>
+      </view>
+      <view class="guide-item">
+        <text class="gi-num gi-3">3</text>
+        <text class="gi-label">🎯 宾语</text>
+        <text class="gi-q">对谁/什么？</text>
+        <text class="gi-ex">a book / him / coffee</text>
+      </view>
+      <view class="guide-item">
+        <text class="gi-num gi-4">4</text>
+        <text class="gi-label">🔧 方式</text>
+        <text class="gi-q">怎样做？</text>
+        <text class="gi-ex">quickly / with joy / by bus</text>
+      </view>
+      <view class="guide-item">
+        <text class="gi-num gi-5">5</text>
+        <text class="gi-label">📍 地点</text>
+        <text class="gi-q">在哪里？</text>
+        <text class="gi-ex">at school / in the park / at home</text>
+      </view>
+      <view class="guide-example">
+        <text class="ge-label">组合示例：</text>
+        <text class="ge-text">Yesterday, my mother quickly ate coffee at home.</text>
+        <text class="ge-text2">6           1         4    2   3      5</text>
+      </view>
+    </view>
   </view>
 
   <!-- 生成中 -->
@@ -63,7 +117,7 @@
   <!-- 底部操作 -->
   <view class="sc-actions" wx:if="{{feedback && !grading}}">
     <view class="action-btn" bindtap="onRetry">重新造句</view>
-    <view class="action-btn primary" bindtap="onNext" wx:if="{{currentGroup + 1 < totalGroups}}">下一组</view>
+    <view class="action-btn primary" bindtap="onNextWord" wx:if="{{currentIdx + 1 < totalWords}}">下一个</view>
     <view class="action-btn primary" bindtap="onFinish" wx:else>完成挑战</view>
   </view>
 </view>

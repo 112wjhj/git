@@ -44,7 +44,7 @@
       <input class="search-input" placeholder="搜索单词或释义..." bindinput="onSearchInput" value="{{searchKey}}" />
 
       <!-- 单词列表 -->
-      <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}">
+      <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}" bindscrolltolower="onScrollToLower">
 
         <!-- ★ 易混词分组模式 -->
         <block wx:if="{{activeFilter === 'confusable' && confusableSections}}">
@@ -205,9 +205,12 @@
           <view class="favorite-btn" catch:tap="onFavorite">
             <text>{{isFavorited ? '❤️ 已收藏' : '♡ 收藏'}}</text>
           </view>
+          <view class="highlight-btn {{highlightMode ? 'active' : ''}}" catch:tap="onToggleHighlightMode">
+            <text>🖊️ {{highlightMode ? '标亮中' : '标亮'}}</text>
+          </view>
         </view>
 
-        <view class="sentence-hint">点击单词查看释义 · 点击「译」查看翻译</view>
+        <view class="sentence-hint">{{highlightMode ? '点击单词标亮/取消 · 再点「标亮」退出' : '点击单词查看释义 · 点击「译」查看翻译'}}</view>
 
         <block wx:for="{{article.paragraphs}}" wx:key="index">
           <view class="paragraph">
@@ -215,7 +218,7 @@
               <view class="sentence-text" catch:tap="onWordTap">
                 <block wx:for="{{item.words}}" wx:for-item="w" wx:key="wordIndex">
                   <text
-                    class="{{w.grammarType ? 'grammar-highlight' : (w.tenseType ? 'tense-highlight' : '')}} {{w.isInputWord ? 'input-word' : (w.word ? 'word-clickable' : '')}}"
+                    class="{{w.grammarType ? 'grammar-highlight' : (w.tenseType ? 'tense-highlight' : '')}} {{w.isInputWord ? 'input-word' : (w.word ? 'word-clickable' : '')}} {{highlightedWords[w.word] ? 'hl-marked' : ''}}"
                     data-word="{{w.word}}"
                   >{{w.text}}</text>
                   <text>{{w.space}}</text>

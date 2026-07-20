@@ -35,6 +35,13 @@
     <text class="ns-arrow">›</text>
   </view>
 
+  <!-- ★ 历史文章入口 -->
+  <view class="article-history-btn" bindtap="onViewArticleHistory">
+    <text class="ah-icon">📖</text>
+    <text class="ah-text">历史文章</text>
+    <text class="ah-arrow">›</text>
+  </view>
+
   <!-- 历史学习流 -->
   <view class="history-section" wx:if="{{historySessions.length > 0}}">
     <text class="history-title">历史学习流（{{sessionCount}}）</text>

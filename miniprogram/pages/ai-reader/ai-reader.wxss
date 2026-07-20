@@ -459,6 +459,8 @@
 .article-actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 16rpx;
   margin-bottom: 20rpx;
 }
 
@@ -466,6 +468,27 @@
   padding: 8rpx 20rpx;
   font-size: 28rpx;
   color: #666;
+}
+
+/* ★ 标亮按钮 */
+.highlight-btn {
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  background: #F3F4F6;
+  border-radius: 20rpx;
+}
+.highlight-btn.active {
+  background: #FEF08A;
+  color: #92400E;
+  font-weight: 600;
+}
+
+/* ★ 标亮单词 */
+.hl-marked {
+  background: #FEF08A;
+  border-radius: 4rpx;
+  padding: 0 2rpx;
 }
 
 .paragraph {

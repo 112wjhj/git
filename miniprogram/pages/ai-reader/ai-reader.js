@@ -31,7 +31,10 @@ Page({
     selectedCount: 0,
 
     // ===== 列表数据 =====
-    displayWords: [],              // 当前筛选+搜索后展示的词
+    displayWords: [],              // 当前筛选+搜索后展示的词（分页，仅当前页）
+    displayPage: 1,                // 当前显示页码
+    pageSize: 50,                  // 每页词数
+    hasMore: false,                // 是否还有更多
     confusableSections: null,      // 易混词分组展示数据
     confusableEmpty: false,        // 易混词为空
 
@@ -104,11 +107,17 @@ Page({
     tabBarPad: 80,
 
     // ===== ★ 单词释义浮动弹窗 =====
-    wordPopup: { show: false, word: '', meaning: '', top: 0, left: 0 }
+    wordPopup: { show: false, word: '', meaning: '', top: 0, left: 0 },
+    // ★ 标亮模式
+    highlightMode: false,
+    highlightedWords: {}
   },
 
   // 页面级私有变量（不放 data，不触发渲染）
   _allLearnedWords: [],
+  _filteredWords: [],
+  _confusablesReady: false,
+  _allConfusableSections: [],
   _meaningMap: {},
   _pendingShareUnlock: false,
 
@@ -116,7 +125,11 @@ Page({
     var genres = aiArticleService.getAllGenres()
     var todayGenre = aiArticleService.getTodayGenre()
     this.setData({ genres: genres, todayGenre: todayGenre })
-    this._initData()
+    // ★ 延迟初始化：让 onLoad 立即返回，不阻塞 Tab 切换
+    // _initData 同步遍历5个词库（JSON.parse 几百KB），需要几百毫秒
+    // 用 setTimeout 让页面先渲染空状态，数据在下一帧加载
+    var self = this
+    setTimeout(function () { self._initData() }, 0)
   },
 
   onShow() {
@@ -125,8 +138,6 @@ Page({
       this.getTabBar().setData({ selected: 3 })
     }
     this.setData({ tabBarPad: getTabBarPad() })
-    // 每次显示刷新数据（用户可能从其他页学了新词）
-    this._initData()
     // ★ 检测是否有外部传入的待勾选单词（来自单词详解弹窗"生成短文"按钮）
     var app = getApp()
     if (app.globalData.pendingAiWordList && app.globalData.pendingAiWordList.length > 0) {
@@ -143,6 +154,14 @@ Page({
       this._pendingShareUnlock = false
       this._doShareUnlock()
     }
+  },
+
+  onUnload() {
+    // ★ 释放大数组，防止内存泄漏
+    this._allLearnedWords = null
+    this._filteredWords = null
+    this._allConfusableSections = null
+    this._meaningMap = null
   },
 
   // ===== 数据初始化 =====
@@ -251,8 +270,8 @@ Page({
       allWords[i].groupId = -1
     }
 
-    // ★ 计算易混词组
-    this._markConfusables(allWords)
+    // ★ 易混词改为按需计算（点击"易混词"筛选时才算，避免加载时 O(n²) 卡顿）
+    this._confusablesReady = false
 
     this.setData({ activeFilter: 'all', searchKey: '' })
     this._applyFilter()
@@ -432,31 +451,81 @@ Page({
         }
       }
 
+      // ★ 易混词模式：分页加载组数据，不传 displayWords（避免重复传输）
+      this._filteredWords = filtered
+      this._allConfusableSections = groupSections
+      var maxSections = 20
       this.setData({
-        displayWords: filtered,
-        confusableSections: groupSections,
-        confusableEmpty: filtered.length === 0
+        displayWords: [],
+        confusableSections: groupSections.slice(0, maxSections),
+        confusableEmpty: filtered.length === 0,
+        displayPage: 1,
+        hasMore: groupSections.length > maxSections
       })
       return
     }
 
+    // ★ 普通模式：分页加载，只传第一页到 setData（避免 13MB 性能问题）
+    this._filteredWords = filtered
+    var ps = this.data.pageSize || 50
     this.setData({
-      displayWords: filtered,
+      displayWords: filtered.slice(0, ps),
+      displayPage: 1,
+      hasMore: filtered.length > ps,
       confusableSections: null,
-      confusableEmpty: false
+      confusableEmpty: filtered.length === 0
     })
   },
 
   // ===== 筛选标签切换 =====
 
   onFilterChange(e) {
-    this.setData({ activeFilter: e.currentTarget.dataset.filter })
+    var filter = e.currentTarget.dataset.filter
+    // ★ 首次点击"易混词"时按需计算（避免加载时 O(n²) 卡顿）
+    if (filter === 'confusable' && !this._confusablesReady) {
+      var self = this
+      wx.showLoading({ title: '计算易混词...' })
+      setTimeout(function () {
+        self._markConfusables(self._allLearnedWords)
+        self._confusablesReady = true
+        wx.hideLoading()
+        self.setData({ activeFilter: filter })
+        self._applyFilter()
+      }, 50)
+      return
+    }
+    this.setData({ activeFilter: filter })
     this._applyFilter()
   },
 
   onSearchInput(e) {
     this.setData({ searchKey: e.detail.value })
     this._applyFilter()
+  },
+
+  // ★ 滚动到底部加载下一页
+  onScrollToLower() {
+    if (!this.data.hasMore) return
+    var page = this.data.displayPage + 1
+    if (this.data.activeFilter === 'confusable') {
+      // 易混词模式：加载更多组
+      var maxSections = 20
+      var endSec = page * maxSections
+      this.setData({
+        confusableSections: this._allConfusableSections.slice(0, endSec),
+        displayPage: page,
+        hasMore: this._allConfusableSections.length > endSec
+      })
+    } else {
+      // 普通模式：加载更多词
+      var ps = this.data.pageSize || 50
+      var end = page * ps
+      this.setData({
+        displayWords: this._filteredWords.slice(0, end),
+        displayPage: page,
+        hasMore: this._filteredWords.length > end
+      })
+    }
   },
 
   // ===== 单词勾选 =====
@@ -476,7 +545,7 @@ Page({
 
   onSelectAllFiltered() {
     var map = Object.assign({}, this.data.selectedMap)
-    var words = this.data.displayWords
+    var words = this._filteredWords
     for (var i = 0; i < words.length; i++) {
       map[words[i].word] = true
     }
@@ -671,9 +740,10 @@ Page({
           generating: false,
           showStats: false,
           paragraphs: prepared.paragraphs,
-          isFavorited: false
-        })
-        this._refreshHistory()
+      isFavorited: false
+      })
+      this._loadHighlights(prepared.title)
+      this._refreshHistory()
         // ★ 风格收集（无皮肤）
         var genreKey = res.data.genre ? res.data.genre.key : ''
         if (genreKey) {
@@ -788,6 +858,7 @@ Page({
       paragraphs: prepared.paragraphs,
       isFavorited: this._checkIsFavorited(detail)
     })
+    this._loadHighlights(prepared.title)
     setTimeout(function () {
       wx.pageScrollTo({ selector: '#article-section', duration: 300 })
     }, 100)
@@ -870,13 +941,20 @@ Page({
   // ===== ★ 单词点击查词 =====
 
   onWordTap(e) {
-    // 事件委托：从 e.target.dataset.word 获取单词
     var word = e.target.dataset.word
     if (!word) {
-      // 点击了空格/标点，如果有弹窗则关闭
-      if (this.data.wordPopup.show) {
-        this.onCloseWordPopup()
-      }
+      if (this.data.wordPopup.show) this.onCloseWordPopup()
+      return
+    }
+    // ★ 标亮模式：点击单词标亮/取消
+    if (this.data.highlightMode) {
+      var map = Object.assign({}, this.data.highlightedWords)
+      var wl = word.toLowerCase()
+      if (map[wl]) delete map[wl]
+      else map[wl] = true
+      this.setData({ highlightedWords: map })
+      var title = this.data.article ? this.data.article.title : ''
+      if (title) { try { wx.setStorageSync('article_hl_' + title, Object.keys(map)) } catch (e) {} }
       return
     }
 
@@ -935,6 +1013,24 @@ Page({
   /** 关闭单词弹窗 */
   onCloseWordPopup() {
     this.setData({ 'wordPopup.show': false })
+  },
+
+  /** ★ 标亮模式开关 */
+  onToggleHighlightMode() {
+    this.setData({ highlightMode: !this.data.highlightMode })
+    wx.showToast({ title: this.data.highlightMode ? '标亮模式：点击单词标亮' : '标亮模式已关闭', icon: 'none' })
+  },
+
+  /** ★ 加载文章的标亮单词 */
+  _loadHighlights(title) {
+    var hlMap = {}
+    if (title) {
+      try {
+        var hlList = wx.getStorageSync('article_hl_' + title) || []
+        hlList.forEach(function (w) { hlMap[w.toLowerCase()] = true })
+      } catch (e) {}
+    }
+    this.setData({ highlightedWords: hlMap })
   },
 
   /** 页面滚动时关闭弹窗 */
