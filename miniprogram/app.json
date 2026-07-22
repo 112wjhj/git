@@ -6,7 +6,8 @@
     "pages/review/review",
     "pages/wordlist/wordlist",
     "pages/poster/poster",
-    "pages/quicktest/quicktest"
+    "pages/quicktest/quicktest",
+    "pages/quickbrush/quickbrush"
   ],
   "subpackages": [
     {

@@ -152,13 +152,24 @@ Page({
     // 按个体 nextReviewAt 加载：stage>=3 时只纳入 review time 已到的词，
     // 避免把不同天学的词混在同一批复习里（每词独立计算复习时间）
     const stage2Only = expectedStage <= 2
-    const words = (allWords || []).filter(w => {
+    let words = (allWords || []).filter(w => {
       const wp = progress[w.id]
       if (!wp || wp.part !== part) return false
       if (wp.stage !== expectedStage) return false
       if (!skipTimeCheck && !stage2Only && wp.nextReviewAt > 0 && wp.nextReviewAt > now) return false
       return true
     })
+    // ★ 按 word ID 去重（防止 unknown_words 中的重复记录导致复习列表数量膨胀）
+    var _seenIds = {}
+    var _dedupedWords = []
+    for (var _i = 0; _i < words.length; _i++) {
+      var _id = words[_i].id || words[_i].word
+      if (!_seenIds[_id]) { _seenIds[_id] = true; _dedupedWords.push(words[_i]) }
+    }
+    if (_dedupedWords.length < words.length) {
+      console.warn('[review] ⚠️ 发现重复单词，去重:', words.length, '→', _dedupedWords.length)
+    }
+    words = _dedupedWords
     console.log('[review debug] 过滤后 words:', words.length,
       '(stage2Only:', stage2Only, 'skipTimeCheck:', !!skipTimeCheck, ')')
 

@@ -58,6 +58,7 @@ Page({
     this._initPart = options.part ? parseInt(options.part) : 0
     this._autoQuick = options.quick === '1'
     this._autoQuickMarked = options.quickMarked === '1'
+    this._quickLimit = options.limit ? parseInt(options.limit) : 0
     dataManager.setCurrentBankId(bankId)
 
     if (this._mode === 'mastered') {
@@ -126,6 +127,7 @@ Page({
     if (this._autoQuickMarked) {
       this._autoQuickMarked = false
       var self3 = this
+      setTimeout(function () { self3._startQuickMarked() }, 120)
       setTimeout(function () { self3._startQuickMarked() }, 120)
     }
   },
@@ -197,21 +199,39 @@ Page({
     this._loadPart(part)
   },
 
-  /** ★ 右上角"速刷"：直接速刷当前份 */
+  /** ★ 右上角"速刷"：选模式 → 选数量 → 速刷 */
   onQuickPickPart() {
-    this._startQuick('all')
+    var self = this
+    wx.showActionSheet({
+      itemList: ['速刷整份词', '速刷标记词'],
+      success: function (res) {
+        var mode = res.tapIndex === 0 ? 'all' : 'marked'
+        if (mode === 'marked') {
+          var progress = dataManager.getProgress(self._bankId)
+          var partWords = (self._allWords || []).filter(function (w) { return w.part === self.data.wlPart })
+          var hasMarked = false
+          for (var i = 0; i < partWords.length; i++) {
+            if (progress[partWords[i].id] && progress[partWords[i].id].marked) { hasMarked = true; break }
+          }
+          if (!hasMarked) { wx.showToast({ title: '当前份数暂无标记词', icon: 'none' }); return }
+        }
+        self._showCountPicker(function (limit) {
+          self._quickLimit = limit
+          self._startQuick(mode)
+        })
+      }
+    })
   },
 
-  /** ★ 右上角"自测"：弹出选项菜单 */
+  /** ★ 右上角"自测"：选模式 → 选数量 → 跳转 */
   onSelfTestPickPart() {
     var self = this
     var part = this.data.wlPart
     wx.showActionSheet({
       itemList: ['自测整份词', '自测标记词'],
       success: function (res) {
-        if (res.tapIndex === 0) {
-          wx.navigateTo({ url: '/pages/quicktest/quicktest?part=' + part + '&bankId=' + self._bankId })
-        } else if (res.tapIndex === 1) {
+        var mode = res.tapIndex === 0 ? 'all' : 'marked'
+        if (mode === 'marked') {
           var progress = dataManager.getProgress(self._bankId)
           var partWords = (self._allWords || []).filter(function (w) { return w.part === part })
           var hasMarked = false
@@ -219,9 +239,26 @@ Page({
             if (progress[partWords[i].id] && progress[partWords[i].id].marked) { hasMarked = true; break }
           }
           if (!hasMarked) { wx.showToast({ title: '当前份数暂无标记词', icon: 'none' }); return }
-          wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + self._bankId + '&part=' + part + '&markedMode=1' })
         }
+        self._showCountPicker(function (limit) {
+          var url = '/pages/quicktest/quicktest?part=' + part + '&bankId=' + self._bankId
+          if (mode === 'marked') url += '&markedMode=1'
+          if (limit > 0) url += '&limit=' + limit
+          wx.navigateTo({ url: url })
+        })
       }
+    })
+  },
+
+  /** ★ 数量选择弹窗 */
+  _showCountPicker(cb) {
+    wx.showActionSheet({
+      itemList: ['15 个', '30 个', '50 个', '全部'],
+      success: function (res) {
+        var limit = [15, 30, 50, 0][res.tapIndex]
+        cb(limit)
+      },
+      fail: function () {}
     })
   },
 
@@ -401,10 +438,33 @@ Page({
           marked: !!(progress[w.id] && progress[w.id].marked)
         }
       })
+      // ★ 只保留已学过的单词（progress 中有记录的）
+      list = list.filter(item => progress[item.id])
     }
 
     if (filter === 'marked') {
       list = list.filter(w => w.marked)
+    }
+
+    // ★ 已学单词为 0 时提示
+    if (list.length === 0) {
+      wx.showToast({ title: filter === 'marked' ? '当前份数暂无标记词' : '暂无已学单词，请先学习', icon: 'none' })
+      return
+    }
+
+    // ★ 数量限制：从已学词池中随机抽取指定数量
+    var limit = this._quickLimit || 0
+    this._quickLimit = 0
+    if (limit > 0 && list.length > limit) {
+      var shuffled = list.slice()
+      for (var si = shuffled.length - 1; si > 0; si--) {
+        var sj = Math.floor(Math.random() * (si + 1))
+        var st = shuffled[si]; shuffled[si] = shuffled[sj]; shuffled[sj] = st
+      }
+      list = shuffled.slice(0, limit)
+    } else if (limit > 0 && list.length < limit) {
+      // ★ 已学单词不足，使用全部
+      wx.showToast({ title: '已学单词不足，已选择全部 ' + list.length + ' 个', icon: 'none' })
     }
 
     if (list.length === 0) {
@@ -449,6 +509,19 @@ Page({
     if (list.length === 0) {
       wx.showToast({ title: '暂无标记词', icon: 'none' })
       return
+    }
+    // ★ 数量限制
+    var limit = this._quickLimit || 0
+    this._quickLimit = 0
+    if (limit > 0 && list.length > limit) {
+      var shuffled = list.slice()
+      for (var si = shuffled.length - 1; si > 0; si--) {
+        var sj = Math.floor(Math.random() * (si + 1))
+        var st = shuffled[si]; shuffled[si] = shuffled[sj]; shuffled[sj] = st
+      }
+      list = shuffled.slice(0, limit)
+    } else if (limit > 0 && list.length < limit) {
+      wx.showToast({ title: '已学单词不足，已选择全部 ' + list.length + ' 个', icon: 'none' })
     }
     this.setData({
       quickMode: true,

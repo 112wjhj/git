@@ -99,6 +99,7 @@ Page({
     localTotal: 0,
     globalProgress: 0,
     showMeaning: false,
+    hideMeaning: false,  // ★ 释义显示开关（仅本次会话）
     showFinish: false,
     finishTitle: '',
     finishDesc: '',
@@ -979,6 +980,10 @@ Page({
 
   onShowMeaning: function () {
     this.setData({ showMeaning: true })
+  },
+
+  onToggleMeaning: function () {
+    this.setData({ hideMeaning: !this.data.hideMeaning })
   },
 
   onBackHome() { wx.navigateBack() },

@@ -140,8 +140,8 @@ function _playFromURL(word, url, seq) {
       })
       ctx.src = url
       ctx.play()
-      // ★ 不等 onCanplay，play() 后 500ms 即认为成功（音频已在后台缓冲播放）
-      setTimeout(() => { if (!settled) finish(true) }, 500)
+      // ★ 超时从 500ms 增到 2000ms，避免 403 错误延迟到达被误判为成功
+      setTimeout(() => { if (!settled) finish(true) }, 2000)
     } catch (e) {
       console.warn('[TTS] 音频实例异常:', word, e)
       resolve(false)
@@ -182,7 +182,7 @@ function _playFromFileID(word, fileID, seq) {
         })
         ctx.src = cached
         ctx.play()
-        setTimeout(() => { if (!settled) finish(true) }, 500)
+        setTimeout(() => { if (!settled) finish(true) }, 2000)
         return
       } catch (e) {
         console.warn('[TTS] 缓存URL音频异常:', word, e)
@@ -233,11 +233,11 @@ function _playFromFileID(word, fileID, seq) {
           ctx.src = url
           ctx.play()
 
-          // 500ms 后保存 tempURL 到 localStorage 并返回成功
+          // ★ 2000ms 后保存 tempURL 到 localStorage 并返回成功
           setTimeout(() => {
             _setStorageWithTempURL(word, fileID, url)
             finish(true)
-          }, 500)
+          }, 2000)
         } catch (e) {
           console.warn('[TTS] 云端音频异常:', word, e)
           resolve(false)

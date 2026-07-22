@@ -118,8 +118,14 @@
       "name": "PTE核心词汇",
       "count": 3156,
       "sizeKB": 391
+    },
+    {
+      "id": "yilin",
+      "name": "译林牛津版初中英语",
+      "count": 2048,
+      "sizeKB": 282
     }
   ],
-  "updated": "2026-07-16T09:00:00.000Z",
-  "version": 10
+  "updated": "2026-07-22T10:00:00.000Z",
+  "version": 9
 }

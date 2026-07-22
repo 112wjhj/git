@@ -77,6 +77,7 @@ Page({
     this._part = options && options.part ? parseInt(options.part) : 0
     this._bankId = (options && options.bankId) || ''
     this._markedMode = options && options.markedMode === '1'
+    this._limit = options && options.limit ? parseInt(options.limit) : 0
     this.loadQuiz()
   },
 
@@ -107,27 +108,15 @@ Page({
       emptyTitle = '暂无标记词'
       emptyMsg = '在学习时点击"没印象"标记单词后再来测吧'
     } else if (this._part) {
-      // ★ 自测模式：指定份的全部单词（仅临时检验，不写入学习数据）
+      // ★ 自测模式：指定份的已学单词（仅临时检验，不写入学习数据）
       const bankId = this._bankId || dataManager.getCurrentBankId()
-      // 优先从 unknown_words 读（筛选时存，study/wordlist 都用这个，保证存在）
       const unknownWords = dataManager.getUnknownWords(bankId) || []
-      quizWords = unknownWords.filter(w => w.part === this._part)
+      const learnProgress = dataManager.getProgress(bankId)
       poolWords = unknownWords
-      // 兜底：从完整词库读
-      if (quizWords.length === 0) {
-        try {
-          const raw = wx.getStorageSync('qb_bank_' + bankId)
-          if (raw) {
-            const bank = JSON.parse(raw)
-            if (bank && bank.words) {
-              poolWords = bank.words
-              quizWords = bank.words.filter(w => w.part === this._part)
-            }
-          }
-        } catch (e) {}
-      }
-      emptyTitle = '该份暂无单词数据'
-      emptyMsg = '请先在词表加载该份'
+      // ★ 只取已学过的单词（progress 中有记录的）
+      quizWords = unknownWords.filter(w => w.part === this._part && learnProgress[w.id])
+      emptyTitle = '暂无已学单词'
+      emptyMsg = '请先学习这一份的单词再来自测'
     } else {
       // 原模式：今日复习词
       const todayWords = dataManager.getTodayReviewedWords()
@@ -154,8 +143,11 @@ Page({
       return
     }
 
-    // ★ 抽题：整份自测全部测，不限数量
-    const maxCount = quizWords.length
+    // ★ 抽题：如有 limit 参数则限制数量，否则全部
+    const maxCount = this._limit > 0 ? Math.min(this._limit, quizWords.length) : quizWords.length
+    if (this._limit > 0 && quizWords.length < this._limit) {
+      wx.showToast({ title: '已学单词不足，已选择全部 ' + quizWords.length + ' 个', icon: 'none' })
+    }
     const pickedWords = shuffle(quizWords).slice(0, maxCount)
 
     // 为每题生成选项

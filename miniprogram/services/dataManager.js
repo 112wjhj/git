@@ -532,49 +532,63 @@ function splitIntoParts(words, n = 10, bankId, freqMode) {
   _shuffleArr(groups.none)
 
   if (freqMode === 'concentrate') {
-    // ★ 高频集中：每组独立切分，一份只含一种考频
+    // ★ 高频集中：各组按词数比例占连续若干份，组内均分
+    //   未标注考频(none)的词并入低频组，避免少量未标词独占一整份
+    var lowAll = groups.low.concat(groups.none)
+    _shuffleArr(lowAll)
     var groupList = [
       { words: groups.high, parts: 0 },
       { words: groups.mid, parts: 0 },
-      { words: groups.low, parts: 0 },
-      { words: groups.none, parts: 0 }
+      { words: lowAll, parts: 0 }
     ].filter(function(g) { return g.words.length > 0 })
 
-    // 按比例分配份数，每组至少1份，但不超过词数（避免空份）
+    // 按词数比例分配份数：每组至少1份，不超过自身词数（避免空份）
+    var totalGroup = groupList.reduce(function(s, g) { return s + g.words.length }, 0)
     groupList.forEach(function(g) {
-      g.parts = Math.max(1, Math.min(g.words.length, Math.round(g.words.length / arr.length * n)))
+      g.parts = Math.max(1, Math.min(g.words.length, Math.round(g.words.length / totalGroup * n)))
     })
 
-    // 调整使总和为 n
+    // 调整各组份数使总和恰为 n
     var diff = n - groupList.reduce(function(s, g) { return s + g.parts }, 0)
+    // 份不够：加给「每份词数最多」的组（词多的组多分几份更均匀）
     while (diff > 0) {
-      var maxTarget = groupList[0]
-      for (var i = 1; i < groupList.length; i++) {
-        if (groupList[i].words.length / groupList[i].parts > maxTarget.words.length / maxTarget.parts) maxTarget = groupList[i]
+      var maxRatio = -1, maxIdx = 0
+      for (var ai = 0; ai < groupList.length; ai++) {
+        var ra = groupList[ai].words.length / groupList[ai].parts
+        if (ra > maxRatio) { maxRatio = ra; maxIdx = ai }
       }
-      maxTarget.parts++
+      groupList[maxIdx].parts++
       diff--
     }
+    // 份过多：从「每份词数最多」的组减（保护词少的组，避免被减到1份后单词堆积）
     while (diff < 0) {
-      var minTarget = null
-      for (var j = 0; j < groupList.length; j++) {
-        if (groupList[j].parts > 1 && (!minTarget || groupList[j].words.length / groupList[j].parts < minTarget.words.length / minTarget.parts)) minTarget = groupList[j]
+      var maxR2 = -1, maxI2 = -1
+      for (var di2 = 0; di2 < groupList.length; di2++) {
+        if (groupList[di2].parts > 1) {
+          var rd = groupList[di2].words.length / groupList[di2].parts
+          if (rd > maxR2) { maxR2 = rd; maxI2 = di2 }
+        }
       }
-      if (!minTarget) break
-      minTarget.parts--
+      if (maxI2 < 0) break
+      groupList[maxI2].parts--
       diff++
     }
 
-    // 每组独立切分
+    // 每组内部轮流均分到该组份数（各份数量差 <= 1，同频词已 shuffle 随机）
     var allParts = []
     groupList.forEach(function(g) {
-      var perPart = Math.ceil(g.words.length / g.parts)
-      for (var k = 0; k < g.parts; k++) {
-        var start = k * perPart
-        var end = Math.min(start + perPart, g.words.length)
-        if (start < end) allParts.push(g.words.slice(start, end))
-      }
+      var subParts = []
+      for (var sp = 0; sp < g.parts; sp++) subParts.push([])
+      g.words.forEach(function(w, i) { subParts[i % g.parts].push(w) })
+      subParts.forEach(function(p) { allParts.push(p) })
     })
+
+    // 兜底：若因词数不足导致 allParts 少于 n，补足空份保持份号对齐
+    while (allParts.length < n) allParts.push([])
+
+    console.log('[splitIntoParts] concentrate 分配: ' + groupList.map(function(g) {
+      return g.words.length + '词→' + g.parts + '份'
+    }).join('，') + '，共' + allParts.length + '份')
     return allParts
   }
 

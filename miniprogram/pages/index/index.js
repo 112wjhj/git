@@ -486,34 +486,94 @@ Page({
     }
   },
 
-  /** ★ 速刷当前份：直接跳转词表并自动进入速刷 */
+  /** ★ 统计某份中已学单词数（progress 中有记录） */
+  _countLearnedInPart(bankId, part) {
+    var dm = require('../../services/dataManager')
+    var words = dm.getUnknownWords(bankId) || []
+    var progress = dm.getProgress(bankId)
+    var n = 0
+    for (var i = 0; i < words.length; i++) {
+      if (words[i].part === parseInt(part) && progress[words[i].id]) n++
+    }
+    return n
+  },
+
+  /** ★ 判断某份是否有标记词 */
+  _hasMarkedInPart(bankId, part) {
+    var dm = require('../../services/dataManager')
+    var words = dm.getUnknownWords(bankId) || []
+    var progress = dm.getProgress(bankId)
+    for (var i = 0; i < words.length; i++) {
+      if (words[i].part === parseInt(part) && progress[words[i].id] && progress[words[i].id].marked) return true
+    }
+    return false
+  },
+
+  /** ★ 速刷当前份：已学空检查 → 选模式 → 选数量 → 直接跳速刷页 */
   onQuickBrush(e) {
     const part = e.currentTarget.dataset.part
     const bankId = e.currentTarget.dataset.bankid || this.data._currentBankId
-    wx.navigateTo({ url: '/pages/wordlist/wordlist?bankId=' + bankId + '&part=' + part + '&quick=1' })
+    // ★ 当前份已学单词为空时直接提示，不跳转任何页面
+    if (this._countLearnedInPart(bankId, part) === 0) {
+      wx.showToast({ title: '暂无已学单词，请先学习', icon: 'none' })
+      return
+    }
+    var self = this
+    wx.showActionSheet({
+      itemList: ['速刷整份词', '速刷标记词'],
+      success: function (res) {
+        var mode = res.tapIndex === 0 ? 'all' : 'marked'
+        if (mode === 'marked' && !self._hasMarkedInPart(bankId, part)) {
+          wx.showToast({ title: '当前份数暂无标记词', icon: 'none' })
+          return
+        }
+        self._showCountPicker(function (limit) {
+          var url = '/pages/quickbrush/quickbrush?bankId=' + bankId + '&part=' + part
+          if (mode === 'marked') url += '&markedMode=1'
+          if (limit > 0) url += '&limit=' + limit
+          wx.navigateTo({ url: url })
+        })
+      }
+    })
   },
 
-  /** ★ 自测当前份：弹出选项菜单 */
+  /** ★ 自测当前份：已学空检查 → 选模式 → 选数量 → 直接跳自测页 */
   onSelfTest(e) {
     const part = e.currentTarget.dataset.part
     const bankId = e.currentTarget.dataset.bankid || this.data._currentBankId
+    // ★ 当前份已学单词为空时直接提示，不跳转任何页面
+    if (this._countLearnedInPart(bankId, part) === 0) {
+      wx.showToast({ title: '暂无已学单词，请先学习', icon: 'none' })
+      return
+    }
+    var self = this
     wx.showActionSheet({
       itemList: ['自测整份词', '自测标记词'],
       success: function (res) {
-        if (res.tapIndex === 0) {
-          wx.navigateTo({ url: '/pages/quicktest/quicktest?part=' + part + '&bankId=' + bankId })
-        } else if (res.tapIndex === 1) {
-          var dataManager = require('../../services/dataManager')
-          var progress = dataManager.getProgress(bankId)
-          var unknownWords = dataManager.getUnknownWords(bankId) || []
-          var hasMarked = false
-          for (var i = 0; i < unknownWords.length; i++) {
-            if (unknownWords[i].part === parseInt(part) && progress[unknownWords[i].id] && progress[unknownWords[i].id].marked) { hasMarked = true; break }
-          }
-          if (!hasMarked) { wx.showToast({ title: '当前份数暂无标记词', icon: 'none' }); return }
-          wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + bankId + '&part=' + part + '&markedMode=1' })
+        var mode = res.tapIndex === 0 ? 'all' : 'marked'
+        if (mode === 'marked' && !self._hasMarkedInPart(bankId, part)) {
+          wx.showToast({ title: '当前份数暂无标记词', icon: 'none' })
+          return
         }
+        self._showCountPicker(function (limit) {
+          var url = '/pages/quicktest/quicktest?part=' + part + '&bankId=' + bankId
+          if (mode === 'marked') url += '&markedMode=1'
+          if (limit > 0) url += '&limit=' + limit
+          wx.navigateTo({ url: url })
+        })
       }
+    })
+  },
+
+  /** ★ 数量选择弹窗 */
+  _showCountPicker(cb) {
+    wx.showActionSheet({
+      itemList: ['15 个', '30 个', '50 个', '全部'],
+      success: function (res) {
+        var limit = [15, 30, 50, 0][res.tapIndex]
+        cb(limit)
+      },
+      fail: function () {}
     })
   },
 

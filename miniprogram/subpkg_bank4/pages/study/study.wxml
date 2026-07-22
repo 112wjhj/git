@@ -6,6 +6,7 @@
       <text class="stage-name">{{stageTitle}}</text>
     </view>
     <view class="top-right">
+      <text class="meaning-toggle {{hideMeaning ? 'off' : ''}}" bindtap="onToggleMeaning">{{hideMeaning ? '👁 显示' : '🙈 隐藏'}}</text>
       <view class="countdown-row">
         <text class="countdown-icon">⏱</text>
         <text class="countdown-text">{{countdownText}}</text>
@@ -54,7 +55,7 @@
       </view>
       <view class="word-phonetic">{{currentWord.phonetic}}</view>
       <!-- 释义隐藏开关 -->
-      <view wx:if="{{showMeaning}}" class="meaning-section">
+      <view wx:if="{{showMeaning && !hideMeaning}}" class="meaning-section">
         <view class="word-meaning">{{currentWord.meaning}}</view>
         <!-- 例句 -->
         <view class="word-example" wx:if="{{exampleEn}}">
@@ -63,7 +64,7 @@
           <text class="example-zh">{{exampleZh}}</text>
         </view>
       </view>
-      <view wx:else class="meaning-hidden" bindtap="onShowMeaning">
+      <view wx:elif="{{!hideMeaning}}" class="meaning-hidden" bindtap="onShowMeaning">
         <text class="meaning-hint-text">点击显示释义</text>
       </view>
       <!-- 相似词小标签 -->

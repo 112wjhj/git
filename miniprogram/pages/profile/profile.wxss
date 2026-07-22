@@ -637,6 +637,10 @@
 
 .fb-desc { font-size: var(--font-xs); color: var(--color-text-hint); display: block; margin-bottom: var(--space-md); line-height: 1.5; }
 
+.fb-tip { display: flex; align-items: flex-start; gap: var(--space-xs); background: #EEF2FF; border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-md); }
+.fb-tip-icon { font-size: var(--font-sm); flex-shrink: 0; }
+.fb-tip-text { font-size: var(--font-xs); color: #6366F1; line-height: 1.5; }
+
 .fb-textarea {
   width: 100%;
   min-height: 140rpx;

@@ -344,3 +344,18 @@
   transition: transform 0.12s var(--ease-spring);
 }
 .btn-reminder:active { transform: scale(0.96); }
+
+/* ★ 释义显示开关 */
+.meaning-toggle {
+  font-size: 20rpx;
+  font-weight: 500;
+  color: #8B5CF6;
+  background: #F5F3FF;
+  border: 1rpx solid #DDD6FE;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  align-self: flex-end;
+  margin-bottom: 4rpx;
+}
+.meaning-toggle.off { color: #9CA3AF; background: #F3F4F6; border-color: #E5E7EB; }
+.meaning-toggle:active { transform: scale(0.94); }

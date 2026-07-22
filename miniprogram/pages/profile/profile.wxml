@@ -171,6 +171,10 @@
     <view class="section-title">💬 意见反馈</view>
     <view class="feedback-card">
       <text class="fb-desc">欢迎提交使用建议、功能需求或 Bug 问题</text>
+      <view class="fb-tip">
+        <text class="fb-tip-icon">💡</text>
+        <text class="fb-tip-text">推荐点击右上角「···」→「反馈」提交，那里我可以直接回复你，响应更快</text>
+      </view>
       <textarea
         class="fb-textarea"
         value="{{feedbackText}}"

@@ -1,0 +1,148 @@
+const dataManager = require('../../services/dataManager')
+const tts = require('../../services/ttsService')
+
+/** 从完整释义中剥离词性、切分首要/次要意思（与 wordlist 一致） */
+function parseMeaning(raw) {
+  if (!raw) return { primary: '', rest: '', pos: '' }
+  let s = raw.trim()
+  let pos = ''
+  const posMatch = s.match(/^([a-z]+\.)\s*/i)
+  if (posMatch) { pos = posMatch[1]; s = s.substring(posMatch[0].length) }
+  let cut = -1
+  const i1 = s.indexOf('；')
+  const i2 = s.indexOf('; ')
+  if (i1 >= 0 && i2 >= 0) cut = Math.min(i1, i2)
+  else if (i1 >= 0) cut = i1
+  else if (i2 >= 0) cut = i2
+  if (cut > 0 && cut < s.length - 1) {
+    const sepLen = s.charAt(cut) === '；' ? 1 : 2
+    return { primary: s.substring(0, cut), rest: s.substring(cut + sepLen), pos }
+  }
+  return { primary: s, rest: '', pos }
+}
+
+/** Fisher-Yates 洗牌 */
+function shuffle(arr) {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+Page({
+  data: {
+    quickWords: [],
+    quickIdx: 0,
+    quickTitle: '',
+    showEmpty: false,
+    emptyTitle: '',
+    emptyMsg: '',
+    hideMeaning: false,  // ★ 释义显示开关（仅本次会话有效，退出不持久化）
+  },
+
+  onLoad(options) {
+    this._bankId = options.bankId || ''
+    this._part = options.part ? parseInt(options.part) : 0
+    this._markedMode = options.markedMode === '1'
+    this._limit = options.limit ? parseInt(options.limit) : 0
+    this._load()
+  },
+
+  _load() {
+    const bankId = this._bankId
+    const part = this._part
+    const unknownWords = dataManager.getUnknownWords(bankId) || []
+    const progress = dataManager.getProgress(bankId)
+
+    // 当前份的已学单词
+    let list = unknownWords
+      .filter(w => w.part === part)
+      .filter(w => progress[w.id])
+
+    if (this._markedMode) {
+      list = list.filter(w => progress[w.id] && progress[w.id].marked)
+    }
+
+    if (list.length === 0) {
+      this.setData({
+        showEmpty: true,
+        emptyTitle: this._markedMode ? '暂无标记词' : '暂无已学单词',
+        emptyMsg: this._markedMode ? '在学习时点击"没印象"标记单词后再来速刷' : '请先学习这一份的单词再来速刷'
+      })
+      return
+    }
+
+    // 数量限制：随机抽取
+    if (this._limit > 0 && list.length > this._limit) {
+      list = shuffle(list).slice(0, this._limit)
+    } else if (this._limit > 0 && list.length < this._limit) {
+      wx.showToast({ title: '已学单词不足，已选择全部 ' + list.length + ' 个', icon: 'none' })
+      list = shuffle(list)
+    } else {
+      list = shuffle(list)
+    }
+
+    const quickWords = list.map((w, i) => {
+      const p = parseMeaning(w.meaning || '')
+      return {
+        idx: i + 1,
+        id: w.id,
+        word: w.word || '',
+        phonetic: w.phonetic || '',
+        primary: p.primary,
+        rest: p.rest,
+        pos: p.pos,
+      }
+    })
+
+    this.setData({
+      quickWords,
+      quickIdx: 0,
+      quickTitle: (this._markedMode ? '标记词' : '整份词') + ' · 速刷 ' + quickWords.length + ' 词',
+      showEmpty: false,
+    })
+    this._play()
+  },
+
+  onQuickNext() {
+    const next = this.data.quickIdx + 1
+    if (next >= this.data.quickWords.length) {
+      wx.showToast({ title: '已完成速刷', icon: 'none' })
+      return
+    }
+    this.setData({ quickIdx: next })
+    this._play()
+  },
+
+  onQuickPrev() {
+    if (this.data.quickIdx <= 0) return
+    this.setData({ quickIdx: this.data.quickIdx - 1 })
+    this._play()
+  },
+
+  _play() {
+    const w = this.data.quickWords[this.data.quickIdx]
+    if (w && w.word) {
+      const word = w.word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
+      if (word) setTimeout(() => tts.playWord(word), 100)
+    }
+  },
+
+  onPlaySound() {
+    const w = this.data.quickWords[this.data.quickIdx]
+    if (w && w.word) {
+      const word = w.word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
+      if (word) tts.playWord(word)
+    }
+  },
+
+  onBack() {
+    wx.navigateBack()
+  },
+
+  onToggleMeaning() {
+    this.setData({ hideMeaning: !this.data.hideMeaning })
+  },
+})
