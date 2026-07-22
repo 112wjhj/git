@@ -1,28 +1,43 @@
 const dataManager = require('./services/dataManager')
 const changelog = require('./utils/changelog')
+const perfMonitor = require('./utils/perfMonitor')
 
 App({
   globalData: {
     /** ★ 自定义 TabBar 总高度（px），由 custom-tab-bar 组件计算并写入
      *   包含栏自身高度 + 底部安全区，平板/手机自动适配。
      *   tabBar 页面的 padding-bottom 应以此为基准。 */
-    tabBarHeight: 50
+    tabBarHeight: 50,
+    // ★ 性能配置（低端机型自动降级）
+    perfConfig: null,
+    deviceLevel: 'high'
   },
 
   onLaunch() {
+    // ★ 启动性能优化：onLaunch 只做绝对必要的操作，其余延迟到首屏渲染后
+    // 必须同步：云开发初始化 + 分享菜单
     wx.cloud.init({
       env: 'cloud1-d8gj73kil262dd09a',
       traceUser: true
     })
-    // 启用分享功能
     wx.showShareMenu({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] })
-    this.seedDemoIfNeededAsync()
-    this.showChangelogIfNeeded()
 
-    // ★ 启动时 Storage 自动清理：删除从未学过的词库数据
-    this._autoCleanStorage()
-    // ★ 数据完整性检查：检测学习数据是否异常丢失
-    this._checkDataIntegrity()
+    // ★ 延迟执行：设备检测 + 数据清理 + 完整性检查（不阻塞首屏）
+    var self = this
+    setTimeout(function () {
+      // 设备检测 + 降级配置
+      perfMonitor.init()
+      self.globalData.perfConfig = perfMonitor.getDowngradeConfig()
+      self.globalData.deviceLevel = perfMonitor.getDeviceLevel()
+
+      // 非关键启动任务（再延迟1秒，等首屏完全渲染后）
+      setTimeout(function () {
+        self.seedDemoIfNeededAsync()
+        self.showChangelogIfNeeded()
+        self._autoCleanStorage()
+        self._checkDataIntegrity()
+      }, 1000)
+    }, 0)
   },
 
   /** ★ 切后台回来时检查 TTS AudioContext 是否需要重建 */
@@ -30,6 +45,7 @@ App({
     try {
       require('./services/ttsService').checkAndRebuild()
     } catch (e) {}
+    // ★ 去重逻辑只在 _checkDataIntegrity 中执行一次，onShow 不重复
   },
 
   /**
@@ -175,6 +191,19 @@ App({
             }
           }
         })
+      }
+    } catch (e) {}
+
+    // ★ 清理所有词库的重复单词（修复双倍单词 bug）
+    try {
+      var allPlans = dataManager.getAllStudyPlans() || []
+      var totalFixed = 0
+      for (var pi = 0; pi < allPlans.length; pi++) {
+        var result = dataManager.dedupeUnknownWords(allPlans[pi].bankId)
+        totalFixed += result.fixed
+      }
+      if (totalFixed > 0) {
+        console.log('[app] ✅ 清理重复单词完成，共移除', totalFixed, '条')
       }
     } catch (e) {}
   },

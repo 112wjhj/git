@@ -57,6 +57,7 @@
 
       <!-- 单词主体区 -->
       <view class="word-main">
+        <text class="word-frq frq-{{currentWord.frq}}" wx:if="{{currentWord.frq}}">{{currentWord.frq === 1 ? '高' : currentWord.frq === 2 ? '中' : '低'}}</text>
         <text class="word-text" bindtap="onPlaySound">{{currentWord.word}}</text>
         <text class="word-sound-icon" bindtap="onPlaySound">🔊</text>
       </view>

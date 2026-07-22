@@ -12,8 +12,10 @@
 
   <!-- 筛选标签 -->
   <view class="filter-bar" wx:if="{{!isMastered && !quickMode}}">
-    <text class="ft {{wlFilter === 'all' ? 'on' : ''}}" data-filter="all" bindtap="onFilter">全部</text>
-    <text class="ft {{wlFilter === 'marked' ? 'on' : ''}}" data-filter="marked" bindtap="onFilter">🏷️ 标记 {{markedCount > 0 ? markedCount : ''}}</text>
+    <view class="ft-seg">
+      <text class="ft {{wlFilter === 'all' ? 'on' : ''}}" data-filter="all" bindtap="onFilter">全部</text>
+      <text class="ft {{wlFilter === 'marked' ? 'on' : ''}}" data-filter="marked" bindtap="onFilter">标记 {{markedCount > 0 ? markedCount : ''}}</text>
+    </view>
     <text class="ft ft-quick" catchtap="onQuickPickPart">⚡ 速刷</text>
     <text class="ft ft-test" catchtap="onSelfTestPickPart">📝 自测</text>
   </view>
@@ -35,16 +37,19 @@
 
   <!-- 空态 -->
   <view class="empty" wx:if="{{!quickMode && words.length === 0}}">
-    <text>该份暂无单词</text>
+    <text wx:if="{{wlFilter === 'marked' && markedCount === 0}}">当前份数暂无标记词</text>
+    <text wx:else>该份暂无单词</text>
   </view>
 
   <!-- 双列词表 -->
   <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && words.length > 0}}">
     <view class="w-row" wx:for="{{words}}" wx:for-item="w" wx:for-index="i" wx:key="idx">
+      <!-- ★ 标记模式下，标记词和未标记词之间显示分隔线 -->
+      <view class="w-separator" wx:if="{{wlFilter === 'marked' && markedCount > 0 && i === markedCount}}"></view>
         <text class="w-idx">{{w.idx}}</text>
       <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
         <view class="w-word-wrap" bindtap="onWordTap" data-word="{{w.word}}">
-      <text class="w-mark" wx:if="{{w.marked}}">🏷️</text>
+      <text class="w-mark" wx:if="{{w.marked}}">📌</text>
       <text class="w-frq frq-{{w.frq}}" wx:if="{{w.frq}}">●</text>
       <view class="w-word-info">
             <text class="w-word">{{w.word}}</text>

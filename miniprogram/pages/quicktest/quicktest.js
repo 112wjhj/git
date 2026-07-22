@@ -76,6 +76,7 @@ Page({
   onLoad(options) {
     this._part = options && options.part ? parseInt(options.part) : 0
     this._bankId = (options && options.bankId) || ''
+    this._markedMode = options && options.markedMode === '1'
     this.loadQuiz()
   },
 
@@ -91,7 +92,21 @@ Page({
     let emptyMsg = ''
     let emptyTitle = ''
 
-    if (this._part) {
+    if (this._markedMode) {
+      // ★ 标记词自测模式：如果有 part 参数，只取该份的标记词；否则取所有份
+      const bankId = this._bankId || dataManager.getCurrentBankId()
+      const unknownWords = dataManager.getUnknownWords(bankId) || []
+      const progress = dataManager.getProgress(bankId)
+      var filterPart = this._part
+      quizWords = unknownWords.filter(function (w) {
+        if (!progress[w.id] || !progress[w.id].marked) return false
+        if (filterPart && w.part !== filterPart) return false
+        return true
+      })
+      poolWords = unknownWords
+      emptyTitle = '暂无标记词'
+      emptyMsg = '在学习时点击"没印象"标记单词后再来测吧'
+    } else if (this._part) {
       // ★ 自测模式：指定份的全部单词（仅临时检验，不写入学习数据）
       const bankId = this._bankId || dataManager.getCurrentBankId()
       // 优先从 unknown_words 读（筛选时存，study/wordlist 都用这个，保证存在）
@@ -139,8 +154,8 @@ Page({
       return
     }
 
-    // 抽题：自测模式最多 15 题，原模式最多 10 题
-    const maxCount = Math.min(quizWords.length, this._part ? 15 : 10)
+    // ★ 抽题：整份自测全部测，不限数量
+    const maxCount = quizWords.length
     const pickedWords = shuffle(quizWords).slice(0, maxCount)
 
     // 为每题生成选项

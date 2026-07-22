@@ -164,17 +164,28 @@ Page({
 
     // 从主包音节表补充 syllables 字段
     this._enrichWords(words)
-    // 补充标记状态
-    const prog = dataManager.getProgress()
+    // 补充标记状态（复用上面已获取的 progress）
     for (const w of words) {
-      w.marked = !!(prog[w.id] && prog[w.id].marked)
+      w.marked = !!(progress[w.id] && progress[w.id].marked)
     }
+    // ★ 同步补充 frq 字段（跟 study/wordlist 一致）
+    try {
+      var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
+      if (bankRaw) {
+        var bankObj = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
+        if (bankObj && bankObj.words) {
+          var frqMap = {}
+          bankObj.words.forEach(function (bw) { if (bw.frq) frqMap[bw.id] = bw.frq })
+          words.forEach(function (w) { if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id] })
+        }
+      }
+    } catch (e) {}
 
     // 修复坏数据：nextReviewAt=0 但 stage 有等待间隔（>=3），用 firstStudyAt 或当前时间重算
     let repaired = 0
     const intervals = dataManager.PASS_INTERVALS || {}
     for (const w of words) {
-      const wp = prog[w.id]
+      const wp = progress[w.id]
       if (wp && wp.nextReviewAt === 0 && expectedStage >= 3 && intervals[expectedStage]) {
         const base = wp.firstStudyAt || now
         wp.nextReviewAt = base + intervals[expectedStage]
@@ -182,7 +193,7 @@ Page({
         repaired++
       }
     }
-    if (repaired) dataManager.saveProgress(prog)
+    if (repaired) dataManager.saveProgress(progress)
 
     // 检查整份是否已到复习时间（提前复习时跳过此检测）
     if (!skipTimeCheck && this._nextReviewAt > 0 && this._nextReviewAt - now > 2000) {
@@ -436,9 +447,11 @@ Page({
     }
     dataManager.saveProgress(progress)
     this.setData({ 'currentWord.marked': wp.marked })
-    // 同步内存数组
-    const i = this.data.wordIndex
-    if (this.data.words[i]) this.data.words[i].marked = wp.marked
+    // 同步内存数组（通过 setData 更新视图）
+    var markIdx = this.data.wordIndex
+    if (this.data.words[markIdx]) {
+      this.setData({ ['words[' + markIdx + '].marked']: wp.marked })
+    }
   },
 
   onRemember() {
@@ -461,25 +474,24 @@ Page({
         if (!wp.firstStudyAt) wp.firstStudyAt = now
         wp.lastReviewedAt = now  // 极速自测：记录当日复习时间
         dataManager.saveProgress(progress)
+      }
+    }
 
-      // ★ 每日目标打卡检查
-      var ci = dataManager.tryDailyCheckin()
-      if (ci.newlyCheckedIn) {
-        var streak = ci.streakDays || 1
-        // ★ 删除大段激励文案，只保留打卡天数
-        wx.showModal({
-          title: '🎉 今日打卡完成',
-          content: '连续打卡 ' + streak + ' 天',
-          confirmText: '去分享',
-          cancelText: '知道了',
-          success: function (res) {
-            if (res.confirm) {
-              wx.navigateTo({ url: '/pages/poster/poster?mode=daily&wordsCount=' + ci.count })
-            }
+    // ★ 每日目标打卡检查（无论 stage 是否匹配都检查）
+    var ci = dataManager.tryDailyCheckin()
+    if (ci.newlyCheckedIn) {
+      var streak = ci.streakDays || 1
+      wx.showModal({
+        title: '🎉 今日打卡完成',
+        content: '连续打卡 ' + streak + ' 天',
+        confirmText: '去分享',
+        cancelText: '知道了',
+        success: function (res) {
+          if (res.confirm) {
+            wx.navigateTo({ url: '/pages/poster/poster?mode=daily&wordsCount=' + ci.count })
           }
-        })
-      }
-      }
+        }
+      })
     }
 
     this.nextWord()

@@ -57,8 +57,8 @@
     {
       "id": "ky",
       "name": "考研核心词",
-      "count": 4533,
-      "sizeKB": 570
+      "count": 6716,
+      "sizeKB": 591
     },
     {
       "id": "toefl",
@@ -110,10 +110,16 @@
     {
       "id": "taoran",
       "name": "陶然高考核心词",
-      "count": 2050,
-      "sizeKB": 251
+      "count": 2049,
+      "sizeKB": 177
+    },
+    {
+      "id": "pte",
+      "name": "PTE核心词汇",
+      "count": 3156,
+      "sizeKB": 391
     }
   ],
-  "updated": "2026-07-16T08:00:00.000Z",
-  "version": 8
+  "updated": "2026-07-16T09:00:00.000Z",
+  "version": 10
 }

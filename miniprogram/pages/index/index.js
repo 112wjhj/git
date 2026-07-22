@@ -163,11 +163,17 @@ Page({
   },
   onShow() {
     this.syncTabBar()
-    this.loadData()
-    this.startReminder()
-    this.setData({ tabBarPad: getTabBarPad() })
-    this._checkComeback()
-    this._checkReminderStatus()
+    // ★ 非关键操作延迟执行，让 Tab 切换先完成；防重复：清除上一次未执行的定时器
+    if (this._onShowTimer) { clearTimeout(this._onShowTimer); this._onShowTimer = null }
+    var self = this
+    this._onShowTimer = setTimeout(function () {
+      self._onShowTimer = null
+      self.loadData()
+      self.startReminder()
+      self.setData({ tabBarPad: getTabBarPad() })
+      self._checkComeback()
+      self._checkReminderStatus()
+    }, 0)
   },
 
   /** ★ 检查订阅状态，决定是否显示提醒引导 */
@@ -480,18 +486,35 @@ Page({
     }
   },
 
-  /** ★ 速刷当前份：跳转词表并自动进入速刷模式 */
+  /** ★ 速刷当前份：直接跳转词表并自动进入速刷 */
   onQuickBrush(e) {
     const part = e.currentTarget.dataset.part
     const bankId = e.currentTarget.dataset.bankid || this.data._currentBankId
     wx.navigateTo({ url: '/pages/wordlist/wordlist?bankId=' + bankId + '&part=' + part + '&quick=1' })
   },
 
-  /** ★ 自测当前份：跳转极速自测 */
+  /** ★ 自测当前份：弹出选项菜单 */
   onSelfTest(e) {
     const part = e.currentTarget.dataset.part
     const bankId = e.currentTarget.dataset.bankid || this.data._currentBankId
-    wx.navigateTo({ url: '/pages/quicktest/quicktest?part=' + part + '&bankId=' + bankId })
+    wx.showActionSheet({
+      itemList: ['自测整份词', '自测标记词'],
+      success: function (res) {
+        if (res.tapIndex === 0) {
+          wx.navigateTo({ url: '/pages/quicktest/quicktest?part=' + part + '&bankId=' + bankId })
+        } else if (res.tapIndex === 1) {
+          var dataManager = require('../../services/dataManager')
+          var progress = dataManager.getProgress(bankId)
+          var unknownWords = dataManager.getUnknownWords(bankId) || []
+          var hasMarked = false
+          for (var i = 0; i < unknownWords.length; i++) {
+            if (unknownWords[i].part === parseInt(part) && progress[unknownWords[i].id] && progress[unknownWords[i].id].marked) { hasMarked = true; break }
+          }
+          if (!hasMarked) { wx.showToast({ title: '当前份数暂无标记词', icon: 'none' }); return }
+          wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + bankId + '&part=' + part + '&markedMode=1' })
+        }
+      }
+    })
   },
 
   /** 进入下一份 */
@@ -705,8 +728,7 @@ Page({
   onShowManual() { this.setData({ showManual: true }) },
   onHideManual() { this.setData({ showManual: false }) },
 
-  /** 空函数 — 用于 catchtap 阻断冒泡 */
-  noop() {},
+
 
   /** ★ 显示使用教程弹窗 */
   onShowTutorial() { this.setData({ showTutorial: true, expandedStep: 0 }) },

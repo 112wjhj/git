@@ -280,8 +280,12 @@ onExportBank() {
   /** ★ 导出全部单词 */
   _exportAllWords(bankId, bankName) {
     var self = this
+    // ★ 先试 qb_bank_ 缓存，读不到从 unknown_words 取（一定有）
     var words = this._getAllBankWords(bankId)
-    if (!words || words.length === 0) { wx.showToast({ title: '词库未加载，请先在词表页打开', icon: 'none' }); return }
+    if (!words || words.length === 0) {
+      words = dataManager.getUnknownWords(bankId) || []
+    }
+    if (!words || words.length === 0) { wx.showToast({ title: '暂无数据可导出', icon: 'none' }); return }
     var list = []
     for (var i = 0; i < words.length; i++) {
       list.push({ word: words[i].word || '', meaning: words[i].meaning || '' })
@@ -321,7 +325,6 @@ onExportBank() {
     var self = this
     var progress = dataManager.getProgress(bankId)
     if (!progress) { wx.showToast({ title: '暂无标记词可导出', icon: 'none' }); return }
-    // ★ 优先从 unknown_words 建词信息映射（筛选时存，一定存在），qb_bank_ 兜底
     var unknownWords = dataManager.getUnknownWords(bankId) || []
     var wordMap = {}
     for (var i = 0; i < unknownWords.length; i++) wordMap[unknownWords[i].id] = unknownWords[i]
@@ -329,29 +332,20 @@ onExportBank() {
       var allBankWords = self._getAllBankWords(bankId) || []
       for (var j = 0; j < allBankWords.length; j++) wordMap[allBankWords[j].id] = allBankWords[j]
     }
-    // ★ 只导出用户主动点"没印象"标记的词（marked=true）
     var markedList = []
     for (var id in progress) {
       var wp = progress[id]
       if (wp && wp.marked) {
         var detail = wordMap[id]
-        // ★ 即使 wordMap 没有详情也不丢弃标记词，用 id 兜底（避免因词库缓存缺失丢词）
         markedList.push({
           word: (detail && detail.word) || ('词ID:' + id),
-          phonetic: (detail && detail.phonetic) || '',
-          meaning: (detail && detail.meaning) || '',
-          markedAt: wp.markedAt || 0
+          meaning: (detail && detail.meaning) || ''
         })
       }
     }
     if (markedList.length === 0) { wx.showToast({ title: '暂无标记词可导出', icon: 'none' }); return }
-    // 按标记时间倒序（最近标记在前）
-    markedList.sort(function (a, b) { return (b.markedAt || 0) - (a.markedAt || 0) })
-    if (markedList.length < 10) { self._writeAndShareTxt(self._buildTxtContent(markedList, 'merge'), bankId, bankName, '标记词'); return }
-    wx.showActionSheet({
-      itemList: ['合并为一份', '分成 10 份'],
-      success: function (res) { var mode = res.tapIndex === 0 ? 'merge' : 'split'; self._writeAndShareTxt(self._buildTxtContent(markedList, mode), bankId, bankName, '标记词') }
-    })
+    // ★ 统一用简单格式 + 分享文件，跟其他两个选项一致
+    self._writeAndShareTxt(self._buildSimpleTxtContent(markedList), bankId, bankName, '标记词')
   },
 
   _getAllBankWords(bankId) {
@@ -412,9 +406,12 @@ onExportBank() {
       wx.hideLoading()
       wx.shareFileMessage({
         filePath: filePath,
-        success: function () {},
-        fail: function () {
-          try { wx.setClipboardData({ data: content }); wx.showModal({ title: '导出提示', content: '内容已复制到剪贴板，请粘贴到备忘录中打印', showCancel: false }) } catch (e) { wx.showToast({ title: '导出失败', icon: 'none' }) }
+        success: function () {
+          wx.showToast({ title: '导出成功', icon: 'success' })
+        },
+        fail: function (err) {
+          var msg = (err && err.errMsg) ? err.errMsg : '分享失败'
+          wx.showToast({ title: msg, icon: 'none' })
         }
       })
     } catch (e) { wx.hideLoading(); wx.showToast({ title: '导出失败：' + e.message, icon: 'none' }) }
@@ -552,24 +549,25 @@ onExportBank() {
       if (dateStr.startsWith(currentMonthStr)) monthStudyDays++
     }
 
-    this.setData({
-      totalWords, streakDays, checkedInToday, totalStudyDays: dates.length,
-      monthStudyDays, completedBanks, currentBank, dueReviewCount, bankList,
-      dailyGoal: dataManager.getDailyGoal(),
-      todayLearnCount: dataManager.getTodayLearnCount(),
-      comebackText: (!checkedInToday && streakDays === 0 && totalWords > 0) ? getMotivationalText('COMEBACK') : ''
-    })
-
     // 获取补签状态
     const makeupInfo = dataManager.getMakeupInfo()
-    this.setData({ makeupInfo })
 
     // 生成当月日历数据
     const calBase = new Date()
     const calYear = this.data.calendarYear || calBase.getFullYear()
     const calMonth = this.data.calendarMonth || (calBase.getMonth() + 1)
     const calendarData = this.buildCalendarData(calYear, calMonth)
-    this.setData({ calendarData, calendarYear: calYear, calendarMonth: calMonth })
+
+    // ★ 合并为一次 setData
+    this.setData({
+      totalWords, streakDays, checkedInToday, totalStudyDays: dates.length,
+      monthStudyDays, completedBanks, currentBank, dueReviewCount, bankList,
+      dailyGoal: dataManager.getDailyGoal(),
+      todayLearnCount: dataManager.getTodayLearnCount(),
+      comebackText: (!checkedInToday && streakDays === 0 && totalWords > 0) ? getMotivationalText('COMEBACK') : '',
+      makeupInfo,
+      calendarData, calendarYear: calYear, calendarMonth: calMonth
+    })
   },
 
   /* ======== 打卡日历 ======== */

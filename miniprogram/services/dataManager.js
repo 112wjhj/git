@@ -481,7 +481,22 @@ function splitIntoParts(words, n = 10, bankId, freqMode) {
   if (freqMode === true) freqMode = 'concentrate'
   else if (freqMode === false || freqMode === undefined) freqMode = 'even'
 
-  var arr = [...words]
+  // ★ 按 id 去重（防止输入数据包含重复单词导致同一份出现双倍）
+  var seenIds = {}
+  var deduped = []
+  for (var di = 0; di < words.length; di++) {
+    var w = words[di]
+    var dedupeKey = w.id || w.word
+    if (!seenIds[dedupeKey]) {
+      seenIds[dedupeKey] = true
+      deduped.push(w)
+    }
+  }
+  if (deduped.length < words.length) {
+    console.warn('[splitIntoParts] ⚠️ 输入数据有重复！去重:', words.length, '→', deduped.length)
+  }
+
+  var arr = [...deduped]
   console.log('[splitIntoParts] words:', arr.length, 'n:', n, 'bankId:', bankId, 'freqMode:', freqMode)
 
   // ★ 精心编排的词库保持原序，不排序不乱序
@@ -618,7 +633,7 @@ function reshuffleFromPart(bankId, fromPart = 2, partCount = 10) {
   }
 
   // 重新分配到 fromPart ~ partCount
-  const remainingParts = partCount - fromPart + 1
+  const remainingParts = Math.max(1, partCount - fromPart + 1)
   const reassigned = toShuffle.map((w, i) => {
     w.part = fromPart + (i % remainingParts)
     return w
@@ -808,7 +823,7 @@ function repairPartition(bankId) {
   }
 
   // 6) 均分到 currentPart+1 ~ partCount
-  const remainingParts = partCount - currentPart
+  const remainingParts = Math.max(1, partCount - currentPart)
   pool.forEach((w, i) => {
     w.part = currentPart + 1 + (i % remainingParts)
     if (progress[w.id]) progress[w.id].part = w.part
@@ -862,7 +877,7 @@ function dismissExtraReviews(bankId) {
   }
 
   // 均分到 currentPart+1 ~ partCount
-  const remainingParts = partCount - currentPart
+  const remainingParts = Math.max(1, partCount - currentPart)
   removed.forEach((w, i) => {
     w.part = currentPart + 1 + (i % remainingParts)
     if (progress[w.id]) progress[w.id].part = w.part
@@ -1024,6 +1039,36 @@ function resetCurrentPart(bankId) {
  * @param {string} bankId
  * @returns {{ fixed: number, details: string }}
  */
+/**
+ * ★ 清理 unknown_words 中的重复单词（按 id 去重）
+ * 修复已有用户数据中第四份出现双倍单词的问题
+ */
+function dedupeUnknownWords(bankId) {
+  var id = bankId || _currentBankId
+  if (!id) return { fixed: 0 }
+  var words = getUnknownWords(id)
+  if (!words || words.length === 0) return { fixed: 0 }
+
+  var seen = {}
+  var deduped = []
+  var removed = 0
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i]
+    var key = w.id || w.word
+    if (!seen[key]) {
+      seen[key] = true
+      deduped.push(w)
+    } else {
+      removed++
+    }
+  }
+  if (removed > 0) {
+    saveUnknownWords(deduped, id)
+    console.log('[dataManager] 去重 unknown_words:', words.length, '→', deduped.length, '(移除', removed, '条重复)')
+  }
+  return { fixed: removed, before: words.length, after: deduped.length }
+}
+
 function fixStaleTimestamps(bankId) {
   const id = bankId || _currentBankId
   if (!id) return { fixed: 0, details: '无活跃词库' }
@@ -1703,6 +1748,7 @@ module.exports = {
   reshuffleFromPart, resetCurrentPart,
   countUnlearnedWords, adjustPartCount,
   fixStaleTimestamps,
+  dedupeUnknownWords,
   exportAllProgress, exportUnknownWords,
   importProgress, importCustomBank, renameCustomBank,
   debugStorageState,

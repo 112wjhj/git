@@ -5,7 +5,7 @@ const BANK_META = [
   { id: 'gaokao',  name: '高考核心词', count: 3668, pkg: 'subpkg_bank2' },
   { id: 'cet4',    name: '四级核心词', count: 3739, pkg: 'subpkg_bank2' },
   { id: 'cet6',    name: '六级核心词', count: 2078, pkg: 'subpkg_bank1' },
-  { id: 'ky',      name: '考研核心词', count: 4533, pkg: 'subpkg_bank3' },
+  { id: 'ky',      name: '考研核心词', count: 6716, pkg: 'subpkg_bank3' },
   { id: 'zhuanba', name: '专八核心词', count: 12197, pkg: 'subpkg_bank1' },
   { id: 'zhuansi', name: '专四核心词', count: 4025, pkg: 'subpkg_bank3' },
   { id: 'ielts',   name: '雅思核心词', count: 3427, pkg: 'subpkg_bank3' },
@@ -20,7 +20,8 @@ const BANK_META = [
   { id: 'xiaoxue',       name: '小学核心词',   count: 2577, pkg: 'subpkg_bank4' },
   { id: 'xuewei',       name: '学位英语核心词', count: 3831, pkg: 'subpkg_bank1' },
   { id: 'pets3',       name: '公共英语三级',   count: 3590,  pkg: 'subpkg_bank4' },
-  { id: 'taoran',      name: '陶然高考核心词', count: 2050,  pkg: 'subpkg_bank4' },
+  { id: 'taoran',      name: '陶然高考核心词', count: 2049,  pkg: 'subpkg_bank4' },
+  { id: 'pte',         name: 'PTE核心词汇',    count: 3156,  pkg: 'subpkg_bank4' },
 ]
 
 const PKG_MAP = {}
@@ -34,6 +35,7 @@ var BANK_VERSIONS = {
   'xiaoxue': 2,
   'b1': 2,
   'pets3': 2,
+  'ky': 2,
 }
 var BANK_NEW_WORDS = {
   'zhongkao': 400,
@@ -41,6 +43,7 @@ var BANK_NEW_WORDS = {
   'xiaoxue': 158,
   'b1': 159,
   'pets3': 31,
+  'ky': 2183,
 }
 
 /** 获取词库当前版本号 */
@@ -59,7 +62,7 @@ const FILE_MAP_KEY = 'qb_cloud_file_map'
 const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
 const ENV_ID = 'cloud1-d8gj73kil262dd09a'
 
-const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran']
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte']
 const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
 // 公共例句文件 key（单独存储，多词库共享）
 const COMMON_EXAMPLES_KEY = '_common_examples'
@@ -322,7 +325,7 @@ async function downloadBank(id) {
 }
 
 // 词库数据版本号 — 升级后自动刷新所有缓存
-const BANK_DATA_VERSION = 8
+const BANK_DATA_VERSION = 10
 const BANK_VERSION_KEY = 'qb_bank_version'
 
 function _getCachedVersion() {

@@ -57,11 +57,29 @@
 /* ===== 筛选栏 ===== */
 .filter-bar {
   display: flex;
+  align-items: center;
   gap: 12rpx;
   padding: 12rpx 28rpx;
   background: #fff;
   flex-shrink: 0;
   border-top: 1rpx solid #F3F4F6;
+}
+
+/* ★ 分段控制器（全部/标记） */
+.ft-seg {
+  display: flex;
+  background: #F3F4F6;
+  border-radius: 18rpx;
+  overflow: hidden;
+}
+.ft-seg .ft {
+  background: transparent;
+  border-radius: 0;
+  padding: 8rpx 24rpx;
+}
+.ft-seg .ft.on {
+  background: #6366F1;
+  color: #fff;
 }
 
 .ft {
@@ -77,6 +95,14 @@
 .ft.on {
   color: #fff;
   background: #F59E0B;
+}
+
+/* ★ 标记/未标记分隔线 */
+.w-separator {
+  width: 100%;
+  height: 1rpx;
+  background: #E5E7EB;
+  margin: 4rpx 0;
 }
 
 /* ===== 份号标签（折行） ===== */

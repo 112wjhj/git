@@ -4,9 +4,21 @@
  * version 递增，lastSeenVersion 存于 wx storage key: qb_changelog_seen
  */
 
-const CURRENT_VERSION = '1.0.15'
+const CURRENT_VERSION = '1.0.16'
 
 const CHANGELOG = [
+  {
+    version: '1.0.16',
+    date: '2026-07-21',
+    title: '导出优化 + 速刷自测改进 + 性能提升',
+    items: [
+      '💾 优化了导出词库逻辑，支持导出全部单词、不认识词、标记词',
+      '⚡ 优化了速刷和自测的交互体验',
+      '📚 增加了一些新词库',
+      '🚀 优化了部分机型卡顿的问题',
+      '🐛 修复了一些已知问题'
+    ]
+  },
   {
     version: '1.0.15',
     date: '2026-07-19',

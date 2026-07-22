@@ -57,6 +57,7 @@ Page({
     this._mode = options.mode || 'unlearned'
     this._initPart = options.part ? parseInt(options.part) : 0
     this._autoQuick = options.quick === '1'
+    this._autoQuickMarked = options.quickMarked === '1'
     dataManager.setCurrentBankId(bankId)
 
     if (this._mode === 'mastered') {
@@ -73,6 +74,28 @@ Page({
     this._allWords = rawWords || []
     this._frqMap = {}
 
+    // ★ 同步从 qb_bank_ 缓存读取 frq，直接修改词对象（跟 study 页面完全一致）
+    try {
+      var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
+      if (bankRaw) {
+        var bankObj = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
+        if (bankObj && bankObj.words) {
+          var fm = {}
+          bankObj.words.forEach(function (w) { if (w.frq) fm[w.id] = w.frq })
+          this._frqMap = fm
+          // ★ 直接修改词对象的 frq 字段（不依赖 _frqMap 间接读取）
+          this._allWords.forEach(function (w) { if (!w.frq && fm[w.id]) w.frq = fm[w.id] })
+          console.log('[wordlist] frq 补充完成:', Object.keys(fm).length, '个词有 frq')
+        } else {
+          console.log('[wordlist] qb_bank_ 缓存无 words 字段')
+        }
+      } else {
+        console.log('[wordlist] qb_bank_ 缓存为空，等待异步下载')
+      }
+    } catch (e) {
+      console.warn('[wordlist] frq 同步读取异常:', e.message)
+    }
+
     this.setData({
       bankName: (plan && plan.bankName) || '',
       partCount: (plan && plan.partCount) || 10,
@@ -81,13 +104,15 @@ Page({
     })
     this._loadPart(this._initPart || 1)
     this._buildPartInfos()
-    // ★ 异步加载词库，补充 frq 字段（旧版 unknown_words 缓存没有 frq）
+    // ★ 异步兜底：如果同步没读到（缓存被清），从云端下载后补充
     var self = this
     require('../../services/wordBanks').getBank(bankId).then(function(bank) {
       if (bank && bank.words) {
-        var fm = {}
-        bank.words.forEach(function(w) { if (w.frq) fm[w.id] = w.frq })
-        self._frqMap = fm
+        var fm2 = {}
+        bank.words.forEach(function(w) { if (w.frq) fm2[w.id] = w.frq })
+        self._frqMap = fm2
+        // ★ 直接修改词对象
+        self._allWords.forEach(function (w) { if (!w.frq && fm2[w.id]) w.frq = fm2[w.id] })
         if (self.data.wlPart) self._loadPart(self.data.wlPart)
         self._buildPartInfos()
       }
@@ -97,6 +122,11 @@ Page({
       this._autoQuick = false
       var self2 = this
       setTimeout(function () { self2._startQuick('all') }, 120)
+    }
+    if (this._autoQuickMarked) {
+      this._autoQuickMarked = false
+      var self3 = this
+      setTimeout(function () { self3._startQuickMarked() }, 120)
     }
   },
 
@@ -167,20 +197,31 @@ Page({
     this._loadPart(part)
   },
 
-  /** ★ 右上角"速刷"：选份后进入该份速刷模式 */
+  /** ★ 右上角"速刷"：直接速刷当前份 */
   onQuickPickPart() {
-    var self = this
-    this._pickPart(function (part) {
-      self._loadPart(part)
-      self._startQuick('all')
-    })
+    this._startQuick('all')
   },
 
-  /** ★ 右上角"自测"：选份后跳转极速自测 */
+  /** ★ 右上角"自测"：弹出选项菜单 */
   onSelfTestPickPart() {
     var self = this
-    this._pickPart(function (part) {
-      wx.navigateTo({ url: '/pages/quicktest/quicktest?part=' + part + '&bankId=' + self._bankId })
+    var part = this.data.wlPart
+    wx.showActionSheet({
+      itemList: ['自测整份词', '自测标记词'],
+      success: function (res) {
+        if (res.tapIndex === 0) {
+          wx.navigateTo({ url: '/pages/quicktest/quicktest?part=' + part + '&bankId=' + self._bankId })
+        } else if (res.tapIndex === 1) {
+          var progress = dataManager.getProgress(self._bankId)
+          var partWords = (self._allWords || []).filter(function (w) { return w.part === part })
+          var hasMarked = false
+          for (var i = 0; i < partWords.length; i++) {
+            if (progress[partWords[i].id] && progress[partWords[i].id].marked) { hasMarked = true; break }
+          }
+          if (!hasMarked) { wx.showToast({ title: '当前份数暂无标记词', icon: 'none' }); return }
+          wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + self._bankId + '&part=' + part + '&markedMode=1' })
+        }
+      }
     })
   },
 
@@ -219,6 +260,7 @@ Page({
       })
       partInfos.push({ part: p, high: high, mid: mid, low: low })
     }
+    console.log('[wordlist] _buildPartInfos: partCount=' + partCount + ' partInfos=' + partInfos.length + ' allWords=' + (this._allWords || []).length + ' isMastered=' + this.data.isMastered + ' quickMode=' + this.data.quickMode)
     this.setData({ partInfos: partInfos })
   },
 
@@ -244,22 +286,25 @@ Page({
         letter: ((w.word || '')[0] || '').toUpperCase()
       }
     })
-    // 标记的词排前面
+    // ★ 筛选逻辑：「全部」保持原序，「标记」标记词在前+未标记在后
     const markedWords = words.filter(w => w.marked)
     const normalWords = words.filter(w => !w.marked)
     const filter = this.data.wlFilter
     if (filter === 'marked') {
-      words = markedWords
-    } else {
+      // 标记词在前，未标记在后，中间加分隔标记
       words = markedWords.concat(normalWords)
     }
+    // 'all' 模式保持原序，不重排
 
-    this.setData({ wlPart: part, words, markedCount: markedWords.length })
-    // 后台预加载当前份所有单词的 tempURL（解决点击喇叭声音延迟）
-    const wordTexts = words.map(w => w.word).filter(Boolean)
-    if (wordTexts.length > 0) {
+    this.setData({ wlPart: part, words: words, markedCount: markedWords.length })
+    // ★ 预加载限制：低端机型只预加载前10个（减少并发网络请求）
+    var perfConfig = getApp().globalData.perfConfig || { maxListItems: 999 }
+    var wordTexts = words.map(function(w) { return w.word }).filter(Boolean)
+    var preloadCount = Math.min(wordTexts.length, perfConfig.maxListItems < 999 ? 10 : 50)
+    var preloadTexts = wordTexts.slice(0, preloadCount)
+    if (preloadTexts.length > 0) {
       const tts = require('../../services/ttsService')
-      tts.prefetchTempUrls(wordTexts).catch(() => {})
+      tts.prefetchTempUrls(preloadTexts).catch(() => {})
     }
   },
 
@@ -377,6 +422,44 @@ Page({
     this._playQuickWord()
   },
 
+  /** ★ 速刷所有份的标记词（跨份） */
+  _startQuickMarked() {
+    var progress = dataManager.getProgress()
+    var list = []
+    var idx = 0
+    for (var i = 0; i < (this._allWords || []).length; i++) {
+      var w = this._allWords[i]
+      var wp = progress[w.id]
+      if (wp && wp.marked) {
+        var parsed = parseMeaning(w.meaning || '')
+        idx++
+        list.push({
+          idx: idx,
+          id: w.id,
+          word: w.word || '',
+          phonetic: w.phonetic || '',
+          meaning: w.meaning || '',
+          primary: parsed.primary,
+          rest: parsed.rest,
+          pos: parsed.pos,
+          marked: true
+        })
+      }
+    }
+    if (list.length === 0) {
+      wx.showToast({ title: '暂无标记词', icon: 'none' })
+      return
+    }
+    this.setData({
+      quickMode: true,
+      quickWords: list,
+      quickIdx: 0,
+      quickRevealed: true,
+      quickTitle: '标记词 · 速刷 ' + list.length + ' 词'
+    })
+    this._playQuickWord()
+  },
+
   onExitQuick() { this.setData({ quickMode: false }) },
 
   onQuickNext() {
@@ -410,7 +493,7 @@ Page({
   onShareAppMessage() {
     return {
       title: '七遍词 · 词表',
-      path: `/pages/wordlist/wordlist?bankId=${this.data.bankId || ''}`
+      path: '/pages/wordlist/wordlist?bankId=' + (this._bankId || '')
     }
   }
 })
