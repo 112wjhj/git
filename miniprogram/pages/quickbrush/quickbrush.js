@@ -39,7 +39,6 @@ Page({
     showEmpty: false,
     emptyTitle: '',
     emptyMsg: '',
-    hideMeaning: false,  // ★ 释义显示开关（仅本次会话有效，退出不持久化）
   },
 
   onLoad(options) {
@@ -140,9 +139,5 @@ Page({
 
   onBack() {
     wx.navigateBack()
-  },
-
-  onToggleMeaning() {
-    this.setData({ hideMeaning: !this.data.hideMeaning })
   },
 })

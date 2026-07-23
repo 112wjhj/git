@@ -4,10 +4,7 @@
     <view class="quick-top">
       <text class="quick-back" bindtap="onBack">← 退出</text>
       <text class="quick-title">{{quickTitle}}</text>
-      <view class="quick-top-right">
-        <text class="quick-toggle {{hideMeaning ? 'off' : ''}}" bindtap="onToggleMeaning">{{hideMeaning ? '👁 显示' : '🙈 隐藏'}}</text>
-        <text class="quick-progress">{{quickIdx + 1}} / {{quickWords.length}}</text>
-      </view>
+      <text class="quick-progress">{{quickIdx + 1}} / {{quickWords.length}}</text>
     </view>
 
     <view class="quick-track">
@@ -18,15 +15,9 @@
       <view class="quick-card" bindtap="onPlaySound">
         <text class="quick-word">{{quickWords[quickIdx].word}}</text>
         <text class="quick-phonetic" wx:if="{{quickWords[quickIdx].phonetic}}">{{quickWords[quickIdx].phonetic}}</text>
-        <!-- ★ 释义显示开关：隐藏时只看英文+音标，检验记忆 -->
-        <block wx:if="{{!hideMeaning}}">
-          <text class="quick-pos" wx:if="{{quickWords[quickIdx].pos}}">{{quickWords[quickIdx].pos}}</text>
-          <text class="quick-primary">{{quickWords[quickIdx].primary}}</text>
-          <text class="quick-rest" wx:if="{{quickWords[quickIdx].rest}}">；{{quickWords[quickIdx].rest}}</text>
-        </block>
-        <view class="quick-mean-hidden" wx:else>
-          <text class="quick-hint-text">🙈 释义已隐藏，听发音回想含义</text>
-        </view>
+        <text class="quick-pos" wx:if="{{quickWords[quickIdx].pos}}">{{quickWords[quickIdx].pos}}</text>
+        <text class="quick-primary">{{quickWords[quickIdx].primary}}</text>
+        <text class="quick-rest" wx:if="{{quickWords[quickIdx].rest}}">；{{quickWords[quickIdx].rest}}</text>
       </view>
     </view>
 

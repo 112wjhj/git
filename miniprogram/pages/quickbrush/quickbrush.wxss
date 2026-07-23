@@ -32,36 +32,6 @@
   color: #8B5CF6;
 }
 
-/* ★ 释义显示开关按钮 */
-.quick-top-right {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-}
-.quick-toggle {
-  font-size: 22rpx;
-  font-weight: 500;
-  color: #8B5CF6;
-  background: #F5F3FF;
-  border: 1rpx solid #DDD6FE;
-  padding: 6rpx 16rpx;
-  border-radius: 18rpx;
-}
-.quick-toggle.off {
-  color: #9CA3AF;
-  background: #F3F4F6;
-  border-color: #E5E7EB;
-}
-.quick-toggle:active { transform: scale(0.94); }
-
-/* 释义隐藏时的提示 */
-.quick-mean-hidden { padding: 40rpx 0; }
-.quick-hint-text {
-  font-size: 26rpx;
-  color: #C7D2FE;
-  line-height: 1.6;
-}
-
 /* ===== 进度条 ===== */
 .quick-track {
   height: 6rpx;
