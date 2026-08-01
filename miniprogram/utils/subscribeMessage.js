@@ -74,6 +74,13 @@ function getReminderTime() {
 /** ★ 设置提醒时间 */
 function setReminderTime(time) {
   wx.setStorageSync(KEY_REMINDER_TIME, time)
+  // ★ 同步到云数据库 review_subscribers，供定时触发器 sendReviewReminder 读取用户个性化时间
+  try {
+    wx.cloud.callFunction({
+      name: 'upsertReviewSubscriber',
+      data: { reminderTime: time }
+    }).catch(function (e) { console.warn('[subscribeMessage] 同步提醒时间到云端失败:', e) })
+  } catch (e) {}
 }
 
 /** ★ 记录学习完成时间（每次学习/打卡后调用） */

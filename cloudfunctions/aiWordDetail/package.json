@@ -1,0 +1,10 @@
+{
+  "name": "aiWordDetail",
+  "version": "1.0.0",
+  "description": "AI单词详解 - 单个单词深度讲解",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest",
+    "got": "11"
+  }
+}

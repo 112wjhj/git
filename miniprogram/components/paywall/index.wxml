@@ -1,0 +1,73 @@
+<!-- ===== 付费弹窗 v2（动态标题 + 双档价格）===== -->
+<view class="paywall-mask" wx:if="{{show}}" bindtap="onClose">
+  <view class="paywall-card" catchtap="noop">
+
+    <!-- 关闭按钮 -->
+    <view class="paywall-close-btn" catchtap="onClose">✕</view>
+
+    <!-- 场景化标题（★ 连点 5 次触发测试解锁）-->
+    <view class="paywall-title" bindtap="onTitleTap">{{meta.title}}</view>
+    <view class="paywall-subtitle">{{meta.subtitle}}</view>
+
+    <!-- 免费/付费对比 -->
+    <view class="compare-box">
+      <view class="compare-row free">
+        <text class="compare-tag free-tag">免费</text>
+        <text class="compare-text">{{meta.freeText}}</text>
+      </view>
+      <view class="compare-row paid">
+        <text class="compare-tag paid-tag">会员</text>
+        <text class="compare-text">{{meta.paidText}}</text>
+      </view>
+    </view>
+
+    <!-- 权益列表 -->
+    <view class="benefits-box">
+      <view class="benefit-item" wx:for="{{benefits}}" wx:key="*this">
+        <text class="benefit-check">✓</text>
+        <text class="benefit-text">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- ===== 价格列表 ===== -->
+    <view class="price-list">
+
+      <!-- 月卡（★ 推荐 · 高亮）-->
+      <view class="price-card recommend {{selectedId === 'monthly' ? 'selected' : ''}}"
+            catchtap="onSelect" data-id="monthly">
+        <view class="recommend-badge">推荐</view>
+        <view class="price-left">
+          <text class="price-name">月卡</text>
+          <text class="price-desc">解锁全部 AI 功能 · 30 天</text>
+        </view>
+        <text class="price-fee">{{monthlyFee}}</text>
+      </view>
+
+      <!-- 词库永久解锁（仅当有 bankId 时显示）-->
+      <view class="price-card {{selectedId === 'bank_lifetime' ? 'selected' : ''}}"
+            wx:if="{{showBankOption}}"
+            catchtap="onSelect" data-id="bank_lifetime">
+        <view class="price-left">
+          <text class="price-name">词库永久解锁</text>
+          <text class="price-desc">永久解锁该词库 AI 功能 · 终身</text>
+        </view>
+        <text class="price-fee">{{bankFee}}</text>
+      </view>
+    </view>
+
+    <!-- ===== 开通按钮 ===== -->
+    <view class="pay-btn {{paying ? 'disabled' : ''}}" catchtap="onPay">
+      <text wx:if="{{!paying}}">立即{{selectedId === 'bank_lifetime' ? '解锁' : '开通'}}</text>
+      <text wx:else>处理中...</text>
+    </view>
+
+    <!-- ===== 协议小字（catchtap 防止冒泡触发 onClose 关闭弹窗）===== -->
+    <view class="paywall-agreement" catchtap="noop">
+      <text class="pa-text">购买即代表同意</text>
+      <text class="pa-link" catchtap="onOpenAgreement">《会员服务协议》</text>
+      <text class="pa-text">和</text>
+      <text class="pa-link" catchtap="onOpenAgreement">《退款说明》</text>
+    </view>
+
+  </view>
+</view>

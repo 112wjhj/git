@@ -1,0 +1,68 @@
+<view class="page">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索单词" bindinput="onSearch" value="{{searchText}}" confirm-type="search" />
+      <text class="search-clear" wx:if="{{searchText}}" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 一级菜单：今日所学 + 各词库 -->
+  <scroll-view class="tab-bar" scroll-x show-scrollbar="{{false}}">
+    <view class="tab-item {{activeTab === item.key ? 'active' : ''}}" wx:for="{{tabList}}" wx:key="key" bindtap="onTabTap" data-key="{{item.key}}">
+      <text class="tab-label">{{item.label}}</text>
+      <text class="tab-count">{{item.count}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 二级菜单：份数标签（仅词库模式） -->
+  <scroll-view class="part-bar" scroll-x show-scrollbar="{{false}}" wx:if="{{partList.length > 0}}">
+    <view class="part-item {{activePart === item.part ? 'active' : ''}}" wx:for="{{partList}}" wx:key="part" bindtap="onPartTap" data-part="{{item.part}}">
+      <text>{{item.label}} ({{item.count}})</text>
+    </view>
+  </scroll-view>
+
+  <!-- 三级筛选：全部单词 / 标记词（仅词库模式） -->
+  <view class="sub-filter" wx:if="{{partList.length > 0}}">
+    <view class="sub-btn {{subFilter === 'all' ? 'active' : ''}}" bindtap="onSubFilterTap" data-filter="all">全部单词</view>
+    <view class="sub-btn {{subFilter === 'marked' ? 'active' : ''}}" bindtap="onSubFilterTap" data-filter="marked">标记词</view>
+  </view>
+
+  <!-- 批量操作 -->
+  <view class="batch-actions" wx:if="{{displayList.length > 0}}">
+    <text class="batch-btn" bindtap="onSelectAll">全选</text>
+    <text class="batch-divider">|</text>
+    <text class="batch-btn" bindtap="onClearAll">清空</text>
+  </view>
+
+  <!-- 单词列表 -->
+  <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}" bindscrolltolower="onLoadMore">
+    <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{displayList}}" wx:key="word" bindtap="onToggleWord" data-word="{{item.word}}">
+      <view class="word-info">
+        <view class="word-top">
+          <text class="word-text">{{item.word}}</text>
+          <text class="mark-icon" wx:if="{{item.marked}}">📌</text>
+          <text class="word-phonetic" wx:if="{{item.phonetic}}">{{item.phonetic}}</text>
+        </view>
+        <text class="word-meaning">{{item.meaning}}</text>
+      </view>
+      <view class="word-checkbox {{item.selected ? 'checked' : ''}}">
+        <text class="check-mark" wx:if="{{item.selected}}">✓</text>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{displayList.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">{{emptyHint}}</text>
+    </view>
+    <view class="load-more" wx:if="{{hasMore}}">
+      <text>上滑加载更多</text>
+    </view>
+  </scroll-view>
+
+  <!-- 底部固定栏 -->
+  <view class="bottom-bar" style="padding-bottom: {{safeAreaBottom}}px;">
+    <text class="bottom-count">已选 {{selectedCount}} 个单词</text>
+    <view class="bottom-confirm" bindtap="onConfirm">确定</view>
+  </view>
+</view>

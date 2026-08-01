@@ -19,7 +19,7 @@ Component({
     visible: true,
     list: [
       { pagePath: '/pages/index/index', text: '首页', icon: '🏠', dot: false },
-      { pagePath: '/pages/banks/banks', text: '词库广场', icon: '📚', dot: false },
+      { pagePath: '/pages/ai-reader/ai-reader', text: 'AI短文', icon: '✨', dot: false },
       { pagePath: '/pages/profile/profile', text: '成长足迹', icon: '🌱', dot: false }
     ]
   },
@@ -55,13 +55,21 @@ Component({
 
       // ★ 容错：去掉前导 /，统一格式（部分版本 route 可能带前导斜杠）
       const route = (pages[pages.length - 1].route || '').replace(/^\//, '')
-      const tabRoutes = ['pages/index/index', 'pages/banks/banks', 'pages/profile/profile']
+      const tabRoutes = ['pages/index/index', 'pages/ai-reader/ai-reader', 'pages/profile/profile']
       const isTab = tabRoutes.some(r => route === r)
 
       // ★ 只在状态变化时才 setData，避免不必要的重新渲染导致 TabBar 闪烁/消失
       if (this.data.visible !== isTab) {
         this.setData({ visible: isTab })
       }
+
+      // ★ 检查 AI 短文新消息红点
+      try {
+        var hasNew = wx.getStorageSync('qb_ai_article_new')
+        var list = this.data.list.slice()
+        list[1].dot = !!hasNew
+        this.setData({ list: list })
+      } catch (e) {}
     },
 
     /**

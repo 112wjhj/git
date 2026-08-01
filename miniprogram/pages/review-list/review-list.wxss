@@ -1,0 +1,345 @@
+/**
+ * 复习任务列表页 · 卡片式
+ * ====================================================
+ * 设计要点：
+ * 1. 卡片：白底 + 微阴影 + 圆角 12rpx + 间距 24rpx
+ * 2. 状态标签：未复习（暖红 #FF5252 + 呼吸光晕） / 已复习（低饱和绿 #66BB6A）
+ * 3. 未复习卡片：左侧 3rpx 红色细边，进度条红色渐变
+ * 4. 已复习卡片：进度条绿色渐变 100% 填充
+ * 5. 点击缩放反馈（hover-class 实现，无 transition 卡顿）
+ * 6. 平板端卡片最大宽度 600px 居中
+ */
+
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F8F9FB 0%, #F2F3F5 100%);
+  padding-top: 16rpx;
+}
+
+/* ===== 顶部总览栏 ===== */
+.overview-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 24rpx 32rpx 16rpx;
+}
+.ov-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.ov-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 1rpx;
+}
+.ov-sub {
+  font-size: 24rpx;
+  color: #888;
+}
+.ov-bank {
+  font-size: 22rpx;
+  color: #aaa;
+  padding: 6rpx 16rpx;
+  background: rgba(255,255,255,0.7);
+  border-radius: 16rpx;
+}
+
+/* ===== 卡片列表 ===== */
+.card-list {
+  padding: 8rpx 24rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* ===== 复习标记词紧凑按钮（高度约为正常卡片的 60%） ===== */
+.marked-entry {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  padding: 16rpx 24rpx;
+  border-left: 4rpx solid #F59E0B;
+  transition: transform 150ms ease;
+}
+.marked-entry:active {
+  transform: scale(0.97);
+}
+.me-icon {
+  font-size: 28rpx;
+}
+.me-text {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #374151;
+}
+.me-count {
+  font-size: 24rpx;
+  color: #F59E0B;
+  font-weight: 600;
+}
+.me-arrow {
+  font-size: 32rpx;
+  color: #9CA3AF;
+  font-weight: 700;
+}
+
+/* ===== 单张卡片 ===== */
+.r-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
+  padding: 28rpx 24rpx 24rpx;
+  overflow: hidden;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.r-card-hover {
+  transform: scale(0.97);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 左侧色条 */
+.r-card-stripe {
+  position: absolute;
+  left: 0;
+  top: 16rpx;
+  bottom: 16rpx;
+  width: 6rpx;
+  border-radius: 0 3rpx 3rpx 0;
+  background: linear-gradient(180deg, #FF5252, #E53935);
+  box-shadow: 0 0 8rpx rgba(255, 82, 82, 0.4);
+}
+
+/* 顶部行 */
+.r-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+.r-card-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+.r-card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 1rpx;
+}
+.r-card-stage {
+  font-size: 22rpx;
+  color: #999;
+  font-weight: 400;
+}
+
+/* 状态标签（胶囊形） */
+.r-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+.tag-due {
+  background: linear-gradient(135deg, #FF5252, #E53935);
+  color: #FFFFFF;
+  box-shadow: 0 0 12rpx rgba(255, 82, 82, 0.45);
+  animation: breathGlow 3s ease-in-out infinite;
+}
+.tag-done {
+  background: linear-gradient(135deg, #66BB6A, #4CAF50);
+  color: #FFFFFF;
+  box-shadow: 0 2rpx 6rpx rgba(102, 187, 106, 0.25);
+}
+.r-tag-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  animation: blinkDot 1.5s ease-in-out infinite;
+}
+
+/* 呼吸光晕动画（未复习标签） */
+@keyframes breathGlow {
+  0%, 100% {
+    box-shadow: 0 0 8rpx rgba(255, 82, 82, 0.35);
+    opacity: 0.92;
+  }
+  50% {
+    box-shadow: 0 0 18rpx rgba(255, 82, 82, 0.6);
+    opacity: 1;
+  }
+}
+
+/* 标签小圆点闪烁 */
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* 中部：进度信息 + 进度条 */
+.r-card-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+.r-card-progress-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+.r-progress-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #555;
+}
+.r-progress-sep {
+  color: #ccc;
+  font-size: 22rpx;
+}
+.r-progress-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 进度条 */
+.r-progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: #F0F0F2;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+.r-progress-fill {
+  height: 100%;
+  border-radius: 4rpx;
+  transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fillIn 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fill-due {
+  background: linear-gradient(90deg, #FF5252, #FF8A80);
+}
+.fill-done {
+  background: linear-gradient(90deg, #66BB6A, #A5D6A7);
+}
+
+@keyframes fillIn {
+  from { width: 0 !important; }
+}
+
+/* 底部行 */
+.r-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4rpx;
+  border-top: 1rpx solid #F5F5F7;
+}
+.r-foot-hint {
+  font-size: 22rpx;
+  font-weight: 400;
+  padding-top: 12rpx;
+}
+.hint-due {
+  color: #FF5252;
+}
+.hint-done {
+  color: #999;
+}
+.r-foot-arrow {
+  font-size: 36rpx;
+  color: #CCC;
+  font-weight: 300;
+  padding-top: 8rpx;
+  line-height: 1;
+}
+
+/* ===== 空状态卡片 ===== */
+.empty-card {
+  margin: 80rpx 40rpx;
+  padding: 64rpx 40rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.empty-illustration {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+.empty-emoji {
+  font-size: 80rpx;
+  z-index: 2;
+}
+.empty-ring {
+  position: absolute;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(102, 187, 106, 0.18) 0%, transparent 70%);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 12rpx;
+}
+.empty-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 36rpx;
+}
+.empty-btn {
+  padding: 18rpx 64rpx;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFF;
+  font-size: 26rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  letter-spacing: 2rpx;
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.25);
+}
+.empty-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== 平板端适配（max-width 600px 居中） ===== */
+@media (min-width: 768px) {
+  .page {
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 0 24rpx rgba(0, 0, 0, 0.04);
+  }
+  .card-list {
+    padding: 8rpx 0 32rpx;
+  }
+  .overview-bar {
+    padding: 24rpx 0 16rpx;
+  }
+}

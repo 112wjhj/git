@@ -1,0 +1,25 @@
+.wdp-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 40rpx; }
+.wdp-card { width: 100%; max-width: 600rpx; max-height: 80vh; background: #fff; border-radius: 24rpx; display: flex; flex-direction: column; overflow: hidden; }
+.wdp-header { display: flex; align-items: center; justify-content: space-between; padding: 28rpx 28rpx 16rpx; border-bottom: 1rpx solid #F1F5F9; }
+.wdp-title { font-size: 34rpx; font-weight: 800; color: #1A1A2E; }
+.wdp-close { font-size: 36rpx; color: #9CA3AF; padding: 8rpx; }
+.wdp-scroll { flex: 1; overflow-y: auto; padding: 16rpx 28rpx; }
+.wdp-word-card { background: #F8FAFE; border-radius: 16rpx; padding: 24rpx; margin-bottom: 16rpx; border: 1rpx solid #EEF2FF; }
+.wdp-word { font-size: 40rpx; font-weight: 800; color: #1A1A2E; display: block; margin-bottom: 4rpx; }
+.wdp-meaning { font-size: 26rpx; color: #6366F1; font-weight: 600; display: block; margin-bottom: 16rpx; }
+.wdp-loading { font-size: 24rpx; color: #9CA3AF; padding: 8rpx 0; }
+.wdp-section { margin-top: 16rpx; }
+.wdp-sec-head { display: flex; align-items: center; gap: 8rpx; margin-bottom: 6rpx; }
+.wdp-sec-num { font-size: 24rpx; font-weight: 700; color: #6366F1; }
+.wdp-label { font-size: 24rpx; font-weight: 600; color: #374151; }
+.wdp-free { font-size: 18rpx; color: #10B981; background: #D1FAE5; padding: 2rpx 8rpx; border-radius: 8rpx; }
+.wdp-paid { font-size: 18rpx; color: #F59E0B; background: #FEF3C7; padding: 2rpx 8rpx; border-radius: 8rpx; }
+.wdp-value { font-size: 26rpx; color: #374151; line-height: 1.7; display: block; }
+.wdp-value.en { font-style: italic; color: #4B5563; }
+.wdp-value.zh { color: #9CA3AF; margin-top: 4rpx; }
+.wdp-locked { font-size: 24rpx; color: #9CA3AF; background: #F3F4F6; padding: 16rpx; border-radius: 12rpx; text-align: center; }
+.wdp-empty { text-align: center; padding: 60rpx 0; color: #D1D5DB; font-size: 28rpx; }
+.wdp-footer { display: flex; align-items: center; justify-content: space-between; padding: 16rpx 28rpx; border-top: 1rpx solid #F1F5F9; }
+.wdp-count { font-size: 24rpx; color: #9CA3AF; }
+.wdp-ok-btn { padding: 12rpx 40rpx; background: linear-gradient(135deg, #6366F1, #4F46E5); color: #fff; border-radius: 999rpx; font-size: 28rpx; font-weight: 600; }
+.wdp-ok-btn:active { transform: scale(0.96); }

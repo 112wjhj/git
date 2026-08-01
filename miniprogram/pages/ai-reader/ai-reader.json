@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "AI 语境短文",
+  "usingComponents": {
+    "paywall": "/components/paywall/index"
+  },
+  "disableScroll": false
+}

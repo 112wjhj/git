@@ -54,18 +54,22 @@
         bindtap="onSelect"
       >
         <view class="opt-letter">{{c.charAt('ABCD', idx)}}</view>
-        <text class="opt-text">{{opt.text}}</text>
+        <view class="opt-content">
+          <text class="opt-text">{{opt.text}}</text>
+          <text class="opt-en" wx:if="{{showFeedback && opt.en}}">{{opt.en}}</text>
+        </view>
         <text class="opt-mark" wx:if="{{showFeedback && selectedIdx === idx}}">{{opt.correct ? '✓' : '✗'}}</text>
         <text class="opt-mark reveal" wx:elif="{{showFeedback && opt.correct && selectedIdx !== idx}}">✓</text>
       </view>
     </view>
 
     <!-- 底部提示 -->
-    <view class="quiz-footer">
+    <view class="quiz-footer" bindtap="onSkipFeedback">
       <text class="quiz-hint" wx:if="{{!showFeedback}}">点击选项，查看对错</text>
       <text class="quiz-hint feedback {{isCorrect ? 'right' : 'wrong'}}" wx:if="{{showFeedback}}">
         {{isCorrect ? '✓ 回答正确！' : '✗ 正确答案是 ' + currentQ.meaning}}
       </text>
+      <text class="quiz-skip-hint" wx:if="{{showFeedback}}">点击此处继续 →</text>
     </view>
   </view>
 

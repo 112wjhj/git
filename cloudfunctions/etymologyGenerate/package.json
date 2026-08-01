@@ -1,0 +1,9 @@
+{
+  "name": "etymologyGenerate",
+  "version": "1.0.0",
+  "description": "词根词缀规则引擎生成",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

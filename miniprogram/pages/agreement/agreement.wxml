@@ -1,0 +1,20 @@
+<!-- 会员服务协议页 -->
+<view class="agreement-page">
+
+  <!-- 标题 -->
+  <view class="agreement-title">{{docTitle}}</view>
+
+  <!-- 正文（可滚动） -->
+  <scroll-view class="agreement-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="agreement-body">
+      <view class="agreement-section" wx:for="{{sections}}" wx:key="title" wx:for-item="section">
+        <view class="agreement-section-title">{{section.title}}</view>
+        <view class="agreement-item {{item.type === 'bullet' ? 'bullet' : ''}}"
+              wx:for="{{section.items}}" wx:key="text" wx:for-item="item">
+          <text class="agreement-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+</view>

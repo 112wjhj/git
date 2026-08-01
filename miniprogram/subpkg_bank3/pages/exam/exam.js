@@ -1,11 +1,12 @@
 const wordBanks = require('../../services/wordBanks')
 const dataManager = require('../../../services/dataManager')
 const ttsService = require('../../../services/ttsService')
-const sylMap = require('../../services/syllables')
+const sylMap = require('../../../services/syllables')
 const SLOGANS = ['加油！每一遍都在加深记忆 💪','坚持下去，七遍之后就是你的词库 🎯','别急，慢慢来，扎实最重要 🌱','今天多记一个词，明天少一分烦恼 ✨','你已经很棒了，继续前进！🚀','语感就是这样一遍遍磨出来的 🔥','千里之行，始于一词 📖','每认识一个词都是一次胜利 🏆']
 const randomSlogan = () => SLOGANS[Math.floor(Math.random() * SLOGANS.length)]
 const exampleLookup = require('../../../utils/exampleLookup')
 const motivation = require('../../../utils/motivation')
+const shareImageManager = require('../../../utils/shareImageManager')
 
 Page({
   data: {
@@ -24,11 +25,6 @@ Page({
     // 例句（公共例句库按需查询）
     exampleEn: '',
     exampleZh: '',
-    // bank3 词表字母索引导航
-    letterIndex: [],
-    activePickerLetter: '',
-    letterPickerActive: false,
-    scrollToWordlistTop: 0,
     // 自动保存定时器
     _autoSaveTimer: null,
     // ★ 份数选择器
@@ -71,6 +67,21 @@ Page({
   _enrichWords(partWords) {
     for (const pw of partWords) {
       if (!pw.syllables && sylMap[pw.word]) pw.syllables = sylMap[pw.word]
+    }
+  },
+
+  /** 从全局 etymologyMap 补充词根词缀字段 */
+  _enrichEtymology(words) {
+    const app = getApp()
+    const map = app && app.globalData && app.globalData.etymologyMap
+    console.log('[_enrichEtymology] etymologyMap条数:', map ? Object.keys(map).length : 0, '处理词数:', words.length)
+    if (!map) return
+    let _enriched = 0
+    for (const w of words) {
+      const key = (w.word || '').toLowerCase().trim()
+      if (map[key] && !w.etymology) {
+        w.etymology = map[key]; _enriched++
+      }
     }
   },
 
@@ -132,6 +143,7 @@ Page({
 
     // 诊断 + 音节补充
     this._enrichWords(words)
+    this._enrichEtymology(words)
     const sylCnt = words.filter(w => w.syllables).length
     console.log('[exam] 音节覆盖率:', sylCnt + '/' + words.length)
     if (words[1]) console.log('[exam] 示例:', words[1].word, '→', words[1].syllables || '(无)')
@@ -502,53 +514,52 @@ Page({
     }).catch(() => {})
   },
 
-  // =========== bank3 词表字母索引导航 ===========
-  _scrollToLetter(letter) {
-    var that = this
-    var q = wx.createSelectorQuery().in(this)
-    q.select('#wl-letter-' + letter).boundingClientRect()
-    q.select('.wordlist-scroll').fields({ rect: true, scrollOffset: true })
-    q.exec(function(res) {
-      if (!res[0] || !res[1]) return
-      var targetTop = res[0].top
-      var svTop = res[1].rect ? res[1].rect.top : res[1].top
-      var svScrollTop = res[1].scrollTop
-      var top = Math.max(0, svScrollTop + targetTop - svTop - 20)
-      that.setData({ scrollToWordlistTop: top + Math.random() * 0.01, activePickerLetter: letter })
-    })
-  },
-  onWordlistLetterTap(e) {
-    const letter = e.currentTarget.dataset.letter
-    if (!letter) return
-    this._scrollToLetter(letter)
-  },
-  onWordlistLetterTouchStart(e) {
-    this.setData({ letterPickerActive: true })
-    this.onWordlistLetterTouchMove(e)
-  },
-  onWordlistLetterTouchMove(e) {
-    if (!this.data.letterPickerActive) return
-    const touch = e.touches[0]
-    if (!touch) return
-    const query = wx.createSelectorQuery()
-    query.select('.exam-wl-index-sidebar').boundingClientRect(rect => {
-      if (!rect) return
-      const relY = touch.clientY - rect.top
-      const ratio = relY / rect.height
-      const letters = this.data.letterIndex
-      if (!letters || letters.length === 0) return
-      const idx = Math.max(0, Math.min(letters.length - 1, Math.round(ratio * (letters.length - 1))))
-      const letter = letters[idx]
-      this._scrollToLetter(letter)
-    }).exec()
-  },
-  onWordlistLetterTouchEnd() {
-    this.setData({ letterPickerActive: false })
-  },
-
   showResult(rememberedCount) {
     this.setData({ showResult: true, rememberedCount, progressPercent: 100 })
     // ★ 不再清除 SAVE_KEY —— 移到了 onFinish 中
+  },
+
+  // ===== ★ 跳过筛选，直接开始 =====
+
+  /** ★ 跳过筛选：把全部单词标为不认识，弹份数选择器 */
+  onSkipToStudy() {
+    var words = this._words
+    if (!words || words.length === 0) {
+      wx.showToast({ title: '词库未加载', icon: 'none' })
+      return
+    }
+    var hasProgress = (this._history && this._history.length > 0)
+    if (hasProgress) {
+      var self = this
+      wx.showModal({
+        title: '跳过筛选',
+        content: '将放弃当前筛选，把全部 ' + words.length + ' 个单词直接加入学习计划。',
+        confirmText: '跳过筛选',
+        cancelText: '继续筛选',
+        success: function (res) {
+          if (res.confirm) self._doSkipToStudy(words)
+        }
+      })
+    } else {
+      this._doSkipToStudy(words)
+    }
+  },
+
+  _doSkipToStudy(words) {
+    this._unknownWords = words.map(function (w) {
+      return {
+        id: w.id, word: w.word, phonetic: w.phonetic,
+        meaning: w.meaning, frq: w.frq || 0
+      }
+    })
+    this._history = []
+    this.setData({
+      rememberedCount: 0,
+      forgottenCount: this._unknownWords.length,
+      unknownCount: this._unknownWords.length,
+      showPartPicker: true
+    })
+    console.log('[exam] 跳过筛选，全部单词加入学习计划:', this._unknownWords.length)
   },
 
   // ===== ★ 份数选择器（使用独立组件，catch:tap 防冒泡） =====
@@ -640,7 +651,7 @@ Page({
   onShareAppMessage() {
     return {
       title: `七遍词 · ${this.data.bankName || '选词'}`,
-      path: `/subpkg_bank3/pages/exam/exam?bankId=${this.data.bankId || ''}`
-    }
+      path: `/subpkg_bank1/pages/exam/exam?bankId=${this.data.bankId || ''}`,
+          }
   }
 })

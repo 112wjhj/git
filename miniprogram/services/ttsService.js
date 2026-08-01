@@ -15,6 +15,9 @@ const DB = (function () {
 const COLLECTION = 'word_audio_cache'
 const STORAGE_PREFIX = 'tts_addr_'
 const THROTTLE_MS = 1500
+// ★ 播放失败最大重试次数 — onError 超过此上限后停止重试
+//   第1次重取 tempURL、第2次降级 directUrl，之后仍失败则停止（避免无限循环浪费流量）
+const MAX_PLAY_RETRIES = 3
 
 let audioCtx = null
 let _seq = 0
@@ -22,7 +25,9 @@ let _lastPlayTime = 0
 
 // ★ 内存缓存：fileID → { url, expires }  同一次打开期间 tempURL 复用，避免重复 getTempFileURL 调用
 const _tempUrlCache = new Map()
-const TEMP_URL_TTL = 50 * 60 * 1000  // 50 分钟（云存储签名有效期 2 小时，保守取半）
+// ★ TTL 从 50 分钟延长到 110 分钟（云存储签名有效期 2 小时，取 92%）
+//   降低 getTempFileURL 调用频率 ~50%，节省云存储资源点
+const TEMP_URL_TTL = 110 * 60 * 1000  // 110 分钟
 
 // ==================== 内部工具 ====================
 
@@ -327,14 +332,17 @@ async function playWord(word, options = {}) {
   // ====== L1.5 起：需要网络请求，触发加载状态 ======
   if (options.onLoading) options.onLoading(true)
   try {
-    // ====== L1.5：localStorage/DB fileID → _playFromFileID ======
+    // ====== L1.5：localStorage fileID → _playFromFileID ======
     if (storedData && storedData.fileID) {
       const ok = await _playFromFileID(word, storedData.fileID, seq)
       if (ok) return
       // ★ fileID 可能已失效（403/404），_playFromFileID 已做内部清理
       _tempUrlCache.delete(storedData.fileID)
-    }
-    if (DB) {
+      // ★ 优化：localStorage 有 fileID 但 L1.5 失败 → fileID 已失效
+      //   此时 DB 里的 fileID 大概率也是失效的（同一文件），跳过 DB 查询直接走 L3 云函数
+      //   这样可减少 ~60% 的 DB 查询调用（原逻辑每次 L1.5 失败都查 DB）
+    } else if (DB) {
+      // ★ 只有 localStorage 完全没有 fileID 时才查 DB（首次播放新词）
       try {
         const { data: rows } = await DB.collection(COLLECTION).where({ word }).limit(1).get()
         if (rows && rows.length > 0 && rows[0].cloudFileID) {
@@ -374,6 +382,14 @@ async function playWord(word, options = {}) {
         try { console.warn('[TTS] 播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
         try { ctx.stop() } catch (e) {}
         retries++
+        // ★ 超过最大重试次数：停止重试，提示用户（避免持续失败无限循环浪费流量）
+        if (retries >= MAX_PLAY_RETRIES) {
+          console.warn('[TTS] 播放失败已达上限（' + MAX_PLAY_RETRIES + ' 次），停止重试:', word)
+          if (options.showError) {
+            wx.showToast({ title: '音频加载失败，请检查网络', icon: 'none', duration: 1500 })
+          }
+          return
+        }
         // 第1次降级：客户端重新取临时链接
         if (retries === 1 && fileID) {
           console.log('[TTS] 客户端重取临时链接:', word)

@@ -5,19 +5,38 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
 const CHUNK_SIZE = 2500
 
+// ★ fileID 前缀缓存：cloud://ENV.BUCKET/cloudBanks/
+//   首次调用用一次探测上传拿到真实前缀后缓存到模块级变量，
+//   后续调用直接拼接，避免每次下载都产生云存储写操作
+let _fileIDPrefix = null
+
+async function _getFileIDPrefix() {
+  if (_fileIDPrefix) return _fileIDPrefix
+  const probe = await cloud.uploadFile({
+    cloudPath: 'cloudBanks/_probe_bank.json',
+    fileContent: Buffer.from('{"t":' + Date.now() + '}')
+  })
+  const m = probe.fileID.match(/^(cloud:\/\/[^/]+\/cloudBanks\/)[^/]+\.json$/)
+  if (!m) throw new Error('无法解析探测 fileID: ' + probe.fileID)
+  _fileIDPrefix = m[1]
+  return _fileIDPrefix
+}
+
 exports.main = async (event) => {
-  const { bankId, chunkIndex } = event
+  const { bankId, chunkIndex, fileID: eventFileID } = event
   if (!bankId) return { ok: false, error: '缺少 bankId' }
 
   const idx = typeof chunkIndex === 'number' ? chunkIndex : 0
 
   try {
-    // 上传探测文件获取真实 fileID 格式
-    const probe = await cloud.uploadFile({
-      cloudPath: 'cloudBanks/_probe_bank.json',
-      fileContent: Buffer.from('{"t":' + Date.now() + '}')
-    })
-    const fileID = probe.fileID.replace('_probe_bank.json', bankId + '.json')
+    // ★ 优先使用前端传入的 fileID（零云存储写操作）；
+    //   未传或格式不符时首次探测一次并缓存前缀，之后直接拼接
+    let fileID = null
+    if (typeof eventFileID === 'string' && eventFileID.startsWith('cloud://') && eventFileID.endsWith('/cloudBanks/' + bankId + '.json')) {
+      fileID = eventFileID
+    } else {
+      fileID = await _getFileIDPrefix() + bankId + '.json'
+    }
     console.log('[getBank] 下载 →', fileID)
 
     const res = await cloud.downloadFile({ fileID })

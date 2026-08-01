@@ -2,16 +2,21 @@
  * 成长足迹 · 学习数据统计 + 意见反馈 + 结业推荐
  */
 const dataManager = require('../../services/dataManager')
+const debugPanel = require('../../utils/debugPanel')
 const BANK_STYLE = require('../../utils/bankStyles')
 const { submitFeedback } = require('../../utils/feedback')
 const { getRecommendation } = require('../../utils/recommend')
+const shareImageManager = require('../../utils/shareImageManager')
 const { getTabBarPad } = require('../../utils/tabBarPad')
 const { getMotivationalText } = require('../../utils/motivationalTexts')
 const backupService = require('../../utils/backupService')
 const wordBanks = require('../../services/wordBanks')
+const storageCleaner = require('../../utils/storageCleaner')  // ★ 统一存储管理
 
 // 激励视频广告实例（闭包变量，供 onMakeup 访问）
 let videoAd = null
+let debugTapCount = 0
+let debugTapTimer = null
 
 Page({
   data: {
@@ -23,6 +28,9 @@ Page({
     currentBank: null,
     dueReviewCount: 0,
     bankList: [],
+    displayBankList: [],
+    bankListExpanded: false,
+    hiddenBankCount: 0,
     // 意见反馈
     feedbackText: '',
     feedbackSubmitting: false,
@@ -55,7 +63,15 @@ Page({
     cacheSize: '0 MB',
     storageUsed: '0 MB',
     storageTotal: '10 MB',
-    storagePercent: 0
+    storagePercent: 0,
+    debugPanelOpen: false,
+    wordDetailOpen: false,
+    wordDetailData: [],
+    canRegenerate: false,
+    showWdPaywall: false,
+    storageCurrentKB: 0,
+    storageLimitKB: 0,
+    cleanableKB: 0,
   },
 
   onLoad() {
@@ -68,8 +84,8 @@ Page({
   },
 
   onShow() {
-    this.updateTabBar()
-    this.computeStats()
+        this.updateTabBar()
+    setTimeout(() => this.computeStats(), 0)  // ★ 延迟执行，避免大词库同步IO卡UI
     this.checkRecommendation()
     // ★ 加载订阅状态
     try {
@@ -195,60 +211,85 @@ Page({
 
   /* ====== ★ 数据管理中心 ====== */
 
-  /** 加载存储空间与可清理缓存大小 */
+  /** 加载存储空间与可清理缓存大小 — ★ 轻量版（不遍历大 key，避免阻塞 UI） */
   _loadStorageInfo() {
     try {
-      var info = wx.getStorageInfoSync()
-      var usedKB = info.currentSize || 0
-      var limitKB = info.limitSize || 10240
-      var cacheBytes = 0
-      var keys = info.keys || []
-      for (var i = 0; i < keys.length; i++) {
-        var k = keys[i]
-        if (k.indexOf('tts_addr_') === 0 || k.indexOf('qb_study_save_') === 0 || k.indexOf('qb_review_progress_') === 0) {
-          try {
-            var raw = wx.getStorageSync(k) || ''
-            cacheBytes += (typeof raw === 'string' ? raw.length : JSON.stringify(raw).length)
-          } catch (e) {}
-        }
-      }
+      var status = storageCleaner.getStorageStatus()
+      var cleanable = storageCleaner.getCleanableSize()
+      var usedKB = status.currentKB
+      var limitKB = status.limitKB
+      var cacheKB = cleanable.totalKB
+
       this.setData({
         storageUsed: (usedKB / 1024).toFixed(1) + ' MB',
         storageTotal: (limitKB / 1024).toFixed(0) + ' MB',
-        storagePercent: Math.min(100, Math.round(usedKB / limitKB * 100)),
-        cacheSize: (cacheBytes / 1024 / 1024).toFixed(1) + ' MB'
+        storagePercent: status.percent,
+        cacheSize: (cacheKB / 1024).toFixed(1) + ' MB',
+        storageCurrentKB: usedKB,
+        storageLimitKB: limitKB,
+        cleanableKB: cacheKB
       })
     } catch (e) {}
   },
 
-  /** 清理缓存（音频/学习保存点，不碰核心数据） */
+  /** 清理缓存 — ★ 改用 storageCleaner.manualClean 统一清理（含 AI缓存/音频/session/孤儿词库） */
   onCleanCache() {
     var self = this
     wx.showModal({
       title: '清理缓存',
-      content: '将清理音频缓存和学习保存点（不影响学习进度），预计释放 ' + this.data.cacheSize + '。确认？',
+      content: '将清理音频缓存、AI详解缓存、学习保存点和孤儿词库（不影响学习进度），预计释放 ' + this.data.cacheSize + '。确认？',
       confirmText: '清理',
       success: function (res) {
         if (!res.confirm) return
-        var freed = 0
+        wx.showLoading({ title: '清理中...', mask: true })
         try {
-          var info = wx.getStorageInfoSync()
-          var keys = info.keys || []
-          for (var i = 0; i < keys.length; i++) {
-            var k = keys[i]
-            if (k.indexOf('tts_addr_') === 0 || k.indexOf('qb_study_save_') === 0 || k.indexOf('qb_review_progress_') === 0) {
-              try {
-                var raw = wx.getStorageSync(k) || ''
-                freed += (typeof raw === 'string' ? raw.length : JSON.stringify(raw).length)
-                wx.removeStorageSync(k)
-              } catch (e) {}
-            }
-          }
-        } catch (e) {}
-        wx.showToast({ title: '已释放 ' + (freed / 1024 / 1024).toFixed(1) + ' MB', icon: 'none' })
-        self._loadStorageInfo()
+          var freedKB = storageCleaner.manualClean()
+          wx.hideLoading()
+          wx.showToast({ title: '已释放 ' + (freedKB / 1024).toFixed(1) + ' MB', icon: 'none', duration: 2000 })
+          self._loadStorageInfo()
+        } catch (e) {
+          wx.hideLoading()
+          wx.showToast({ title: '清理失败', icon: 'none' })
+        }
       }
     })
+  },
+
+  /**
+   * ★★ 存储空间分析 — 弹窗显示 Top 10 大户 + 类别汇总
+   *   调用 storageCleaner.analyzeStorage，同时打印完整报告到控制台
+   */
+  onAnalyzeStorage() {
+    try {
+      var r = storageCleaner.analyzeStorage()
+
+      // 完整报告打印到控制台（开发者用）
+      storageCleaner.logStorageReport()
+
+      // 弹窗展示 Top 10 + 类别汇总
+      var top10 = r.entries.slice(0, 10).map(function (e, i) {
+        var mark = e.estimated ? ' ~' : ''  // 估算值标注 ~
+        return (i + 1) + '. ' + e.key + mark + '\n   ' + e.kb
+      }).join('\n')
+
+      var catSummary = Object.keys(r.byCategory).map(function (c) {
+        var item = r.byCategory[c]
+        return item.label + ': ' + item.kb + ' KB (' + item.count + ' 项)'
+      }).join('\n')
+
+      var content = '总占用: ' + (r.totalKB / 1024).toFixed(1) + ' MB / ' + (r.limitKB / 1024).toFixed(0) + ' MB (' + r.percent + '%)\n\n' +
+        '【Top 10 大户】(~ 为估算值)\n' + top10 + '\n\n' +
+        '【按类别】\n' + catSummary
+
+      wx.showModal({
+        title: '存储空间分析',
+        content: content,
+        showCancel: false,
+        confirmText: '知道了'
+      })
+    } catch (e) {
+      wx.showToast({ title: '分析失败', icon: 'none' })
+    }
   },
 
 /** ★ 导出词库入口 — 先选词库，再选导出类型 */
@@ -402,6 +443,7 @@ onExportBank() {
       var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
       var typeStr = type || '标记词'
       var filePath = wx.env.USER_DATA_PATH + '/' + safeName + '_' + typeStr + '_' + dateStr + '.txt'
+      try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
       fs.writeFileSync(filePath, content, 'utf-8')
       wx.hideLoading()
       wx.shareFileMessage({
@@ -451,6 +493,10 @@ onExportBank() {
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 2 })
     }
+  },
+
+  onGoSettings() {
+    wx.navigateTo({ url: '/pages/settings/settings' })
   },
 
   computeStats() {
@@ -562,6 +608,9 @@ onExportBank() {
     this.setData({
       totalWords, streakDays, checkedInToday, totalStudyDays: dates.length,
       monthStudyDays, completedBanks, currentBank, dueReviewCount, bankList,
+      displayBankList: bankList.slice(0, 2),
+      bankListExpanded: false,
+      hiddenBankCount: Math.max(0, bankList.length - 2),
       dailyGoal: dataManager.getDailyGoal(),
       todayLearnCount: dataManager.getTodayLearnCount(),
       comebackText: (!checkedInToday && streakDays === 0 && totalWords > 0) ? getMotivationalText('COMEBACK') : '',
@@ -749,6 +798,15 @@ onExportBank() {
     this.computeStats()
   },
 
+  /** ★ 展开/收起词库列表 */
+  onToggleBankList() {
+    var expanded = !this.data.bankListExpanded
+    this.setData({
+      bankListExpanded: expanded,
+      displayBankList: expanded ? this.data.bankList : this.data.bankList.slice(0, 2)
+    })
+  },
+
   /* ======== 意见反馈 ======== */
   onFeedbackInput(e) {
     this.setData({ feedbackText: e.detail.value })
@@ -841,6 +899,18 @@ onExportBank() {
   /* ======== 日历折叠切换 ======== */
   onToggleCalendar() {
     this.setData({ calendarOpen: !this.data.calendarOpen })
+  },
+
+  /* ★ 复习提醒时间选择器（picker mode="time" 滚轮选择） */
+  onReminderTimeChange(e) {
+    var time = e.detail.value
+    this.setData({ reminderTime: time, isAutoTime: false })
+    try {
+      var subscribeMessage = require('../../utils/subscribeMessage')
+      subscribeMessage.setReminderTime(time)
+    } catch (e) {}
+    try { wx.setStorageSync('reminder_time', time) } catch (e) {}
+    wx.showToast({ title: '已设为 ' + time, icon: 'none' })
   },
 
   /* ======== 点击日历日期 ======== */
@@ -1013,10 +1083,186 @@ onExportBank() {
     }, 1500)
   },
 
+
+  /* ====== ai-feature 合并方法（会员/调试/练习） ====== */
+
+    _loadStorageStatus() {
+    try {
+      var storageCleaner = require('../../utils/storageCleaner')
+      var status = storageCleaner.getStorageStatus()
+      var cleanable = storageCleaner.getCleanableSize()
+      this.setData({
+        storagePercent: status.percent,
+        storageCurrentKB: status.currentKB,
+        storageLimitKB: status.limitKB,
+        cleanableKB: cleanable.totalKB
+      })
+    } catch (e) {}
+  },
+
+    onDebugTap() {
+    var app = getApp()
+    if (!app || !app.globalData.DEBUG_MODE) return
+
+    var now = Date.now()
+    // 初始化或超时（>1500ms）→ 重置
+    if (!debugTapTimer || now - debugTapTimer > 1500) {
+      debugTapCount = 0
+      debugTapTimer = now
+    }
+
+    debugTapCount++
+    // 第 3 次点击给震动反馈，让用户知道"你点对了"
+    if (debugTapCount === 3) {
+      wx.vibrateShort({ type: 'light' })
+    }
+    // 第 5 次点击打开面板
+    if (debugTapCount >= 5) {
+      debugTapCount = 0
+      debugTapTimer = null
+      this.setData({ debugPanelOpen: true })
+      wx.vibrateShort({ type: 'medium' })
+    }
+  },
+
+    onDebugClose() { this.setData({ debugPanelOpen: false }) },
+
+    onDebugSimulateFew() { debugPanel.simulateFewMarks() },
+
+    onDebugSimulateMany() { debugPanel.simulateManyMarks() },
+
+    onDebugSimulateNone() { debugPanel.simulateNone() },
+
+    onDebugClear() { debugPanel.clearDebugData() },
+
+    onDebugShowMarked() { debugPanel.showMarkedWords() },
+
+    onDebugForceGenerate() { debugPanel.forceGenerate() },
+
+    onDebugDemoDetail() { debugPanel.openWordDetailDemo(this) },
+
+    onDebugE2ETest() { debugPanel.e2eTestWordDetail(this) },
+
+    onDebugTestDetail() {
+    var word = 'abandon'
+    var meaning = 'v. 放弃；抛弃'
+    // ★ 模拟一组难词，用于联动例句生成
+    var wordGroup = ['abandon', 'concept', 'significant', 'approach', 'analysis', 'theory', 'evidence', 'interpret']
+    wx.showLoading({ title: '加载基础详解...', mask: true })
+    // ① 基础三维度（aiWordDetail，免费）
+    wx.cloud.callFunction({
+      name: 'aiWordDetail',
+      data: { words: [{ word: word, meaning: meaning }] }
+    }).then(res1 => {
+      var r1 = res1.result || {}
+      var base = (r1.ok && r1.data && r1.data[0]) ? r1.data[0] : { word: word, meaning: meaning, root: '', synonymDiff: '', collocations: '' }
+      var baseData = [{
+        word: word, meaning: meaning,
+        root: base.root || '', synonymDiff: base.synonymDiff || '', collocations: base.collocations || '',
+        memoryTip: '', example: '', exampleZh: '',
+        dynamicLoaded: false, dynamicLocked: false
+      }]
+      this.setData({ wordDetailOpen: true, wordDetailData: baseData })
+      wx.hideLoading()
+      // ② 动态两维度（aiGenerateWordDetail，融入难词组联动）
+      wx.showLoading({ title: '生成联动例句...', mask: true })
+      return wx.cloud.callFunction({
+        name: 'aiGenerateWordDetail',
+        data: { words: [{ word: word, meaning: meaning }], wordGroup: wordGroup }
+      })
+    }).then(res2 => {
+      wx.hideLoading()
+      var r2 = res2.result || {}
+      if (r2.success && r2.data && r2.data[0]) {
+        var d = r2.data[0]
+        console.log('========== 动态详解 ==========')
+        console.log('🧠 联想记忆:', d.memoryTip)
+        console.log('📝 联动例句:', d.example)
+        console.log('   中文翻译:', d.exampleZh)
+        console.log('==============================')
+        var merged = this.data.wordDetailData.slice()
+        merged[0].memoryTip = d.memoryTip || ''
+        merged[0].example = d.example || ''
+        merged[0].exampleZh = d.exampleZh || ''
+        merged[0].dynamicLoaded = true
+        this.setData({ wordDetailData: merged })
+      } else {
+        var failed = this.data.wordDetailData.slice()
+        failed[0].dynamicLocked = true
+        this.setData({ wordDetailData: failed })
+        wx.showToast({ title: '动态生成失败', icon: 'none' })
+      }
+    }).catch(err => {
+      wx.hideLoading()
+      console.error('调用失败:', err)
+      wx.showToast({ title: '调用失败，请重试', icon: 'none' })
+    })
+  },
+
+    onCloseWordDetail() {
+    this._wdCancelled = true  // ★ 标记取消：异步动态生成完成后不再更新已关闭的弹窗
+    this.setData({ wordDetailOpen: false })
+  },
+
+    _isPaidUser() {
+    return getApp().vipCheck('wordDetailAi').ok
+  },
+
+    onWdGenArticle() {
+    if (!getApp().vipCheck('article').ok) { this.setData({ showWdPaywall: true }); return }
+    var words = (this.data.wordDetailData || []).map(function (d) { return d.word })
+    if (words.length === 0) return
+    getApp().globalData.pendingAiWordList = words
+    this.setData({ wordDetailOpen: false })
+    wx.switchTab({ url: '/pages/ai-reader/ai-reader' })
+  },
+
+    onWdRegenerate() {
+    if (!getApp().vipCheck('wordDetailAi').ok) { this.setData({ showWdPaywall: true }); return }
+    if (!this.data.canRegenerate) {
+      wx.showToast({ title: '已无更多难词', icon: 'none' })
+      return
+    }
+    var excludeWords = (this.data.wordDetailData || []).map(function (d) { return d.word })
+    debugPanel.regenerateWordDetail(this, excludeWords)
+  },
+
+    onCloseWdPaywall() { this.setData({ showWdPaywall: false }) },
+
+    onWdPaywallTry() {
+    // ★ 免费体验仅限一次，标记存本地（换设备会丢失，个人主体可接受；如需持久化改云数据库）
+    var used = wx.getStorageSync('free_trial_used')
+    if (used) {
+      wx.showToast({ title: '免费体验已用过，请开通会员', icon: 'none' })
+      return
+    }
+    this.setData({ showWdPaywall: false })
+    var membershipService = require('../../services/membershipService')
+    membershipService.triggerDevUnlock()
+    wx.setStorageSync('free_trial_used', true)
+    wx.showToast({ title: '已开启体验', icon: 'success' })
+  },
+
+    onGoPractice(e) {
+    var bankId = e.currentTarget.dataset.bankid
+    var bankName = e.currentTarget.dataset.bankname || '词库'
+    if (!getApp().vipCheck('context', bankId).ok) {
+      wx.showModal({
+        title: '语境练习场 · 会员专属',
+        content: '开通月卡或解锁该词库，即可使用 5 步学习流。',
+        confirmText: '去开通',
+        cancelText: '暂不需要',
+        success: function (res) { if (res.confirm) wx.switchTab({ url: '/pages/ai-reader/ai-reader' }) }
+      })
+      return
+    }
+    wx.navigateTo({ url: '/pages/practice/practice?bankId=' + bankId + '&bankName=' + encodeURIComponent(bankName) })
+  },
+
   onShareAppMessage() {
     return {
-      title: `七遍词 · 我已累计学习 ${this.data.totalWords} 个单词`,
-      path: '/pages/index/index'
-    }
+      title: '七遍词 · 我已累计学习 ' + this.data.totalWords + ' 个单词',
+      path: '/pages/index/index',
+          }
   }
 })

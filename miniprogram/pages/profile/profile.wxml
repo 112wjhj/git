@@ -5,7 +5,7 @@
     <view class="streak-card">
       <view class="streak-fire">🔥</view>
       <text class="streak-num">{{streakDays}}</text>
-      <text class="streak-label">连续打卡天数</text>
+      <text class="streak-label" data-debugtap="1" bindtap="onDebugTap">连续打卡天数</text>
       <text class="streak-sub">每一次坚持，都在让未来更清晰</text>
       <text class="streak-status {{checkedInToday ? 'checked' : ''}}">
         {{checkedInToday ? '今日已打卡 ✅' : '今日尚未打卡'}}
@@ -73,6 +73,15 @@
     </view>
   </view>
 
+  <!-- ★ 设置入口卡片 -->
+  <view class="settings-card" bindtap="onGoSettings">
+    <view class="sc-left">
+      <text class="sc-icon">⚙️</text>
+      <text class="sc-text">设置</text>
+    </view>
+    <text class="sc-arrow">›</text>
+  </view>
+
   <!-- 当前词库进度 -->
   <view class="section" wx:if="{{currentBank}}">
     <view class="section-title">📖 当前学习词库</view>
@@ -108,7 +117,7 @@
     <view class="bank-list">
       <view
         class="bl-item"
-        wx:for="{{bankList}}"
+        wx:for="{{displayBankList}}"
         wx:key="bankId"
         data-bankid="{{item.bankId}}"
         bindtap="onSwitchBank"
@@ -136,11 +145,24 @@
         >
           <text>🎓</text>
         </view>
+        <!-- 已完成词库：语境练习入口 -->
+        <view
+          class="bl-badge practice"
+          wx:if="{{item.completed}}"
+          catchtap="onGoPractice"
+          data-bankid="{{item.bankId}}"
+          data-bankname="{{item.bankName}}"
+        >
+          <text>🎯</text>
+        </view>
       </view>
     </view>
+    <!-- 展开/收起按钮（超过2个词库时显示） -->
+    <view class="bank-toggle" wx:if="{{hiddenBankCount > 0}}" bindtap="onToggleBankList">
+      <text>{{bankListExpanded ? '收起' : '展开更多 (' + hiddenBankCount + '个词库)'}}</text>
+      <text class="toggle-arrow {{bankListExpanded ? 'up' : ''}}">▾</text>
+    </view>
   </view>
-
-  <!-- 结业推荐 -->
   <view class="section" wx:if="{{showRecommendation && recommendation}}">
     <view class="recommend-card">
       <text class="rc-celebrate">🎓</text>
@@ -166,137 +188,113 @@
     <text class="empty-desc">去「词库广场」挑选词库，开始你的学习之旅吧</text>
   </view>
 
-  <!-- 意见反馈 -->
-  <view class="section">
-    <view class="section-title">💬 意见反馈</view>
-    <view class="feedback-card">
-      <text class="fb-desc">欢迎提交使用建议、功能需求或 Bug 问题</text>
-      <view class="fb-tip">
-        <text class="fb-tip-icon">💡</text>
-        <text class="fb-tip-text">推荐点击右上角「···」→「反馈」提交，那里我可以直接回复你，响应更快</text>
-      </view>
-      <textarea
-        class="fb-textarea"
-        value="{{feedbackText}}"
-        placeholder="请在此描述你的想法或遇到的问题…"
-        maxlength="500"
-        auto-height
-        bindinput="onFeedbackInput"
-      />
-      <view class="fb-foot">
-        <text class="fb-count">{{feedbackText.length || 0}}/500</text>
-        <view class="fb-btn {{feedbackSubmitting ? 'disabled' : ''}}" bindtap="onSubmitFeedback">
-          <text>{{feedbackSubmitting ? '提交中…' : '提交反馈'}}</text>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <!-- ★ 数据管理中心 -->
-  <view class="section">
-    <view class="section-title">💾 数据管理中心</view>
-    <view class="dm-card">
-      <view class="dm-row">
-        <view class="dm-info">
-          <text class="dm-name">数据备份</text>
-          <text class="dm-desc">上次备份：{{lastBackupText || '尚未备份'}}</text>
-        </view>
-        <view class="dm-btn dm-btn-primary" bindtap="onBackup">备份</view>
-      </view>
-      <!-- ★ 云端/本地时间对比 -->
-      <view class="dm-sync-info" wx:if="{{cloudBackupText && cloudBackupText !== '加载中...'}}">
-        <view class="dm-sync-row">
-          <text class="dm-sync-label">☁️ 云端备份</text>
-          <text class="dm-sync-time">{{cloudBackupText}}</text>
-          <text class="dm-sync-tag dm-sync-newer" wx:if="{{syncStatus === 'newer'}}">最新</text>
-          <text class="dm-sync-tag dm-sync-synced" wx:if="{{syncStatus === 'synced'}}">✅ 已同步</text>
-        </view>
-        <view class="dm-sync-row">
-          <text class="dm-sync-label">📱 本地记录</text>
-          <text class="dm-sync-time">{{lastBackupText || '无记录'}}</text>
-        </view>
-      </view>
-      <view class="dm-row">
-        <view class="dm-info">
-          <text class="dm-name">数据恢复</text>
-          <text class="dm-desc">从云端恢复学习数据</text>
-        </view>
-        <view class="dm-btn dm-btn-text" bindtap="onRestore">恢复</view>
-      </view>
-      <view class="dm-row">
-        <view class="dm-info">
-          <text class="dm-name">导出词库</text>
-          <text class="dm-desc">导出全部单词 / 不认识词 / 标记词</text>
-        </view>
-        <view class="dm-btn dm-btn-text" bindtap="onExportBank">导出</view>
-      </view>
-      <view class="dm-row">
-        <view class="dm-info">
-          <text class="dm-name">导入词库</text>
-          <text class="dm-desc">支持 JSON / TXT / CSV 格式</text>
-        </view>
-        <view class="dm-btn dm-btn-text" bindtap="onImportBank">导入</view>
-      </view>
-      <view class="dm-row">
-        <view class="dm-info">
-          <text class="dm-name">清理缓存</text>
-          <text class="dm-desc">预计可释放 {{cacheSize}}</text>
-        </view>
-        <view class="dm-btn dm-btn-text" bindtap="onCleanCache">清理</view>
-      </view>
-      <view class="dm-row dm-row-storage">
-        <view class="dm-info">
-          <text class="dm-name">存储空间</text>
-          <text class="dm-desc">已用 {{storageUsed}} / {{storageTotal}}</text>
-        </view>
-      </view>
-      <view class="dm-storage-bar">
-        <view class="dm-storage-fill" style="width: {{storagePercent}}%"></view>
-      </view>
-    </view>
-  </view>
-
-  <!-- ★ 复习提醒设置 -->
-  <view class="section">
-    <view class="section-title">🔔 复习提醒</view>
-    <view class="notify-card" bindtap="onToggleReviewNotify">
-      <view class="nc-info">
-        <text class="nc-title">订阅消息提醒</text>
-        <text class="nc-desc">完成学习后提醒你复习单词</text>
-      </view>
-      <view class="nc-switch {{reviewNotifyEnabled ? 'on' : ''}}">
-        <view class="nc-dot"></view>
-      </view>
-    </view>
-    <view class="notify-card" bindtap="onSelectReminderTime">
-      <view class="nc-info">
-        <text class="nc-title">提醒时间</text>
-        <text class="nc-desc">{{isAutoTime ? '自动（根据学习习惯）' : '手动设置'}} · 当前 {{reminderTime}}</text>
-      </view>
-      <text class="nc-arrow">›</text>
-    </view>
-  </view>
-
-  <!-- ★ 发音测试与帮助（普通用户可见） -->
-  <view class="section">
-    <view class="section-title">🔊 发音测试</view>
-    <view class="notify-card" bindtap="onTestAudio">
-      <view class="nc-info">
-        <text class="nc-title">测试单词发音</text>
-        <text class="nc-desc">听不到声音？点这里测试和排查</text>
-      </view>
-      <text class="nc-arrow">›</text>
-    </view>
-  </view>
-
-  <!-- 联系方式（弱化展示，仅反馈通道） -->
-  <view class="contact-hint">
-    <text class="ch-text">交流反馈 · 微信号 Ww057854</text>
-  </view>
-
   <!-- 底部激励语 -->
   <view class="footer-quote">
     <text class="fq-line">不积跬步，无以至千里</text>
     <text class="fq-line">不积小流，无以成江海</text>
+  </view>
+
+  <!-- ===== 🛠 开发者调试面板 ===== -->
+  <view class="debug-mask" wx:if="{{debugPanelOpen}}" bindtap="onDebugClose">
+    <view class="debug-card" catchtap="noop">
+      <view class="debug-header">
+        <text class="debug-title">🛠 开发者调试面板</text>
+        <text class="debug-close" bindtap="onDebugClose">✕</text>
+      </view>
+      <view class="debug-body">
+        <view class="debug-btn debug-btn-demo" bindtap="onDebugDemoDetail">🖼 演示详解弹窗（本地假数据）</view>
+        <view class="debug-btn debug-btn-e2e" bindtap="onDebugE2ETest">🚀 端到端测试：混元AI详解（真实）</view>
+        <view class="debug-btn debug-btn-test" bindtap="onDebugTestDetail">🔬 测试：五维详解生成（abandon）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateFew">📝 模拟完成学习（少量标记：5 词）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateMany">📚 模拟完成学习（大量标记：25 词）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateNone">🚫 模拟完成学习（无标记）</view>
+        <view class="debug-btn debug-btn-danger" bindtap="onDebugClear">🗑 清空测试数据</view>
+        <view class="debug-btn" bindtap="onDebugShowMarked">👁 查看今日标记单词</view>
+        <view class="debug-btn debug-btn-warn" bindtap="onDebugForceGenerate">⚡ 强制生成详解</view>
+      </view>
+      <view class="debug-footer">
+        <text class="debug-note">DEBUG_MODE=true · 上线前关闭</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== ★ 单词详解弹窗（基础免费 + 动态付费） ===== -->
+  <view class="wd-mask" wx:if="{{wordDetailOpen}}" bindtap="onCloseWordDetail">
+    <view class="wd-panel" catchtap="noop">
+      <view class="wd-header">
+        <text class="wd-title">🔍 单词详解</text>
+        <text class="wd-close" bindtap="onCloseWordDetail">✕</text>
+      </view>
+      <scroll-view class="wd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="wd-card" wx:for="{{wordDetailData}}" wx:key="word">
+          <text class="wd-word">{{item.word}}</text>
+          <text class="wd-meaning">{{item.meaning}}</text>
+
+          <!-- ★ 基础三维度全空时的兜底提示（DB无缓存+AI失败） -->
+          <view class="wd-section" wx:if="{{!item.root && !item.synonymDiff && !item.collocations}}">
+            <view class="wd-locked">暂无基础数据，请稍后重试</view>
+          </view>
+
+          <!-- ① 词根词缀拆解（基础·免费） -->
+          <view class="wd-section" wx:if="{{item.root}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">①</text><text class="wd-label">词根词缀拆解</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.root}}</text>
+          </view>
+
+          <!-- ② 常见搭配（基础·免费） -->
+          <view class="wd-section" wx:if="{{item.collocations}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">②</text><text class="wd-label">常见搭配</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.collocations}}</text>
+          </view>
+
+          <!-- ③ 近义词辨析（基础·免费） -->
+          <view class="wd-section" wx:if="{{item.synonymDiff}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">③</text><text class="wd-label">近义词辨析</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.synonymDiff}}</text>
+          </view>
+
+          <!-- ④ AI 联想记忆（动态·付费） -->
+          <view class="wd-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">④</text><text class="wd-label">AI 联想记忆</text><text class="wd-paid-tag">付费</text></view>
+            <text class="wd-value" wx:if="{{item.dynamicLoaded}}">{{item.memoryTip}}</text>
+            <view class="wd-loading" wx:else>生成中...</view>
+          </view>
+
+          <!-- ⑤ 联动例句（动态·付费·融入难词组） -->
+          <view class="wd-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">⑤</text><text class="wd-label">联动例句</text><text class="wd-paid-tag">付费</text></view>
+            <block wx:if="{{item.dynamicLoaded && item.example}}">
+              <text class="wd-value en">{{item.example}}</text>
+              <text class="wd-value zh" wx:if="{{item.exampleZh}}">{{item.exampleZh}}</text>
+            </block>
+            <view class="wd-loading" wx:else>生成中...</view>
+          </view>
+
+          <!-- ★ 统一付费引导（放最下方，仅未付费时显示） -->
+          <view class="wd-section" wx:if="{{item.dynamicLocked}}">
+            <view class="wd-locked">🔒 开通会员，解锁 AI 联想记忆 + 联动例句</view>
+          </view>
+        </view>
+
+        <!-- ★ 底部操作按钮（付费功能） -->
+        <view class="wd-actions">
+          <view class="wd-btn wd-btn-primary" bindtap="onWdGenArticle">📝 用这些词生成短文</view>
+          <view class="wd-btn wd-btn-text {{canRegenerate ? '' : 'wd-btn-disabled'}}" bindtap="onWdRegenerate">🔄 再生成一批</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ★ 付费引导弹窗 -->
+  <view class="wd-paywall-mask" wx:if="{{showWdPaywall}}" bindtap="onCloseWdPaywall">
+    <view class="wd-paywall" catchtap="noop">
+      <text class="wd-paywall-title">💎 会员专属功能</text>
+      <text class="wd-paywall-desc">「生成短文」和「再生成一批」是会员专属功能。开通月卡（18元/月），解锁全部 AI 能力，每天 AI 帮你攻克难词。</text>
+      <view class="wd-paywall-btns">
+        <view class="wd-paywall-btn wd-paywall-primary" bindtap="onWdPaywallOpen">立即开通</view>
+        <view class="wd-paywall-btn wd-paywall-text" bindtap="onWdPaywallTry">免费体验一次</view>
+        <view class="wd-paywall-btn wd-paywall-cancel" bindtap="onCloseWdPaywall">暂不需要</view>
+      </view>
+    </view>
   </view>
 </view>

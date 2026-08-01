@@ -6,5 +6,6 @@
     "minified": true,
     "enhance": true,
     "es6": true
-  }
+  },
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
 }

@@ -7,13 +7,47 @@
  * ★ 调试：所有步骤 console.log('[backup]')，可在开发者工具控制台查看完整链路
  * ★ 依赖：需部署 getOpenid 云函数（返回 cloud.getWXContext().OPENID）
  * ★ 权限：云存储需允许用户读写自己的 backup/ 目录（默认"仅创建者可读写"即可）
+ *
+ * ★★ 备份范围策略（只备份"无法从云端恢复的核心学习数据"）：
+ *   ✅ 备份：qb_progress_* / qb_study_plan_* / qb_unknown_words_* / qb_checkin_records /
+ *           qb_makeup_days / qb_current_bank / user_notes_* / qb_pending_streak_gift 等
+ *   ❌ 排除：qb_bank_*（词库可从云端 getBank 重新下载）
+ *           learning_sessions_*（completed 已云端归档，in_progress 可丢弃）
+ *           context_articles_* / qb_ai_article_history / qb_ai_article_latest（已云端归档）
+ *           qb_syncq_*（同步队列临时数据）
+ *           tts_addr_*（发音缓存可重新获取）
+ *           qb_study_save_* / qb_review_progress_*（学习保存点临时数据）
  */
 
-var EXCLUDE_PREFIXES = ['tts_addr_', 'qb_study_save_', 'qb_review_progress_']
-var EXCLUDE_KEYS = ['qb_reminded_reviews', 'qb_migrated_v2', '__seed_demo_needed', 'tutorialShown', 'guideShown', 'qb_ai_article_new', 'free_trial_used', 'lastBackupTime', 'lastBackupFileID']
+// ★ 排除前缀：这些前缀的 key 不备份（可从云端恢复或临时数据）
+var EXCLUDE_PREFIXES = [
+  'tts_addr_',              // 发音缓存（可重新获取）
+  'qb_study_save_',         // 学习保存点（临时）
+  'qb_review_progress_',    // 复习保存点（临时）
+  'qb_bank_',               // ★ 词库数据（可从云端 getBank 重新下载，是大头）
+  'learning_sessions_',     // ★ 学习流旧格式完整数据（已云端归档）
+                             //   注意：learning_sessions_index_ 在 shouldBackup 中优先包含
+  'temp_session_',           // ★ 学习流 in_progress 临时缓存（可从云端重新下载）
+  'context_articles_',      // ★ AI 文章历史（已云端归档）
+  'qb_syncq_'               // 同步队列（临时）
+]
+// ★ 排除单 key
+var EXCLUDE_KEYS = [
+  'qb_reminded_reviews', 'qb_migrated_v2', '__seed_demo_needed',
+  'tutorialShown', 'guideShown', 'qb_ai_article_new', 'free_trial_used',
+  'lastBackupTime', 'lastBackupFileID',
+  'qb_ai_article_latest',    // ★ 最新一篇 AI 文章（可重新生成）
+  'qb_ai_genre_collection',  // 风格图鉴（可重新收集）
+  'qb_word_detail_cache'     // ★ AI 详解缓存（可重新生成）
+  // ★ 注意：qb_ai_article_history 不排除（含本地保留的文章，需备份）
+]
 var EXTRA_KEYS = ['lastGrammarSettings', 'favorite_articles']
 
 function shouldBackup(key) {
+  // ★ 索引列表必须备份（核心数据，极小）
+  if (key.indexOf('learning_sessions_index_') === 0) return true
+  if (key.indexOf('ai_articles_index_') === 0) return true
+
   if (EXCLUDE_KEYS.indexOf(key) >= 0) return false
   for (var i = 0; i < EXCLUDE_PREFIXES.length; i++) {
     if (key.indexOf(EXCLUDE_PREFIXES[i]) === 0) return false
@@ -35,14 +69,78 @@ function collectData() {
   return data
 }
 
+/**
+ * ★ 备份数据校验（加强版）：
+ *   不只检查"有任意 qb_ 前缀 key"，还要求核心 key 存在且结构正确，
+ *   防止截断/损坏的备份通过校验后被恢复。
+ */
 function validateData(data) {
   if (!data || typeof data !== 'object') return false
   var keys = Object.keys(data)
   if (keys.length === 0) return false
+  // 1. 至少有一个结构正确的核心 key（进度/计划/生词/当前词库/打卡记录）
+  var hasValidCore = false
   for (var i = 0; i < keys.length; i++) {
-    if (keys[i].indexOf('qb_') === 0) return true
+    if (_isCoreKey(keys[i]) && _isValidCoreValue(keys[i], data[keys[i]])) {
+      hasValidCore = true
+      break
+    }
   }
+  if (!hasValidCore) {
+    console.error('[backup] ❌ 校验失败：备份中缺少结构正确的核心数据（qb_progress_*/qb_study_plan_*/qb_current_bank 等）')
+    return false
+  }
+  // 2. 所有 qb_ 值不能是 null/undefined 占位（截断备份的典型特征）
+  for (var j = 0; j < keys.length; j++) {
+    if (keys[j].indexOf('qb_') === 0 && (data[keys[j]] === null || data[keys[j]] === undefined)) {
+      console.error('[backup] ❌ 校验失败：核心数据存在空值:', keys[j])
+      return false
+    }
+  }
+  return true
+}
+
+// ★ 核心 key 判定：这些 key 是恢复后必须可用的关键数据
+function _isCoreKey(key) {
+  if (key.indexOf('qb_progress_') === 0) return true      // 学习进度表
+  if (key.indexOf('qb_study_plan_') === 0) return true    // 学习计划
+  if (key.indexOf('qb_unknown_words_') === 0) return true // 生词本
+  if (key === 'qb_current_bank' || key === 'qb_checkin_records' ||
+      key === 'qb_makeup_days' || key === 'qb_pending_streak_gift') return true
   return false
+}
+
+/** 安全解析 JSON 字符串，失败返回 null */
+function _safeParse(str) {
+  try { return JSON.parse(str) } catch (e) { return null }
+}
+
+/** 核心 key 的结构校验 */
+function _isValidCoreValue(key, value) {
+  if (value === null || value === undefined) return false
+  // qb_progress_{bankId}：进度表必须是对象（词条 → 进度）
+  if (key.indexOf('qb_progress_') === 0) {
+    return typeof value === 'object' && !Array.isArray(value)
+  }
+  // qb_study_plan_{bankId}：学习计划必须是对象且含 bankId（兼容无 bankId 的旧计划）
+  if (key.indexOf('qb_study_plan_') === 0) {
+    return typeof value === 'object' && !Array.isArray(value) &&
+      (!!value.bankId || Object.keys(value).length > 0)
+  }
+  // qb_unknown_words_{bankId}：生词本必须是数组
+  if (key.indexOf('qb_unknown_words_') === 0) {
+    return Array.isArray(value)
+  }
+  // qb_current_bank：{bankId} 对象（兼容字符串存储）
+  if (key === 'qb_current_bank') {
+    var obj = typeof value === 'string' ? _safeParse(value) : value
+    return !!obj && typeof obj === 'object' && !!obj.bankId
+  }
+  // qb_checkin_records / qb_makeup_days：日期数组
+  if (key === 'qb_checkin_records' || key === 'qb_makeup_days') {
+    return Array.isArray(value)
+  }
+  return true
 }
 
 // ★ 云存储 fileID 完整前缀（含 cos bucket 标识，不能只用 envId）
@@ -73,8 +171,13 @@ async function getOpenid() {
 /**
  * 检测云端是否有备份（换设备后也能检测，不依赖本地 fileID）
  */
-async function checkCloudBackup() {
+async function checkCloudBackup(force) {
   console.log('[backup] checkCloudBackup 开始...')
+
+  // ★ 缓存修正：不再缓存检查结果（云端文件被删/替换后会拿到陈旧数据），
+  //   每次调用都重新查云端；本地只记录"上次检查时间"（force 参数保留兼容，本实现总是强制刷新）
+  try { wx.setStorageSync('qb_backup_check_cache', { timestamp: Date.now() }) } catch (e) {}
+
   var openid = await getOpenid()
   if (!openid) {
     console.log('[backup] checkCloudBackup: 无 openid，无法检测')
@@ -95,10 +198,12 @@ async function checkCloudBackup() {
         var parsed = JSON.parse(content)
         var cloudTime = parsed.backupTime || 0
         console.log('[backup] 云端备份时间:', formatTime(cloudTime))
-        return { has: true, fileID: fileID, cloudTime: cloudTime }
+        var result = { has: true, fileID: fileID, cloudTime: cloudTime }
+        return result
       } catch (e) {
         console.warn('[backup] 下载备份文件获取时间失败:', e.message || e)
-        return { has: true, fileID: fileID, cloudTime: 0 }
+        var result2 = { has: true, fileID: fileID, cloudTime: 0 }
+        return result2
       }
     }
   } catch (e) {
@@ -108,11 +213,35 @@ async function checkCloudBackup() {
   return { has: false }
 }
 
+/** ★ 写临时文件前清理无用缓存腾空间（Storage和文件系统共享10MB限额）
+ *   ★ 改用 storageCleaner.autoClean 统一清理（force=true 强制清理） */
+function _freeUpSpace() {
+  try {
+    var storageCleaner = require('./storageCleaner')
+    var res = storageCleaner.autoClean({ force: true })
+    console.log('[backup] 清理腾空间: 释放', res.freedKB, 'KB | 仍不足:', res.stillFull)
+    return res.freedKB
+  } catch (e) {
+    console.warn('[backup] 清理异常:', e.message)
+    return 0
+  }
+}
+
 /**
  * 备份：收集 → 上传云存储 → 记录本地
+ * ★ 紧急修复：写本地临时文件失败时降级为字符串直传云存储
+ *
+ * 流程：
+ *   1. 收集数据 → 打包 JSON
+ *   2. 强制清理腾空间
+ *   3a. 尝试写本地临时文件 → 上传云存储（正常路径）
+ *   3b. 写文件失败 → 调用 uploadBackupString 云函数直传字符串（降级路径）
+ *   4. 记录本地 lastBackupTime/FileID
  */
 async function backup() {
   console.log('[backup] ===== 备份开始 =====')
+  var storageCleaner = require('./storageCleaner')
+
   // 1. 收集
   var data = collectData()
   var keyCount = Object.keys(data).length
@@ -130,41 +259,118 @@ async function backup() {
   var backupTime = Date.now()
   var payload = JSON.stringify({ version: 1, backupTime: backupTime, data: data })
   console.log('[backup] 2/5 打包完成, 大小:', payload.length, '字节')
-  // 4. 写临时文件
+
+  // 4. ★ 强制清理腾空间（统一调用 storageCleaner）
+  try {
+    var cleanRes = storageCleaner.autoClean({ force: true })
+    console.log('[backup] 清理腾空间:', cleanRes.freedKB, 'KB | 仍不足:', cleanRes.stillFull)
+  } catch (e) { console.warn('[backup] 清理异常:', e.message) }
+
   var fs = wx.getFileSystemManager()
   var tmpPath = wx.env.USER_DATA_PATH + '/' + BACKUP_FILENAME
+  var useDirectUpload = false
+
+  // 5a. 尝试写本地临时文件
   try {
     fs.writeFileSync(tmpPath, payload, 'utf-8')
     console.log('[backup] 3/5 临时文件已写:', tmpPath)
   } catch (e) {
     console.error('[backup] ❌ 写临时文件失败:', e.message || e)
-    return { ok: false, error: '写文件失败：' + (e.message || e) }
+    console.log('[backup] → 降级为字符串直传云存储')
+    useDirectUpload = true
   }
-  // 5. 上传云存储
+
+  // 5b. ★ 降级方案：字符串直传云存储（不写本地临时文件）
+  if (useDirectUpload) {
+    try {
+      var directRes = await wx.cloud.callFunction({
+        name: 'uploadBackupString',
+        data: {
+          openid: openid,
+          content: payload,
+          cloudPath: getCloudPath(openid)
+        },
+        config: { timeout: 30000 }
+      })
+      if (directRes.result && directRes.result.ok && directRes.result.fileID) {
+        console.log('[backup] ✅ 字符串直传成功:', directRes.result.fileID)
+        storageCleaner.safeSet('lastBackupTime', backupTime, { silent: true })
+        storageCleaner.safeSet('lastBackupFileID', directRes.result.fileID, { silent: true })
+        return { ok: true, time: backupTime, mode: 'direct_upload' }
+      } else {
+        console.error('[backup] ❌ 字符串直传返回失败:', directRes.result && directRes.result.error)
+        return {
+          ok: false,
+          error: '本地存储空间不足，且云端直传失败：' + (directRes.result && directRes.result.error || '请部署 uploadBackupString 云函数')
+        }
+      }
+    } catch (e) {
+      console.error('[backup] ❌ 字符串直传异常:', e.errMsg || e.message)
+      return { ok: false, error: '本地存储和云端直传均失败，请清理缓存后重试' }
+    }
+  }
+
+  // 6. 正常路径：上传云存储（★ 加 timeout + 失败重试一次）
   var cloudPath = getCloudPath(openid)
-  console.log('[backup] 4/5 上传云存储:', cloudPath)
+  console.log('[backup] 4/5 上传云存储:', cloudPath, '| 大小:', payload.length, '字节')
   var upRes
-  try {
-    upRes = await wx.cloud.uploadFile({ cloudPath: cloudPath, filePath: tmpPath })
-  } catch (e) {
-    console.error('[backup] ❌ uploadFile 异常:', e.errMsg || e.message || e)
-    try { fs.unlinkSync(tmpPath) } catch (e2) {}
-    return { ok: false, error: '上传失败：' + (e.errMsg || e.message || '网络错误') }
+  var uploadAttempts = 0
+  var maxUploadAttempts = 2  // 最多重试 1 次
+
+  while (uploadAttempts < maxUploadAttempts) {
+    uploadAttempts++
+    try {
+      upRes = await wx.cloud.uploadFile({
+        cloudPath: cloudPath,
+        filePath: tmpPath,
+        config: { timeout: 120000 }  // ★ 2 分钟超时（默认 60s 对大文件不够）
+      })
+      break  // 上传成功，跳出重试循环
+    } catch (e) {
+      console.error('[backup] ❌ uploadFile 异常 (尝试 ' + uploadAttempts + '/' + maxUploadAttempts + '):', e.errMsg || e.message)
+      if (uploadAttempts >= maxUploadAttempts) {
+        // 重试耗尽 → 降级字符串直传
+        console.log('[backup] → uploadFile 重试耗尽，降级为字符串直传云存储')
+        try { fs.unlinkSync(tmpPath) } catch (e2) {}
+        try {
+          var fallbackRes = await wx.cloud.callFunction({
+            name: 'uploadBackupString',
+            data: {
+              openid: openid,
+              content: payload,
+              cloudPath: cloudPath
+            },
+            config: { timeout: 60000 }
+          })
+          if (fallbackRes.result && fallbackRes.result.ok && fallbackRes.result.fileID) {
+            console.log('[backup] ✅ 降级字符串直传成功:', fallbackRes.result.fileID)
+            storageCleaner.safeSet('lastBackupTime', backupTime, { silent: true })
+            storageCleaner.safeSet('lastBackupFileID', fallbackRes.result.fileID, { silent: true })
+            return { ok: true, time: backupTime, mode: 'direct_upload_fallback' }
+          }
+          return { ok: false, error: '上传失败（已重试 + 降级均失败）：' + (e.errMsg || e.message || '网络错误') }
+        } catch (e2) {
+          return { ok: false, error: '上传失败且降级异常：' + (e.errMsg || e.message || '网络错误') }
+        }
+      }
+      // 还有重试机会，等 1 秒再试
+      await new Promise(function (resolve) { setTimeout(resolve, 1000) })
+    }
   }
   console.log('[backup] uploadFile 返回 fileID:', upRes.fileID)
   // ★ 严格检查 fileID 有效性（防止静默失败误判成功）
   if (!upRes.fileID || upRes.fileID.indexOf('cloud://') !== 0) {
-    console.error('[backup] ❌ fileID 无效，上传未真正成功:', upRes.fileID)
+    console.error('[backup] ❌ fileID 无效:', upRes.fileID)
     try { fs.unlinkSync(tmpPath) } catch (e2) {}
     return { ok: false, error: '上传失败：未返回有效文件ID，数据未到达云存储' }
   }
-  // 6. 记录本地
-  wx.setStorageSync('lastBackupTime', backupTime)
-  wx.setStorageSync('lastBackupFileID', upRes.fileID)
+
+  // 7. 记录本地（★ 用 safeSet 防止写入失败）
+  storageCleaner.safeSet('lastBackupTime', backupTime, { silent: true })
+  storageCleaner.safeSet('lastBackupFileID', upRes.fileID, { silent: true })
   try { fs.unlinkSync(tmpPath) } catch (e) {}
   console.log('[backup] 5/5 ✅ 备份成功! fileID:', upRes.fileID)
-  console.log('[backup] 验证：去云开发控制台→存储→backup/ 目录应能看到文件')
-  return { ok: true, time: backupTime }
+  return { ok: true, time: backupTime, mode: 'file_upload' }
 }
 
 /**
@@ -237,13 +443,52 @@ async function restore() {
     return { ok: false, error: '备份文件已损坏，请重新备份' }
   }
   if (!validateData(parsed.data)) {
-    return { ok: false, error: '备份文件内容不完整' }
+    console.error('[backup] ❌ 备份校验失败，取消恢复')
+    return { ok: false, error: '备份文件校验失败：核心数据缺失或结构损坏，已取消恢复。请重新备份' }
   }
   // 7. 写入本地 Storage（覆盖现有）
   var keys = Object.keys(parsed.data)
   console.log('[backup] 写入', keys.length, '项到本地')
+  // ★ 修复：不再空 catch 吞异常 — 记录失败 key；核心 key 失败立即中止恢复
+  var failedKeys = []
+  var coreFailedKeys = []
   for (var i = 0; i < keys.length; i++) {
-    try { wx.setStorageSync(keys[i], parsed.data[keys[i]]) } catch (e) {}
+    var bk = keys[i]
+    try {
+      wx.setStorageSync(bk, parsed.data[bk])
+    } catch (e) {
+      console.error('[backup] ❌ 写入失败:', bk, '|', e.errMsg || e.message || e)
+      failedKeys.push(bk)
+      if (_isCoreKey(bk)) {
+        coreFailedKeys.push(bk)
+        // ★ 核心 key 写入失败 → 中止恢复，避免半恢复状态
+        break
+      }
+    }
+  }
+  // 核心 key 失败：中止并提示
+  if (coreFailedKeys.length > 0) {
+    console.error('[backup] ❌ 恢复中止：核心数据写入失败:', coreFailedKeys.join(', '))
+    return {
+      ok: false,
+      error: '恢复失败：核心数据（' + coreFailedKeys.join(', ') + '）写入失败，请清理存储空间后重试',
+      failedKeys: failedKeys
+    }
+  }
+  // 非核心 key 失败：汇总返回失败列表
+  if (failedKeys.length > 0) {
+    console.warn('[backup] ⚠️ 恢复不完整:', failedKeys.length, '项写入失败:', failedKeys.join(', '))
+    // 8. 记录备份时间到本地（用于展示"上次备份时间"）
+    if (parsed.backupTime) {
+      try { wx.setStorageSync('lastBackupTime', parsed.backupTime) } catch (e) {}
+      try { wx.setStorageSync('lastBackupFileID', fileID) } catch (e) {}
+    }
+    return {
+      ok: false,
+      error: '恢复不完整：' + failedKeys.length + ' 项数据写入失败，请清理存储空间后重试',
+      failedKeys: failedKeys,
+      time: parsed.backupTime
+    }
   }
   // 8. 恢复成功后，记录备份时间到本地（用于展示"上次备份时间"）
   if (parsed.backupTime) {
@@ -275,5 +520,6 @@ module.exports = {
   checkCloudBackup: checkCloudBackup,
   getLastBackupTime: getLastBackupTime,
   hasBackup: hasBackup,
-  formatTime: formatTime
+  formatTime: formatTime,
+  freeUpSpace: _freeUpSpace
 }

@@ -1,0 +1,461 @@
+/**
+ * 语境短文 — 干净正文 + 小圆点知识卡片
+ * ─────────────────────────────
+ * ★ 时态自动转中文（tenseMap）
+ * ★ 句子精讲：自动整合语法+时态+句型信息
+ * ★ 全局开关：显示/收起所有知识卡片
+ */
+const dataManager = require('../../services/dataManager')
+const wordRotation = require('../../utils/wordRotation')
+const tenseMap = require('../../utils/tenseMap')
+const learningSession = require('../../utils/learningSession')
+
+// ★ 语法中英文映射（内联，避免外部文件缓存问题）
+var GRAMMAR_MAP = {
+  'relative clause': '定语从句', 'adverbial clause': '状语从句',
+  'passive voice': '被动语态', 'subjunctive mood': '虚拟语气',
+  'inversion': '倒装句', 'emphatic sentence': '强调句',
+  'cleft sentence': '分裂句', 'non-finite verbs': '非谓语动词',
+  'noun clause': '名词性从句', 'parallel structure': '并列结构',
+  'rhetorical question': '修辞问句',
+  'relative': '定语从句', 'adverbial': '状语从句',
+  'passive': '被动语态', 'subjunctive': '虚拟语气',
+  'emphatic': '强调句', 'nonfinite': '非谓语动词', 'parallel': '并列结构'
+}
+function grammarToChinese(g) {
+  if (!g) return ''
+  return GRAMMAR_MAP[g.toLowerCase().trim()] || g
+}
+
+var GENRES = [
+  { key: 'story', icon: '📖', label: '故事' },
+  { key: 'news', icon: '📰', label: '新闻' },
+  { key: 'science', icon: '🔬', label: '科普' },
+  { key: 'essay', icon: '✒️', label: '散文' },
+  { key: 'argument', icon: '⚖️', label: '议论文' },
+  { key: 'daily', icon: '🏠', label: '日常叙事' }
+]
+
+Page({
+  data: {
+    bankId: '',
+    bankName: '',
+    genres: GENRES,
+    selectedGenre: 'story',
+    genreLabel: '故事',
+    generating: false,
+    article: null,
+    errorMsg: '',
+    // ★ 全局开关：显示/收起所有知识卡片
+    showAllCards: false,
+    // ★ 单句卡片控制（-1=无）
+    individualCardIdx: -1,
+    showCoverage: false,
+    isFavorited: false,
+    rotationProgress: { used: 0, total: 0, percent: 0, round: 1 },
+    unusedWordCount: 0,
+    wordPopup: { show: false, word: '', meaning: '' },
+    sentenceNotes: {},      // {sentenceIdx: {text, updatedAt}}
+    notePopup: { show: false, sentenceIdx: -1, text: '' },
+    sessionId: '',
+    isStep2: false,
+    isReview: false
+  },
+
+  _allWords: [],
+  _unusedWords: [],
+  _usedWords: [],
+  _wordMeaningMap: {},
+
+  onLoad(options) {
+    this.setData({
+      bankId: options.bankId || '',
+      bankName: decodeURIComponent(options.bankName || '词库'),
+      sessionId: options.sessionId || '',
+      isStep2: options.step === '2',
+      isReview: options.review === '1'
+    })
+    // 步骤2/回顾模式：从学习流加载已有文章
+    if ((this.data.isStep2 || this.data.isReview) && this.data.sessionId) {
+      var sessions = learningSession.getSessions(this.data.bankId)
+      var session = sessions.find((s) => s.sessionId === this.data.sessionId)
+      if (session && session.article) {
+        var article = this._processArticle(session.article)
+        article.usedWordsInArticle = article.usedWords || []
+        article.coreWords = article.coreWords || []
+        this._allWords = (article.usedWords || []).map(function (w) { return w })
+        this.setData({ article: article, generating: false })
+        this._loadNotes()
+        console.log('[article] 加载已有文章 | 步骤2/回顾')
+        return
+      }
+    }
+    this._loadWordList()
+  },
+
+  _loadWordList() {
+    var bankId = this.data.bankId
+    if (!bankId) return
+    var words = dataManager.getUnknownWords(bankId) || []
+    var progress = dataManager.getProgress(bankId) || {}
+    var wordMeaningMap = {}
+    var allWords = []
+    words.forEach(function (w) {
+      var wp = progress[w.id]
+      if (wp && wp.stage >= 1) {
+        allWords.push(w.word)
+        if (w.meaning) wordMeaningMap[w.word.toLowerCase()] = w.meaning
+      }
+    })
+    this._allWords = allWords
+    this._wordMeaningMap = wordMeaningMap
+    try {
+      var globalMap = getApp().globalData.wordMeaningMap || {}
+      var self = this
+      Object.keys(globalMap).forEach(function (k) {
+        if (!self._wordMeaningMap[k]) self._wordMeaningMap[k] = globalMap[k]
+      })
+    } catch (e) {}
+    var p = wordRotation.getProgress(bankId, allWords)
+    this._unusedWords = p.unusedWords
+    this._usedWords = p.usedWords
+    this.setData({ rotationProgress: p, unusedWordCount: (p.unusedWords || []).length })
+  },
+
+  onGenreSelect(e) {
+    var key = e.currentTarget.dataset.key
+    var genre = GENRES.find(function (g) { return g.key === key })
+    this.setData({ selectedGenre: key, genreLabel: genre ? genre.label : '' })
+  },
+
+  async onGenerate() {
+    if (this.data.generating) return
+    if (!this._unusedWords || this._unusedWords.length === 0) {
+      wx.showToast({ title: '没有可用的未使用单词', icon: 'none' })
+      return
+    }
+    this.setData({ generating: true, errorMsg: '', article: null })
+    wx.showLoading({ title: 'AI 正在创作...', mask: true })
+    try {
+      var res = await wx.cloud.callFunction({
+        name: 'aiContextArticle',
+        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId },
+        config: { timeout: 60000 }  // ★ 60秒超时（AI 生成文章需要较长时间）
+      })
+      var r = res.result || {}
+      wx.hideLoading()
+      console.log('[practice-article] 云函数返回 | ok:', r.ok, '| cached:', r.cached, '| sessionId:', this.data.sessionId)
+      if (r.ok && r.data) {
+        var article = r.data
+        article.coreWords = article.coreWords || []
+        article.grammarHighlights = article.grammarHighlights || []
+        article.tenseHighlights = article.tenseHighlights || []
+        article.sentencePatterns = article.sentencePatterns || []
+        article.usedWordsInArticle = article.usedWordsInArticle || []
+        article.usedWords = article.usedWordsInArticle
+        if (!article.wordCount && article.content) article.wordCount = article.content.split(/\s+/).length
+        article = this._processArticle(article)
+        var newProgress = wordRotation.markWordsAsUsed(this.data.bankId, article.usedWordsInArticle)
+        this._unusedWords = newProgress.unusedWords
+        this._usedWords = newProgress.usedWords
+        this.setData({ article: article, generating: false, rotationProgress: newProgress, showAllCards: false, individualCardIdx: -1 })
+        this._loadNotes()
+        // ★ 保存到学习流（第1步完成 → 第2步）
+        if (this.data.sessionId) {
+          learningSession.saveArticle(this.data.bankId, this.data.sessionId, article)
+          console.log('[article] 学习流第1步完成，已保存文章')
+        }
+        wx.showToast({ title: '生成成功', icon: 'success' })
+      } else {
+        this.setData({ generating: false, errorMsg: r.error || '生成失败，请重试' })
+      }
+    } catch (e) {
+      wx.hideLoading()
+      console.error('[practice-article] 生成异常:', e)
+      this.setData({ generating: false, errorMsg: '生成超时或网络异常，请重试' })
+    }
+  },
+
+  /**
+   * ★ 打开选词页面
+   * 将完整单词列表和当前已选单词通过 globalData 传递
+   */
+  onOpenWordPicker() {
+    var app = getApp()
+    // 构建完整单词列表（含释义）
+    var meaningMap = this._wordMeaningMap || {}
+    var allWords = (this._allWords || []).map(function (w) {
+      return {
+        word: w,
+        meaning: meaningMap[w.toLowerCase()] || ''
+      }
+    })
+    app.globalData._wordPickerData = {
+      allWords: allWords,
+      selectedWords: this._unusedWords || [],
+      bankId: this.data.bankId,   // ★ 限定当前词库
+      mode: 'practice'             // ★ 语境练习场模式
+    }
+    wx.navigateTo({ url: '/pages/wordPicker/wordPicker' })
+  },
+
+  /**
+   * ★ 选词页面回传回调
+   * 用户在选词页面点"确定"后，通过页面栈调用此方法
+   * @param {Array} selectedWords — 用户选中的单词列表
+   */
+  onWordPickerResult(selectedWords) {
+    if (!selectedWords || !Array.isArray(selectedWords)) return
+    this._unusedWords = selectedWords
+    this.setData({ unusedWordCount: selectedWords.length })
+    console.log('[article] 选词回传 | 选中:', selectedWords.length, '词')
+    wx.showToast({ title: '已选 ' + selectedWords.length + ' 个单词', icon: 'none' })
+  },
+
+  /** ★ 句子分词 + 时态转中文 + 匹配标签 + 生成句子精讲 */
+  _processArticle(article) {
+    var bankWordSet = {}
+    this._allWords.forEach(function (w) { bankWordSet[w.toLowerCase()] = true })
+    var wordMeaningMap = this._wordMeaningMap
+    var self = this
+
+    var grammarMap = {}, tenseMapRaw = {}, patternMap = {}
+    ;(article.grammarHighlights || []).forEach(function (g) {
+      var key = (g.sentence || '').trim().toLowerCase()
+      if (!grammarMap[key]) grammarMap[key] = []
+      grammarMap[key].push(g)
+    })
+    ;(article.tenseHighlights || []).forEach(function (t) {
+      var key = (t.sentence || '').trim().toLowerCase()
+      if (!tenseMapRaw[key]) tenseMapRaw[key] = []
+      tenseMapRaw[key].push(t)
+    })
+    ;(article.sentencePatterns || []).forEach(function (p) {
+      var key = (p.sentence || '').trim().toLowerCase()
+      if (!patternMap[key]) patternMap[key] = []
+      patternMap[key].push(p)
+    })
+
+    article.sentences = article.sentences.map(function (s) {
+      var key = (s.en || '').trim().toLowerCase()
+      var grammar = [], tense = [], pattern = []
+
+      ;(grammarMap[key] || []).forEach(function (g) {
+        grammar.push({ name: grammarToChinese(g.grammar), explanation: g.explanation || '', example: g.example || '' })
+      })
+      // ★ 时态名称转中文
+      ;(tenseMapRaw[key] || []).forEach(function (t) {
+        tense.push({
+          name: tenseMap.toChinese(t.tense),
+          explanation: t.explanation || '',
+          example: t.example || ''
+        })
+      })
+      ;(patternMap[key] || []).forEach(function (p) {
+        var patternCn = self._getPatternCn(p.pattern)
+        pattern.push({
+          name: p.pattern,
+          patternCn: patternCn,
+          structure: p.structure || '',
+          explanation: p.analysis || p.explanation || '',
+          example: p.example || ''
+        })
+      })
+
+      var labelGroups = { grammar: grammar, tense: tense, pattern: pattern }
+
+      return {
+        en: s.en, zh: s.zh,
+        tokens: self._tokenizeSentence(s.en, bankWordSet),
+        labelGroups: labelGroups,
+        analysis: self._generateAnalysis(labelGroups)
+      }
+    })
+    return article
+  },
+
+  /** ★ 句型名称→中文解释映射 */
+  _getPatternCn(pattern) {
+    var map = {
+      'it is...that...': '强调句结构',
+      'it was...that...': '强调句结构',
+      'never have i...': '倒装句结构',
+      'if i were...': '虚拟语气结构',
+      'the book that...': '定语从句结构',
+      'when he arrived...': '状语从句结构',
+      'what he said...': '名词性从句结构',
+      'the work was done...': '被动语态结构',
+      'emphatic sentence': '强调句结构',
+      'inversion': '倒装句结构',
+      'subjunctive mood': '虚拟语气结构',
+      'passive voice': '被动语态结构',
+      'relative clause': '定语从句结构',
+      'adverbial clause': '状语从句结构',
+      'noun clause': '名词性从句结构'
+    }
+    if (!pattern) return ''
+    var lower = pattern.toLowerCase().trim()
+    return map[lower] || ''
+  },
+
+  /** ★ 自动生成句子精讲 */
+  _generateAnalysis(labelGroups) {
+    var parts = []
+    // 句型
+    labelGroups.pattern.forEach(function (p) {
+      var s = '这是' + (p.patternCn || p.name)
+      if (p.structure) s += '（' + p.structure + '）'
+      if (p.explanation) s += '，' + p.explanation
+      parts.push(s)
+    })
+    // 时态
+    labelGroups.tense.forEach(function (t) {
+      var s = '时态为' + t.name // 已转中文
+      if (t.explanation) s += '，' + t.explanation
+      parts.push(s)
+    })
+    // 语法
+    labelGroups.grammar.forEach(function (g) {
+      var s = '使用了' + g.name
+      if (g.explanation) s += '，' + g.explanation
+      parts.push(s)
+    })
+    return parts.length > 0 ? parts.join('。') + '。' : ''
+  },
+
+  _tokenizeSentence(en, bankWordSet) {
+    var tokens = []
+    var parts = en.split(/(\s+|[.,;:!?"'()\[\]])/)
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i]
+      if (!part) continue
+      if (/^[\s.,;:!?"'()\[\]]+$/.test(part)) {
+        tokens.push({ text: part, isWord: false })
+      } else {
+        var lower = part.toLowerCase().replace(/[^a-z'-]/g, '')
+        tokens.push({ text: part, isWord: true, isBankWord: !!bankWordSet[lower] })
+      }
+    }
+    return tokens
+  },
+
+  /* ===== ★ 全局开关：显示/收起所有知识卡片 ===== */
+  onToggleAllCards() {
+    this.setData({ showAllCards: !this.data.showAllCards, individualCardIdx: -1 })
+  },
+
+  /* ★ 小圆点：单句卡片切换 */
+  onDotTap(e) {
+    var idx = parseInt(e.currentTarget.dataset.idx)
+    this.setData({ individualCardIdx: this.data.individualCardIdx === idx ? -1 : idx })
+  },
+
+  /* ===== 单词查词 ===== */
+  onWordTap(e) {
+    var word = e.currentTarget.dataset.word
+    var lower = word.toLowerCase().replace(/[^a-z'-]/g, '')
+    var meaning = this._wordMeaningMap[lower] || ''
+    if (!meaning) { try { meaning = getApp().getWordMeaning(lower) || '' } catch (e) {} }
+    this.setData({ wordPopup: { show: true, word: word, meaning: meaning } })
+  },
+  onClosePopup() { this.setData({ 'wordPopup.show': false }) },
+
+  onToggleCoverage() { this.setData({ showCoverage: !this.data.showCoverage }) },
+  onFavorite() {
+    if (!this.data.article) return
+    this.setData({ isFavorited: !this.data.isFavorited })
+    wx.showToast({ title: this.data.isFavorited ? '已收藏' : '已取消收藏', icon: 'none' })
+  },
+  onContinuePractice() {
+    // ★ 保存笔记到学习流（第2步完成 → 第3步）
+    if (this.data.sessionId) {
+      learningSession.saveNotes(this.data.bankId, this.data.sessionId, this.data.sentenceNotes)
+      console.log('[article] 学习流第2步完成，精读→完形填空')
+    }
+    // 传递文章数据给完形填空页面
+    var app = getApp()
+    app.globalData.clozeArticleData = {
+      title: this.data.article.title,
+      content: this.data.article.content,
+      coreWords: this.data.article.coreWords,
+      sentences: this.data.article.sentences,
+      usedWordsInArticle: this.data.article.usedWordsInArticle,
+      usedWords: this.data.article.usedWords,
+      bankId: this.data.bankId,
+      bankName: this.data.bankName
+    }
+    wx.navigateTo({ url: '/pages/practice-cloze/practice-cloze?sessionId=' + this.data.sessionId + '&bankId=' + this.data.bankId })
+  },
+  onBack() { wx.navigateBack() },
+  noop() {},
+
+  /* ===== ★ 笔记功能 ===== */
+
+  /** 加载当前文章的笔记 */
+  _loadNotes() {
+    if (!this.data.article) return
+    var key = 'user_notes_' + this.data.bankId
+    var allNotes = {}
+    try { allNotes = wx.getStorageSync(key) || {} } catch (e) {}
+    var articleTitle = this.data.article.title || ''
+    var notes = allNotes[articleTitle] || {}
+    this.setData({ sentenceNotes: notes })
+    console.log('[article] 加载笔记 | 文章:', articleTitle, '| 笔记数:', Object.keys(notes).length)
+  },
+
+  /** 点击"写笔记"按钮 */
+  onWriteNote(e) {
+    var idx = e.currentTarget.dataset.idx
+    var notes = this.data.sentenceNotes
+    var existing = notes[idx] ? notes[idx].text : ''
+    this.setData({ notePopup: { show: true, sentenceIdx: idx, text: existing } })
+  },
+
+  onNoteInput(e) { this.setData({ 'notePopup.text': e.detail.value }) },
+
+  /** 保存笔记 */
+  onSaveNote() {
+    var idx = this.data.notePopup.sentenceIdx
+    var text = (this.data.notePopup.text || '').trim()
+    var notes = Object.assign({}, this.data.sentenceNotes)
+
+    if (text) {
+      notes[idx] = { text: text, updatedAt: Date.now() }
+    } else {
+      delete notes[idx]
+    }
+
+    // 写入本地 Storage
+    var key = 'user_notes_' + this.data.bankId
+    var allNotes = {}
+    try { allNotes = wx.getStorageSync(key) || {} } catch (e) {}
+    var articleTitle = (this.data.article && this.data.article.title) || ''
+    if (text) {
+      allNotes[articleTitle] = notes
+    } else {
+      delete allNotes[articleTitle]
+      allNotes[articleTitle] = notes // 保留空对象
+    }
+    try { wx.setStorageSync(key, allNotes) } catch (e) {}
+
+    this.setData({ sentenceNotes: notes, 'notePopup.show': false })
+    wx.showToast({ title: text ? '笔记已保存' : '笔记已删除', icon: 'none' })
+  },
+
+  /** 删除笔记 */
+  onDeleteNote(e) {
+    var idx = e.currentTarget.dataset.idx
+    var notes = Object.assign({}, this.data.sentenceNotes)
+    delete notes[idx]
+    var key = 'user_notes_' + this.data.bankId
+    var allNotes = {}
+    try { allNotes = wx.getStorageSync(key) || {} } catch (e) {}
+    var articleTitle = (this.data.article && this.data.article.title) || ''
+    allNotes[articleTitle] = notes
+    try { wx.setStorageSync(key, allNotes) } catch (e) {}
+    this.setData({ sentenceNotes: notes })
+    wx.showToast({ title: '笔记已删除', icon: 'none' })
+  },
+
+  onCloseNote() { this.setData({ 'notePopup.show': false }) }
+})

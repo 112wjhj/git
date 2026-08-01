@@ -1,0 +1,84 @@
+<view class="page" style="padding-bottom: {{tabBarPad}}px;">
+
+  <!-- 顶部总览栏 -->
+  <view class="overview-bar" wx:if="{{!isEmpty}}">
+    <view class="ov-left">
+      <text class="ov-title">复习任务</text>
+      <text class="ov-sub" wx:if="{{totalDueCount > 0}}">{{totalDueCount}} 份待复习 · 共 {{totalWords}} 词</text>
+      <text class="ov-sub" wx:else>暂无到期任务，下方为即将到期</text>
+    </view>
+    <text class="ov-bank" wx:if="{{bankName}}">{{bankName}}</text>
+  </view>
+
+  <!-- 卡片列表 -->
+  <view class="card-list" wx:if="{{!isEmpty}}">
+
+    <!-- ★ 复习标记词按钮（紧凑卡片，固定在列表最上方） -->
+    <view class="marked-entry" wx:if="{{markedCount > 0}}" bindtap="onMarkedReview">
+      <text class="me-icon">📌</text>
+      <text class="me-text">复习标记词</text>
+      <text class="me-count">共{{markedCount}}个</text>
+      <text class="me-arrow">›</text>
+    </view>
+
+    <view
+      class="r-card {{item.passed ? 'due' : 'reviewed'}}"
+      wx:for="{{cards}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onCardTap"
+      hover-class="r-card-hover"
+      hover-stay-time="80"
+    >
+      <!-- 左侧色条（仅未复习时显示） -->
+      <view class="r-card-stripe" wx:if="{{item.passed}}"></view>
+
+      <!-- 顶部行：份数标题 + 状态标签 -->
+      <view class="r-card-header">
+        <view class="r-card-title-wrap">
+          <text class="r-card-title">第 {{item.part}} 份</text>
+          <text class="r-card-stage">{{item.label}}</text>
+        </view>
+        <view class="r-tag {{item.isReviewed ? 'tag-done' : 'tag-due'}}">
+          <text class="r-tag-dot" wx:if="{{!item.isReviewed}}"></text>
+          <text class="r-tag-text">{{item.isReviewed ? '已复习' : '未复习'}}</text>
+        </view>
+      </view>
+
+      <!-- 中部：进度信息 + 进度条 -->
+      <view class="r-card-mid">
+        <view class="r-card-progress-info">
+          <text class="r-progress-text">{{item.count}} 词</text>
+          <text class="r-progress-sep">·</text>
+          <text class="r-progress-time">⏱ 预计 {{item.estMinutes}} 分钟</text>
+          <text class="r-progress-time" wx:if="{{!item.passed}}"> · {{item.timeStr}}</text>
+        </view>
+        <view class="r-progress-bar">
+          <view class="r-progress-fill {{item.passed ? 'fill-due' : 'fill-done'}}"
+                style="width: {{item.progress}}%"></view>
+        </view>
+      </view>
+
+      <!-- 底部行：状态描述 + 箭头 -->
+      <view class="r-card-foot">
+        <text class="r-foot-hint {{item.passed ? 'hint-due' : 'hint-done'}}">
+          {{item.passed ? '现在可以复习' : '已完成本次复习'}}
+        </text>
+        <text class="r-foot-arrow">›</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 空状态卡片 -->
+  <view class="empty-card" wx:if="{{isEmpty}}">
+    <view class="empty-illustration">
+      <text class="empty-emoji">🎉</text>
+      <view class="empty-ring"></view>
+    </view>
+    <text class="empty-title">全部复习完成！</text>
+    <text class="empty-desc">继续保持，记忆正在巩固中</text>
+    <view class="empty-btn" bindtap="onGoBack">返回首页</view>
+  </view>
+
+</view>

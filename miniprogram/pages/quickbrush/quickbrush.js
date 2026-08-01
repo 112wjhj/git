@@ -45,6 +45,7 @@ Page({
     this._bankId = options.bankId || ''
     this._part = options.part ? parseInt(options.part) : 0
     this._markedMode = options.markedMode === '1'
+    this._hardMode = options.hardMode === '1'  // ★ 攻坚遍模式
     this._limit = options.limit ? parseInt(options.limit) : 0
     this._load()
   },
@@ -52,35 +53,44 @@ Page({
   _load() {
     const bankId = this._bankId
     const part = this._part
-    const unknownWords = dataManager.getUnknownWords(bankId) || []
-    const progress = dataManager.getProgress(bankId)
+    let list = []
 
-    // 当前份的已学单词
-    let list = unknownWords
-      .filter(w => w.part === part)
-      .filter(w => progress[w.id])
-
-    if (this._markedMode) {
-      list = list.filter(w => progress[w.id] && progress[w.id].marked)
+    if (this._hardMode) {
+      // ★ 攻坚遍：从难词本取词（marked=true && failCount>=2），每词重复 2 次强化
+      list = dataManager.getHardWords(bankId, part)
+      if (list.length > 0) {
+        list = shuffle(list).concat(shuffle(list))
+      }
+    } else {
+      const unknownWords = dataManager.getUnknownWords(bankId) || []
+      const progress = dataManager.getProgress(bankId)
+      list = unknownWords
+        .filter(w => w.part === part)
+        .filter(w => progress[w.id])
+      if (this._markedMode) {
+        list = list.filter(w => progress[w.id] && progress[w.id].marked)
+      }
     }
 
     if (list.length === 0) {
       this.setData({
         showEmpty: true,
-        emptyTitle: this._markedMode ? '暂无标记词' : '暂无已学单词',
-        emptyMsg: this._markedMode ? '在学习时点击"没印象"标记单词后再来速刷' : '请先学习这一份的单词再来速刷'
+        emptyTitle: this._hardMode ? '暂无难词' : (this._markedMode ? '暂无标记词' : '暂无已学单词'),
+        emptyMsg: this._hardMode ? '连续 2 次点"不记得"的词会进入难词本' : (this._markedMode ? '在学习时点击"没印象"标记单词后再来速刷' : '请先学习这一份的单词再来速刷')
       })
       return
     }
 
-    // 数量限制：随机抽取
-    if (this._limit > 0 && list.length > this._limit) {
-      list = shuffle(list).slice(0, this._limit)
-    } else if (this._limit > 0 && list.length < this._limit) {
-      wx.showToast({ title: '已学单词不足，已选择全部 ' + list.length + ' 个', icon: 'none' })
-      list = shuffle(list)
-    } else {
-      list = shuffle(list)
+    // 数量限制：随机抽取（攻坚遍不限制）
+    if (!this._hardMode) {
+      if (this._limit > 0 && list.length > this._limit) {
+        list = shuffle(list).slice(0, this._limit)
+      } else if (this._limit > 0 && list.length < this._limit) {
+        wx.showToast({ title: '已学单词不足，已选择全部 ' + list.length + ' 个', icon: 'none' })
+        list = shuffle(list)
+      } else {
+        list = shuffle(list)
+      }
     }
 
     const quickWords = list.map((w, i) => {
@@ -96,10 +106,11 @@ Page({
       }
     })
 
+    const titlePrefix = this._hardMode ? '攻坚遍' : (this._markedMode ? '标记词' : '整份词')
     this.setData({
       quickWords,
       quickIdx: 0,
-      quickTitle: (this._markedMode ? '标记词' : '整份词') + ' · 速刷 ' + quickWords.length + ' 词',
+      quickTitle: titlePrefix + ' · 速刷 ' + quickWords.length + ' 词',
       showEmpty: false,
     })
     this._play()

@@ -39,6 +39,15 @@
   font-size: 24rpx;
   color: #9CA3AF;
 }
+.refresh-btn {
+  font-size: 24rpx;
+  color: #6366F1;
+  padding: 6rpx 20rpx;
+  background: #EEF2FF;
+  border-radius: 20rpx;
+  border: 1rpx solid #C7D2FE;
+}
+.refresh-btn:active { background: #E0E7FF; }
 
 /* ===== 词库网格 ===== */
 .bank-grid {
@@ -281,4 +290,14 @@
   padding: 20rpx 0 0;
   margin-top: 16rpx;
   border-top: 1rpx solid #F3F4F6;
+}
+/* 语境练习入口 */
+.bc-practice{margin-top:12rpx;padding:12rpx 20rpx;background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border-radius:12rpx;text-align:center;font-size:24rpx;color:#4F46E5;font-weight:600;border:1rpx solid #C7D2FE;}
+.bc-practice:active{transform:scale(0.97);}
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bank-card, .bank-card-studying { max-width: none; margin: 0; }
+  .section { padding: 0 16px; }
 }

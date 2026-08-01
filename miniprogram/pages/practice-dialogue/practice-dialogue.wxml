@@ -1,0 +1,111 @@
+<view class="page">
+  <!-- 顶部信息栏 -->
+  <view class="dialogue-header">
+    <view class="dh-top">
+      <view class="dh-info" bindtap="onToggleScene">
+        <text class="dh-scene">{{sceneText}}</text>
+        <text class="dh-arrow">{{showScene ? '▼' : '▶'}}</text>
+      </view>
+      <view class="dh-stats">
+        <text class="dh-stat">💬 第 {{turnCount}} 轮{{!turnLimitReached && turnCount < 15 ? '/' + 15 : ''}}</text>
+        <text class="dh-stat">📚 {{usedWordCount}}/{{coreWords.length}}</text>
+      </view>
+    </view>
+    <view class="dh-scene-detail" wx:if="{{showScene}}">{{sceneDetail}}</view>
+    <view class="dh-end-btn" bindtap="onEndDialog">结束对话</view>
+  </view>
+
+  <!-- 对话窗口 -->
+  <scroll-view class="chat-area" scroll-y enhanced show-scrollbar="{{false}}" scroll-into-view="msg-bottom">
+    <view class="msg-list">
+      <view class="msg-item {{item.role === 'ai' ? 'ai' : 'user'}}" wx:for="{{messages}}" wx:key="index">
+        <!-- AI 消息 -->
+        <view class="msg-bubble ai-bubble" wx:if="{{item.role === 'ai'}}">
+          <text class="msg-text">{{item.content}}</text>
+          <view class="msg-words" wx:if="{{item.usedWords.length > 0}}">
+            <text class="mw-tag" wx:for="{{item.usedWords}}" wx:for-item="w" wx:key="*this">{{w}}</text>
+          </view>
+        </view>
+        <!-- 用户消息 -->
+        <view class="msg-bubble user-bubble" wx:else>
+          <text class="msg-text">{{item.content}}</text>
+          <!-- 语法纠正 -->
+          <view class="msg-correction" wx:if="{{item.correction}}">
+            <text class="mc-label">✏️ 正确表达：</text>
+            <text class="mc-text">{{item.correction}}</text>
+          </view>
+          <text class="mc-tips" wx:if="{{item.grammarTips}}">{{item.grammarTips}}</text>
+          <view class="msg-words" wx:if="{{item.userUsedWords.length > 0}}">
+            <text class="mw-tag used" wx:for="{{item.userUsedWords}}" wx:for-item="w" wx:key="*this">{{w}} ✓</text>
+          </view>
+        </view>
+      </view>
+      <!-- 加载中 -->
+      <view class="msg-item ai" wx:if="{{loading}}">
+        <view class="msg-bubble ai-bubble">
+          <text class="msg-text typing">AI 思考中...</text>
+        </view>
+      </view>
+      <view id="msg-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 核心单词参考（折叠） -->
+  <view class="words-ref" wx:if="{{coreWords.length > 0 && showWordsRef}}">
+    <view class="wr-header" bindtap="onToggleWordsRef">
+      <text class="wr-title">核心单词（已用 {{usedWordCount}}/{{coreWords.length}}）</text>
+      <text class="wr-arrow">▼</text>
+    </view>
+    <view class="wr-body">
+      <text class="wr-word {{usedWordSet[item] ? 'used' : ''}}" wx:for="{{coreWords}}" wx:key="*this">{{item}}{{usedWordSet[item] ? ' ✓' : ''}}</text>
+    </view>
+  </view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-bar" wx:if="{{!showSummary}}">
+    <view class="ib-words-toggle" bindtap="onToggleWordsRef">📚</view>
+    <input class="ib-input" placeholder="Type your message..." bindinput="onInput" value="{{inputText}}" bindconfirm="onSend" adjust-position="{{true}}" />
+    <view class="ib-send {{inputText ? '' : 'disabled'}}" bindtap="onSend">发送</view>
+  </view>
+
+  <!-- 对话结束总结 -->
+  <view class="summary-mask" wx:if="{{showSummary}}">
+    <view class="summary-card">
+      <text class="sum-emoji">🎉</text>
+      <text class="sum-title">对话完成！</text>
+      <view class="sum-stats">
+        <view class="sum-row"><text class="sr-label">对话轮数</text><text class="sr-val">{{summaryData.turns}} 轮</text></view>
+        <view class="sum-row"><text class="sr-label">使用核心单词</text><text class="sr-val">{{summaryData.wordsUsed}} / {{coreWords.length}}</text></view>
+        <view class="sum-row"><text class="sr-label">语法纠正</text><text class="sr-val">{{summaryData.errors}} 处</text></view>
+      </view>
+      <text class="sum-eval">{{summaryData.evaluation}}</text>
+      <!-- ★ 对话单词清单（折叠） -->
+      <view class="sum-words" wx:if="{{dialogWords.length > 0}}">
+        <view class="sw-header" bindtap="onToggleWordList">
+          <text class="sw-title">📖 对话中使用的单词（{{dialogWords.length}}）</text>
+          <text class="sw-arrow">{{showWordList ? '▼' : '▶'}}</text>
+        </view>
+        <view class="sw-list" wx:if="{{showWordList}}">
+          <view class="sw-item" wx:for="{{dialogWords}}" wx:key="word">
+            <text class="sw-word">{{item.word}}</text>
+            <text class="sw-source">{{item.source}}{{item.corrected ? ' · 有纠正' : ''}}</text>
+            <text class="sw-example" wx:if="{{item.example}}">"{{item.example}}"</text>
+          </view>
+        </view>
+      </view>
+      <!-- ★ 复习提醒按钮 -->
+      <view class="sum-reminder" wx:if="{{!reminderSaved}}" bindtap="onSaveReminder">
+        <text class="sr-icon">🔔</text>
+        <text class="sr-text">明天提醒我复习这些单词</text>
+      </view>
+      <view class="sum-reminder saved" wx:else>
+        <text class="sr-icon">✅</text>
+        <text class="sr-text">明天会提醒你复习</text>
+      </view>
+      <view class="sum-actions">
+        <view class="sum-btn" bindtap="onNewRound">再来一轮</view>
+        <view class="sum-btn primary" bindtap="onFinishFlow">完成学习流</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,4 +1,5 @@
 <view class="page">
+    <view class="top-info-area {{topHidden ? 'top-info-hidden' : ''}}">
   <!-- 顶部状态栏 -->
   <view class="top-bar">
     <view class="top-left">
@@ -22,13 +23,17 @@
       <view class="global-fill" style="width: {{globalProgress}}%"></view>
     </view>
     <text class="global-text">{{wordIndex}}/{{localTotal}}（本阶段）</text>
+    <text class="top-toggle" bindtap="onToggleTopHide">▼</text>
   </view>
 
   <!-- ★ 顶部激励文案 -->
   <view style="font-size:24rpx;color:#9CA3AF;text-align:center;padding:10rpx 24rpx 4rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" wx:if="{{studyTip}}">{{studyTip}}</view>
 
   <!-- 音节拆分 WXS -->
-  <wxs module="sy">
+  </view>
+  <text class="top-restore-btn" bindtap="onToggleTopHide" wx:if="{{topHidden}}">▲</text>
+
+<wxs module="sy">
     function split(str) {
       if (!str) return [];
       return str.split('-');
@@ -36,7 +41,7 @@
     module.exports = { split: split };
   </wxs>
 
-  <!-- 单词卡片（内容区 scroll-view，按钮移出到底部固定） -->
+  <!-- 单词卡片 -->
   <scroll-view class="card-area" scroll-y wx:if="{{!showFinish}}">
     <view class="card-area-inner">
     <view class="word-card" wx:if="{{currentWord}}">
@@ -56,6 +61,10 @@
       <!-- 释义隐藏开关 -->
       <view wx:if="{{showMeaning}}" class="meaning-section">
         <view class="word-meaning">{{currentWord.meaning}}</view>
+        <view class="etymology-row" wx:if="{{currentWord.etymology}}">
+          <text class="ety-label">词根</text>
+          <text class="ety-text">{{currentWord.etymology.r}}{{currentWord.etymology.m ? ' · ' + currentWord.etymology.m : ''}}</text>
+        </view>
         <!-- 例句 -->
         <view class="word-example" wx:if="{{exampleEn}}">
           <view class="example-label">💬 例句</view>
@@ -74,10 +83,43 @@
         </block>
       </view>
 
-      <!-- 标记按钮 -->
+      <!-- 标记按钮 + 造句按钮 -->
       <view class="mark-bar {{currentWord.marked ? 'on' : ''}}" bindtap="onToggleMark">
         <text class="mark-icon">{{currentWord.marked ? '🏷️' : '🏷'}}</text>
         <text class="mark-text">{{currentWord.marked ? '已标记·没印象' : '标记为没印象'}}</text>
+      </view>
+      <!-- 非会员：灰色锁定按钮 或 小标志 -->
+      <block wx:if="{{!isArticleVip}}">
+        <view class="sentence-row" wx:if="{{!aiBtnHidden}}">
+          <view class="sentence-bar locked" bindtap="onLockedAiBtnTap">
+            <text class="sentence-icon">🔒</text>
+            <text class="sentence-text">AI 造句生成短文</text>
+          </view>
+          <view class="ai-btn-close" catchtap="onHideAiBtn">✕</view>
+        </view>
+        <view class="ai-btn-mini" wx:else catchtap="onShowAiBtn">
+          <text class="ai-btn-mini-icon">🔒</text>
+        </view>
+      </block>
+      <!-- 会员：正常态 -->
+      <view class="sentence-row" wx:else>
+        <view class="sentence-bar" bindtap="onMarkForSentence">
+          <text class="sentence-icon">✍️</text>
+          <text class="sentence-text">加入造句{{aiSentenceWords.length > 0 ? ' (' + aiSentenceWords.length + ')' : ''}}</text>
+        </view>
+        <view class="sentence-gen-btn {{aiSentenceWords.length >= 3 ? 'ready' : ''}}" bindtap="onOpenSentenceSelect" wx:if="{{aiSentenceWords.length > 0}}">
+          <text>生成短文 ›</text>
+        </view>
+      </view>
+      <!-- ★ 单词详解按钮 -->
+      <view class="sentence-row">
+        <view class="sentence-bar" bindtap="onMarkForDetail">
+          <text class="sentence-icon">📖</text>
+          <text class="sentence-text">单词详解{{detailMarkedCount > 0 ? ' (' + detailMarkedCount + ')' : ''}}</text>
+        </view>
+        <view class="sentence-gen-btn ready" wx:if="{{detailMarked}}" catchtap="noop">
+          <text>已加入 ✓</text>
+        </view>
       </view>
     </view>
     </view>
@@ -91,15 +133,61 @@
     </view>
   </view>
 
+  <!-- ===== ★ 短文生成提示条（后台静默） ===== -->
+  <view class="article-banner {{articleStatus}}" wx:if="{{articleStatus && !articleBannerHidden}}" bindtap="onArticleBannerTap">
+    <text>{{articleBannerText}}</text>
+  </view>
+
+  <!-- ===== ★ 选词弹窗（动态推荐+用户调整）===== -->
+  <view class="sc-mask" wx:if="{{sentenceSelectOpen}}" bindtap="onCloseSentenceSelect">
+    <view class="sc-card" catchtap="noop">
+      <view class="sc-header">
+        <text class="sc-title">选择单词生成短文</text>
+        <text class="sc-close" bindtap="onCloseSentenceSelect">✕</text>
+      </view>
+      <view class="sc-hint">已选 {{sentenceSelectedCount}} 个 · 最多 15 个</view>
+      <scroll-view class="sc-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view
+          class="sc-item {{sentenceSelectedMap[idx] ? 'on' : ''}}"
+          wx:for="{{sentenceSelectWords}}"
+          wx:key="word"
+          data-idx="{{idx}}"
+          wx:for-index="idx"
+          bindtap="onToggleWordSelect"
+        >
+          <view class="sc-check {{sentenceSelectedMap[idx] ? 'checked' : ''}}">
+            <text wx:if="{{sentenceSelectedMap[idx]}}">✓</text>
+          </view>
+          <view class="sc-word-info">
+            <text class="sc-word-text">{{item.word}}</text>
+            <text class="sc-word-meaning">{{item.meaning}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="sc-actions">
+        <view class="sc-btn sc-btn-ghost" bindtap="onOpenSentenceSelect">推荐勾选</view>
+        <view class="sc-btn sc-btn-primary" bindtap="onConfirmSentenceSelect">确认生成</view>
+      </view>
+    </view>
+  </view>
+
   <!-- 完成面板 -->
   <view class="finish-area" wx:if="{{showFinish}}">
     <view class="finish-icon">🎉</view>
     <view class="finish-title">{{finishTitle}}</view>
     <view class="finish-desc">{{finishDesc}}</view>
 
+    <!-- ★ AI 语境短文入口（每日盲盒，学完自动出现）-->
+    <ai-article-entry words="{{aiEntryWords}}" wx:if="{{aiEntryWords.length >= 3}}"></ai-article-entry>
+
     <!-- 标记词提示 -->
     <view class="marked-hint" wx:if="{{markedHint}}">
       <text>{{markedHint}}</text>
+    </view>
+
+    <!-- ★ 难词/犹豫提示 -->
+    <view class="marked-hint marked-hint-clickable" wx:if="{{hardWordsHint}}" bindtap="onStartHardReview">
+      <text>{{hardWordsHint}}</text>
     </view>
 
     <!-- 背词方法提示 -->
@@ -124,4 +212,12 @@
     </view>
     <view class="btn btn-share" bindtap="onSharePoster" wx:if="{{posterData}}">📮 分享打卡海报</view>
   </view>
+
+  <!-- ★ 单词详解弹窗 -->
+  <word-detail-popup show="{{showDetailPopup}}" detailData="{{detailData}}" bind:close="onCloseDetail" />
+
+  <!-- ★ 造句生成短文付费墙（非会员点锁定按钮弹出，原地付费不跳转）-->
+  <paywall show="{{showSentencePaywall}}" feature="article" bankId="{{currentBankId}}"
+           bind:paid="onSentencePaywallPaid" bind:close="onSentencePaywallClose" />
+
 </view>

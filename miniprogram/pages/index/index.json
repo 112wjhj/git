@@ -1,3 +1,6 @@
 {
-  "usingComponents": {}
+  "usingComponents": {
+    "part-picker": "/components/part-picker/index",
+    "study-chart": "/components/study-chart/index"
+  }
 }

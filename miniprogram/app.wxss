@@ -31,3 +31,77 @@
 }
 .ft-hint-icon { font-size: 32rpx; }
 .ft-hint-text { font-size: var(--font-xs); color: var(--color-primary); line-height: 1.6; font-weight: 500; }
+
+/* ============================================================
+   ★★ 平板端适配（屏幕宽度 ≥ 768px）★★
+   核心问题：rpx 按屏幕宽度等比缩放，平板上字体/组件翻倍放大
+   解决方案：用 px 覆盖 CSS 变量 + 限制内容最大宽度 + 多列布局
+   ============================================================ */
+@media (min-width: 768px) {
+  /* 1. CSS 变量覆盖：rpx → px，防止等比放大 */
+  page {
+    --font-xl: 24px;
+    --font-lg: 19px;
+    --font-md: 16px;
+    --font-sm: 13px;
+    --font-xs: 12px;
+    --font-xxs: 10px;
+    --space-xs: 6px;
+    --space-sm: 10px;
+    --space-md: 16px;
+    --space-lg: 22px;
+    --space-xl: 32px;
+    --space-2xl: 42px;
+    --radius-sm: 5px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.02);
+    --shadow-elevated: 0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.03);
+    --shadow-modal: 0 8px 20px rgba(0,0,0,0.1), 0 3px 8px rgba(0,0,0,0.05);
+    --shadow-btn: 0 2px 8px rgba(99,102,241,0.25);
+    /* ★ 基础 font-size 用 px 固定，子元素未指定时继承此值 */
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* 2. 页面内容最大宽度 + 居中 */
+  .page { max-width: 700px; margin: 0 auto; }
+  .page-warm { max-width: 700px; margin: 0 auto; }
+
+  /* 3. 通用组件尺寸用 px 固定 */
+  .btn { height: 44px; }
+  .btn-lg { height: 48px; }
+  .btn-sm { height: 34px; padding: 0 16px; }
+  .card { max-width: none; margin: 0; padding: 16px; border-radius: 8px; }
+  .card-elevated { padding: 22px; border-radius: 8px; }
+  .tag { padding: 2px 8px; border-radius: 999px; }
+
+  /* 4. 弹窗浮层最大宽度 */
+  .debug-mask,
+  .complete-mask,
+  .guide-overlay,
+  .word-popup-mask,
+  .note-popup-mask,
+  .gift-mask,
+  .wd-mask,
+  .wd-paywall-mask {
+    padding: 40px 20px;
+  }
+  .debug-card,
+  .complete-card,
+  .guide-card,
+  .word-popup,
+  .note-popup-card,
+  .gift-card,
+  .wd-panel,
+  .wd-paywall {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* 5. 进度条/分割线 */
+  .progress-track { height: 4px; }
+  .divider { margin: 10px 0; }
+}
+

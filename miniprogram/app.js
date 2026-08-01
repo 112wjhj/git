@@ -1,16 +1,51 @@
 const dataManager = require('./services/dataManager')
 const changelog = require('./utils/changelog')
 const perfMonitor = require('./utils/perfMonitor')
+const membershipService = require('./services/membershipService')
+const BASIC_WORD_MAP = require('./utils/basicWordMap')
+const ETYMOLOGY_MAP = require('./data/etymology')
+const SYLLABLES_MAP = require('./services/syllables')  // ★ 音节表（分包 study.js 共用）
 
 App({
   globalData: {
+    /** ★ 正式版：调试模式已关闭（如需排查问题可临时改回 true） */
+    DEBUG_MODE: false,
+
     /** ★ 自定义 TabBar 总高度（px），由 custom-tab-bar 组件计算并写入
      *   包含栏自身高度 + 底部安全区，平板/手机自动适配。
      *   tabBar 页面的 padding-bottom 应以此为基准。 */
     tabBarHeight: 50,
     // ★ 性能配置（低端机型自动降级）
     perfConfig: null,
-    deviceLevel: 'high'
+    deviceLevel: 'high',
+
+    /** ★ 全局单词-释义映射表
+     *   格式: { "apple": "n. 苹果", "important": "adj. 重要的", ... }
+     *   键为小写单词，值为释义文本
+     *   由 buildGlobalWordMap() 构建，供任意页面通过 getWordMeaning() 查询 */
+    fullWordMap: {},
+
+    /** ★ 全局单词-音标映射表（与 fullWordMap 同步构建） */
+    phoneticMap: {},
+
+    /** 上次构建映射表的时间戳（用于 onShow 节流） */
+    _lastBuildMapTime: 0,
+
+    /** ★ 全局词根词缀映射表
+     *   格式: { "concept": { r:"con- + cept", m:"把东西拿到一起→概念" }, ... }
+     *   启动时从 static data 加载，运行期通过 etymologyLookup 补充 AI 数据 */
+    etymologyMap: ETYMOLOGY_MAP,
+
+    /** ★ 全局音节映射表（分包 study.js 共用，避免各分包重复存储） */
+    syllablesMap: SYLLABLES_MAP,
+
+    /** ★ 云调用计数器（控制台输入 getApp().cloudStats() 查看） */
+    cloudCallStats: {},
+    dbCallStats: {},
+    storageStats: { download: 0, upload: 0 },
+
+    /** ★ 统一会员状态镜像（来源 vip_status，启动时加载） */
+    vipStatus: { isVip: false, level: 'free', expireAt: 0, bankUnlocks: {} },
   },
 
   onLaunch() {
@@ -22,7 +57,35 @@ App({
     })
     wx.showShareMenu({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] })
 
-    // ★ 延迟执行：设备检测 + 数据清理 + 完整性检查（不阻塞首屏）
+    // ★ 云调用计数器：自动记录每次 callFunction 和 database 调用
+    //   仅调试模式（DEBUG_MODE=true）时插桩；上线改 false 后零开销，不影响正常云调用
+    var self = this
+    if (this.globalData.DEBUG_MODE) {
+      var origCallFunction = wx.cloud.callFunction
+      wx.cloud.callFunction = function (opts) {
+        var name = (opts && opts.name) || 'unknown'
+        self.globalData.cloudCallStats[name] = (self.globalData.cloudCallStats[name] || 0) + 1
+        return origCallFunction.call(wx.cloud, opts)
+      }
+      var origDatabase = wx.cloud.database
+      wx.cloud.database = function () {
+        self.globalData.dbCallStats._total = (self.globalData.dbCallStats._total || 0) + 1
+        return origDatabase.call(wx.cloud)
+      }
+      // ★ 云存储操作计数
+      var origDownload = wx.cloud.downloadFile
+      wx.cloud.downloadFile = function (opts) {
+        self.globalData.storageStats.download++
+        return origDownload.call(wx.cloud, opts)
+      }
+      var origUpload = wx.cloud.uploadFile
+      wx.cloud.uploadFile = function (opts) {
+        self.globalData.storageStats.upload++
+        return origUpload.call(wx.cloud, opts)
+      }
+    }
+
+    // ★ 延迟执行：设备检测 + 数据清理 + 完整性检查 + 会员/映射表（不阻塞首屏）
     var self = this
     setTimeout(function () {
       // 设备检测 + 降级配置
@@ -30,139 +93,82 @@ App({
       self.globalData.perfConfig = perfMonitor.getDowngradeConfig()
       self.globalData.deviceLevel = perfMonitor.getDeviceLevel()
 
+      // ★ 初始化会员状态：云端拉取 → 过期检查 → 同步 vip_status 到本地
+      membershipService.init().then(function () {
+        membershipService.checkExpiry()        // 月卡过期 → 降级 free
+        self.globalData.vipStatus = membershipService.getVipStatus()
+      }).catch(function (e) {
+        console.warn('[app] 会员初始化失败:', e)
+        self.globalData.vipStatus = membershipService.getVipStatus()
+      })
+
+      // ★ 构建全局单词映射表
+      self.buildGlobalWordMap()
+
       // 非关键启动任务（再延迟1秒，等首屏完全渲染后）
       setTimeout(function () {
-        self.seedDemoIfNeededAsync()
         self.showChangelogIfNeeded()
         self._autoCleanStorage()
         self._checkDataIntegrity()
+        self._checkStreakGift()
       }, 1000)
     }, 0)
   },
 
-  /** ★ 切后台回来时检查 TTS AudioContext 是否需要重建 */
+  /** ★ 切后台回来时检查 TTS AudioContext + 重建映射表 */
   onShow() {
     try {
       require('./services/ttsService').checkAndRebuild()
-    } catch (e) {}
-    // ★ 去重逻辑只在 _checkDataIntegrity 中执行一次，onShow 不重复
+    } catch (e) { console.warn('[app] TTS重建异常:', e && e.message || e) }
+    // ★ 从后台切回前台时重建映射表（节流：5分钟内不重复构建）
+    var now = Date.now()
+    if (now - (this.globalData._lastBuildMapTime || 0) > 5 * 60 * 1000) {
+      this.buildGlobalWordMap()
+    }
+    // ★ 刷新会员状态（从本地 vip_status 读取，过期由 canAccess 实时判断）
+    this.globalData.vipStatus = membershipService.getVipStatus()
+
+    // ★ 补偿同步：如果 onHide 中的同步未完成（被系统杀死），onShow 时再同步一次
+    //   定时器引用与 onHide 一致存入 this._syncTimer，保证切后台 2 秒窗口内不会重复同步
+    if (this._syncTimer) { clearTimeout(this._syncTimer); this._syncTimer = null }
+    var self = this
+    this._syncTimer = setTimeout(function () { self._syncDataToCloud() }, 2000)
   },
 
   /**
-   * ★ Storage 自动清理：删除无学习进度的词库以释放空间
+   * ★ Storage 自动清理 — 统一收口到 storageCleaner
    *
-   *   问题：用户下载了大量词库（qb_bank_*）但没有全部使用，
-   *   每个词库 200-1500KB，累计占 6MB+，10MB 限额很快耗尽。
-   *   同步队列（qb_syncq_*）写不进去 → 所有同步失败。
-   *
-   *   策略：
-   *     1. 保留有学习进度（qb_progress_* 非空）的词库
-   *     2. 删除无进度词库的 bank + unknownWords + study_plan
-   *     3. 清理 session 保存点 + TTS 缓存
+   *   原 app.js 自己实现了一套清理逻辑（孤儿词库 + TTS + session 保存点），
+   *   现在全部交给 storageCleaner.autoClean 处理（已包含 cleanOrphanBanks 等）。
+   *   本方法仅作为 onLaunch 入口，触发清理 + 启动归档检查。
    */
   _autoCleanStorage() {
     try {
-      var info = wx.getStorageInfoSync()
-      var beforeKB = info.currentSize || 0
-      var limitKB = info.limitSize || 10240
+      var storageCleaner = require('./utils/storageCleaner')
+      var beforeKB = (wx.getStorageInfoSync().currentSize) || 0
 
-      if (beforeKB < limitKB * 0.85) {
-        console.log('[app] Storage 正常:', beforeKB, '/', limitKB, 'KB')
-        return  // 未满 85%，无需清理
-      }
+      // ★ 统一调用 storageCleaner.autoClean（force=false，按阈值判断）
+      var res = storageCleaner.autoClean({ force: false })
 
-      console.log('[app] 🧹 Storage 接近上限，启动自动清理... ', beforeKB, '/', limitKB, 'KB')
-
-      var keys = info.keys
-      var freedKB = 0
-
-      // 1. 清理 Session 保存点（学习中途恢复用，可丢弃）
-      for (var i = 0; i < keys.length; i++) {
-        var k = keys[i]
-        if (k.indexOf('qb_study_save_') === 0 || k.indexOf('qb_review_progress_') === 0) {
-          try {
-            var s = (wx.getStorageSync(k) || '').length
-            wx.removeStorageSync(k)
-            freedKB += Math.round(s / 1024)
-          } catch (e) {}
-        }
-      }
-
-      // 2. ★ 三重保护：收集「有学习计划」「有进度」「当前词库」的词库，均不删除
-      var banksWithPlan = {}
-      var banksWithProgress = {}
-      var currentBankId = ''
+      // ★ 启动时迁移旧格式数据 + 检查学习流数量
       try {
-        var cur = wx.getStorageSync('qb_current_bank')
-        if (cur) {
-          try { var curObj = typeof cur === 'string' ? JSON.parse(cur) : cur; currentBankId = curObj.bankId || '' } catch (e) {}
-        }
-      } catch (e) {}
-
-      for (var j = 0; j < keys.length; j++) {
-        var k2 = keys[j]
-        if (k2.indexOf('qb_study_plan_') === 0) {
-          var pid = k2.replace('qb_study_plan_', '')
-          if (pid) banksWithPlan[pid] = true
-        }
-        if (k2.indexOf('qb_progress_') === 0) {
-          var prid = k2.replace('qb_progress_', '')
-          // ★ 只要 progress key 存在就保护（无论内容是否为空）
-          //   用户可能刚筛选完还没开始学，progress 可能是空对象，但已建立学习计划
-          if (prid) banksWithProgress[prid] = true
-        }
-      }
-
-      console.log('[app] 受保护词库 - 有计划:', Object.keys(banksWithPlan).join(',') || '无',
-        '| 有进度:', Object.keys(banksWithProgress).join(',') || '无',
-        '| 当前:', currentBankId || '无')
-
-      // 3. 只删除「既无计划、又无进度、且非当前」的孤儿词库数据
-      var removedBanks = []
-      for (var m = 0; m < keys.length; m++) {
-        var k3 = keys[m]
-        if (k3.indexOf('qb_bank_') === 0 && k3.indexOf('_version') === -1) {
-          var bankId = k3.replace('qb_bank_', '')
-          // ★ 三重保护：有计划 / 有进度 / 是当前词库 → 一律不删
-          if (banksWithPlan[bankId] || banksWithProgress[bankId] || bankId === currentBankId) {
-            continue
-          }
-          try {
-            var s3 = (wx.getStorageSync(k3) || '').length
-            wx.removeStorageSync(k3)
-            freedKB += Math.round(s3 / 1024)
-            removedBanks.push(bankId)
-            // 同时删关联的孤儿数据（study_plan 已被保护条件过滤，此处不会存在）
-            try { wx.removeStorageSync('qb_unknown_words_' + bankId) } catch (e) {}
-            try { wx.removeStorageSync('qb_syncq_' + bankId) } catch (e) {}
-          } catch (e) {}
-        }
-      }
-
-      // 4. 清理 TTS 缓存（超过 500 个时）
-      var ttsCount = 0
-      for (var n = 0; n < keys.length; n++) {
-        if (keys[n].indexOf('tts_addr_') === 0) ttsCount++
-      }
-      if (ttsCount > 500) {
-        for (var p = 0; p < keys.length; p++) {
-          if (keys[p].indexOf('tts_addr_') === 0) {
-            try {
-              var s4 = (wx.getStorageSync(keys[p]) || '').length
-              wx.removeStorageSync(keys[p])
-              freedKB += Math.round(s4 / 1024)
-            } catch (e) {}
-          }
-        }
-        console.log('[app] 清理了', ttsCount, '个 TTS 缓存')
-      }
+        // 清理旧版索引/临时缓存 key + 检查超限归档
+        var ls = require('./utils/learningSession')
+        ls.migrateAllOldSessions()  // 清理旧格式 key
+        ls.checkAndArchiveOnLaunch()  // 检查超限归档
+      } catch (e) { console.warn('[app] 学习流迁移异常:', e && e.message || e) }
+      try {
+        // AI 文章索引迁移：qb_ai_article_history → ai_articles_index_{bankId}
+        require('./services/aiArticleService').migrateArticleIndex()
+      } catch (e) { console.warn('[app] 文章索引迁移异常:', e && e.message || e) }
 
       var after = wx.getStorageInfoSync()
-      console.log('[app] 🧹 清理完成:', freedKB, 'KB',
-        '| 删除词库:', removedBanks.join(', ') || '无',
-        '| 剩余:', after.currentSize, '/', after.limitSize, 'KB')
-
-      return { freedKB: freedKB, removedBanks: removedBanks, beforeKB: beforeKB, afterKB: after.currentSize }
+      if (res.cleaned) {
+        console.log('[app] 🧹 Storage 清理完成 | 释放:', res.freedKB, 'KB |',
+          '前:', beforeKB, 'KB → 后:', after.currentSize, 'KB',
+          res.stillFull ? '| ⚠️ 仍接近上限' : '')
+      }
+      return res
     } catch (e) {
       console.warn('[app] _autoCleanStorage 异常:', e.message || e)
     }
@@ -192,7 +198,7 @@ App({
           }
         })
       }
-    } catch (e) {}
+    } catch (e) { console.warn('[app] 数据完整性检查异常:', e && e.message || e) }
 
     // ★ 清理所有词库的重复单词（修复双倍单词 bug）
     try {
@@ -205,7 +211,27 @@ App({
       if (totalFixed > 0) {
         console.log('[app] ✅ 清理重复单词完成，共移除', totalFixed, '条')
       }
-    } catch (e) {}
+    } catch (e) { console.warn('[app] 去重异常:', e && e.message || e) }
+  },
+
+  /**
+   * 【沉没成本促单】连续打卡 7/14 天 → 发放月卡 5 折券
+   * 优惠券存入 qb_pending_streak_gift，AI 阅读器页弹出领取
+   */
+  _checkStreakGift() {
+    try {
+      var streakCalculator = require('./utils/streakCalculator')
+      var streakDays = streakCalculator.computeStreakDays()
+      if (streakDays !== 7 && streakDays !== 14) return
+
+      var result = membershipService.checkStreakGift(streakDays)
+      if (result.gift) {
+        wx.setStorageSync('qb_pending_streak_gift', result.coupon)
+        console.log('[app] 🎁 连续打卡', streakDays, '天，发放月卡5折券')
+      }
+    } catch (e) {
+      console.warn('[app] streak gift check failed:', e.message)
+    }
   },
 
   showChangelogIfNeeded() {
@@ -226,14 +252,196 @@ App({
     }, 1500)
   },
 
-  seedDemoIfNeededAsync() {
-    const plan = dataManager.getStudyPlan()
-    if (plan) return
-    wx.setStorageSync('__seed_demo_needed', true)
+  /**
+   * ★★ 构建全局单词-释义映射表 ★★
+   *
+   * 从本地 Storage 读取所有已下载词库的单词数据，
+   * 构建 { 小写单词: 释义 } 映射表，供任意页面快速查询。
+   *
+   * 数据来源（按优先级）：
+   *   1. qb_unknown_words_{bankId} — 扁平单词数组（主要来源）
+   *   2. qb_bank_{bankId} — 完整词库数据（兜底）
+   *
+   * 性能：5000 词以内 < 50ms，内存占用 < 500KB
+   */
+  buildGlobalWordMap() {
+    try {
+      var t0 = Date.now()
+      var map = {}
+      var phoneticMap = {}  // ★ 音标映射
+      var info = wx.getStorageInfoSync()
+      var keys = info.keys || []
+      var bankIdsFromUnknown = {}
+
+      // ★ 1. 从 qb_unknown_words_* 读取（主要来源）
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i]
+        if (k.indexOf('qb_unknown_words_') !== 0) continue
+        var bankId = k.substring('qb_unknown_words_'.length)
+        bankIdsFromUnknown[bankId] = true
+        try {
+          var words = wx.getStorageSync(k)
+          if (!words || !words.length) continue
+          for (var j = 0; j < words.length; j++) {
+            var w = words[j]
+            if (w && w.word) {
+              var key = w.word.toLowerCase().trim()
+              if (key && !map[key]) {
+                map[key] = w.meaning || ''
+                if (w.phonetic) phoneticMap[key] = w.phonetic  // ★ 音标
+              }
+            }
+          }
+        } catch (e) { console.warn('[app] 读取unknown_words异常:', e && e.message || e) }
+      }
+
+      // ★ 2. 从 qb_bank_* 读取（兜底：unknown_words 不存在的词库）
+      for (var m = 0; m < keys.length; m++) {
+        var bk = keys[m]
+        if (bk.indexOf('qb_bank_') !== 0 || bk.indexOf('_version') !== -1) continue
+        var bid = bk.substring('qb_bank_'.length)
+        if (bankIdsFromUnknown[bid]) continue  // 已从 unknown_words 读取
+        try {
+          var bankData = wx.getStorageSync(bk)
+          if (!bankData || !bankData.words || !bankData.words.length) continue
+          for (var n = 0; n < bankData.words.length; n++) {
+            var bw = bankData.words[n]
+            if (bw && bw.word) {
+              var bkey = bw.word.toLowerCase().trim()
+              if (bkey && !map[bkey]) {
+                map[bkey] = bw.meaning || ''
+                if (bw.phonetic) phoneticMap[bkey] = bw.phonetic  // ★ 音标
+              }
+            }
+          }
+        } catch (e) { console.warn('[app] 读取bank数据异常:', e && e.message || e) }
+      }
+
+      // ★ 3. 合并内置基础词表（the/is/was 等常见词）
+      for (var bk2 in BASIC_WORD_MAP) {
+        if (!map[bk2]) {
+          map[bk2] = BASIC_WORD_MAP[bk2]
+        }
+      }
+
+      this.globalData.fullWordMap = map
+      this.globalData.phoneticMap = phoneticMap  // ★ 音标映射
+      this.globalData._lastBuildMapTime = Date.now()
+
+      var count = Object.keys(map).length
+      var elapsed = Date.now() - t0
+      console.log('[app] 全局词库映射表已构建，共 ' + count + ' 个单词，耗时 ' + elapsed + 'ms')
+    } catch (e) {
+      console.warn('[app] buildGlobalWordMap 异常:', e.message || e)
+      this.globalData.fullWordMap = {}
+      this.globalData.phoneticMap = {}
+    }
+  },
+
+  /**
+   * ★ 查询单词释义（全局映射表）
+   *
+   * @param {string} word - 待查询单词（可为任意大小写、含标点）
+   * @returns {string|null} 释义文本，找不到返回 null
+   *
+   * 使用方式：var meaning = getApp().getWordMeaning('Important')
+   */
+  getWordMeaning(word) {
+    if (!word) return null
+    var map = this.globalData.fullWordMap
+    if (!map) return null
+    // 清理：去首尾非字母字符，转小写
+    var clean = word.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '').toLowerCase()
+    if (!clean) return null
+    return map[clean] || null
+  },
+
+  /** ★ 查询单词音标（全局映射表） */
+  getWordPhonetic(word) {
+    if (!word) return null
+    var map = this.globalData.phoneticMap
+    if (!map) return null
+    var clean = word.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '').toLowerCase()
+    if (!clean) return null
+    return map[clean] || null
+  },
+
+  /**
+   * ★★ 统一会员权限判断（所有 AI 功能入口在渲染/触发前调用）
+   * @param {string} feature - wordDetailBasic|wordDetailAi|context|article|smartRepeat
+   * @param {string} [bankId] - 当前词库 ID（词库解锁判断用；article 可不传）
+   * @returns {{ ok: boolean, reason: 'free'|'monthly'|'bank'|'lifetime'|'share'|'dev'|'paywall' }}
+   */
+  vipCheck(feature, bankId) {
+    return membershipService.canAccess(feature, bankId)
+  },
+
+  /** ★ 调试用：重置为免费用户 | 控制台用法：getApp().resetToFree() */
+  resetToFree() {
+    return membershipService.resetToFree()
+  },
+
+  /** ★ 调试用：重置为月卡会员 | 控制台用法：getApp().resetToMonthly() */
+  resetToMonthly() {
+    return membershipService.resetToMonthly()
+  },
+
+  /** ★ 读取会员状态（只读；过期降级由启动 checkExpiry + canAccess 实时判断负责） */
+  getVipStatus() {
+    try {
+      var s = wx.getStorageSync('vip_status')
+      if (s) {
+        this.globalData.vipStatus = s
+        return s
+      }
+    } catch (e) { console.warn('[app] 获取会员状态异常:', e && e.message || e) }
+    return this.globalData.vipStatus
+  },
+
+  /** ★ 控制台输入 getApp().cloudStats() 查看云调用统计 */
+  cloudStats() {
+    var cs = this.globalData.cloudCallStats
+    var db = this.globalData.dbCallStats
+    var total = 0
+    console.log('=== 云函数调用统计 ===')
+    var keys = Object.keys(cs).sort(function(a, b) { return cs[b] - cs[a] })
+    for (var i = 0; i < keys.length; i++) {
+      console.log('  ' + keys[i] + ': ' + cs[keys[i]] + '次')
+      total += cs[keys[i]]
+    }
+    console.log('  云函数总计: ' + total + '次')
+    console.log('  数据库调用: ' + (db._total || 0) + '次')
+    var ss = this.globalData.storageStats
+    console.log('  云存储下载: ' + ss.download + '次 | 上传: ' + ss.upload + '次')
+    console.log('===================')
+    return { cloudFunctions: cs, dbCalls: db._total || 0, storage: ss, total: total }
   },
 
   onHide() {
     const tts = require('./services/ttsService')
     tts.stop()
-  }
+
+    // ★ 数据安全：切后台时异步同步学习流和文章到云端
+    this._syncDataToCloud()
+
+    // ★ 定时同步：15分钟后如果还在后台，再次同步（保障数据不丢）
+    if (this._syncTimer) clearTimeout(this._syncTimer)
+    var self = this
+    this._syncTimer = setTimeout(function () { self._syncDataToCloud() }, 15 * 60 * 1000)
+  },
+
+  /** ★ 数据安全：异步同步学习流 + AI文章到云端 */
+  _syncDataToCloud() {
+    try {
+      // 1. 学习流：检查并上传已完成但未归档的
+      var ls = require('./utils/learningSession')
+      if (ls.checkAndArchiveOnLaunch) ls.checkAndArchiveOnLaunch()
+    } catch (e) { console.warn('[app] 学习流同步异常:', e.message) }
+
+    try {
+      // 2. AI文章：检查并上传超限的
+      var ais = require('./services/aiArticleService')
+      if (ais._archiveOldArticlesIfNeeded) ais._archiveOldArticlesIfNeeded()
+    } catch (e) { console.warn('[app] 文章同步异常:', e.message) }
+  },
 })

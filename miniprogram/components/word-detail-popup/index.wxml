@@ -1,0 +1,68 @@
+<view class="wdp-mask" wx:if="{{show}}" bindtap="onClose">
+  <view class="wdp-card" catchtap="noop">
+    <view class="wdp-header">
+      <text class="wdp-title">📖 单词详解</text>
+      <text class="wdp-close" bindtap="onClose">✕</text>
+    </view>
+
+    <scroll-view class="wdp-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="wdp-word-card" wx:for="{{detailData}}" wx:key="word">
+        <!-- 单词 + 释义 -->
+        <text class="wdp-word">{{item.word}}</text>
+        <text class="wdp-meaning" wx:if="{{item.meaning}}">{{item.meaning}}</text>
+
+        <!-- 加载中 -->
+        <view class="wdp-loading" wx:if="{{!item.loaded}}">⏳ 加载中...</view>
+
+        <block wx:if="{{item.loaded}}">
+          <!-- ① 词根词缀拆解（免费） -->
+          <view class="wdp-section" wx:if="{{item.root}}">
+            <view class="wdp-sec-head"><text class="wdp-sec-num">①</text><text class="wdp-label">词根词缀</text><text class="wdp-free">免费</text></view>
+            <text class="wdp-value">{{item.root}}</text>
+          </view>
+
+          <!-- ② 常见搭配（免费） -->
+          <view class="wdp-section" wx:if="{{item.collocations}}">
+            <view class="wdp-sec-head"><text class="wdp-sec-num">②</text><text class="wdp-label">常见搭配</text><text class="wdp-free">免费</text></view>
+            <text class="wdp-value">{{item.collocations}}</text>
+          </view>
+
+          <!-- ③ 近义词辨析（免费） -->
+          <view class="wdp-section" wx:if="{{item.synonymDiff}}">
+            <view class="wdp-sec-head"><text class="wdp-sec-num">③</text><text class="wdp-label">近义词辨析</text><text class="wdp-free">免费</text></view>
+            <text class="wdp-value">{{item.synonymDiff}}</text>
+          </view>
+
+          <!-- ④ AI 联想记忆（付费） -->
+          <view class="wdp-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+            <view class="wdp-sec-head"><text class="wdp-sec-num">④</text><text class="wdp-label">AI 联想记忆</text><text class="wdp-paid">付费</text></view>
+            <text class="wdp-value" wx:if="{{item.dynamicLoaded}}">{{item.memoryTip}}</text>
+            <view class="wdp-loading" wx:else>生成中...</view>
+          </view>
+
+          <!-- ⑤ 联动例句（付费） -->
+          <view class="wdp-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+            <view class="wdp-sec-head"><text class="wdp-sec-num">⑤</text><text class="wdp-label">联动例句</text><text class="wdp-paid">付费</text></view>
+            <block wx:if="{{item.dynamicLoaded && item.example}}">
+              <text class="wdp-value en">{{item.example}}</text>
+              <text class="wdp-value zh" wx:if="{{item.exampleZh}}">{{item.exampleZh}}</text>
+            </block>
+            <view class="wdp-loading" wx:else>生成中...</view>
+          </view>
+
+          <!-- 付费引导 -->
+          <view class="wdp-section" wx:if="{{item.dynamicLocked}}">
+            <view class="wdp-locked">🔒 开通会员，解锁 AI 联想记忆 + 联动例句</view>
+          </view>
+        </block>
+      </view>
+
+      <view class="wdp-empty" wx:if="{{detailData.length === 0}}">没有标记的单词</view>
+    </scroll-view>
+
+    <view class="wdp-footer">
+      <text class="wdp-count">共 {{detailData.length}} 个单词</text>
+      <view class="wdp-ok-btn" bindtap="onClose">知道了</view>
+    </view>
+  </view>
+</view>

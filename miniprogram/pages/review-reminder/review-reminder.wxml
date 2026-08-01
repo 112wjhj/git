@@ -1,0 +1,37 @@
+<view class="page">
+  <!-- 顶部提示 -->
+  <view class="rr-header">
+    <text class="rr-title">{{articleTitle}}</text>
+    <text class="rr-hint">📖 通过阅读原文来巩固这些单词。反复读几遍，让单词在语境中自然记住。</text>
+  </view>
+
+  <!-- 正文 -->
+  <view class="article-area">
+    <view class="sentence-block" wx:for="{{renderedSentences}}" wx:key="index" wx:for-index="sIdx">
+      <view class="sentence-content">
+        <block wx:for="{{item.segments}}" wx:for-item="seg" wx:key="sSegIdx" wx:for-index="sSegIdx">
+          <text wx:if="{{seg.type === 'text'}}" class="seg-text">{{seg.content}}</text>
+          <text wx:elif="{{seg.type === 'review-word'}}" class="word-review" bindtap="onWordTap" data-word="{{seg.content}}">{{seg.content}}</text>
+          <text wx:elif="{{seg.type === 'word'}}" class="word-clickable" bindtap="onWordTap" data-word="{{seg.content}}">{{seg.content}}</text>
+        </block>
+        <text class="translate-btn {{item.showTranslation ? 'active' : ''}}" bindtap="onToggleTranslation" data-idx="{{sIdx}}">译</text>
+      </view>
+      <text class="sentence-zh" wx:if="{{item.showTranslation}}">{{item.zh}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="rr-actions">
+    <view class="rr-complete-btn" bindtap="onCompleteReview">✅ 完成复习</view>
+  </view>
+
+  <!-- 单词查词弹窗 -->
+  <view class="word-popup-mask" wx:if="{{wordPopup.show}}" bindtap="onClosePopup">
+    <view class="word-popup-card" catchtap="noop">
+      <view class="wp-close" bindtap="onClosePopup">✕</view>
+      <text class="wp-word">{{wordPopup.word}}</text>
+      <text class="wp-meaning" wx:if="{{wordPopup.meaning}}">{{wordPopup.meaning}}</text>
+      <text class="wp-meaning empty" wx:else>该单词不在你的词库中</text>
+    </view>
+  </view>
+</view>

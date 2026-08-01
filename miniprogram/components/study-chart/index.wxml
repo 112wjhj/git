@@ -1,0 +1,67 @@
+<view class="chart-card">
+  <!-- 标题 + 7/30 切换 -->
+  <view class="chart-header">
+    <text class="chart-title">📊 学习趋势</text>
+    <view class="chart-tabs">
+      <text class="chart-tab {{range === 7 ? 'active' : ''}}"
+            catchtap="onSwitchRange" data-range="7">7天</text>
+      <text class="chart-tab {{range === 30 ? 'active' : ''}}"
+            catchtap="onSwitchRange" data-range="30">30天</text>
+    </view>
+  </view>
+
+  <!-- Canvas 图表区 -->
+  <view class="chart-body" catchtap="onCloseTooltip">
+    <canvas
+      type="2d"
+      id="studyChart"
+      class="chart-canvas"
+      bindtap="onCanvasTap"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    ></canvas>
+
+    <!-- 点击柱形弹出的 tooltip -->
+    <view class="chart-tooltip {{tooltip.showBelow ? 'below' : ''}}"
+          wx:if="{{tooltip}}"
+          style="left:{{tooltip.x}}px;top:{{tooltip.y}}px"
+          catchtap="noop">
+      <text class="tt-date">{{tooltip.dateStr}}</text>
+      <view class="tt-content">
+        <text class="tt-total" wx:if="{{tooltip.count > 0}}">共 {{tooltip.count}} 词</text>
+        <text class="tt-row" wx:if="{{tooltip.newCount > 0}}">新学 {{tooltip.newCount}}</text>
+        <text class="tt-row" wx:if="{{tooltip.reviewCount > 0}}">复习 {{tooltip.reviewCount}}</text>
+        <text class="tt-empty" wx:if="{{tooltip.count === 0}}">这天没学习 😅</text>
+      </view>
+    </view>
+
+    <!-- 拖动跟随浮层（触摸交互） -->
+    <view class="touch-tooltip {{touchTooltip.showBelow ? 'below' : ''}}"
+          wx:if="{{touchTooltip}}"
+          style="left:{{touchTooltip.x}}px;top:{{touchTooltip.y}}px"
+          catchtap="noop">
+      <text class="tt-date">{{touchTooltip.dateStr}}</text>
+      <view class="tt-rows">
+        <view class="tt-row">
+          <text class="tt-label">新学</text>
+          <text class="tt-val">{{touchTooltip.newCount}}</text>
+        </view>
+        <view class="tt-row">
+          <text class="tt-label">复习</text>
+          <text class="tt-val">{{touchTooltip.reviewCount}}</text>
+        </view>
+        <view class="tt-row total">
+          <text class="tt-label">总计</text>
+          <text class="tt-val">{{touchTooltip.count}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态提示 -->
+  <view class="chart-empty" wx:if="{{isEmpty}}">
+    <text class="empty-hint">最近 {{range}} 天还没有学习记录</text>
+    <text class="empty-hint-sub">完成第一次学习后这里会出现柱形</text>
+  </view>
+</view>

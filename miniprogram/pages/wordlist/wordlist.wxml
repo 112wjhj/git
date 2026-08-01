@@ -48,14 +48,14 @@
       <view class="w-separator" wx:if="{{wlFilter === 'marked' && markedCount > 0 && i === markedCount}}"></view>
         <text class="w-idx">{{w.idx}}</text>
       <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
-        <view class="w-word-wrap" bindtap="onWordTap" data-word="{{w.word}}">
+        <view class="w-word-wrap" bindtap="onExpand" data-idx="{{i}}" data-word="{{w.word}}">
       <text class="w-mark" wx:if="{{w.marked}}">📌</text>
       <text class="w-frq frq-{{w.frq}}" wx:if="{{w.frq}}">●</text>
       <view class="w-word-info">
             <text class="w-word">{{w.word}}</text>
             <text class="w-phonetic" wx:if="{{w.phonetic}}">{{w.phonetic}}</text>
           </view>
-          <text class="w-speaker">🔊</text>
+          <text class="w-speaker" catchtap="onWordTap" data-word="{{w.word}}">🔊</text>
         </view>
       </view>
       <view class="w-divider" wx:if="{{showWord && showMeaning}}"></view>

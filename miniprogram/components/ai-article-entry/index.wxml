@@ -1,0 +1,16 @@
+<view class="ai-entry {{generating ? 'loading' : ''}}" bindtap="onTap">
+  <view class="ai-entry-top">
+    <text class="ai-entry-badge">🎁 AI 今日盲盒</text>
+    <text class="ai-entry-arrow">›</text>
+  </view>
+  <view class="ai-entry-body">
+    <text class="ai-entry-emoji">{{genre.emoji}}</text>
+    <view class="ai-entry-text">
+      <text class="ai-entry-title">AI 为你准备了【{{genre.label}}】</text>
+      <text class="ai-entry-desc">用今天学的 {{words.length}} 个单词，生成专属英语短文</text>
+    </view>
+  </view>
+</view>
+
+<!-- ★ 付费弹窗 -->
+<paywall show="{{showPaywall}}" feature="article" bind:paid="onPaywallPaid" bind:close="onPaywallClose" />

@@ -18,6 +18,14 @@
     </view>
   </view>
 
+  <!-- ★ 跳过筛选，直接开始 -->
+  <view class="skip-bar" wx:if="{{!showResult && !showWordList}}">
+    <view class="skip-btn" bindtap="onSkipToStudy">
+      <text class="skip-icon">⚡</text>
+      <text class="skip-text">跳过筛选，直接开始</text>
+    </view>
+  </view>
+
   <!-- 进度条 -->
   <view class="progress-section">
     <view class="progress-bar">
@@ -64,6 +72,10 @@
           <view class="mr-content">
             <text class="mr-label">释义</text>
             <text class="mr-text">{{currentWord.meaning}}</text>
+            <view class="etymology-row" wx:if="{{currentWord.etymology}}">
+              <text class="ety-label">词根</text>
+              <text class="ety-text">{{currentWord.etymology.r}} · {{currentWord.etymology.m}}</text>
+            </view>
           </view>
         </block>
         <view class="mr-placeholder" wx:else>

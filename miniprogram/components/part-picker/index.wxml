@@ -3,8 +3,8 @@
 
   <!-- ★ catch:tap="noop" → 阻断点击弹窗主体的冒泡，不会触发 onClose -->
   <view class="pp-sheet" catch:tap="noop">
-    <view class="pp-title">选择学习份数</view>
-    <view class="pp-desc">将 {{wordCount}} 个单词分为若干份，每天学一份新词</view>
+    <view class="pp-title">{{title}}</view>
+    <view class="pp-desc">{{desc || ('将 ' + wordCount + ' 个单词分为若干份，每天学一份新词')}}</view>
 
     <!-- 预设选项 -->
     <view class="pp-options">
@@ -28,7 +28,7 @@
       分为 {{selectedParts}} 份，每份约 {{wordsPerPart}} 个单词
     </view>
 
-    <!-- ★ 考频分配方式（三选一） -->
+    <!-- ★ 考频分配方式（二选一） -->
     <view class="pp-freq-group">
       <view class="pp-freq-item {{freqMode === 'concentrate' ? 'active' : ''}}"
             catch:tap="onSelectFreqMode" data-mode="concentrate">
@@ -40,14 +40,9 @@
         <text class="pp-freq-item-title">均匀分配到每份</text>
         <text class="pp-freq-item-desc">每份的高中低频数量相近</text>
       </view>
-      <view class="pp-freq-item {{freqMode === 'random' ? 'active' : ''}}"
-            catch:tap="onSelectFreqMode" data-mode="random">
-        <text class="pp-freq-item-title">随机乱序</text>
-        <text class="pp-freq-item-desc">不按考频，纯随机分配</text>
-      </view>
     </view>
 
     <!-- ★ catch:tap="onConfirm" → 确认按钮，阻断一切冒泡 -->
-    <view class="pp-confirm" catch:tap="onConfirm">建立</view>
+    <view class="pp-confirm" catch:tap="onConfirm">{{confirmText}}</view>
   </view>
 </view>

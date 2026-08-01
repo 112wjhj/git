@@ -1,0 +1,358 @@
+<view class="page" style="padding-bottom: {{tabBarPad}}px;">
+
+  <!-- ===== 1. 状态区 ===== -->
+  <view class="status-section">
+    <view class="status-card">
+      <view class="status-item">
+        <text class="status-num">{{masteredCount}}</text>
+        <text class="status-label">已掌握词汇</text>
+      </view>
+      <view class="status-divider"></view>
+      <view class="status-item">
+        <text class="status-num">{{totalLearned}}</text>
+        <text class="status-label">已学习单词</text>
+      </view>
+      <view class="status-divider"></view>
+      <view class="status-item">
+        <text class="status-num">{{isPro ? '∞' : '🔒'}}</text>
+        <text class="status-label">{{isPro ? '会员无限' : '需开通'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 语境练习场入口 ===== -->
+  <view class="practice-entry" bindtap="onGoPractice">
+    <text class="pe-icon">🎯</text>
+    <view class="pe-info">
+      <text class="pe-title">语境练习场</text>
+      <text class="pe-desc">5 步学习流 · 单词蜕变</text>
+    </view>
+    <text class="pe-arrow">›</text>
+  </view>
+
+  <!-- ===== 空状态 ===== -->
+  <view class="empty-state" wx:if="{{totalLearned === 0}}">
+    <text class="empty-icon">📚</text>
+    <text class="empty-title">还没有学习记录</text>
+    <text class="empty-desc">先去学习一些单词，再来生成 AI 语境短文吧</text>
+  </view>
+
+  <block wx:if="{{totalLearned > 0}}">
+
+    <!-- ===== 2. 选择单词（今日所学标签 + 更多入口） ===== -->
+    <view class="section">
+      <view class="section-title">选择单词{{selectedCount > 0 ? ' · 已选 ' + selectedCount : ''}}</view>
+
+      <!-- 今日所学单词标签 -->
+      <view class="today-words" wx:if="{{todayWords.length > 0}}">
+        <view class="word-tag {{selectedMap[item.word] ? 'selected' : ''}}"
+              wx:for="{{todayWords}}" wx:key="word"
+              data-word="{{item.word}}"
+              bindtap="onToggleTodayWord">
+          <text>{{item.word}}</text>
+        </view>
+        <!-- 更多入口（跳转完整选词页） -->
+        <view class="word-tag more-entry" bindtap="onOpenWordPicker">
+          <text>更多 ›</text>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="today-empty" wx:else>
+        <text class="today-empty-text">今天还没有学习单词</text>
+        <view class="word-tag more-entry" bindtap="onOpenWordPicker">
+          <text>选择其他单词 ›</text>
+        </view>
+      </view>
+
+      <!-- 生成按钮 -->
+      <view class="generate-bar">
+        <view class="generate-btn-inline {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
+          <text wx:if="{{!generating}}">✨ 生成短文{{selectedCount > 0 ? '（' + selectedCount + ' 个单词）' : ''}}</text>
+          <text wx:else>创作中...</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 4. 「笔灵」风格 + 语法选择 ===== -->
+    <view class="section">
+      <view class="section-title">文体风格</view>
+
+      <!-- ★ 「笔灵」智能风格匹配提示 -->
+      <view class="genre-match-hint" wx:if="{{showGenreMatch && autoGenreMatch}}">
+        <text class="genre-match-icon">✨</text>
+        <view class="genre-match-text">
+          <text class="genre-match-title">「笔灵」已根据你的单词，自动匹配了【{{autoGenreMatch.genreLabel}}】风格</text>
+          <text class="genre-match-detail" wx:if="{{autoGenreMatch.hitKeywords.length > 0}}">命中关键词：{{autoGenreMatch.hitKeywords}}</text>
+        </view>
+      </view>
+
+      <scroll-view class="genre-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <!-- ★ 推荐（系统智能匹配，默认选中，所有用户可用） -->
+        <view class="genre-card genre-recommend {{selectedGenre === 'biling' ? 'active' : ''}}" bindtap="onGenreSelect" data-key="biling">
+          <text class="genre-emoji">✨</text>
+          <text class="genre-label">推荐</text>
+        </view>
+        <!-- 手动选择风格（非会员锁定） -->
+        <view class="genre-card {{selectedGenre === item.key ? 'active' : ''}} {{!isGenreVip ? 'locked' : ''}}"
+              wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
+          <text class="genre-emoji">{{item.emoji}}</text>
+          <text class="genre-label">{{item.label}}</text>
+          <text class="genre-lock" wx:if="{{!isGenreVip}}">🔒</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- ===== ★ 语法句型选择（付费专属） ===== -->
+    <view class="section">
+      <view class="grammar-header" bindtap="onToggleGrammarPanel">
+        <text class="grammar-header-title">语法句型</text>
+        <text class="grammar-header-count" wx:if="{{selectedGrammarCount > 0}}">已选 {{selectedGrammarCount}}</text>
+        <text class="grammar-header-lock" wx:if="{{!isPro}}">🔒</text>
+        <text class="grammar-header-arrow">{{showGrammarPanel ? '▲' : '▼'}}</text>
+      </view>
+      <view class="grammar-panel" wx:if="{{showGrammarPanel}}">
+        <text class="grammar-tip" wx:if="{{selectedGrammarCount > 3}}">💡 选 1-3 种语法效果最佳，选太多会让文章不自然</text>
+
+        <!-- 📐 句型结构 -->
+        <view class="grammar-sub-title">📐 句型结构</view>
+        <view class="grammar-tags">
+          <view class="grammar-tag {{selectedGrammar[item.key] ? 'selected' : ''}} {{!isPro ? 'locked' : ''}}"
+            wx:for="{{grammarOptions}}" wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="onGrammarToggle">
+            <view class="grammar-tag-row">
+              <text class="grammar-tag-label">{{item.label}}</text>
+              <text class="grammar-tag-help" catch:tap="onGrammarTagTap" data-key="{{item.key}}">?</text>
+            </view>
+            <text class="grammar-tag-example">{{item.example}}</text>
+          </view>
+        </view>
+
+        <!-- ⏳ 时态语态 -->
+        <view class="grammar-divider"></view>
+        <view class="grammar-sub-title">⏳ 时态语态</view>
+        <view class="grammar-tags">
+          <view class="grammar-tag {{selectedGrammar[item.key] ? 'selected' : ''}} {{!isPro ? 'locked' : ''}}"
+            wx:for="{{tenseOptions}}" wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="onGrammarToggle">
+            <view class="grammar-tag-row">
+              <text class="grammar-tag-label">{{item.label}}</text>
+              <text class="grammar-tag-help" catch:tap="onGrammarTagTap" data-key="{{item.key}}">?</text>
+            </view>
+            <text class="grammar-tag-example">{{item.example}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 5. 文章展示 ===== -->
+    <view class="article-section animate-fadeIn" wx:if="{{showArticle && article}}" id="article-section">
+      <view class="article-genre-tag" wx:if="{{articleGenre}}">
+        <text>{{articleGenre.label}}</text>
+      </view>
+      <view class="article-title">{{article.title}}</view>
+
+      <!-- ★ 「笔灵」匹配依据（可折叠） -->
+      <view class="biling-basis" wx:if="{{autoGenreMatch}}" bindtap="onToggleBiling">
+        <view class="biling-summary">
+          <text class="biling-label">笔灵</text>
+          <text class="biling-text" wx:if="{{autoGenreMatch.hitCount > 0}}">根据 {{autoGenreMatch.hitCount}} 个关键词匹配了【{{autoGenreMatch.genreLabel}}】</text>
+          <text class="biling-text" wx:else>未匹配到明确风格，使用每日推荐【{{autoGenreMatch.genreLabel}}】</text>
+          <text class="biling-arrow">{{showBilingDetail ? '▲' : '▼'}}</text>
+        </view>
+        <view class="biling-detail" wx:if="{{showBilingDetail && autoGenreMatch.hitKeywords.length > 0}}">
+          <text class="biling-keyword" wx:for="{{autoGenreMatch.hitKeywords}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- ★ 文章正文：按句子分段，每句有译按钮 + 语法高亮 + 单词点击 -->
+      <view class="article-container">
+        <!-- 顶部操作栏 -->
+        <view class="article-actions">
+          <view class="favorite-btn" catch:tap="onFavorite">
+            <text>{{isFavorited ? '❤️ 已收藏' : '♡ 收藏'}}</text>
+          </view>
+          <view class="highlight-btn {{highlightMode ? 'active' : ''}}" catch:tap="onToggleHighlightMode">
+            <text>🖊️ {{highlightMode ? '标亮中' : '标亮'}}</text>
+          </view>
+        </view>
+
+        <view class="sentence-hint">{{highlightMode ? '点击单词标亮/取消 · 再点「标亮」退出' : '点击单词查看释义 · 点击「译」查看翻译'}}</view>
+
+        <block wx:for="{{article.paragraphs}}" wx:key="index">
+          <view class="paragraph">
+            <view class="sentence-row">
+              <view class="sentence-text" catch:tap="onWordTap">
+                <block wx:for="{{item.words}}" wx:for-item="w" wx:key="wordIndex">
+                  <text
+                    class="{{w.grammarType ? 'grammar-highlight' : (w.tenseType ? 'tense-highlight' : '')}} {{w.isInputWord ? 'input-word' : (w.word ? 'word-clickable' : '')}} {{highlightedWords[w.word] ? 'hl-marked' : ''}}"
+                    data-word="{{w.word}}"
+                  >{{w.text}}</text>
+                  <text>{{w.space}}</text>
+                </block>
+              </view>
+              <view class="translate-btn" catch:tap="onTranslate" data-index="{{index}}">
+                <text>译</text>
+              </view>
+            </view>
+            <view class="sentence-zh" wx:if="{{item.showZh}}">
+              <text>{{item.zh}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- ★ 本文使用的句型列表（折叠） -->
+      <view class="grammar-list-section" wx:if="{{article.grammarList.length > 0}}">
+        <view class="grammar-list-header" bindtap="onToggleGrammarList">
+          <text>📐 本文使用的句型（{{article.grammarList.length}} 处）</text>
+          <text class="grammar-list-arrow">{{showGrammarList ? '▲' : '▼'}}</text>
+        </view>
+        <view class="grammar-list-body" wx:if="{{showGrammarList}}">
+          <view class="grammar-list-item" wx:for="{{article.grammarList}}" wx:key="index">
+            <text class="grammar-list-type">{{item.type}}</text>
+            <text class="grammar-list-sentence">{{item.sentence}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- ★ 本文使用的时态列表（折叠） -->
+      <view class="grammar-list-section" wx:if="{{article.tenseList.length > 0}}">
+        <view class="grammar-list-header" bindtap="onToggleTenseList">
+          <text>⏳ 本文使用的时态（{{article.tenseList.length}} 处）</text>
+          <text class="grammar-list-arrow">{{showTenseList ? '▲' : '▼'}}</text>
+        </view>
+        <view class="grammar-list-body" wx:if="{{showTenseList}}">
+          <view class="grammar-list-item" wx:for="{{article.tenseList}}" wx:key="index">
+            <text class="grammar-list-type tense-type">{{item.type}}</text>
+            <text class="grammar-list-sentence">{{item.sentence}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 金句 + 中文翻译 -->
+      <view class="article-golden" wx:if="{{article.goldenLine}}">
+        <text class="golden-quote">"</text>
+        <text class="golden-text">{{article.goldenLine}}</text>
+        <text class="golden-quote">"</text>
+        <text class="golden-zh" wx:if="{{article.goldenLineZh}}">{{article.goldenLineZh}}</text>
+      </view>
+
+      <!-- 用词统计（折叠） -->
+      <view class="stats-toggle" bindtap="onToggleStats">
+        <text>本文使用了 {{usedWordCount}} 个已学单词</text>
+        <text class="toggle-arrow">{{showStats ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+      <view class="stats-detail" wx:if="{{showStats}}">
+        <view class="stats-words">
+          <text class="stats-word" wx:for="{{article.usedWords}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="unused-list" wx:if="{{article.unusedWords.length > 0}}">
+          <text class="unused-label">未使用：</text>
+          <text class="unused-word" wx:for="{{article.unusedWords}}" wx:key="word">{{item.word}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 操作按钮 ===== -->
+    <view class="section" wx:if="{{showArticle}}">
+      <view class="action-row">
+        <view class="action-btn" bindtap="onRegenerate">🔄 重新生成</view>
+        <view class="action-btn" bindtap="onChangeWords">🔀 换一批</view>
+        <view class="action-btn" bindtap="onPoster">🖼️ 炫耀一下</view>
+      </view>
+    </view>
+
+    <!-- ===== 成就图鉴 ===== -->
+    <view class="section" wx:if="{{achievementInfo}}">
+      <view class="section-title">
+        风格图鉴
+        <text class="collection-count">{{achievementInfo.collectionCount}}/{{achievementInfo.totalGenres}}</text>
+      </view>
+      <view class="genre-collection">
+        <view class="genre-collected {{achievementInfo.genreCollection[item.key] ? 'got' : ''}}"
+              wx:for="{{genres}}" wx:key="key">
+          <text class="genre-collected-emoji">{{item.emoji}}</text>
+          <text class="genre-collected-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="collection-hint">
+        已解锁 {{achievementInfo.collectionCount}} 种风格，继续探索更多故事类型
+      </view>
+    </view>
+
+    <!-- ===== 学习报告入口 ===== -->
+    <view class="section">
+      <view class="report-entry" bindtap="onReport">
+        <text class="report-entry-icon">📊</text>
+        <view class="report-entry-text">
+          <text class="report-entry-title">AI 学习报告</text>
+          <text class="report-entry-desc">AI 撰写你的本月学习总结</text>
+        </view>
+        <text class="report-entry-arrow">→</text>
+      </view>
+    </view>
+
+    <!-- ===== 7. 历史记录 ===== -->
+    <view class="section" wx:if="{{history.length > 0}}">
+      <view class="section-title">历史记录</view>
+      <view class="history-list">
+        <view class="history-item" wx:for="{{displayHistory}}" wx:key="date" data-index="{{index}}" bindtap="onHistoryTap">
+          <image class="history-cover" src="{{item.coverImage}}" mode="aspectFill" wx:if="{{item.coverImage}}"></image>
+          <view class="history-info">
+            <text class="history-title ellipsis">{{item.title}}</text>
+            <text class="history-meta">{{item.genre}} · {{item.dateText}}</text>
+          </view>
+          <view class="history-fav-btn" catch:tap="onToggleHistoryFav" data-index="{{index}}" data-title="{{item.title}}">
+            <text>{{item.isFavorited ? '❤️' : '♡'}}</text>
+          </view>
+          <text class="history-arrow">→</text>
+        </view>
+      </view>
+      <view class="history-toggle" wx:if="{{hiddenHistoryCount > 0}}" bindtap="onToggleHistory">
+        <text>{{historyExpanded ? '收起' : '展开更多 (' + hiddenHistoryCount + '篇)'}}</text>
+        <text class="toggle-arrow {{historyExpanded ? 'up' : ''}}">▾</text>
+      </view>
+    </view>
+
+  </block>
+
+  <!-- ===== 连续打卡礼包 ===== -->
+  <view class="gift-mask" wx:if="{{showStreakGift}}" bindtap="onStreakGiftClose">
+    <view class="gift-card" catchtap="noop">
+      <view class="gift-title">🎁 学习成就礼包</view>
+      <view class="gift-body">
+        <text class="gift-desc">恭喜你坚持连续打卡！这是对你努力的奖励：</text>
+        <view class="gift-coupon">
+          <text class="gift-coupon-title">{{streakGiftCoupon.title}}</text>
+          <text class="gift-coupon-desc">月卡仅 {{streakGiftCoupon.fee / 100}}元（原价{{streakGiftCoupon.originalFee / 100}}元）</text>
+          <text class="gift-coupon-time">⏰ 限时 1 小时有效</text>
+        </view>
+      </view>
+      <view class="gift-btn" catchtap="onStreakGiftClaim">立即领取</view>
+      <view class="gift-close" catchtap="onStreakGiftClose">稍后再说</view>
+    </view>
+  </view>
+
+  <!-- ===== 付费弹窗 ===== -->
+  <paywall show="{{showPaywall}}" feature="article" bankId="{{currentBankId}}" bind:paid="onPaywallPaid" bind:close="onPaywallClose" />
+
+  <!-- ===== ★ 单词释义浮动弹窗 ===== -->
+  <view class="word-popup-mask" wx:if="{{wordPopup.show}}" bindtap="onCloseWordPopup">
+  <view class="word-popup" style="top: {{wordPopup.top}}px; left: {{wordPopup.left}}px;" catch:tap="noop">
+    <view class="word-popup-header">
+      <view class="word-popup-word-row">
+        <text class="word-popup-word">{{wordPopup.word}}</text>
+        <text class="word-popup-phonetic" wx:if="{{wordPopup.phonetic}}">{{wordPopup.phonetic}}</text>
+      </view>
+      <view class="word-popup-speak" catchtap="onPlayWordAudio" data-word="{{wordPopup.word}}">
+        <text>🔊</text>
+      </view>
+    </view>
+    <view class="word-popup-meaning" wx:if="{{wordPopup.meaning}}">{{wordPopup.meaning}}</view>
+  </view>
+  </view>
+
+</view>

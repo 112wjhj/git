@@ -1,0 +1,72 @@
+<view class="page">
+  <!-- 标题 + 轮换进度 -->
+  <view class="practice-header">
+    <text class="practice-title">{{bankName}} · 语境练习场</text>
+    <text class="practice-progress">已练习 {{progress.used}}/{{progress.total}} 个单词（{{progress.percent}}%），第 {{progress.round}} 轮</text>
+  </view>
+
+  <!-- 当前学习流（进行中） -->
+  <view class="current-session" wx:if="{{currentSession}}">
+    <view class="cs-header">
+      <text class="cs-title">📚 当前学习流</text>
+      <text class="cs-date">{{currentSession.createdStr}}</text>
+    </view>
+    <view class="cs-progress">
+      <view class="cs-steps">
+        <view class="cs-step {{currentSession.currentStep > 1 ? 'done' : ''}} {{currentSession.currentStep === 1 ? 'active' : ''}}">📝</view>
+        <view class="cs-line {{currentSession.currentStep > 1 ? 'done' : ''}}"></view>
+        <view class="cs-step {{currentSession.currentStep > 2 ? 'done' : ''}} {{currentSession.currentStep === 2 ? 'active' : ''}}">📖</view>
+        <view class="cs-line {{currentSession.currentStep > 2 ? 'done' : ''}}"></view>
+        <view class="cs-step {{currentSession.currentStep > 3 ? 'done' : ''}} {{currentSession.currentStep === 3 ? 'active' : ''}}">✏️</view>
+        <view class="cs-line {{currentSession.currentStep > 3 ? 'done' : ''}}"></view>
+        <view class="cs-step {{currentSession.currentStep > 4 ? 'done' : ''}} {{currentSession.currentStep === 4 ? 'active' : ''}}">🎯</view>
+        <view class="cs-line {{currentSession.currentStep > 4 ? 'done' : ''}}"></view>
+        <view class="cs-step {{currentSession.currentStep > 5 ? 'done' : ''}} {{currentSession.currentStep === 5 ? 'active' : ''}}">💬</view>
+      </view>
+      <text class="cs-step-name">第 {{currentSession.currentStep}}/5 步 · {{currentSession.stepName}}</text>
+    </view>
+    <view class="cs-btn" bindtap="onContinueSession">继续学习 →</view>
+  </view>
+
+  <!-- 开始新学习流 -->
+  <view class="new-session-btn" bindtap="onStartNewSession">
+    <text class="ns-icon">✨</text>
+    <text class="ns-text">开始新学习流</text>
+    <text class="ns-arrow">›</text>
+  </view>
+
+  <!-- ★ 历史文章入口 -->
+  <view class="article-history-btn" bindtap="onViewArticleHistory">
+    <text class="ah-icon">📖</text>
+    <text class="ah-text">历史文章</text>
+    <text class="ah-arrow">›</text>
+  </view>
+
+  <!-- 历史学习流 -->
+  <view class="history-section" wx:if="{{historySessions.length > 0}}">
+    <text class="history-title">历史学习流（{{sessionCount}}）</text>
+    <view class="history-list">
+      <view class="history-item {{item.status === 'in_progress' ? 'active' : ''}}" wx:for="{{historySessions}}" wx:key="sessionId" bindtap="onViewSession" data-sessionid="{{item.sessionId}}">
+        <view class="hi-left">
+          <text class="hi-icon">{{item.stepIcon}}</text>
+          <view class="hi-info">
+            <text class="hi-title">{{item.article.title || '未生成文章'}}</text>
+            <text class="hi-meta">{{item.createdStr}} · {{item.status === 'completed' ? '✅ 已完成' : '第' + item.currentStep + '步 ' + item.stepName}}</text>
+          </view>
+        </view>
+        <text class="hi-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{sessionCount === 0}}">
+    <text class="empty-icon">🌱</text>
+    <text class="empty-text">还没有学习流记录</text>
+    <text class="empty-desc">点击上方"开始新学习流"，开启你的语境练习之旅</text>
+  </view>
+
+  <!-- 付费弹窗 -->
+  <paywall show="{{showPaywall}}" feature="context" bankId="{{bankId}}"
+           bind:paid="onPaywallPaid" bind:close="onPaywallClose" />
+</view>

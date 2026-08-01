@@ -1,0 +1,55 @@
+/* 会员服务协议页 */
+
+.agreement-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+}
+
+/* 标题：居中 */
+.agreement-title {
+  flex-shrink: 0;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1F2937;
+  text-align: center;
+  padding: 40rpx 40rpx 24rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+/* 正文滚动区 */
+.agreement-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.agreement-body {
+  padding: 32rpx 40rpx 60rpx;
+}
+
+.agreement-section {
+  margin-bottom: 36rpx;
+}
+
+.agreement-section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 16rpx;
+}
+
+.agreement-item {
+  margin-bottom: 12rpx;
+}
+
+/* 子条目缩进 */
+.agreement-item.bullet {
+  padding-left: 32rpx;
+}
+
+.agreement-text {
+  font-size: 26rpx;
+  color: #4B5563;
+  line-height: 1.7;
+}

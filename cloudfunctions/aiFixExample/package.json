@@ -1,0 +1,9 @@
+{
+  "name": "aiFixExample",
+  "version": "1.0.0",
+  "description": "AI例句生成 - 为单词生成符合释义的地道例句",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

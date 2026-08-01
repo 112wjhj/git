@@ -31,14 +31,18 @@ Component({
       observer: function () {
         this._updatePreview()
       }
-    }
+    },
+    // ★ 自定义标题/描述/确认按钮文案（首页"调整份数"复用本组件）
+    title: { type: String, value: '选择学习份数' },
+    desc: { type: String, value: '' },
+    confirmText: { type: String, value: '建立' }
   },
 
   data: {
     _visible: false,
     selectedParts: 10,
     customParts: '',
-    partOptions: [5, 10, 15, 20, 25, 30],
+    partOptions: [10, 15, 20],
     wordsPerPart: 0,
     freqMode: 'concentrate'
   },

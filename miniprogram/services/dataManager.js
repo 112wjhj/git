@@ -24,6 +24,7 @@ const KEYS = {
   STUDY_PLAN: 'qb_study_plan_',
   PROGRESS: 'qb_progress_',
   UNKNOWN_WORDS: 'qb_unknown_words_',
+  HARD_WORDS: 'qb_hard_words_',        // ★ 难词本（按 part 区分）
   BANK_PREFIX: 'qb_bank_',
   MAKEUP_DAYS: 'qb_makeup_days',
   CURRENT_BANK: 'qb_current_bank'  // ★ 当前选中词库持久化
@@ -33,7 +34,26 @@ const KEYS = {
 let _currentBankId = ''
 
 function get(key) { try { const r = wx.getStorageSync(key); return r ? JSON.parse(r) : null } catch (e) { return null } }
-function set(key, d) { try { wx.setStorageSync(key, JSON.stringify(d)) } catch (e) { console.error('[dataManager] 写入失败:', key, e.message || e) } }
+/**
+ * ★ 写入数据 — 改用 storageCleaner.safeSet（写入前自动检查空间）
+ *   核心数据 silent:false，写入失败时弹 Toast 提示用户清理
+ */
+function set(key, d) {
+  try {
+    var storageCleaner = require('../utils/storageCleaner')
+    var res = storageCleaner.safeSet(key, JSON.stringify(d), { silent: false })
+    if (!res.ok) {
+      console.error('[dataManager] 写入失败:', key, res.error)
+      // ★ P0 数据安全：失败必须向上抛出，让调用方（saveProgress/saveStudyPlan 等）的
+      //   try/catch 重试逻辑（_tryClearSpaceAndRetry / _emergencyCleanup）真正生效，
+      //   避免存储满时进度/生词静默丢失
+      throw new Error(res.error || '存储写入失败')
+    }
+  } catch (e) {
+    console.error('[dataManager] 写入失败:', key, e.message || e)
+    throw e
+  }
+}
 function remove(key) { try { wx.removeStorageSync(key) } catch (e) {} }
 
 // ===== 一次性数据迁移：旧全局 key → 新按词库 key =====
@@ -82,12 +102,19 @@ function setCurrentBankId(bankId, bankName) {
   _currentBankId = bankId || ''
 
   // ★ 持久化到 localStorage（杀进程不丢失）
-  const now = Date.now()
-  set(KEYS.CURRENT_BANK, {
-    bankId: _currentBankId,
-    bankName: bankName || '',
-    updatedAt: now
-  })
+  // ★ qb_current_bank 是轻量元数据：set() 现在失败会 throw，这里主动兜底——
+  //   1) getCurrentBankId 有 study_plan 遍历兜底，可自动恢复当前词库
+  //   2) 避免元数据写入失败劫持 saveStudyPlan 等调用方的清理重试流程
+  try {
+    const now = Date.now()
+    set(KEYS.CURRENT_BANK, {
+      bankId: _currentBankId,
+      bankName: bankName || '',
+      updatedAt: now
+    })
+  } catch (e) {
+    console.warn('[dataManager] 当前词库元数据写入失败（可恢复）:', e.message || e)
+  }
 }
 
 /**
@@ -173,6 +200,8 @@ function removeStudyPlan(bankId) {
   remove(KEYS.STUDY_PLAN + id)
   remove(KEYS.PROGRESS + id)
   remove(KEYS.UNKNOWN_WORDS + id)
+  remove(KEYS.HARD_WORDS + id)   // ★ 清理难词本
+  remove(KEYS.BANK_PREFIX + id)  // ★ 删除词库数据，确保重新下载最新释义
   // ★ 清除当前词库记录（如果删除的就是当前词库）
   const cur = get(KEYS.CURRENT_BANK)
   if (cur && cur.bankId === id) {
@@ -384,8 +413,81 @@ function getUnknownWords(bankId) {
 function saveUnknownWords(w, bankId) {
   const id = bankId || _currentBankId
   if (!id) return
-  set(KEYS.UNKNOWN_WORDS + id, w)
+  // ★ set() 失败会 throw：生词本是核心数据，清理后重试一次，避免静默丢失
+  try {
+    set(KEYS.UNKNOWN_WORDS + id, w)
+  } catch (e) {
+    console.error('[dataManager] ❌ 生词本保存失败（Storage 满）:', id, e.message || e)
+    _emergencyCleanup()
+    try { set(KEYS.UNKNOWN_WORDS + id, w) } catch (e2) { console.error('[dataManager] ❌ 清理后仍无法保存生词本:', id) }
+  }
 }
+
+// ===== 难词本（与"没印象"标记合并，基于 progress.marked + failCount 判定）=====
+/**
+ * ★ 难词判定：progress[wordId].marked === true && failCount >= 2
+ * 入本：复习页点"不记得"时 marked=true + failCount++，failCount>=2 即为难词
+ * 出本：连续 2 次复习点"记得"（consecutivePass>=2）时 marked=false
+ * ★ 不再使用独立的 qb_hard_words_ 集合，直接从 progress 查询，避免两套数据不一致
+ */
+
+/** 获取指定 part 的难词列表（返回 unknownWords 中符合条件的词条） */
+function getHardWords(bankId, part) {
+  const id = bankId || _currentBankId
+  if (!id) return []
+  const progress = getProgress(id)
+  const unknownWords = getUnknownWords(id) || []
+  return unknownWords.filter(function (w) {
+    const wp = progress[w.id]
+    if (!wp || !wp.marked || !wp.failCount || wp.failCount < 2) return false
+    if (part !== undefined && part !== null && wp.part !== part) return false
+    return true
+  })
+}
+
+/** 获取指定 part 的难词总数 */
+function getHardWordCount(bankId, part) {
+  return getHardWords(bankId, part).length
+}
+
+/** 检查某词是否为难词 */
+function isHardWord(bankId, part, wordId) {
+  const id = bankId || _currentBankId
+  if (!id) return false
+  const progress = getProgress(id)
+  const wp = progress[wordId]
+  if (!wp || !wp.marked || !wp.failCount || wp.failCount < 2) return false
+  if (part !== undefined && part !== null && wp.part !== part) return false
+  return true
+}
+
+/** ★ 标记难词（设置 marked=true，兼容旧调用） */
+function addHardWord(bankId, part, wordId, failCount) {
+  const id = bankId || _currentBankId
+  if (!id) return
+  const progress = getProgress(id)
+  const wp = progress[wordId]
+  if (wp) {
+    wp.marked = true
+    if (failCount) wp.failCount = failCount
+    saveProgress(progress, id)
+  }
+}
+
+/** ★ 移出难词本（取消 marked，兼容旧调用） */
+function removeHardWord(bankId, part, wordId) {
+  const id = bankId || _currentBankId
+  if (!id) return
+  const progress = getProgress(id)
+  const wp = progress[wordId]
+  if (wp) {
+    wp.marked = false
+    saveProgress(progress, id)
+  }
+}
+
+
+
 
 // ===== 今日复习单词（用于极速自测）=====
 function getTodayReviewedWords(bankId) {
@@ -408,7 +510,16 @@ function getTodayReviewedWords(bankId) {
 
 // ===== 词库 =====
 async function getBank(id) { return get(KEYS.BANK_PREFIX + id) }
-async function saveBank(id, d) { set(KEYS.BANK_PREFIX + id, d) }
+async function saveBank(id, d) {
+  // ★ set() 失败会 throw：词库数据可重新下载，但尽量清理后重试一次
+  try {
+    set(KEYS.BANK_PREFIX + id, d)
+  } catch (e) {
+    console.error('[dataManager] ❌ 词库保存失败（Storage 满）:', id, e.message || e)
+    _emergencyCleanup()
+    try { set(KEYS.BANK_PREFIX + id, d) } catch (e2) { console.error('[dataManager] ❌ 清理后仍无法保存词库:', id) }
+  }
+}
 
 // ===== 七遍阶段定义 =====
 const STAGE_NAMES = ['待学习', '第1遍·初次背诵', '第2遍·立刻复习',
@@ -1173,11 +1284,12 @@ function exportUnknownWords(bankId) {
       })
     }
   }
+  var plan = getStudyPlan(id)
   var data = {
     version: 1,
     exportTime: Date.now(),
     type: 'unknown_words',
-    bankName: result.length > 0 ? '' : id,
+    bankName: (plan && plan.bankName) || id,
     words: result
   }
   return JSON.stringify(data, null, 2)
@@ -1402,6 +1514,61 @@ function getTodayLearnCount() {
   return count
 }
 
+/**
+ * ★ 获取最近 N 天的每日学习统计（新学 + 复习，跨所有词库）
+ * 用于首页"学习趋势"柱状图
+ * @param {number} days - 天数（7 或 30）
+ * @returns {Array<{dateStr, ts, count, newCount, reviewCount}>}
+ */
+function getDailyStats(days) {
+  var allPlans = getAllStudyPlans()
+  var now = new Date()
+  var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+
+  // 初始化最近 N 天的桶
+  var buckets = {}
+  var dateList = []
+  for (var i = days - 1; i >= 0; i--) {
+    var d = new Date(todayStart - i * 86400000)
+    var dStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+    buckets[dStr] = { dateStr: dStr, ts: d.getTime(), count: 0, newCount: 0, reviewCount: 0 }
+    dateList.push(dStr)
+  }
+
+  function tsToDateStr(ts) {
+    var d = new Date(ts)
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+  }
+
+  // 遍历所有词库的 progress
+  for (var j = 0; j < allPlans.length; j++) {
+    var progress = getProgress(allPlans[j].bankId)
+    if (!progress) continue
+    for (var id in progress) {
+      var wp = progress[id]
+      if (!wp) continue
+
+      var newStr = wp.firstStudyAt ? tsToDateStr(wp.firstStudyAt) : null
+      var reviewStr = wp.lastReviewedAt ? tsToDateStr(wp.lastReviewedAt) : null
+
+      // 新学
+      if (newStr && buckets[newStr]) {
+        buckets[newStr].newCount++
+        buckets[newStr].count++
+      }
+
+      // 复习（避免与新学同一天重复计数）
+      if (reviewStr && buckets[reviewStr] && reviewStr !== newStr) {
+        buckets[reviewStr].reviewCount++
+        buckets[reviewStr].count++
+      }
+    }
+  }
+
+  // 转为数组（按日期升序）
+  return dateList.map(function (s) { return buckets[s] })
+}
+
 /** 获取打卡记录 */
 function _getCheckinRecords() {
   try { return wx.getStorageSync(CHECKIN_RECORDS_KEY) || {} } catch (e) { return {} }
@@ -1513,7 +1680,13 @@ function getStreakInfo(bankId) {
     }
   }
 
-  const checkedInToday = todayWords > 0
+  // ★ 基于实际打卡记录判断（修复：之前只看 todayWords，当天只复习/仅打卡未学新词会误报 false）
+  //   打卡记录以本地日期字符串为 key（tryDailyCheckin 用 _getTodayStr() 写入），
+  //   同时兼容 UTC 格式（toISOString）以防历史数据用 UTC 日期写入
+  const todayStr = _getTodayStr()
+  const todayUtcStr = new Date().toISOString().slice(0, 10)
+  const checkinRec = _getCheckinRecords()
+  const checkedInToday = todayWords > 0 || !!(checkinRec && (checkinRec[todayStr] || checkinRec[todayUtcStr]))
 
   return { streakDays, checkedInToday, todayWords }
 }
@@ -1523,7 +1696,13 @@ function getStreakInfo(bankId) {
  * @returns {{ canMakeup: boolean, makeupCountThisMonth: number, missedDays: string[] }}
  */
 function getMakeupInfo() {
-  const makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
+  // ★ 与 getStreakInfo/getMonthStudyDates 一致：storage 读取包 try/catch，异常静默降级
+  let makeupDays = []
+  try {
+    makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
+  } catch (e) {
+    makeupDays = []
+  }
   const makeupDaysArr = Array.isArray(makeupDays) ? makeupDays : []
 
   // 当月补签次数统计
@@ -1737,14 +1916,37 @@ function _rebuildUnknownWordsFromLocalBank(bankId, progress) {
   if (!bankId) return
   const bank = get(KEYS.BANK_PREFIX + bankId)
   if (!bank || !bank.words || bank.words.length === 0) return
-  const words = bank.words.map(w => {
-    const wp = progress ? (progress[w.id] || {}) : {}
-    // ★ 保留 bank.words 的所有字段（含 syllables 音节拆分），仅覆盖 part
-    return { ...w, part: wp.part || w.part || 1 }
-  })
-  // 按 part 排序，保证份内顺序稳定
-  words.sort((a, b) => a.part - b.part || a.word.localeCompare(b.word))
-  set(KEYS.UNKNOWN_WORDS + bankId, words)
+
+  // ★ 检查 progress 中是否有 part 信息
+  var hasPartInfo = false
+  if (progress) {
+    for (var wordId in progress) {
+      if (progress[wordId] && progress[wordId].part) { hasPartInfo = true; break }
+    }
+  }
+
+  if (hasPartInfo) {
+    // 有 part 信息 → 从 progress 恢复
+    var words = bank.words.map(function (w) {
+      var wp = progress ? (progress[w.id] || {}) : {}
+      return Object.assign({}, w, { part: wp.part || w.part || 1 })
+    })
+    words.sort(function (a, b) { return a.part - b.part || a.word.localeCompare(b.word) })
+    set(KEYS.UNKNOWN_WORDS + bankId, words)
+  } else {
+    // ★ 无 part 信息（新用户/数据丢失）→ 用 splitIntoParts 重新分份，避免全部堆在第一份
+    var plan = getStudyPlan(bankId)
+    var partCount = (plan && plan.partCount) || 10
+    var parts = splitIntoParts(bank.words, partCount, bankId, 'even')
+    var words2 = []
+    parts.forEach(function (partWords, partIdx) {
+      partWords.forEach(function (w) {
+        words2.push(Object.assign({}, w, { part: partIdx + 1 }))
+      })
+    })
+    set(KEYS.UNKNOWN_WORDS + bankId, words2)
+    console.log('[dataManager] _rebuildUnknownWordsFromLocalBank: 重新分份', words2.length, '词→', partCount, '份')
+  }
 }
 
 
@@ -1753,9 +1955,10 @@ module.exports = {
   getStudyPlan, saveStudyPlan, removeStudyPlan, getAllStudyPlans,
   getProgress, getProgressLite, saveProgress, getWordProgress, updateWordProgress,
   getUnknownWords, saveUnknownWords,
+  getHardWords, getHardWordCount, isHardWord, addHardWord, removeHardWord,
   getTodayReviewedWords,
   getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates,
-  getDailyGoal, setDailyGoal, getTodayLearnCount, tryDailyCheckin,
+  getDailyGoal, setDailyGoal, getTodayLearnCount, getDailyStats, tryDailyCheckin,
   getBank, saveBank,
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
   calcNextReview, getStats, splitIntoParts,

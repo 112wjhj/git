@@ -1,0 +1,9 @@
+{
+  "name": "aiGenerateWordDetail",
+  "version": "1.0.0",
+  "description": "AI 单词五维详解生成",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

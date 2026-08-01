@@ -1,0 +1,95 @@
+/* ===== 历史文章阅读器 — 与 practice-article 样式一致 ===== */
+.reader-page { min-height: 100vh; background: #F5F0FF; padding: 24rpx; box-sizing: border-box; padding-bottom: 80rpx; }
+
+/* 标题 */
+.article-title { font-size: 34rpx; font-weight: 800; color: #1A1A2E; display: block; margin-bottom: 8rpx; }
+.article-meta { display: flex; gap: 16rpx; margin-bottom: 16rpx; }
+.article-genre { font-size: 22rpx; color: #6366F1; background: #EEF2FF; padding: 4rpx 14rpx; border-radius: 20rpx; }
+
+/* 全局开关 */
+.translation-toggle { display: flex; align-items: center; justify-content: center; background: #F3F4F6; border-radius: 12rpx; padding: 14rpx; margin-bottom: 20rpx; }
+.translation-toggle:active { background: #E5E7EB; }
+.tt-text { font-size: 26rpx; color: #374151; font-weight: 500; }
+
+/* 正文 */
+.article-content { line-height: 2; }
+.article-sentence { margin-bottom: 20rpx; }
+.sentence-en-row { display: flex; align-items: flex-start; gap: 8rpx; }
+.sentence-en-words { flex: 1; }
+.sentence-en-words > text { font-size: 28rpx; color: #374151; }
+.word-bank { background: #E3F2FD; border-radius: 4rpx; padding: 0 4rpx; font-weight: 600; color: #1565C0; }
+.word-bank:active { background: #BBDEFB; }
+.word-clickable { color: #374151; }
+.word-clickable:active { background: #F3F4F6; border-radius: 4rpx; }
+
+/* 小圆点 */
+.sentence-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; margin-top: 16rpx; transition: all 0.2s; }
+.sentence-dot.active { background: #6366F1; transform: scale(1.3); }
+.sentence-dot:active { background: #6366F1; }
+
+/* 知识卡片 */
+.knowledge-card { background: #F8FAFE; border-radius: 12rpx; padding: 20rpx; margin-top: 10rpx; border: 1rpx solid #E5E7EB; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); }
+.kc-section { padding: 4rpx 0; }
+.kc-divider { height: 1rpx; background: #E5E7EB; margin: 10rpx 0; }
+.kc-label { font-size: 22rpx; color: #9CA3AF; font-weight: 600; display: block; margin-bottom: 4rpx; }
+.kc-text { font-size: 26rpx; color: #374151; line-height: 1.6; display: block; }
+.kc-tag-row { display: flex; align-items: center; gap: 8rpx; margin-bottom: 4rpx; }
+.kc-tag { font-size: 18rpx; padding: 2rpx 10rpx; border-radius: 10rpx; font-weight: 600; color: #FFF; }
+.kc-tag.grammar { background: #10B981; }
+.kc-tag.tense { background: #F59E0B; }
+.kc-tag.pattern { background: #6366F1; }
+.kc-name { font-size: 24rpx; font-weight: 700; color: #1A1A2E; }
+.kc-structure { font-size: 22rpx; color: #6366F1; display: block; margin-top: 4rpx; }
+.kc-explanation { font-size: 22rpx; color: #6B7280; line-height: 1.5; display: block; margin-top: 4rpx; }
+.kc-example { font-size: 22rpx; color: #9CA3AF; font-style: italic; display: block; margin-top: 4rpx; }
+.kc-analysis { font-size: 24rpx; color: #374151; line-height: 1.7; display: block; }
+
+/* 金句 */
+.reader-golden { background: linear-gradient(135deg, #FFF8EC 0%, #FFFBEB 100%); border-left: 6rpx solid #F59E0B; border-radius: 16rpx; padding: 32rpx; margin: 24rpx 0; }
+.golden-quote { font-size: 56rpx; color: #F59E0B; font-weight: 800; line-height: 1; }
+.golden-text { font-size: 30rpx; color: #92400E; font-style: italic; line-height: 1.8; display: block; margin: 8rpx 0; }
+.golden-zh { font-size: 24rpx; color: #B45309; display: block; }
+
+/* 用词统计 */
+.coverage-section { margin-top: 24rpx; border-top: 1rpx solid #F1F5F9; padding-top: 16rpx; }
+.coverage-title { font-size: 24rpx; color: #6B7280; display: block; margin-bottom: 12rpx; }
+.coverage-words { display: flex; flex-wrap: wrap; gap: 10rpx; }
+.coverage-word { font-size: 22rpx; color: #6366F1; background: #EEF2FF; padding: 4rpx 14rpx; border-radius: 16rpx; }
+
+/* 核心单词 */
+.core-words-section { margin-top: 24rpx; border-top: 1rpx solid #F1F5F9; padding-top: 16rpx; }
+.cw-section-title { font-size: 28rpx; font-weight: 700; color: #1A1A2E; margin-bottom: 12rpx; display: block; }
+.cw-list { display: flex; flex-direction: column; gap: 12rpx; }
+.cw-item { background: #F8FAFE; border-radius: 12rpx; padding: 16rpx 20rpx; border: 1rpx solid #EEF2FF; }
+.cw-item-header { display: flex; align-items: center; gap: 12rpx; margin-bottom: 4rpx; }
+.cw-word { font-size: 28rpx; font-weight: 700; color: #1A1A2E; }
+.cw-freq { font-size: 20rpx; padding: 2rpx 12rpx; border-radius: 16rpx; font-weight: 600; }
+.cw-freq.high { color: #10B981; background: #ECFDF5; border: 1rpx solid #A7F3D0; }
+.cw-freq.medium { color: #F59E0B; background: #FFFBEB; border: 1rpx solid #FDE68A; }
+.cw-freq.low { color: #6B7280; background: #F3F4F6; border: 1rpx solid #E5E7EB; }
+.cw-reason { font-size: 24rpx; color: #6B7280; line-height: 1.5; }
+
+/* 语法/时态/句型折叠列表 */
+.grammar-list-section { background: #FFF; border-radius: 12rpx; padding: 20rpx 24rpx; margin-top: 16rpx; }
+.grammar-list-header { display: flex; justify-content: space-between; align-items: center; font-size: 26rpx; font-weight: 600; color: #374151; }
+.grammar-list-arrow { font-size: 22rpx; color: #9CA3AF; }
+.grammar-list-body { margin-top: 12rpx; }
+.grammar-list-item { margin-bottom: 12rpx; padding: 14rpx; background: #F8FAFE; border-radius: 10rpx; }
+.grammar-list-type { font-size: 24rpx; font-weight: 700; color: #10B981; display: block; margin-bottom: 4rpx; }
+.grammar-list-type.tense-type { color: #F59E0B; }
+.grammar-list-type.pattern-type { color: #6366F1; }
+.grammar-list-sentence { font-size: 24rpx; color: #374151; line-height: 1.5; display: block; font-style: italic; }
+.grammar-list-explanation { font-size: 22rpx; color: #6B7280; line-height: 1.4; display: block; margin-top: 4rpx; }
+
+/* 加载中 */
+.reader-loading { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F5F0FF; }
+.loading-icon { font-size: 64rpx; margin-bottom: 16rpx; }
+.loading-text { font-size: 28rpx; color: #6366F1; }
+
+/* 单词查词弹窗 */
+.word-popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); z-index: 10000; display: flex; align-items: center; justify-content: center; }
+.word-popup-card { position: relative; width: 80%; max-width: 400rpx; background: #FFF; border-radius: 20rpx; padding: 40rpx 32rpx 32rpx; box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.12); }
+.wp-close { position: absolute; right: 16rpx; top: 16rpx; font-size: 32rpx; color: #9CA3AF; padding: 8rpx; }
+.wp-word { font-size: 40rpx; font-weight: 800; color: #1A1A2E; display: block; margin-bottom: 12rpx; }
+.wp-meaning { font-size: 28rpx; color: #374151; line-height: 1.6; display: block; }
+.wp-meaning.empty { color: #9CA3AF; font-style: italic; }

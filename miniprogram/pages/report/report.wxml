@@ -1,0 +1,228 @@
+<view class="page">
+
+  <!-- ===== 加载态 ===== -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-card">
+      <view class="loading-icon">✨</view>
+      <text class="loading-text">{{loadingText}}</text>
+      <text class="loading-hint">AI 正在分析你的学习数据，撰写专属报告</text>
+    </view>
+  </view>
+
+  <!-- ===== 错误态 ===== -->
+  <view class="error-state" wx:elif="{{loadError}}">
+    <view class="error-card">
+      <text class="error-icon">😔</text>
+      <text class="error-title">报告生成失败</text>
+      <text class="error-msg">{{loadError}}</text>
+      <view class="error-btn" bindtap="onRetry">重新生成</view>
+    </view>
+  </view>
+
+  <!-- ===== 空状态 ===== -->
+  <view class="empty-state" wx:elif="{{emptyState}}">
+    <view class="empty-card">
+      <text class="empty-icon">📚</text>
+      <text class="empty-title">还没有学习记录</text>
+      <text class="empty-desc">先去学习几天单词，再来查看本月学习报告吧</text>
+      <view class="empty-btn" bindtap="onGoStudy">去学习</view>
+    </view>
+  </view>
+
+  <!-- ===== 报告主体 ===== -->
+  <block wx:elif="{{pages.length > 0}}">
+
+    <!-- 背景图 -->
+    <image wx:if="{{coverImage}}" src="{{coverImage}}" mode="aspectFill" class="bg-image {{coverLoaded ? 'loaded' : ''}}" bindload="onCoverLoad" />
+    <view class="bg-overlay"></view>
+
+    <!-- 顶部 -->
+    <view class="report-header">
+      <view class="header-left">
+        <text class="header-month">{{monthLabel}}</text>
+        <text class="header-title">学习报告</text>
+      </view>
+      <view class="regen-btn" bindtap="onRegenerate">
+        <text>🔄 刷新</text>
+      </view>
+    </view>
+
+    <!-- 分页器 -->
+    <swiper class="report-swiper" current="{{currentPage}}" bindchange="onPageChange" duration="400" easing-function="easeInOut" next-margin="0" previous-margin="0">
+
+      <!-- ===== 第 1 页：本月概览 ===== -->
+      <swiper-item class="swiper-item">
+        <scroll-view scroll-y class="page-scroll">
+          <view class="page-content">
+            <view class="page-icon">{{pages[0].icon}}</view>
+            <text class="page-title">{{pages[0].title}}</text>
+
+            <!-- 数据卡片 -->
+            <view class="stats-grid">
+              <view class="stat-card">
+                <text class="stat-num">{{stats.newWords}}</text>
+                <text class="stat-label">新学单词</text>
+              </view>
+              <view class="stat-card">
+                <text class="stat-num">{{stats.studyDays}}</text>
+                <text class="stat-label">学习天数</text>
+              </view>
+              <view class="stat-card">
+                <text class="stat-num">{{stats.streakDays}}</text>
+                <text class="stat-label">连续打卡</text>
+              </view>
+            </view>
+
+            <!-- AI 段落 -->
+            <view class="paragraph" wx:for="{{pages[0].paragraphs}}" wx:key="index">
+              <text>{{item}}</text>
+            </view>
+
+            <!-- 鼓励语 -->
+            <view class="encourage-box" wx:if="{{pages[0].encourage}}">
+              <text class="encourage-quote">"</text>
+              <text class="encourage-text">{{pages[0].encourage}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </swiper-item>
+
+      <!-- ===== 第 2 页：学习节奏 ===== -->
+      <swiper-item class="swiper-item">
+        <scroll-view scroll-y class="page-scroll">
+          <view class="page-content">
+            <view class="page-icon">{{pages[1].icon}}</view>
+            <text class="page-title">{{pages[1].title}}</text>
+
+            <!-- 每日柱状图 -->
+            <view class="chart-box">
+              <view class="chart-bars">
+                <view class="bar-col" wx:for="{{dailyStats}}" wx:key="dateStr">
+                  <view class="bar-fill" style="height: {{item.count > 0 ? (item.count * 100 / maxDailyCount) : 0}}%"></view>
+                  <text class="bar-label">{{item.dateStr.substring(5)}}</text>
+                </view>
+              </view>
+              <view class="chart-legend">
+                <text class="legend-item">📊 峰值：{{stats.peakDay.date}} 学了 {{stats.peakDay.count}} 个</text>
+                <text class="legend-item">📈 日均：{{stats.avgPerDay}} 个/天</text>
+              </view>
+            </view>
+
+            <!-- AI 段落 -->
+            <view class="paragraph" wx:for="{{pages[1].paragraphs}}" wx:key="index">
+              <text>{{item}}</text>
+            </view>
+
+            <view class="encourage-box" wx:if="{{pages[1].encourage}}">
+              <text class="encourage-quote">"</text>
+              <text class="encourage-text">{{pages[1].encourage}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </swiper-item>
+
+      <!-- ===== 第 3 页：AI 短文回顾 ===== -->
+      <swiper-item class="swiper-item">
+        <scroll-view scroll-y class="page-scroll">
+          <view class="page-content">
+            <view class="page-icon">{{pages[2].icon}}</view>
+            <text class="page-title">{{pages[2].title}}</text>
+
+            <!-- 数据卡片 -->
+            <view class="stats-grid">
+              <view class="stat-card">
+                <text class="stat-num">{{stats.articlesGenerated}}</text>
+                <text class="stat-label">AI 短文</text>
+              </view>
+              <view class="stat-card">
+                <text class="stat-num">{{stats.totalUsedWords}}</text>
+                <text class="stat-label">使用单词</text>
+              </view>
+              <view class="stat-card">
+                <text class="stat-num">{{stats.coverageRate}}%</text>
+                <text class="stat-label">词覆盖率</text>
+              </view>
+            </view>
+
+            <!-- 风格分布 -->
+            <view class="genre-list" wx:if="{{stats.genreDistribution.length > 0}}">
+              <text class="genre-list-title">本月风格分布</text>
+              <view class="genre-item" wx:for="{{stats.genreDistribution}}" wx:key="label">
+                <text class="genre-emoji">{{item.emoji}}</text>
+                <text class="genre-label">{{item.label}}</text>
+                <text class="genre-count">{{item.count}} 篇</text>
+              </view>
+            </view>
+
+            <!-- AI 段落 -->
+            <view class="paragraph" wx:for="{{pages[2].paragraphs}}" wx:key="index">
+              <text>{{item}}</text>
+            </view>
+
+            <view class="encourage-box" wx:if="{{pages[2].encourage}}">
+              <text class="encourage-quote">"</text>
+              <text class="encourage-text">{{pages[2].encourage}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </swiper-item>
+
+      <!-- ===== 第 4 页：鼓励 & 建议 ===== -->
+      <swiper-item class="swiper-item">
+        <scroll-view scroll-y class="page-scroll">
+          <view class="page-content">
+            <view class="page-icon">{{pages[3].icon}}</view>
+            <text class="page-title">{{pages[3].title}}</text>
+
+            <!-- 累计数据卡片 -->
+            <view class="stats-grid">
+              <view class="stat-card">
+                <text class="stat-num">{{stats.totalLearned}}</text>
+                <text class="stat-label">累计已学</text>
+              </view>
+              <view class="stat-card">
+                <text class="stat-num">{{stats.totalMastered}}</text>
+                <text class="stat-label">累计已掌握</text>
+              </view>
+            </view>
+
+            <!-- AI 段落 -->
+            <view class="paragraph" wx:for="{{pages[3].paragraphs}}" wx:key="index">
+              <text>{{item}}</text>
+            </view>
+
+            <!-- 建议列表 -->
+            <view class="suggestion-box" wx:if="{{suggestions.length > 0}}">
+              <text class="suggestion-title">💡 下月学习建议</text>
+              <view class="suggestion-item" wx:for="{{suggestions}}" wx:key="index">
+                <text class="suggestion-num">{{index + 1}}</text>
+                <text class="suggestion-text">{{item}}</text>
+              </view>
+            </view>
+
+            <!-- 鼓励语 -->
+            <view class="encourage-box" wx:if="{{pages[3].encourage}}">
+              <text class="encourage-quote">"</text>
+              <text class="encourage-text">{{pages[3].encourage}}</text>
+            </view>
+
+            <!-- 分享按钮 -->
+            <button class="share-btn" open-type="share">
+              <text>📤 分享给好友</text>
+            </button>
+          </view>
+        </scroll-view>
+      </swiper-item>
+
+    </swiper>
+
+    <!-- 分页指示器 -->
+    <view class="page-indicator">
+      <view class="dot {{currentPage === idx ? 'active' : ''}}" wx:for="{{pages}}" wx:for-index="idx" wx:key="idx"></view>
+    </view>
+  </block>
+
+  <!-- ===== 付费弹窗 ===== -->
+  <paywall show="{{showPaywall}}" feature="article" bind:paid="onPaywallPaid" bind:close="onPaywallClose" />
+
+</view>

@@ -5,6 +5,20 @@ const exampleLookup = require('../../utils/exampleLookup')
 const { getMotivationalText } = require('../../utils/motivationalTexts')
 const motivation = require('../../utils/motivation')
 const { editDist, lcsLen, jaccard, guessSyllables } = require('../../utils/stringDistance')
+const aiArticleService = require('../../services/aiArticleService')
+const membershipService = require('../../services/membershipService')
+const wordDetailManager = require('../../utils/wordDetailManager')
+
+// ★ 造句功能：动态推荐选词工具
+const SENTENCE_MAX = 15
+const SENTENCE_MIN = 3
+
+function getRecommendedCount(todayMarkedTotal) {
+  if (todayMarkedTotal >= 20) return 12
+  if (todayMarkedTotal >= 10) return 8
+  if (todayMarkedTotal >= SENTENCE_MIN) return todayMarkedTotal
+  return 0
+}
 
 // 复习类型 → 对应 stage（即已完成第几遍，当前要复习下一遍）
 const TYPE_STAGE = { '30min': 2, '12h': 3, '36h': 4, '84h': 5, '168h': 6 }
@@ -24,10 +38,12 @@ function formatCountdown(ms) {
 
 Page({
   data: {
+    topHidden: false,
     reviewType: '', reviewTitle: '', part: 1,
     words: [], currentWord: null, wordIndex: 0,
     totalCount: 0, reviewedCount: 0, progressPercent: 0,
     revealed: false, showDone: false, nextHint: '',
+    detailMarkedCount: 0, detailMarked: false, showDetailPopup: false, detailData: [],
     // 打卡信息
     streakDays: 0,
     todayWords: 0,
@@ -39,18 +55,47 @@ Page({
     waitingPercent: 0,
     waitingTotalMs: 0,
     confusables: [],
-    posterData: null
+    posterData: null,
+    hardWordsHint: '',  // ★ 难词/攻坚遍提示
+    aiEntryWords: [],  // ★ AI 语境短文入口：本次复习的单词列表
+    // ★ AI 造句功能
+    aiSentenceWords: [],
+    showSentenceConfirm: false,
+    sentenceSelectOpen: false,
+    sentenceSelectWords: [],
+    sentenceSelectedMap: {},
+    sentenceSelectedCount: 0,
+    articleStatus: '',
+    articleBannerText: '',
+    articleBannerHidden: false,
+    // ★ AI 造句按钮：锁定/隐藏/付费墙
+    aiBtnHidden: false,
+    isArticleVip: false,
+    showSentencePaywall: false,
+    currentBankId: '',
   },
 
   _nextReviewAt: 0,
   _waitingTimer: null,
+  _smartRepeatCount: {},  // ★ 智能加练：{ wordId: count }
   _prefixIndex: null,
   _saveKey: '',
   _initialTotal: 0,       // 本轮最初的总单词数（用于进度条持久化）
+  _wordShowTime: 0,       // ★ 软信号：当前词显示时刻
 
   onLoad(options) {
     console.log('===== [review debug] onLoad 开始 =====')
-    console.log('[review debug] options:', JSON.stringify(options))
+        console.log('[review debug] options:', JSON.stringify(options))
+
+    // ★ 标记词复习模式
+    if (options.markedReview === '1') {
+      this._markedReviewMode = true
+      this.setData({ reviewTitle: '标记词复习', studyTip: motivation.getStudyTip() })
+      this._loadMarkedWords()
+      this._initConfusableIndex()
+      return
+    }
+
     const type = options.type || '12h'
     const part = parseInt(options.part || '1')
     const nextReviewAt = parseInt(options.nextReviewAt || '0')
@@ -72,10 +117,14 @@ Page({
 
     this.loadWords(type, part)
     this._initConfusableIndex()
+    this._checkPendingGenerate()
   },
 
   onShow() {
     if (this._isUnloading) return
+    // ★ 刷新 AI 造句按钮会员态 + 隐藏开关
+    this._refreshArticleVip()
+    this.setData({ aiBtnHidden: !!wx.getStorageSync('hide_ai_btn'), currentBankId: dataManager.getCurrentBankId() || '' })
     // 从后台回来时，已在复习中则不做重置
     if (this.data.showDone || this.data.words.length > 0) return
     if (!this.data.showWaiting) return
@@ -95,6 +144,34 @@ Page({
     }
   },
 
+  /* ====== AI 造句生成短文按钮：锁定/隐藏/付费 ====== */
+  _refreshArticleVip() {
+    var check = getApp().vipCheck('article', this.data.currentBankId)
+    this.setData({ isArticleVip: check.ok })
+  },
+  /** 非会员点锁定按钮 → 原地弹付费墙，不跳转 */
+  onLockedAiBtnTap() {
+    this.setData({ showSentencePaywall: true })
+  },
+  /** 点叉隐藏按钮 → 显示小标志，记录到本地 */
+  onHideAiBtn() {
+    this.setData({ aiBtnHidden: true })
+    try { wx.setStorageSync('hide_ai_btn', true) } catch (e) {}
+  },
+  /** 点小标志恢复灰色锁定按钮 */
+  onShowAiBtn() {
+    this.setData({ aiBtnHidden: false })
+    try { wx.setStorageSync('hide_ai_btn', false) } catch (e) {}
+  },
+  /** 付费成功 → 关闭弹窗，刷新按钮为解锁态 */
+  onSentencePaywallPaid() {
+    this.setData({ showSentencePaywall: false })
+    this._refreshArticleVip()
+  },
+  onSentencePaywallClose() {
+    this.setData({ showSentencePaywall: false })
+  },
+
   onHide() { this._saveProgress() },
   onUnload() {
     this._isUnloading = true
@@ -105,6 +182,7 @@ Page({
 
   /** 持久化复习进度，退出一段时间后回来仍可恢复 */
   _saveProgress(newRC) {
+    if (this._markedReviewMode) return  // ★ 标记词模式不保存原有进度
     const { reviewType, part, words, wordIndex, showDone } = this.data
     if (showDone) return  // 复习已完成，不保存（避免覆盖 nextWord 里的 removeStorageSync）
     const reviewedCount = newRC !== undefined ? newRC : this.data.reviewedCount
@@ -132,6 +210,85 @@ Page({
     } catch (e) { return false }
   },
 
+  /** ★ 标记词复习模式：只从当前词库收集标记词 */
+  _loadMarkedWords() {
+    var self = this
+    var bankId = dataManager.getCurrentBankId()
+    if (!bankId) {
+      wx.showToast({ title: '暂无词库', icon: 'none' })
+      setTimeout(function () { wx.navigateBack() }, 1500)
+      return
+    }
+
+    var progress = dataManager.getProgress(bankId)
+    var unknownWords = dataManager.getUnknownWords(bankId) || []
+    var wordMap = {}
+    unknownWords.forEach(function (w) { wordMap[w.id] = w })
+
+    var words = []
+    for (var wordId in progress) {
+      var wp = progress[wordId]
+      if (!wp || !wp.marked) continue
+      var w = wordMap[wordId]
+      if (!w) continue
+      words.push({
+        id: w.id,
+        word: w.word || '',
+        phonetic: w.phonetic || '',
+        meaning: w.meaning || '',
+        marked: true
+      })
+    }
+
+    if (words.length === 0) {
+      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
+      setTimeout(function () { wx.navigateBack() }, 1500)
+      return
+    }
+
+    // 恢复上次进度
+    var saved = self._getMarkedReviewProgress()
+    var startIndex = saved.currentIndex || 0
+    if (startIndex >= words.length) startIndex = 0
+
+    self._initialTotal = words.length
+    self._markedKnown = 0
+    self._markedUnknown = 0
+
+    self.setData({
+      showWaiting: false,
+      words: words,
+      totalCount: words.length,
+      currentWord: words[startIndex],
+      wordIndex: startIndex,
+      reviewedCount: startIndex,
+      progressPercent: Math.round(startIndex / words.length * 100)
+    })
+    self._wordShowTime = Date.now()
+    self._playCurrentWord()
+    self._updateCurrentExample()
+
+    // 预载发音
+    var wordTexts = words.map(function (w) { return w.word }).filter(Boolean)
+    if (wordTexts.length > 0) {
+      ttsService.preloadAndPrefetch(wordTexts).catch(function () {})
+    }
+  },
+
+  _getMarkedReviewProgress() {
+    try { return wx.getStorageSync('marked_words_review_progress') || {} } catch (e) { return {} }
+  },
+
+  _saveMarkedReviewProgress(idx, total) {
+    try {
+      wx.setStorageSync('marked_words_review_progress', { currentIndex: idx, total: total, time: Date.now() })
+    } catch (e) {}
+  },
+
+  _clearMarkedReviewProgress() {
+    try { wx.removeStorageSync('marked_words_review_progress') } catch (e) {}
+  },
+
   loadWords(type, part, skipTimeCheck) {
     const expectedStage = TYPE_STAGE[type]
     if (expectedStage === undefined) {
@@ -155,6 +312,7 @@ Page({
     let words = (allWords || []).filter(w => {
       const wp = progress[w.id]
       if (!wp || wp.part !== part) return false
+      if (!wp.firstStudyAt) return false  // ★ 防护：必须有首次学习记录，排除数据不一致的未学词
       if (wp.stage !== expectedStage) return false
       if (!skipTimeCheck && !stage2Only && wp.nextReviewAt > 0 && wp.nextReviewAt > now) return false
       return true
@@ -252,6 +410,7 @@ Page({
       this._initialTotal = words.length
       this.setData({ showWaiting: false, words, totalCount: this._initialTotal, currentWord: words[0], wordIndex: 0, reviewedCount: 0, progressPercent: 0 })
     }
+    this._wordShowTime = Date.now()
     this._playCurrentWord()
     this._updateCurrentExample()
     // 预载发音：先获取 fileID，再预取 tempURL，播放时秒播
@@ -259,13 +418,15 @@ Page({
     ttsService.preloadAndPrefetch(wordsToPrefetch).catch(() => {})
   },
 
-  /** 用规则算法补充 syllables 字段 */
+  /** 用规则算法补充 syllables + 三层补充 etymology（静态库→AI缓存→规则引擎） */
   _enrichWords(words) {
     for (const pw of words) {
       if (!pw.syllables) {
         pw.syllables = guessSyllables(pw.word)
       }
     }
+    // ★ 三层补充词根词缀
+    try { require('../../utils/etymologyLookup').enrichWords(words) } catch (e) {}
   },
 
   async _initConfusableIndex() {
@@ -296,7 +457,7 @@ Page({
     // 先清空（避免显示上一个单词的例句）
     this.setData({ exampleEn: '', exampleZh: '' })
     // 异步按需查询（不阻塞 UI）
-    exampleLookup.fetchExample(cw.word).then(({ en, zh }) => {
+    exampleLookup.fetchExample(cw.word, cw.meaning).then(({ en, zh }) => {
       if (this.data.currentWord && this.data.currentWord.word === cw.word) {
         this.setData({ exampleEn: en, exampleZh: zh })
       }
@@ -427,6 +588,51 @@ Page({
 
   // ===== 复习操作 =====
 
+  /** ★ 软信号：记录当前词的犹豫时长（>5秒视为犹豫） */
+  _commitHesitation() {
+    const w = this.data.currentWord
+    if (!w || !w.id || !this._wordShowTime) { this._wordShowTime = Date.now(); return }
+    const hesitateMs = Date.now() - this._wordShowTime
+    if (hesitateMs >= 5000) {
+      const progress = dataManager.getProgress()
+      const wp = progress[w.id]
+      if (wp) {
+        wp.hesitateCount = (wp.hesitateCount || 0) + 1
+        dataManager.saveProgress(progress)
+      }
+    }
+    this._wordShowTime = Date.now()
+  },
+
+  /** ★ 智能加练：检查停留时间，超过8秒则追加到队列末尾 */
+  _checkSmartRepeat() {
+    try {
+      var enabled = wx.getStorageSync('smart_repeat_enabled')
+      if (enabled === false) return
+    } catch (e) {}
+
+    // 只在第5遍及之后的复习中生效（TYPE_STAGE >= 4）
+    var expectedStage = TYPE_STAGE[this.data.reviewType]
+    if (!expectedStage || expectedStage < 4) return
+
+    var w = this.data.currentWord
+    if (!w || !w.id) return
+
+    // 标记词复习模式不触发
+    if (this._markedReviewMode) return
+
+    var hesitateMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
+    if (hesitateMs < 8000) return
+
+    var count = this._smartRepeatCount[w.id] || 0
+    if (count >= 3) return
+
+    this._smartRepeatCount[w.id] = count + 1
+    // 追加到队列末尾
+    this.data.words.push(w)
+    console.log('[review] 智能加练：', w.word, '第' + (count + 1) + '次追加（停留' + Math.round(hesitateMs / 1000) + 's）')
+  },
+
   /** 自动朗读当前单词 */
   _playCurrentWord() {
     const w = this.data.currentWord
@@ -442,32 +648,213 @@ Page({
 
   onReveal() { this.setData({ revealed: true }) },
 
-  /** 切换标记（没印象的词） */
+  /** ★ "没印象/不记得"按钮：标记难词 + failCount++ + 推进到下一个词
+   *  再次点击取消标记（不推进，让用户继续看）
+   */
   onToggleMark() {
     const w = this.data.currentWord
     if (!w) return
+    this._checkSmartRepeat()
+    this._commitHesitation()
+
+    // ★ 标记词复习模式：只记录"不认识"，不修改 progress
+    if (this._markedReviewMode) {
+      this._markedUnknown = (this._markedUnknown || 0) + 1
+      this._saveMarkedReviewProgress(this.data.wordIndex + 1, this._initialTotal)
+      this.nextWord()
+      return
+    }
+
     const progress = dataManager.getProgress()
+    const mExpStage = TYPE_STAGE[this.data.reviewType] || 0
     let wp = progress[w.id]
     if (!wp) {
-      // 首次标记时自动创建进度记录
-      wp = { stage: 0, part: this.data.part, marked: true, markedAt: Date.now() }
+      wp = { stage: mExpStage, part: this.data.part, marked: true, markedAt: Date.now() }
       progress[w.id] = wp
     } else {
       wp.marked = !wp.marked
       if (wp.marked) { wp.markedAt = Date.now() } else { wp.markedAt = 0 }
     }
-    dataManager.saveProgress(progress)
-    this.setData({ 'currentWord.marked': wp.marked })
-    // 同步内存数组（通过 setData 更新视图）
-    var markIdx = this.data.wordIndex
-    if (this.data.words[markIdx]) {
-      this.setData({ ['words[' + markIdx + '].marked']: wp.marked })
+
+    if (wp.marked) {
+      // ★ 标记为"没印象"= 不记得：failCount++ + consecutivePass=0 + 推进
+      wp.failCount = (wp.failCount || 0) + 1
+      wp.consecutivePass = 0
+      wp.lastFailAt = Date.now()
+      dataManager.saveProgress(progress)
+      // 同步内存数组
+      var markIdx = this.data.wordIndex
+      if (this.data.words[markIdx]) {
+        this.setData({ ['words[' + markIdx + '].marked']: true })
+      }
+      // 推进到下一个词
+      this.nextWord()
+    } else {
+      // 取消标记，不推进（让用户继续看当前词）
+      dataManager.saveProgress(progress)
+      this.setData({ 'currentWord.marked': false })
+      var markIdx2 = this.data.wordIndex
+      if (this.data.words[markIdx2]) {
+        this.setData({ ['words[' + markIdx2 + '].marked']: false })
+      }
     }
+  },
+
+  // ===== ★ AI 造句功能 =====
+
+  onMarkForSentence() {
+    const w = this.data.currentWord
+    if (!w) return
+    const words = this.data.aiSentenceWords.slice()
+    for (let i = 0; i < words.length; i++) {
+      if (words[i].word === w.word) {
+        wx.showToast({ title: '已添加过这个词', icon: 'none' })
+        return
+      }
+    }
+    words.push({ word: w.word, meaning: w.meaning || '' })
+    this.setData({ aiSentenceWords: words })
+    wx.showToast({ title: '已添加(' + words.length + ')', icon: 'none' })
+  },
+
+  /** ★ 标记当前单词查看详解（后台静默预加载基础三维度），再次点击取消 */
+  onMarkForDetail() {
+    const w = this.data.currentWord
+    if (!w || !w.word) return
+    if (this.data.detailMarked) {
+      wordDetailManager.unmarkWord(w.word)
+      this.setData({ detailMarkedCount: wordDetailManager.getMarkedCount(), detailMarked: false })
+      return
+    }
+    var ok = wordDetailManager.markWord(w.word, w.meaning || '')
+    if (ok) {
+      this.setData({ detailMarkedCount: wordDetailManager.getMarkedCount(), detailMarked: true })
+    }
+  },
+
+  onOpenSentenceSelect() {
+    var words = this.data.aiSentenceWords.slice()
+    if (words.length < SENTENCE_MIN) {
+      wx.showToast({ title: '至少标记 ' + SENTENCE_MIN + ' 个单词才能生成', icon: 'none' })
+      return
+    }
+    var recCount = getRecommendedCount(words.length)
+    var selectedMap = {}
+    for (var i = 0; i < Math.min(recCount, words.length); i++) { selectedMap[i] = true }
+    this.setData({
+      sentenceSelectOpen: true, sentenceSelectWords: words,
+      sentenceSelectedMap: selectedMap, sentenceSelectedCount: Math.min(recCount, words.length)
+    })
+  },
+
+  onToggleWordSelect(e) {
+    var idx = parseInt(e.currentTarget.dataset.idx)
+    var map = this.data.sentenceSelectedMap
+    var count = this.data.sentenceSelectedCount || 0
+    if (map[idx]) { map[idx] = false; count = Math.max(0, count - 1) }
+    else {
+      if (count >= SENTENCE_MAX) { wx.showToast({ title: '最多选择 ' + SENTENCE_MAX + ' 个单词', icon: 'none' }); return }
+      map[idx] = true; count++
+    }
+    this.setData({ sentenceSelectedMap: map, sentenceSelectedCount: count })
+  },
+
+  onConfirmSentenceSelect() {
+    var words = this.data.sentenceSelectWords
+    var map = this.data.sentenceSelectedMap
+    var selected = []
+    for (var i = 0; i < words.length; i++) { if (map[i]) selected.push(words[i]) }
+    if (selected.length < SENTENCE_MIN) { wx.showToast({ title: '至少选择 ' + SENTENCE_MIN + ' 个单词', icon: 'none' }); return }
+    this.setData({ sentenceSelectOpen: false, aiSentenceWords: selected })
+    this._startBackgroundGenerate()
+  },
+
+  onCloseSentenceSelect() { this.setData({ sentenceSelectOpen: false }) },
+
+  _startBackgroundGenerate() {
+    var self = this
+    var words = this.data.aiSentenceWords.slice()
+    try { wx.setStorageSync('qb_ai_pending_words', words) } catch (e) {}
+    // ★ 「笔灵」智能风格匹配
+    var genreMatch = aiArticleService.matchGenre(words)
+    self._genreMatch = genreMatch
+    var bannerText = '✨ 短文正在后台生成中...'
+    if (genreMatch.hitCount > 0) {
+      bannerText = '✨ 笔灵已匹配【' + genreMatch.genreLabel + '】风格，正在生成...'
+    }
+    self.setData({
+      articleStatus: 'generating',
+      articleBannerText: bannerText,
+      articleBannerHidden: false
+    })
+    var check = getApp().vipCheck('article')
+    if (!check.ok) {
+      // 非会员：静默忽略，不弹窗不跳转（付费墙仅由用户主动点锁定按钮触发）
+      try { wx.removeStorageSync('qb_ai_pending_words') } catch (e) {}
+      self.setData({ articleStatus: '', articleBannerText: '', articleBannerHidden: true, aiSentenceWords: [] })
+      return
+    }
+    self._doGenerate(words, genreMatch)
+  },
+
+  _doGenerate(words, genreMatch) {
+    var self = this
+    var opts = {}
+    if (genreMatch && genreMatch.genreKey) {
+      opts.genreKey = genreMatch.genreKey
+    }
+    // ★ 沿用上次保存的语法偏好
+    try {
+      var savedGrammar = wx.getStorageSync('lastGrammarSettings') || {}
+      var grammarKeys = Object.keys(savedGrammar).filter(function (k) { return savedGrammar[k] })
+      if (grammarKeys.length > 0) {
+        opts.grammar = grammarKeys
+      }
+    } catch (e) {}
+    aiArticleService.generateArticle(words, opts).then(function (res) {
+      if (res.ok) {
+        try { wx.removeStorageSync('qb_ai_pending_words'); wx.setStorageSync('qb_ai_article_new', true) } catch (e) {}
+        self.setData({ articleStatus: 'done', articleBannerText: '✅ 短文已生成，点击查看', aiSentenceWords: [] })
+        setTimeout(function () { if (self.data.articleStatus === 'done') self.setData({ articleBannerHidden: true }) }, 5000)
+      } else {
+        self.setData({ articleStatus: 'failed', articleBannerText: '⚠️ 短文生成失败，点击重试' })
+      }
+    }).catch(function () {
+      self.setData({ articleStatus: 'failed', articleBannerText: '⚠️ 短文生成失败，点击重试' })
+    })
+  },
+
+  onArticleBannerTap() {
+    if (this.data.articleStatus === 'done') {
+      wx.switchTab({ url: '/pages/ai-reader/ai-reader' })
+    } else if (this.data.articleStatus === 'failed') {
+      this._startBackgroundGenerate()
+    }
+  },
+
+  _checkPendingGenerate() {
+    try {
+      var pending = wx.getStorageSync('qb_ai_pending_words')
+      if (pending && pending.length > 0) {
+        this.setData({ aiSentenceWords: pending })
+        this._startBackgroundGenerate()
+      }
+    } catch (e) {}
   },
 
   onRemember() {
     const { currentWord, reviewType } = this.data
     if (!currentWord) return
+    this._checkSmartRepeat()
+    this._commitHesitation()
+
+    // ★ 标记词复习模式：不计入7遍，不推进 stage
+    if (this._markedReviewMode) {
+      this._markedKnown = (this._markedKnown || 0) + 1
+      this._saveMarkedReviewProgress(this.data.wordIndex + 1, this._initialTotal)
+      this.nextWord()
+      return
+    }
 
     const progress = dataManager.getProgress()
     const wp = progress[currentWord.id]
@@ -475,20 +862,23 @@ Page({
     const now = Date.now()
 
     if (wp) {
-      // 安全防护：只有 stage 匹配才递增，防止阶段跳跃
       if (wp.stage === expectedStage) {
         const newStage = wp.stage + 1
         wp.stage = Math.min(newStage, 7)
-        wp.modifiedAt = now  // ★ 词级合并时间戳
-        // firstStudyAt 缺省时从当前时间算起，避免 nextReviewAt=0 导致立即到期
+        wp.modifiedAt = now
         wp.nextReviewAt = dataManager.calcNextReview(newStage, wp.firstStudyAt || now)
         if (!wp.firstStudyAt) wp.firstStudyAt = now
-        wp.lastReviewedAt = now  // 极速自测：记录当日复习时间
+        wp.lastReviewedAt = now
+        // ★ 连续通过计数 +1
+        wp.consecutivePass = (wp.consecutivePass || 0) + 1
+        // ★ 连续 2 次记得 → 移出难词本
+        if (wp.consecutivePass >= 2 && dataManager.isHardWord('', this.data.part, currentWord.id)) {
+          dataManager.removeHardWord('', this.data.part, currentWord.id)
+        }
         dataManager.saveProgress(progress)
       }
     }
 
-    // ★ 每日目标打卡检查（无论 stage 是否匹配都检查）
     var ci = dataManager.tryDailyCheckin()
     if (ci.newlyCheckedIn) {
       var streak = ci.streakDays || 1
@@ -508,22 +898,78 @@ Page({
     this.nextWord()
   },
 
+  /** ★ 显示详解弹窗 + 加载动态两维度（付费） */
+  async _showDetailPopup() {
+    var details = wordDetailManager.getLoadedDetails()
+    this.setData({ showDetailPopup: true, detailData: details })
+
+    // ★ 批量加载动态两维度（loadDynamic 内部已做会员判断，非会员自动锁定）
+    var updated = await wordDetailManager.loadDynamic(this.data.bankId)
+    this.setData({ detailData: updated })
+  },
+
+  /** ★ 关闭详解弹窗 + 清空缓存 */
+  onCloseDetail() {
+    this.setData({ showDetailPopup: false })
+    wordDetailManager.clear()
+    this.setData({ detailMarkedCount: 0, detailData: [] })
+  },
+
   nextWord() {
     const { wordIndex, words, reviewedCount } = this.data
     const nextIdx = wordIndex + 1
     const initialTotal = this._initialTotal || words.length
 
     if (nextIdx >= words.length) {
+      // ★ 标记词复习完成：显示总结，清除进度
+      if (this._markedReviewMode) {
+        this._clearMarkedReviewProgress()
+        this.setData({
+          showDone: true,
+          reviewedCount: initialTotal,
+          totalCount: initialTotal,
+          progressPercent: 100,
+          markedReviewSummary: {
+            total: initialTotal,
+            known: this._markedKnown || 0,
+            unknown: this._markedUnknown || 0
+          },
+          nextHint: '标记词复习完成，进度已重置'
+        })
+        return
+      }
+
       // 获取打卡信息
       const streakInfo = dataManager.getStreakInfo()
       const todayWords = Math.max(streakInfo.todayWords, initialTotal)
+      // ★ 组装本次复习的单词，供 AI 语境短文入口使用
+      const aiEntryWords = (words || []).map(function (w) {
+        return { word: w.word, meaning: w.meaning || '' }
+      })
+
+      // ★ 检查难词本：如果是第 7 遍复习（168h），检查该 part 是否有难词
+      let hardWordsHint = ''
+      if (this.data.reviewType === '168h') {
+        const hardCount = dataManager.getHardWordCount('', this.data.part)
+        if (hardCount > 0) {
+          hardWordsHint = `🔥 本份还有 ${hardCount} 个难词没攻克，建议来一轮攻坚遍`
+        }
+      }
+
       this.setData({
         showDone: true, reviewedCount: initialTotal, totalCount: initialTotal, progressPercent: 100,
         streakDays: streakInfo.streakDays,
         todayWords: todayWords,
+        aiEntryWords: aiEntryWords,
+        hardWordsHint: hardWordsHint,
         nextHint: ''
       })
       try { wx.removeStorageSync(this._saveKey) } catch (e) {}
+      // ★ 复习完后如果有标记详解的词，延时弹窗
+      if (wordDetailManager.getMarkedCount() > 0) {
+        var self = this
+        setTimeout(function () { self._showDetailPopup() }, 1500)
+      }
       return
     }
 
@@ -532,8 +978,10 @@ Page({
       wordIndex: nextIdx, currentWord: words[nextIdx],
       reviewedCount: newRC,
       progressPercent: Math.round(newRC / initialTotal * 100),
-      revealed: false
+      revealed: false,
+      detailMarked: false
     })
+    this._wordShowTime = Date.now()
     this._refreshCurrentConfusables()
     this._playCurrentWord()
     this._saveProgress(newRC)
@@ -542,17 +990,24 @@ Page({
 
   /** 回退到上一个单词 */
   onPrevious() {
+    this._commitHesitation()
     const { wordIndex, words } = this.data
     if (wordIndex <= 0) return
     const prevIdx = wordIndex - 1
     this.setData({
       wordIndex: prevIdx,
       currentWord: words[prevIdx],
-      revealed: false
+      revealed: false,
+      detailMarked: false
     })
+    this._wordShowTime = Date.now()
     this._refreshCurrentConfusables()
     this._playCurrentWord()
     this._updateCurrentExample()
+  },
+
+  onToggleTopHide() {
+    this.setData({ topHidden: !this.data.topHidden })
   },
 
   onBackHome() { wx.navigateBack() },
@@ -562,11 +1017,19 @@ Page({
     wx.navigateTo({ url: '/pages/quicktest/quicktest' })
   },
 
+  /** ★ 跳转攻坚遍（从难词本取词） */
+  onStartHardReview() {
+    const bankId = dataManager.getCurrentBankId()
+    wx.navigateTo({
+      url: '/pages/quickbrush/quickbrush?bankId=' + bankId + '&part=' + this.data.part + '&hardMode=1'
+    })
+  },
+
   onShareAppMessage() {
     return {
       title: `七遍词 · ${this.data.reviewTitle}`,
-      path: `/pages/review/review?type=${this.data.reviewType}&part=${this.data.part}`
-    }
+      path: `/pages/review/review?type=${this.data.reviewType}&part=${this.data.part}`,
+          }
   },
 
   onSharePoster() {

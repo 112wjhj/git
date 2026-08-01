@@ -11,6 +11,7 @@ const dataManager = require('../../services/dataManager')
 const BANK_STYLE = require('../../utils/bankStyles')
 const { calcUpcomingReviews, countDueReviews, checkPartLearned, getLastStudyTime } = require('../../utils/reviewCalc')
 const { getTabBarPad } = require('../../utils/tabBarPad')
+const shareImageManager = require('../../utils/shareImageManager')
 const studyTips = require('../../utils/studyTips')
 
 Page({
@@ -21,9 +22,12 @@ Page({
     currentPart: 1, partCount: 10,
     partLearned: false, nextPartAvailable: false,
     reviewTasks: [],
+    totalMarkedCount: 0,
     partArray: [],
     // 多词库横滑
     allPlans: [],
+    showBankSwitch: false,
+    switchBankList: [],
     _currentBankId: '',
     // 弹窗
     showGuide: false,
@@ -133,30 +137,35 @@ Page({
     ],
     // ★ 场景3：3天未学习时的暖心召回提示
     comebackTip: '',
-    // ★ 份数动态调整弹窗
+    // ★ 份数动态调整弹窗（复用 part-picker 组件）
     showAdjustParts: false,
-    adjustSelectedParts: 10,
-    adjustCustomParts: '',
     adjustUnlearnedCount: 0,
-    adjustPerPart: 0,
-    adjustPartOptions: [5, 10, 15, 20, 25, 30],
-    adjustFreqMode: 'concentrate',
     // ★ 底部 TabBar 动态留白（px）
     // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
     tabBarPad: 80,
-    // ★ 复习提醒引导
-    reminderStatus: { enabled: false, time: '20:00' },
-    showReminderPrompt: false,
-    // ★ 复习提醒卡片文案（动态：普通引导 / 召回引导）
-    reminderPromptTitle: '开启复习提醒',
-    reminderPromptDesc: '每天准时提醒你复习单词',
+    // ★ 词库完成庆祝弹窗
+    showComplete: false,
+    completeData: null,
+    // ★ 词库是否已完成（控制首页入口切换）
+    bankCompleted: false,
+    debugPanelOpen: false,
+    // ★ 复习提醒
+    reviewReminder: null,
     // ★ 开发者调试面板
-    showDebug: false
+    showDebug: false,
+    // ★ 精简首页新增字段
+    totalDueCount: 0,
+    currentBankIcon: '📖',
+    partWordCount: 0,
+    // ★ 双按钮并排新增字段
+    hasDueReview: false,
+    duePartsCount: 0,
+    nextReviewTask: null
   },
 
   onLoad() {
     this.loadData()
-    // ★ 首次进入小程序自动弹出使用教程
+        // ★ 首次进入小程序自动弹出使用教程
     if (!wx.getStorageSync('tutorialShown')) {
       this.setData({ showTutorial: true })
     }
@@ -172,62 +181,30 @@ Page({
       self.startReminder()
       self.setData({ tabBarPad: getTabBarPad() })
       self._checkComeback()
-      self._checkReminderStatus()
+      self._checkReviewReminder()
     }, 0)
   },
 
-  /** ★ 检查订阅状态，决定是否显示提醒引导 */
-  _checkReminderStatus() {
+  /** ★ 检测今天的复习提醒 */
+  _checkReviewReminder() {
     try {
-      var subscribeMessage = require('../../utils/subscribeMessage')
-      var status = subscribeMessage.getReminderStatus()
-      var shouldShow = !status.enabled && subscribeMessage.shouldRequest()
-      // ★ 长时间未登录（>3天）且未订阅 → 切换为召回文案
-      var lastStudy = wx.getStorageSync('lastStudyTime') || 0
-      var daysSince = lastStudy ? Math.floor((Date.now() - lastStudy) / (24 * 3600 * 1000)) : 0
-      var isInactive = daysSince >= 3
-      var title = '开启复习提醒'
-      var desc = '每天准时提醒你复习单词'
-      if (isInactive) {
-        title = '别再忘啦'
-        desc = '你已 ' + daysSince + ' 天没学习了，开启复习提醒'
+      var reviewReminder = require('../../utils/reviewReminder')
+      var reminders = reviewReminder.getTodayReminders()
+      if (reminders.length > 0) {
+        this.setData({ reviewReminder: reminders[0] })
+      } else {
+        this.setData({ reviewReminder: null })
       }
-      this.setData({
-        reminderStatus: status,
-        showReminderPrompt: shouldShow,
-        reminderPromptTitle: title,
-        reminderPromptDesc: desc
-      })
     } catch (e) {}
   },
 
-  /** ★ 一键开启复习提醒 */
-  onEnableReminder() {
-    var self = this
-    var subscribeMessage = require('../../utils/subscribeMessage')
-    subscribeMessage.requestReviewReminder({
-      skipCooldown: true,
-      onSuccess: function () {
-        var status = subscribeMessage.getReminderStatus()
-        self.setData({ reminderStatus: status, showReminderPrompt: false })
-        wx.showToast({ title: '已开启（每天 ' + status.time + '）', icon: 'none' })
-      },
-      onReject: function () {
-        wx.showToast({ title: '已取消，可稍后在设置中开启', icon: 'none' })
-        self.setData({ showReminderPrompt: false })
-      },
-      onFail: function (err) {
-        if (err && err.reason === 'ban') {
-          wx.showModal({ title: '订阅被禁止', content: '请打开微信→设置→隐私→订阅消息授权，重新开启后重试。', showCancel: false })
-        } else {
-          wx.showToast({ title: '开启失败，请在设置中开启', icon: 'none' })
-        }
-        self.setData({ showReminderPrompt: false })
-      }
-    })
+  /** ★ 开始复习 */
+  onGoReview() {
+    var r = this.data.reviewReminder
+    if (!r) return
+    getApp().globalData.reviewData = r
+    wx.navigateTo({ url: '/pages/review-reminder/review-reminder?sessionId=' + r.sessionId })
   },
-
-  onCloseReminderPrompt() { this.setData({ showReminderPrompt: false }) },
 
   /** 同步自定义 TabBar 选中态 */
   syncTabBar() {
@@ -267,7 +244,7 @@ Page({
      份数动态调整
      ============================================= */
 
-  /** 弹出份数调整弹窗 */
+  /** 弹出份数调整弹窗（复用 part-picker 组件） */
   onShowAdjustParts() {
     var bankId = this.data._currentBankId
     if (!bankId) return
@@ -276,51 +253,21 @@ Page({
       wx.showToast({ title: '没有未学的单词', icon: 'none' })
       return
     }
-    var plan = dataManager.getStudyPlan(bankId)
-    var currentPart = plan ? plan.currentPart : 1
-    var defaultParts = plan ? plan.partCount : 10
-    var remainingParts = defaultParts - currentPart + 1
-    if (remainingParts < 1) remainingParts = 1
     this.setData({
       showAdjustParts: true,
-      adjustUnlearnedCount: count,
-      adjustSelectedParts: defaultParts,
-      adjustCustomParts: '',
-      adjustFreqMode: 'concentrate',
-      adjustPerPart: Math.ceil(count / remainingParts)
+      adjustUnlearnedCount: count
     })
   },
 
-  onAdjustSelectParts(e) {
-    var parts = parseInt(e.currentTarget.dataset.parts) || 10
-    this._updateAdjustPreview(parts)
+  /** part-picker 关闭事件 */
+  onAdjustClose() {
+    this.setData({ showAdjustParts: false })
   },
 
-  onAdjustCustomInput(e) {
-    this.setData({ adjustCustomParts: e.detail.value })
-  },
-
-  onAdjustApplyCustom() {
-    var parts = parseInt(this.data.adjustCustomParts) || 10
-    if (parts < 1) parts = 1
-    if (parts > 100) parts = 100
-    this._updateAdjustPreview(parts)
-  },
-
-  _updateAdjustPreview(parts) {
-    var plan = dataManager.getStudyPlan(this.data._currentBankId)
-    var currentPart = plan ? plan.currentPart : 1
-    var remainingParts = parts - currentPart + 1
-    if (remainingParts < 1) remainingParts = 1
-    this.setData({
-      adjustSelectedParts: parts,
-      adjustPerPart: Math.ceil(this.data.adjustUnlearnedCount / remainingParts)
-    })
-  },
-
-  onAdjustConfirm() {
-    var newParts = this.data.adjustSelectedParts
-    var freqMode = this.data.adjustFreqMode
+  /** part-picker 确认事件 — e.detail = { count, freqMode } */
+  onPartConfirm(e) {
+    var newParts = e.detail.count
+    var freqMode = e.detail.freqMode
     var plan = dataManager.getStudyPlan(this.data._currentBankId)
     var currentPart = plan ? plan.currentPart : 1
 
@@ -349,14 +296,6 @@ Page({
         }
       }
     })
-  },
-
-  onAdjustClose() {
-    this.setData({ showAdjustParts: false })
-  },
-
-  onAdjustSelectFreqMode(e) {
-    this.setData({ adjustFreqMode: e.currentTarget.dataset.mode })
   },
 
   noop() {},
@@ -421,6 +360,42 @@ Page({
 
       const reviewTasks = calcUpcomingReviews(currentBankId)
 
+      // ★ 精简首页：计算总待复习数、当前词库图标、当前份单词数
+      const totalDueCount = planCards.reduce((s, p) => s + (p.dueCount || 0), 0)
+      const currentCard = planCards.find(p => p.bankId === currentBankId) || {}
+      const currentBankIcon = currentCard.icon || '📖'
+      const cp = plan ? plan.plan.currentPart : 1
+      const partWords = dataManager.getUnknownWords(currentBankId) || []
+      const partWordCount = partWords.filter(w => w.part === cp).length
+
+      // ★ 双按钮并排：计算待复习摘要
+      const hasDueReview = reviewTasks.some(t => t.passed)
+      const duePartsCount = new Set(reviewTasks.map(t => t.part)).size
+      let nextReviewTask = null
+      if (reviewTasks.length > 0) {
+        const t = reviewTasks[0]
+        nextReviewTask = {
+          part: t.part,
+          stage: t.stage,
+          partLabel: '第' + t.part + '份',
+          stageLabel: t.label,
+          count: t.count,
+          timeStr: t.timeStr,
+          reviewType: t.reviewType,
+          nextReviewAt: t.nextReviewAt,
+          bankId: t.bankId
+        }
+      }
+
+      // ★ 计算所有词库的标记词总数
+      var totalMarkedCount = 0
+      allPlans.forEach(function (p) {
+        var prog = dataManager.getProgress(p.bankId)
+        for (var wordId in prog) {
+          if (prog[wordId] && prog[wordId].marked) totalMarkedCount++
+        }
+      })
+
       this.setData({
         hasPlan: true,
         _currentBankId: currentBankId,
@@ -433,11 +408,177 @@ Page({
         partCount: stats.partCount || 10,
         partLearned, nextPartAvailable,
         reviewTasks,
-        partArray: Array.from({ length: stats.partCount || 10 }, (_, i) => i)
+        partArray: Array.from({ length: stats.partCount || 10 }, (_, i) => i),
+        bankCompleted: plan && plan.plan.currentPart > (stats.partCount || 10),
+        totalDueCount,
+        totalMarkedCount,
+        currentBankIcon,
+        partWordCount,
+        hasDueReview,
+        duePartsCount,
+        nextReviewTask
       })
+      // ★ 调试日志：词库完成状态
+      console.log('[index] 词库状态:', this.data.bankCompleted ? '✅ 已完成' : '未完成',
+        '| currentPart:', this.data.currentPart, '/', this.data.partCount,
+        '| partLearned:', this.data.partLearned)
     } else {
       this.setData({ hasPlan: false, reviewTasks: [], allPlans: [] })
     }
+    // ★ 检测词库学完 → 庆祝弹窗
+    if (this.data._currentBankId) this._checkBankComplete(this.data._currentBankId)
+  },
+
+  /* ===== ★ 词库完成庆祝弹窗 ===== */
+  _checkBankComplete(bankId) {
+    var plan = dataManager.getStudyPlan(bankId)
+    if (!plan || plan.currentPart <= plan.partCount) return
+    var key = 'qb_celebrated_' + bankId
+    try { if (wx.getStorageSync(key)) return } catch (e) {}
+    try { wx.setStorageSync(key, Date.now()) } catch (e) {}
+    var stats = dataManager.getStats(bankId)
+    this.setData({
+      showComplete: true,
+      completeData: {
+        bankName: (stats && stats.bankName) || plan.bankName || '词库',
+        totalWords: (stats && stats.totalWords) || 0,
+        mastered: (stats && stats.masteredWords) || 0,
+        percent: (stats && stats.totalPercent) || 0
+      }
+    })
+  },
+
+  onUnlockPractice() {
+    if (!getApp().vipCheck('context', this.data._currentBankId).ok) {
+      wx.showModal({
+        title: '语境练习场 · 会员专属',
+        content: '开通月卡或解锁该词库，即可使用 5 步学习流。',
+        confirmText: '去开通',
+        cancelText: '暂不需要',
+        success: (res) => {
+          if (res.confirm) wx.switchTab({ url: '/pages/ai-reader/ai-reader' })
+        }
+      })
+      return
+    }
+    var d = this.data.completeData || {}
+    this.setData({ showComplete: false })
+    wx.navigateTo({
+      url: '/pages/practice/practice?bankId=' + this.data._currentBankId + '&bankName=' + encodeURIComponent(d.bankName || '词库')
+    })
+  },
+
+  onCloseComplete() { this.setData({ showComplete: false }) },
+
+  /** ★ 首页"语境练习"入口（词库完成后显示） */
+  onGoPractice() {
+    if (!getApp().vipCheck('context', this.data._currentBankId).ok) {
+      wx.showModal({
+        title: '语境练习场 · 会员专属',
+        content: '开通月卡或解锁该词库，即可使用 5 步学习流。',
+        confirmText: '去开通',
+        cancelText: '暂不需要',
+        success: function (res) { if (res.confirm) wx.switchTab({ url: '/pages/ai-reader/ai-reader' }) }
+      })
+      return
+    }
+    wx.navigateTo({
+      url: '/pages/practice/practice?bankId=' + this.data._currentBankId + '&bankName=' + encodeURIComponent(this.data.bankName || '词库')
+    })
+  },
+
+  noop() {},
+
+  /** 一键完成词库 */
+  onDebugCompleteBank() {
+    var allPlans = dataManager.getAllStudyPlans()
+    if (allPlans.length === 0) { wx.showToast({ title: '没有词库', icon: 'none' }); return }
+    var self = this
+    wx.showActionSheet({
+      itemList: allPlans.map(function (p) { return p.plan.bankName || p.bankId }),
+      success: function (res) {
+        var plan = allPlans[res.tapIndex]
+        var count = self._debugCompleteBank(plan.bankId)
+        wx.showToast({ title: (plan.plan.bankName || plan.bankId) + ' 已标记完成(' + count + '词)', icon: 'none', duration: 2500 })
+        self.setData({ debugPanelOpen: false })
+        self.loadData()
+      }
+    })
+  },
+
+  _debugCompleteBank(bankId) {
+    var words = dataManager.getUnknownWords(bankId) || []
+    var progress = dataManager.getProgress(bankId) || {}
+    var now = Date.now()
+    var thirtyDaysAgo = now - 30 * 24 * 3600 * 1000
+    var yesterday = now - 24 * 3600 * 1000
+    var tomorrow = now + 24 * 3600 * 1000
+    var count = 0
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i]
+      progress[w.id] = {
+        stage: 7,
+        part: 1,
+        marked: false,
+        firstStudyAt: thirtyDaysAgo,
+        lastReviewedAt: yesterday,
+        nextReviewAt: tomorrow,
+        reviewCount: 3 + Math.floor(Math.random() * 5),
+        _debug: true
+      }
+      count++
+    }
+    dataManager.saveProgress(progress, bankId)
+    var plan = dataManager.getStudyPlan(bankId)
+    if (plan) { plan.currentPart = plan.partCount + 1; dataManager.saveStudyPlan(plan) }
+    console.log('[debug] 一键完成词库:', bankId, '| 标记', count, '词')
+    return count
+  },
+
+  /** 清空词库进度（只删 _debug 标记的） */
+  onDebugClearBank() {
+    var allPlans = dataManager.getAllStudyPlans()
+    if (allPlans.length === 0) { wx.showToast({ title: '没有词库', icon: 'none' }); return }
+    var self = this
+    wx.showActionSheet({
+      itemList: allPlans.map(function (p) { return p.plan.bankName || p.bankId }),
+      success: function (res) {
+        var plan = allPlans[res.tapIndex]
+        var count = self._debugClearBank(plan.bankId)
+        wx.showToast({ title: (plan.plan.bankName || plan.bankId) + ' 进度已清空(' + count + '条)', icon: 'none', duration: 2500 })
+        self.setData({ debugPanelOpen: false })
+        self.loadData()
+      }
+    })
+  },
+
+  _debugClearBank(bankId) {
+    var progress = dataManager.getProgress(bankId) || {}
+    var count = 0
+    for (var wid in progress) {
+      if (progress[wid] && progress[wid]._debug) { delete progress[wid]; count++ }
+    }
+    dataManager.saveProgress(progress, bankId)
+    var plan = dataManager.getStudyPlan(bankId)
+    if (plan) { plan.currentPart = 1; dataManager.saveStudyPlan(plan) }
+    console.log('[debug] 清空词库进度:', bankId, '| 删除', count, '条_debug记录')
+    return count
+  },
+
+  /** 查看词库状态（控制台输出） */
+  onDebugPrintStatus() {
+    var allPlans = dataManager.getAllStudyPlans()
+    console.log('========== 词库状态 ==========')
+    allPlans.forEach(function (p) {
+      var stats = dataManager.getStats(p.bankId)
+      var completed = p.plan.currentPart > p.plan.partCount
+      console.log(p.bankId + ':', (stats.bankName || p.plan.bankName),
+        '| 总词:', stats.totalWords,
+        '| 已学:', stats.masteredWords,
+        '| 完成:', completed ? '✅' : '❌')
+    })
+    console.log('==============================')
+    wx.showToast({ title: '已打印到控制台', icon: 'none' })
   },
 
   /** 同步自定义 TabBar 选中态 */
@@ -452,7 +593,46 @@ Page({
      ============================================= */
   /** 前往词库广场 tab */
   onGoBanks() {
-    wx.switchTab({ url: '/pages/banks/banks' })
+    wx.navigateTo({ url: '/pages/banks/banks' })
+  },
+
+  /** ★ 顶部词库切换器：弹自定义弹窗选词库 */
+  onSwitchBankMenu() {
+    const plans = dataManager.getAllStudyPlans()
+    if (plans.length === 0) { this.onGoBanks(); return }
+    this.setData({ showBankSwitch: true, switchBankList: plans })
+  },
+
+  onCloseBankSwitch() {
+    this.setData({ showBankSwitch: false })
+  },
+
+  onSelectBank(e) {
+    const bankId = e.currentTarget.dataset.bankid
+    const bankName = e.currentTarget.dataset.bankname
+    this.setData({ showBankSwitch: false })
+    if (bankId === this.data._currentBankId) return
+    dataManager.setCurrentBankId(bankId, bankName)
+    this.loadData()
+  },
+
+  /** ★ 待复习按钮：跳转到卡片式复习列表页 */
+  onReviewMenu() {
+    const tasks = this.data.reviewTasks || []
+    if (tasks.length === 0) {
+      wx.showToast({ title: '暂无复习任务', icon: 'none' })
+      return
+    }
+    wx.navigateTo({ url: '/pages/review-list/review-list' })
+  },
+
+  /** ★ 标记词复习：跳转 review 页面，标记词模式 */
+  onMarkedReview() {
+    if (!this.data.totalMarkedCount) {
+      wx.showToast({ title: '暂无标记词', icon: 'none' })
+      return
+    }
+    wx.navigateTo({ url: '/pages/review/review?markedReview=1' })
   },
 
   /** 切换到指定词库（多词库横滑） */
@@ -862,6 +1042,8 @@ Page({
      ============================================= */
   /** 连续点击标题5次（500ms内）打开调试面板 */
   onTitleTap() {
+    var app = getApp()
+    if (!app || !app.globalData || !app.globalData.DEBUG_MODE) return  // ★ DEBUG_MODE 检查
     var now = Date.now()
     if (now - (this._titleTapLast || 0) > 500) {
       this._titleTapCount = 1
@@ -956,7 +1138,6 @@ Page({
     wx.showToast({ title: '已模拟4天未学习，刷新中', icon: 'none' })
     var self = this
     setTimeout(function () {
-      self._checkReminderStatus()
       self._checkComeback()
     }, 800)
   },
@@ -966,8 +1147,7 @@ Page({
     wx.removeStorageSync('review_subscribe_status')
     wx.removeStorageSync('last_subscribe_time')
     wx.removeStorageSync('last_subscribe_reject_time')
-    wx.showToast({ title: '订阅状态已重置，可以重新测试订阅授权弹窗。', icon: 'none' })
-    this._checkReminderStatus()
+    wx.showToast({ title: '订阅状态已重置，可到设置页重新测试订阅授权弹窗。', icon: 'none' })
   },
 
   /** ⑤ 查看提醒状态（控制台打印） */

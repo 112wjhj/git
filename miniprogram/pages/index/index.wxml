@@ -1,60 +1,35 @@
 <view class="page" style="padding-bottom: {{tabBarPad}}px;">
 
-  <!-- Header -->
+  <!-- Header（精简） -->
   <view class="header">
-    <view class="h-brand">
-      <text class="h-dot" wx:for="{{[0,1,2,3,4,5,6]}}" wx:key="*this"></text>
-    </view>
     <text class="h-title" bindtap="onTitleTap">七遍词</text>
-    <text class="h-sub">基于艾宾浩斯遗忘曲线 · 七遍永久记忆</text>
   </view>
 
-  <!-- ★ 复习提醒引导卡片（未开启时显示） -->
-  <view class="reminder-prompt" wx:if="{{showReminderPrompt}}" bindtap="onEnableReminder">
-    <text class="rp-icon">🔔</text>
-    <view class="rp-info">
-      <text class="rp-title">{{reminderPromptTitle}}</text>
-      <text class="rp-desc">{{reminderPromptDesc}}</text>
-    </view>
-    <text class="rp-close" catchtap="onCloseReminderPrompt">✕</text>
-  </view>
-  <!-- ★ 已开启提醒状态卡片 -->
-  <view class="reminder-prompt enabled" wx:elif="{{reminderStatus.enabled}}">
-    <text class="rp-icon">✅</text>
-    <view class="rp-info">
-      <text class="rp-title">下次提醒：{{reminderStatus.time}}</text>
-    </view>
-  </view>
-
-  <!-- 场景3：暖心召回提示 -->
+  <!-- ★ 顶部通知区（互斥显示，优先级：召回 > AI短文复习） -->
   <view class="comeback-banner" wx:if="{{comebackTip}}">
     <text class="comeback-icon">🌱</text>
     <text class="comeback-text">{{comebackTip}}</text>
     <text class="comeback-close" catchtap="onDismissComeback">✕</text>
   </view>
-
-  <!-- 使用说明 + 使用教程入口 -->
-  <view class="manual-row">
-    <view class="manual-entry" bindtap="onShowManual">
-      <text class="manual-entry-icon">📋</text>
-      <text class="manual-entry-label">使用说明</text>
+  <view class="review-card" wx:elif="{{reviewReminder}}" bindtap="onGoReview">
+    <text class="rc-icon">📖</text>
+    <view class="rc-info">
+      <text class="rc-title">你有一篇文章需要复习</text>
+      <text class="rc-desc">{{reviewReminder.articleTitle}} · {{reviewReminder.words.length}} 个单词</text>
     </view>
-    <view class="manual-entry" bindtap="onShowTutorial">
-      <text class="manual-entry-icon">📖</text>
-      <text class="manual-entry-label">使用教程</text>
-    </view>
+    <text class="rc-btn">开始复习 →</text>
   </view>
 
-  <!-- ======== 无学习计划：引导前往词库广场 ======== -->
+  <!-- ======== 无学习计划：引导选择词库 ======== -->
   <block wx:if="{{!hasPlan}}">
     <view class="empty-state">
       <view class="empty-icon-wrap">
         <text class="empty-icon">📚</text>
       </view>
       <text class="empty-title">还没有选择词库</text>
-      <text class="empty-desc">前往词库广场挑选一个词库，开始你的七遍学习之旅</text>
+      <text class="empty-desc">挑选一个词库，开始你的七遍学习之旅</text>
       <view class="empty-btn" bindtap="onGoBanks">
-        <text>前往词库广场</text>
+        <text>选择词库</text>
       </view>
     </view>
   </block>
@@ -62,178 +37,109 @@
   <!-- ======== 已有学习计划 ======== -->
   <block wx:if="{{hasPlan}}">
 
-    <!-- 多词库概览 -->
-    <view class="sec">
-      <view class="sec-title">
-        学习中的词库
-        <text class="sec-badge">{{allPlans.length}}</text>
+    <!-- ★ 顶部词库切换器（替代横滑 chip 条） -->
+    <view class="bank-switcher">
+      <view class="bs-current" bindtap="onSwitchBankMenu">
+        <text class="bs-icon">{{currentBankIcon}}</text>
+        <text class="bs-name">{{bankName}}</text>
+        <view class="bs-badge" wx:if="{{totalDueCount > 0}}">{{totalDueCount}}</view>
+        <text class="bs-arrow">▾</text>
       </view>
-
-      <scroll-view class="chip-track" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
-        <view
-          class="chip {{item.active ? 'active' : ''}}"
-          wx:for="{{allPlans}}"
-          wx:key="bankId"
-          data-bankid="{{item.bankId}}"
-          bindtap="onSwitchBank"
-        >
-          <view class="chip-icon-wrap" style="background: {{item.bg}}">
-            <text>{{item.icon}}</text>
-            <view class="chip-badge" wx:if="{{item.dueCount > 0}}">{{item.dueCount}}</view>
-          </view>
-          <text class="chip-label">{{item.bankName}}</text>
-          <view class="chip-bar">
-            <view class="chip-fill" style="width: {{item.percent}}%; background: {{item.color}}"></view>
-          </view>
-          <text class="chip-pct" style="color: {{item.color}}">{{item.percent}}%</text>
-        </view>
-      </scroll-view>
+      <view class="bs-add" bindtap="onGoBanks">+</view>
     </view>
 
-    <!-- 进度总览 -->
-    <view class="sec">
-      <view class="sec-title">
-        学习进度
-        <text class="sec-sub">{{bankName}}</text>
-        <text class="wl-entry" bindtap="onOpenWordList">词表</text>
+    <!-- ★ 双按钮并排：开始学习 + 待复习 -->
+    <view class="hero-row">
+
+      <!-- 左侧：开始学习（4种状态） -->
+      <view class="hero-card hero-left">
+        <!-- 状态1：学习中 -->
+        <block wx:if="{{!partLearned && !bankCompleted}}">
+          <text class="hero-emoji">📖</text>
+          <text class="hero-title">第 {{currentPart}} 份</text>
+          <text class="hero-sub">开始学习 · {{partWordCount}} 词</text>
+          <view class="hero-mini-actions">
+            <text class="mini-btn" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">⚡ 速刷</text>
+            <text class="mini-btn alt" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">📝 自测</text>
+          </view>
+          <view class="hero-btn" catchtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">开始学习 →</view>
+        </block>
+        <!-- 状态2：已完成可继续 -->
+        <block wx:elif="{{partLearned && nextPartAvailable && !bankCompleted}}">
+          <text class="hero-emoji">✓</text>
+          <text class="hero-title">第 {{currentPart}} 份已完成</text>
+          <text class="hero-sub">可开始第 {{currentPart + 1}} 份</text>
+          <view class="hero-mini-actions">
+            <text class="mini-btn" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">⚡ 速刷</text>
+            <text class="mini-btn alt" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">📝 自测</text>
+          </view>
+          <view class="hero-btn" catchtap="onNextPart">继续学习 →</view>
+        </block>
+        <!-- 状态3：冷却中 -->
+        <block wx:elif="{{partLearned && !nextPartAvailable && !bankCompleted}}">
+          <text class="hero-emoji">⏳</text>
+          <text class="hero-title">第 {{currentPart}} 份已完成</text>
+          <text class="hero-sub">约 20 小时后解锁下一份</text>
+          <view class="hero-mini-actions">
+            <text class="mini-btn alt" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">📝 自测</text>
+          </view>
+          <view class="hero-btn ghost" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷本份</view>
+        </block>
+        <!-- 状态4：词库完成 -->
+        <block wx:elif="{{bankCompleted}}">
+          <text class="hero-emoji">🎉</text>
+          <text class="hero-title">{{bankName}} 已学完</text>
+          <text class="hero-sub">沉浸式语境练习</text>
+          <view class="hero-btn" catchtap="onGoPractice">进入练习 →</view>
+        </block>
       </view>
 
-      <view class="stat-card">
-        <view class="stat-main">
-          <view class="stat-left">
-            <text class="stat-pct">{{percent}}</text>
-            <text class="stat-pct-unit">%</text>
-          </view>
-          <view class="stat-right">
-            <view class="stat-item" bindtap="onOpenMastered">
-              <text class="stat-val">{{mastered}}</text>
-              <text class="stat-label">已掌握</text>
-            </view>
-            <view class="stat-divider"></view>
-            <view class="stat-item" bindtap="onOpenWordList">
-              <text class="stat-val">{{total}}</text>
-              <text class="stat-label">总单词</text>
-            </view>
-          </view>
-        </view>
-
-        <view class="stat-bar">
-          <view class="stat-fill" style="width: {{percent}}%"></view>
-        </view>
-
-        <view class="stat-foot">
-          <text>第 {{currentPart}} 份 / 共 {{partCount}} 份</text>
-          <view class="stat-dots">
-            <view class="sd {{item < currentPart ? 'on' : ''}}" wx:for="{{partArray}}" wx:key="*this"></view>
-          </view>
-        </view>
-        <view class="adjust-parts-row" wx:if="{{currentPart < partCount}}">
-          <text class="adjust-parts-link" catchtap="onShowAdjustParts">⚙ 调整份数</text>
-        </view>
+      <!-- 右侧：待复习（仅词库未完成时显示） -->
+      <view class="hero-card hero-right" wx:if="{{!bankCompleted}}">
+        <!-- 有复习任务 -->
+        <block wx:if="{{reviewTasks.length > 0}}">
+          <!-- 有到期复习 -->
+          <block wx:if="{{hasDueReview}}">
+            <text class="hero-emoji">🔄</text>
+            <text class="hero-title">待复习 {{duePartsCount}}份</text>
+            <text class="hero-sub">{{nextReviewTask.partLabel}} · {{nextReviewTask.stageLabel}}</text>
+            <text class="hero-meta">{{nextReviewTask.count}}词 · {{nextReviewTask.timeStr}}</text>
+            <view class="hero-btn review" catchtap="onReviewMenu">去复习 →</view>
+          </block>
+          <!-- 无到期但可提前复习 -->
+          <block wx:else>
+            <text class="hero-emoji">🔄</text>
+            <text class="hero-title">暂无到期</text>
+            <text class="hero-sub">最近 · {{nextReviewTask.timeStr}}</text>
+            <text class="hero-meta">{{nextReviewTask.partLabel}} · {{nextReviewTask.stageLabel}}</text>
+            <view class="hero-btn ghost" catchtap="onReviewMenu">提前复习 →</view>
+          </block>
+        </block>
+        <!-- 完全无复习 -->
+        <block wx:else>
+          <text class="hero-emoji">🔄</text>
+          <text class="hero-title">暂无复习</text>
+          <text class="hero-sub">学习后产生复习</text>
+          <view class="hero-btn disabled">—</view>
+        </block>
       </view>
 
-      <!-- 今日任务 -->
-      <view class="task-card" wx:if="{{!partLearned}}">
-        <view class="task-accent"></view>
-        <view class="task-body">
-          <view class="task-info" bindtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">
-            <text class="task-main">第 {{currentPart}} 份 · 开始学习</text>
-            <text class="task-hint">今天的新单词背诵任务</text>
-          </view>
-          <view class="task-btns">
-            <text class="task-go" catchtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">开始</text>
-            <text class="task-btn task-quick" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷</text>
-            <text class="task-btn task-test" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">自测</text>
-          </view>
-        </view>
-      </view>
-
-      <view class="task-card ok" wx:if="{{partLearned && nextPartAvailable}}">
-        <view class="task-accent ok"></view>
-        <view class="task-body">
-          <view class="task-info" bindtap="onNextPart">
-            <text class="task-main">第 {{currentPart}} 份 · 已完成</text>
-            <text class="task-hint">可以开始下一份了</text>
-          </view>
-          <view class="task-btns">
-            <text class="task-go" catchtap="onNextPart">继续</text>
-            <text class="task-btn task-quick" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷</text>
-            <text class="task-btn task-test" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">自测</text>
-          </view>
-        </view>
-      </view>
-
-      <view class="task-card wait" wx:if="{{partLearned && !nextPartAvailable && currentPart < partCount}}">
-        <view class="task-accent wait"></view>
-        <view class="task-body">
-          <view class="task-info">
-            <text class="task-main">第 {{currentPart}} 份 · 已完成</text>
-            <text class="task-hint">冷却中，约 20 小时后解锁下一份</text>
-          </view>
-          <view class="task-btns">
-            <text class="task-btn task-quick" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷</text>
-            <text class="task-btn task-test" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">自测</text>
-          </view>
-        </view>
-      </view>
     </view>
 
-    <!-- 复习任务 -->
-    <view class="sec" wx:if="{{reviewTasks.length > 0}}">
-      <view class="sec-title">
-        待复习
-        <text class="sec-badge warn" wx:if="{{reviewTasks.length > 0}}">{{reviewTasks.length}}</text>
-      </view>
-
-      <view class="review-list">
-        <view
-          class="r-item {{item.passed ? 'due' : ''}}"
-          wx:for="{{reviewTasks}}"
-          wx:key="key"
-          data-type="review{{item.reviewType}}"
-          data-part="{{item.part}}"
-          data-next-review-at="{{item.nextReviewAt}}"
-          data-bankid="{{item.bankId}}"
-          bindtap="onStartTask"
-        >
-          <view class="r-dot {{item.passed ? 'hot' : ''}}"></view>
-          <view class="r-body">
-            <view class="r-top">
-              <text class="r-label">第 {{item.part}} 份 · {{item.label}}</text>
-              <text class="r-count {{item.passed ? 'hot' : ''}}">{{item.count}} 个单词</text>
-            </view>
-            <text class="r-time {{item.passed ? 'hot' : ''}}">
-              {{item.passed ? '现在可复习' : item.timeStr}}
-            </text>
-          </view>
-        </view>
-      </view>
+    <!-- 调整份数（学习中/已完成可继续/冷却中显示） -->
+    <view class="hero-more" wx:if="{{!bankCompleted}}">
+      <text catchtap="onShowAdjustParts">⚙ 调整份数</text>
     </view>
 
-    <!-- 全部完成 -->
-    <view class="sec" wx:if="{{currentPart > partCount}}">
-      <view class="done-banner">
-        <text class="done-icon">✦</text>
-        <text class="done-title">全部完成，太棒了</text>
-        <text class="done-desc">你已经完成了 {{partCount}} 份全部学习</text>
-      </view>
+    <!-- ★ 底部进度小字（一行） -->
+    <view class="progress-foot" bindtap="onOpenWordList">
+      <text class="pf-text">进度 {{percent}}% · 已掌握 {{mastered}}/{{total}} · 第 {{currentPart}}/{{partCount}} 份</text>
+      <text class="pf-link">词表</text>
     </view>
 
-    <!-- 底部操作 -->
-    <view class="foot">
-      <text class="foot-link" bindtap="onPreloadAudio">预载发音</text>
-      <text class="foot-link" bindtap="onResetPart">重置当前及之后份</text>
-      <text class="foot-link" bindtap="onReshuffleParts">重分剩余份</text>
-      <text class="foot-link" bindtap="onFixTimeline">修复复习时间线</text>
-      <text class="foot-link" bindtap="onResetToday">重置今日新词</text>
-      <text class="foot-link" bindtap="onReset">清空当前词库进度</text>
-    </view>
-
-    <!-- 飞行模式提示 -->
-    <view class="ft-hint" wx:if="{{hasPlan}}">
-      <text class="ft-hint-icon">✈️</text>
-      <text class="ft-hint-text">发音已缓存后可开启飞行模式，专注学习不受打扰</text>
-    </view>
+    <!-- ★ 学习趋势柱状图（7天/30天切换，Canvas 2D 绘制） -->
+    <!-- ★ 弹窗显示时隐藏 Canvas，防止原生组件层级穿透 -->
+    <study-chart wx:if="{{hasPlan && !showDebug && !showBankSwitch && !showAdjustParts && !showGuide}}"></study-chart>
 
   </block>
 
@@ -264,146 +170,79 @@
     </view>
   </view>
 
-  <!-- 使用说明弹窗 -->
-  <view class="guide-overlay" wx:if="{{showManual}}" catchtap="onHideManual">
-    <view class="guide-card manual-card" catchtap="noop">
-      <view class="guide-title">使用说明</view>
+  <!-- ★ 份数调整弹窗（复用 part-picker 组件） -->
+  <part-picker
+    show="{{showAdjustParts}}"
+    word-count="{{adjustUnlearnedCount}}"
+    title="调整学习份数"
+    desc="剩余 {{adjustUnlearnedCount}} 个未学单词，重新分为若干份"
+    confirm-text="确认调整"
+    bind:confirm="onPartConfirm"
+    bind:close="onAdjustClose" />
 
-      <view class="manual-block">
-        <view class="manual-block-title">📐 记忆时间轴</view>
-        <view class="manual-block-body">
-          <text class="manual-line">第1遍 初次背诵</text>
-          <text class="manual-line sub">第2遍 立刻复习（首次背完马上过一遍）</text>
-          <text class="manual-line sub">第3遍 30分钟后复习</text>
-          <text class="manual-line sub">第4遍 12小时后复习</text>
-          <text class="manual-line sub">第5遍 36小时后复习</text>
-          <text class="manual-line sub">第6遍 84小时后复习（约3.5天）</text>
-          <text class="manual-line sub">第7遍 168小时后复习（7天后）</text>
-          <text class="manual-line emphasize">七遍通过 → 自动标记为已掌握 ✓</text>
+  <!-- ★ 词库完成庆祝弹窗 + 学习报告 -->
+  <view class="complete-mask" wx:if="{{showComplete}}" bindtap="onCloseComplete">
+    <view class="complete-card" catchtap="noop">
+      <text class="complete-emoji">🎉</text>
+      <text class="complete-title">恭喜完成{{completeData.bankName}}！</text>
+      <text class="complete-sub">这是你的学习报告</text>
+      <view class="complete-stats">
+        <view class="complete-stat">
+          <text class="cs-num">{{completeData.mastered}}</text>
+          <text class="cs-label">掌握单词</text>
+        </view>
+        <view class="complete-stat">
+          <text class="cs-num">{{completeData.percent}}%</text>
+          <text class="cs-label">掌握程度</text>
+        </view>
+        <view class="complete-stat">
+          <text class="cs-num">{{completeData.totalWords}}</text>
+          <text class="cs-label">总单词数</text>
         </view>
       </view>
-
-      <view class="manual-block">
-        <view class="manual-block-title">⏰ 时间规划机制</view>
-        <view class="manual-block-body">
-          <text class="manual-line">• 每个词库自动分为 10 份，每天背一份新词</text>
-          <text class="manual-line">• 学完一份后需等待 20 小时才能解锁下一份</text>
-          <text class="manual-line">• 每背完一个新词，系统自动计算七遍复习时间点</text>
-          <text class="manual-line">• 到时间后首页「待复习」区自动提醒你复习</text>
-          <text class="manual-line">• 今日任务和复习任务一键点击进入学习</text>
-        </view>
-      </view>
-
-      <view class="manual-block">
-        <view class="manual-block-title">🎯 能做到什么</view>
-        <view class="manual-block-body">
-          <text class="manual-line">• 零操心：选好词库 → 每天点「开始学习」 → 到点复习</text>
-          <text class="manual-line">• 不用自己算时间：复习提醒完全自动，到时间就出现</text>
-          <text class="manual-line">• 不用管进度：每份学完等 20h 自动解锁下一份</text>
-          <text class="manual-line">• 七遍后自动标记已掌握，不再出现</text>
-          <text class="manual-line">• 不熟的词反复出现，熟词越来越少出现</text>
-          <text class="manual-line">• 坚持七遍，永久记忆</text>
-        </view>
-      </view>
-
-      <view class="guide-btn" bindtap="onHideManual">知道了</view>
+      <view class="complete-unlock" catchtap="onUnlockPractice">解锁沉浸式语境练习</view>
+      <view class="complete-close" bindtap="onCloseComplete">稍后再说</view>
     </view>
   </view>
 
-  <!-- ===== 使用教程弹窗（与使用说明同结构） ===== -->
-  <view class="guide-overlay" wx:if="{{showTutorial}}" catchtap="onHideTutorial">
-    <view class="guide-card manual-card" catchtap="noop">
-      <view class="tut-close" bindtap="onHideTutorial">✕</view>
-      <view class="guide-title">📖 使用教程</view>
-
-      <!-- 教程步骤列表（可展开/收起） -->
-      <view class="tut-step" wx:for="{{tutorialSteps}}" wx:key="title">
-        <view class="tut-step-head" bindtap="onToggleStep" data-index="{{index}}">
-          <text class="tut-step-icon">{{item.icon}}</text>
-          <text class="tut-step-title">{{item.title}}</text>
-          <text class="tut-step-arrow {{expandedStep === index ? 'open' : ''}}">›</text>
-        </view>
-        <block wx:if="{{expandedStep === index}}">
-          <text class="tut-step-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
-          <view class="tut-tip" wx:for="{{item.tips}}" wx:for-item="tip" wx:key="*this">
-            <text class="tut-tip-dot">·</text>
-            <text class="tut-tip-text">{{tip}}</text>
-          </view>
-        </block>
+  <!-- ===== ★ 开发者调试面板 ===== -->
+  <view class="debug-mask" wx:if="{{showDebug}}" bindtap="onDebugClose">
+    <view class="debug-card" catchtap="noop">
+      <view class="debug-header">
+        <text class="debug-title">🛠 开发者调试面板</text>
+        <text class="debug-close" bindtap="onDebugClose">✕</text>
       </view>
-
-      <view class="guide-btn" bindtap="onHideTutorial">我知道了</view>
-    </view>
-  </view>
-
-  <!-- 份数调整弹窗 -->
-  <view class="ap-overlay" wx:if="{{showAdjustParts}}" catch:tap="onAdjustClose">
-    <view class="ap-sheet" catch:tap="noop">
-      <view class="ap-title">调整学习份数</view>
-      <view class="ap-desc">剩余 {{adjustUnlearnedCount}} 个未学单词，重新分为若干份</view>
-
-      <view class="ap-options">
-        <view class="ap-option {{adjustSelectedParts === item ? 'active' : ''}}"
-              wx:for="{{adjustPartOptions}}" wx:key="*this"
-              catch:tap="onAdjustSelectParts" data-parts="{{item}}">
-          {{item}}
-        </view>
-      </view>
-
-      <view class="ap-custom">
-        <text class="ap-custom-label">自定义</text>
-        <input class="ap-custom-input" type="number" placeholder="输入份数"
-               bindinput="onAdjustCustomInput" value="{{adjustCustomParts}}" />
-        <view class="ap-custom-btn" catch:tap="onAdjustApplyCustom">应用</view>
-      </view>
-
-      <view class="ap-preview">
-        分为 {{adjustSelectedParts}} 份，每份约 {{adjustPerPart}} 个单词
-      </view>
-
-      <!-- ★ 考频分配方式（三选一） -->
-      <view class="ap-freq-group">
-        <view class="ap-freq-item {{adjustFreqMode === 'concentrate' ? 'active' : ''}}"
-              catch:tap="onAdjustSelectFreqMode" data-mode="concentrate">
-          <text class="ap-freq-item-title">高频词集中前几份</text>
-          <text class="ap-freq-item-desc">高频在前，中频在中，低频在后</text>
-        </view>
-        <view class="ap-freq-item {{adjustFreqMode === 'even' ? 'active' : ''}}"
-              catch:tap="onAdjustSelectFreqMode" data-mode="even">
-          <text class="ap-freq-item-title">均匀分配到每份</text>
-          <text class="ap-freq-item-desc">每份的高中低频数量相近</text>
-        </view>
-        <view class="ap-freq-item {{adjustFreqMode === 'random' ? 'active' : ''}}"
-              catch:tap="onAdjustSelectFreqMode" data-mode="random">
-          <text class="ap-freq-item-title">随机乱序</text>
-          <text class="ap-freq-item-desc">不按考频，纯随机分配</text>
-        </view>
-      </view>
-
-      <view class="ap-confirm" catch:tap="onAdjustConfirm">确认调整</view>
-      <view class="ap-cancel" catch:tap="onAdjustClose">取消</view>
-    </view>
-  </view>
-
-  <!-- ★ 开发者调试面板 -->
-  <view class="dbg-overlay" wx:if="{{showDebug}}" catchtap="onDebugClose">
-    <view class="dbg-sheet" catchtap="noop">
-      <view class="dbg-header">
-        <text class="dbg-title">开发者调试面板</text>
-        <text class="dbg-close" bindtap="onDebugClose">✕</text>
-      </view>
-      <scroll-view class="dbg-body" scroll-y>
-        <view class="dbg-section">
-          <text class="dbg-section-title">复习提醒测试</text>
-          <view class="dbg-btn" bindtap="onDebugSimulateCheckin">① 模拟完成打卡</view>
-          <view class="dbg-btn" bindtap="onDebugSimulateFinish">② 模拟完成学习流</view>
-          <view class="dbg-btn" bindtap="onDebugSimulateInactive">③ 模拟长时间未登录（4天）</view>
-          <view class="dbg-btn" bindtap="onDebugResetSubscribe">④ 重置订阅状态</view>
-          <view class="dbg-btn" bindtap="onDebugViewStatus">⑤ 查看提醒状态（控制台）</view>
-          <view class="dbg-btn" bindtap="onDebugTestAudio">⑥ 测试音频播放</view>
-        </view>
-        <text class="dbg-tip">点击遮罩或右上角 ✕ 关闭</text>
+      <scroll-view class="debug-body" scroll-y>
+        <view class="debug-section-title">词库操作</view>
+        <view class="debug-btn" bindtap="onDebugCompleteBank">✅ 一键完成词库</view>
+        <view class="debug-btn debug-btn-danger" bindtap="onDebugClearBank">🗑 清空词库进度</view>
+        <view class="debug-btn" bindtap="onDebugPrintStatus">📊 查看词库状态</view>
+        <view class="debug-section-title">提醒模拟</view>
+        <view class="debug-btn" bindtap="onDebugSimulateCheckin">🎉 模拟完成打卡</view>
+        <view class="debug-btn" bindtap="onDebugSimulateFinish">📚 模拟完成学习流</view>
+        <view class="debug-btn" bindtap="onDebugSimulateInactive">⏰ 模拟4天未学习</view>
+        <view class="debug-btn" bindtap="onDebugResetSubscribe">🔄 重置订阅状态</view>
+        <view class="debug-btn" bindtap="onDebugViewStatus">👁 查看提醒状态</view>
+        <view class="debug-btn" bindtap="onDebugTestAudio">🔊 测试音频播放</view>
       </scroll-view>
+      <view class="debug-footer">
+        <text class="debug-note">DEBUG_MODE · 上线前关闭</text>
+      </view>
     </view>
   </view>
+
+  <!-- ★ 词库切换弹窗 -->
+  <view class="bank-switch-mask" wx:if="{{showBankSwitch}}" bindtap="onCloseBankSwitch">
+    <view class="bank-switch-sheet" catchtap="noop">
+      <view class="bss-title">切换词库</view>
+      <view class="bss-item {{item.bankId === _currentBankId ? 'active' : ''}}"
+            wx:for="{{switchBankList}}" wx:key="bankId"
+            bindtap="onSelectBank" data-bankid="{{item.bankId}}" data-bankname="{{item.plan.bankName}}">
+        <text class="bss-name">{{item.plan.bankName || item.bankId}}</text>
+        <text class="bss-check" wx:if="{{item.bankId === _currentBankId}}">✓</text>
+      </view>
+      <view class="bss-cancel" bindtap="onCloseBankSwitch">取消</view>
+    </view>
+  </view>
+
 </view>

@@ -348,13 +348,22 @@ Page({
   /** 点击释义行：展开/收起 */
   onExpand(e) {
     const idx = parseInt(e.currentTarget.dataset.idx || '-1')
-    if (idx < 0) return
+    if (idx < 0) { this.onWordTap(e); return }
     const words = this.data.words
     const item = words[idx]
-    if (!item || !item.hasMore) return
-    const newOpen = !item.open
-    // 用路径 setData 只更新单行，避免全列表重渲染
-    this.setData({ ['words[' + idx + '].open']: newOpen })
+    if (!item) return
+    if (item.hasMore) {
+      // ★ 展开当前，收起其他
+      const updates = {}
+      for (var i = 0; i < words.length; i++) {
+        if (i !== idx && words[i].open) updates['words[' + i + '].open'] = false
+      }
+      updates['words[' + idx + '].open'] = !item.open
+      this.setData(updates)
+    } else {
+      // 单释义词：朗读
+      this.onWordTap(e)
+    }
   },
 
   /** 切换单词列 */

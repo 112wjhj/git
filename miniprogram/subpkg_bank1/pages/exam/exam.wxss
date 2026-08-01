@@ -95,6 +95,35 @@
   font-weight: 600;
 }
 
+/* ===== 跳过筛选按钮 ===== */
+.skip-bar {
+  padding: 0 var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+.skip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  box-shadow: 0 4rpx 12rpx rgba(217, 119, 6, 0.25);
+  transition: all 0.2s;
+}
+.skip-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+.skip-icon {
+  font-size: 28rpx;
+}
+.skip-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
 /* ===== 进度条 ===== */
 .progress-section {
   padding: 0 var(--space-lg);
@@ -694,3 +723,9 @@
 .pp-confirm:active { transform: scale(0.97); }
 
 
+
+
+/* 词根词缀拆解 */
+.etymology-row{display:flex;align-items:flex-start;justify-content:center;gap:8rpx;margin-top:10rpx;padding:8rpx 14rpx;background:rgba(99,102,241,0.06);border-radius:8rpx;border:1rpx solid rgba(99,102,241,0.12);}
+.ety-label{font-size:22rpx;color:#6366F1;font-weight:700;background:#EEF2FF;padding:4rpx 14rpx;border-radius:6rpx;flex-shrink:0;line-height:1.4;}
+.ety-text{font-size:24rpx;color:#6B7280;line-height:1.6;flex:1;}

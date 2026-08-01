@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "语境练习场",
+  "usingComponents": {
+    "paywall": "/components/paywall/index"
+  }
+}

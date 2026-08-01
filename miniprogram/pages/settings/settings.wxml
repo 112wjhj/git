@@ -1,0 +1,342 @@
+<view class="page">
+
+  <!-- 💎 会员中心 -->
+  <view class="section">
+    <view class="section-title">💎 会员中心</view>
+    <view class="member-card {{vipLevel !== 'free' ? 'member-active' : ''}}">
+      <view class="member-status">
+        <text class="ms-label">当前状态</text>
+        <text class="ms-value" wx:if="{{vipLevel === 'monthly'}}">月卡会员</text>
+        <text class="ms-value" wx:elif="{{vipLevel === 'lifetime'}}">永久会员</text>
+        <text class="ms-value" wx:else>免费用户</text>
+      </view>
+      <view class="member-status" wx:if="{{vipLevel === 'monthly'}}">
+        <text class="ms-label">到期时间</text>
+        <text class="ms-value">{{vipExpireText}}</text>
+      </view>
+      <view class="member-banks" wx:if="{{bankUnlockList.length > 0}}">
+        <text class="ms-label">已解锁词库</text>
+        <view class="bank-tag" wx:for="{{bankUnlockList}}" wx:key="bankId">{{item.bankName}}</view>
+      </view>
+      <view class="member-btn" bindtap="onOpenVip">
+        {{vipLevel === 'free' ? '立即开通会员' : '续费 / 解锁更多词库'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 🔔 复习提醒 -->
+  <view class="section">
+    <view class="section-title">🔔 复习提醒</view>
+    <view class="notify-card" bindtap="onToggleReviewNotify">
+      <view class="nc-info">
+        <text class="nc-title">订阅消息提醒</text>
+        <text class="nc-desc">完成学习后提醒你复习单词</text>
+      </view>
+      <view class="nc-switch {{reviewNotifyEnabled ? 'on' : ''}}">
+        <view class="nc-dot"></view>
+      </view>
+    </view>
+    <picker mode="time" value="{{reminderTime}}" bindchange="onReminderTimeChange" wx:if="{{reviewNotifyEnabled}}">
+      <view class="notify-card">
+        <view class="nc-info">
+          <text class="nc-title">提醒时间</text>
+          <text class="nc-desc">每天 {{reminderTime}} 提醒复习（点击修改）</text>
+        </view>
+        <text class="nc-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 💾 数据管理中心 -->
+  <view class="section">
+    <view class="section-title">💾 数据管理中心</view>
+    <view class="dm-card">
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">数据备份</text>
+          <text class="dm-desc">上次备份：{{lastBackupText || '尚未备份'}}</text>
+        </view>
+        <view class="dm-btn dm-btn-primary" bindtap="onBackup">备份</view>
+      </view>
+      <view class="dm-sync-info" wx:if="{{cloudBackupText && cloudBackupText !== '加载中...'}}">
+        <view class="dm-sync-row">
+          <text class="dm-sync-label">☁️ 云端备份</text>
+          <text class="dm-sync-time">{{cloudBackupText}}</text>
+          <text class="dm-sync-tag dm-sync-newer" wx:if="{{syncStatus === 'newer'}}">最新</text>
+          <text class="dm-sync-tag dm-sync-synced" wx:if="{{syncStatus === 'synced'}}">✅ 已同步</text>
+        </view>
+        <view class="dm-sync-row">
+          <text class="dm-sync-label">📱 本地记录</text>
+          <text class="dm-sync-time">{{lastBackupText || '无记录'}}</text>
+        </view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">数据恢复</text>
+          <text class="dm-desc">从云端恢复学习数据</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onRestore">恢复</view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">导出词库</text>
+          <text class="dm-desc">导出全部单词 / 不认识词 / 标记词</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onExportBank">导出</view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">导入词库</text>
+          <text class="dm-desc">支持 JSON / TXT / CSV 格式</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onImportBank">导入</view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">清理缓存</text>
+          <text class="dm-desc">预计可释放 {{cacheSize}}</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onCleanCache">清理</view>
+      </view>
+      <view class="dm-row">
+        <view class="dm-info">
+          <text class="dm-name">分析存储空间</text>
+          <text class="dm-desc">查看各 key 占用大小（Top 10）</text>
+        </view>
+        <view class="dm-btn dm-btn-text" bindtap="onAnalyzeStorage">分析</view>
+      </view>
+      <view class="dm-row dm-row-storage">
+        <view class="dm-info">
+          <text class="dm-name">存储空间</text>
+          <text class="dm-desc">已用 {{storageUsed}} / {{storageTotal}}</text>
+        </view>
+      </view>
+      <view class="dm-storage-bar">
+        <view class="dm-storage-fill" style="width: {{storagePercent}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 🧠 智能加练 -->
+  <view class="section">
+    <view class="section-title">🧠 智能加练</view>
+    <view class="notify-card">
+      <view class="nc-info">
+        <text class="nc-title">智能加练</text>
+        <text class="nc-desc">在第5遍后，自动重复练习停留超过8秒的单词</text>
+      </view>
+      <switch checked="{{smartRepeatEnabled}}" bindchange="onToggleSmartRepeat" color="#6366F1" />
+    </view>
+  </view>
+
+  <!-- 🔊 发音测试 -->
+  <view class="section">
+    <view class="section-title">🔊 发音测试</view>
+    <view class="notify-card" bindtap="onTestAudio">
+      <view class="nc-info">
+        <text class="nc-title">测试单词发音</text>
+        <text class="nc-desc">听不到声音？点这里测试和排查</text>
+      </view>
+      <text class="nc-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 💬 意见反馈 -->
+  <view class="section">
+    <view class="section-title">💬 意见反馈</view>
+    <view class="feedback-card">
+      <text class="fb-desc">欢迎提交使用建议、功能需求或 Bug 问题</text>
+      <view class="fb-tip">
+        <text class="fb-tip-icon">💡</text>
+        <text class="fb-tip-text">推荐点击右上角「···」→「反馈」提交，那里我可以直接回复你，响应更快</text>
+      </view>
+      <textarea
+        class="fb-textarea"
+        value="{{feedbackText}}"
+        placeholder="请在此描述你的想法或遇到的问题…"
+        maxlength="500"
+        auto-height
+        bindinput="onFeedbackInput"
+      />
+      <view class="fb-foot">
+        <text class="fb-count">{{feedbackText.length || 0}}/500</text>
+        <view class="fb-btn {{feedbackSubmitting ? 'disabled' : ''}}" bindtap="onSubmitFeedback">
+          <text>{{feedbackSubmitting ? '提交中…' : '提交反馈'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 📋 使用说明 -->
+  <view class="section">
+    <view class="notify-card" bindtap="onShowManual">
+      <view class="nc-info">
+        <text class="nc-title">📋 使用说明</text>
+        <text class="nc-desc">七遍学习法与时间规划</text>
+      </view>
+      <text class="nc-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 📄 会员服务协议 -->
+  <view class="section">
+    <view class="notify-card" bindtap="onOpenAgreement">
+      <view class="nc-info">
+        <text class="nc-title">📄 会员服务协议</text>
+        <text class="nc-desc">会员服务、购买与退款说明</text>
+      </view>
+      <text class="nc-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 🔧 高级 / 维护（折叠区） -->
+  <view class="section">
+    <view class="notify-card" bindtap="onToggleMaint">
+      <view class="nc-info">
+        <text class="nc-title">🔧 高级 / 维护</text>
+        <text class="nc-desc">份数重置、时间线修复等</text>
+      </view>
+      <text class="nc-arrow">{{maintOpen ? '▲' : '▼'}}</text>
+    </view>
+    <view hidden="{{!maintOpen}}" class="maint-body">
+      <view class="maint-row" bindtap="onPreloadAudio">🎵 预载发音</view>
+      <view class="maint-row" bindtap="onResetPart">⚙ 重置当前及之后份</view>
+      <view class="maint-row" bindtap="onReshuffleParts">🔀 重分剩余份</view>
+      <view class="maint-row" bindtap="onFixTimeline">🔧 修复复习时间线</view>
+      <view class="maint-row" bindtap="onResetToday">♻ 重置今日新词</view>
+      <view class="maint-row danger" bindtap="onReset">🗑 清空当前词库进度</view>
+      <view class="maint-row" bindtap="onDebugTap" data-debugtap="1">🛠 开发者调试面板</view>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="contact-hint">
+    <text class="ch-text">交流反馈 · 微信号 Ww057854</text>
+  </view>
+
+  <!-- ===== 🛠 开发者调试面板 ===== -->
+  <view class="debug-mask" wx:if="{{debugPanelOpen}}" bindtap="onDebugClose">
+    <view class="debug-card" catchtap="noop">
+      <view class="debug-header">
+        <text class="debug-title">🛠 开发者调试面板</text>
+        <text class="debug-close" bindtap="onDebugClose">✕</text>
+      </view>
+      <view class="debug-body">
+        <view class="debug-btn debug-btn-demo" bindtap="onDebugDemoDetail">🖼 演示详解弹窗（本地假数据）</view>
+        <view class="debug-btn debug-btn-e2e" bindtap="onDebugE2ETest">🚀 端到端测试：混元AI详解（真实）</view>
+        <view class="debug-btn debug-btn-test" bindtap="onDebugTestDetail">🔬 测试：五维详解生成（abandon）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateFew">📝 模拟完成学习（少量标记：5 词）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateMany">📚 模拟完成学习（大量标记：25 词）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateNone">🚫 模拟完成学习（无标记）</view>
+        <view class="debug-btn debug-btn-danger" bindtap="onDebugClear">🗑 清空测试数据</view>
+        <view class="debug-btn" bindtap="onDebugShowMarked">👁 查看今日标记单词</view>
+        <view class="debug-btn debug-btn-warn" bindtap="onDebugForceGenerate">⚡ 强制生成详解</view>
+      </view>
+      <view class="debug-footer">
+        <text class="debug-note">DEBUG_MODE=true · 上线前关闭</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ★ 单词详解弹窗 -->
+  <view class="wd-mask" wx:if="{{wordDetailOpen}}" bindtap="onCloseWordDetail">
+    <view class="wd-panel" catchtap="noop">
+      <view class="wd-header">
+        <text class="wd-title">🔍 单词详解</text>
+        <text class="wd-close" bindtap="onCloseWordDetail">✕</text>
+      </view>
+      <scroll-view class="wd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="wd-card" wx:for="{{wordDetailData}}" wx:key="word">
+          <text class="wd-word">{{item.word}}</text>
+          <text class="wd-meaning">{{item.meaning}}</text>
+          <view class="wd-section" wx:if="{{!item.root && !item.synonymDiff && !item.collocations}}">
+            <view class="wd-locked">暂无基础数据，请稍后重试</view>
+          </view>
+          <view class="wd-section" wx:if="{{item.root}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">①</text><text class="wd-label">词根词缀拆解</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.root}}</text>
+          </view>
+          <view class="wd-section" wx:if="{{item.collocations}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">②</text><text class="wd-label">常见搭配</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.collocations}}</text>
+          </view>
+          <view class="wd-section" wx:if="{{item.synonymDiff}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">③</text><text class="wd-label">近义词辨析</text><text class="wd-free-tag">免费</text></view>
+            <text class="wd-value">{{item.synonymDiff}}</text>
+          </view>
+          <view class="wd-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">④</text><text class="wd-label">AI 联想记忆</text><text class="wd-paid-tag">付费</text></view>
+            <text class="wd-value" wx:if="{{item.dynamicLoaded}}">{{item.memoryTip}}</text>
+            <view class="wd-loading" wx:else>生成中...</view>
+          </view>
+          <view class="wd-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+            <view class="wd-sec-head"><text class="wd-sec-num">⑤</text><text class="wd-label">联动例句</text><text class="wd-paid-tag">付费</text></view>
+            <block wx:if="{{item.dynamicLoaded && item.example}}">
+              <text class="wd-value en">{{item.example}}</text>
+              <text class="wd-value zh" wx:if="{{item.exampleZh}}">{{item.exampleZh}}</text>
+            </block>
+            <view class="wd-loading" wx:else>生成中...</view>
+          </view>
+          <view class="wd-section" wx:if="{{item.dynamicLocked}}">
+            <view class="wd-locked">🔒 开通会员，解锁 AI 联想记忆 + 联动例句</view>
+          </view>
+        </view>
+        <view class="wd-actions">
+          <view class="wd-btn wd-btn-primary" bindtap="onWdGenArticle">📝 用这些词生成短文</view>
+          <view class="wd-btn wd-btn-text {{canRegenerate ? '' : 'wd-btn-disabled'}}" bindtap="onWdRegenerate">🔄 再生成一批</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 单词详解付费弹窗（统一 paywall 组件）-->
+  <paywall show="{{showWdPaywall}}" feature="{{wdPaywallFeature}}"
+           bind:paid="onWdPaywallPaid" bind:close="onCloseWdPaywall" />
+
+  <!-- 会员中心付费弹窗 -->
+  <paywall show="{{showMemberPaywall}}" feature="article"
+           bind:paid="onMemberPaywallPaid" bind:close="onMemberPaywallClose" />
+
+  <!-- 使用说明弹窗（Step 2 从首页迁移） -->
+  <view class="guide-overlay" wx:if="{{showManual}}" catchtap="onHideManual">
+    <view class="guide-card manual-card" catchtap="noop">
+      <view class="guide-title">使用说明</view>
+      <view class="manual-block">
+        <view class="manual-block-title">📐 记忆时间轴</view>
+        <view class="manual-block-body">
+          <text class="manual-line">第1遍 初次背诵</text>
+          <text class="manual-line sub">第2遍 立刻复习（首次背完马上过一遍）</text>
+          <text class="manual-line sub">第3遍 30分钟后复习</text>
+          <text class="manual-line sub">第4遍 12小时后复习</text>
+          <text class="manual-line sub">第5遍 36小时后复习</text>
+          <text class="manual-line sub">第6遍 84小时后复习（约3.5天）</text>
+          <text class="manual-line sub">第7遍 168小时后复习（7天后）</text>
+          <text class="manual-line emphasize">七遍通过 → 自动标记为已掌握 ✓</text>
+        </view>
+      </view>
+      <view class="manual-block">
+        <view class="manual-block-title">⏰ 时间规划机制</view>
+        <view class="manual-block-body">
+          <text class="manual-line">• 每个词库自动分为 10 份，每天背一份新词</text>
+          <text class="manual-line">• 学完一份后需等待 20 小时才能解锁下一份</text>
+          <text class="manual-line">• 每背完一个新词，系统自动计算七遍复习时间点</text>
+          <text class="manual-line">• 到时间后首页「待复习」区自动提醒你复习</text>
+          <text class="manual-line">• 今日任务和复习任务一键点击进入学习</text>
+        </view>
+      </view>
+      <view class="manual-block">
+        <view class="manual-block-title">🎯 能做到什么</view>
+        <view class="manual-block-body">
+          <text class="manual-line">• 零操心：选好词库 → 每天点「开始学习」 → 到点复习</text>
+          <text class="manual-line">• 不用自己算时间：复习提醒完全自动，到时间就出现</text>
+          <text class="manual-line">• 不用管进度：每份学完等 20h 自动解锁下一份</text>
+          <text class="manual-line">• 七遍后自动标记已掌握，不再出现</text>
+          <text class="manual-line">• 不熟的词反复出现，熟词越来越少出现</text>
+          <text class="manual-line">• 坚持七遍，永久记忆</text>
+        </view>
+      </view>
+      <view class="guide-btn" bindtap="onHideManual">知道了</view>
+    </view>
+  </view>
+
+</view>

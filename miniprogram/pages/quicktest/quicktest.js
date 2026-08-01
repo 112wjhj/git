@@ -3,6 +3,7 @@
  * 完全免费，不限次数，轻量快速
  */
 const dataManager = require('../../services/dataManager')
+const tts = require('../../services/ttsService')
 
 /** Fisher-Yates 洗牌 */
 function shuffle(arr) {
@@ -14,11 +15,9 @@ function shuffle(arr) {
   return a
 }
 
-/** 抽 N 个干扰项（从词库其它词中抽取 meaning） */
+/** 抽 N 个干扰项（从词库其它词中抽取 {zh, en} 对） */
 function pickDistractors(correctWord, allQuizWords, poolWords, count = 3) {
-  // 候选池：词库中所有非正确单词的 meaning，去重
   const seen = new Set()
-  // 先把正确答案的释义加入去重集合，防止干扰项和正确答案相同
   if (correctWord.meaning) seen.add(correctWord.meaning.trim())
   const pool = []
   for (const w of poolWords) {
@@ -26,9 +25,8 @@ function pickDistractors(correctWord, allQuizWords, poolWords, count = 3) {
     const m = (w.meaning || '').trim()
     if (!m || seen.has(m)) continue
     seen.add(m)
-    pool.push(m)
+    pool.push({ zh: m, en: w.word || '' })
   }
-  // 打乱取前 count 个
   const shuffled = shuffle(pool)
   return shuffled.slice(0, count)
 }
@@ -150,12 +148,12 @@ Page({
     }
     const pickedWords = shuffle(quizWords).slice(0, maxCount)
 
-    // 为每题生成选项
+    // 为每题生成选项（每个选项带对应的英文单词）
     const questions = pickedWords.map(w => {
       const distractors = pickDistractors(w, pickedWords, poolWords, 3)
       const options = shuffle([
-        { text: w.meaning, correct: true },
-        ...distractors.map(d => ({ text: d, correct: false }))
+        { text: w.meaning, correct: true, en: w.word },
+        ...distractors.map(d => ({ text: d.zh, correct: false, en: d.en }))
       ])
       return {
         word: w.word,
@@ -184,6 +182,9 @@ Page({
     this._timer = setInterval(() => {
       this.setData({ elapsed: Math.floor((Date.now() - this._startTime) / 1000) })
     }, 1000)
+
+    // ★ 自动播放第一个单词发音
+    this._playCurrentWord()
   },
 
   /** 选择选项 */
@@ -202,8 +203,26 @@ Page({
       correctCount: correct ? this.data.correctCount + 1 : this.data.correctCount
     })
 
-    // 800ms 后自动下一题
-    setTimeout(() => this.nextQuestion(), 800)
+    // ★ 反馈停留 2.5 秒后自动下一题
+    this._feedbackTimer = setTimeout(() => this.nextQuestion(), 2500)
+  },
+
+  /** ★ 反馈期间点击屏幕提前跳过 */
+  onSkipFeedback() {
+    if (this.data.showFeedback && this._feedbackTimer) {
+      clearTimeout(this._feedbackTimer)
+      this._feedbackTimer = null
+      this.nextQuestion()
+    }
+  },
+
+  /** ★ 自动播放当前单词发音 */
+  _playCurrentWord() {
+    var q = this.data.currentQ
+    if (q && q.word) {
+      var word = q.word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
+      if (word) setTimeout(function () { tts.playWord(word) }, 150)
+    }
   },
 
   /** 下一题或显示结果 */
@@ -230,6 +249,8 @@ Page({
       selectedIdx: -1,
       showFeedback: false
     })
+    // ★ 自动播放下一个单词发音
+    this._playCurrentWord()
   },
 
   /** 再来一次 */
@@ -244,11 +265,8 @@ Page({
 
   /** 播放发音 */
   onPlaySound(e) {
-    const word = e.currentTarget.dataset.word
-    if (word) {
-      const tts = require('../../services/ttsService')
-      tts.playWord(word)
-    }
+    var word = e.currentTarget.dataset.word
+    if (word) tts.playWord(word, { throttle: true })
   },
 
   /** 获取当前题目的正确选项索引（用于反馈显示） */

@@ -256,10 +256,13 @@ async function downloadBank(id) {
   // 通过云函数分块下载（自动处理大词库）
   try {
     console.log('[wordBanks] 云函数下载:', id)
+    // ★ 前端把 fileID 传给云函数，免去云函数每次探测上传（省云存储写操作）
+    //   getFileMap() 无此词库时（如自定义词库）fileID 为 undefined，云函数内部会自行探测兜底
+    const fileID = getFileMap()[id]
     // 先请求第一块，获取元信息
     const firstRes = await wx.cloud.callFunction({
       name: 'getBank',
-      data: { bankId: id, chunkIndex: 0 }
+      data: { bankId: id, chunkIndex: 0, fileID }
     })
     const first = firstRes.result
     if (!first || !first.ok) {
@@ -277,14 +280,15 @@ async function downloadBank(id) {
       const remaining = []
       for (let i = 1; i < first.totalChunks; i++) remaining.push(i)
 
-      const chunkResults = await Promise.all(
-        remaining.map(i =>
-          wx.cloud.callFunction({
-            name: 'getBank',
-            data: { bankId: id, chunkIndex: i }
-          })
-        )
-      )
+      // ★ 改串行下载（避免大词库并发被微信限流）
+      const chunkResults = []
+      for (let ci = 0; ci < remaining.length; ci++) {
+        const cr = await wx.cloud.callFunction({
+          name: 'getBank',
+          data: { bankId: id, chunkIndex: remaining[ci], fileID }
+        })
+        chunkResults.push(cr)
+      }
 
       for (const cr of chunkResults) {
         if (cr.result && cr.result.ok && cr.result.words) {
@@ -326,7 +330,8 @@ async function downloadBank(id) {
 }
 
 // 词库数据版本号 — 升级后自动刷新所有缓存
-const BANK_DATA_VERSION = 11
+// ★ v18: 修复 _common_examples.json 编码损坏（GBK→UTF-8），强制清掉用户本地乱码缓存
+const BANK_DATA_VERSION = 18
 const BANK_VERSION_KEY = 'qb_bank_version'
 
 function _getCachedVersion() {
@@ -343,29 +348,83 @@ function _invalidateCacheIfNeeded() {
   console.log(`[wordBanks] 词库版本升级 ${cachedVer} → ${BANK_DATA_VERSION}，清除旧缓存...`)
   for (const b of BANK_META) {
     try { wx.removeStorageSync('qb_bank_' + b.id) } catch (e) {}
+    // ★ 同步清除例句缓存（v18 修复 GBK 乱码）
+    try { wx.removeStorageSync('qb_examples_' + b.id) } catch (e) {}
   }
+  // ★ 自定义词库缓存同样需要清理（qb_custom_banks 列表中用户导入的词库，
+  //   否则版本升级后自定义词库仍读到旧数据）
+  try {
+    const customBanks = wx.getStorageSync('qb_custom_banks') || []
+    for (const cb of customBanks) {
+      if (cb && cb.id) {
+        try { wx.removeStorageSync('qb_bank_' + cb.id) } catch (e) {}
+        try { wx.removeStorageSync('qb_examples_' + cb.id) } catch (e) {}
+      }
+    }
+  } catch (e) {}
+  // ★ 清除公共例句库缓存（v18 重点修复）
+  try { wx.removeStorageSync('qb_common_examples') } catch (e) {}
   _setCachedVersion(BANK_DATA_VERSION)
 }
+
+// ★ 定期自动刷新间隔（30天）— 词库为静态数据，30天刷新一次即可；
+//   内容更新走 BANK_DATA_VERSION 版本号机制强制刷新
+var AUTO_REFRESH_INTERVAL = 30 * 24 * 3600 * 1000
 
 async function getBank(id) {
   _invalidateCacheIfNeeded()
   const cached = await dataManager.getBank(id)
-  if (cached && cached.words && cached.words.length > 0) {
+
+  // ★ 检查是否需要自动刷新（每30天重新下载一次，获取最新释义）
+  var checkKey = 'qb_bank_check_' + id
+  var lastCheck = 0
+  try { lastCheck = wx.getStorageSync(checkKey) || 0 } catch (e) {}
+  var needRefresh = (Date.now() - lastCheck) > AUTO_REFRESH_INTERVAL
+
+  if (cached && cached.words && cached.words.length > 0 && !needRefresh) {
     console.log('[wordBanks] 缓存命中:', id)
     return cached
   }
 
+  // 无缓存 或 需要刷新 → 下载最新
+  console.log('[wordBanks] ' + (cached ? '定期刷新' : '首次下载') + ':', id)
   const data = await downloadBank(id)
-  if (!data || !data.words) return null
+  if (data && data.words) {
+    const bank = { id, name: data.name, words: data.words }
+    await dataManager.saveBank(id, bank)
+    try { wx.setStorageSync(checkKey, Date.now()) } catch (e) {}
+    return bank
+  }
 
-  const bank = { id, name: data.name, words: data.words }
-  await dataManager.saveBank(id, bank)
-  return bank
+  // 下载失败 → 回退到缓存（有总比没有好）
+  if (cached && cached.words && cached.words.length > 0) {
+    console.log('[wordBanks] 下载失败，回退缓存:', id)
+    return cached
+  }
+  return null
+}
+
+/** ★ 手动强制刷新词库（用户在词库广场点"刷新"时调用） */
+async function forceRefreshBank(id) {
+  console.log('[wordBanks] 强制刷新:', id)
+  // 先删除本地缓存
+  try { wx.removeStorageSync('qb_bank_' + id) } catch (e) {}
+  try { wx.removeStorageSync('qb_bank_check_' + id) } catch (e) {}
+  // 重新下载
+  const data = await downloadBank(id)
+  if (data && data.words) {
+    const bank = { id, name: data.name, words: data.words }
+    await dataManager.saveBank(id, bank)
+    try { wx.setStorageSync('qb_bank_check_' + id, Date.now()) } catch (e) {}
+    return bank
+  }
+  return null
 }
 
 module.exports = {
   getBankList, getBankPkg, getBank,
   getFileMap, getExampleFileID,
   downloadExamples, downloadCommonExamples,
-  getBankVersion, getNewWordsCount
+  getBankVersion, getNewWordsCount,
+  forceRefreshBank
 }

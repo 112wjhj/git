@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-07-26T12:43:38",
+  "summary": {
+    "total_banks": 21,
+    "total_words": 86641,
+    "total_good_examples": 43446,
+    "total_need_fix": 42798
+  },
+  "bank_details": [
+    {"id":"b1","name":"B1核心词","total":1267,"need_fix":207,"status":"少量缺失，例句质量好"},
+    {"id":"b2","name":"B2核心词","total":3740,"need_fix":231,"status":"少量缺失，例句质量好"},
+    {"id":"c1","name":"C1核心词","total":2905,"need_fix":180,"status":"少量缺失，例句质量好"},
+    {"id":"c2","name":"C2核心词","total":7213,"need_fix":507,"status":"少量缺失，例句质量好"},
+    {"id":"cet4","name":"四级核心词","total":3739,"need_fix":655,"status":"555缺失+6条词典定义混杂"},
+    {"id":"cet6","name":"六级核心词","total":2078,"need_fix":161,"status":"少量缺失"},
+    {"id":"gaokao","name":"高考核心词","total":3668,"need_fix":183,"status":"少量缺失+4条词典定义"},
+    {"id":"gaozhikao","name":"高职考核心词","total":2200,"need_fix":666,"status":"较多缺失(606)"},
+    {"id":"ielts","name":"雅思核心词","total":3427,"need_fix":225,"status":"少量缺失+3条词典定义"},
+    {"id":"ky","name":"考研核心词","total":6716,"need_fix":6677,"status":"严重污染！例句与单词不匹配（99.9%例句是其他单词的）"},
+    {"id":"toefl","name":"托福核心词","total":9213,"need_fix":7080,"status":"大量缺失(6961)，需大规模补充"},
+    {"id":"zhongkao","name":"中考核心词","total":2016,"need_fix":462,"status":"较多缺失(398)"},
+    {"id":"zhuanba","name":"专八核心词","total":12197,"need_fix":10242,"status":"例句严重不足(10122缺失)"},
+    {"id":"zhuansi","name":"专四核心词","total":4025,"need_fix":270,"status":"少量缺失"},
+    {"id":"zhuanshengben","name":"专升本核心词","total":4985,"need_fix":237,"status":"少量缺失"},
+    {"id":"xiaoxue","name":"小学核心词","total":2577,"need_fix":256,"status":"少量缺失"},
+    {"id":"xuewei","name":"学位英语核心词","total":3831,"need_fix":3811,"status":"⚠️ 例句文件为空"},
+    {"id":"pets3","name":"公共英语三级","total":3590,"need_fix":3562,"status":"⚠️ 无例句文件"},
+    {"id":"taoran","name":"陶然高考核心词","total":2050,"need_fix":2026,"status":"⚠️ 无例句文件"},
+    {"id":"pte","name":"PTE核心词汇","total":3156,"need_fix":3125,"status":"⚠️ 无例句文件"},
+    {"id":"yilin","name":"译林牛津版初中英语","total":2048,"need_fix":2035,"status":"⚠️ 无例句文件"}
+  ],
+  "critical_findings": [
+    {"severity":"critical","finding":"ky（考研）例句文件严重污染：4414条例句中4409条不含目标单词，例句几乎全部是其他单词的内容"},
+    {"severity":"high","finding":"5个词库完全没有例句文件：学位英语、公共英语三级、陶然高考、PTE、译林牛津版"},
+    {"severity":"high","finding":"zhuanba（专八）例句严重不足：12197词中仅2046条例句"},
+    {"severity":"high","finding":"toefl（托福）大量缺失：9213词中仅2251条例句"},
+    {"severity":"medium","finding":"cet4（四级）缺失较多：555词无例句，6条为词典定义"},
+    {"severity":"low","finding":"其余词库少量缺失，大部分例句质量可靠"}
+  ],
+  "resource": {
+    "existing_common_examples": 18991,
+    "existing_cloud_function": "aiFixExample (Hunyuan AI, 已验证可用)",
+    "note": "已存在的 _common_examples.json 按单词文本索引，可用于匹配无例句词库"
+  }
+}

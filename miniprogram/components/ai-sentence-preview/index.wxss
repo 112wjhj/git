@@ -1,0 +1,263 @@
+/* ===== AI 短文预览弹窗 ===== */
+.asp-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: aspFadeIn 0.25s ease;
+}
+
+@keyframes aspFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.asp-card {
+  width: 88%;
+  max-width: 600px;
+  max-height: 85vh;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: aspSlideUp 0.3s ease;
+}
+
+@keyframes aspSlideUp {
+  from { opacity: 0; transform: translateY(40rpx) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== Loading ===== */
+.asp-loading {
+  padding: 80rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.asp-loading-emoji {
+  font-size: 80rpx;
+  animation: aspBounce 1s ease-in-out infinite;
+}
+
+@keyframes aspBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16rpx); }
+}
+
+.asp-loading-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.asp-loading-dots {
+  display: flex;
+  gap: 12rpx;
+  margin: 12rpx 0;
+}
+
+.asp-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #6366F1;
+  animation: aspDotPulse 1.4s ease-in-out infinite;
+}
+
+.asp-dot:nth-child(2) { animation-delay: 0.2s; }
+.asp-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes aspDotPulse {
+  0%, 80%, 100% { transform: scale(0.5); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.asp-loading-hint {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* ===== 标题栏 ===== */
+.asp-header {
+  position: relative;
+  padding: 32rpx 32rpx 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  flex-shrink: 0;
+}
+
+.asp-genre-tag {
+  display: inline-block;
+  background: #EEF2FF;
+  color: #6366F1;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  margin-bottom: 12rpx;
+}
+
+.asp-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1A1A2E;
+  line-height: 1.4;
+  padding-right: 60rpx;
+}
+
+.asp-close {
+  position: absolute;
+  top: 28rpx;
+  right: 28rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #999;
+  border-radius: 50%;
+  background: #F5F5F5;
+}
+
+.asp-close:active {
+  background: #E0E0E0;
+}
+
+/* ===== 正文 ===== */
+.asp-body {
+  flex: 1;
+  height: 0;
+  padding: 24rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.asp-sentence {
+  font-size: 30rpx;
+  line-height: 2;
+  color: #333;
+  margin-bottom: 12rpx;
+  text-align: justify;
+}
+
+.asp-para {
+  font-size: 30rpx;
+  line-height: 2;
+  color: #333;
+  margin-bottom: 24rpx;
+  text-align: justify;
+}
+
+.asp-hl {
+  color: #6366F1;
+  font-weight: 700;
+}
+
+.asp-text {
+  color: #333;
+}
+
+.asp-anno {
+  font-size: 24rpx;
+  color: #AAA;
+}
+
+/* ===== 金句 ===== */
+.asp-golden {
+  background: #F8FAFC;
+  border-left: 6rpx solid #6366F1;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin: 24rpx 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+}
+
+.asp-golden-quote {
+  font-size: 40rpx;
+  color: #CCC;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.asp-golden-text {
+  font-size: 28rpx;
+  color: #555;
+  font-style: italic;
+  line-height: 1.8;
+  flex: 1;
+}
+
+/* ===== 用词统计 ===== */
+.asp-stats {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #F0F0F0;
+  margin-top: 16rpx;
+}
+
+/* ===== 底部操作栏 ===== */
+.asp-actions {
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx 32rpx;
+  border-top: 1rpx solid #F0F0F0;
+  flex-shrink: 0;
+}
+
+.asp-btn {
+  flex: 1;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: 38rpx;
+  transition: all 0.2s;
+}
+
+.asp-btn:active {
+  transform: scale(0.96);
+}
+
+.asp-btn-share {
+  background: #EEF2FF;
+  color: #6366F1;
+}
+
+.asp-btn-save {
+  background: #6366F1;
+  color: #FFFFFF;
+}
+
+.asp-btn-save.done {
+  background: #10B981;
+}
+
+.asp-btn-close {
+  background: #F5F5F5;
+  color: #666;
+}
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .asp-card {
+    max-height: 80vh;
+  }
+
+  .asp-body {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+}
