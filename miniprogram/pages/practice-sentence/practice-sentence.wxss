@@ -75,3 +75,6 @@
 .action-btn { flex: 1; text-align: center; padding: 22rpx 0; border-radius: 14rpx; font-size: 28rpx; font-weight: 600; background: #F3F4F6; color: #374151; }
 .action-btn.primary { background: linear-gradient(135deg, #6366F1, #4F46E5); color: #FFF; }
 .action-btn:active { transform: scale(0.98); }
+
+/* AI 生成内容标注（微信审核合规） */
+.ai-gen-tag { font-size: 18rpx; color: #8b5cf6; background: rgba(139,92,246,0.08); border-radius: 6rpx; padding: 2rpx 8rpx; margin-left: 8rpx; vertical-align: middle; }

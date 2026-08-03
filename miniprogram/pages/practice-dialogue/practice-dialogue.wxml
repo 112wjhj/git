@@ -4,6 +4,7 @@
     <view class="dh-top">
       <view class="dh-info" bindtap="onToggleScene">
         <text class="dh-scene">{{sceneText}}</text>
+        <text class="ai-gen-tag">AI生成</text>
         <text class="dh-arrow">{{showScene ? '▼' : '▶'}}</text>
       </view>
       <view class="dh-stats">

@@ -1899,3 +1899,6 @@
   .word-picker-entry { max-width: none; }
   .generate-bar { max-width: none; }
 }
+
+/* AI 生成内容标注（微信审核合规） */
+.ai-gen-tag { font-size: 18rpx; color: #8b5cf6; background: rgba(139,92,246,0.08); border-radius: 6rpx; padding: 2rpx 8rpx; margin-left: 8rpx; vertical-align: middle; }

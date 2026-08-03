@@ -314,6 +314,8 @@ Page({
     for (var i = 0; i < selectedWords.length; i++) {
       map[selectedWords[i]] = true
     }
+    // ★ 同步缓存到 JS 层变量，避免 setData 时序问题
+    this._selectedWordsCache = selectedWords.slice()
     this.setData({ selectedMap: map, selectedCount: selectedWords.length })
     console.log('[ai-reader] 选词回传 | 选中:', selectedWords.length, '词')
   },
@@ -422,8 +424,21 @@ Page({
   async onGenerate() {
     if (this.data.generating) return
 
-    console.log('[ai-reader] onGenerate | selectedMap keys:', Object.keys(this.data.selectedMap).length, '| selectedCount:', this.data.selectedCount, '| map:', JSON.stringify(this.data.selectedMap))
-    var words = this._getSelectedWords()
+    // ★ 优先用 _selectedWordsCache（选词回传缓存），避免 setData 时序问题
+    var words
+    if (this._selectedWordsCache && this._selectedWordsCache.length > 0) {
+      var meaningMap = {}
+      for (var i = 0; i < (this._allLearnedWords || []).length; i++) {
+        meaningMap[(this._allLearnedWords[i].word || '').toLowerCase()] = this._allLearnedWords[i].meaning || ''
+      }
+      words = this._selectedWordsCache.map(function (w) {
+        return { word: w, meaning: meaningMap[w.toLowerCase()] || '' }
+      })
+      console.log('[ai-reader] onGenerate | 用缓存 _selectedWordsCache:', words.length, '词')
+    } else {
+      words = this._getSelectedWords()
+      console.log('[ai-reader] onGenerate | 用 selectedMap:', Object.keys(this.data.selectedMap).length, '词')
+    }
     console.log('[ai-reader] _getSelectedWords | 返回:', words.length, '词')
     if (!words || words.length < 3) {
       wx.showToast({ title: '至少需要 3 个单词', icon: 'none' })
@@ -465,8 +480,11 @@ Page({
       var opts = {
         genreKey: genreKey,
         count: this.data.selectedCount,
-        grammar: grammarKeys.length > 0 ? grammarKeys : undefined
+        grammar: grammarKeys.length > 0 ? grammarKeys : undefined,
+        useGateway: !!this._useGatewayAndRetry  // ★ 用户确认后走资源点
       }
+      // ★ 用完后重置标记（避免影响下次调用）
+      this._useGatewayAndRetry = false
       var res = await aiArticleService.generateArticle(words, opts, function (poll, max) {
         var elapsed = poll * 2
         wx.showLoading({ title: '正在创作... 已等待 ' + elapsed + ' 秒', mask: true })
@@ -500,19 +518,38 @@ Page({
         }, 100)
       } else {
         this.setData({ generating: false })
-        // ★ 质量不达标或生成失败 → 提供重试按钮
+        // ★ 区分限流（429）和其他错误
+        var isRateLimit = res.error && res.error.indexOf('429') >= 0
         var self = this
-        wx.showModal({
-          title: '生成遇到瓶颈',
-          content: res.error || '请稍后重试',
-          confirmText: '重新生成',
-          cancelText: '换个风格',
-          success: function (r) {
-            if (r.confirm) {
-              self.onGenerate()
+        if (isRateLimit) {
+          // ★ 免费额度限流 → 弹窗让用户确认切资源点
+          wx.showModal({
+            title: 'AI 服务繁忙',
+            content: '当前使用人数较多，是否切换至备用通道继续生成？',
+            confirmText: '再次尝试',
+            cancelText: '稍后再试',
+            success: function (r) {
+              if (r.confirm) {
+                // ★ 用户确认 → 切资源点重新生成
+                self._useGatewayAndRetry = true
+                self.onGenerate()
+              }
             }
-          }
-        })
+          })
+        } else {
+          // ★ 其他错误 → 提供重试按钮
+          wx.showModal({
+            title: '生成遇到瓶颈',
+            content: res.error || '请稍后重试',
+            confirmText: '重新生成',
+            cancelText: '换个风格',
+            success: function (r) {
+              if (r.confirm) {
+                self.onGenerate()
+              }
+            }
+          })
+        }
       }
     } catch (e) {
       wx.hideLoading()
@@ -907,6 +944,7 @@ Page({
 
   /** 换一批单词（清空选择） */
   onChangeWords() {
+    this._selectedWordsCache = null
     this.setData({ selectedMap: {}, selectedCount: 0 })
     this.onGenerate()
   },

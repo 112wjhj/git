@@ -13,34 +13,9 @@ const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
 const https = require('https')
+const { callAI } = require('./aiProvider')
 
-function callDeepSeek(messages, temperature) {
-  return new Promise(function (resolve, reject) {
-    var apiKey = process.env.DEEPSEEK_API_KEY || 'sk-1fbdef133afd4008bd355308b1653b3a'
-    var reqBody = JSON.stringify({ model: 'deepseek-chat', messages: messages, temperature: temperature || 0.8, stream: false })
-    var req = https.request({
-      hostname: 'api.deepseek.com',
-      path: '/v1/chat/completions',
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }
-    }, function (res) {
-      var data = ''
-      res.on('data', function (chunk) { data += chunk })
-      res.on('end', function () {
-        try {
-          var parsed = JSON.parse(data)
-          if (parsed.error) { reject(new Error(parsed.error.message)); return }
-          if (!parsed.choices || !parsed.choices[0]) { reject(new Error('AI返回空')); return }
-          if (parsed.usage) console.log('Token用量：', parsed.usage.total_tokens)
-          resolve(parsed.choices[0].message.content)
-        } catch (e) { reject(new Error('JSON解析失败: ' + e.message)) }
-      })
-    })
-    req.on('error', reject)
-    req.write(reqBody)
-    req.end()
-  })
-}
+
 
 
 
@@ -90,7 +65,7 @@ exports.main = async (event) => {
   prompt += '{"en": "英文例句", "zh": "中文翻译"}'
 
   try {
-    var content = await callDeepSeek([{ role: 'user', content: prompt }], 0.7)
+    var content = await callAI({ messages: [{ role: 'user', content: prompt }] })
     if (!content) {
       return { ok: false, error: 'AI 返回为空' }
     }

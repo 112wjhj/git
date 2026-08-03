@@ -1,35 +1,7 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
-const https = require('https')
-
-function callDeepSeek(messages, temperature) {
-  return new Promise(function (resolve, reject) {
-    var apiKey = process.env.DEEPSEEK_API_KEY || 'sk-1fbdef133afd4008bd355308b1653b3a'
-    var reqBody = JSON.stringify({ model: 'deepseek-chat', messages: messages, temperature: temperature || 0.8, stream: false })
-    var req = https.request({
-      hostname: 'api.deepseek.com',
-      path: '/v1/chat/completions',
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }
-    }, function (res) {
-      var data = ''
-      res.on('data', function (chunk) { data += chunk })
-      res.on('end', function () {
-        try {
-          var parsed = JSON.parse(data)
-          if (parsed.error) { reject(new Error(parsed.error.message)); return }
-          if (!parsed.choices || !parsed.choices[0]) { reject(new Error('AI返回空')); return }
-          if (parsed.usage) console.log('Token用量：', parsed.usage.total_tokens)
-          resolve(parsed.choices[0].message.content)
-        } catch (e) { reject(new Error('JSON解析失败: ' + e.message)) }
-      })
-    })
-    req.on('error', reject)
-    req.write(reqBody)
-    req.end()
-  })
-}
+const { callAI } = require('./aiProvider')
 
 
 const db = cloud.database()
@@ -131,7 +103,12 @@ async function cleanExpiredCache() {
 }
 
 exports.main = async (event) => {
-  var { bankId, genre, unusedWords, usedWords, sessionId } = event
+  var { bankId, genre, unusedWords, usedWords, sessionId, useGateway } = event
+
+  // ★ 用户确认后走资源点
+  if (useGateway) {
+    require('./aiProvider').enableGateway()
+  }
 
   var words = unusedWords || event.wordList || []
   if (!words || !Array.isArray(words) || words.length === 0) {
@@ -230,10 +207,12 @@ exports.main = async (event) => {
 
   for (var attempt = 0; attempt <= maxRetries; attempt++) {
     try {
-      res = await callDeepSeek([
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt.join('\n') }
-      ], 0.8)
+      res = await callAI({
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt.join('\n') }
+        ]
+      })
       break
     } catch (e) {
       lastErr = e

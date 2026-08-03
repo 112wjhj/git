@@ -314,13 +314,16 @@ Page({
 
     try {
       console.log('[report] 开始同步调云函数 aiStudyReport | timeout=50s')
+      var useGateway = !!this._useGatewayAndRetry
+      this._useGatewayAndRetry = false  // ★ 用完后重置
       var res = await wx.cloud.callFunction({
         name: 'aiStudyReport',
         data: {
           monthLabel: this.data.monthLabel,
           daysInMonth: new Date().getDate(),
           stats: this.data.stats,
-          dailyStats: this.data.dailyStats
+          dailyStats: this.data.dailyStats,
+          useGateway: useGateway
         },
         config: { timeout: 50000 }
       })
@@ -348,8 +351,29 @@ Page({
       if (this._unloaded) return
       console.error('[report] 生成失败:', e)
 
-      // ★ 区分错误类型给出更友好的提示
+      // ★ 区分限流（429）和其他错误
       var errMsg = e.message || '生成失败，请稍后重试'
+      var isRateLimit = errMsg.indexOf('429') >= 0
+      var self = this
+
+      if (isRateLimit) {
+        // ★ 免费额度限流 → 弹窗让用户确认切资源点
+        wx.showModal({
+          title: 'AI 服务繁忙',
+          content: '当前使用人数较多，是否切换至备用通道继续生成？',
+          confirmText: '再次尝试',
+          cancelText: '稍后再试',
+          success: function (r) {
+            if (r.confirm) {
+              // ★ 用户确认 → 切资源点重新生成
+              self._useGatewayAndRetry = true
+              self._generateReport()
+            }
+          }
+        })
+        return
+      }
+
       var isTimeout = errMsg.indexOf('timeout') >= 0 || errMsg.indexOf('超时') >= 0 || errMsg.indexOf('timed out') >= 0
       var isNotFound = errMsg.indexOf('not found') >= 0 || errMsg.indexOf('FUNCTIONS_NOT_FOUND') >= 0 || errMsg.indexOf('-502003') >= 0
 

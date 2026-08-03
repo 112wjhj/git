@@ -152,6 +152,7 @@
       <view class="article-genre-tag" wx:if="{{articleGenre}}">
         <text>{{articleGenre.label}}</text>
       </view>
+      <text class="ai-gen-tag">AI生成</text>
       <view class="article-title">{{article.title}}</view>
 
       <!-- ★ 「笔灵」匹配依据（可折叠） -->

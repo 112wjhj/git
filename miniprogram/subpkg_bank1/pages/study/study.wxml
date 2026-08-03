@@ -67,7 +67,7 @@
         </view>
         <!-- 例句 -->
         <view class="word-example" wx:if="{{exampleEn}}">
-          <view class="example-label">💬 例句</view>
+          <view class="example-label">💬 例句<text class="ai-gen-tag">AI生成</text></view>
           <text class="example-en">{{exampleEn}}</text>
           <text class="example-zh">{{exampleZh}}</text>
         </view>

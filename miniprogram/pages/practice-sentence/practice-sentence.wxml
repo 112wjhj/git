@@ -18,7 +18,7 @@
   <!-- 文章参考（折叠） -->
   <view class="reference-area" wx:if="{{referenceSentences.length > 0}}">
     <view class="ref-header" bindtap="onToggleRef">
-      <text class="ref-title">📖 文章参考</text>
+      <text class="ref-title">📖 文章参考<text class="ai-gen-tag">AI生成</text></text>
       <text class="ref-arrow">{{showRef ? '▼' : '▶'}}</text>
     </view>
     <view class="ref-body" wx:if="{{showRef}}">

@@ -121,3 +121,6 @@
 .wp-word { font-size: 40rpx; font-weight: 800; color: #1A1A2E; display: block; margin-bottom: 12rpx; }
 .wp-meaning { font-size: 28rpx; color: #374151; line-height: 1.6; display: block; }
 .wp-meaning.empty { color: #9CA3AF; font-style: italic; }
+
+/* AI 生成内容标注（微信审核合规） */
+.ai-gen-tag { font-size: 18rpx; color: #8b5cf6; background: rgba(139,92,246,0.08); border-radius: 6rpx; padding: 2rpx 8rpx; margin-left: 8rpx; vertical-align: middle; }

@@ -35,14 +35,14 @@
 
           <!-- ④ AI 联想记忆（付费） -->
           <view class="wdp-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
-            <view class="wdp-sec-head"><text class="wdp-sec-num">④</text><text class="wdp-label">AI 联想记忆</text><text class="wdp-paid">付费</text></view>
+            <view class="wdp-sec-head"><text class="wdp-sec-num">④</text><text class="wdp-label">AI 联想记忆</text><text class="wdp-paid">付费</text><text class="ai-gen-tag">AI生成</text></view>
             <text class="wdp-value" wx:if="{{item.dynamicLoaded}}">{{item.memoryTip}}</text>
             <view class="wdp-loading" wx:else>生成中...</view>
           </view>
 
           <!-- ⑤ 联动例句（付费） -->
           <view class="wdp-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
-            <view class="wdp-sec-head"><text class="wdp-sec-num">⑤</text><text class="wdp-label">联动例句</text><text class="wdp-paid">付费</text></view>
+            <view class="wdp-sec-head"><text class="wdp-sec-num">⑤</text><text class="wdp-label">联动例句</text><text class="wdp-paid">付费</text><text class="ai-gen-tag">AI生成</text></view>
             <block wx:if="{{item.dynamicLoaded && item.example}}">
               <text class="wdp-value en">{{item.example}}</text>
               <text class="wdp-value zh" wx:if="{{item.exampleZh}}">{{item.exampleZh}}</text>

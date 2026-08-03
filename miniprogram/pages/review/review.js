@@ -188,12 +188,17 @@ Page({
     const reviewedCount = newRC !== undefined ? newRC : this.data.reviewedCount
     if (!reviewType || reviewedCount === 0) return
     const doneIds = words.slice(0, wordIndex).map(w => w.id)
-    wx.setStorageSync(this._saveKey, {
-      reviewType, part,
-      reviewedCount, wordIndex,
-      initialTotal: this._initialTotal,
-      doneIds
-    })
+    try {
+      wx.setStorageSync(this._saveKey, {
+        reviewType, part,
+        reviewedCount, wordIndex,
+        initialTotal: this._initialTotal,
+        doneIds
+      })
+    } catch (e) {
+      console.error('[review] 保存进度失败:', e.message || e)
+      wx.showToast({ title: '数据保存失败，请检查存储空间', icon: 'none', duration: 2000 })
+    }
   },
 
   /** 尝试恢复进度（基于 doneIds 交叉当前 word 列表） */

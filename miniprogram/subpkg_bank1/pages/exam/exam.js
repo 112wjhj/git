@@ -89,14 +89,19 @@ Page({
   saveProgress() {
     if (this.data.showResult) return
     if (this.data.wordIndex === 0) return
-    wx.setStorageSync(this.SAVE_KEY, {
-      wordIndex: this.data.wordIndex,
-      rememberedCount: this.data.rememberedCount,
-      forgottenCount: this.data.forgottenCount,
-      unknownWords: this._unknownWords || [],
-      history: this._history || [],
-      bankId: this.data.bankId
-    })
+    try {
+      wx.setStorageSync(this.SAVE_KEY, {
+        wordIndex: this.data.wordIndex,
+        rememberedCount: this.data.rememberedCount,
+        forgottenCount: this.data.forgottenCount,
+        unknownWords: this._unknownWords || [],
+        history: this._history || [],
+        bankId: this.data.bankId
+      })
+    } catch (e) {
+      console.error('[exam] 保存进度失败:', e.message || e)
+      wx.showToast({ title: '数据保存失败，请检查存储空间', icon: 'none', duration: 2000 })
+    }
   },
 
   /** 恢复进度 */
@@ -621,10 +626,19 @@ Page({
       })
 
       var progress = {}
+      // ★ 紧急修复：先读取已有进度，合并而非覆盖（防止已有 stage 被重置为 0）
+      var existingProgress = dataManager.getProgress(bankId) || {}
       wordsWithPart.forEach(function (w) {
-        progress[w.id] = {
-          wordId: w.id, part: w.part, stage: 0,
-          nextReviewAt: 0, forgottenCount: 0
+        if (existingProgress[w.id] && existingProgress[w.id].stage > 0) {
+          // 已有学习进度，保留 stage，只更新 part
+          progress[w.id] = existingProgress[w.id]
+          progress[w.id].part = w.part
+        } else {
+          // 新词，初始化 stage=0
+          progress[w.id] = {
+            wordId: w.id, part: w.part, stage: 0,
+            nextReviewAt: 0, forgottenCount: 0
+          }
         }
       })
       dataManager.saveProgress(progress)

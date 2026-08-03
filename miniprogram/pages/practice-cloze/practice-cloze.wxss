@@ -83,3 +83,6 @@
 .set-dot { width: 56rpx; height: 56rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24rpx; font-weight: 700; color: #9CA3AF; background: #F3F4F6; flex-shrink: 0; }
 .set-dot.done { color: #10B981; background: #D1FAE5; }
 .set-dot.current { color: #FFF; background: #6366F1; }
+
+/* AI 生成内容标注（微信审核合规） */
+.ai-gen-tag { font-size: 18rpx; color: #8b5cf6; background: rgba(139,92,246,0.08); border-radius: 6rpx; padding: 2rpx 8rpx; margin-left: 8rpx; vertical-align: middle; }

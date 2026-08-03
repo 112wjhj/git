@@ -1,8 +1,9 @@
-{
-  "name": "aiContextArticle",
-  "version": "1.0.0",
-  "main": "index.js",
-  "dependencies": {
-    "wx-server-sdk": "latest"
-  }
+﻿{
+    "name":  "aiContextArticle",
+    "version":  "2.1.0",
+    "main":  "index.js",
+    "dependencies":  {
+                         "wx-server-sdk":  "3.0.5-beta.1",
+                         "got":  "11"
+                     }
 }

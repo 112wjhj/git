@@ -8,8 +8,8 @@
  * ★ 回传：prevPage.onWordPickerResult(selectedWords)
  */
 
-var PAGE_SIZE = 100
-var LOAD_MORE_SIZE = 50
+var PAGE_SIZE = 50
+var LOAD_MORE_SIZE = 30
 var dataManager = require('../../services/dataManager')
 
 Page({
@@ -388,14 +388,20 @@ Page({
     })
   },
 
-  // ====== 搜索 ======
+  // ====== 搜索（防抖 300ms）======
 
   onSearch(e) {
     this.setData({ searchText: e.detail.value })
-    this._updateDisplay()
+    // ★ 防抖：避免快速输入时频繁重新渲染
+    if (this._searchTimer) clearTimeout(this._searchTimer)
+    var self = this
+    this._searchTimer = setTimeout(function () {
+      self._updateDisplay()
+    }, 300)
   },
 
   onClearSearch() {
+    if (this._searchTimer) clearTimeout(this._searchTimer)
     this.setData({ searchText: '' })
     this._updateDisplay()
   },
@@ -406,33 +412,44 @@ Page({
     var word = e.currentTarget.dataset.word
     var wordLower = word.toLowerCase()
 
+    // ★ 在 _allWords 中找到并切换选中状态
     var found = false
     var nowSelected = false
+    var allWordsIdx = -1
     for (var i = 0; i < this._allWords.length; i++) {
       if (this._allWords[i].word === word) {
         this._allWords[i].selected = !this._allWords[i].selected
         nowSelected = this._allWords[i].selected
+        allWordsIdx = i
         found = true
         break
       }
     }
     if (!found) return
 
+    // ★ 更新 _selectedSet
     if (nowSelected) {
       this._selectedSet[wordLower] = true
     } else {
       delete this._selectedSet[wordLower]
     }
 
-    var selectedCount = 0
-    for (var k = 0; k < this._allWords.length; k++) {
-      if (this._allWords[k].selected) selectedCount++
+    // ★ 紧急性能优化：局部路径更新，不 setData 整个 displayList
+    // 找到该词在 displayList 中的索引
+    var displayIdx = -1
+    for (var j = 0; j < this.data.displayList.length; j++) {
+      if (this.data.displayList[j].word === word) {
+        displayIdx = j
+        break
+      }
     }
 
-    this.setData({
-      displayList: this._filteredWords.slice(0, this._displayLimit),
-      selectedCount: selectedCount
-    })
+    // 局部更新：只改该词的 selected 字段 + 计数器
+    var updateData = { selectedCount: this.data.selectedCount + (nowSelected ? 1 : -1) }
+    if (displayIdx >= 0) {
+      updateData['displayList[' + displayIdx + '].selected'] = nowSelected
+    }
+    this.setData(updateData)
   },
 
   // ====== 批量操作 ======
@@ -460,10 +477,24 @@ Page({
     for (var i = 0; i < this._allWords.length; i++) {
       if (this._allWords[i].selected) selectedCount++
     }
-    this.setData({
-      displayList: this._filteredWords.slice(0, this._displayLimit),
-      selectedCount: selectedCount
-    })
+    // ★ 性能优化：批量操作时只更新 displayList 的 selected 字段，不重建整个数组
+    var displayList = this.data.displayList
+    var updates = { selectedCount: selectedCount }
+    for (var j = 0; j < displayList.length; j++) {
+      var word = displayList[j].word
+      // 从 _filteredWords 找到最新的 selected 状态
+      var newSelected = false
+      for (var k = 0; k < this._filteredWords.length; k++) {
+        if (this._filteredWords[k].word === word) {
+          newSelected = this._filteredWords[k].selected
+          break
+        }
+      }
+      if (displayList[j].selected !== newSelected) {
+        updates['displayList[' + j + '].selected'] = newSelected
+      }
+    }
+    this.setData(updates)
   },
 
   // ====== 分批加载 ======

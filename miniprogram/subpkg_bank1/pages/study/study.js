@@ -879,6 +879,8 @@ Page({
       if (this._phase === 'study') {
         this._cursor = this._groupStart + this._localIdx  // ★ 同步公式，防止后退后前进多加
         this._studyMax = Math.max(this._studyMax, this._cursor)
+        // ★ 紧急修复：每次推进单词时立即保存 stage=2，防止 App 被杀丢失进度
+        this._commitStudiedWords()
       }
       this.setData({
         wordIndex: nextLocal,
@@ -904,6 +906,8 @@ Page({
     // 当前阶段单词过完
     if (this._phase === 'study') {
       this._cursor = Math.min(this._groupStart + this._displayWords.length, this._allWords.length)
+      // ★ 紧急修复：阶段结束时也立即保存
+      this._commitStudiedWords()
     }
     this.setData({ globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100) })
 

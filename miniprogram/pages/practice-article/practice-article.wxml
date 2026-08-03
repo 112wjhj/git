@@ -38,6 +38,7 @@
     <text class="article-title">{{article.title}}</text>
     <view class="article-meta">
       <text class="article-genre">{{genreLabel}}</text>
+      <text class="ai-gen-tag">AI生成</text>
       <text class="article-words">{{article.wordCount}} 词</text>
     </view>
 

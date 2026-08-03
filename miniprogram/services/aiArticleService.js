@@ -289,6 +289,8 @@ function matchGenre(words) {
  * @returns {Promise<{ok, data?, error?}>}
  */
 var _generating = false  // ★ 防抖标志
+var _lastCallTime = 0    // ★ 上次 AI 调用时间（用于间隔控制）
+var MIN_CALL_INTERVAL = 8000  // ★ 最小调用间隔 8 秒（避免 429 限流）
 
 async function generateArticle(words, opts, onProgress) {
   // ★ 防抖：生成中禁止重复调用
@@ -296,7 +298,17 @@ async function generateArticle(words, opts, onProgress) {
     console.log('[aiArticleService] ⚠️ 已有生成任务进行中，跳过')
     return { ok: false, error: '正在生成中，请稍候' }
   }
+
+  // ★ 最小调用间隔控制：避免快速连续调用触发 429
+  var now = Date.now()
+  var elapsed = now - _lastCallTime
+  if (elapsed < MIN_CALL_INTERVAL) {
+    var waitMs = MIN_CALL_INTERVAL - elapsed
+    console.log('[aiArticleService] ⏳ 间隔不足，需等待 ' + Math.ceil(waitMs / 1000) + ' 秒')
+    return { ok: false, error: '请稍候 ' + Math.ceil(waitMs / 1000) + ' 秒再生成（避免限流）', waitMs: waitMs }
+  }
   _generating = true
+  _lastCallTime = now
 
   var o = opts || {}
   var genreKey = o.genreKey || getTodayGenre().key
@@ -308,7 +320,7 @@ async function generateArticle(words, opts, onProgress) {
   try {
     var res = await wx.cloud.callFunction({
       name: 'aiGenerateArticle',
-      data: { taskId: taskId, words: words, genreKey: genreKey, count: o.count, grammar: o.grammar },
+      data: { taskId: taskId, words: words, genreKey: genreKey, count: o.count, grammar: o.grammar, useGateway: !!o.useGateway },
       config: { timeout: 10000 }
     })
 

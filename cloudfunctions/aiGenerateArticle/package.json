@@ -1,8 +1,9 @@
 {
   "name": "aiGenerateArticle",
-  "version": "3.0.0",
+  "version": "4.1.0",
   "main": "index.js",
   "dependencies": {
-    "wx-server-sdk": "latest"
+    "wx-server-sdk": "3.0.5-beta.1",
+    "got": "11"
   }
 }

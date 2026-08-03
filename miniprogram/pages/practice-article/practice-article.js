@@ -136,10 +136,12 @@ Page({
     }
     this.setData({ generating: true, errorMsg: '', article: null })
     wx.showLoading({ title: 'AI 正在创作...', mask: true })
+    var useGateway = !!this._useGatewayAndRetry
+    this._useGatewayAndRetry = false  // ★ 用完后重置
     try {
       var res = await wx.cloud.callFunction({
         name: 'aiContextArticle',
-        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId },
+        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId, useGateway: useGateway },
         config: { timeout: 60000 }  // ★ 60秒超时（AI 生成文章需要较长时间）
       })
       var r = res.result || {}
@@ -167,7 +169,28 @@ Page({
         }
         wx.showToast({ title: '生成成功', icon: 'success' })
       } else {
-        this.setData({ generating: false, errorMsg: r.error || '生成失败，请重试' })
+        // ★ 区分限流（429）和其他错误
+        var errMsg = r.error || '生成失败，请重试'
+        var isRateLimit = errMsg.indexOf('429') >= 0 || errMsg.indexOf('繁忙') >= 0
+        var self = this
+        if (isRateLimit) {
+          wx.showModal({
+            title: 'AI 服务繁忙',
+            content: '当前使用人数较多，是否切换至备用通道继续生成？',
+            confirmText: '再次尝试',
+            cancelText: '稍后再试',
+            success: function (modalRes) {
+              if (modalRes.confirm) {
+                // ★ 用户确认 → 切资源点重新生成
+                self._useGatewayAndRetry = true
+                self.onGenerate()
+              }
+            }
+          })
+          this.setData({ generating: false })
+        } else {
+          this.setData({ generating: false, errorMsg: errMsg })
+        }
       }
     } catch (e) {
       wx.hideLoading()

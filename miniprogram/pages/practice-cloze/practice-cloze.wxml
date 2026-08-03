@@ -4,6 +4,7 @@
     <text class="cloze-title">{{articleTitle}}</text>
     <view class="cloze-sub-row">
       <text class="cloze-sub">请填写文章中缺失的单词（{{blankCount}} 个空）</text>
+      <text class="ai-gen-tag">AI生成</text>
       <text class="cloze-set-badge" wx:if="{{totalSets > 1}}">第 {{currentSet}}/{{totalSets}} 套</text>
     </view>
   </view>

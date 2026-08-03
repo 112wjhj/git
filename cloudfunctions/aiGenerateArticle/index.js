@@ -295,6 +295,11 @@ exports.main = async function (event, context) {
   var genreKey = event.genreKey
   var count = event.count || 30
   var grammar = event.grammar || []
+  var useGateway = !!event.useGateway  // ★ 用户确认后走资源点
+
+  if (useGateway) {
+    require('./aiProvider').enableGateway()
+  }
 
   if (!words || !Array.isArray(words) || words.length === 0) {
     return { ok: false, error: '缺少单词列表' }

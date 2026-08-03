@@ -40,11 +40,7 @@
   <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}" bindscrolltolower="onLoadMore">
     <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{displayList}}" wx:key="word" bindtap="onToggleWord" data-word="{{item.word}}">
       <view class="word-info">
-        <view class="word-top">
-          <text class="word-text">{{item.word}}</text>
-          <text class="mark-icon" wx:if="{{item.marked}}">📌</text>
-          <text class="word-phonetic" wx:if="{{item.phonetic}}">{{item.phonetic}}</text>
-        </view>
+        <text class="word-text">{{item.word}}{{item.marked ? ' 📌' : ''}}</text>
         <text class="word-meaning">{{item.meaning}}</text>
       </view>
       <view class="word-checkbox {{item.selected ? 'checked' : ''}}">
