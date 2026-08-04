@@ -163,15 +163,25 @@ Page({
     try {
       const fs = wx.getFileSystemManager()
       const filePath = wx.env.USER_DATA_PATH + '/七遍词_全部进度.json'
+      // 写前清理：删除同名旧文件 + 强制清理腾空间（Storage与本地文件系统共享10MB限额）
+      try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
+      try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
       fs.writeFileSync(filePath, jsonStr, 'utf-8')
       wx.hideLoading()
       wx.shareFileMessage({
         filePath,
-        success() { self.setData({ showExportPanel: false }) },
+        success() {
+          // 用后即删：防止临时导出文件累积占满本地存储
+          try { fs.unlinkSync(filePath) } catch (e) {}
+          self.setData({ showExportPanel: false })
+        },
         fail() {
           wx.openDocument({
             filePath,
-            success() { self.setData({ showExportPanel: false }) },
+            success() {
+              try { fs.unlinkSync(filePath) } catch (e) {}
+              self.setData({ showExportPanel: false })
+            },
             fail() {
               wx.showModal({
                 title: '导出完成',
@@ -222,15 +232,25 @@ Page({
       const fs = wx.getFileSystemManager()
       const safeName = bankId.replace(/[\\/:*?"<>|]/g, '_')
       const filePath = wx.env.USER_DATA_PATH + '/七遍词_不认识_' + safeName + '.json'
+      // 写前清理：删除同名旧文件 + 强制清理腾空间（Storage与本地文件系统共享10MB限额）
+      try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
+      try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
       fs.writeFileSync(filePath, jsonStr, 'utf-8')
       wx.hideLoading()
       wx.shareFileMessage({
         filePath,
-        success() { self.setData({ showExportPanel: false }) },
+        success() {
+          // 用后即删：防止临时导出文件累积占满本地存储
+          try { fs.unlinkSync(filePath) } catch (e) {}
+          self.setData({ showExportPanel: false })
+        },
         fail() {
           wx.openDocument({
             filePath,
-            success() { self.setData({ showExportPanel: false }) },
+            success() {
+              try { fs.unlinkSync(filePath) } catch (e) {}
+              self.setData({ showExportPanel: false })
+            },
             fail() {
               wx.showModal({ title: '导出完成', content: '文件已保存。', showCancel: false })
               self.setData({ showExportPanel: false })
@@ -444,12 +464,20 @@ Page({
       const fs = wx.getFileSystemManager()
       const safeName = bankId.replace(/[\\/:*?"<>|]/g, '_')
       const filePath = wx.env.USER_DATA_PATH + '/七遍词_不认识_' + safeName + '.txt'
+      // 写前清理：删除同名旧文件 + 强制清理腾空间（Storage与本地文件系统共享10MB限额）
+      try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
+      try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
       fs.writeFileSync(filePath, content, 'utf-8')
       wx.hideLoading()
       wx.shareFileMessage({
         filePath,
-        success() {},
+        success() {
+          // 用后即删：防止临时导出文件累积占满本地存储
+          try { fs.unlinkSync(filePath) } catch (e) {}
+        },
         fail() {
+          // 用后即删（剪贴板降级路径不再需要文件存在）
+          try { fs.unlinkSync(filePath) } catch (e) {}
           // 降级：复制到剪贴板
           try {
             wx.setClipboardData({ data: content })

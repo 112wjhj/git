@@ -166,6 +166,9 @@
       <text class="cp-arrow">›</text>
     </view>
     <view class="action-btn back-btn" bindtap="onBack">返回语境练习场</view>
+
+    <!-- AI 内容免责声明 -->
+    <view class="ai-disclaimer">以上内容由 AI 生成，仅供参考</view>
   </view>
 
   <view class="error-area" wx:if="{{errorMsg && !generating && !article}}">

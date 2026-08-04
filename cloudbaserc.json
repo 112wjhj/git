@@ -1,0 +1,79 @@
+{
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "version": "2.0",
+  "envId": "cloud1-d8gj73kil262dd09a",
+  "functions": [
+    {
+      "name": "aiGenerateArticle",
+      "timeout": 90,
+      "memorySize": 1024,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiContextArticle",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiDialogue",
+      "timeout": 30,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiFixExample",
+      "timeout": 30,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "batchFixExamples",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiGenerateWordDetail",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiSentenceChallenge",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiWordDetail",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiStudyReport",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    }
+  ]
+}

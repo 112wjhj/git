@@ -189,12 +189,15 @@ Page({
     if (!reviewType || reviewedCount === 0) return
     const doneIds = words.slice(0, wordIndex).map(w => w.id)
     try {
+      // ★ 关键：initialTotal 必须用当前 words.length（当前列表总数），不用 _initialTotal（可能过期）
+      //   自定义导入词库/词库数据更新后，列表总数可能变化，必须保存当前实际总数
       wx.setStorageSync(this._saveKey, {
         reviewType, part,
         reviewedCount, wordIndex,
-        initialTotal: this._initialTotal,
+        initialTotal: words.length,
         doneIds
       })
+      console.log('[review] 保存进度 | 列表总数:', words.length, '| 当前索引:', wordIndex, '| 已复习:', reviewedCount)
     } catch (e) {
       console.error('[review] 保存进度失败:', e.message || e)
       wx.showToast({ title: '数据保存失败，请检查存储空间', icon: 'none', duration: 2000 })
@@ -399,11 +402,13 @@ Page({
     }
 
     // 尝试恢复之前保存的进度（基于当前 word 列表的 doneIds 交叉）
+    // ★ 关键：initialTotal 必须用当前 words.length（当前列表总数），不能用上次保存的
+    //   否则自定义导入词库/词库数据更新后，进度条显示的旧总数跟实际列表不一致
     const restored = this._tryRestoreProgress(words)
-    if (restored && restored.initialTotal) {
-      // 恢复时用第一次进入时锁定的总数，中途退出也不变
-      this._initialTotal = restored.initialTotal
+    this._initialTotal = words.length
+    if (restored && restored.reviewedCount > 0) {
       const rc = Math.min(restored.reviewedCount, this._initialTotal)
+      console.log('[review] 恢复进度 | 当前列表:', words.length, '| 已复习:', rc, '| 上次保存总数:', restored.initialTotal)
       this.setData({
         showWaiting: false, words,
         totalCount: this._initialTotal,
@@ -412,7 +417,6 @@ Page({
         progressPercent: Math.round(rc / this._initialTotal * 100)
       })
     } else {
-      this._initialTotal = words.length
       this.setData({ showWaiting: false, words, totalCount: this._initialTotal, currentWord: words[0], wordIndex: 0, reviewedCount: 0, progressPercent: 0 })
     }
     this._wordShowTime = Date.now()
@@ -999,12 +1003,17 @@ Page({
     const { wordIndex, words } = this.data
     if (wordIndex <= 0) return
     const prevIdx = wordIndex - 1
+    const initialTotal = this._initialTotal || words.length
     this.setData({
       wordIndex: prevIdx,
       currentWord: words[prevIdx],
       revealed: false,
-      detailMarked: false
+      detailMarked: false,
+      // ★ 关键：进度条同步回退（与单词卡片切换在同一个 setData 中完成）
+      reviewedCount: prevIdx,
+      progressPercent: Math.round(prevIdx / initialTotal * 100)
     })
+    console.log('[review] 上一个 | 索引:', prevIdx, '| 单词:', words[prevIdx] ? words[prevIdx].word : '无', '| 进度:', Math.round(prevIdx / initialTotal * 100) + '%')
     this._wordShowTime = Date.now()
     this._refreshCurrentConfusables()
     this._playCurrentWord()

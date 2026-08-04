@@ -280,7 +280,7 @@ function matchGenre(words) {
  * ─────────────────────────────
  * 1. 本地生成 taskId，调云函数传 { taskId, words, genreKey, count }
  * 2. 云函数 3 秒内返回 → 直接用（快速路径）
- * 3. 客户端 3 秒超时 → 直接查 DB 每 2 秒一次，最多 30 秒
+ * 3. 客户端 10 秒超时 → 直接查 DB 每 3 秒一次，最多 60 秒
  * 4. 云函数端不受客户端超时影响，继续生成并写入 DB
  *
  * @param {Array} words - [{word, meaning}]
@@ -354,7 +354,7 @@ async function generateArticle(words, opts, onProgress) {
   // ====== DB 轮询（直接查数据库，不走云函数，无 3 秒限制）======
   var db = wx.cloud.database()
   var taskCollection = db.collection('ai_article_tasks')
-  var maxPolls = 15  // 15 × 3s = 45s 上限（减少数据库调用）
+  var maxPolls = 20  // 20 × 3s = 60s 上限（减少数据库调用）
   var delay = 3000
 
   for (var i = 0; i < maxPolls; i++) {
@@ -367,7 +367,7 @@ async function generateArticle(words, opts, onProgress) {
       var task = taskRes.data
 
       if (task && task.status === 'done') {
-        console.log('[aiArticleService] ✅ 轮询完成 | 轮次:', i + 1, '| 总等待:', (i + 1) * 2, '秒')
+        console.log('[aiArticleService] ✅ 轮询完成 | 轮次:', i + 1, '| 总等待:', (i + 1) * 3, '秒')
         var pollData = {
           article: task.article,
           genre: task.genre,
@@ -393,9 +393,9 @@ async function generateArticle(words, opts, onProgress) {
     }
   }
 
-  console.log('[aiArticleService] ❌ 30秒超时')
+  console.log('[aiArticleService] ❌ 60秒超时')
   _generating = false
-  return { ok: false, error: '生成超时（30秒），请稍后重试' }
+  return { ok: false, error: '生成超时（60秒），请稍后重试' }
 }
 
 /**

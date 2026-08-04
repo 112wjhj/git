@@ -50,6 +50,9 @@
             <view class="wdp-loading" wx:else>生成中...</view>
           </view>
 
+          <!-- AI 内容免责声明 -->
+          <view class="ai-disclaimer">以上内容由 AI 生成，仅供参考</view>
+
           <!-- 付费引导 -->
           <view class="wdp-section" wx:if="{{item.dynamicLocked}}">
             <view class="wdp-locked">🔒 开通会员，解锁 AI 联想记忆 + 联动例句</view>

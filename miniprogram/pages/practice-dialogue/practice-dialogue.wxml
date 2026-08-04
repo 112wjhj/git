@@ -41,6 +41,10 @@
           </view>
         </view>
       </view>
+
+      <!-- AI 内容免责声明 -->
+      <view class="ai-disclaimer" wx:if="{{messages.length > 0}}">以上内容由 AI 生成，仅供参考</view>
+
       <!-- 加载中 -->
       <view class="msg-item ai" wx:if="{{loading}}">
         <view class="msg-bubble ai-bubble">

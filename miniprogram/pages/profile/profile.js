@@ -443,15 +443,20 @@ onExportBank() {
       var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
       var typeStr = type || '标记词'
       var filePath = wx.env.USER_DATA_PATH + '/' + safeName + '_' + typeStr + '_' + dateStr + '.txt'
+      // 写前清理：删除同名旧文件（文件名含日期，防同日重复导出残留）
+      try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
       try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
       fs.writeFileSync(filePath, content, 'utf-8')
       wx.hideLoading()
       wx.shareFileMessage({
         filePath: filePath,
         success: function () {
+          // 用后即删：防止临时导出文件累积占满本地存储（10MB限额）
+          try { fs.unlinkSync(filePath) } catch (e) {}
           wx.showToast({ title: '导出成功', icon: 'success' })
         },
         fail: function (err) {
+          try { fs.unlinkSync(filePath) } catch (e) {}
           var msg = (err && err.errMsg) ? err.errMsg : '分享失败'
           wx.showToast({ title: msg, icon: 'none' })
         }

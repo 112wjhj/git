@@ -124,3 +124,6 @@
 
 /* AI 生成内容标注（微信审核合规） */
 .ai-gen-tag { font-size: 18rpx; color: #8b5cf6; background: rgba(139,92,246,0.08); border-radius: 6rpx; padding: 2rpx 8rpx; margin-left: 8rpx; vertical-align: middle; }
+
+/* AI 内容免责声明（微信审核合规） */
+.ai-disclaimer { font-size: 20rpx; color: #999; margin-top: 16rpx; text-align: center; }

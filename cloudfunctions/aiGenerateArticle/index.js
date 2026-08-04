@@ -1,10 +1,10 @@
 /**
  * 云函数：AI 语境短文生成
  * ─────────────────────────────
- * ★ 流程：生成 → 内部审核 → 不达标带反馈重试（最多 3 次）
+ * ★ 流程：生成 → 内部审核 → 不达标带反馈重试（最多 2 次）
  * ★ 审核纯内部机制，前端不展示分数
  * ★ 重试耗尽 → 返回错误"生成遇到瓶颈"
- * ★ 配置：timeout=60s, memory=1024MB
+ * ★ 配置：timeout=90s, memory=1024MB
  * ★ API Key：环境变量 AI_API_KEY
  */
 const cloud = require('wx-server-sdk')
@@ -333,7 +333,7 @@ exports.main = async function (event, context) {
     }
     if (!genre) genre = GENRES[Math.floor(Math.random() * GENRES.length)]
 
-    var maxAttempts = 3  // 最多 3 次尝试（2 次重试）
+    var maxAttempts = 2  // 最多 2 次尝试（1 次重试）
     var article = null
     var passed = false
     var retryFeedback = ''
@@ -343,6 +343,7 @@ exports.main = async function (event, context) {
       console.log('[aiGenerateArticle] 第' + (attempt + 1) + '次生成 →')
 
       // ★ 生成（重试时带入反馈）
+      // ★ max_tokens 保持默认 4000（文章需要长输出，不传即用默认值）
       var promptData = buildPrompt(trimmed, genre, count, retryFeedback || undefined, grammar)
       var rawText = await callAI({
         provider: 'hunyuan',
@@ -361,7 +362,8 @@ exports.main = async function (event, context) {
         messages: reviewPrompt.messages,
         timeout: 20000,
         maxRetries: 1,
-        temperature: 0.3
+        temperature: 0.3,
+        max_tokens: 300  // ★ 审核只需一句话 JSON，限制输出上限提速
       })
       var review = parseReview(reviewRaw)
       console.log('[aiGenerateArticle] ← 审核完成 | 耗时:', Date.now() - T2, 'ms | 通过:', review.passed)

@@ -192,10 +192,6 @@ exports.main = async (event) => {
   userPrompt.push('- sentences：按句号拆分，每句提供中文翻译')
   userPrompt.push('- coreWords：15-20 个核心词库单词，标注常用度(frequency)、语法解释(reason：说明该词在句中的语法作用/时态/语境)、词性(pos)，综合常用度+语境适配+词性多样性选择')
   userPrompt.push('- usedWordsInArticle：文章中实际使用的所有词库单词（小写）')
-  userPrompt.push('- grammarHighlights：2-3 个语法结构，含用法说明和例句')
-  userPrompt.push('- tenseHighlights：2-3 个时态用法，含使用场景和例句')
-  userPrompt.push('- sentencePatterns：1-3 个核心句型（强调句/倒装句/虚拟语气/定语从句等），含结构公式、本句分析和例句')
-  userPrompt.push('')
   userPrompt.push('只返回 JSON。')
 
   console.log('[aiContextArticle] 请求 | genre:', genre, '| 未使用:', words.length, '| 已使用:', usedList.length)

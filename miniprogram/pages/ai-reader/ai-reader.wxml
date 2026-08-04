@@ -205,6 +205,9 @@
         </block>
       </view>
 
+      <!-- AI 内容免责声明 -->
+      <view class="ai-disclaimer">以上内容由 AI 生成，仅供参考</view>
+
       <!-- ★ 本文使用的句型列表（折叠） -->
       <view class="grammar-list-section" wx:if="{{article.grammarList.length > 0}}">
         <view class="grammar-list-header" bindtap="onToggleGrammarList">

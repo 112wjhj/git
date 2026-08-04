@@ -167,6 +167,9 @@ async function grantMembership(openid, productId, bankId) {
 }
 
 // ─── 会员权益回收 ───
+// 注意：lifetime（永久会员，管理员直接发放的内置等级）不因任何退款降级——
+// 月卡退款只回收 monthly 状态；lifetime 用户退款月卡时跳过 level/expireAt 修改。
+// unlock_bank 退款仍正常删除对应词库解锁（不影响 level）。
 async function revokeMembership(openid, productId, bankId) {
   if (!openid) return
   const rec = await findMembership(openid)
@@ -174,9 +177,14 @@ async function revokeMembership(openid, productId, bankId) {
 
   const updateData = { updatedAt: db.serverDate() }
   if (productId === 'vip_monthly') {
-    // 月卡退款：置免费
-    updateData.level = 'free'
-    updateData.expireAt = 0
+    if (rec.level === 'lifetime') {
+      // lifetime 永久会员不因月卡退款降级
+      console.log('[payCallback] lifetime 用户月卡退款，保持 lifetime | openid:', openid)
+    } else {
+      // 月卡退款：置免费（monthly/free 均回到免费态）
+      updateData.level = 'free'
+      updateData.expireAt = 0
+    }
   } else if (productId === 'unlock_bank') {
     // 词库退款：删除对应解锁
     if (bankId) {

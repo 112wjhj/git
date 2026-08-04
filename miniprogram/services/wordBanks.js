@@ -330,8 +330,9 @@ async function downloadBank(id) {
 }
 
 // 词库数据版本号 — 升级后自动刷新所有缓存
+// ★ v19: 高考词库（gaokao.json）释义全面修订（陶然词库替换/补充常考义项，共修改1691词），强制老用户刷新词库缓存拉取新释义
 // ★ v18: 修复 _common_examples.json 编码损坏（GBK→UTF-8），强制清掉用户本地乱码缓存
-const BANK_DATA_VERSION = 18
+const BANK_DATA_VERSION = 19
 const BANK_VERSION_KEY = 'qb_bank_version'
 
 function _getCachedVersion() {

@@ -1,7 +1,7 @@
 /**
  * 通用大模型调用封装（纯资源点版）
  * ─────────────────────────────
- * ★ 直接走 HTTP 网关（云资源点），不使用免费额度
+ * ★ 直接走 HTTP 网关（云资源点），稳定可控
  * ★ 超时：单次 30s，重试 2 次，指数退避 2s → 4s
  * ★ API Key：环境变量 HUNYUAN_API_KEY
  */
@@ -9,7 +9,7 @@ const got = require('got')
 
 const GATEWAY_URL = 'https://cloud1-d8gj73kil262dd09a.api.tcloudbasegateway.com/v1/ai/cloudbase/chat/completions'
 const GATEWAY_MODEL = 'hy3'
-const GATEWAY_API_KEY = process.env.HUNYUAN_API_KEY || process.env.AI_API_KEY || 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjlkMWRjMzFlLWI0ZDAtNDQ4Yi1hNzZmLWIwY2M2M2Q4MTQ5OCJ9.eyJhdWQiOiJjbG91ZDEtZDhnajcza2lsMjYyZGQwOWEiLCJleHAiOjI1MzQwMjMwMDc5OSwiaWF0IjoxNzg0MTg5MTU0LCJhdF9oYXNoIjoidWxzVTFQWERTQ1NVblFUcmZtUFVydyIsInByb2plY3RfaWQiOiJjbG91ZDEtZDhnajcza2lsMjYyZGQwOWEiLCJtZXRhIjp7InBsYXRmb3JtIjoiQXBpS2V5In0sImFkbWluaXN0cmF0b3JfaWQiOiIyMDYyNzg3MjU3MjcyOTQyNTkzIiwidXNlcl90eXBlIjoiIiwiY2xpZW50X3R5cGUiOiJjbGllbnRfc2VydmVyIiwiaXNfc3lzdGVtX2FkbWluIjp0cnVlfQ.MBRM9A8cCLssDqMeopcD8IJy_EYBfF5TSmerjvQPdNbJCZpu-T0FEcd0cer5j1NMkLWTcSvPv0_iWmFjBvFLW_Y71eSCq74w-8ul3DZ-5TDqDdjO5JQVwW1BGP5kG2oqwUR4KlKf8ToMyOjVfbY--fYrqq8RqXERA1WGXxyzt_8Pbl0U5V56KsapjkFULeV96JTIy9v7xukcbDVhedJ9q2i56oNXarUEHRDkru6MfvMtZG3F__bgJibE3RB0KAnl6CTqyGDCp2pgZNlP1x-EIu40tSBB6cviUPS6skkPuuhqa2cWsguNeVX42Lnl29Ujm5TCvf9G-o5DrF_Ub_PqJg'
+const GATEWAY_API_KEY = process.env.HUNYUAN_API_KEY || process.env.AI_API_KEY || 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjlkMWRjMzFlLWI0ZDAtNDQ4Yi1hNzZmLWIwY2M2M2Q4MTQ5OCJ9.eyJhdWQiOiJjbG91ZDEtZDhnajcza2lsMjYyZGQwOWEiLCJleHAiOjI1MzQwMjMwMDc5OSwiaWF0IjoxNzg1ODQxMzA5LCJhdF9oYXNoIjoidUpQbHRxRzlSenFvSVRaZVpzdXdHdyIsInByb2plY3RfaWQiOiJjbG91ZDEtZDhnajcza2lsMjYyZGQwOWEiLCJtZXRhIjp7InBsYXRmb3JtIjoiQXBpS2V5In0sImFkbWluaXN0cmF0b3JfaWQiOiIyMDYyNzg3MjU3MjcyOTQyNTkzIiwidXNlcl90eXBlIjoiIiwiY2xpZW50X3R5cGUiOiJjbGllbnRfc2VydmVyIiwiaXNfc3lzdGVtX2FkbWluIjp0cnVlfQ.Xd3r7xnAtWWfgCZOolvbqbTMR9265bNE8y57RBxPrrZnca38hafU1Iyc6JHHIVWcxLmSM7bW24eM_SiQpH8s7I48XKN4zYMhIdnMrrXsErATrjl0BQHknCltU3_YJ0z0y91lcimAaHjtsu-lp5BrmSlcO3RX_Nd6X4QiBIMnBydfABzdY7Gh6gnLuWTmm4WA5fZb6K7fn5unAZYeBYwlIIfmx_b1MPADyBldEaKyuI6VndLxiwqswO0NYCVB4MEv3U44IUKUcy-kXwXo3hnGMZ9hNj8YHJCvKDVcj6rFwoxEU7XPU1ShVLqlJ_9ZgeXV17dE5JTP5XoiKKY_ILixlw'
 
 async function callAI(opts) {
   const o = opts || {}
