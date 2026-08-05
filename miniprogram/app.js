@@ -111,6 +111,7 @@ App({
         self._autoCleanStorage()
         self._checkDataIntegrity()
         self._checkStreakGift()
+        self._checkCloudRestore()
       }, 1000)
     }, 0)
   },
@@ -133,6 +134,11 @@ App({
     if (this._syncTimer) { clearTimeout(this._syncTimer); this._syncTimer = null }
     var self = this
     this._syncTimer = setTimeout(function () { self._syncDataToCloud() }, 2000)
+    // ★ 数据安全：自动备份失败补偿重试
+    try {
+      var bs = require('./utils/backupService')
+      if (bs.autoBackupCompensate) bs.autoBackupCompensate()
+    } catch (e) { console.warn('[app] 备份补偿同步异常:', e.message) }
   },
 
   /**
@@ -423,6 +429,11 @@ App({
 
     // ★ 数据安全：切后台时异步同步学习流和文章到云端
     this._syncDataToCloud()
+    // ★ 数据安全：自动备份失败补偿重试
+    try {
+      var bs = require('./utils/backupService')
+      if (bs.autoBackupCompensate) bs.autoBackupCompensate()
+    } catch (e) { console.warn('[app] 备份补偿同步异常:', e.message) }
 
     // ★ 定时同步：15分钟后如果还在后台，再次同步（保障数据不丢）
     if (this._syncTimer) clearTimeout(this._syncTimer)
@@ -443,5 +454,51 @@ App({
       var ais = require('./services/aiArticleService')
       if (ais._archiveOldArticlesIfNeeded) ais._archiveOldArticlesIfNeeded()
     } catch (e) { console.warn('[app] 文章同步异常:', e.message) }
+  },
+
+  /** ★ 数据安全：检测本地数据是否丢失，引导从云端备份恢复（每天最多提示一次） */
+  _checkCloudRestore() {
+    try {
+      var backupService = require('./utils/backupService')
+      // 1. 本地已有核心数据 → 无需恢复
+      if (backupService.hasLocalCoreData()) return
+      // 2. 每天只检测一次
+      var now = new Date()
+      var dayKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate()
+      try { if (wx.getStorageSync('qb_restore_check_date') === dayKey) return } catch (e) {}
+      // 3. 云端有备份才提示
+      var self = this
+      backupService.checkCloudBackup().then(function (cloud) {
+        if (!cloud || !cloud.has || !cloud.cloudTime) return
+        try { wx.setStorageSync('qb_restore_check_date', dayKey) } catch (e) {}
+        wx.showModal({
+          title: '检测到云端备份',
+          content: '发现 ' + backupService.formatTime(cloud.cloudTime) + ' 的学习备份，当前设备暂无学习数据，是否恢复？',
+          confirmText: '恢复数据',
+          cancelText: '暂不',
+          success: function (res) {
+            if (!res.confirm) return
+            backupService.restore().then(function (r) {
+              if (r && r.ok) {
+                wx.showToast({ title: '恢复成功', icon: 'success' })
+                try { self.buildGlobalWordMap() } catch (e) {}
+              } else {
+                wx.showModal({
+                  title: '恢复失败',
+                  content: (r && r.error) || '网络异常，请稍后重试',
+                  showCancel: false
+                })
+              }
+            }).catch(function (e) {
+              console.warn('[app] 云端恢复异常:', e && e.message || e)
+            })
+          }
+        })
+      }).catch(function (e) {
+        console.warn('[app] 云端恢复检测异常:', e && e.message || e)
+      })
+    } catch (e) {
+      console.warn('[app] 云端恢复检测异常:', e && e.message || e)
+    }
   },
 })

@@ -74,6 +74,14 @@
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main"
+    },
+    {
+      "name": "uploadBackupString",
+      "timeout": 120,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
     }
   ]
 }

@@ -933,6 +933,8 @@ Page({
       // ★ 标记词复习完成：显示总结，清除进度
       if (this._markedReviewMode) {
         this._clearMarkedReviewProgress()
+        // ★ 数据安全：标记词复习完成 → 自动备份
+        try { require('../../utils/backupService').autoBackup('review_marked_' + (this.data.bankId || this.data.currentBankId || '') + '_' + Date.now()) } catch (e) {}
         this.setData({
           showDone: true,
           reviewedCount: initialTotal,
@@ -950,6 +952,8 @@ Page({
 
       // 获取打卡信息
       const streakInfo = dataManager.getStreakInfo()
+      // ★ 数据安全：复习完成 → 自动备份（同一份只备份一次）
+      try { require('../../utils/backupService').autoBackup('review_' + (this.data.bankId || this.data.currentBankId || '') + '_' + (this.data.part || '') + '_' + Date.now()) } catch (e) {}
       const todayWords = Math.max(streakInfo.todayWords, initialTotal)
       // ★ 组装本次复习的单词，供 AI 语境短文入口使用
       const aiEntryWords = (words || []).map(function (w) {

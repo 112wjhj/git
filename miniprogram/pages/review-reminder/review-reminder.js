@@ -106,6 +106,8 @@ Page({
       success: (res) => {
         if (res.confirm) {
           reviewReminder.markCompleted(this.data.sessionId)
+          // ★ 数据安全：复习完成 → 自动备份
+          try { require('../../utils/backupService').autoBackup('rr_' + (this.data.sessionId || '') + '_' + Date.now()) } catch (e) {}
           wx.showModal({
             title: '🎉 复习完成！',
             content: '通过语境记忆，这些单词会越来越熟。明天可以再来读一遍，或者开启新的学习流。',

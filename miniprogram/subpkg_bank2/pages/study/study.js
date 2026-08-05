@@ -251,18 +251,26 @@ Page({
     const partWords = (words || []).filter(w => w.part === part)
     console.log('[study debug] part:', part, 'partWords:', partWords.length)
 
-    // ★ 同步读取词库缓存，补充 frq 字段（旧版 unknown_words 没有 frq）
+    // ★ 同步读取词库缓存，补充 frq/meaning/phonetic 字段（旧版或云端恢复的 unknown_words 可能缺失）
     var frqMap = {}
+    var wordMap = {}
     try {
       var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
       if (bankRaw) {
         var bankObj = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
         if (bankObj && bankObj.words) {
-          bankObj.words.forEach(function(w) { if (w.frq) frqMap[w.id] = w.frq })
+          bankObj.words.forEach(function(w) {
+            wordMap[w.id] = w
+            if (w.frq) frqMap[w.id] = w.frq
+          })
         }
       }
     } catch (e) {}
-    partWords.forEach(function(w) { if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id] })
+    partWords.forEach(function(w) {
+      if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id]
+      if (w.meaning === undefined && wordMap[w.id] && wordMap[w.id].meaning !== undefined) w.meaning = wordMap[w.id].meaning
+      if (w.phonetic === undefined && wordMap[w.id] && wordMap[w.id].phonetic !== undefined) w.phonetic = wordMap[w.id].phonetic
+    })
     console.log('[study] 同步frqMap:', Object.keys(frqMap).length, '有frq词数:', partWords.filter(function(w){return w.frq}).length)
 
     // 增强诊断：如果 partWords 为空，输出更多信息
@@ -1221,6 +1229,10 @@ Page({
 
     const plan = dataManager.getStudyPlan()
     if (!plan) return
+    // ★ 数据安全：本份学完自动备份（同一份只备份一次，失败由补偿同步重试）
+    try {
+      require('../../../utils/backupService').autoBackup('study_' + (plan.bankId || '') + '_' + this.data.part + '_' + (this._sessionStart || 0))
+    } catch (e) {}
 
     // 构建今日待复习列表
     const done = this._cursor
