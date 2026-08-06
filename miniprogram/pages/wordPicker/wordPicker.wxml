@@ -38,7 +38,7 @@
 
   <!-- 单词列表 -->
   <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}" bindscrolltolower="onLoadMore">
-    <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{displayList}}" wx:key="word" bindtap="onToggleWord" data-word="{{item.word}}">
+    <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{displayList}}" wx:key="word" bindtap="onToggleWord" data-idx="{{index}}" hover-class="word-item-hover">
       <view class="word-info">
         <text class="word-text">{{item.word}}{{item.marked ? ' 📌' : ''}}</text>
         <text class="word-meaning">{{item.meaning}}</text>

@@ -23,6 +23,7 @@ const BANK_META = [
   { id: 'taoran',      name: '陶然高考核心词', count: 2049,  pkg: 'subpkg_bank4' },
   { id: 'pte',         name: 'PTE核心词汇',    count: 3156,  pkg: 'subpkg_bank4' },
   { id: 'yilin',       name: '译林牛津版初中英语', count: 2048, pkg: 'subpkg_bank4' },
+  { id: 'quanya',      name: '全雅思词汇', count: 4467, pkg: 'subpkg_bank3' },
 ]
 
 const PKG_MAP = {}
@@ -63,7 +64,7 @@ const FILE_MAP_KEY = 'qb_cloud_file_map'
 const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
 const ENV_ID = 'cloud1-d8gj73kil262dd09a'
 
-const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin']
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya']
 const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
 // 公共例句文件 key（单独存储，多词库共享）
 const COMMON_EXAMPLES_KEY = '_common_examples'
@@ -330,9 +331,10 @@ async function downloadBank(id) {
 }
 
 // 词库数据版本号 — 升级后自动刷新所有缓存
+// ★ v20: 新增「全雅思词汇」词库（quanya.json, 4467词），触发老用户缓存刷新拉取新词库
 // ★ v19: 高考词库（gaokao.json）释义全面修订（陶然词库替换/补充常考义项，共修改1691词），强制老用户刷新词库缓存拉取新释义
 // ★ v18: 修复 _common_examples.json 编码损坏（GBK→UTF-8），强制清掉用户本地乱码缓存
-const BANK_DATA_VERSION = 19
+const BANK_DATA_VERSION = 20
 const BANK_VERSION_KEY = 'qb_bank_version'
 
 function _getCachedVersion() {

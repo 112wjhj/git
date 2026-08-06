@@ -1172,47 +1172,47 @@
 
 .top-restore-btn{position:fixed;top:12rpx;right:24rpx;font-size:28rpx;color:#9CA3AF;z-index:100;padding:8rpx 12rpx;background:rgba(255,255,255,0.7);border-radius:20rpx;}
 
-/* ===== 平板适配（≥768px）全部用 px 覆盖 rpx，防止等比放大 ===== */
+/* ===== 平板适配（≥768px）全部用 px 覆盖 rpx，字号整体放大约1.75x（用户反馈偏小费眼） ===== */
 @media (min-width: 768px) {
-  /* 顶部栏缩小 */
-  .top-bar { padding: 6px 16px; }
+  /* 顶部栏 */
+  .top-bar { padding: 12px 28px; }
 
   /* 卡片区 */
-  .card-area { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+  .card-area { max-width: 800px; margin: 0 auto; padding: 0 28px; }
 
-  /* 单词卡片缩小 */
-  .word-card { padding: 16px 20px; border-radius: 12px; max-width: 600px; margin: 0 auto 12px; }
-  .word-card-glow { top: -50px; left: -50px; right: -50px; height: 100px; }
-  .word-main { gap: 8px; margin-bottom: 8px; padding: 8px; }
-  .word-text { font-size: 36px; letter-spacing: 2px; line-height: 1.2; }
-  .word-sound-icon { font-size: 22px; }
-  .word-frq { font-size: 11px; padding: 2px 7px; }
-  .word-phonetic { font-size: 14px; margin-bottom: 8px; }
-  .word-meaning { font-size: 16px; line-height: 1.6; }
-  .word-syllables { gap: 1px; margin-bottom: 4px; }
-  .syl-a, .syl-b { font-size: 18px; }
-  .syl-dot { font-size: 16px; }
+  /* 单词卡片 */
+  .word-card { padding: 28px 40px; border-radius: 18px; max-width: 800px; margin: 0 auto 24px; }
+  .word-card-glow { top: -80px; left: -80px; right: -80px; height: 160px; }
+  .word-main { gap: 14px; margin-bottom: 14px; padding: 14px; }
+  .word-text { font-size: 64px; letter-spacing: 4px; line-height: 1.2; }
+  .word-sound-icon { font-size: 38px; }
+  .word-frq { font-size: 17px; padding: 4px 11px; }
+  .word-phonetic { font-size: 22px; margin-bottom: 14px; }
+  .word-meaning { font-size: 28px; line-height: 1.6; }
+  .word-syllables { gap: 2px; margin-bottom: 8px; }
+  .syl-a, .syl-b { font-size: 32px; }
+  .syl-dot { font-size: 27px; }
 
-  /* 标记/造句按钮缩小 */
-  .mark-bar { padding: 8px 12px; gap: 6px; border-radius: 8px; }
-  .mark-icon { font-size: 14px; }
-  .mark-text { font-size: 12px; }
-  .sentence-row { gap: 8px; }
-  .sentence-bar { padding: 8px 12px; gap: 6px; border-radius: 8px; }
-  .sentence-icon { font-size: 14px; }
-  .sentence-text { font-size: 12px; }
+  /* 标记/造句按钮 */
+  .mark-bar { padding: 14px 22px; gap: 10px; border-radius: 12px; }
+  .mark-icon { font-size: 22px; }
+  .mark-text { font-size: 20px; }
+  .sentence-row { gap: 14px; }
+  .sentence-bar { padding: 14px 22px; gap: 10px; border-radius: 12px; }
+  .sentence-icon { font-size: 22px; }
+  .sentence-text { font-size: 20px; }
 
-  /* ★ 辅助信息字号覆盖（确保层级：单词28px > 释义16px > 音标14px > 例句13px > 词根/相近词12px） */
-  .ety-text { font-size: 12px; }
-  .ety-label { font-size: 11px; padding: 2px 7px; }
-  .example-en { font-size: 13px; }
-  .example-zh { font-size: 11px; }
-  .example-label { font-size: 10px; }
-  .cf-tag-word { font-size: 11px; }
-  .cf-tag-brief { font-size: 10px; }
+  /* ★ 辅助信息字号覆盖（确保层级：单词64px > 释义28px > 音标22px > 例句21px > 词根/相近词20px） */
+  .ety-text { font-size: 20px; }
+  .ety-label { font-size: 17px; padding: 4px 11px; }
+  .example-en { font-size: 21px; }
+  .example-zh { font-size: 18px; }
+  .example-label { font-size: 16px; }
+  .cf-tag-word { font-size: 17px; }
+  .cf-tag-brief { font-size: 16px; }
 
   /* ★ 底部按钮 — 只控制居中，形状/尺寸完全继承手机端 */
-  .action-bar { max-width: 700px !important; margin: 0 auto !important; padding: 6px 16px; display: flex !important; justify-content: center !important; align-items: center !important; gap: 8px; }
+  .action-bar { max-width: 880px !important; margin: 0 auto !important; padding: 12px 28px; display: flex !important; justify-content: center !important; align-items: center !important; gap: 14px; }
   .btn-prev { flex: 0 0 40% !important; max-width: none !important; display: flex !important; align-items: center !important; justify-content: center !important; }
   .btn-remember { flex: 1 !important; max-width: none !important; display: flex !important; align-items: center !important; justify-content: center !important; }
 }

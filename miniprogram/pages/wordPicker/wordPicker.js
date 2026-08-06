@@ -380,8 +380,11 @@ Page({
       else emptyHint = '该份暂无已学单词'
     }
 
+    var displayList = filtered.slice(0, this._displayLimit)
+    this._displayList = displayList
+    this._selectedCount = selectedCount
     this.setData({
-      displayList: filtered.slice(0, this._displayLimit),
+      displayList: displayList,
       hasMore: filtered.length > this._displayLimit,
       selectedCount: selectedCount,
       emptyHint: emptyHint
@@ -409,92 +412,59 @@ Page({
   // ====== 勾选 ======
 
   onToggleWord(e) {
-    var word = e.currentTarget.dataset.word
-    var wordLower = word.toLowerCase()
+    // ★ 性能优化：用实例变量 _displayList 定位，避免读 this.data（框架代理，读大数组有同步开销）
+    // ★ 顺序关键：必须先 setData 再碰 JS 缓存！
+    //   _displayList 与 this.data.displayList 共享对象引用，若先改 item.selected，
+    //   setData diff 时发现 this.data 已是新值 → 判定"无变化"丢弃更新 → 勾选延迟/丢失
+    var displayIdx = parseInt(e.currentTarget.dataset.idx)
+    var item = this._displayList && this._displayList[displayIdx]
+    if (!item) return
 
-    // ★ 在 _allWords 中找到并切换选中状态
-    var found = false
-    var nowSelected = false
-    var allWordsIdx = -1
-    for (var i = 0; i < this._allWords.length; i++) {
-      if (this._allWords[i].word === word) {
-        this._allWords[i].selected = !this._allWords[i].selected
-        nowSelected = this._allWords[i].selected
-        allWordsIdx = i
-        found = true
-        break
-      }
-    }
-    if (!found) return
+    var nowSelected = !item.selected
+    var wordLower = item.word.toLowerCase()
+    if (nowSelected) this._selectedSet[wordLower] = true
+    else delete this._selectedSet[wordLower]
 
-    // ★ 更新 _selectedSet
-    if (nowSelected) {
-      this._selectedSet[wordLower] = true
-    } else {
-      delete this._selectedSet[wordLower]
-    }
-
-    // ★ 紧急性能优化：局部路径更新，不 setData 整个 displayList
-    // 找到该词在 displayList 中的索引
-    var displayIdx = -1
-    for (var j = 0; j < this.data.displayList.length; j++) {
-      if (this.data.displayList[j].word === word) {
-        displayIdx = j
-        break
-      }
-    }
-
-    // 局部更新：只改该词的 selected 字段 + 计数器
-    var updateData = { selectedCount: this.data.selectedCount + (nowSelected ? 1 : -1) }
-    if (displayIdx >= 0) {
-      updateData['displayList[' + displayIdx + '].selected'] = nowSelected
-    }
+    this._selectedCount = (this._selectedCount || 0) + (nowSelected ? 1 : -1)
+    var updateData = { selectedCount: this._selectedCount }
+    updateData['displayList[' + displayIdx + '].selected'] = nowSelected
     this.setData(updateData)
+    // ★ setData 会同步写入 this.data.displayList[idx].selected；
+    //   因共享引用，item.selected（即 _filteredWords/_allWords 中的对象）已自动更新，无需手动赋值
   },
 
   // ====== 批量操作 ======
 
   onSelectAll() {
-    for (var i = 0; i < this._filteredWords.length; i++) {
-      if (!this._filteredWords[i].selected) {
-        this._filteredWords[i].selected = true
-        this._selectedSet[this._filteredWords[i].word.toLowerCase()] = true
-      }
-    }
-    this._refreshAfterBatch()
+    this._batchSetSelected(true)
   },
 
   onClearAll() {
-    for (var i = 0; i < this._filteredWords.length; i++) {
-      this._filteredWords[i].selected = false
-      delete this._selectedSet[this._filteredWords[i].word.toLowerCase()]
-    }
-    this._refreshAfterBatch()
+    this._batchSetSelected(false)
   },
 
-  _refreshAfterBatch() {
-    var selectedCount = 0
-    for (var i = 0; i < this._allWords.length; i++) {
-      if (this._allWords[i].selected) selectedCount++
-    }
-    // ★ 性能优化：批量操作时只更新 displayList 的 selected 字段，不重建整个数组
-    var displayList = this.data.displayList
-    var updates = { selectedCount: selectedCount }
+  _batchSetSelected(target) {
+    // ★ 顺序关键（同 onToggleWord）：先 setData 可见行，再改 JS 侧缓存
+    var displayList = this._displayList || []
+    var updates = {}
     for (var j = 0; j < displayList.length; j++) {
-      var word = displayList[j].word
-      // 从 _filteredWords 找到最新的 selected 状态
-      var newSelected = false
-      for (var k = 0; k < this._filteredWords.length; k++) {
-        if (this._filteredWords[k].word === word) {
-          newSelected = this._filteredWords[k].selected
-          break
-        }
-      }
-      if (displayList[j].selected !== newSelected) {
-        updates['displayList[' + j + '].selected'] = newSelected
-      }
+      updates['displayList[' + j + '].selected'] = target
     }
     this.setData(updates)
+    // 可见行已被 setData 同步；这里补全未显示行 + _selectedSet
+    for (var i = 0; i < this._filteredWords.length; i++) {
+      var w = this._filteredWords[i]
+      w.selected = target
+      if (target) this._selectedSet[w.word.toLowerCase()] = true
+      else delete this._selectedSet[w.word.toLowerCase()]
+    }
+    // 全量计数（_allWords 与 _filteredWords 共享引用，此时已是最新）
+    var selectedCount = 0
+    for (var k = 0; k < this._allWords.length; k++) {
+      if (this._allWords[k].selected) selectedCount++
+    }
+    this._selectedCount = selectedCount
+    this.setData({ selectedCount: selectedCount })
   },
 
   // ====== 分批加载 ======
@@ -502,8 +472,10 @@ Page({
   onLoadMore() {
     if (!this.data.hasMore) return
     this._displayLimit += LOAD_MORE_SIZE
+    var displayList = this._filteredWords.slice(0, this._displayLimit)
+    this._displayList = displayList
     this.setData({
-      displayList: this._filteredWords.slice(0, this._displayLimit),
+      displayList: displayList,
       hasMore: this._filteredWords.length > this._displayLimit
     })
   },

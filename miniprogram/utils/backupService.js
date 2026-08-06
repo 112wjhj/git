@@ -885,6 +885,30 @@ function _hasAutoPending() {
   try { return !!wx.getStorageSync(AUTO_PENDING_KEY) } catch (e) { return false }
 }
 
+/** ★ 自动备份失败温和提示（节流：10 分钟内只弹一次，避免频繁打扰） */
+var BACKUP_FAIL_TIP_KEY = 'qb_backup_fail_tip_at'
+var BACKUP_FAIL_TIP_INTERVAL = 10 * 60 * 1000  // 10 分钟
+function _showBackupFailTip(error) {
+  // ★ 节流：10 分钟内只弹一次（storage 读写均 try-catch，失败不影响主流程）
+  var last = 0
+  try { last = wx.getStorageSync(BACKUP_FAIL_TIP_KEY) || 0 } catch (e) {}
+  var now = Date.now()
+  if (now - last < BACKUP_FAIL_TIP_INTERVAL) return
+  try { wx.setStorageSync(BACKUP_FAIL_TIP_KEY, now) } catch (e) {}
+  var errText = error || '未知错误'
+  if (typeof errText !== 'string') {
+    try { errText = JSON.stringify(errText) } catch (e2) { errText = String(errText) }
+  }
+  // ★ 截断超长错误日志（≤100 字符），防止撑爆弹窗
+  if (errText.length > 100) errText = errText.slice(0, 99) + '…'
+  wx.showModal({
+    title: '备份提醒',
+    content: '这次自动备份没有成功，你的学习数据可能还没有同步到云端。\n\n错误信息：' + errText + ' \n\n如果反复出现，请截图此提示发给开发者，我们会尽快帮你处理。',
+    showCancel: false,
+    confirmText: '知道了'
+  })
+}
+
 /**
  * ★ 自动备份：完成一份学习/复习后调用（不阻塞 UI）
  * 同一任务只备份一次；失败自动进入补偿队列
@@ -909,10 +933,14 @@ function autoBackup(taskId) {
     } else {
       console.warn('[backup] ★ 自动备份失败，进入补偿队列:', res && res.error)
       _setAutoPending(true)
+      // ★ 温和提示用户（节流 10 分钟）
+      _showBackupFailTip(res && res.error)
     }
   }).catch(function (e) {
     console.warn('[backup] ★ 自动备份异常，进入补偿队列:', e && e.message || e)
     _setAutoPending(true)
+    // ★ 温和提示用户（节流 10 分钟）
+    _showBackupFailTip(e && (e.message || e))
   }).then(function () {
     _autoBusy = false
   })
@@ -930,9 +958,13 @@ function autoBackupCompensate() {
       _setAutoPending(false)
     } else {
       console.warn('[backup] ★ 补偿备份失败，保持待补偿:', res && res.error)
+      // ★ 温和提示用户（节流 10 分钟）
+      _showBackupFailTip(res && res.error)
     }
   }).catch(function (e) {
     console.warn('[backup] ★ 补偿备份异常:', e && e.message || e)
+    // ★ 温和提示用户（节流 10 分钟）
+    _showBackupFailTip(e && (e.message || e))
   }).then(function () {
     _autoBusy = false
   })

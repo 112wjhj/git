@@ -35,8 +35,9 @@
 
 /* ===== 单词列表 ===== */
 .word-list { flex: 1; overflow-y: auto; }
-.word-item { display: flex; align-items: center; padding: 24rpx; background: #fff; border-bottom: 1rpx solid #F8FAFC; transition: background 0.1s; }
+.word-item { display: flex; align-items: center; padding: 24rpx; background: #fff; border-bottom: 1rpx solid #F8FAFC; }
 .word-item:active { background: #F9FAFB; }
+.word-item-hover { background: #F3F4F6 !important; }
 .word-item.selected { background: #EEF2FF; }
 .word-info { flex: 1; min-width: 0; }
 .word-top { display: flex; align-items: center; gap: 8rpx; }
@@ -44,7 +45,7 @@
 .mark-icon { font-size: 24rpx; }
 .word-phonetic { font-size: 22rpx; color: #9CA3AF; margin-left: 8rpx; }
 .word-meaning { font-size: 24rpx; color: #9CA3AF; margin-top: 4rpx; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.word-checkbox { width: 40rpx; height: 40rpx; border-radius: 8rpx; border: 3rpx solid #D1D5DB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+.word-checkbox { width: 40rpx; height: 40rpx; border-radius: 8rpx; border: 3rpx solid #D1D5DB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .word-checkbox.checked { background: #6366F1; border-color: #6366F1; }
 .check-mark { color: #fff; font-size: 24rpx; font-weight: 700; }
 
