@@ -6,6 +6,25 @@ const BASIC_WORD_MAP = require('./utils/basicWordMap')
 const ETYMOLOGY_MAP = require('./data/etymology')
 const SYLLABLES_MAP = require('./services/syllables')  // ★ 音节表（分包 study.js 共用）
 
+const theme = require('./utils/theme')
+
+/* Night mode: wrap global Page to inject theme refresh on every page onShow,
+   so NO per-page js change is needed. Runs before any page registers. */
+;(function () {
+  const originalPage = Page
+  Page = function (options) {
+    const opts = options || {}
+    const userOnShow = opts.onShow
+    opts.onShow = function () {
+      try { theme.applyTo(this) } catch (e) {}
+      if (typeof userOnShow === 'function') return userOnShow.apply(this, arguments)
+    }
+    const userData = opts.data || (opts.data = {})
+    if (userData.themeClass === undefined) userData.themeClass = theme.resolveClass(theme.getMode())
+    originalPage(opts)
+  }
+})()
+
 App({
   globalData: {
     /** ★ 正式版：调试模式已关闭（如需排查问题可临时改回 true） */
@@ -46,6 +65,8 @@ App({
 
     /** ★ 统一会员状态镜像（来源 vip_status，启动时加载） */
     vipStatus: { isVip: false, level: 'free', expireAt: 0, bankUnlocks: {} },
+
+    themeMode: theme.getMode(),
   },
 
   onLaunch() {
@@ -302,13 +323,15 @@ App({
       }
 
       // ★ 2. 从 qb_bank_* 读取（兜底：unknown_words 不存在的词库）
+      var bankStorage = require('./utils/bankStorage')
       for (var m = 0; m < keys.length; m++) {
         var bk = keys[m]
         if (bk.indexOf('qb_bank_') !== 0 || bk.indexOf('_version') !== -1) continue
+        if (/__\d+$/.test(bk)) continue  // ★ 跳过大词库分块（随主 key 处理）
         var bid = bk.substring('qb_bank_'.length)
         if (bankIdsFromUnknown[bid]) continue  // 已从 unknown_words 读取
         try {
-          var bankData = wx.getStorageSync(bk)
+          var bankData = bankStorage.readBank(bid)
           if (!bankData || !bankData.words || !bankData.words.length) continue
           for (var n = 0; n < bankData.words.length; n++) {
             var bw = bankData.words[n]

@@ -395,7 +395,7 @@ Page({
 
   _getAllBankWords(bankId) {
     try {
-      const bank = wx.getStorageSync('qb_bank_' + bankId)
+      const bank = require('../../utils/bankStorage').readBank(bankId)
       if (bank && bank.words) return bank.words
     } catch (e) {}
     return null

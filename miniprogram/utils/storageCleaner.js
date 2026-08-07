@@ -468,7 +468,8 @@ function cleanOrphanBanks() {
   for (var j = 0; j < keys.length; j++) {
     var k2 = keys[j]
     if (k2.indexOf('qb_bank_') === 0 && k2.indexOf('_version') === -1) {
-      var bid = k2.replace('qb_bank_', '')
+      // ★ 大词库分块 key（qb_bank_{id}__N）：归并到主词库 id 判断保护状态
+      var bid = k2.replace('qb_bank_', '').replace(/__\d+$/, '')
       if (protectedBanks[bid]) continue
       try {
         var raw = wx.getStorageSync(k2) || ''

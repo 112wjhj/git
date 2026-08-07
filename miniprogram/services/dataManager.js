@@ -30,6 +30,9 @@ const KEYS = {
   CURRENT_BANK: 'qb_current_bank'  // ★ 当前选中词库持久化
 }
 
+// ★ 词库读写统一走 bankStorage（大词库自动分块，突破单 key 1MB 上限）
+var bankStorage = require('../utils/bankStorage')
+
 // ===== 当前活跃词库 =====
 let _currentBankId = ''
 
@@ -201,7 +204,7 @@ function removeStudyPlan(bankId) {
   remove(KEYS.PROGRESS + id)
   remove(KEYS.UNKNOWN_WORDS + id)
   remove(KEYS.HARD_WORDS + id)   // ★ 清理难词本
-  remove(KEYS.BANK_PREFIX + id)  // ★ 删除词库数据，确保重新下载最新释义
+  bankStorage.removeBank(id)     // ★ 删除词库数据（含分块），确保重新下载最新释义
   // ★ 清除当前词库记录（如果删除的就是当前词库）
   const cur = get(KEYS.CURRENT_BANK)
   if (cur && cur.bankId === id) {
@@ -494,7 +497,7 @@ function getTodayReviewedWords(bankId) {
   const id = bankId || _currentBankId
   if (!id) return []
   const progress = getProgress(id)
-  const bank = get(KEYS.BANK_PREFIX + id)
+  const bank = bankStorage.readBank(id)
   if (!bank || !bank.words) return []
 
   const now = new Date()
@@ -509,15 +512,16 @@ function getTodayReviewedWords(bankId) {
 }
 
 // ===== 词库 =====
-async function getBank(id) { return get(KEYS.BANK_PREFIX + id) }
+async function getBank(id) { return bankStorage.readBank(id) }
 async function saveBank(id, d) {
-  // ★ set() 失败会 throw：词库数据可重新下载，但尽量清理后重试一次
+  // ★ writeBank 失败会 throw：词库数据可重新下载，但尽量清理后重试一次
+  // ★ 大词库（>950KB）由 bankStorage 自动分块，突破单 key 1MB 上限
   try {
-    set(KEYS.BANK_PREFIX + id, d)
+    bankStorage.writeBank(id, d)
   } catch (e) {
-    console.error('[dataManager] ❌ 词库保存失败（Storage 满）:', id, e.message || e)
+    console.error('[dataManager] ❌ 词库保存失败:', id, e.message || e)
     _emergencyCleanup()
-    try { set(KEYS.BANK_PREFIX + id, d) } catch (e2) { console.error('[dataManager] ❌ 清理后仍无法保存词库:', id) }
+    try { bankStorage.writeBank(id, d) } catch (e2) { console.error('[dataManager] ❌ 清理后仍无法保存词库:', id) }
   }
 }
 
@@ -1347,10 +1351,10 @@ function renameCustomBank(bankId, newName) {
   if (!newName) return { success: false, message: '名称不能为空' }
   // 更新词库数据的 name
   try {
-    var bank = get(KEYS.BANK_PREFIX + bankId)
+    var bank = bankStorage.readBank(bankId)
     if (bank) {
       bank.name = newName
-      set(KEYS.BANK_PREFIX + bankId, bank)
+      bankStorage.writeBank(bankId, bank)
     }
   } catch (e) {}
   // 更新自定义词库列表
@@ -1482,6 +1486,33 @@ function importCustomBank(content) {
 var DAILY_GOAL_KEY = 'qb_daily_goal'
 var CHECKIN_RECORDS_KEY = 'qb_checkin_records'
 
+// ===== ★ 每日活动流水（精确统计：每次新学/复习都计入发生当天，不被后续复习覆盖）=====
+var DAILY_ACTIVITY_KEY = 'qb_daily_activity'
+var DAILY_ACTIVITY_KEEP_DAYS = 40   // 趋势图最长看 30 天，多留 10 天余量
+
+/**
+ * 记录学习活动（趋势图精确口径）
+ * 背景：旧口径用 firstStudyAt/lastReviewedAt 回溯，lastReviewedAt 只存最近一次复习时间，
+ *       一个词再次复习后，之前日期的复习记录就被"搬走"，历史复习数被低估。
+ *       本流水在事件发生时累加，永久保留当天真实活动量。
+ * @param {'new'|'review'} type - new=新学（study 页 _commitStudiedWords），review=复习（review 页 stage 推进）
+ * @param {number} [count] - 次数，默认 1
+ */
+function recordDailyActivity(type, count) {
+  try {
+    var act = wx.getStorageSync(DAILY_ACTIVITY_KEY) || {}
+    var today = _getTodayStr()
+    if (!act[today]) act[today] = { new: 0, review: 0 }
+    act[today][type] = (act[today][type] || 0) + (count || 1)
+    // 修剪：只保留最近 40 天，防止无限增长
+    var days = Object.keys(act).sort()
+    if (days.length > DAILY_ACTIVITY_KEEP_DAYS) {
+      for (var i = 0; i < days.length - DAILY_ACTIVITY_KEEP_DAYS; i++) delete act[days[i]]
+    }
+    wx.setStorageSync(DAILY_ACTIVITY_KEY, act)
+  } catch (e) {}
+}
+
 /** 获取每日学习目标（默认 10） */
 function getDailyGoal() {
   try { return wx.getStorageSync(DAILY_GOAL_KEY) || 10 } catch (e) { return 10 }
@@ -1566,7 +1597,27 @@ function getDailyStats(days) {
   }
 
   // 转为数组（按日期升序）
-  return dateList.map(function (s) { return buckets[s] })
+  var result = dateList.map(function (s) { return buckets[s] })
+
+  // ★ 合并每日活动流水（精确口径），与上面的 progress 回溯取较大值：
+  //   - 流水上线前的历史日期：只有回溯数据，不受影响
+  //   - 流水上线后的日期：流水 ≥ 回溯（回溯的复习侧只记每个词最近一次），自然以流水为准
+  try {
+    var act = wx.getStorageSync(DAILY_ACTIVITY_KEY) || {}
+    for (var r = 0; r < result.length; r++) {
+      var a = act[result[r].dateStr]
+      if (!a) continue
+      var actNew = a.new || 0
+      var actReview = a.review || 0
+      if (actNew + actReview > result[r].count) {
+        result[r].newCount = Math.max(actNew, result[r].newCount)
+        result[r].reviewCount = Math.max(actReview, result[r].reviewCount)
+        result[r].count = result[r].newCount + result[r].reviewCount
+      }
+    }
+  } catch (e) {}
+
+  return result
 }
 
 /** 获取打卡记录 */
@@ -1867,7 +1918,7 @@ try { migrateBankNames() } catch (e) {}
  * 检查本地是否已有词库数据（qb_bank_<bankId>）
  */
 function _bankExistsLocally(bankId) {
-  const bank = get(KEYS.BANK_PREFIX + bankId)
+  const bank = bankStorage.readBank(bankId)
   return !!(bank && bank.words && bank.words.length > 0)
 }
 
@@ -1887,7 +1938,7 @@ async function _repairMissingBanks() {
           const bank = await wordBanks.downloadBank(bankId)
           if (bank && bank.words) {
             const plan = getStudyPlan(bankId)
-            set(KEYS.BANK_PREFIX + bankId, { id: bankId, name: (plan && plan.bankName) || bankId, words: bank.words })
+            bankStorage.writeBank(bankId, { id: bankId, name: (plan && plan.bankName) || bankId, words: bank.words })
             console.log('[dataManager] ✅ 词库下载完成:', bankId, bank.words.length, '词')
           }
         } catch (e) {
@@ -1914,7 +1965,7 @@ async function _repairMissingBanks() {
  */
 function _rebuildUnknownWordsFromLocalBank(bankId, progress) {
   if (!bankId) return
-  const bank = get(KEYS.BANK_PREFIX + bankId)
+  const bank = bankStorage.readBank(bankId)
   if (!bank || !bank.words || bank.words.length === 0) return
 
   // ★ 检查 progress 中是否有 part 信息
@@ -1958,7 +2009,7 @@ module.exports = {
   getHardWords, getHardWordCount, isHardWord, addHardWord, removeHardWord,
   getTodayReviewedWords,
   getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates,
-  getDailyGoal, setDailyGoal, getTodayLearnCount, getDailyStats, tryDailyCheckin,
+  getDailyGoal, setDailyGoal, getTodayLearnCount, getDailyStats, tryDailyCheckin, recordDailyActivity,
   getBank, saveBank,
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
   calcNextReview, getStats, splitIntoParts,

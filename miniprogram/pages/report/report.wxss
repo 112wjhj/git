@@ -4,7 +4,7 @@
 
 .page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #fef3e7 0%, #fde6d4 100%);
+  background: var(--color-warning-light);
   position: relative;
   overflow: hidden;
 }
@@ -115,7 +115,7 @@
 .error-btn {
   display: inline-block;
   padding: 16rpx 48rpx;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, #f59e0b, var(--color-warning-deep));
   color: #fff;
   border-radius: 999rpx;
   font-size: 28rpx;
@@ -162,7 +162,7 @@
 .empty-btn {
   display: inline-block;
   padding: 16rpx 48rpx;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, #f59e0b, var(--color-warning-deep));
   color: #fff;
   border-radius: 999rpx;
   font-size: 28rpx;
@@ -258,7 +258,7 @@
 .stat-num {
   font-size: 44rpx;
   font-weight: 800;
-  color: #d97706;
+  color: var(--color-warning-deep);
   line-height: 1.1;
 }
 .stat-label {
@@ -396,7 +396,7 @@
 }
 .genre-count {
   font-size: 24rpx;
-  color: #d97706;
+  color: var(--color-warning-deep);
   font-weight: 700;
 }
 
@@ -431,7 +431,7 @@
   width: 36rpx;
   height: 36rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, #f59e0b, var(--color-warning-deep));
   color: #fff;
   font-size: 22rpx;
   font-weight: 700;
@@ -450,7 +450,7 @@
 .share-btn {
   width: 100% !important;
   margin-top: 16rpx;
-  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  background: linear-gradient(135deg, #f59e0b, var(--color-warning-deep)) !important;
   color: #fff !important;
   border-radius: 999rpx !important;
   font-size: 30rpx !important;
@@ -483,7 +483,7 @@
 .dot.active {
   width: 40rpx;
   border-radius: 999rpx;
-  background: #d97706;
+  background: var(--color-warning-deep);
 }
 
 /* ===== 平板适配 ===== */
@@ -498,3 +498,17 @@
     transform: translateX(-50%);
   }
 }
+
+/* ===== 夜间模式覆盖 ===== */
+.theme-dark .bg-overlay { background: linear-gradient(180deg, rgba(33,33,44,0.82) 0%, rgba(33,33,44,0.88) 50%, rgba(33,33,44,0.94) 100%); }
+.theme-dark .loading-card, .theme-dark .error-card, .theme-dark .empty-card { background: rgba(33,33,44,0.92); }
+.theme-dark .stat-card { background: rgba(33,33,44,0.9); }
+.theme-dark .paragraph, .theme-dark .chart-box, .theme-dark .genre-list, .theme-dark .suggestion-box { background: rgba(33,33,44,0.85); }
+.theme-dark .loading-text, .theme-dark .error-title, .theme-dark .empty-title, .theme-dark .header-title, .theme-dark .page-title, .theme-dark .paragraph, .theme-dark .genre-label, .theme-dark .suggestion-text { color: var(--color-text); }
+.theme-dark .loading-hint, .theme-dark .error-msg, .theme-dark .empty-desc, .theme-dark .header-month, .theme-dark .stat-label, .theme-dark .bar-label, .theme-dark .encourage-text, .theme-dark .legend-item, .theme-dark .genre-list-title, .theme-dark .suggestion-title { color: var(--color-text-secondary); }
+.theme-dark .regen-btn { background: rgba(33,33,44,0.85); color: var(--color-text-secondary); border-color: rgba(251,191,36,0.3); }
+.theme-dark .encourage-box { background: linear-gradient(135deg, rgba(251,191,36,0.14) 0%, rgba(251,191,36,0.08) 100%); border-left-color: var(--color-warning); }
+.theme-dark .encourage-quote { color: var(--color-warning); }
+.theme-dark .chart-legend { border-top-color: rgba(251,191,36,0.25); }
+.theme-dark .genre-item, .theme-dark .suggestion-item { border-bottom-color: rgba(251,191,36,0.18); }
+.theme-dark .dot { background: rgba(251,191,36,0.3); }

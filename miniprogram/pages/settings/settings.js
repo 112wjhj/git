@@ -15,6 +15,7 @@ const debugPanel = require('../../utils/debugPanel')
 const { submitFeedback } = require('../../utils/feedback')
 const backupService = require('../../utils/backupService')
 const storageCleaner = require('../../utils/storageCleaner')  // ★ 统一存储管理
+const theme = require('../../utils/theme')                    // ★ 夜间模式主题工具
 
 // 调试面板连续点击计数（模块级变量）
 let debugTapCount = 0
@@ -22,6 +23,8 @@ let debugTapTimer = null
 
 Page({
   data: {
+    // 夜间模式开关（深色护眼主题）
+    darkModeEnabled: theme.getMode() === 'dark',
     // 复习提醒
     reviewNotifyEnabled: false,
     reminderTime: '20:00',
@@ -394,7 +397,7 @@ Page({
   },
 
   _getAllBankWords(bankId) {
-    try { var bank = wx.getStorageSync('qb_bank_' + bankId); if (bank && bank.words) return bank.words } catch (e) { console.warn('[settings] 获取词库缓存异常:', e && e.message || e) }
+    try { var bank = require('../../utils/bankStorage').readBank(bankId); if (bank && bank.words) return bank.words } catch (e) { console.warn('[settings] 获取词库缓存异常:', e && e.message || e) }
     return null
   },
 
@@ -513,6 +516,15 @@ Page({
     this.setData({ smartRepeatEnabled: enabled })
     try { wx.setStorageSync('smart_repeat_enabled', enabled) } catch (e) { console.warn('[settings] 保存智能加练开关异常:', e && e.message || e) }
     wx.showToast({ title: enabled ? '已开启智能加练' : '已关闭智能加练', icon: 'none' })
+  },
+
+  /* ====== 夜间模式 ====== */
+  onToggleDarkMode(e) {
+    var enabled = e.detail.value
+    this.setData({ darkModeEnabled: enabled })
+    theme.setMode(enabled ? 'dark' : 'light')
+    theme.refreshCurrent()
+    wx.showToast({ title: enabled ? '已开启夜间模式' : '已关闭夜间模式', icon: 'none' })
   },
 
   /* ====== 发音测试 ====== */

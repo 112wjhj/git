@@ -32,7 +32,9 @@ var EXCLUDE_PREFIXES = [
                              //   注意：learning_sessions_index_ 在 shouldBackup 中优先包含
   'temp_session_',           // ★ 学习流 in_progress 临时缓存（可从云端重新下载）
   'context_articles_',      // ★ AI 文章历史（已云端归档）
-  'qb_syncq_'               // 同步队列（临时）
+  'qb_syncq_',               // 同步队列（临时）
+  'qb_common_examples'       // ★ 公共例句库缓存（含 __N 分块，共 2.3MB，可从云端重新下载）
+                             //   ★ 必须前缀匹配：分块 key（qb_common_examples__0 等）也要排除
 ]
 // ★ 排除单 key
 var EXCLUDE_KEYS = [
@@ -41,8 +43,7 @@ var EXCLUDE_KEYS = [
   'lastBackupTime', 'lastBackupFileID',
   'qb_ai_article_latest',    // ★ 最新一篇 AI 文章（可重新生成）
   'qb_ai_genre_collection',  // 风格图鉴（可重新收集）
-  'qb_word_detail_cache',    // ★ AI 详解缓存（可重新生成）
-  'qb_common_examples'        // ★ 公共例句库缓存（可从云端 downloadCommonExamples 重新下载，常达 1.5MB+）
+  'qb_word_detail_cache'     // ★ AI 详解缓存（可重新生成）
   // ★ 注意：qb_ai_article_history 不排除（含本地保留的文章；体积大，走 articles.json 单独上传）
 ]
 var EXTRA_KEYS = ['lastGrammarSettings', 'favorite_articles']
@@ -568,10 +569,9 @@ async function backup(opts) {
 function _enrichUnknownWords(words, bankId) {
   try {
     if (!words || words.length === 0) return
-    var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
-    if (!bankRaw) return
-    var bankObj = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
-    var list = bankObj && bankObj.words ? bankObj.words : null
+    var bankObj = require('./bankStorage').readBank(bankId)
+    if (!bankObj) return
+    var list = bankObj.words ? bankObj.words : null
     if (!list) return
     var map = {}
     for (var i = 0; i < list.length; i++) {

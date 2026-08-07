@@ -1,4 +1,16 @@
-<view class="page">
+<view class="page {{themeClass}}">
+
+  <!-- 🌙 夜间模式 -->
+  <view class="section">
+    <view class="section-title">🌙 外观</view>
+    <view class="notify-card">
+      <view class="nc-info">
+        <text class="nc-title">夜间模式</text>
+        <text class="nc-desc">深色护眼主题，晚上学习更舒适、单词更清晰</text>
+      </view>
+      <switch checked="{{darkModeEnabled}}" bindchange="onToggleDarkMode" color="#6366F1" />
+    </view>
+  </view>
 
   <!-- 💎 会员中心 -->
   <view class="section">

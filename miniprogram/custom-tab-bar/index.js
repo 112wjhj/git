@@ -15,6 +15,7 @@ Component({
   data: {
     selected: 0,
     isTablet: false,
+    themeClass: '',
     // ★ 默认显示，仅非 tabBar 页面才隐藏（容错优先）
     visible: true,
     list: [
@@ -38,6 +39,7 @@ Component({
   pageLifetimes: {
     show() {
       this.detectDevice()
+      this.syncTheme()
       this.updateVisibility()
     }
   },
@@ -113,6 +115,20 @@ Component({
       if (this.data.selected === index) return
       this.setData({ selected: index })
       wx.switchTab({ url: path })
+    },
+
+    /* ★ 夜间模式：同步主题到 tabBar 根节点（组件不经全局 Page 重写，需自行管理） */
+    syncTheme() {
+      let mode = 'light'
+      try { if (wx.getStorageSync('themeMode') === 'dark') mode = 'dark' } catch (e) {}
+      const tc = mode === 'dark' ? 'theme-dark' : ''
+      if (this.data.themeClass !== tc) this.setData({ themeClass: tc })
+    },
+
+    /* 主题切换时由 utils/theme.refreshCurrent() 回调刷新 */
+    onThemeChange(mode) {
+      const tc = mode === 'dark' ? 'theme-dark' : ''
+      if (this.data.themeClass !== tc) this.setData({ themeClass: tc })
     }
   }
 })

@@ -255,15 +255,12 @@ Page({
     var frqMap = {}
     var wordMap = {}
     try {
-      var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
-      if (bankRaw) {
-        var bankObj = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
-        if (bankObj && bankObj.words) {
-          bankObj.words.forEach(function(w) {
-            wordMap[w.id] = w
-            if (w.frq) frqMap[w.id] = w.frq
-          })
-        }
+      var bankObj = require('../../../utils/bankStorage').readBank(bankId)
+      if (bankObj && bankObj.words) {
+        bankObj.words.forEach(function(w) {
+          wordMap[w.id] = w
+          if (w.frq) frqMap[w.id] = w.frq
+        })
       }
     } catch (e) {}
     partWords.forEach(function(w) {
@@ -1176,6 +1173,9 @@ Page({
       'alreadyDone=', alreadyDone,
       'progressKeys=', Object.keys(progress).filter(k => progress[k].stage >= 2).length, 'at stage>=2')
     dataManager.saveProgress(progress)
+
+    // ★ 每日活动流水：精确统计新学（趋势图用，不被后续复习覆盖）
+    if (committedNew > 0) dataManager.recordDailyActivity('new', committedNew)
 
     // ★ 每日目标打卡检查
     var ci = dataManager.tryDailyCheckin()

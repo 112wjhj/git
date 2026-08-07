@@ -82,7 +82,7 @@ function _checkVersion() {
     const cachedVer = wx.getStorageSync(EXAMPLE_VERSION_KEY) || 0
     if (cachedVer < EXAMPLE_VERSION) {
       console.log(`[exampleLookup] 例句库版本升级 ${cachedVer} → ${EXAMPLE_VERSION}，清除旧缓存`)
-      try { wx.removeStorageSync('qb_common_examples') } catch (e) {}
+      try { require('./bankStorage').removeChunked('qb_common_examples') } catch (e) {}
       try { wx.setStorageSync(EXAMPLE_VERSION_KEY, EXAMPLE_VERSION) } catch (e) {}
       // 同时清空内存缓存
       Object.keys(_cache).forEach(k => delete _cache[k])
@@ -105,9 +105,9 @@ async function _ensureExamplesLoaded() {
   _loadingPromise = (async () => {
     _checkVersion()
 
-    // 1. 从 wx.setStorageSync 读取缓存
+    // 1. 从本地缓存读取（★ 走 bankStorage 分块读：2.3MB 超单 key 上限，裸写从未生效过）
     try {
-      const stored = wx.getStorageSync('qb_common_examples')
+      const stored = require('./bankStorage').readChunked('qb_common_examples')
       if (stored && typeof stored === 'object' && Object.keys(stored).length > 0) {
         console.log('[exampleLookup] 📖 storage 缓存命中:', Object.keys(stored).length, '条')
         // ⚠️ 旧版缓存可能是 "en|zh" 字符串格式，统一转为 {en,zh} 对象
@@ -385,7 +385,7 @@ function getCached(word) {
 function clearCache() {
   Object.keys(_cache).forEach(k => delete _cache[k])
   _commonLoaded = false
-  try { wx.removeStorageSync('qb_common_examples') } catch (e) {}
+  try { require('./bankStorage').removeChunked('qb_common_examples') } catch (e) {}
 }
 
 /**

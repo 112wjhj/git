@@ -155,6 +155,40 @@ function _playFromURL(word, url, seq) {
 }
 
 /**
+ * 直接播放本地文件路径（L0.5：命中本地文件缓存时零网络开销）
+ * InnerAudioContext.src 支持 wx.env.USER_DATA_PATH 下的本地文件路径
+ * @returns {Promise<boolean>} 是否播放成功
+ */
+function _playFromLocalPath(word, localPath, seq) {
+  return new Promise(resolve => {
+    if (!localPath) { resolve(false); return }
+    try {
+      const ctx = _getAudioCtx()
+      let settled = false
+      const finish = (ok) => {
+        if (!settled) {
+          settled = true
+          if (!ok) { try { ctx.stop() } catch (e) {} }
+          resolve(ok)
+        }
+      }
+      ctx.onError(err => {
+        try { console.warn('[TTS] 本地文件播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
+        try { ctx.stop() } catch (e) {}
+        finish(false)
+      })
+      ctx.src = localPath
+      ctx.play()
+      // 与网络播放一致：2s 内未报错视为播放成功
+      setTimeout(() => { if (!settled) finish(true) }, 2000)
+    } catch (e) {
+      console.warn('[TTS] 本地音频实例异常:', word, e)
+      resolve(false)
+    }
+  })
+}
+
+/**
  * 通过 fileID 获取临时播放链接并播放
  * @returns {Promise<boolean>} 是否播放成功
  */
@@ -187,7 +221,12 @@ function _playFromFileID(word, fileID, seq) {
         })
         ctx.src = cached
         ctx.play()
-        setTimeout(() => { if (!settled) finish(true) }, 2000)
+        setTimeout(() => {
+          // ★ 异步落盘本地文件缓存（fire-and-forget，不阻塞播放）
+          const tUrl = _getCachedTempURL(fileID)
+          if (tUrl) _enqueueLocalDownload(word, tUrl)
+          if (!settled) finish(true)
+        }, 2000)
         return
       } catch (e) {
         console.warn('[TTS] 缓存URL音频异常:', word, e)
@@ -241,6 +280,8 @@ function _playFromFileID(word, fileID, seq) {
           // ★ 2000ms 后保存 tempURL 到 localStorage 并返回成功
           setTimeout(() => {
             _setStorageWithTempURL(word, fileID, url)
+            // ★ 异步落盘本地文件缓存（fire-and-forget，不阻塞播放）
+            _enqueueLocalDownload(word, url)
             finish(true)
           }, 2000)
         } catch (e) {
@@ -308,6 +349,15 @@ async function playWord(word, options = {}) {
   _cleanup()
   _lastPlayTime = Date.now()  // ★ 记录每次播放时间（供切后台恢复检查用）
   const seq = _seq
+
+  // ====== L0.5：本地文件缓存 → 直接播放本地 mp3（零网络开销）======
+  // 命中本地文件系统则直接播放，不走任何网络链路（CDN / 云存储 / 数据库 全为 0）
+  if (_localExists(word)) {
+    const ok = await _playFromLocalPath(word, _getLocalPath(word), seq)
+    if (ok) return
+    // 本地文件损坏（下载不完整等）：删除，落到下一级重新走网络链路
+    _removeLocalFile(word)
+  }
 
   // ====== L1：localStorage 缓存 → 直接播放 tempURL ======
   const storedData = _getStorage(word)
@@ -535,9 +585,15 @@ async function prefetchTempUrls(words) {
     const storedData = _getStorage(word)
     if (!storedData || !storedData.fileID) continue
     // 已有有效 tempURL → 直接入内存缓存
-    if (storedData.tempURL && _getCachedTempURL(storedData.fileID)) continue
+    if (storedData.tempURL && _getCachedTempURL(storedData.fileID)) {
+      // ★ 顺带异步落盘本地文件缓存（fire-and-forget，限并发）
+      _enqueueLocalDownload(word, storedData.tempURL)
+      continue
+    }
     if (storedData.tempURL) {
       _setCachedTempURL(storedData.fileID, storedData.tempURL)
+      // ★ 顺带异步落盘本地文件缓存（fire-and-forget，限并发）
+      _enqueueLocalDownload(word, storedData.tempURL)
       continue
     }
     // 有 fileID 但无 tempURL → 收集后批量换取
@@ -558,7 +614,11 @@ async function prefetchTempUrls(words) {
       _setCachedTempURL(item.fileID, url)
       // 写回 localStorage 以备下次打开复用
       const p = pendingFileIDs[i]
-      if (p) _setStorageWithTempURL(p.word, item.fileID, url)
+      if (p) {
+        _setStorageWithTempURL(p.word, item.fileID, url)
+        // ★ 异步落盘本地文件缓存（fire-and-forget，限并发）
+        _enqueueLocalDownload(p.word, url)
+      }
     }
   } catch (e) {
     console.warn('[TTS] prefetchTempUrls 批量取链接失败:', e)
@@ -622,6 +682,137 @@ try { _cleanupOldStorage() } catch (e) {}
  *  调用时会先 stop + 清除回调，确保干净的播放状态 */
 function getAudioCtx() {
   return _getAudioCtx()
+}
+
+// ==================== 本地文件缓存（L0.5 层，音频落盘 USER_DATA_PATH） ====================
+// ★ 核心优化：把 mp3 真正缓存到本地文件系统（wx.env.USER_DATA_PATH，上限 200MB），
+//   播放命中本地 → 零网络开销（不产生 CDN 流量 / 云存储请求 / 数据库调用）
+const LOCAL_CACHE_MAX_MB = 80  // 本地音频缓存上限（MB），超出后按 LRU（最后修改时间）淘汰最旧文件
+const CACHE_DIR = wx.env.USER_DATA_PATH + '/ttsCache/'
+const LOCAL_DOWNLOAD_CONCURRENCY = 3  // 本地音频下载并发上限（避免网络风暴）
+
+/** 生成 word 对应的本地缓存文件路径（文件名净化：统一小写 + 非字母数字转下划线） */
+function _getLocalPath(word) {
+  const safeName = String(word).toLowerCase().replace(/[^a-z0-9]/g, '_')
+  return CACHE_DIR + safeName + '.mp3'
+}
+
+/** 检查 word 的本地音频文件是否存在 */
+function _localExists(word) {
+  try {
+    wx.getFileSystemManager().accessSync(_getLocalPath(word))
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
+/** 删除 word 的本地音频文件（播放失败/损坏时清理，便于下次重新下载） */
+function _removeLocalFile(word) {
+  try { wx.getFileSystemManager().unlinkSync(_getLocalPath(word)) } catch (e) {}
+}
+
+/**
+ * ★ 本地文件 LRU 清理：总大小超过 LOCAL_CACHE_MAX_MB 时，按最后修改时间
+ *   从最旧的文件开始删除，直到低于上限。全程 try-catch 静默失败。
+ *   多词库场景无需特殊清理：新词库播放刷新访问时间，旧词库不再播放的自然被挤出。
+ */
+function _cleanupLocalLRU() {
+  try {
+    const fs = wx.getFileSystemManager()
+    try { fs.accessSync(CACHE_DIR) } catch (e) { return }  // 目录不存在无需清理
+    const names = fs.readdirSync(CACHE_DIR)
+    const files = []
+    let totalSize = 0
+    for (const name of names) {
+      try {
+        const fullPath = CACHE_DIR + name
+        const stat = fs.statSync(fullPath)
+        // 微信 Stats 字段为 lastModifiedTime（兼容个别环境 mtime）
+        const mtime = stat.lastModifiedTime !== undefined ? stat.lastModifiedTime : (stat.mtime || 0)
+        files.push({ fullPath, size: stat.size || 0, mtime })
+        totalSize += stat.size || 0
+      } catch (e) {}
+    }
+    const maxBytes = LOCAL_CACHE_MAX_MB * 1024 * 1024
+    if (totalSize <= maxBytes) return
+    files.sort((a, b) => a.mtime - b.mtime)  // 最旧在前
+    for (const f of files) {
+      if (totalSize <= maxBytes) break
+      try {
+        fs.unlinkSync(f.fullPath)
+        totalSize -= f.size
+      } catch (e) {}
+    }
+  } catch (e) {}
+}
+
+/**
+ * ★ 下载音频到本地文件系统（不阻塞播放；调用方可 fire-and-forget）
+ * @returns {Promise<boolean>} 是否落盘成功
+ */
+function _saveLocalAudio(word, tempURL) {
+  return new Promise(resolve => {
+    try {
+      if (!word || !tempURL || typeof tempURL !== 'string' || !tempURL.startsWith('http')) {
+        resolve(false)
+        return
+      }
+      const fs = wx.getFileSystemManager()
+      // 目录可能不存在，先确保创建
+      try {
+        fs.accessSync(CACHE_DIR)
+      } catch (e) {
+        try { fs.mkdirSync(CACHE_DIR, true) } catch (e2) { resolve(false); return }
+      }
+      const filePath = _getLocalPath(word)
+      // 已存在则跳过（避免重复下载浪费流量）
+      try { fs.accessSync(filePath); resolve(true); return } catch (e) {}
+      wx.downloadFile({
+        url: tempURL,
+        filePath: filePath,  // ★ 必须是 USER_DATA_PATH 下的路径（严禁临时路径）
+        success: () => {
+          // 落盘成功后做一次 LRU 清理，保证总量不超上限
+          _cleanupLocalLRU()
+          resolve(true)
+        },
+        fail: err => {
+          console.warn('[TTS] 本地音频下载失败:', word, err && (err.errMsg || err.errCode))
+          resolve(false)
+        }
+      })
+    } catch (e) {
+      console.warn('[TTS] 本地音频保存异常:', word, e && (e.errMsg || e.message))
+      resolve(false)
+    }
+  })
+}
+
+// ---- 下载并发控制（最多 LOCAL_DOWNLOAD_CONCURRENCY 个同时下载，避免网络风暴）----
+let _localDownloadActive = 0
+const _localDownloadQueue = []
+const _localDownloading = new Set()  // 正在下载/已入队的 word，防止重复入队
+
+/** 入队一个本地音频下载任务（fire-and-forget，不阻塞调用方） */
+function _enqueueLocalDownload(word, tempURL) {
+  if (!word || !tempURL || typeof tempURL !== 'string' || !tempURL.startsWith('http')) return
+  if (_localDownloading.has(word)) return  // 已在下载队列中
+  if (_localExists(word)) return  // 已有本地文件则跳过
+  _localDownloading.add(word)
+  _localDownloadQueue.push({ word, tempURL })
+  _drainLocalDownloadQueue()
+}
+
+/** 消费下载队列（每完成一个就补位，保持并发 ≤ 上限） */
+function _drainLocalDownloadQueue() {
+  while (_localDownloadActive < LOCAL_DOWNLOAD_CONCURRENCY && _localDownloadQueue.length > 0) {
+    const job = _localDownloadQueue.shift()
+    _localDownloadActive++
+    _saveLocalAudio(job.word, job.tempURL).then(
+      () => { _localDownloadActive--; _localDownloading.delete(job.word); _drainLocalDownloadQueue() },
+      () => { _localDownloadActive--; _localDownloading.delete(job.word); _drainLocalDownloadQueue() }
+    )
+  }
 }
 
 module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls, preloadAndPrefetch, checkAndRebuild, getAudioCtx }

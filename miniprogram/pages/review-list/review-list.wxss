@@ -12,7 +12,7 @@
 
 .page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #F8F9FB 0%, #F2F3F5 100%);
+  background: var(--color-bg);
   padding-top: 16rpx;
 }
 
@@ -59,7 +59,7 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
-  background: #FFFFFF;
+  background: var(--color-card);
   border-radius: 12rpx;
   box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
   padding: 16rpx 24rpx;
@@ -92,7 +92,7 @@
 /* ===== 单张卡片 ===== */
 .r-card {
   position: relative;
-  background: #FFFFFF;
+  background: var(--color-card);
   border-radius: 12rpx;
   box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
   padding: 28rpx 24rpx 24rpx;
@@ -153,20 +153,20 @@
 }
 .tag-due {
   background: linear-gradient(135deg, #FF5252, #E53935);
-  color: #FFFFFF;
+  color: var(--color-card);
   box-shadow: 0 0 12rpx rgba(255, 82, 82, 0.45);
   animation: breathGlow 3s ease-in-out infinite;
 }
 .tag-done {
   background: linear-gradient(135deg, #66BB6A, #4CAF50);
-  color: #FFFFFF;
+  color: var(--color-card);
   box-shadow: 0 2rpx 6rpx rgba(102, 187, 106, 0.25);
 }
 .r-tag-dot {
   width: 10rpx;
   height: 10rpx;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: var(--color-card);
   animation: blinkDot 1.5s ease-in-out infinite;
 }
 
@@ -219,7 +219,7 @@
 .r-progress-bar {
   width: 100%;
   height: 8rpx;
-  background: #F0F0F2;
+  background: var(--color-bg-warm);
   border-radius: 4rpx;
   overflow: hidden;
 }
@@ -271,7 +271,7 @@
 .empty-card {
   margin: 80rpx 40rpx;
   padding: 64rpx 40rpx;
-  background: #FFFFFF;
+  background: var(--color-card);
   border-radius: 24rpx;
   box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
   display: flex;
@@ -317,7 +317,7 @@
 }
 .empty-btn {
   padding: 18rpx 64rpx;
-  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  background: linear-gradient(135deg, var(--color-primary), #8B5CF6);
   color: #FFF;
   font-size: 26rpx;
   font-weight: 500;
@@ -343,3 +343,13 @@
     padding: 24rpx 0 16rpx;
   }
 }
+
+/* ===== 夜间模式覆盖 ===== */
+.theme-dark .ov-title, .theme-dark .r-card-title, .theme-dark .me-text, .theme-dark .empty-title { color: var(--color-text); }
+.theme-dark .ov-sub, .theme-dark .r-card-stage, .theme-dark .r-progress-time, .theme-dark .hint-done, .theme-dark .empty-desc, .theme-dark .me-arrow, .theme-dark .r-progress-sep, .theme-dark .r-foot-arrow { color: var(--color-text-hint); }
+.theme-dark .ov-bank { color: var(--color-text-hint); background: rgba(33,33,44,0.8); }
+.theme-dark .marked-entry { border-left-color: var(--color-warning); }
+.theme-dark .me-count { color: var(--color-warning); }
+.theme-dark .r-progress-text { color: var(--color-text-secondary); }
+.theme-dark .r-card-foot { border-top-color: var(--color-border); }
+.theme-dark .hint-due { color: var(--color-danger); }

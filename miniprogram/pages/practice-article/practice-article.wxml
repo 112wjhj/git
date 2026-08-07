@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page {{themeClass}}">
   <view class="pa-header">
     <text class="pa-title">{{bankName}} · 语境短文</text>
     <text class="pa-sub">AI 自由选取词库单词，生成高质量英语文章</text>

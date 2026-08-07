@@ -76,22 +76,18 @@ Page({
     this._frqMap = {}
 
     // ★ 同步从 qb_bank_ 缓存读取 frq，直接修改词对象（跟 study 页面完全一致）
+    // ★ 大词库分块存储，必须走 bankStorage.readBank
     try {
-      var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
-      if (bankRaw) {
-        var bankObj = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
-        if (bankObj && bankObj.words) {
-          var fm = {}
-          bankObj.words.forEach(function (w) { if (w.frq) fm[w.id] = w.frq })
-          this._frqMap = fm
-          // ★ 直接修改词对象的 frq 字段（不依赖 _frqMap 间接读取）
-          this._allWords.forEach(function (w) { if (!w.frq && fm[w.id]) w.frq = fm[w.id] })
-          console.log('[wordlist] frq 补充完成:', Object.keys(fm).length, '个词有 frq')
-        } else {
-          console.log('[wordlist] qb_bank_ 缓存无 words 字段')
-        }
+      var bankObj = require('../../utils/bankStorage').readBank(bankId)
+      if (bankObj && bankObj.words) {
+        var fm = {}
+        bankObj.words.forEach(function (w) { if (w.frq) fm[w.id] = w.frq })
+        this._frqMap = fm
+        // ★ 直接修改词对象的 frq 字段（不依赖 _frqMap 间接读取）
+        this._allWords.forEach(function (w) { if (!w.frq && fm[w.id]) w.frq = fm[w.id] })
+        console.log('[wordlist] frq 补充完成:', Object.keys(fm).length, '个词有 frq')
       } else {
-        console.log('[wordlist] qb_bank_ 缓存为空，等待异步下载')
+        console.log('[wordlist] qb_bank_ 缓存为空或损坏，等待异步下载')
       }
     } catch (e) {
       console.warn('[wordlist] frq 同步读取异常:', e.message)

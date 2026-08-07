@@ -390,7 +390,7 @@ onExportBank() {
   },
 
   _getAllBankWords(bankId) {
-    try { var bank = wx.getStorageSync('qb_bank_' + bankId); if (bank && bank.words) return bank.words } catch (e) {}
+    try { var bank = require('../../utils/bankStorage').readBank(bankId); if (bank && bank.words) return bank.words } catch (e) {}
     return null
   },
 

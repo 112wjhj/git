@@ -7,7 +7,7 @@
   ★ wx:if="{{visible}}" 确保仅在 tabBar 页面渲染，
     复习页等非 tabBar 页面不会出现，避免遮挡业务按钮。
 -->
-<view class="tab-bar {{isTablet ? 'tab-bar--tablet' : ''}}" wx:if="{{visible}}">
+<view class="tab-bar {{themeClass}} {{isTablet ? 'tab-bar--tablet' : ''}}" wx:if="{{visible}}">
   <block wx:for="{{list}}" wx:key="index">
     <view
       class="tab-bar-item {{selected === index ? 'tab-bar-item--active' : ''}}"

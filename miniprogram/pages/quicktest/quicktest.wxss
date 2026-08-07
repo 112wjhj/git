@@ -4,7 +4,7 @@
 
 .page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  background: var(--color-bg);
   display: flex;
   flex-direction: column;
 }
@@ -165,22 +165,22 @@
 
 /* 选对 */
 .quiz-option.correct {
-  border-color: #10B981;
-  background: #ECFDF5;
+  border-color: var(--color-success);
+  background: var(--color-success-light);
   box-shadow: 0 0 0 2rpx rgba(16, 185, 129, 0.2);
 }
 
 /* 选错 */
 .quiz-option.wrong {
-  border-color: #EF4444;
-  background: #FEF2F2;
+  border-color: var(--color-danger);
+  background: var(--color-danger-light);
   box-shadow: 0 0 0 2rpx rgba(239, 68, 68, 0.2);
 }
 
 /* 正确答案揭示（用户选错时，正确的选项亮起） */
 .quiz-option.reveal-correct {
-  border-color: #10B981;
-  background: #ECFDF5;
+  border-color: var(--color-success);
+  background: var(--color-success-light);
 }
 
 .opt-letter {
@@ -198,17 +198,17 @@
 }
 
 .quiz-option.correct .opt-letter {
-  background: #10B981;
+  background: var(--color-success);
   color: #fff;
 }
 
 .quiz-option.wrong .opt-letter {
-  background: #EF4444;
+  background: var(--color-danger);
   color: #fff;
 }
 
 .quiz-option.reveal-correct .opt-letter {
-  background: #10B981;
+  background: var(--color-success);
   color: #fff;
 }
 
@@ -241,15 +241,15 @@
 }
 
 .quiz-option.correct .opt-mark {
-  color: #10B981;
+  color: var(--color-success);
 }
 
 .quiz-option.wrong .opt-mark {
-  color: #EF4444;
+  color: var(--color-danger);
 }
 
 .quiz-option.reveal-correct .opt-mark.reveal {
-  color: #10B981;
+  color: var(--color-success);
 }
 
 /* 底部提示 */
@@ -278,13 +278,13 @@
 }
 
 .quiz-hint.feedback.right {
-  color: #10B981;
-  background: #ECFDF5;
+  color: var(--color-success);
+  background: var(--color-success-light);
 }
 
 .quiz-hint.feedback.wrong {
-  color: #EF4444;
-  background: #FEF2F2;
+  color: var(--color-danger);
+  background: var(--color-danger-light);
 }
 
 /* ============================================
@@ -332,7 +332,7 @@
 }
 
 .result-icon-bg.rating-up {
-  background: linear-gradient(135deg, #10B981, #34D399);
+  background: linear-gradient(135deg, var(--color-success), #34D399);
 }
 
 .result-icon {
@@ -456,3 +456,11 @@
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.08); }
 }
+
+
+/* ★ 夜间模式：页面浅色渐变背景 → 深色渐变 */
+.theme-dark.page { background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-warm) 100%); }
+/* ===== 夜间模式覆盖（日间视觉不变，暗色适配） ===== */
+.theme-dark .quiz-progress-fill { background: linear-gradient(90deg, var(--color-warning), #F97316); }
+.theme-dark .opt-en { color: var(--color-text-hint); }
+.theme-dark .quiz-skip-hint { color: var(--color-text-hint); }

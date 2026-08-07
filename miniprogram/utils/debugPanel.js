@@ -9,11 +9,9 @@ function _pickRandomWords(count) {
   try {
     const dataManager = require('../services/dataManager')
     const bankId = dataManager.getCurrentBankId()
-    // 从缓存词库读取
-    const cacheKey = 'qb_bank_' + bankId
-    const raw = wx.getStorageSync(cacheKey)
-    if (raw) {
-      const bank = JSON.parse(raw)
+    // 从缓存词库读取（★ 大词库分块存储，走 bankStorage）
+    const bank = require('./bankStorage').readBank(bankId)
+    if (bank) {
       if (bank && bank.words) {
         const pool = bank.words.slice()
         // Fisher-Yates 洗牌

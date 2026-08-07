@@ -1,4 +1,4 @@
-<view class="page" style="padding-bottom: {{tabBarPad}}px;">
+<view class="page {{themeClass}}" style="padding-bottom: {{tabBarPad}}px;">
 
   <!-- 顶部总览栏 -->
   <view class="overview-bar" wx:if="{{!isEmpty}}">

@@ -1,5 +1,5 @@
 <!-- 会员服务协议页 -->
-<view class="agreement-page">
+<view class="agreement-page {{themeClass}}">
 
   <!-- 标题 -->
   <view class="agreement-title">{{docTitle}}</view>

@@ -1,44 +1,48 @@
 /* ===== 选词页面 · 三级筛选重构 ===== */
-.page { display: flex; flex-direction: column; height: 100vh; background: #F9FAFB; }
+.page { display: flex; flex-direction: column; height: 100vh; background: var(--color-bg-warm); }
 
 /* 搜索框 */
-.search-bar { padding: 16rpx 24rpx; background: #fff; border-bottom: 1rpx solid #F1F5F9; }
-.search-input-wrap { display: flex; align-items: center; background: #F3F4F6; border-radius: 32rpx; padding: 12rpx 24rpx; }
+.search-bar { padding: 16rpx 24rpx; background: var(--color-card); border-bottom: 1rpx solid var(--color-divider); }
+.search-input-wrap { display: flex; align-items: center; background: var(--color-fill); border-radius: 32rpx; padding: 12rpx 24rpx; }
 .search-icon { font-size: 28rpx; margin-right: 12rpx; opacity: 0.5; }
 .search-input { flex: 1; font-size: 28rpx; color: #1F2937; }
 .search-clear { font-size: 28rpx; color: #9CA3AF; padding: 4rpx 8rpx; }
 
 /* ===== 一级菜单 ===== */
-.tab-bar { white-space: nowrap; background: #fff; padding: 12rpx 24rpx; border-bottom: 1rpx solid #F1F5F9; }
-.tab-item { display: inline-flex; align-items: center; gap: 8rpx; padding: 12rpx 28rpx; margin-right: 16rpx; border-radius: 24rpx; background: #F3F4F6; transition: all 0.15s; }
-.tab-item.active { background: #6366F1; }
+.tab-bar { white-space: nowrap; background: var(--color-card); padding: 12rpx 24rpx; border-bottom: 1rpx solid var(--color-divider); }
+.tab-item { display: inline-flex; align-items: center; gap: 8rpx; padding: 12rpx 28rpx; margin-right: 16rpx; border-radius: 24rpx; background: var(--color-fill); transition: all 0.15s; }
+.tab-item.active { background: var(--color-primary); }
 .tab-label { font-size: 26rpx; color: #6B7280; }
 .tab-item.active .tab-label { color: #fff; font-weight: 600; }
-.tab-count { font-size: 22rpx; color: #9CA3AF; background: #E5E7EB; border-radius: 16rpx; padding: 2rpx 12rpx; }
+.tab-count { font-size: 22rpx; color: #9CA3AF; background: var(--color-border); border-radius: 16rpx; padding: 2rpx 12rpx; }
 .tab-item.active .tab-count { background: rgba(255,255,255,0.25); color: #fff; }
 
 /* ===== 二级份数标签 ===== */
-.part-bar { white-space: nowrap; background: #fff; padding: 10rpx 24rpx; border-bottom: 1rpx solid #F1F5F9; }
-.part-item { display: inline-block; padding: 8rpx 24rpx; margin-right: 12rpx; border-radius: 20rpx; font-size: 24rpx; color: #6B7280; background: #F9FAFB; border: 1rpx solid #E5E7EB; transition: all 0.15s; }
-.part-item.active { background: #EEF2FF; color: #6366F1; font-weight: 600; border-color: #6366F1; }
+.part-bar { white-space: nowrap; background: var(--color-card); padding: 10rpx 24rpx; border-bottom: 1rpx solid var(--color-divider); }
+.part-item { display: inline-block; padding: 8rpx 24rpx; margin-right: 12rpx; border-radius: 20rpx; font-size: 24rpx; color: #6B7280; background: var(--color-bg-warm); border: 1rpx solid #E5E7EB; transition: all 0.15s; }
+.part-item.active { background: var(--color-primary-light); color: var(--color-primary); font-weight: 600; border-color: var(--color-primary); }
 
 /* ===== 三级筛选按钮 ===== */
-.sub-filter { display: flex; background: #fff; padding: 8rpx 24rpx; gap: 16rpx; border-bottom: 1rpx solid #F1F5F9; }
-.sub-btn { padding: 8rpx 32rpx; border-radius: 20rpx; font-size: 24rpx; color: #6B7280; background: #F3F4F6; transition: all 0.15s; }
-.sub-btn.active { background: #6366F1; color: #fff; font-weight: 600; }
+.sub-filter { display: flex; background: var(--color-card); padding: 8rpx 24rpx; gap: 16rpx; border-bottom: 1rpx solid var(--color-divider); }
+.sub-btn { padding: 8rpx 32rpx; border-radius: 20rpx; font-size: 24rpx; color: #6B7280; background: var(--color-fill); transition: all 0.15s; }
+.sub-btn.active { background: var(--color-primary); color: #fff; font-weight: 600; }
 
 /* ===== 批量操作 ===== */
-.batch-actions { display: flex; align-items: center; padding: 10rpx 24rpx; background: #fff; border-bottom: 1rpx solid #F1F5F9; }
-.batch-btn { font-size: 26rpx; color: #6366F1; font-weight: 600; padding: 4rpx 8rpx; }
+.batch-actions { display: flex; align-items: center; padding: 10rpx 24rpx; background: var(--color-card); border-bottom: 1rpx solid var(--color-divider); }
+.batch-btn { font-size: 26rpx; color: var(--color-primary); font-weight: 600; padding: 4rpx 8rpx; }
 .batch-btn:active { opacity: 0.6; }
 .batch-divider { color: #E5E7EB; margin: 0 12rpx; font-size: 24rpx; }
 
 /* ===== 单词列表 ===== */
-.word-list { flex: 1; overflow-y: auto; }
-.word-item { display: flex; align-items: center; padding: 24rpx; background: #fff; border-bottom: 1rpx solid #F8FAFC; }
-.word-item:active { background: #F9FAFB; }
-.word-item-hover { background: #F3F4F6 !important; }
-.word-item.selected { background: #EEF2FF; }
+.word-list { flex: 1; overflow-y: auto; position: relative; }
+/* ====== 虚拟列表：padding 撑高（顶部/底部 padding 代替超大 spacer + transform）====== */
+.vl-list { width: 100%; box-sizing: border-box; }
+/* 每行固定高度，保证虚拟列表位置计算精确（释义强制单行省略号）*/
+.word-item { height: 120rpx; box-sizing: border-box; }
+.word-item { display: flex; align-items: center; padding: 24rpx; background: var(--color-card); border-bottom: 1rpx solid #F8FAFC; }
+.word-item:active { background: var(--color-bg-warm); }
+.word-item-hover { background: var(--color-fill) !important; }
+.word-item.selected { background: var(--color-primary-light); }
 .word-info { flex: 1; min-width: 0; }
 .word-top { display: flex; align-items: center; gap: 8rpx; }
 .word-text { font-size: 30rpx; font-weight: 600; color: #1F2937; }
@@ -46,7 +50,7 @@
 .word-phonetic { font-size: 22rpx; color: #9CA3AF; margin-left: 8rpx; }
 .word-meaning { font-size: 24rpx; color: #9CA3AF; margin-top: 4rpx; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .word-checkbox { width: 40rpx; height: 40rpx; border-radius: 8rpx; border: 3rpx solid #D1D5DB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.word-checkbox.checked { background: #6366F1; border-color: #6366F1; }
+.word-checkbox.checked { background: var(--color-primary); border-color: var(--color-primary); }
 .check-mark { color: #fff; font-size: 24rpx; font-weight: 700; }
 
 /* 空状态 */
@@ -58,9 +62,9 @@
 .load-more { padding: 24rpx; text-align: center; font-size: 22rpx; color: #D1D5DB; }
 
 /* ===== 底部固定栏 ===== */
-.bottom-bar { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 32rpx; background: #fff; border-top: 1rpx solid #F1F5F9; box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.04); }
+.bottom-bar { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 32rpx; background: var(--color-card); border-top: 1rpx solid var(--color-divider); box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.04); }
 .bottom-count { font-size: 28rpx; color: #6B7280; font-weight: 500; }
-.bottom-confirm { padding: 16rpx 56rpx; background: linear-gradient(135deg, #6366F1, #4F46E5); color: #fff; border-radius: 32rpx; font-size: 30rpx; font-weight: 600; box-shadow: 0 4rpx 12rpx rgba(99,102,241,0.3); }
+.bottom-confirm { padding: 16rpx 56rpx; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); color: #fff; border-radius: 32rpx; font-size: 30rpx; font-weight: 600; box-shadow: 0 4rpx 12rpx rgba(99,102,241,0.3); }
 .bottom-confirm:active { transform: scale(0.96); }
 
 /* ===== 平板适配 ===== */
@@ -82,3 +86,24 @@
   .batch-btn { font-size: 14px; }
   .search-input { font-size: 15px; }
 }
+
+/* ===== 夜间模式覆盖 ===== */
+.theme-dark .search-input,
+.theme-dark .word-text,
+.theme-dark .tab-label,
+.theme-dark .part-item,
+.theme-dark .sub-btn,
+.theme-dark .bottom-count { color: var(--color-text); }
+.theme-dark .tab-item.active .tab-label,
+.theme-dark .sub-btn.active { color: #fff; }
+.theme-dark .word-phonetic,
+.theme-dark .word-meaning,
+.theme-dark .empty-text,
+.theme-dark .load-more,
+.theme-dark .tab-count,
+.theme-dark .search-clear { color: var(--color-text-hint); }
+.theme-dark .batch-divider { color: var(--color-border); }
+.theme-dark .word-item { border-bottom-color: var(--color-divider); }
+.theme-dark .word-checkbox { border-color: var(--color-border); }
+.theme-dark .part-item { border-color: var(--color-border); }
+.theme-dark .part-item.active { border-color: var(--color-primary); }

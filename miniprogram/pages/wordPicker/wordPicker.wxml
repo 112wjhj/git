@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page {{themeClass}}">
   <!-- 搜索框 -->
   <view class="search-bar">
     <view class="search-input-wrap">
@@ -30,29 +30,31 @@
   </view>
 
   <!-- 批量操作 -->
-  <view class="batch-actions" wx:if="{{displayList.length > 0}}">
+  <view class="batch-actions" wx:if="{{total > 0}}">
     <text class="batch-btn" bindtap="onSelectAll">全选</text>
     <text class="batch-divider">|</text>
     <text class="batch-btn" bindtap="onClearAll">清空</text>
   </view>
 
   <!-- 单词列表 -->
-  <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}" bindscrolltolower="onLoadMore">
-    <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{displayList}}" wx:key="word" bindtap="onToggleWord" data-idx="{{index}}" hover-class="word-item-hover">
-      <view class="word-info">
-        <text class="word-text">{{item.word}}{{item.marked ? ' 📌' : ''}}</text>
-        <text class="word-meaning">{{item.meaning}}</text>
-      </view>
-      <view class="word-checkbox {{item.selected ? 'checked' : ''}}">
-        <text class="check-mark" wx:if="{{item.selected}}">✓</text>
-      </view>
-    </view>
-    <view class="empty-state" wx:if="{{displayList.length === 0}}">
-      <text class="empty-icon">📭</text>
+    <!-- 单词列表（虚拟列表：只渲染可见窗口，杜绝上千 DOM 导致的滚动/点击卡顿）-->
+  <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}" bindscroll="onListScroll" scroll-top="{{scrollTop}}">
+    <!-- 空态（只在无数据时显示）-->
+    <view class="empty-state" wx:if="{{total === 0}}">
+      <text class="empty-icon">📦</text>
       <text class="empty-text">{{emptyHint}}</text>
     </view>
-    <view class="load-more" wx:if="{{hasMore}}">
-      <text>上滑加载更多</text>
+    <!-- 虚拟列表：padding 撑高代替超大 spacer（杜绝巨型合成层导致的 setData 卡顿）-->
+    <view class="vl-list" style="padding-top: {{padTop}}px; padding-bottom: {{padBottom}}px;">
+      <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{visibleList}}" wx:key="vIndex" bindtap="onToggleWord" data-vidx="{{item.vIndex}}" hover-class="word-item-hover">
+        <view class="word-info">
+          <text class="word-text">{{item.word}}{{item.marked ? ' 🔖' : ''}}</text>
+          <text class="word-meaning">{{item.meaning}}</text>
+        </view>
+        <view class="word-checkbox {{item.selected ? 'checked' : ''}}">
+          <text class="check-mark" wx:if="{{item.selected}}">✓</text>
+        </view>
+      </view>
     </view>
   </scroll-view>
 

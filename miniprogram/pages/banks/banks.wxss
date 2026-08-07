@@ -1,6 +1,6 @@
 .page {
   min-height: 100vh;
-  background: #F5F5F7;
+  background: var(--color-bg);
 }
 
 /* ★ 版本标签 */
@@ -15,8 +15,8 @@
   font-weight: 600;
   padding: 2rpx 10rpx;
   border-radius: 6rpx;
-  background: #FEF3C7;
-  color: #92400E;
+  background: var(--color-warning-light);
+  color: var(--color-warning-dark);
   white-space: nowrap;
 }
 
@@ -41,13 +41,13 @@
 }
 .refresh-btn {
   font-size: 24rpx;
-  color: #6366F1;
+  color: var(--color-primary);
   padding: 6rpx 20rpx;
-  background: #EEF2FF;
+  background: var(--color-primary-light);
   border-radius: 20rpx;
   border: 1rpx solid #C7D2FE;
 }
-.refresh-btn:active { background: #E0E7FF; }
+.refresh-btn:active { background: var(--color-primary-lighter); }
 
 /* ===== 词库网格 ===== */
 .bank-grid {
@@ -62,12 +62,12 @@
   align-items: center;
   justify-content: space-between;
   padding: 28rpx 28rpx;
-  background: #FFF;
+  background: var(--color-card);
   border-radius: 20rpx;
   box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
 }
 .bank-card:active {
-  background: #F9FAFB;
+  background: var(--color-bg-warm);
 }
 .bank-card .bc-top {
   display: flex;
@@ -114,7 +114,7 @@
 .bank-card-studying {
   padding: 24rpx 28rpx;
   border-radius: 20rpx;
-  border: 2rpx solid #E5E7EB;
+  border: 2rpx solid var(--color-fill-hover);
 }
 .bank-card-studying .bc-top {
   display: flex;
@@ -149,7 +149,7 @@
 .bc-progress-bar {
   flex: 1;
   height: 10rpx;
-  background: #E5E7EB;
+  background: var(--color-border);
   border-radius: 5rpx;
   overflow: hidden;
 }
@@ -203,12 +203,12 @@
   flex-direction: column;
   align-items: center;
   padding: 24rpx;
-  background: #F9FAFB;
+  background: var(--color-bg-warm);
   border-radius: 16rpx;
-  border: 1rpx solid #E5E7EB;
+  border: 1rpx solid var(--color-fill-hover);
 }
 .data-btn:active {
-  background: #F3F4F6;
+  background: var(--color-fill);
 }
 .data-btn-icon {
   font-size: 40rpx;
@@ -231,7 +231,7 @@
   justify-content: center;
 }
 .modal-card {
-  background: #FFF;
+  background: var(--color-card);
   border-radius: 24rpx;
   padding: 40rpx;
   margin: 0 40rpx;
@@ -262,12 +262,12 @@
   flex-direction: column;
   align-items: center;
   padding: 24rpx;
-  background: #F9FAFB;
+  background: var(--color-bg-warm);
   border-radius: 16rpx;
-  border: 1rpx solid #E5E7EB;
+  border: 1rpx solid var(--color-fill-hover);
 }
 .modal-btn:active {
-  background: #F3F4F6;
+  background: var(--color-fill);
 }
 .modal-btn-icon {
   font-size: 48rpx;
@@ -289,10 +289,10 @@
   color: #9CA3AF;
   padding: 20rpx 0 0;
   margin-top: 16rpx;
-  border-top: 1rpx solid #F3F4F6;
+  border-top: 1rpx solid var(--color-fill);
 }
 /* 语境练习入口 */
-.bc-practice{margin-top:12rpx;padding:12rpx 20rpx;background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border-radius:12rpx;text-align:center;font-size:24rpx;color:#4F46E5;font-weight:600;border:1rpx solid #C7D2FE;}
+.bc-practice{margin-top:12rpx;padding:12rpx 20rpx;background: var(--color-primary-light);border-radius:12rpx;text-align:center;font-size:24rpx;color:var(--color-primary-dark);font-weight:600;border:1rpx solid #C7D2FE;}
 .bc-practice:active{transform:scale(0.97);}
 
 /* ===== 平板适配 ===== */
@@ -301,3 +301,10 @@
   .bank-card, .bank-card-studying { max-width: none; margin: 0; }
   .section { padding: 0 16px; }
 }
+
+/* ===== 夜间模式覆盖 ===== */
+.theme-dark .section-title, .theme-dark .bank-card .bc-name, .theme-dark .bank-card-studying .bc-name, .theme-dark .modal-title, .theme-dark .data-btn-label, .theme-dark .modal-btn-text { color: var(--color-text); }
+.theme-dark .section-count, .theme-dark .bank-card .bc-desc, .theme-dark .bank-card-studying .bc-desc, .theme-dark .bc-meta-item, .theme-dark .empty-text, .theme-dark .modal-desc, .theme-dark .modal-btn-sub, .theme-dark .modal-cancel { color: var(--color-text-hint); }
+.theme-dark .bank-card .bc-count, .theme-dark .bc-progress-text { color: var(--color-text-secondary); }
+.theme-dark .refresh-btn { border-color: var(--color-primary-lighter); }
+.theme-dark .bc-practice { border-color: var(--color-primary-lighter); }

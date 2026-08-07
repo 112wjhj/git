@@ -120,6 +120,53 @@ Component({
       }
     },
 
+    /** 读取当前主题模式（与 utils/theme.js 的存储 key 一致） */
+    _isDarkTheme() {
+      try {
+        return wx.getStorageSync('themeMode') === 'dark'
+      } catch (e) {
+        return false
+      }
+    },
+
+    /** 按主题返回画布配色（折线/坐标轴/文字/网格线） */
+    _getPalette() {
+      if (this._isDarkTheme()) {
+        return {
+          grid: '#2C2A42',                    // 网格线（--color-divider 暗色值）
+          axisText: '#757389',                // 坐标轴文字（--color-text-hint 暗色值）
+          line: '#FF8C42',                    // 折线（火焰色，深底上更醒目）
+          fillTop: 'rgba(255, 140, 66, 0.35)',
+          fillBottom: 'rgba(255, 140, 66, 0)',
+          dotFill: '#FF8C42',                 // 有数据实心点
+          dotStroke: '#FFE3CC',               // 数据点描边（暗色下用暖白，替代纯白）
+          zeroFill: '#272540',                // 0 值空心点底色（--color-card 暗色值）
+          zeroStroke: '#757389',              // 0 值空心点描边
+          today: '#FF8C42',                   // 今日标记/今日标签（提亮）
+          label: '#757389',                   // 普通日期标签
+          touchDash: 'rgba(255, 140, 66, 0.5)',
+          highlightFill: '#272540',           // 触摸高亮点底色
+          highlightStroke: '#FF8C42'
+        }
+      }
+      return {
+        grid: '#F0F0F2',
+        axisText: '#9CA3AF',
+        line: '#FF8C42',
+        fillTop: 'rgba(255, 140, 66, 0.3)',
+        fillBottom: 'rgba(255, 140, 66, 0)',
+        dotFill: '#FF8C42',
+        dotStroke: '#FFFFFF',
+        zeroFill: '#FFFFFF',
+        zeroStroke: '#D1D5DB',
+        today: '#FF6B35',
+        label: '#9CA3AF',
+        touchDash: 'rgba(255, 107, 53, 0.4)',
+        highlightFill: '#FFFFFF',
+        highlightStroke: '#FF6B35'
+      }
+    },
+
     /** 绘制折线填充图 */
     drawChart() {
       const ctx = this._ctx
@@ -128,6 +175,7 @@ Component({
       const h = this._cssHeight
       const data = this._chartData || []
       const range = this.data.range
+      const pal = this._getPalette()
 
       ctx.clearRect(0, 0, w, h)
 
@@ -147,9 +195,9 @@ Component({
       if (scaleMax <= 0) scaleMax = 5
 
       // Y 轴刻度（3 段横线）
-      ctx.strokeStyle = '#F0F0F2'
+      ctx.strokeStyle = pal.grid
       ctx.lineWidth = 1
-      ctx.fillStyle = '#9CA3AF'
+      ctx.fillStyle = pal.axisText
       ctx.font = '10px sans-serif'
       ctx.textAlign = 'right'
       ctx.textBaseline = 'middle'
@@ -191,8 +239,8 @@ Component({
 
         // 1. 半透明渐变填充
         const fillGradient = ctx.createLinearGradient(0, padTop, 0, baselineY)
-        fillGradient.addColorStop(0, 'rgba(255, 140, 66, 0.3)')
-        fillGradient.addColorStop(1, 'rgba(255, 140, 66, 0)')
+        fillGradient.addColorStop(0, pal.fillTop)
+        fillGradient.addColorStop(1, pal.fillBottom)
         ctx.fillStyle = fillGradient
 
         ctx.beginPath()
@@ -206,7 +254,7 @@ Component({
         ctx.fill()
 
         // 2. 折线（暖橙色直线连接，转折处尖角）
-        ctx.strokeStyle = '#FF8C42'
+        ctx.strokeStyle = pal.line
         ctx.lineWidth = 2
         ctx.lineCap = 'butt'
         ctx.lineJoin = 'miter'
@@ -230,18 +278,18 @@ Component({
 
           ctx.globalAlpha = dotOpacity
           if (p.data.count > 0) {
-            // 实心橙色圆点 + 白边
-            ctx.fillStyle = '#FF8C42'
+            // 实心橙色圆点 + 描边
+            ctx.fillStyle = pal.dotFill
             ctx.beginPath()
             ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2)
             ctx.fill()
-            ctx.strokeStyle = '#FFFFFF'
+            ctx.strokeStyle = pal.dotStroke
             ctx.lineWidth = 1.5
             ctx.stroke()
           } else {
             // 空心灰色圆点（0值）
-            ctx.fillStyle = '#FFFFFF'
-            ctx.strokeStyle = '#D1D5DB'
+            ctx.fillStyle = pal.zeroFill
+            ctx.strokeStyle = pal.zeroStroke
             ctx.lineWidth = 1.5
             ctx.beginPath()
             ctx.arc(p.x, p.y, 3, 0, Math.PI * 2)
@@ -256,7 +304,7 @@ Component({
       const isTodayIdx = points.length - 1
       if (animProgress > 0.92 && points.length > 0) {
         const today = points[isTodayIdx]
-        ctx.fillStyle = '#FF6B35'
+        ctx.fillStyle = pal.today
         ctx.beginPath()
         const tx = today.x
         const ty = baselineY + 2
@@ -273,7 +321,7 @@ Component({
         const showLabel = range === 7 ? true : (i % 5 === 0 || isToday)
         if (showLabel) {
           const dateLabel = this._formatDateLabel(p.data.dateStr)
-          ctx.fillStyle = isToday ? '#FF6B35' : '#9CA3AF'
+          ctx.fillStyle = isToday ? pal.today : pal.label
           ctx.font = isToday ? 'bold 9px sans-serif' : '9px sans-serif'
           ctx.textAlign = 'center'
           ctx.textBaseline = 'top'
@@ -287,7 +335,7 @@ Component({
       if (this._touchMode === 'drag' && this._touchPoint) {
         const tp = this._touchPoint
         // 竖直虚线指示线（主题色半透明）
-        ctx.strokeStyle = 'rgba(255, 107, 53, 0.4)'
+        ctx.strokeStyle = pal.touchDash
         ctx.lineWidth = 1
         ctx.setLineDash([3, 3])
         ctx.beginPath()
@@ -297,8 +345,8 @@ Component({
         ctx.setLineDash([])
 
         // 高亮数据点（更大圆圈 + 暖橙描边）
-        ctx.fillStyle = '#FFFFFF'
-        ctx.strokeStyle = '#FF6B35'
+        ctx.fillStyle = pal.highlightFill
+        ctx.strokeStyle = pal.highlightStroke
         ctx.lineWidth = 2
         ctx.beginPath()
         ctx.arc(tp.x, tp.y, 6, 0, Math.PI * 2)

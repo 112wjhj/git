@@ -73,6 +73,7 @@ Component({
     selectedId: 'monthly',
     paying: false,
     tapCount: 0,
+    themeClass: '',
     benefits: [
       'AI 单词详解：联想记忆 + 联动例句',
       '语境练习场：5 步学习流全模式',
@@ -84,6 +85,7 @@ Component({
   lifetimes: {
     attached() {
       this._refresh()
+      this._syncTheme()
     }
   },
 
@@ -93,10 +95,19 @@ Component({
         this._refresh(feature, bankId)
         this.setData({ tapCount: 0 })
       }
+      this._syncTheme()
     }
   },
 
   methods: {
+    /** 同步主题类（夜间模式） */
+    _syncTheme() {
+      try {
+        const dark = wx.getStorageSync('themeMode') === 'dark'
+        const tc = dark ? 'theme-dark' : ''
+        if (this.data.themeClass !== tc) this.setData({ themeClass: tc })
+      } catch (e) {}
+    },
     /** 刷新价格 + 场景文案 */
     _refresh(feature, bankId) {
       var f = feature || this.data.feature || 'default'

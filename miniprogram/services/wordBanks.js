@@ -188,7 +188,8 @@ async function downloadCommonExamples() {
   const cacheKey = 'qb_common_examples'
 
   try {
-    const cached = wx.getStorageSync(cacheKey)
+    // ★ 走 bankStorage 分块读（例句库 2.3MB 超单 key 1MB 上限，裸写必失败 → 之前缓存从未生效）
+    const cached = require('../utils/bankStorage').readChunked(cacheKey)
     if (cached && typeof cached === 'object' && Object.keys(cached).length > 0) {
       console.log('[common-examples] 缓存命中:', Object.keys(cached).length, '条')
       return cached
@@ -207,7 +208,7 @@ async function downloadCommonExamples() {
         const content = fs.readFileSync(res.tempFilePath, 'utf8')
         const data = JSON.parse(content)
         console.log('[common-examples] ✅ 云存储下载:', Object.keys(data).length, '条')
-        try { wx.setStorageSync(cacheKey, data) } catch (e) {}
+        try { require('../utils/bankStorage').writeChunked(cacheKey, data) } catch (e) { console.warn('[common-examples] 缓存写入失败:', e.message) }
         return data
       }
     }
@@ -234,7 +235,7 @@ async function downloadCommonExamples() {
     }
     console.log('[common-examples] ✅ 云函数合并完成:', total, '条')
     if (total > 0) {
-      try { wx.setStorageSync(cacheKey, data) } catch (e) {}
+      try { require('../utils/bankStorage').writeChunked(cacheKey, data) } catch (e) { console.warn('[common-examples] 缓存写入失败:', e.message) }
       return data
     }
   } catch (e) {
@@ -350,7 +351,7 @@ function _invalidateCacheIfNeeded() {
   if (cachedVer >= BANK_DATA_VERSION) return
   console.log(`[wordBanks] 词库版本升级 ${cachedVer} → ${BANK_DATA_VERSION}，清除旧缓存...`)
   for (const b of BANK_META) {
-    try { wx.removeStorageSync('qb_bank_' + b.id) } catch (e) {}
+    try { require('../utils/bankStorage').removeBank(b.id) } catch (e) {}
     // ★ 同步清除例句缓存（v18 修复 GBK 乱码）
     try { wx.removeStorageSync('qb_examples_' + b.id) } catch (e) {}
   }
@@ -360,13 +361,13 @@ function _invalidateCacheIfNeeded() {
     const customBanks = wx.getStorageSync('qb_custom_banks') || []
     for (const cb of customBanks) {
       if (cb && cb.id) {
-        try { wx.removeStorageSync('qb_bank_' + cb.id) } catch (e) {}
+        try { require('../utils/bankStorage').removeBank(cb.id) } catch (e) {}
         try { wx.removeStorageSync('qb_examples_' + cb.id) } catch (e) {}
       }
     }
   } catch (e) {}
-  // ★ 清除公共例句库缓存（v18 重点修复）
-  try { wx.removeStorageSync('qb_common_examples') } catch (e) {}
+  // ★ 清除公共例句库缓存（v18 重点修复；含分块）
+  try { require('../utils/bankStorage').removeChunked('qb_common_examples') } catch (e) {}
   _setCachedVersion(BANK_DATA_VERSION)
 }
 
@@ -410,8 +411,8 @@ async function getBank(id) {
 /** ★ 手动强制刷新词库（用户在词库广场点"刷新"时调用） */
 async function forceRefreshBank(id) {
   console.log('[wordBanks] 强制刷新:', id)
-  // 先删除本地缓存
-  try { wx.removeStorageSync('qb_bank_' + id) } catch (e) {}
+  // 先删除本地缓存（含分块）
+  try { require('../utils/bankStorage').removeBank(id) } catch (e) {}
   try { wx.removeStorageSync('qb_bank_check_' + id) } catch (e) {}
   // 重新下载
   const data = await downloadBank(id)

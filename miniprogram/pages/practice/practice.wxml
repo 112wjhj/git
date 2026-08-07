@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page {{themeClass}}">
   <!-- 标题 + 轮换进度 -->
   <view class="practice-header">
     <text class="practice-title">{{bankName}} · 语境练习场</text>

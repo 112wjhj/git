@@ -20,7 +20,7 @@
 
 .paywall-card {
   position: relative;
-  background: #FFFFFF;
+  background: var(--color-card);
   border-radius: 32rpx 32rpx 0 0;
   /* ★ 底部预留 tabBar 高度（手机100rpx/平板120rpx）+ 安全区，确保"立即开通"按钮不被 TabBar 遮挡 */
   padding: 48rpx 40rpx calc(40rpx + env(safe-area-inset-bottom) + 120rpx);
@@ -72,7 +72,7 @@
   align-items: center;
   justify-content: center;
   gap: 8rpx;
-  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  background: linear-gradient(135deg, var(--color-warning-light) 0%, #FDE68A 100%);
   border-radius: 16rpx;
   padding: 16rpx 24rpx;
   margin-bottom: 24rpx;
@@ -82,7 +82,7 @@
 .coupon-text {
   font-size: 26rpx;
   font-weight: 600;
-  color: #92400E;
+  color: var(--color-warning-dark);
 }
 
 /* ===== 价格列表 ===== */
@@ -100,39 +100,39 @@
   justify-content: space-between;
   padding: 28rpx 32rpx;
   border-radius: 20rpx;
-  border: 2rpx solid #E5E7EB;
-  background: #FFFFFF;
+  border: 2rpx solid var(--color-fill-hover);
+  background: var(--color-card);
   transition: all 0.25s;
 }
 
 .price-card.selected {
-  border-color: #6366F1;
+  border-color: var(--color-primary);
   background: #EEF2FF;
 }
 
 /* ★ 永久卡（锚定 · 淡化）*/
 .price-card.anchor {
   background: #F9FAFB;
-  border: 2rpx solid #E5E7EB;
+  border: 2rpx solid var(--color-fill-hover);
   opacity: 0.6;
 }
 
 .price-card.anchor.selected {
   opacity: 1;
-  border-color: #6366F1;
+  border-color: var(--color-primary);
   background: #EEF2FF;
 }
 
 /* ★ 月卡（推荐）：未选中普通态，选中才渐变高亮 */
 .price-card.recommend {
   position: relative;
-  background: #FFFFFF;
-  border: 2rpx solid #E5E7EB;
+  background: var(--color-card);
+  border: 2rpx solid var(--color-fill-hover);
 }
 
 .price-card.recommend.selected {
   background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
-  border: 3rpx solid #6366F1;
+  border: 3rpx solid var(--color-primary);
   box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.15);
 }
 
@@ -140,8 +140,8 @@
   position: absolute;
   top: -16rpx;
   right: 24rpx;
-  background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #F59E0B 0%, var(--color-danger) 100%);
+  color: var(--color-card);
   font-size: 20rpx;
   font-weight: 700;
   padding: 4rpx 16rpx;
@@ -175,11 +175,11 @@
 .price-fee {
   font-size: 40rpx;
   font-weight: 800;
-  color: #6366F1;
+  color: var(--color-primary);
 }
 
 .price-fee.fee-discount {
-  color: #EF4444;
+  color: var(--color-danger);
 }
 
 .price-original {
@@ -211,7 +211,7 @@
 .price-fee-sm {
   font-size: 36rpx;
   font-weight: 800;
-  color: #6366F1;
+  color: var(--color-primary);
 }
 
 .price-desc-sm {
@@ -224,7 +224,7 @@
   width: 100% !important;
   height: 80rpx;
   line-height: 80rpx;
-  background: #F3F4F6 !important;
+  background: var(--color-fill) !important;
   color: #4B5563 !important;
   font-size: 28rpx;
   font-weight: 600;
@@ -245,8 +245,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-card);
   font-size: 32rpx;
   font-weight: 700;
   border-radius: 100rpx;
@@ -283,7 +283,7 @@
 }
 
 .pa-link:active {
-  color: #6366F1;
+  color: var(--color-primary);
 }
 
 /* ===== 免费/付费对比 ===== */
@@ -303,7 +303,7 @@
 }
 
 .compare-row.free {
-  background: #F3F4F6;
+  background: var(--color-fill);
 }
 
 .compare-row.paid {
@@ -320,13 +320,13 @@
 }
 
 .free-tag {
-  background: #E5E7EB;
+  background: var(--color-fill-hover);
   color: #6B7280;
 }
 
 .paid-tag {
-  background: #6366F1;
-  color: #FFFFFF;
+  background: var(--color-primary);
+  color: var(--color-card);
 }
 
 .compare-text {
@@ -352,7 +352,7 @@
 }
 
 .benefit-check {
-  color: #10B981;
+  color: var(--color-success);
   font-size: 28rpx;
   font-weight: 700;
 }
@@ -378,3 +378,23 @@
     to { transform: translateY(0); opacity: 1; }
   }
 }
+
+/* ===== 夜间模式覆盖 ===== */
+.theme-dark .paywall-close-btn { color: var(--color-text-hint); background: var(--color-fill); }
+.theme-dark .paywall-title { color: var(--color-text); }
+.theme-dark .paywall-subtitle { color: var(--color-text-hint); }
+.theme-dark .coupon-banner { background: linear-gradient(135deg, rgba(251,191,36,0.18) 0%, rgba(251,191,36,0.08) 100%); }
+.theme-dark .price-card.selected { background: var(--color-primary-light); }
+.theme-dark .price-card.anchor { background: var(--color-fill); }
+.theme-dark .price-card.anchor.selected { background: var(--color-primary-light); }
+.theme-dark .price-card.recommend.selected { background: linear-gradient(135deg, rgba(129,140,248,0.25) 0%, rgba(129,140,248,0.12) 100%); }
+.theme-dark .price-name, .theme-dark .price-name-sm { color: var(--color-text); }
+.theme-dark .price-desc, .theme-dark .price-desc-sm, .theme-dark .price-original { color: var(--color-text-hint); }
+.theme-dark .share-btn { color: var(--color-text-secondary) !important; }
+.theme-dark .pa-text { color: var(--color-text-hint); }
+.theme-dark .pa-link { color: var(--color-text-secondary); }
+.theme-dark .compare-row.paid { background: linear-gradient(135deg, rgba(129,140,248,0.25) 0%, rgba(129,140,248,0.12) 100%); }
+.theme-dark .free-tag { color: var(--color-text-secondary); }
+.theme-dark .compare-text { color: var(--color-text); }
+.theme-dark .benefits-box { background: var(--color-fill); }
+.theme-dark .benefit-text { color: var(--color-text-secondary); }

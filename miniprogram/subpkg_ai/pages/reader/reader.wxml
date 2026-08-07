@@ -1,4 +1,4 @@
-<view class="reader-page" wx:if="{{!loading && article}}">
+<view class="reader-page {{themeClass}}" wx:if="{{!loading && article}}">
   <!-- 标题 -->
   <text class="article-title">{{article.title}}</text>
   <view class="article-meta" wx:if="{{genre}}">

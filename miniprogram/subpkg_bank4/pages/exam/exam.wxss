@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: linear-gradient(180deg, #EEF2FF 0%, #F8FAFC 30%);
+  background: var(--color-primary-light);
   padding-top: var(--space-md);
 }
 
@@ -34,8 +34,8 @@
   line-height: 1;
 }
 .btn-hidemean.on {
-  color: #EF4444;
-  background: #FEF2F2;
+  color: var(--color-danger);
+  background: var(--color-danger-light);
   border-color: #FECACA;
 }
 .btn-hidemean:active {
@@ -247,8 +247,8 @@
 /* 自然拼读音节划分 */
 .word-syllables { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2rpx; margin-bottom:var(--space-sm); }
 .syl-a { font-size:var(--font-xl); font-weight:700; color:#1e3a5f; }
-.syl-b { font-size:var(--font-xl); font-weight:700; color:#4f46e5; }
-.syl-dot { font-size:var(--font-lg); color:#94a3b8; margin:0 4rpx; opacity:0.45; }
+.syl-b { font-size:var(--font-xl); font-weight:700; color:var(--color-primary-dark); }
+.syl-dot { font-size:var(--font-lg); color:var(--color-text-hint); margin:0 4rpx; opacity:0.45; }
 
 .word-phonetic {
   font-size: var(--font-md);
@@ -389,12 +389,12 @@
   letter-spacing: 2rpx;
   border-radius: var(--radius-lg);
   border: none;
-  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.35);
-  transition: all 0.2s;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
 }
 
 .btn-know:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
   box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.25);
 }
 
@@ -422,8 +422,8 @@
 
 .btn-unknown:active {
   background: var(--color-danger-light);
-  border-color: #EF4444;
-  color: #EF4444;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
 }
 
 .btn-unknown-icon {
@@ -481,7 +481,7 @@
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  background: #F8FAFC;
+  background: var(--color-bg-warm);
 }
 
 .wordlist-panel {
@@ -496,7 +496,7 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--space-lg);
-  background: #FFFFFF;
+  background: var(--color-card);
   border-bottom: 1rpx solid var(--color-divider);
   flex-shrink: 0;
 }
@@ -525,17 +525,17 @@
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-md) var(--space-lg);
-  border-bottom: 1rpx solid #F1F5F9;
-  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--color-divider);
+  background: var(--color-card);
   transition: background 0.15s;
 }
 
 .wordlist-item:active {
-  background: #F1F5F9;
+  background: var(--color-divider);
 }
 
 .wordlist-item.marked {
-  background: #FFF1F0;
+  background: var(--color-danger-light);
 }
 
 .wordlist-check {
@@ -553,8 +553,8 @@
 }
 
 .wordlist-check.checked {
-  background: #EF4444;
-  border-color: #EF4444;
+  background: var(--color-danger);
+  border-color: var(--color-danger);
   color: #FFFFFF;
 }
 
@@ -582,7 +582,7 @@
 
 .wordlist-footer {
   padding: var(--space-md) var(--space-lg);
-  background: #FFFFFF;
+  background: var(--color-card);
   border-top: 1rpx solid var(--color-divider);
   display: flex;
   flex-direction: column;
@@ -607,15 +607,139 @@
 .exam-wl-letter-header {
   font-size: 28rpx;
   font-weight: 800;
-  color: #6366F1;
-  background: #F8FAFC;
+  color: var(--color-primary);
+  background: var(--color-bg-warm);
   padding: 20rpx var(--space-lg) 10rpx;
 }
+
+/* ===== ★ 份数选择器 ===== */
+.pp-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+.pp-sheet {
+  background: var(--color-card);
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  max-width: 640rpx;
+  width: 100%;
+  box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.15);
+}
+.pp-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  text-align: center;
+  color: #1F2937;
+  margin-bottom: 8rpx;
+}
+.pp-desc {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+.pp-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  justify-content: center;
+  margin-bottom: 28rpx;
+}
+.pp-option {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #374151;
+  background: var(--color-fill);
+  border-radius: 16rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+.pp-option.active {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+.pp-option:active { transform: scale(0.95); }
+.pp-custom {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #F3F4F6;
+  border-bottom: 1rpx solid #F3F4F6;
+  margin-bottom: 24rpx;
+}
+.pp-custom-label {
+  font-size: 26rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+.pp-custom-input {
+  flex: 1;
+  height: 64rpx;
+  background: var(--color-fill);
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+}
+.pp-custom-btn {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  padding: 12rpx 24rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+.pp-custom-btn:active { background: var(--color-primary-lighter); }
+.pp-preview {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 28rpx;
+  font-weight: 600;
+}
+.pp-confirm {
+  background: linear-gradient(135deg, var(--color-primary), #8B5CF6);
+  color: #FFF;
+  text-align: center;
+  padding: 22rpx 0;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+.pp-confirm:active { transform: scale(0.97); }
 
 
 
 
 /* 词根词缀拆解 */
 .etymology-row{display:flex;align-items:flex-start;justify-content:center;gap:8rpx;margin-top:10rpx;padding:8rpx 14rpx;background:rgba(99,102,241,0.06);border-radius:8rpx;border:1rpx solid rgba(99,102,241,0.12);}
-.ety-label{font-size:22rpx;color:#6366F1;font-weight:700;background:#EEF2FF;padding:4rpx 14rpx;border-radius:6rpx;flex-shrink:0;line-height:1.4;}
+.ety-label{font-size:22rpx;color:var(--color-primary);font-weight:700;background: var(--color-primary-light);padding:4rpx 14rpx;border-radius:6rpx;flex-shrink:0;line-height:1.4;}
 .ety-text{font-size:24rpx;color:#6B7280;line-height:1.6;flex:1;}
+/* ===== 夜间模式覆盖（日间视觉不变，暗色适配） ===== */
+.theme-dark .btn-hidemean { color: var(--color-text-hint); }
+.theme-dark .btn-hidemean.on { border-color: rgba(248,113,113,0.40); }
+.theme-dark .skip-btn { background: linear-gradient(135deg, var(--color-warning) 0%, #D97706 100%); }
+.theme-dark .bottom-bar { background: rgba(39,37,64,0.95); }
+.theme-dark .word-card { border-color: var(--color-border); }
+.theme-dark .etymology-row { background: var(--color-primary-bg); border-color: var(--color-primary-bg); }
+.theme-dark .syl-a { color: var(--color-primary); }
+.theme-dark .pp-title { color: var(--color-text); }
+.theme-dark .pp-desc { color: var(--color-text-hint); }
+.theme-dark .pp-option { color: var(--color-text-secondary); }
+.theme-dark .pp-custom { border-color: var(--color-divider); }
+.theme-dark .pp-custom-label { color: var(--color-text-secondary); }
+.theme-dark .ety-text { color: var(--color-text-secondary); }

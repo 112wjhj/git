@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page {{themeClass}}">
   <!-- 顶栏 -->
   <view class="top-bar" wx:if="{{!quickMode}}">
     <text class="back-btn" bindtap="onBack">←</text>

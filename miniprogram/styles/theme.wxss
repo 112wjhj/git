@@ -16,12 +16,21 @@ page {
   --color-success: #10B981;
   --color-success-light: #D1FAE5;
   --color-success-bg: rgba(16, 185, 129, 0.06);
+  /* 深色底上使用的成功色文字（如 success-light 底上的深绿字），夜间提亮 */
+  --color-success-dark: #16A34A;
+  --color-success-deep: #059669;
   --color-warning: #FB923C;
   --color-warning-light: #FEF3C7;
   --color-warning-bg: rgba(251, 146, 60, 0.06);
+  /* 深色底上使用的警告色文字（如 warning-light 底上的深棕字），夜间提亮 */
+  --color-warning-dark: #92400E;
+  --color-warning-deep: #D97706;
   --color-danger: #EF4444;
   --color-danger-light: #FEE2E2;
   --color-danger-bg: rgba(239, 68, 68, 0.06);
+  /* 深色底上使用的危险色文字（如 danger-light 底上的深红字），夜间提亮 */
+  --color-danger-dark: #DC2626;
+  --color-danger-deep: #991B1B;
 
   /* ===== 中性色 - 温润的纸感色系 ===== */
   --color-bg: #F5F0FF;            /* 暖灰紫页面底色 */
@@ -33,7 +42,11 @@ page {
   --color-text-hint: #94A3B8;     /* 浅灰提示 */
   --color-text-placeholder: #CBD5E1;
   --color-border: #E2E8F0;        /* 边框 */
-  --color-divider: #F1F5F9;       /* 分割线 */
+  --color-divider: #F1F5F9;
+  --color-fill: #F3F4F6;            /* ?????????/ghost?/??hover? */
+  --color-fill-hover: #E5E7EB;       /* 分割线 */
+  /* 页面渐变背景（ai-reader 等使用） */
+  --color-bg-gradient: linear-gradient(180deg, #F5F0FF 0%, #FFFFFF 100%);
 
   /* ===== 阴影 · 双层阴影体系 ===== */
   /* z-1 卡片层 */
@@ -244,4 +257,73 @@ page {
 /* ===== 全局 box-sizing ===== */
 view, text, scroll-view, input, textarea, image, button, navigator, swiper, swiper-item {
   box-sizing: border-box;
+}
+
+
+/* ============================================================
+   ★ 夜间模式 · Moonlit Notebook（深色主题）
+   通过根节点 .theme-dark 触发，覆盖全部 CSS 变量
+   设计要点：暖调深紫灰底（非纯黑，护眼）· 主文字高对比（单词清晰）· 靛蓝主色略提亮
+   ★ 2026-08 柔化：背景带靛蓝倾向（呼应日间暖灰紫）、文字暖灰白（不刺眼）、卡片带蓝紫调
+   ============================================================ */
+.theme-dark {
+  /* ===== 主色：柔和提亮靛蓝，深底上醒目但不刺眼 ===== */
+  --color-primary: #8B93F8;
+  --color-primary-dark: #6E76E0;
+  --color-primary-darker: #565DC8;
+  --color-primary-light: #2E2D45;
+  --color-primary-lighter: #3A3957;
+  --color-primary-bg: rgba(139, 147, 248, 0.14);
+
+  /* ===== 功能色：柔和提亮，保持语义识别度 ===== */
+  --color-success: #4ADE9B;
+  --color-success-light: #1E3B30;
+  --color-success-bg: rgba(74, 222, 155, 0.10);
+  --color-success-dark: #4ADE9B;
+  --color-success-deep: #4ADE9B;
+  --color-warning: #FBBF6A;
+  --color-warning-light: #3E3318;
+  --color-warning-bg: rgba(251, 191, 106, 0.10);
+  --color-warning-dark: #FBBF6A;
+  --color-warning-deep: #FBBF6A;
+  --color-danger: #F88989;
+  --color-danger-light: #3D2426;
+  --color-danger-bg: rgba(248, 137, 137, 0.10);
+  --color-danger-dark: #F88989;
+  --color-danger-deep: #F88989;
+
+  /* ===== 中性色 · 暖调深紫灰（非纯黑），带靛蓝倾向逐级提亮 ===== */
+  --color-bg: #1B1A28;
+  --color-bg-warm: #211F30;
+  --color-card: #272540;
+  --color-card-warm: #2C2A47;
+  --color-text: #DAD8E6;
+  --color-text-secondary: #A09EB4;
+  --color-text-hint: #757389;
+  --color-text-placeholder: #55536A;
+  --color-border: #37354F;
+  --color-divider: #2C2A42;
+  --color-fill: #2E2C47;
+  --color-fill-hover: #34343F;
+  /* 页面渐变背景（ai-reader 等使用，夜间深紫） */
+  --color-bg-gradient: linear-gradient(180deg, #1B1A28 0%, #211F30 100%);
+
+  /* ===== 阴影：深色下用更深的黑，柔和营造纵深 ===== */
+  --shadow-card: 0 1rpx 3rpx rgba(0, 0, 0, 0.30), 0 1rpx 2rpx rgba(0, 0, 0, 0.20);
+  --shadow-elevated: 0 4rpx 12rpx rgba(0, 0, 0, 0.40), 0 2rpx 4rpx rgba(0, 0, 0, 0.25);
+  --shadow-modal: 0 12rpx 28rpx rgba(0, 0, 0, 0.50), 0 4rpx 12rpx rgba(0, 0, 0, 0.30);
+  --shadow-btn: 0 4rpx 12rpx rgba(129, 140, 248, 0.30);
+  --shadow-btn-hover: 0 6rpx 16rpx rgba(129, 140, 248, 0.40);
+  --shadow-btn-warm: 0 4rpx 12rpx rgba(251, 191, 36, 0.25);
+  --shadow-hover: 0 6rpx 20rpx rgba(129, 140, 248, 0.25);
+}
+
+/* ===== 过渡：主题切换时柔和渐变（仅背景/颜色，避免布局抖动） ===== */
+.theme-dark,
+.theme-dark .card,
+.theme-dark .card-elevated,
+.theme-dark .btn,
+.theme-dark .tag,
+.theme-dark .progress-track {
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
 }

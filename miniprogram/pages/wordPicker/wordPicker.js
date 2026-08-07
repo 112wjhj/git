@@ -8,8 +8,9 @@
  * ★ 回传：prevPage.onWordPickerResult(selectedWords)
  */
 
-var PAGE_SIZE = 50
-var LOAD_MORE_SIZE = 30
+// ====== 虚拟列表常量 ======
+var ITEM_RPX = 120            // 每行固定高度（rpx），与 wxss 一致
+var BUFFER_ROWS = 8           // 上下缓冲行数，猛滑时不露白
 var dataManager = require('../../services/dataManager')
 
 Page({
@@ -20,16 +21,20 @@ Page({
     partList: [],
     activePart: 0,
     subFilter: 'all',
-    displayList: [],
+    visibleList: [],          // 虚拟列表：当前可见窗口的单词（含 vIndex 真实下标）
+    total: 0,                 // 过滤后总词数（撑高度用）
+    startIndex: 0,            // 可见窗口起始下标
+    itemHeight: 60,           // 每行 px 高度（onLoad 按屏宽换算）
+    scrollTop: 0,             // 滚动位置
     selectedCount: 0,
-    hasMore: false,
     safeAreaBottom: 0,
     emptyHint: ''
   },
 
   _allWords: [],
   _filteredWords: [],
-  _displayLimit: PAGE_SIZE,
+  _viewHeight: 600,           // 列表区可视高度（px）
+  _scrollTop: 0,
   _selectedSet: {},
   _mode: 'normal',       // 'normal'（AI短文）| 'practice'（语境练习场）
   _bankId: '',           // practice 模式下限定的词库
@@ -48,11 +53,19 @@ Page({
     this._bankId = data.bankId || ''
 
     var safeBottom = 0
+    var itemPx = 60
+    var viewH = 600
     try {
       var sys = wx.getSystemInfoSync()
       safeBottom = sys.safeArea ? (sys.screenHeight - sys.safeArea.bottom) : 0
+      // rpx → px：750rpx = 屏幕宽度(px)
+      itemPx = Math.round(ITEM_RPX * sys.windowWidth / 750)
+      // 列表区可视高 ≈ 窗口高度 - 顶部固定区估算（搜索+tab+批量栏）
+      viewH = sys.windowHeight - 180
+      if (viewH < 200) viewH = sys.windowHeight * 0.6
     } catch (e) {}
-    this.setData({ safeAreaBottom: safeBottom })
+    this._viewHeight = viewH
+    this.setData({ safeAreaBottom: safeBottom, itemHeight: itemPx })
 
     this._buildTabList()
   },
@@ -366,7 +379,7 @@ Page({
     }
 
     this._filteredWords = filtered
-    this._displayLimit = PAGE_SIZE
+    this._scrollTop = 0
 
     var selectedCount = 0
     for (var k = 0; k < this._allWords.length; k++) {
@@ -380,15 +393,39 @@ Page({
       else emptyHint = '该份暂无已学单词'
     }
 
-    var displayList = filtered.slice(0, this._displayLimit)
-    this._displayList = displayList
     this._selectedCount = selectedCount
-    this.setData({
-      displayList: displayList,
-      hasMore: filtered.length > this._displayLimit,
-      selectedCount: selectedCount,
-      emptyHint: emptyHint
-    })
+    this.setData({ total: filtered.length, selectedCount: selectedCount, scrollTop: 0, emptyHint: emptyHint })
+    this._renderWindow()
+  },
+
+  // ====== 虚拟列表：根据滚动位置算出可见窗口 ======
+  onListScroll(e) {
+    var top = e.detail.scrollTop || 0
+    // 避免微小滚动频繁 setData（>1px 才重算）
+    if (Math.abs(top - this._scrollTop) < this.data.itemHeight * 0.5) return
+    this._scrollTop = top
+    this._renderWindow()
+  },
+
+  _renderWindow() {
+    var filtered = this._filteredWords
+    if (filtered.length === 0) { this.setData({ startIndex: 0, visibleList: [], padTop: 0, padBottom: 0 }); return }
+    var itemH = this.data.itemHeight || 60
+    var viewH = this._viewHeight || 600
+    var start = Math.max(0, Math.floor(this._scrollTop / itemH) - BUFFER_ROWS)
+    var visibleCount = Math.ceil(viewH / itemH) + BUFFER_ROWS * 2
+    var end = Math.min(filtered.length, start + visibleCount)
+    var visible = []
+    for (var i = start; i < end; i++) {
+      var it = filtered[i]
+      // 给可见项打上真实下标 vIndex，勾选时用它映射回 _filteredWords
+      visible.push({ word: it.word, meaning: it.meaning, marked: it.marked, selected: it.selected, vIndex: i })
+    }
+    // ★ padding 撑高：顶部 padding = 已滚过高度，底部 padding = 剩余高度。
+    //   不用超大 spacer/transform，渲染层只持有可见行，setData 不随词库总量变慢。
+    var padTop = start * itemH
+    var padBottom = Math.max(0, (filtered.length - end) * itemH)
+    this.setData({ startIndex: start, visibleList: visible, padTop: padTop, padBottom: padBottom })
   },
 
   // ====== 搜索（防抖 300ms）======
@@ -412,13 +449,13 @@ Page({
   // ====== 勾选 ======
 
   onToggleWord(e) {
-    // ★ 性能优化：用实例变量 _displayList 定位，避免读 this.data（框架代理，读大数组有同步开销）
-    // ★ 顺序关键：必须先 setData 再碰 JS 缓存！
-    //   _displayList 与 this.data.displayList 共享对象引用，若先改 item.selected，
-    //   setData diff 时发现 this.data 已是新值 → 判定"无变化"丢弃更新 → 勾选延迟/丢失
-    var displayIdx = parseInt(e.currentTarget.dataset.idx)
-    var item = this._displayList && this._displayList[displayIdx]
-    if (!item) return
+    // ★ 虚拟列表版：wxml 传 vidx（_filteredWords 真实下标）
+    //   visibleList 是 _renderWindow 生成的拷贝对象，与 _filteredWords 不共享引用：
+    //   - 视图：setData 路径更新 visibleList[可见位置].selected
+    //   - 数据源：手动改 _filteredWords[vidx].selected（供滚动重渲染/全选/回传读取）
+    var vidx = parseInt(e.currentTarget.dataset.vidx)
+    var item = this._filteredWords && this._filteredWords[vidx]
+    if (!item || isNaN(vidx)) return
 
     var nowSelected = !item.selected
     var wordLower = item.word.toLowerCase()
@@ -426,11 +463,15 @@ Page({
     else delete this._selectedSet[wordLower]
 
     this._selectedCount = (this._selectedCount || 0) + (nowSelected ? 1 : -1)
+
+    // 可见窗口内的位置 = 真实下标 - 窗口起始下标（不在窗口内则不更新视图，滚动到时会带上最新值）
     var updateData = { selectedCount: this._selectedCount }
-    updateData['displayList[' + displayIdx + '].selected'] = nowSelected
+    var visiblePos = vidx - (this.data.startIndex || 0)
+    if (visiblePos >= 0 && visiblePos < (this.data.visibleList || []).length) {
+      updateData['visibleList[' + visiblePos + '].selected'] = nowSelected
+    }
     this.setData(updateData)
-    // ★ setData 会同步写入 this.data.displayList[idx].selected；
-    //   因共享引用，item.selected（即 _filteredWords/_allWords 中的对象）已自动更新，无需手动赋值
+    item.selected = nowSelected  // 同步数据源（拷贝对象，不触发 diff 问题）
   },
 
   // ====== 批量操作 ======
@@ -444,57 +485,37 @@ Page({
   },
 
   _batchSetSelected(target) {
-    // ★ 顺序关键（同 onToggleWord）：先 setData 可见行，再改 JS 侧缓存
-    var displayList = this._displayList || []
-    var updates = {}
-    for (var j = 0; j < displayList.length; j++) {
-      updates['displayList[' + j + '].selected'] = target
-    }
-    this.setData(updates)
-    // 可见行已被 setData 同步；这里补全未显示行 + _selectedSet
+    // ★ 虚拟列表：批量改 _filteredWords 选中态，再重渲染可见窗口拿到最新选中态
     for (var i = 0; i < this._filteredWords.length; i++) {
       var w = this._filteredWords[i]
       w.selected = target
       if (target) this._selectedSet[w.word.toLowerCase()] = true
       else delete this._selectedSet[w.word.toLowerCase()]
     }
-    // 全量计数（_allWords 与 _filteredWords 共享引用，此时已是最新）
     var selectedCount = 0
     for (var k = 0; k < this._allWords.length; k++) {
       if (this._allWords[k].selected) selectedCount++
     }
     this._selectedCount = selectedCount
     this.setData({ selectedCount: selectedCount })
+    this._renderWindow()
   },
 
-  // ====== 分批加载 ======
-
-  onLoadMore() {
-    if (!this.data.hasMore) return
-    this._displayLimit += LOAD_MORE_SIZE
-    var displayList = this._filteredWords.slice(0, this._displayLimit)
-    this._displayList = displayList
-    this.setData({
-      displayList: displayList,
-      hasMore: this._filteredWords.length > this._displayLimit
-    })
-  },
+  // 分批加载已废弃：虚拟列表按需渲染可见窗口，无需 onLoadMore
 
   // ====== 确定回传 ======
 
   onConfirm() {
+    // ★ O(n) 词表映射（原双重循环在万级词库 + 大量勾选时要 1-2 秒）
+    var wordMap = {}
+    for (var i = 0; i < this._allWords.length; i++) {
+      var w = this._allWords[i].word
+      wordMap[w.toLowerCase()] = w
+    }
     var selectedWords = []
     for (var key in this._selectedSet) {
       if (this._selectedSet[key]) {
-        var found = false
-        for (var i = 0; i < this._allWords.length; i++) {
-          if (this._allWords[i].word.toLowerCase() === key) {
-            selectedWords.push(this._allWords[i].word)
-            found = true
-            break
-          }
-        }
-        if (!found) selectedWords.push(key)
+        selectedWords.push(wordMap[key] || key)
       }
     }
 

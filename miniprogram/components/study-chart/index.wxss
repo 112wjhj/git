@@ -6,7 +6,7 @@
 .chart-card {
   margin: 0 32rpx 32rpx;
   padding: 24rpx 20rpx 18rpx;
-  background: #FFFFFF;
+  background: var(--color-card);
   border-radius: 12rpx;
   box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.05);
   position: relative;
@@ -24,12 +24,12 @@
 .chart-title {
   font-size: 28rpx;
   font-weight: 600;
-  color: #1F2937;
+  color: var(--color-text);
   letter-spacing: 1rpx;
 }
 .chart-tabs {
   display: flex;
-  background: #F3F4F6;
+  background: var(--color-fill);
   border-radius: 999rpx;
   padding: 4rpx;
 }
@@ -37,11 +37,11 @@
   font-size: 22rpx;
   padding: 6rpx 20rpx;
   border-radius: 999rpx;
-  color: #6B7280;
+  color: var(--color-text-secondary);
   transition: all 0.2s;
 }
 .chart-tab.active {
-  background: #FFFFFF;
+  background: var(--color-card);
   color: #FF6B35;
   font-weight: 600;
   box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.08);
@@ -127,18 +127,18 @@
 }
 .empty-hint {
   font-size: 24rpx;
-  color: #9CA3AF;
+  color: var(--color-text-hint);
 }
 .empty-hint-sub {
   font-size: 20rpx;
-  color: #D1D5DB;
+  color: var(--color-text-placeholder);
 }
 
 /* ===== 拖动跟随浮层（触摸交互）===== */
 .touch-tooltip {
   position: absolute;
-  background: #FFFFFF;
-  color: #1F2937;
+  background: var(--color-card);
+  color: var(--color-text);
   padding: 12rpx 18rpx;
   border-radius: 8rpx;
   box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
@@ -159,18 +159,18 @@
   left: 50%;
   transform: translateX(-50%);
   border: 6rpx solid transparent;
-  border-top-color: #FFFFFF;
+  border-top-color: var(--color-card);
 }
 .touch-tooltip.below::after {
   top: -8rpx;
   bottom: auto;
   border-top-color: transparent;
-  border-bottom-color: #FFFFFF;
+  border-bottom-color: var(--color-card);
 }
 .touch-tooltip .tt-date {
   font-weight: 600;
   font-size: 22rpx;
-  color: #1F2937;
+  color: var(--color-text);
   text-align: center;
   margin-bottom: 2rpx;
 }
@@ -186,14 +186,14 @@
   gap: 20rpx;
 }
 .touch-tooltip .tt-label {
-  color: #6B7280;
+  color: var(--color-text-secondary);
 }
 .touch-tooltip .tt-val {
   font-weight: 600;
-  color: #1F2937;
+  color: var(--color-text);
 }
 .touch-tooltip .tt-row.total {
-  border-top: 1rpx solid #F3F4F6;
+  border-top: 1rpx solid var(--color-divider);
   padding-top: 4rpx;
   margin-top: 2rpx;
 }

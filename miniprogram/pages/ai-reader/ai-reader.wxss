@@ -19,7 +19,7 @@
   gap: 12rpx;
   margin: 0 var(--space-lg) var(--space-md);
   padding: 20rpx 24rpx;
-  background: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #818CF8 100%);
   border-radius: 16rpx;
   box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.25);
   transition: transform 0.15s;
@@ -39,7 +39,7 @@
 .pe-title {
   font-size: 30rpx;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--color-card);
 }
 .pe-desc {
   font-size: 22rpx;
@@ -137,7 +137,7 @@
   height: 40rpx;
   padding: 0 12rpx;
   background: var(--color-primary);
-  color: #FFFFFF;
+  color: var(--color-card);
   font-size: var(--font-sm);
   font-weight: 700;
   border-radius: var(--radius-round);
@@ -166,7 +166,7 @@
 
 .tab-btn.active {
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  color: #FFFFFF;
+  color: var(--color-card);
   font-weight: 600;
   box-shadow: var(--shadow-btn);
 }
@@ -266,7 +266,7 @@
   justify-content: center;
   flex-shrink: 0;
   font-size: 24rpx;
-  color: #FFFFFF;
+  color: var(--color-card);
   transition: all 0.2s;
 }
 
@@ -339,7 +339,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12rpx;
-  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+  background: var(--color-primary-light);
   border-radius: var(--radius-md);
   padding: 16rpx 20rpx;
   margin-bottom: var(--space-sm);
@@ -409,8 +409,8 @@
 .grammar-tip {
   display: block;
   font-size: 22rpx;
-  color: #D97706;
-  background: #FEF3C7;
+  color: var(--color-warning-deep);
+  background: var(--color-warning-light);
   padding: 8rpx 16rpx;
   border-radius: 8rpx;
   margin-bottom: 12rpx;
@@ -449,7 +449,7 @@
   justify-content: center;
   font-size: 18rpx;
   color: #999;
-  background: #F0F0F0;
+  background: var(--color-fill);
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -515,18 +515,18 @@
   padding: 8rpx 20rpx;
   font-size: 24rpx;
   color: #6B7280;
-  background: #F3F4F6;
+  background: var(--color-fill);
   border-radius: 20rpx;
 }
 .highlight-btn.active {
-  background: #FEF08A;
-  color: #92400E;
+  background: var(--color-warning-light);
+  color: var(--color-warning-dark);
   font-weight: 600;
 }
 
 /* ★ 标亮单词 */
 .hl-marked {
-  background: #FEF08A;
+  background: var(--color-warning-light);
   border-radius: 4rpx;
   padding: 0 2rpx;
 }
@@ -551,7 +551,7 @@
 .translate-btn {
   width: 48rpx;
   height: 48rpx;
-  background: #f0f0f0;
+  background: var(--color-fill);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -563,13 +563,13 @@
 }
 
 .translate-btn:active {
-  background: #e0e0e0;
+  background: var(--color-fill-hover);
 }
 
 .sentence-zh {
   margin-top: 8rpx;
   padding: 8rpx 12rpx;
-  background: #f9f9f9;
+  background: var(--color-bg-warm);
   border-radius: 6rpx;
   font-size: 26rpx;
   color: #666;
@@ -578,7 +578,7 @@
 
 /* 语法高亮（绿色系）— 句子级背景 */
 .grammar-highlight {
-  background-color: #E8F5E9;
+  background-color: var(--color-success-light);
   border-left: 3px solid #4CAF50;
   padding: 2px 4px;
   border-radius: 2px;
@@ -586,7 +586,7 @@
 
 /* 时态高亮（橙色系）— 句子级背景 */
 .tense-highlight {
-  background-color: #FFF3E0;
+  background-color: var(--color-warning-light);
   border-left: 3px solid #FF9800;
   padding: 2px 4px;
   border-radius: 2px;
@@ -594,7 +594,7 @@
 
 /* ★ 用户选词高亮（靛蓝色系）— 单词级，可与语法/时态背景共存 */
 .input-word {
-  color: #4F46E5;
+  color: var(--color-primary-dark);
   font-weight: 700;
   border-bottom: 2px solid #818CF8;
 }
@@ -608,7 +608,7 @@
 .sentence-translate {
   margin-top: var(--space-sm);
   padding: 16rpx;
-  background: #F8FAFC;
+  background: var(--color-bg-warm);
   border-radius: var(--radius-sm);
 }
 
@@ -662,7 +662,7 @@
   gap: 4rpx;
   padding: 12rpx 16rpx;
   margin-bottom: 8rpx;
-  background: #F8FAFC;
+  background: var(--color-bg-warm);
   border-radius: 8rpx;
   border-left: 4rpx solid #4CAF50;
 }
@@ -690,7 +690,7 @@
 
 .grammar-no-mark {
   padding: 12rpx 16rpx;
-  background: #F5F5F5;
+  background: var(--color-fill);
   border-radius: 8rpx;
   font-size: 22rpx;
   color: var(--color-text-hint);
@@ -716,19 +716,19 @@
   padding: 8rpx 16rpx;
   border-radius: 8rpx;
   font-size: 24rpx;
-  background: #F3F4F6;
+  background: var(--color-fill);
   color: #4B5563;
   border: 2rpx solid transparent;
   transition: all 0.2s;
 }
 .word-tag.selected {
-  background: #6366F1;
-  color: #FFFFFF;
-  border-color: #4F46E5;
+  background: var(--color-primary);
+  color: var(--color-card);
+  border-color: var(--color-primary-dark);
 }
 .word-tag.more-entry {
   background: transparent;
-  color: #6366F1;
+  color: var(--color-primary);
   border: 2rpx dashed #C7D2FE;
 }
 .today-empty {
@@ -789,13 +789,13 @@
 
 /* ★ "推荐"卡：渐变边框暗示系统智能推荐 */
 .genre-card.genre-recommend {
-  border-color: #6366F1;
-  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 
 /* ★ 非会员锁定：灰底浅字 + 锁图标 */
 .genre-card.locked {
-  background: #F3F4F6;
+  background: var(--color-fill);
   opacity: 0.7;
 }
 .genre-card.locked .genre-emoji { filter: grayscale(1); opacity: 0.5; }
@@ -828,7 +828,7 @@
   justify-content: center;
   height: 100rpx;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  color: #FFFFFF;
+  color: var(--color-card);
   font-size: var(--font-lg);
   font-weight: 700;
   border-radius: var(--radius-round);
@@ -857,7 +857,7 @@
   width: 14rpx;
   height: 14rpx;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: var(--color-card);
   animation: dotPulse 1.4s ease-in-out infinite;
 }
 
@@ -877,7 +877,7 @@
 /* ===== 6. 文章展示 ===== */
 .article-section {
   margin: 0 var(--space-lg) var(--space-lg);
-  background: #FFFFFF;
+  background: var(--color-card);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
   box-shadow: var(--shadow-card);
@@ -908,7 +908,7 @@
 /* ===== ★ 「笔灵」匹配依据 ===== */
 .biling-basis {
   margin-bottom: var(--space-md);
-  background: #F8FAFC;
+  background: var(--color-bg-warm);
   border-radius: var(--radius-sm);
   padding: 12rpx 16rpx;
 }
@@ -922,8 +922,8 @@
 .biling-label {
   font-size: 22rpx;
   font-weight: 700;
-  color: #6366F1;
-  background: #EEF2FF;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
   padding: 4rpx 12rpx;
   border-radius: 8rpx;
   flex-shrink: 0;
@@ -947,13 +947,13 @@
   gap: 8rpx;
   margin-top: 10rpx;
   padding-top: 10rpx;
-  border-top: 1rpx solid #E2E8F0;
+  border-top: 1rpx solid var(--color-border);
 }
 
 .biling-keyword {
   font-size: 22rpx;
-  color: #6366F1;
-  background: #EEF2FF;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
   padding: 4rpx 14rpx;
   border-radius: 12rpx;
   font-weight: 600;
@@ -1038,7 +1038,7 @@
 }
 
 .sentence-zh {
-  background: #F5F5F5;
+  background: var(--color-fill);
   border-radius: 8rpx;
   border-left: 4rpx solid var(--color-primary);
   padding: 16rpx 20rpx;
@@ -1057,7 +1057,7 @@
 
 /* 金句 + 中文翻译（★ 改为内敛灰底）*/
 .article-golden {
-  background: #F8FAFC;
+  background: var(--color-bg-warm);
   border-left: 6rpx solid var(--color-text-hint);
   border-radius: var(--radius-md);
   padding: var(--space-md);
@@ -1216,7 +1216,7 @@
   gap: 8rpx;
   padding: 20rpx;
   font-size: 26rpx;
-  color: #6366F1;
+  color: var(--color-primary);
   font-weight: 600;
 }
 .history-toggle:active { opacity: 0.6; }
@@ -1376,7 +1376,7 @@
 }
 
 .gift-card {
-  background: #FFFFFF;
+  background: var(--color-card);
   border-radius: var(--radius-xl);
   padding: 48rpx 40rpx 32rpx;
   width: 80%;
@@ -1411,7 +1411,7 @@
 }
 
 .gift-coupon {
-  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  background: var(--color-warning-light);
   border-radius: var(--radius-md);
   padding: var(--space-md);
   text-align: center;
@@ -1420,7 +1420,7 @@
 .gift-coupon-title {
   font-size: 36rpx;
   font-weight: 800;
-  color: #92400E;
+  color: var(--color-warning-dark);
   display: block;
   margin-bottom: 8rpx;
 }
@@ -1435,7 +1435,7 @@
 
 .gift-coupon-time {
   font-size: var(--font-xs);
-  color: #92400E;
+  color: var(--color-warning-dark);
   display: block;
 }
 
@@ -1444,8 +1444,8 @@
   align-items: center;
   justify-content: center;
   height: 88rpx;
-  background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #F59E0B 0%, var(--color-danger) 100%);
+  color: var(--color-card);
   font-size: var(--font-md);
   font-weight: 700;
   border-radius: var(--radius-round);
@@ -1468,7 +1468,7 @@
   display: flex;
   align-items: center;
   gap: 10rpx;
-  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+  background: var(--color-primary-light);
   border-radius: var(--radius-md);
   padding: 16rpx 20rpx;
   margin-bottom: var(--space-sm);
@@ -1505,7 +1505,7 @@
 
 .filter-tag.active {
   background: var(--color-primary);
-  color: #FFFFFF;
+  color: var(--color-card);
   font-weight: 700;
 }
 
@@ -1541,11 +1541,11 @@
 
 /* ★ 推荐词浅色背景 */
 .word-item.is-recommended {
-  background: #FFFBEB;
+  background: var(--color-warning-light);
 }
 
 .word-item.is-recommended.selected {
-  background: #FEF3C7;
+  background: var(--color-warning-light);
 }
 
 .word-check {
@@ -1558,7 +1558,7 @@
   justify-content: center;
   flex-shrink: 0;
   font-size: 24rpx;
-  color: #FFFFFF;
+  color: var(--color-card);
   transition: all 0.2s;
 }
 
@@ -1619,23 +1619,23 @@
 }
 
 .tag-difficult {
-  background: #FEE2E2;
-  color: #DC2626;
+  background: var(--color-danger-light);
+  color: var(--color-danger-dark);
 }
 
 .tag-fuzzy {
-  background: #FEF3C7;
-  color: #D97706;
+  background: var(--color-warning-light);
+  color: var(--color-warning-deep);
 }
 
 .tag-mastered {
-  background: #D1FAE5;
-  color: #059669;
+  background: var(--color-success-light);
+  color: var(--color-success-deep);
 }
 
 .tag-reason {
-  background: #EEF2FF;
-  color: #6366F1;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }
 
 .word-empty {
@@ -1670,8 +1670,8 @@
 }
 
 .select-btn-warn {
-  background: #FEF3C7;
-  color: #92400E;
+  background: var(--color-warning-light);
+  color: var(--color-warning-dark);
 }
 
 /* ===== 数量提醒 ===== */
@@ -1685,13 +1685,13 @@
 }
 
 .warn-yellow {
-  background: #FEF3C7;
-  color: #92400E;
+  background: var(--color-warning-light);
+  color: var(--color-warning-dark);
 }
 
 .warn-red {
-  background: #FEE2E2;
-  color: #991B1B;
+  background: var(--color-danger-light);
+  color: var(--color-danger-deep);
 }
 
 /* ===== ★ 选词入口按钮 ===== */
@@ -1746,7 +1746,7 @@
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  color: #FFFFFF;
+  color: var(--color-card);
   font-size: var(--font-md);
   font-weight: 700;
   border-radius: 48rpx;
@@ -1765,13 +1765,13 @@
 
 /* ===== 标签样式 ===== */
 .tag-confusable {
-  background: #FEF3C7;
-  color: #D97706;
+  background: var(--color-warning-light);
+  color: var(--color-warning-deep);
 }
 
 .tag-long {
-  background: #E0E7FF;
-  color: #6366F1;
+  background: var(--color-primary-lighter);
+  color: var(--color-primary);
 }
 
 /* ===== ★ 易混词组分隔 ===== */
@@ -1782,8 +1782,8 @@
 .confusable-group-header {
   font-size: 24rpx;
   font-weight: 700;
-  color: #D97706;
-  background: #FEF3C7;
+  color: var(--color-warning-deep);
+  background: var(--color-warning-light);
   padding: 10rpx 20rpx;
   border-radius: 8rpx;
   margin-bottom: 8rpx;
@@ -1905,3 +1905,20 @@
 
 /* AI 内容免责声明（微信审核合规） */
 .ai-disclaimer { font-size: 20rpx; color: #999; margin-top: 16rpx; text-align: center; }
+
+/* ===== 夜间模式覆盖 ===== */
+.theme-dark .grammar-tag-help, .theme-dark .word-clickable, .theme-dark .sentence-zh-num, .theme-dark .today-empty-text, .theme-dark .genre-card.locked .genre-label, .theme-dark .dict-word, .theme-dark .hl-annotation, .theme-dark .wpe-count, .theme-dark .word-popup-phonetic, .theme-dark .ai-disclaimer { color: var(--color-text-hint); }
+.theme-dark .favorite-btn, .theme-dark .highlight-btn, .theme-dark .translate-btn, .theme-dark .sentence-zh, .theme-dark .sentence-zh-text, .theme-dark .word-tag, .theme-dark .word-popup-meaning { color: var(--color-text-secondary); }
+.theme-dark .grammar-highlight { border-left-color: var(--color-success); }
+.theme-dark .tense-highlight { border-left-color: var(--color-warning); }
+.theme-dark .grammar-list-item { border-left-color: var(--color-success); }
+.theme-dark .grammar-list-type { color: var(--color-success); }
+.theme-dark .grammar-list-type.tense-type { color: var(--color-warning); }
+.theme-dark .grammar-list-item:has(.tense-type) { border-left-color: var(--color-warning); }
+.theme-dark .word-tag.more-entry { border-color: var(--color-primary-lighter); }
+.theme-dark .dict-word:active { background: var(--color-primary-bg); }
+.theme-dark .gift-coupon-desc { color: var(--color-warning); }
+.theme-dark .word-picker-entry { border-color: var(--color-primary-lighter); }
+.theme-dark .wpe-arrow { color: var(--color-primary-lighter); }
+.theme-dark .word-popup { background: rgba(33,33,44,0.95); }
+.theme-dark .ai-gen-tag { color: #A78BFA; background: rgba(139,92,246,0.15); }

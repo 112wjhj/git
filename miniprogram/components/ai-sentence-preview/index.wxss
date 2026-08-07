@@ -19,7 +19,7 @@
   width: 88%;
   max-width: 600px;
   max-height: 85vh;
-  background: #FFFFFF;
+  background: var(--color-card);
   border-radius: 24rpx;
   overflow: hidden;
   display: flex;
@@ -67,7 +67,7 @@
   width: 16rpx;
   height: 16rpx;
   border-radius: 50%;
-  background: #6366F1;
+  background: var(--color-primary);
   animation: aspDotPulse 1.4s ease-in-out infinite;
 }
 
@@ -95,7 +95,7 @@
 .asp-genre-tag {
   display: inline-block;
   background: #EEF2FF;
-  color: #6366F1;
+  color: var(--color-primary);
   font-size: 22rpx;
   font-weight: 600;
   padding: 6rpx 18rpx;
@@ -156,7 +156,7 @@
 }
 
 .asp-hl {
-  color: #6366F1;
+  color: var(--color-primary);
   font-weight: 700;
 }
 
@@ -172,7 +172,7 @@
 /* ===== 金句 ===== */
 .asp-golden {
   background: #F8FAFC;
-  border-left: 6rpx solid #6366F1;
+  border-left: 6rpx solid var(--color-primary);
   border-radius: 12rpx;
   padding: 20rpx 24rpx;
   margin: 24rpx 0;
@@ -233,16 +233,16 @@
 
 .asp-btn-share {
   background: #EEF2FF;
-  color: #6366F1;
+  color: var(--color-primary);
 }
 
 .asp-btn-save {
-  background: #6366F1;
-  color: #FFFFFF;
+  background: var(--color-primary);
+  color: var(--color-card);
 }
 
 .asp-btn-save.done {
-  background: #10B981;
+  background: var(--color-success);
 }
 
 .asp-btn-close {
@@ -261,3 +261,16 @@
     margin: 0 auto;
   }
 }
+
+/* ===== 夜间模式覆盖 ===== */
+.theme-dark .asp-loading-title, .theme-dark .asp-sentence, .theme-dark .asp-para, .theme-dark .asp-text, .theme-dark .asp-title { color: var(--color-text); }
+.theme-dark .asp-loading-hint, .theme-dark .asp-close, .theme-dark .asp-anno, .theme-dark .asp-golden-quote, .theme-dark .asp-stats, .theme-dark .asp-btn-close { color: var(--color-text-hint); }
+.theme-dark .asp-golden-text { color: var(--color-text-secondary); }
+.theme-dark .asp-header { border-bottom-color: var(--color-border); }
+.theme-dark .asp-genre-tag, .theme-dark .asp-btn-share { background: var(--color-primary-light); }
+.theme-dark .asp-close { background: var(--color-fill); }
+.theme-dark .asp-close:active { background: var(--color-fill-hover); }
+.theme-dark .asp-golden { background: var(--color-fill); }
+.theme-dark .asp-stats { border-top-color: var(--color-border); }
+.theme-dark .asp-actions { border-top-color: var(--color-border); }
+.theme-dark .asp-btn-close { background: var(--color-fill); }

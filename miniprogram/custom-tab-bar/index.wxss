@@ -169,3 +169,28 @@
 .tab-bar--tablet .tab-indicator {
   animation: indicatorInTablet 0.3s ease-out;
 }
+
+
+/* =============================================
+   ★ 夜间模式适配
+   ============================================= */
+/* 组件根节点自带 themeClass；此处先在本组件内定义暗色变量值，
+   再通过 var() 引用，避免依赖 app.wxss 样式穿透组件边界 */
+.theme-dark.tab-bar {
+  --color-card: #272540;
+  --color-divider: #2C2A42;
+  --color-bg: #1B1A28;
+  background: var(--color-card);
+  border-top-color: var(--color-divider);
+}
+.theme-dark .tab-icon,
+.theme-dark .tab-text {
+  color: #757389;
+}
+.theme-dark .tab-bar-item--active .tab-icon,
+.theme-dark .tab-bar-item--active .tab-text {
+  color: #8B93F8;
+}
+.theme-dark .tab-dot {
+  border-color: var(--color-bg);
+}

@@ -1,4 +1,4 @@
-<view class="page" style="padding-bottom: {{tabBarPad}}px;">
+<view class="page {{themeClass}}" style="padding-bottom: {{tabBarPad}}px;">
   <!-- 学习中词库 -->
   <view class="section" wx:if="{{studyingBanks.length > 0}}">
     <view class="section-header">

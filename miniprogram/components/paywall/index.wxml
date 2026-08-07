@@ -1,5 +1,5 @@
 <!-- ===== 付费弹窗 v2（动态标题 + 双档价格）===== -->
-<view class="paywall-mask" wx:if="{{show}}" bindtap="onClose">
+<view class="paywall-mask {{themeClass}}" wx:if="{{show}}" bindtap="onClose">
   <view class="paywall-card" catchtap="noop">
 
     <!-- 关闭按钮 -->

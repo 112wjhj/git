@@ -123,12 +123,9 @@ Page({
       const bankId = dataManager.getCurrentBankId()
       if (bankId) {
         try {
-          const raw = wx.getStorageSync('qb_bank_' + bankId)
-          if (raw) {
-            const bank = JSON.parse(raw)
-            if (bank && bank.words && bank.words.length > poolWords.length) {
-              poolWords = bank.words
-            }
+          const bank = require('../../utils/bankStorage').readBank(bankId)
+          if (bank && bank.words && bank.words.length > poolWords.length) {
+            poolWords = bank.words
           }
         } catch (e) {}
       }

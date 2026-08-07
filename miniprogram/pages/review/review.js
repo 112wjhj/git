@@ -347,14 +347,11 @@ Page({
     }
     // ★ 同步补充 frq 字段（跟 study/wordlist 一致）
     try {
-      var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
-      if (bankRaw) {
-        var bankObj = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
-        if (bankObj && bankObj.words) {
-          var frqMap = {}
-          bankObj.words.forEach(function (bw) { if (bw.frq) frqMap[bw.id] = bw.frq })
-          words.forEach(function (w) { if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id] })
-        }
+      var bankObj = require('../../utils/bankStorage').readBank(bankId)
+      if (bankObj && bankObj.words) {
+        var frqMap = {}
+        bankObj.words.forEach(function (bw) { if (bw.frq) frqMap[bw.id] = bw.frq })
+        words.forEach(function (w) { if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id] })
       }
     } catch (e) {}
 
@@ -885,6 +882,8 @@ Page({
           dataManager.removeHardWord('', this.data.part, currentWord.id)
         }
         dataManager.saveProgress(progress)
+        // ★ 每日活动流水：精确统计复习（趋势图用，永久留在当天）
+        dataManager.recordDailyActivity('review', 1)
       }
     }
 

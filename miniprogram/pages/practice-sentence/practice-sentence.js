@@ -121,19 +121,16 @@ Page({
             }
           }
         }
-        // 也从词库缓存补充
-        var bankRaw = wx.getStorageSync('qb_bank_' + bankId)
-        if (bankRaw) {
-          var bank = typeof bankRaw === 'string' ? JSON.parse(bankRaw) : bankRaw
-          if (bank && bank.words) {
-            console.log('[sentence] 词库缓存词数:', bank.words.length)
-            for (var j = 0; j < bank.words.length; j++) {
-              var bw = bank.words[j]
-              if (bw.word && !map[bw.word.toLowerCase()]) {
-                map[bw.word.toLowerCase()] = {
-                  phonetic: bw.phonetic || '',
-                  meaning: bw.meaning || ''
-                }
+        // 也从词库缓存补充（★ 大词库分块存储，必须走 bankStorage）
+        var bank = require('../../utils/bankStorage').readBank(bankId)
+        if (bank && bank.words) {
+          console.log('[sentence] 词库缓存词数:', bank.words.length)
+          for (var j = 0; j < bank.words.length; j++) {
+            var bw = bank.words[j]
+            if (bw.word && !map[bw.word.toLowerCase()]) {
+              map[bw.word.toLowerCase()] = {
+                phonetic: bw.phonetic || '',
+                meaning: bw.meaning || ''
               }
             }
           }
