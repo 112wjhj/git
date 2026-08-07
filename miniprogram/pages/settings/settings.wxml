@@ -190,6 +190,17 @@
     </view>
   </view>
 
+  <!-- 📰 更新日志 -->
+  <view class="section">
+    <view class="notify-card" bindtap="onShowChangelog">
+      <view class="nc-info">
+        <text class="nc-title">📰 更新日志</text>
+        <text class="nc-desc">看看这个版本更新了什么</text>
+      </view>
+      <text class="nc-arrow">›</text>
+    </view>
+  </view>
+
   <!-- 📄 会员服务协议 -->
   <view class="section">
     <view class="notify-card" bindtap="onOpenAgreement">
@@ -348,6 +359,23 @@
         </view>
       </view>
       <view class="guide-btn" bindtap="onHideManual">知道了</view>
+    </view>
+  </view>
+
+  <!-- 更新日志弹窗（复用 manual 弹窗样式） -->
+  <view class="guide-overlay" wx:if="{{showChangelog}}" catchtap="onHideChangelog">
+    <view class="guide-card manual-card" catchtap="noop">
+      <view class="guide-title">更新日志</view>
+      <scroll-view class="changelog-scroll" scroll-y>
+        <view class="manual-block" wx:for="{{changelogList}}" wx:key="version">
+          <view class="manual-block-title">V{{item.version}} <text class="changelog-date">{{item.date}}</text></view>
+          <view class="manual-block-body" wx:for="{{item.groups}}" wx:for-item="g" wx:key="title">
+            <text class="manual-line emphasize">{{g.title}}</text>
+            <text class="manual-line sub" wx:for="{{g.items}}" wx:for-item="it" wx:key="*this">· {{it}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="guide-btn" bindtap="onHideChangelog">知道了</view>
     </view>
   </view>
 

@@ -399,6 +399,17 @@
   padding-bottom: 28rpx !important;
 }
 
+/* 更新日志弹窗 */
+.changelog-scroll {
+  max-height: 60vh;
+}
+.changelog-date {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  font-weight: 400;
+  margin-left: 8rpx;
+}
+
 .manual-block {
   margin-bottom: 28rpx;
 }

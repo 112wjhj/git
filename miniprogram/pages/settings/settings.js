@@ -51,6 +51,10 @@ Page({
     maintOpen: false,
     // 使用说明弹窗
     showManual: false,
+    // 更新日志弹窗
+    showChangelog: false,
+    changelogList: [],
+    appVersion: '',
     // 调试/单词详解
     debugPanelOpen: false,
     wordDetailOpen: false,
@@ -566,6 +570,17 @@ Page({
   /* ====== 使用说明 ====== */
   onShowManual() { this.setData({ showManual: true }) },
   onHideManual() { this.setData({ showManual: false }) },
+
+  /** ★ 更新日志弹窗 */
+  onShowChangelog() {
+    var changelog = require('../../utils/changelog')
+    this.setData({
+      showChangelog: true,
+      changelogList: changelog.CHANGELOG,
+      appVersion: changelog.CURRENT_VERSION
+    })
+  },
+  onHideChangelog() { this.setData({ showChangelog: false }) },
 
   /* ====== 会员服务协议 ====== */
   onOpenAgreement() {
