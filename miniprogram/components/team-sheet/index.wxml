@@ -8,7 +8,7 @@
           catchtouchend="onGripTouchEnd">
       <view class="ts-handle"></view>
       <view class="ts-head">
-        <text class="ts-title">👥 搭子打卡</text>
+        <text class="ts-title"><image class="section-icon" src="/images/icons/team.png" mode="aspectFit" /></text> 搭子打卡
         <text class="ts-close" catchtap="onClose">✕</text>
       </view>
     </view>
@@ -23,7 +23,7 @@
       <!-- ===== 无队伍：创建 / 加入入口 ===== -->
       <view class="no-team" wx:elif="{{!hasTeam}}">
         <view class="nt-hero">
-          <text class="nt-icon">👥</text>
+          <text class="nt-icon"><image class="section-icon" src="/images/icons/team.png" mode="aspectFit" /></text>
           <text class="nt-title">搭子打卡</text>
           <text class="nt-desc">2~5 人组队，互相监督每日背词</text>
           <text class="nt-desc">全队连续打卡 7 天，人人有奖励</text>
@@ -32,8 +32,8 @@
         <view class="nt-err" wx:if="{{errMsg}}">{{errMsg}}</view>
 
         <view class="nt-actions">
-          <view class="team-btn primary" bindtap="onShowCreate">🚀 创建队伍</view>
-          <view class="team-btn secondary" bindtap="onShowJoin">🔗 加入队伍</view>
+          <view class="team-btn primary" bindtap="onShowCreate"><image class="btn-icon" src="/images/icons/rocket.png" mode="aspectFit" /> 创建队伍</view>
+          <view class="team-btn secondary" bindtap="onShowJoin"><image class="icon-repl" src="/images/icons/link.png" mode="aspectFit" /> 加入队伍</view>
         </view>
 
         <!-- 创建队伍输入 -->
@@ -61,7 +61,7 @@
           <view class="team-btn primary" bindtap="onJoinTeam">加入</view>
         </view>
 
-        <view class="nt-tip">💡 每日完成一份学习后自动打卡，搭子互相监督不掉队</view>
+        <view class="nt-tip"><image class="icon-repl" src="/images/icons/bulb.png" mode="aspectFit" />每日完成一份学习后自动打卡，搭子互相监督不掉队</view> 每日完成一份学习后自动打卡，搭子互相监督不掉队
       </view>
 
       <!-- ===== 有队伍：队伍面板 ===== -->
@@ -80,7 +80,7 @@
 
         <!-- 搭子打卡实时提醒 -->
         <view class="tp-remind" hover-class="tp-remind-hover" bindtap="onTapTeamRemind">
-          <text class="tp-remind-icon">🔔</text>
+          <text class="tp-remind-icon"><image class="icon-repl" src="/images/icons/bell.png" mode="aspectFit" /></text>
           <view class="tp-remind-text">
             <text class="tp-remind-title">搭子打卡实时提醒</text>
             <text class="tp-remind-desc">搭子一打卡，马上通知你（每日授权一次）</text>
@@ -106,7 +106,7 @@
 
         <!-- ★ 成员（默认收起为摘要行，点击展开成员列表 + 邀请/退出） -->
         <view class="tp-members-toggle" bindtap="onToggleMembers">
-          <text class="tp-members-summary">👥 成员 {{members.length}}/5{{teamFull ? ' · 已满员' : ' · 可邀请'}}</text>
+          <text class="tp-members-summary"><image class="section-icon" src="/images/icons/team.png" mode="aspectFit" /> 成员 {{members.length}}/5{{teamFull ? ' · 已满员' : ' · 可邀请'}}</text>
           <text class="tp-members-arrow">{{membersExpanded ? '收起 ▲' : '展开 ▼'}}</text>
         </view>
         <block wx:if="{{membersExpanded}}">
@@ -133,17 +133,19 @@
 
           <!-- 操作按钮 -->
           <view class="tp-actions">
-            <button
-              class="team-btn invite"
-              open-type="share"
-              bindtap="onInviteTap"
-              disabled="{{teamFull}}"
-            >{{teamFull ? '队伍已满' : '👥 邀请队友'}}</button>
+            <block wx:if="{{!teamFull}}">
+              <button
+                class="team-btn invite"
+                open-type="share"
+                bindtap="onInviteTap"
+              ><image class="section-icon" src="/images/icons/team.png" mode="aspectFit" /> 邀请队友</button>
+            </block>
+            <button wx:else class="team-btn invite" disabled="true">队伍已满</button>
             <view class="team-btn danger" bindtap="onQuitTeam">退出队伍</view>
           </view>
 
           <view class="tp-tip" wx:if="{{teamFull}}">队伍已满（最多 5 人），无法继续邀请</view>
-          <view class="tp-tip">📮 点击右上角「···」也可转发邀请卡片</view>
+          <view class="tp-tip"><image class="btn-icon" src="/images/icons/mail.png" mode="aspectFit" /></view> 点击右上角「···」也可转发邀请卡片
         </block>
       </view>
     </scroll-view>

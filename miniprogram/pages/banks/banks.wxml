@@ -2,9 +2,9 @@
   <!-- 学习中词库 -->
   <view class="section" wx:if="{{studyingBanks.length > 0}}">
     <view class="section-header">
-      <text class="section-title">📖 学习中</text>
+      <view class="section-title"><image class="section-icon" src="/images/icons/book.png" mode="aspectFit" />学习中</view>
       <text class="section-count">{{studyingBanks.length}} 个</text>
-      <text class="refresh-btn" bindtap="onRefreshBanks">🔄 刷新</text>
+      <text class="refresh-btn" bindtap="onRefreshBanks"><image class="btn-icon" src="/images/icons/refresh.png" mode="aspectFit" />刷新</text>
     </view>
     <view class="bank-grid">
       <view
@@ -38,7 +38,7 @@
         </view>
         <!-- 已完成词库：语境练习入口 -->
         <view class="bc-practice" wx:if="{{item.currentPart > item.partCount}}" catchtap="onGoPractice" data-bankid="{{item.bankId}}" data-bankname="{{item.bankName}}">
-          <text>🎯 语境练习</text>
+          <image class="icon-repl" src="/images/icons/target.png" mode="aspectFit" />语境练习
         </view>
       </view>
     </view>
@@ -47,7 +47,7 @@
   <!-- 可选词库 -->
   <view class="section">
     <view class="section-header">
-      <text class="section-title">🎯 全部词库</text>
+      <view class="section-title"><image class="section-icon" src="/images/icons/target.png" mode="aspectFit" />全部词库</view>
       <text class="section-count">{{banks.length}} 个</text>
     </view>
     <view class="bank-grid">

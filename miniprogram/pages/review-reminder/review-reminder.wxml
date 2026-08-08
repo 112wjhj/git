@@ -2,7 +2,7 @@
   <!-- 顶部提示 -->
   <view class="rr-header">
     <text class="rr-title">{{articleTitle}}</text>
-    <text class="rr-hint">📖 通过阅读原文来巩固这些单词。反复读几遍，让单词在语境中自然记住。</text>
+    <view class="rr-hint"><image class="icon-repl" src="/images/icons/book.png" mode="aspectFit" />通过阅读原文来巩固这些单词。反复读几遍，让单词在语境中自然记住。</view>
   </view>
 
   <!-- 正文 -->

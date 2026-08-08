@@ -2,7 +2,7 @@
   <!-- 搜索框 -->
   <view class="search-bar">
     <view class="search-input-wrap">
-      <text class="search-icon">🔍</text>
+      <image class="icon-repl search-icon" src="/images/icons/search.png" mode="aspectFit" />
       <input class="search-input" placeholder="搜索单词" bindinput="onSearch" value="{{searchText}}" confirm-type="search" />
       <text class="search-clear" wx:if="{{searchText}}" bindtap="onClearSearch">✕</text>
     </view>
@@ -41,14 +41,14 @@
   <scroll-view class="word-list" scroll-y enhanced show-scrollbar="{{false}}" bindscroll="onListScroll" scroll-top="{{scrollTop}}">
     <!-- 空态（只在无数据时显示）-->
     <view class="empty-state" wx:if="{{total === 0}}">
-      <text class="empty-icon">📦</text>
+      <text class="empty-icon"><image class="icon-repl" src="/images/icons/box.png" mode="aspectFit" /></text>
       <text class="empty-text">{{emptyHint}}</text>
     </view>
     <!-- 虚拟列表：padding 撑高代替超大 spacer（杜绝巨型合成层导致的 setData 卡顿）-->
     <view class="vl-list" style="padding-top: {{padTop}}px; padding-bottom: {{padBottom}}px;">
       <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{visibleList}}" wx:key="vIndex" bindtap="onToggleWord" data-vidx="{{item.vIndex}}" hover-class="word-item-hover">
         <view class="word-info">
-          <text class="word-text">{{item.word}}{{item.marked ? ' 🔖' : ''}}</text>
+          <text class="word-text">{{item.word}}<image wx:if="{{item.marked}}" class="icon-repl word-marked-ico" src="/images/icons/bookmark.png" mode="aspectFit" /></text>
           <text class="word-meaning">{{item.meaning}}</text>
         </view>
         <view class="word-checkbox {{item.selected ? 'checked' : ''}}">

@@ -6,7 +6,7 @@
     <view class="top-toggles">
       <text class="tg {{showWord ? 'on' : ''}}" bindtap="onToggleWord">单词</text>
       <text class="tg {{showMeaning ? 'on' : ''}}" bindtap="onToggleMeaning">释义</text>
-      <text class="tg tg-quick" bindtap="onQuickStart" wx:if="{{isMastered}}">⚡速刷</text>
+      <view class="tg tg-quick" bindtap="onQuickStart" wx:if="{{isMastered}}"><image class="btn-icon-sm" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
     </view>
   </view>
 
@@ -16,8 +16,8 @@
       <text class="ft {{wlFilter === 'all' ? 'on' : ''}}" data-filter="all" bindtap="onFilter">全部</text>
       <text class="ft {{wlFilter === 'marked' ? 'on' : ''}}" data-filter="marked" bindtap="onFilter">标记 {{markedCount > 0 ? markedCount : ''}}</text>
     </view>
-    <text class="ft ft-quick" catchtap="onQuickPickPart">⚡ 速刷</text>
-    <text class="ft ft-test" catchtap="onSelfTestPickPart">📝 自测</text>
+    <view class="ft ft-quick" catchtap="onQuickPickPart"><image class="btn-icon-sm" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
+    <view class="ft ft-test" catchtap="onSelfTestPickPart"><image class="btn-icon-sm" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
   </view>
 
   <!-- 份号标签（折行，已掌握时隐藏）-->
@@ -54,13 +54,13 @@
         <text class="w-idx">{{w.idx}}</text>
       <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
         <view class="w-word-wrap" bindtap="onExpand" data-idx="{{i}}" data-word="{{w.word}}">
-      <text class="w-mark" wx:if="{{w.marked}}">📌</text>
+      <image class="icon-repl w-mark" src="/images/icons/pin.png" mode="aspectFit" wx:if="{{w.marked}}" />
       <text class="w-frq frq-{{w.frq}}" wx:if="{{w.frq}}">●</text>
       <view class="w-word-info">
             <text class="w-word">{{w.word}}</text>
             <text class="w-phonetic" wx:if="{{w.phonetic}}">{{w.phonetic}}</text>
           </view>
-          <text class="w-speaker" catchtap="onWordTap" data-word="{{w.word}}">🔊</text>
+          <image class="icon-repl w-speaker" src="/images/icons/speaker.png" mode="aspectFit" catchtap="onWordTap" data-word="{{w.word}}" />
         </view>
       </view>
       <view class="w-divider" wx:if="{{showWord && showMeaning}}"></view>

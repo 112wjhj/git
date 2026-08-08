@@ -8,20 +8,20 @@
   <!-- 当前学习流（进行中） -->
   <view class="current-session" wx:if="{{currentSession}}">
     <view class="cs-header">
-      <text class="cs-title">📚 当前学习流</text>
+      <text class="cs-title"><image class="btn-icon" src="/images/icons/library.png" mode="aspectFit" />当前学习流</text>
       <text class="cs-date">{{currentSession.createdStr}}</text>
     </view>
     <view class="cs-progress">
       <view class="cs-steps">
-        <view class="cs-step {{currentSession.currentStep > 1 ? 'done' : ''}} {{currentSession.currentStep === 1 ? 'active' : ''}}">📝</view>
+        <view class="cs-step {{currentSession.currentStep > 1 ? 'done' : ''}} {{currentSession.currentStep === 1 ? 'active' : ''}}"><image class="icon-repl" src="/images/icons/pen.png" mode="aspectFit" /></view>
         <view class="cs-line {{currentSession.currentStep > 1 ? 'done' : ''}}"></view>
-        <view class="cs-step {{currentSession.currentStep > 2 ? 'done' : ''}} {{currentSession.currentStep === 2 ? 'active' : ''}}">📖</view>
+        <view class="cs-step {{currentSession.currentStep > 2 ? 'done' : ''}} {{currentSession.currentStep === 2 ? 'active' : ''}}"><image class="icon-repl" src="/images/icons/book.png" mode="aspectFit" /></view>
         <view class="cs-line {{currentSession.currentStep > 2 ? 'done' : ''}}"></view>
-        <view class="cs-step {{currentSession.currentStep > 3 ? 'done' : ''}} {{currentSession.currentStep === 3 ? 'active' : ''}}">✏️</view>
+        <view class="cs-step {{currentSession.currentStep > 3 ? 'done' : ''}} {{currentSession.currentStep === 3 ? 'active' : ''}}"><image class="icon-repl" src="/images/icons/mark.png" mode="aspectFit" /></view>
         <view class="cs-line {{currentSession.currentStep > 3 ? 'done' : ''}}"></view>
-        <view class="cs-step {{currentSession.currentStep > 4 ? 'done' : ''}} {{currentSession.currentStep === 4 ? 'active' : ''}}">🎯</view>
+        <view class="cs-step {{currentSession.currentStep > 4 ? 'done' : ''}} {{currentSession.currentStep === 4 ? 'active' : ''}}"><image class="icon-repl" src="/images/icons/target.png" mode="aspectFit" /></view>
         <view class="cs-line {{currentSession.currentStep > 4 ? 'done' : ''}}"></view>
-        <view class="cs-step {{currentSession.currentStep > 5 ? 'done' : ''}} {{currentSession.currentStep === 5 ? 'active' : ''}}">💬</view>
+        <view class="cs-step {{currentSession.currentStep > 5 ? 'done' : ''}} {{currentSession.currentStep === 5 ? 'active' : ''}}"><image class="icon-repl" src="/images/icons/chat.png" mode="aspectFit" /></view>
       </view>
       <text class="cs-step-name">第 {{currentSession.currentStep}}/5 步 · {{currentSession.stepName}}</text>
     </view>
@@ -37,7 +37,7 @@
 
   <!-- ★ 历史文章入口 -->
   <view class="article-history-btn" bindtap="onViewArticleHistory">
-    <text class="ah-icon">📖</text>
+    <image class="icon-repl ah-icon" src="/images/icons/book.png" mode="aspectFit" />
     <text class="ah-text">历史文章</text>
     <text class="ah-arrow">›</text>
   </view>

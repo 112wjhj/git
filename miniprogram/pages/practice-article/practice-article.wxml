@@ -15,7 +15,7 @@
 
     <!-- ★ 选词入口 -->
     <view class="word-picker-entry" bindtap="onOpenWordPicker">
-      <text class="wpe-icon">📋</text>
+      <image class="icon-repl wpe-icon" src="/images/icons/list.png" mode="aspectFit" />
       <view class="wpe-info">
         <text class="wpe-text">选择单词</text>
         <text class="wpe-count">{{unusedWordCount}} 个单词可选</text>
@@ -44,7 +44,8 @@
 
     <!-- ★ 全局开关：显示/收起所有知识卡片 -->
     <view class="translation-toggle" bindtap="onToggleAllCards">
-      <text class="tt-text">{{showAllCards ? '📌 收起全部讲解' : '👁 显示全部讲解'}}</text>
+      <view class="tt-text" wx:if="{{showAllCards}}"><image class="icon-repl" src="/images/icons/pin.png" mode="aspectFit" />收起全部讲解</view>
+      <view class="tt-text" wx:else><image class="icon-repl" src="/images/icons/eye.png" mode="aspectFit" />显示全部讲解</view>
     </view>
 
     <!-- 正文 -->
@@ -118,7 +119,7 @@
               </view>
             </block>
             <!-- 无笔记 → 写笔记按钮 -->
-            <view wx:else class="kc-note-btn" bindtap="onWriteNote" data-idx="{{index}}">📝 写笔记</view>
+            <view wx:else class="kc-note-btn" bindtap="onWriteNote" data-idx="{{index}}"><image class="btn-icon-sm" src="/images/icons/pen.png" mode="aspectFit" />写笔记</view>
           </view>
         </view>
       </view>

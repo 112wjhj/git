@@ -15,7 +15,7 @@
 
   <!-- ===== 空状态 ===== -->
   <view class="status-box" wx:elif="{{phase === 'empty'}}">
-    <text class="empty-icon">📭</text>
+    <image class="empty-icon" src="/images/icons/mailbox.png" mode="aspectFit" />
     <text class="empty-title">{{emptyTitle}}</text>
     <text class="empty-desc">{{emptyMsg}}</text>
     <view class="btn btn-primary btn-lg" bindtap="onBackHome" style="margin-top: var(--space-xl)">
@@ -37,7 +37,7 @@
     <view class="quiz-word-wrap">
       <view class="quiz-word" bindtap="onPlaySound" data-word="{{currentQ.word}}">
         <text class="quiz-word-text">{{currentQ.word}}</text>
-        <text class="quiz-sound-icon">🔊</text>
+        <image class="icon-repl quiz-sound-icon" src="/images/icons/speaker.png" mode="aspectFit" />
       </view>
       <text class="quiz-phonetic" wx:if="{{currentQ.phonetic}}">{{currentQ.phonetic}}</text>
     </view>
@@ -92,7 +92,7 @@
         <text class="result-meta-item">⏱️ 用时 {{elapsed}} 秒</text>
       </view>
       <view class="result-actions">
-        <view class="btn btn-retry" bindtap="onRetry">🔄 再来一次</view>
+        <view class="btn btn-retry" bindtap="onRetry"><image class="btn-icon" src="/images/icons/refresh.png" mode="aspectFit" />再来一次</view>
         <view class="btn btn-home" bindtap="onBackHome">返回首页</view>
       </view>
     </view>

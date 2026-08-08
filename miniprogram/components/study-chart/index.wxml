@@ -1,7 +1,7 @@
 <view class="chart-card">
   <!-- 标题 + 7/30 切换 -->
   <view class="chart-header">
-    <text class="chart-title">📊 学习趋势</text>
+    <text class="chart-title"><image class="section-icon" src="/images/icons/chart.png" mode="aspectFit" /> 学习趋势</text>
     <view class="chart-tabs">
       <text class="chart-tab {{range === 7 ? 'active' : ''}}"
             catchtap="onSwitchRange" data-range="7">7天</text>

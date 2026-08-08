@@ -8,8 +8,8 @@
         <text class="dh-arrow">{{showScene ? '▼' : '▶'}}</text>
       </view>
       <view class="dh-stats">
-        <text class="dh-stat">💬 第 {{turnCount}} 轮{{!turnLimitReached && turnCount < 15 ? '/' + 15 : ''}}</text>
-        <text class="dh-stat">📚 {{usedWordCount}}/{{coreWords.length}}</text>
+        <view class="dh-stat"><image class="icon-repl" src="/images/icons/chat.png" mode="aspectFit" />第 {{turnCount}} 轮{{!turnLimitReached && turnCount < 15 ? '/' + 15 : ''}}</view>
+        <text class="dh-stat"><image class="btn-icon" src="/images/icons/library.png" mode="aspectFit" />{{usedWordCount}}/{{coreWords.length}}</text>
       </view>
     </view>
     <view class="dh-scene-detail" wx:if="{{showScene}}">{{sceneDetail}}</view>
@@ -32,7 +32,7 @@
           <text class="msg-text">{{item.content}}</text>
           <!-- 语法纠正 -->
           <view class="msg-correction" wx:if="{{item.correction}}">
-            <text class="mc-label">✏️ 正确表达：</text>
+            <view class="mc-label"><image class="icon-repl" src="/images/icons/mark.png" mode="aspectFit" />正确表达：</view>
             <text class="mc-text">{{item.correction}}</text>
           </view>
           <text class="mc-tips" wx:if="{{item.grammarTips}}">{{item.grammarTips}}</text>
@@ -68,7 +68,7 @@
 
   <!-- 底部输入栏 -->
   <view class="input-bar" wx:if="{{!showSummary}}">
-    <view class="ib-words-toggle" bindtap="onToggleWordsRef">📚</view>
+    <view class="ib-words-toggle" bindtap="onToggleWordsRef"><image class="btn-icon" src="/images/icons/library.png" mode="aspectFit" /></view>
     <input class="ib-input" placeholder="Type your message..." bindinput="onInput" value="{{inputText}}" bindconfirm="onSend" adjust-position="{{true}}" />
     <view class="ib-send {{inputText ? '' : 'disabled'}}" bindtap="onSend">发送</view>
   </view>
@@ -87,7 +87,7 @@
       <!-- ★ 对话单词清单（折叠） -->
       <view class="sum-words" wx:if="{{dialogWords.length > 0}}">
         <view class="sw-header" bindtap="onToggleWordList">
-          <text class="sw-title">📖 对话中使用的单词（{{dialogWords.length}}）</text>
+          <view class="sw-title"><image class="icon-repl" src="/images/icons/book.png" mode="aspectFit" />对话中使用的单词（{{dialogWords.length}}）</view>
           <text class="sw-arrow">{{showWordList ? '▼' : '▶'}}</text>
         </view>
         <view class="sw-list" wx:if="{{showWordList}}">
@@ -100,7 +100,7 @@
       </view>
       <!-- ★ 复习提醒按钮 -->
       <view class="sum-reminder" wx:if="{{!reminderSaved}}" bindtap="onSaveReminder">
-        <text class="sr-icon">🔔</text>
+        <image class="icon-repl sr-icon" src="/images/icons/bell.png" mode="aspectFit" />
         <text class="sr-text">明天提醒我复习这些单词</text>
       </view>
       <view class="sum-reminder saved" wx:else>

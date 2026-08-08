@@ -68,8 +68,8 @@
   border: 2rpx solid #FFDCC2;
 }
 .checkin-team {
-  background: linear-gradient(135deg, #EEF2FF 0%, #EDE9FE 100%);
-  border: 2rpx solid var(--color-primary-light);
+  background: linear-gradient(135deg, #DFE7FF 0%, #C9D4FF 100%);
+  border: 2rpx solid #A5B4FC;
 }
 
 .checkin-card-arrow {

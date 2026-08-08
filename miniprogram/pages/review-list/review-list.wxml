@@ -15,7 +15,7 @@
 
     <!-- ★ 复习标记词按钮（紧凑卡片，固定在列表最上方） -->
     <view class="marked-entry" wx:if="{{markedCount > 0}}" bindtap="onMarkedReview">
-      <text class="me-icon">📌</text>
+      <image class="icon-repl me-icon" src="/images/icons/pin.png" mode="aspectFit" />
       <text class="me-text">复习标记词</text>
       <text class="me-count">共{{markedCount}}个</text>
       <text class="me-arrow">›</text>

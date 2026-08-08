@@ -64,7 +64,7 @@
       <view class="word-main">
         <text class="word-frq frq-{{currentWord.frq}}" wx:if="{{currentWord.frq}}">{{currentWord.frq === 1 ? '高' : currentWord.frq === 2 ? '中' : '低'}}</text>
         <text class="word-text" bindtap="onPlaySound">{{currentWord.word}}</text>
-        <text class="word-sound-icon" bindtap="onPlaySound">🔊</text>
+        <image class="icon-repl word-sound-icon" src="/images/icons/speaker.png" mode="aspectFit" bindtap="onPlaySound" />
       </view>
 
       <!-- 自然拼读音节划分 -->
@@ -96,13 +96,13 @@
           </view>
         <!-- 例句（融入释义区域） -->
         <view class="word-example" wx:if="{{exampleEn}}">
-          <view class="example-label">💬 例句</view>
+          <view class="example-label"><image class="icon-repl" src="/images/icons/chat.png" mode="aspectFit" />例句</view>
           <text class="example-en">{{exampleEn}}</text>
           <text class="example-zh">{{exampleZh}}</text>
         </view>
         </view>
         <view class="meaning-placeholder" wx:else>
-          <text class="placeholder-icon">👀</text>
+          <text class="placeholder-icon"><image class="placeholder-icon" src="/images/icons/eye2.png" mode="aspectFit" /></text>
           <text class="placeholder-text">点击查看释义</text>
           <text class="placeholder-hint">先自己回忆一下</text>
         </view>
@@ -110,26 +110,26 @@
 
       <!-- 标记按钮 + 造句按钮 -->
       <view class="mark-bar {{currentWord.marked ? 'on' : ''}}" bindtap="onToggleMark">
-        <text class="mark-icon">{{currentWord.marked ? '🏷️' : '🏷'}}</text>
+        <image class="mark-icon" src="/images/icons/tag.png" mode="aspectFit" />
         <text class="mark-text">{{currentWord.marked ? '已标记·没印象' : '标记为没印象'}}</text>
       </view>
       <!-- 非会员：灰色锁定按钮 或 小标志 -->
       <block wx:if="{{!isArticleVip}}">
         <view class="sentence-row" wx:if="{{!aiBtnHidden}}">
           <view class="sentence-bar locked" bindtap="onLockedAiBtnTap">
-            <text class="sentence-icon">🔒</text>
+            <image class="icon-repl sentence-icon" src="/images/icons/lock.png" mode="aspectFit" />
             <text class="sentence-text">AI 造句生成短文</text>
           </view>
           <view class="ai-btn-close" catchtap="onHideAiBtn">✕</view>
         </view>
         <view class="ai-btn-mini" wx:else catchtap="onShowAiBtn">
-          <text class="ai-btn-mini-icon">🔒</text>
+          <image class="icon-repl ai-btn-mini-icon" src="/images/icons/lock.png" mode="aspectFit" />
         </view>
       </block>
       <!-- 会员：正常态 -->
       <view class="sentence-row" wx:else>
         <view class="sentence-bar" bindtap="onMarkForSentence">
-          <text class="sentence-icon">✍️</text>
+          <text class="sentence-icon"><image class="icon-repl" src="/images/icons/write.png" mode="aspectFit" /></text>️
           <text class="sentence-text">加入造句{{aiSentenceWords.length > 0 ? ' (' + aiSentenceWords.length + ')' : ''}}</text>
         </view>
         <view class="sentence-gen-btn {{aiSentenceWords.length >= 3 ? 'ready' : ''}}" bindtap="onOpenSentenceSelect" wx:if="{{aiSentenceWords.length > 0}}">
@@ -139,7 +139,7 @@
       <!-- ★ 单词详解按钮 -->
       <view class="sentence-row">
         <view class="sentence-bar" bindtap="onMarkForDetail">
-          <text class="sentence-icon">📖</text>
+          <image class="icon-repl sentence-icon" src="/images/icons/book.png" mode="aspectFit" />
           <text class="sentence-text">单词详解{{detailMarkedCount > 0 ? ' (' + detailMarkedCount + ')' : ''}}</text>
         </view>
         <view class="sentence-gen-btn ready" wx:if="{{detailMarked}}" catchtap="noop">
@@ -216,7 +216,7 @@
 
       <!-- ★ 标记词复习总结 -->
       <view class="done-marked-summary" wx:if="{{markedReviewSummary}}">
-        <text class="dms-title">📌 标记词复习完成</text>
+        <view class="dms-title"><image class="section-icon" src="/images/icons/pin.png" mode="aspectFit" />标记词复习完成</view>
         <view class="dms-stats">
           <text class="dms-item">共 {{markedReviewSummary.total}} 词</text>
           <text class="dms-item known">认识 {{markedReviewSummary.known}}</text>
@@ -235,7 +235,7 @@
       </view>
 
       <view class="btn btn-quick-test" bindtap="onQuickTest">
-        <text class="qt-icon">⚡</text>
+        <image class="btn-icon qt-icon" src="/images/icons/bolt.png" mode="aspectFit" />
         <view class="qt-text">
           <text class="qt-title">极速自测</text>
           <text class="qt-desc">30秒检测今日记忆效果</text>
@@ -244,7 +244,7 @@
       <view class="btn btn-primary btn-lg" bindtap="onBackHome" style="width: 100%; margin-top: var(--space-lg)">
         返回首页
       </view>
-      <view class="btn btn-share-lg" bindtap="onSharePoster" wx:if="{{posterData}}" style="width: 100%; margin-top: 24rpx;">📮 分享打卡海报</view>
+      <view class="btn btn-share-lg" bindtap="onSharePoster" wx:if="{{posterData}}" style="width: 100%; margin-top: 24rpx;"><image class="btn-icon" src="/images/icons/mail.png" mode="aspectFit" /> 分享打卡海报</view>
     </view>
   </view>
 

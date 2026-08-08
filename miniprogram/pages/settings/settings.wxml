@@ -12,9 +12,9 @@
     </view>
   </view>
 
-  <!-- 💎 会员中心 -->
+  <!-- 会员中心 -->
   <view class="section">
-    <view class="section-title">💎 会员中心</view>
+    <view class="section-title"><image class="section-icon" src="/images/icons/diamond.png" mode="aspectFit" />会员中心</view>
     <view class="member-card {{vipLevel !== 'free' ? 'member-active' : ''}}">
       <view class="member-status">
         <text class="ms-label">当前状态</text>
@@ -36,9 +36,9 @@
     </view>
   </view>
 
-  <!-- 🔔 复习提醒 -->
+  <!-- 复习提醒 -->
   <view class="section">
-    <view class="section-title">🔔 复习提醒</view>
+    <view class="section-title"><image class="section-icon" src="/images/icons/bell.png" mode="aspectFit" />复习提醒</view>
     <view class="notify-card" bindtap="onToggleReviewNotify">
       <view class="nc-info">
         <text class="nc-title">订阅消息提醒</text>
@@ -59,9 +59,9 @@
     </picker>
   </view>
 
-  <!-- 💾 数据管理中心 -->
+  <!-- 数据管理中心 -->
   <view class="section">
-    <view class="section-title">💾 数据管理中心</view>
+    <view class="section-title"><image class="section-icon" src="/images/icons/disk.png" mode="aspectFit" />数据管理中心</view>
     <view class="dm-card">
       <view class="dm-row">
         <view class="dm-info">
@@ -78,7 +78,7 @@
           <text class="dm-sync-tag dm-sync-synced" wx:if="{{syncStatus === 'synced'}}">✅ 已同步</text>
         </view>
         <view class="dm-sync-row">
-          <text class="dm-sync-label">📱 本地记录</text>
+          <text class="dm-sync-label"><image class="icon-repl" src="/images/icons/phone.png" mode="aspectFit" /> 本地记录</text>
           <text class="dm-sync-time">{{lastBackupText || '无记录'}}</text>
         </view>
       </view>
@@ -129,9 +129,9 @@
     </view>
   </view>
 
-  <!-- 🧠 智能加练 -->
+  <!-- 智能加练 -->
   <view class="section">
-    <view class="section-title">🧠 智能加练</view>
+    <view class="section-title"><image class="section-icon" src="/images/icons/brain.png" mode="aspectFit" />智能加练</view>
     <view class="notify-card">
       <view class="nc-info">
         <text class="nc-title">智能加练</text>
@@ -141,9 +141,9 @@
     </view>
   </view>
 
-  <!-- 🔊 发音测试 -->
+  <!-- 发音测试 -->
   <view class="section">
-    <view class="section-title">🔊 发音测试</view>
+    <view class="section-title"><image class="section-icon" src="/images/icons/speaker.png" mode="aspectFit" />发音测试</view>
     <view class="notify-card" bindtap="onTestAudio">
       <view class="nc-info">
         <text class="nc-title">测试单词发音</text>
@@ -153,13 +153,13 @@
     </view>
   </view>
 
-  <!-- 💬 意见反馈 -->
+  <!-- 意见反馈 -->
   <view class="section">
-    <view class="section-title">💬 意见反馈</view>
+    <view class="section-title"><image class="section-icon" src="/images/icons/chat.png" mode="aspectFit" />意见反馈</view>
     <view class="feedback-card">
       <text class="fb-desc">欢迎提交使用建议、功能需求或 Bug 问题</text>
       <view class="fb-tip">
-        <text class="fb-tip-icon">💡</text>
+        <image class="icon-repl fb-tip-icon" src="/images/icons/bulb.png" mode="aspectFit" />
         <text class="fb-tip-text">推荐点击右上角「···」→「反馈」提交，那里我可以直接回复你，响应更快</text>
       </view>
       <textarea
@@ -179,56 +179,56 @@
     </view>
   </view>
 
-  <!-- 📋 使用说明 -->
+  <!-- 使用说明 -->
   <view class="section">
     <view class="notify-card" bindtap="onShowManual">
       <view class="nc-info">
-        <text class="nc-title">📋 使用说明</text>
+        <view class="nc-title"><image class="section-icon" src="/images/icons/list.png" mode="aspectFit" />使用说明</view>
         <text class="nc-desc">七遍学习法与时间规划</text>
       </view>
       <text class="nc-arrow">›</text>
     </view>
   </view>
 
-  <!-- 📰 更新日志 -->
+  <!-- 更新日志 -->
   <view class="section">
     <view class="notify-card" bindtap="onShowChangelog">
       <view class="nc-info">
-        <text class="nc-title">📰 更新日志</text>
+        <text class="nc-title"><image class="section-icon" src="/images/icons/news.png" mode="aspectFit" /> 更新日志</text>
         <text class="nc-desc">看看这个版本更新了什么</text>
       </view>
       <text class="nc-arrow">›</text>
     </view>
   </view>
 
-  <!-- 📄 会员服务协议 -->
+  <!-- 会员服务协议 -->
   <view class="section">
     <view class="notify-card" bindtap="onOpenAgreement">
       <view class="nc-info">
-        <text class="nc-title">📄 会员服务协议</text>
+        <text class="nc-title"><image class="section-icon" src="/images/icons/doc.png" mode="aspectFit" /> 会员服务协议</text>
         <text class="nc-desc">会员服务、购买与退款说明</text>
       </view>
       <text class="nc-arrow">›</text>
     </view>
   </view>
 
-  <!-- 🔧 高级 / 维护（折叠区） -->
+  <!-- 高级 / 维护（折叠区） -->
   <view class="section">
     <view class="notify-card" bindtap="onToggleMaint">
       <view class="nc-info">
-        <text class="nc-title">🔧 高级 / 维护</text>
+        <view class="nc-title"><image class="section-icon" src="/images/icons/gear.png" mode="aspectFit" />高级 / 维护</view>
         <text class="nc-desc">份数重置、时间线修复等</text>
       </view>
       <text class="nc-arrow">{{maintOpen ? '▲' : '▼'}}</text>
     </view>
     <view hidden="{{!maintOpen}}" class="maint-body">
-      <view class="maint-row" bindtap="onPreloadAudio">🎵 预载发音</view>
-      <view class="maint-row" bindtap="onResetPart">⚙ 重置当前及之后份</view>
-      <view class="maint-row" bindtap="onReshuffleParts">🔀 重分剩余份</view>
-      <view class="maint-row" bindtap="onFixTimeline">🔧 修复复习时间线</view>
-      <view class="maint-row" bindtap="onResetToday">♻ 重置今日新词</view>
-      <view class="maint-row danger" bindtap="onReset">🗑 清空当前词库进度</view>
-      <view class="maint-row" bindtap="onDebugTap" data-debugtap="1">🛠 开发者调试面板</view>
+      <view class="maint-row" bindtap="onPreloadAudio"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />预载发音</view> 预载发音
+      <view class="maint-row" bindtap="onResetPart"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />重置当前及之后份</view>
+      <view class="maint-row" bindtap="onReshuffleParts"><image class="btn-icon" src="/images/icons/swap.png" mode="aspectFit" />重分剩余份</view> 重分剩余份
+      <view class="maint-row" bindtap="onFixTimeline"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />修复复习时间线</view>
+      <view class="maint-row" bindtap="onResetToday"><image class="btn-icon" src="/images/icons/recycle.png" mode="aspectFit" />重置今日新词</view> 重置今日新词
+      <view class="maint-row danger" bindtap="onReset"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清空当前词库进度</view>
+      <view class="maint-row" bindtap="onDebugTap" data-debugtap="1"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />开发者调试面板</view>
     </view>
   </view>
 
@@ -237,23 +237,23 @@
     <text class="ch-text">交流反馈 · 微信号 Ww057854</text>
   </view>
 
-  <!-- ===== 🛠 开发者调试面板 ===== -->
+  <!-- ===== 开发者调试面板 ===== -->
   <view class="debug-mask" wx:if="{{debugPanelOpen}}" bindtap="onDebugClose">
     <view class="debug-card" catchtap="noop">
       <view class="debug-header">
-        <text class="debug-title">🛠 开发者调试面板</text>
+        <view class="debug-title"><image class="section-icon" src="/images/icons/gear.png" mode="aspectFit" />开发者调试面板</view>
         <text class="debug-close" bindtap="onDebugClose">✕</text>
       </view>
       <view class="debug-body">
-        <view class="debug-btn debug-btn-demo" bindtap="onDebugDemoDetail">🖼 演示详解弹窗（本地假数据）</view>
-        <view class="debug-btn debug-btn-e2e" bindtap="onDebugE2ETest">🚀 端到端测试：混元AI详解（真实）</view>
-        <view class="debug-btn debug-btn-test" bindtap="onDebugTestDetail">🔬 测试：五维详解生成（abandon）</view>
-        <view class="debug-btn" bindtap="onDebugSimulateFew">📝 模拟完成学习（少量标记：5 词）</view>
-        <view class="debug-btn" bindtap="onDebugSimulateMany">📚 模拟完成学习（大量标记：25 词）</view>
-        <view class="debug-btn" bindtap="onDebugSimulateNone">🚫 模拟完成学习（无标记）</view>
-        <view class="debug-btn debug-btn-danger" bindtap="onDebugClear">🗑 清空测试数据</view>
-        <view class="debug-btn" bindtap="onDebugShowMarked">👁 查看今日标记单词</view>
-        <view class="debug-btn debug-btn-warn" bindtap="onDebugForceGenerate">⚡ 强制生成详解</view>
+        <view class="debug-btn debug-btn-demo" bindtap="onDebugDemoDetail"><image class="btn-icon" src="/images/icons/image.png" mode="aspectFit" />演示详解弹窗（本地假数据）</view>
+        <view class="debug-btn debug-btn-e2e" bindtap="onDebugE2ETest"><image class="btn-icon" src="/images/icons/rocket.png" mode="aspectFit" />端到端测试：混元AI详解（真实）</view>
+        <view class="debug-btn debug-btn-test" bindtap="onDebugTestDetail"><image class="btn-icon" src="/images/icons/lab.png" mode="aspectFit" />测试：五维详解生成（abandon）</view> 测试：五维详解生成（abandon）
+        <view class="debug-btn" bindtap="onDebugSimulateFew"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />模拟完成学习（少量标记：5 词）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateMany"><image class="btn-icon" src="/images/icons/library.png" mode="aspectFit" />模拟完成学习（大量标记：25 词）</view> 模拟完成学习（大量标记：25 词）
+        <view class="debug-btn" bindtap="onDebugSimulateNone"><image class="btn-icon" src="/images/icons/ban.png" mode="aspectFit" />模拟完成学习（无标记）</view> 模拟完成学习（无标记）
+        <view class="debug-btn debug-btn-danger" bindtap="onDebugClear"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清空测试数据</view>
+        <view class="debug-btn" bindtap="onDebugShowMarked"><image class="btn-icon" src="/images/icons/eye.png" mode="aspectFit" />查看今日标记单词</view>
+        <view class="debug-btn debug-btn-warn" bindtap="onDebugForceGenerate"><image class="btn-icon" src="/images/icons/bolt.png" mode="aspectFit" />强制生成详解</view>
       </view>
       <view class="debug-footer">
         <text class="debug-note">DEBUG_MODE=true · 上线前关闭</text>
@@ -265,7 +265,7 @@
   <view class="wd-mask" wx:if="{{wordDetailOpen}}" bindtap="onCloseWordDetail">
     <view class="wd-panel" catchtap="noop">
       <view class="wd-header">
-        <text class="wd-title">🔍 单词详解</text>
+        <view class="wd-title"><image class="section-icon" src="/images/icons/search.png" mode="aspectFit" />单词详解</view>
         <text class="wd-close" bindtap="onCloseWordDetail">✕</text>
       </view>
       <scroll-view class="wd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
@@ -301,12 +301,12 @@
             <view class="wd-loading" wx:else>生成中...</view>
           </view>
           <view class="wd-section" wx:if="{{item.dynamicLocked}}">
-            <view class="wd-locked">🔒 开通会员，解锁 AI 联想记忆 + 联动例句</view>
+            <view class="wd-locked"><image class="icon-repl" src="/images/icons/lock.png" mode="aspectFit" />开通会员，解锁 AI 联想记忆 + 联动例句</view>
           </view>
         </view>
         <view class="wd-actions">
-          <view class="wd-btn wd-btn-primary" bindtap="onWdGenArticle">📝 用这些词生成短文</view>
-          <view class="wd-btn wd-btn-text {{canRegenerate ? '' : 'wd-btn-disabled'}}" bindtap="onWdRegenerate">🔄 再生成一批</view>
+          <view class="wd-btn wd-btn-primary" bindtap="onWdGenArticle"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />用这些词生成短文</view>
+          <view class="wd-btn wd-btn-text {{canRegenerate ? '' : 'wd-btn-disabled'}}" bindtap="onWdRegenerate"><image class="btn-icon" src="/images/icons/refresh.png" mode="aspectFit" /> 再生成一批</view>
         </view>
       </scroll-view>
     </view>
@@ -325,7 +325,7 @@
     <view class="guide-card manual-card" catchtap="noop">
       <view class="guide-title">使用说明</view>
       <view class="manual-block">
-        <view class="manual-block-title">📐 记忆时间轴</view>
+        <view class="manual-block-title"><image class="section-icon" src="/images/icons/ruler.png" mode="aspectFit" />记忆时间轴</view>
         <view class="manual-block-body">
           <text class="manual-line">第1遍 初次背诵</text>
           <text class="manual-line sub">第2遍 立刻复习（首次背完马上过一遍）</text>
@@ -348,7 +348,7 @@
         </view>
       </view>
       <view class="manual-block">
-        <view class="manual-block-title">🎯 能做到什么</view>
+        <view class="manual-block-title"><image class="section-icon" src="/images/icons/target.png" mode="aspectFit" />能做到什么</view>
         <view class="manual-block-body">
           <text class="manual-line">• 零操心：选好词库 → 每天点「开始学习」 → 到点复习</text>
           <text class="manual-line">• 不用自己算时间：复习提醒完全自动，到时间就出现</text>

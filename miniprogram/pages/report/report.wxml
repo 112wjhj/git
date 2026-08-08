@@ -22,7 +22,7 @@
   <!-- ===== 空状态 ===== -->
   <view class="empty-state" wx:elif="{{emptyState}}">
     <view class="empty-card">
-      <text class="empty-icon">📚</text>
+      <image class="empty-icon" src="/images/icons/library.png" mode="aspectFit" />
       <text class="empty-title">还没有学习记录</text>
       <text class="empty-desc">先去学习几天单词，再来查看本月学习报告吧</text>
       <view class="empty-btn" bindtap="onGoStudy">去学习</view>
@@ -43,7 +43,7 @@
         <text class="header-title">学习报告</text>
       </view>
       <view class="regen-btn" bindtap="onRegenerate">
-        <text>🔄 刷新</text>
+        <text><image class="btn-icon" src="/images/icons/refresh.png" mode="aspectFit" />刷新</text>
       </view>
     </view>
 
@@ -103,8 +103,8 @@
                 </view>
               </view>
               <view class="chart-legend">
-                <text class="legend-item">📊 峰值：{{stats.peakDay.date}} 学了 {{stats.peakDay.count}} 个</text>
-                <text class="legend-item">📈 日均：{{stats.avgPerDay}} 个/天</text>
+                <view class="legend-item"><image class="icon-repl" src="/images/icons/chart.png" mode="aspectFit" />峰值：{{stats.peakDay.date}} 学了 {{stats.peakDay.count}} 个</view>
+                <text class="legend-item"><image class="icon-repl" src="/images/icons/trend.png" mode="aspectFit" />日均：{{stats.avgPerDay}} 个/天</text>
               </view>
             </view>
 
@@ -193,7 +193,7 @@
 
             <!-- 建议列表 -->
             <view class="suggestion-box" wx:if="{{suggestions.length > 0}}">
-              <text class="suggestion-title">💡 下月学习建议</text>
+              <view class="suggestion-title"><image class="icon-repl" src="/images/icons/bulb.png" mode="aspectFit" />下月学习建议</view>
               <view class="suggestion-item" wx:for="{{suggestions}}" wx:key="index">
                 <text class="suggestion-num">{{index + 1}}</text>
                 <text class="suggestion-text">{{item}}</text>
@@ -208,7 +208,7 @@
 
             <!-- 分享按钮 -->
             <button class="share-btn" open-type="share">
-              <text>📤 分享给好友</text>
+              <text><image class="btn-icon" src="/images/icons/share.png" mode="aspectFit" />分享给好友</text>
             </button>
           </view>
         </scroll-view>

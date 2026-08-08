@@ -18,7 +18,7 @@
   <!-- 文章参考（折叠） -->
   <view class="reference-area" wx:if="{{referenceSentences.length > 0}}">
     <view class="ref-header" bindtap="onToggleRef">
-      <text class="ref-title">📖 文章参考<text class="ai-gen-tag">AI生成</text></text>
+      <view class="ref-title"><image class="icon-repl" src="/images/icons/book.png" mode="aspectFit" />文章参考<text class="ai-gen-tag">AI生成</text></view>
       <text class="ref-arrow">{{showRef ? '▼' : '▶'}}</text>
     </view>
     <view class="ref-body" wx:if="{{showRef}}">
@@ -39,7 +39,7 @@
   <!-- ★ 造句指南（折叠） -->
   <view class="guide-area">
     <view class="guide-header" bindtap="onToggleGuide">
-      <text class="guide-title">📝 造句指南 — 6123456</text>
+      <view class="guide-title"><image class="icon-repl" src="/images/icons/pen.png" mode="aspectFit" />造句指南 — 6123456</view>
       <text class="guide-arrow">{{showGuide ? '▼' : '▶'}}</text>
     </view>
     <view class="guide-body" wx:if="{{showGuide}}">
@@ -51,31 +51,31 @@
       </view>
       <view class="guide-item">
         <text class="gi-num gi-1">1</text>
-        <text class="gi-label">👤 主语</text>
+        <text class="gi-label"><image class="btn-icon" src="/images/icons/person.png" mode="aspectFit" />主语</text>
         <text class="gi-q">谁？</text>
         <text class="gi-ex">I / She / The cat / My mother</text>
       </view>
       <view class="guide-item">
         <text class="gi-num gi-2">2</text>
-        <text class="gi-label">🏃 谓语</text>
+        <text class="gi-label"><image class="btn-icon" src="/images/icons/run.png" mode="aspectFit" />谓语</text>
         <text class="gi-q">做什么？</text>
         <text class="gi-ex">run / think / eat / is</text>
       </view>
       <view class="guide-item">
         <text class="gi-num gi-3">3</text>
-        <text class="gi-label">🎯 宾语</text>
+        <view class="gi-label"><image class="icon-repl" src="/images/icons/target.png" mode="aspectFit" />宾语</view>
         <text class="gi-q">对谁/什么？</text>
         <text class="gi-ex">a book / him / coffee</text>
       </view>
       <view class="guide-item">
         <text class="gi-num gi-4">4</text>
-        <text class="gi-label">🔧 方式</text>
+        <view class="gi-label"><image class="icon-repl" src="/images/icons/gear.png" mode="aspectFit" />方式</view>
         <text class="gi-q">怎样做？</text>
         <text class="gi-ex">quickly / with joy / by bus</text>
       </view>
       <view class="guide-item">
         <text class="gi-num gi-5">5</text>
-        <text class="gi-label">📍 地点</text>
+        <text class="gi-label"><image class="btn-icon" src="/images/icons/location.png" mode="aspectFit" />地点</text>
         <text class="gi-q">在哪里？</text>
         <text class="gi-ex">at school / in the park / at home</text>
       </view>

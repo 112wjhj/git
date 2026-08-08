@@ -14,7 +14,7 @@
       </view>
       <view class="status-divider"></view>
       <view class="status-item">
-        <text class="status-num">{{isPro ? '∞' : '🔒'}}</text>
+        <text class="status-num" wx:if="{{isPro}}">∞</text><image wx:else class="status-lock-img" src="/images/icons/lock.png" mode="aspectFit" />
         <text class="status-label">{{isPro ? '会员无限' : '需开通'}}</text>
       </view>
     </view>
@@ -22,7 +22,7 @@
 
   <!-- ===== 语境练习场入口 ===== -->
   <view class="practice-entry" bindtap="onGoPractice">
-    <text class="pe-icon">🎯</text>
+    <image class="btn-icon pe-icon" src="/images/icons/target.png" mode="aspectFit" />
     <view class="pe-info">
       <text class="pe-title">语境练习场</text>
       <text class="pe-desc">5 步学习流 · 单词蜕变</text>
@@ -32,7 +32,7 @@
 
   <!-- ===== 空状态 ===== -->
   <view class="empty-state" wx:if="{{totalLearned === 0}}">
-    <text class="empty-icon">📚</text>
+    <image class="empty-icon" src="/images/icons/library.png" mode="aspectFit" />
     <text class="empty-title">还没有学习记录</text>
     <text class="empty-desc">先去学习一些单词，再来生成 AI 语境短文吧</text>
   </view>
@@ -68,7 +68,7 @@
       <!-- 生成按钮 -->
       <view class="generate-bar">
         <view class="generate-btn-inline {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
-          <text wx:if="{{!generating}}">✨ 生成短文{{selectedCount > 0 ? '（' + selectedCount + ' 个单词）' : ''}}</text>
+          <text wx:if="{{!generating}}"><image class="btn-icon" src="/images/icons/sparkle.png" mode="aspectFit" />生成短文{{selectedCount > 0 ? '（' + selectedCount + ' 个单词）' : ''}}</text>
           <text wx:else>创作中...</text>
         </view>
       </view>
@@ -80,7 +80,7 @@
 
       <!-- ★ 「笔灵」智能风格匹配提示 -->
       <view class="genre-match-hint" wx:if="{{showGenreMatch && autoGenreMatch}}">
-        <text class="genre-match-icon">✨</text>
+        <image class="genre-match-icon" src="/images/icons/sparkle.png" mode="aspectFit" />
         <view class="genre-match-text">
           <text class="genre-match-title">「笔灵」已根据你的单词，自动匹配了【{{autoGenreMatch.genreLabel}}】风格</text>
           <text class="genre-match-detail" wx:if="{{autoGenreMatch.hitKeywords.length > 0}}">命中关键词：{{autoGenreMatch.hitKeywords}}</text>
@@ -90,7 +90,7 @@
       <scroll-view class="genre-scroll" scroll-x enhanced show-scrollbar="{{false}}">
         <!-- ★ 推荐（系统智能匹配，默认选中，所有用户可用） -->
         <view class="genre-card genre-recommend {{selectedGenre === 'biling' ? 'active' : ''}}" bindtap="onGenreSelect" data-key="biling">
-          <text class="genre-emoji">✨</text>
+          <image class="genre-emoji" src="/images/icons/sparkle.png" mode="aspectFit" />
           <text class="genre-label">推荐</text>
         </view>
         <!-- 手动选择风格（非会员锁定） -->
@@ -98,7 +98,7 @@
               wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
           <text class="genre-emoji">{{item.emoji}}</text>
           <text class="genre-label">{{item.label}}</text>
-          <text class="genre-lock" wx:if="{{!isGenreVip}}">🔒</text>
+          <image class="icon-repl genre-lock" src="/images/icons/lock.png" mode="aspectFit" wx:if="{{!isGenreVip}}" />
         </view>
       </scroll-view>
     </view>
@@ -108,14 +108,14 @@
       <view class="grammar-header" bindtap="onToggleGrammarPanel">
         <text class="grammar-header-title">语法句型</text>
         <text class="grammar-header-count" wx:if="{{selectedGrammarCount > 0}}">已选 {{selectedGrammarCount}}</text>
-        <text class="grammar-header-lock" wx:if="{{!isPro}}">🔒</text>
+        <image class="icon-repl grammar-header-lock" src="/images/icons/lock.png" mode="aspectFit" wx:if="{{!isPro}}" />
         <text class="grammar-header-arrow">{{showGrammarPanel ? '▲' : '▼'}}</text>
       </view>
       <view class="grammar-panel" wx:if="{{showGrammarPanel}}">
-        <text class="grammar-tip" wx:if="{{selectedGrammarCount > 3}}">💡 选 1-3 种语法效果最佳，选太多会让文章不自然</text>
+        <view class="grammar-tip" wx:if="{{selectedGrammarCount > 3}}"><image class="icon-repl" src="/images/icons/bulb.png" mode="aspectFit" />选 1-3 种语法效果最佳，选太多会让文章不自然</view>
 
-        <!-- 📐 句型结构 -->
-        <view class="grammar-sub-title">📐 句型结构</view>
+        <!-- 句型结构 -->
+        <view class="grammar-sub-title"><image class="section-icon" src="/images/icons/ruler.png" mode="aspectFit" />句型结构</view>
         <view class="grammar-tags">
           <view class="grammar-tag {{selectedGrammar[item.key] ? 'selected' : ''}} {{!isPro ? 'locked' : ''}}"
             wx:for="{{grammarOptions}}" wx:key="key"
@@ -176,7 +176,7 @@
             <text>{{isFavorited ? '❤️ 已收藏' : '♡ 收藏'}}</text>
           </view>
           <view class="highlight-btn {{highlightMode ? 'active' : ''}}" catch:tap="onToggleHighlightMode">
-            <text>🖊️ {{highlightMode ? '标亮中' : '标亮'}}</text>
+            <text><image class="icon-repl" src="/images/icons/write.png" mode="aspectFit" />{{highlightMode ? '标亮中' : '标亮'}}</text>
           </view>
         </view>
 
@@ -211,7 +211,7 @@
       <!-- ★ 本文使用的句型列表（折叠） -->
       <view class="grammar-list-section" wx:if="{{article.grammarList.length > 0}}">
         <view class="grammar-list-header" bindtap="onToggleGrammarList">
-          <text>📐 本文使用的句型（{{article.grammarList.length}} 处）</text>
+          <view><image class="icon-repl" src="/images/icons/ruler.png" mode="aspectFit" />本文使用的句型（{{article.grammarList.length}} 处）</view>
           <text class="grammar-list-arrow">{{showGrammarList ? '▲' : '▼'}}</text>
         </view>
         <view class="grammar-list-body" wx:if="{{showGrammarList}}">
@@ -263,9 +263,9 @@
     <!-- ===== 操作按钮 ===== -->
     <view class="section" wx:if="{{showArticle}}">
       <view class="action-row">
-        <view class="action-btn" bindtap="onRegenerate">🔄 重新生成</view>
-        <view class="action-btn" bindtap="onChangeWords">🔀 换一批</view>
-        <view class="action-btn" bindtap="onPoster">🖼️ 炫耀一下</view>
+        <view class="action-btn" bindtap="onRegenerate"><image class="btn-icon" src="/images/icons/refresh.png" mode="aspectFit" />重新生成</view>
+        <view class="action-btn" bindtap="onChangeWords"><image class="btn-icon" src="/images/icons/swap.png" mode="aspectFit" /> 换一批</view>
+        <view class="action-btn" bindtap="onPoster"><image class="btn-icon" src="/images/icons/image.png" mode="aspectFit" />炫耀一下</view>
       </view>
     </view>
 
@@ -315,7 +315,7 @@
   <!-- ===== 连续打卡礼包 ===== -->
   <view class="gift-mask" wx:if="{{showStreakGift}}" bindtap="onStreakGiftClose">
     <view class="gift-card" catchtap="noop">
-      <view class="gift-title">🎁 学习成就礼包</view>
+      <view class="gift-title"><image class="btn-icon" src="/images/icons/gift.png" mode="aspectFit" />学习成就礼包</view>
       <view class="gift-body">
         <text class="gift-desc">恭喜你坚持连续打卡！这是对你努力的奖励：</text>
         <view class="gift-coupon">
@@ -341,7 +341,7 @@
         <text class="word-popup-phonetic" wx:if="{{wordPopup.phonetic}}">{{wordPopup.phonetic}}</text>
       </view>
       <view class="word-popup-speak" catchtap="onPlayWordAudio" data-word="{{wordPopup.word}}">
-        <text>🔊</text>
+        <image class="icon-repl" src="/images/icons/speaker.png" mode="aspectFit" />
       </view>
     </view>
     <view class="word-popup-meaning" wx:if="{{wordPopup.meaning}}">{{wordPopup.meaning}}</view>

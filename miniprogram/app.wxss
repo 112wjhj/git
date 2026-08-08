@@ -105,3 +105,36 @@
   .divider { margin: 10px 0; }
 }
 
+/* ============================================================
+   ★★ emoji 替换为 PNG 线性图标（蓝紫 #6366F1 风格，96px 透明底）
+   用法：行内小图标 .icon-repl / 区块标题 .section-icon /
+        按钮图标 .btn-icon（40rpx）/ 小按钮 .btn-icon-sm（32rpx）
+   ============================================================ */
+.icon-repl {
+  width: 32rpx;
+  height: 32rpx;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.section-icon {
+  width: 36rpx;
+  height: 36rpx;
+  vertical-align: middle;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+.btn-icon {
+  width: 40rpx;
+  height: 40rpx;
+  vertical-align: middle;
+  margin-right: 6rpx;
+  flex-shrink: 0;
+}
+.btn-icon-sm {
+  width: 32rpx;
+  height: 32rpx;
+  vertical-align: middle;
+  margin-right: 4rpx;
+  flex-shrink: 0;
+}
+

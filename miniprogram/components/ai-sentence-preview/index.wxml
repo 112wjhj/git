@@ -55,10 +55,10 @@
       <!-- 底部操作栏 -->
       <view class="asp-actions">
         <view class="asp-btn asp-btn-share" bindtap="onShare">
-          <text>📤 分享好友</text>
+          <text><image class="btn-icon" src="/images/icons/share.png" mode="aspectFit" /> 分享好友</text>
         </view>
         <view class="asp-btn asp-btn-save {{saved ? 'done' : ''}}" bindtap="onSave">
-          <text>{{saved ? '✓ 已保存' : '💾 保存'}}</text>
+          <text>{{saved ? '✓ 已保存' : '保存'}}</text>
         </view>
         <view class="asp-btn asp-btn-close" bindtap="onClose">
           <text>关闭</text>

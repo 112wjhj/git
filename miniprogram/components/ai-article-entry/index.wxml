@@ -1,6 +1,6 @@
 <view class="ai-entry {{generating ? 'loading' : ''}}" bindtap="onTap">
   <view class="ai-entry-top">
-    <text class="ai-entry-badge">🎁 AI 今日盲盒</text>
+    <text class="ai-entry-badge"><image class="section-icon" src="/images/icons/gift.png" mode="aspectFit" /> AI 今日盲盒</text>
     <text class="ai-entry-arrow">›</text>
   </view>
   <view class="ai-entry-body">

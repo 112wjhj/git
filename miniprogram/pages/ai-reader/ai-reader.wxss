@@ -75,6 +75,13 @@
   line-height: 1.2;
 }
 
+/* 状态区锁定图标（emoji 🔒 → PNG，尺寸匹配 56rpx 数字视觉） */
+.status-lock-img {
+  width: 44rpx;
+  height: 44rpx;
+  vertical-align: middle;
+}
+
 .status-label {
   font-size: var(--font-xs);
   color: var(--color-text-hint);
@@ -345,7 +352,8 @@
 }
 
 .genre-match-icon {
-  font-size: 32rpx;
+  width: 32rpx;
+  height: 32rpx;
   flex-shrink: 0;
 }
 
@@ -769,7 +777,8 @@
 }
 
 .genre-emoji {
-  font-size: 44rpx;
+  width: 44rpx;
+  height: 44rpx;
 }
 
 .genre-label {

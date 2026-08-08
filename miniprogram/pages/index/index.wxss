@@ -1131,14 +1131,26 @@
   text-align: center;
 }
 .hero-left {
-  background: var(--color-primary-light);
+  background: linear-gradient(135deg, #DFE7FF 0%, #C9D4FF 100%);
+  border: 2rpx solid #A5B4FC;
 }
 .hero-right {
-  background: var(--color-warning-light);
+  background: linear-gradient(135deg, #FDEBD2 0%, #FBD9A9 100%);
+  border: 2rpx solid #F5C477;
 }
 .hero-emoji {
   font-size: 52rpx;
-  line-height: 1;
+  /* ★ 固定行盒高度：emoji 字形在 iOS 上常超出 font-size 渲染，固定高度保证与图片图标严格等高 */
+  line-height: 52rpx;
+  height: 52rpx;
+  margin-bottom: 16rpx;
+}
+/* ★ 图片版卡片图标：与文字 emoji（.hero-emoji 52rpx + 16rpx 间距）等高，
+     保证左右卡片的标题行/按钮行严格平行对齐 */
+.hero-emoji-img {
+  width: 52rpx;
+  height: 52rpx;
+  margin-right: 0;
   margin-bottom: 16rpx;
 }
 .hero-title {
@@ -1160,7 +1172,9 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 44rpx;
+  /* ★ 与左侧 hero-mini-actions 实际行高一致（mini-btn 内含 40rpx 图标 + 12rpx 内边距 + 2rpx 边框 ≈ 54rpx），
+     保证左右卡片按钮行平行 */
+  min-height: 54rpx;
   font-size: 20rpx;
   color: var(--color-text-hint);
   margin-bottom: 16rpx;
@@ -1312,15 +1326,17 @@
   /* ★ 双按钮并排（确保等高对齐） */
   .hero-row { gap: 12px; margin: 0 16px 16px; }
   .hero-card { padding: 16px 10px 12px; border-radius: 10px; }
-  .hero-emoji { font-size: 26px; margin-bottom: 8px; }
+  .hero-emoji { font-size: 26px; line-height: 26px; height: 26px; margin-bottom: 8px; }
+  .hero-emoji-img { width: 26px; height: 26px; margin-bottom: 8px; }
   .hero-title { font-size: 15px; margin-bottom: 4px; }
   .hero-sub { font-size: 11px; margin-bottom: 10px; }
   .hero-meta { min-height: 22px; font-size: 10px; margin-bottom: 8px; }
   .hero-btn { padding: 9px 0; font-size: 14px; border-radius: 20px; letter-spacing: 1px; }
 
-  /* ★ 速刷/自测小按钮（确保并排不换行） */
+  /* ★ 速刷/自测小按钮（确保并排不换行；内含图标同步缩小到 14px，与右侧 meta 行 22px 等高） */
   .hero-mini-actions { gap: 8px; min-height: 22px; margin-bottom: 8px; flex-wrap: nowrap; }
   .mini-btn { font-size: 11px; padding: 3px 10px; border-radius: 10px; white-space: nowrap; }
+  .mini-btn .btn-icon { width: 14px; height: 14px; margin-right: 2px; }
 
   /* 调整份数入口 */
   .hero-more { margin: 0 16px 20px; font-size: 12px; }
