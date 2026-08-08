@@ -218,6 +218,35 @@ async function _checkin(openid, event) {
     streak = yFull ? (team.currentStreak || 0) + 1 : 1
     updateData.lastCheckinDate = today
     updateData.currentStreak = streak
+
+    // ★ 搭子连续打卡奖励：每满 7 天 → 全队每人发 2 天会员 coupon
+    //   ≥档位即触发：连续 8 天 → 发 7 档；15 天 → 发 14 档（向下取整到最近 7 的倍数）
+    if (streak >= 7) {
+      var tier = Math.floor(streak / 7) * 7
+      if (tier >= 7) {
+        var rewardedTiers = team.rewardTiers || {}
+        if (!rewardedTiers[tier]) {
+          rewardedTiers[tier] = true
+          updateData.rewardTiers = rewardedTiers
+          // 给全队每个成员写 membership coupon（fire-and-forget，失败不影响打卡）
+          var members = team.members || []
+          var couponData = {
+            type: 'vip_days',
+            days: 2,
+            tier: tier,
+            source: 'team',
+            expireAt: Date.now() + 30 * 24 * 3600 * 1000,  // 30 天内领取有效
+            title: '搭子连续打卡 ' + tier + ' 天 · 送 2 天会员',
+            desc: '你们队伍坚持全队打卡 ' + tier + ' 天！每人奖励 2 天全功能会员'
+          }
+          for (var mi = 0; mi < members.length; mi++) {
+            if (!members[mi] || !members[mi].openid) continue
+            _grantMemberCoupon(members[mi].openid, couponData).catch(function () {})
+          }
+          console.log('[teamService] 🎁 搭子奖励发放 | teamId:', teamId, '| tier:', tier, '| 人数:', members.length)
+        }
+      }
+    }
   }
 
   await db.collection('teams').doc(teamId).update({ data: updateData })
@@ -365,4 +394,36 @@ function _isYesterday(lastDate, today) {
   t.setDate(t.getDate() - 1)
   var y = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0')
   return lastDate === y
+}
+
+/**
+ * ★ 给成员写入会员奖励 coupon（upsert membership 集合）
+ * 客户端 checkMembership 同步时读取 coupon → 弹窗领取 → grantVipDays 兑现
+ */
+async function _grantMemberCoupon(openid, couponData) {
+  try {
+    var recRes = await db.collection('membership').where({ openid: openid }).limit(1).get()
+    if (recRes.data && recRes.data.length > 0) {
+      await db.collection('membership').doc(recRes.data[0]._id).update({
+        data: { coupon: couponData, updatedAt: db.serverDate() }
+      })
+    } else {
+      await db.collection('membership').add({
+        data: {
+          openid: openid,
+          level: 'free',
+          expireAt: 0,
+          bankUnlocks: {},
+          shareUnlocks: 0,
+          coupon: couponData,
+          createdAt: db.serverDate(),
+          updatedAt: db.serverDate()
+        }
+      })
+    }
+    return { ok: true }
+  } catch (e) {
+    console.warn('[teamService] grant coupon fail:', openid, e.message)
+    return { ok: false, error: e.message }
+  }
 }
