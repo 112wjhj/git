@@ -3,6 +3,9 @@
   <!-- Header（精简） -->
   <view class="header">
     <text class="h-title" bindtap="onTitleTap">七遍词</text>
+    <view class="header-settings" bindtap="onGoSettings">
+      <text class="header-settings-icon">⚙️</text>
+    </view>
   </view>
 
   <!-- ★ 顶部通知区（互斥显示，优先级：召回 > AI短文复习） -->

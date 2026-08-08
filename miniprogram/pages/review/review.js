@@ -424,14 +424,16 @@ Page({
     ttsService.preloadAndPrefetch(wordsToPrefetch).catch(() => {})
   },
 
-  /** 用规则算法补充 syllables + 三层补充 etymology（静态库→AI缓存→规则引擎） */
+  /** 补充 syllables（静态音节表优先，规则算法兜底）+ 三层补充 etymology */
   _enrichWords(words) {
+    // ★ 静态音节表（4405 词，质量高于规则拆分）— 走 globalData 共享（云端静态数据加载后原地填充）
+    var sylMap = (getApp().globalData && getApp().globalData.syllablesMap) || {}
     for (const pw of words) {
       if (!pw.syllables) {
-        pw.syllables = guessSyllables(pw.word)
+        pw.syllables = sylMap[pw.word] || guessSyllables(pw.word)
       }
     }
-    // ★ 三层补充词根词缀
+    // ★ 三层补充词根词缀（静态库→AI缓存→规则引擎）
     try { require('../../utils/etymologyLookup').enrichWords(words) } catch (e) {}
   },
 
@@ -909,6 +911,7 @@ Page({
   /** ★ 显示详解弹窗 + 加载动态两维度（付费） */
   async _showDetailPopup() {
     var details = wordDetailManager.getLoadedDetails()
+    console.log('[review] 详解弹窗触发, 词数:', details.length, '| 加载完成:', details.filter(function (d) { return d.loaded }).length)
     this.setData({ showDetailPopup: true, detailData: details })
 
     // ★ 批量加载动态两维度（loadDynamic 内部已做会员判断，非会员自动锁定）
@@ -946,6 +949,11 @@ Page({
           },
           nextHint: '标记词复习完成，进度已重置'
         })
+        // ★ 标记词复习结束同样弹出已标记的详解（之前直接 return，标记的详解被丢弃）
+        if (wordDetailManager.getMarkedCount() > 0) {
+          var self = this
+          setTimeout(function () { self._showDetailPopup() }, 1500)
+        }
         return
       }
 

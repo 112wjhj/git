@@ -15,8 +15,8 @@
       data-path="{{item.pagePath}}"
       bindtap="switchTab"
     >
-      <!-- 图标 -->
-      <text class="tab-icon">{{item.icon}}</text>
+      <!-- 图标（线性圆角，两态切换） -->
+      <image class="tab-icon" src="{{selected === index ? item.iconActive : item.icon}}" mode="aspectFit" />
 
       <!-- 红点角标 -->
       <view class="tab-dot" wx:if="{{item.dot}}"></view>

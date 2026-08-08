@@ -45,6 +45,8 @@ Page({
 
     currentPart: 1,   // ★ 当前已学到第几份（自测按钮置灰判断）
     partInfos: [],    // ★ 每份考频分布 [{part, high, mid, low}]
+    partLimit: 5,     // ★ 份号栏折叠：默认一行显示的份数
+    partsExpanded: false, // ★ 份号栏是否展开全部
   },
 
   _allWords: [],        // 全量未知词（含 part 字段）或已掌握词
@@ -81,11 +83,20 @@ Page({
       var bankObj = require('../../utils/bankStorage').readBank(bankId)
       if (bankObj && bankObj.words) {
         var fm = {}
-        bankObj.words.forEach(function (w) { if (w.frq) fm[w.id] = w.frq })
+        var wm = {}
+        bankObj.words.forEach(function (w) { if (w.frq) fm[w.id] = w.frq; wm[w.id] = w })
         this._frqMap = fm
         // ★ 直接修改词对象的 frq 字段（不依赖 _frqMap 间接读取）
-        this._allWords.forEach(function (w) { if (!w.frq && fm[w.id]) w.frq = fm[w.id] })
-        console.log('[wordlist] frq 补充完成:', Object.keys(fm).length, '个词有 frq')
+        // ★ 同步补充缺失的 meaning/phonetic（与 study 页一致；旧版/云端恢复的生词本可能缺字段）
+        var meaningAdded = 0, phoneticAdded = 0
+        this._allWords.forEach(function (w) {
+          if (!w.frq && fm[w.id]) w.frq = fm[w.id]
+          if (wm[w.id]) {
+            if (w.meaning === undefined && wm[w.id].meaning !== undefined) { w.meaning = wm[w.id].meaning; meaningAdded++ }
+            if (w.phonetic === undefined && wm[w.id].phonetic !== undefined) { w.phonetic = wm[w.id].phonetic; phoneticAdded++ }
+          }
+        })
+        console.log('[wordlist] frq 补充完成:', Object.keys(fm).length, '个词有 frq; 补全释义/音标:', meaningAdded, '/', phoneticAdded)
       } else {
         console.log('[wordlist] qb_bank_ 缓存为空或损坏，等待异步下载')
       }
@@ -100,16 +111,24 @@ Page({
       isMastered: false
     })
     this._loadPart(this._initPart || 1)
+    this._maybeExpandForCurrentPart()
     this._buildPartInfos()
     // ★ 异步兜底：如果同步没读到（缓存被清），从云端下载后补充
     var self = this
     require('../../services/wordBanks').getBank(bankId).then(function(bank) {
       if (bank && bank.words) {
         var fm2 = {}
-        bank.words.forEach(function(w) { if (w.frq) fm2[w.id] = w.frq })
+        var wm2 = {}
+        bank.words.forEach(function(w) { if (w.frq) fm2[w.id] = w.frq; wm2[w.id] = w })
         self._frqMap = fm2
-        // ★ 直接修改词对象
-        self._allWords.forEach(function (w) { if (!w.frq && fm2[w.id]) w.frq = fm2[w.id] })
+        // ★ 直接修改词对象，并补充缺失的释义/音标
+        self._allWords.forEach(function (w) {
+          if (!w.frq && fm2[w.id]) w.frq = fm2[w.id]
+          if (wm2[w.id]) {
+            if (w.meaning === undefined && wm2[w.id].meaning !== undefined) w.meaning = wm2[w.id].meaning
+            if (w.phonetic === undefined && wm2[w.id].phonetic !== undefined) w.phonetic = wm2[w.id].phonetic
+          }
+        })
         if (self.data.wlPart) self._loadPart(self.data.wlPart)
         self._buildPartInfos()
       }
@@ -193,6 +212,20 @@ Page({
     const part = parseInt(e.currentTarget.dataset.part || '1')
     if (part === this.data.wlPart) return
     this._loadPart(part)
+    // ★ 跳转该份后收起份数列表
+    if (this.data.partsExpanded) this.setData({ partsExpanded: false })
+  },
+
+  /** 份号栏展开/收起（省略号） */
+  onToggleParts() {
+    this.setData({ partsExpanded: !this.data.partsExpanded })
+  },
+
+  /** ★ 当前份不在折叠区时自动展开，确保能看到当前份 */
+  _maybeExpandForCurrentPart() {
+    if (this.data.wlPart > this.data.partLimit && !this.data.partsExpanded) {
+      this.setData({ partsExpanded: true })
+    }
   },
 
   /** ★ 右上角"速刷"：选模式 → 选数量 → 速刷 */

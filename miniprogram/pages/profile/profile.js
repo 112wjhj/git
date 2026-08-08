@@ -8,7 +8,6 @@ const { submitFeedback } = require('../../utils/feedback')
 const { getRecommendation } = require('../../utils/recommend')
 const shareImageManager = require('../../utils/shareImageManager')
 const { getTabBarPad } = require('../../utils/tabBarPad')
-const { getMotivationalText } = require('../../utils/motivationalTexts')
 const backupService = require('../../utils/backupService')
 const wordBanks = require('../../services/wordBanks')
 const storageCleaner = require('../../utils/storageCleaner')  // ★ 统一存储管理
@@ -45,7 +44,7 @@ Page({
     calendarYear: 0,
     calendarMonth: 0,
     // ★ 日历折叠
-    calendarOpen: false,
+    calPopupOpen: false,
     // ★ 复习提醒订阅
     reviewNotifyEnabled: false,
     reminderTime: '20:00',
@@ -71,11 +70,19 @@ Page({
     storageCurrentKB: 0,
     storageLimitKB: 0,
     cleanableKB: 0,
+    // ★ 顶部问候 + 打卡卡片
+    greetingDate: '',
+    greetingText: '',
+    teamStreak: 0,
+    hasTeam: false,
+    streakDetailOpen: false,
   },
 
   onShow() {
         this.updateTabBar()
+    this.setData({ greetingDate: this._formatGreetingDate(new Date()) })
     setTimeout(() => this.computeStats(), 0)  // ★ 延迟执行，避免大词库同步IO卡UI
+    this._loadTeamSummary()
     this.checkRecommendation()
     // ★ 加载订阅状态
     try {
@@ -490,8 +497,10 @@ onExportBank() {
     }
   },
 
-  onGoSettings() {
-    wx.navigateTo({ url: '/pages/settings/settings' })
+  /* 顶部问候日期：如 7月28日 · 周二 */
+  _formatGreetingDate(d) {
+    const week = ['日', '一', '二', '三', '四', '五', '六']
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 · 周' + week[d.getDay()]
   },
 
   computeStats() {
@@ -534,6 +543,7 @@ onExportBank() {
         bankName: stats.bankName || plan.bankName,
         icon: style.icon || '📖',
         color: style.color || '#6366F1',
+        bg: style.bg || '#EEF2FF',
         mastered: stats.masteredWords || 0,
         total: stats.totalWords || 0,
         percent: stats.totalPercent || 0,
@@ -608,9 +618,9 @@ onExportBank() {
       hiddenBankCount: Math.max(0, bankList.length - 2),
       dailyGoal: dataManager.getDailyGoal(),
       todayLearnCount: dataManager.getTodayLearnCount(),
-      comebackText: (!checkedInToday && streakDays === 0 && totalWords > 0) ? getMotivationalText('COMEBACK') : '',
       makeupInfo,
-      calendarData, calendarYear: calYear, calendarMonth: calMonth
+      calendarData, calendarYear: calYear, calendarMonth: calMonth,
+      greetingText: checkedInToday ? '今日已打卡，继续保持' : '今日还未打卡，去学一组吧'
     })
   },
 
@@ -770,6 +780,34 @@ onExportBank() {
     wx.navigateTo({ url: '/pages/team/team' })
   },
 
+  /** ★ 静默加载搭子队伍摘要（顶部胶囊展示用） */
+  _loadTeamSummary() {
+    var self = this
+    if (!wx.cloud) return
+    wx.cloud.callFunction({ name: 'teamService', data: { action: 'getMyTeam' } })
+      .then(function (res) {
+        var r = res.result || {}
+        if (r.ok && r.team) {
+          self.setData({ hasTeam: true, teamStreak: (r.team.currentStreak || 0) })
+        } else {
+          self.setData({ hasTeam: false, teamStreak: 0 })
+        }
+      })
+      .catch(function () {
+        // 静默失败：保留上次状态
+      })
+  },
+
+  /** ★ 打开我的打卡详情弹层 */
+  onOpenStreakDetail() {
+    this.setData({ streakDetailOpen: true })
+  },
+
+  /** ★ 关闭我的打卡详情弹层 */
+  onCloseStreakDetail() {
+    this.setData({ streakDetailOpen: false })
+  },
+
   /** 生成结业海报 */
   onGraduatePoster(e) {
     const { bankid, bankname, wordscount } = e.currentTarget.dataset
@@ -867,9 +905,18 @@ onExportBank() {
     }
   },
 
-  /* ======== 日历折叠切换 ======== */
-  onToggleCalendar() {
-    this.setData({ calendarOpen: !this.data.calendarOpen })
+  /* ======== 打卡日历弹层 ======== */
+  onOpenCalendar() {
+    this.setData({ calPopupOpen: true })
+  },
+
+  onCloseCalendar() {
+    this.setData({ calPopupOpen: false })
+  },
+
+  /** ★ 去复习：跳转复习列表页 */
+  onGoReviewList() {
+    wx.navigateTo({ url: '/pages/review-list/review-list' })
   },
 
   /* ★ 复习提醒时间选择器（picker mode="time" 滚轮选择） */

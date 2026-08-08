@@ -11,6 +11,9 @@
  *   若路由检测失败、组件延迟加载、生命周期时序异常，
  *   TabBar 宁可多显示也不消失，避免用户完全无法导航。
  */
+// ★ TabBar 图标（base64 内嵌，规避 iOS PNG 文件渲染/缓存问题）
+const tabIcons = require('./icons-data')
+
 Component({
   data: {
     selected: 0,
@@ -19,9 +22,9 @@ Component({
     // ★ 默认显示，仅非 tabBar 页面才隐藏（容错优先）
     visible: true,
     list: [
-      { pagePath: '/pages/index/index', text: '首页', icon: '🏠', dot: false },
-      { pagePath: '/pages/ai-reader/ai-reader', text: 'AI短文', icon: '✨', dot: false },
-      { pagePath: '/pages/profile/profile', text: '成长足迹', icon: '🌱', dot: false }
+      { pagePath: '/pages/index/index', text: '首页', icon: tabIcons.home.inactive, iconActive: tabIcons.home.active, dot: false },
+      { pagePath: '/pages/ai-reader/ai-reader', text: 'AI短文', icon: tabIcons.article.inactive, iconActive: tabIcons.article.active, dot: false },
+      { pagePath: '/pages/profile/profile', text: '成长足迹', icon: tabIcons.sprout.inactive, iconActive: tabIcons.sprout.active, dot: false }
     ]
   },
 

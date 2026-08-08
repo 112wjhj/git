@@ -25,6 +25,7 @@
     <view
       class="pt {{wlPart === item.part ? 'on' : ''}}"
       wx:for="{{partInfos}}" wx:key="part"
+      wx:if="{{partsExpanded || index < partLimit}}"
       data-part="{{item.part}}"
       bindtap="onPartTap"
     >
@@ -32,6 +33,10 @@
       <view class="pt-frq" wx:if="{{item.high || item.mid || item.low}}">
         <text class="frq-h">{{item.high}}</text>·<text class="frq-m">{{item.mid}}</text>·<text class="frq-l">{{item.low}}</text>
       </view>
+    </view>
+    <!-- 展开/收起（省略号） -->
+    <view class="pt pt-more {{partsExpanded ? 'on' : ''}}" wx:if="{{partInfos.length > partLimit}}" bindtap="onToggleParts">
+      <text>{{partsExpanded ? '收起' : '…'}}</text>
     </view>
   </view>
 

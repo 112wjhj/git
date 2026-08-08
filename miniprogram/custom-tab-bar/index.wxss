@@ -15,8 +15,9 @@
   display: flex;
   align-items: center;
   justify-content: space-around;
-  /* ★ 手机端栏高 */
-  height: 100rpx;
+  /* ★ 手机端栏高 = 内容区 + 底部安全区（安全区外扩，不挤压内容） */
+  height: calc(100rpx + constant(safe-area-inset-bottom));
+  height: calc(100rpx + env(safe-area-inset-bottom));
   /* ★ 纯实色背景 + 高不透明度，防止 backdrop-filter 半透明穿透 */
   background: rgba(255, 255, 255, 0.95);
   border-top: 1rpx solid #F1F5F9;
@@ -35,8 +36,9 @@
 
 /* ── 平板尺寸放大 ── */
 .tab-bar--tablet {
-  /* ★ 平板端栏高：120rpx */
-  height: 120rpx;
+  /* ★ 平板端栏高：120rpx + 底部安全区 */
+  height: calc(120rpx + constant(safe-area-inset-bottom));
+  height: calc(120rpx + env(safe-area-inset-bottom));
 }
 
 /* ── 单个 Tab 项 ── */
@@ -58,13 +60,13 @@
   transform: scale(0.94);
 }
 
-/* ── 图标 ── */
+/* ── 图标（线性圆角 PNG，两态切换） ── */
 .tab-icon {
   /* ★ 手机端图标大小 */
-  font-size: 44rpx;
-  line-height: 1.2;
+  width: 48rpx;
+  height: 48rpx;
   display: block;
-  /* 颜色继承父级，由 JS 选中态控制 */
+  flex-shrink: 0;
   transition: transform 0.2s ease-out, opacity 0.2s;
 }
 
@@ -95,34 +97,24 @@
 
 /* 平板端图标适度放大 */
 .tab-bar--tablet .tab-icon {
-  font-size: 56rpx;
-}
-
-/* 选中态图标微弹跳效果 */
-.tab-bar-item--active .tab-icon {
-  animation: tabBounce 0.35s ease-out;
-}
-
-@keyframes tabBounce {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(1.15); }
-  100% { transform: scale(1); }
+  width: 56rpx;
+  height: 56rpx;
 }
 
 /* ── 文字 ── */
 .tab-text {
   /* ★ 手机端文字大小 */
-  font-size: 22rpx;
-  font-weight: 500;
-  margin-top: 2rpx;
+  font-size: 20rpx;
+  font-weight: 400;
+  margin-top: 4rpx;
   line-height: 1.2;
   transition: color 0.2s;
 }
 
 /* 平板端文字适度放大 */
 .tab-bar--tablet .tab-text {
-  font-size: 28rpx;
-  margin-top: 4rpx;
+  font-size: 24rpx;
+  margin-top: 6rpx;
 }
 
 /* ── 未选中态颜色 ── */

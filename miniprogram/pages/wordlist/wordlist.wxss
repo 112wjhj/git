@@ -144,6 +144,22 @@
 .pt.on .frq-m { color: #FDE68A; }
 .pt.on .frq-l { color: #D1D5DB; }
 
+/* ===== 份号栏展开/收起（省略号） ===== */
+.pt-more {
+  background: transparent;
+  border: 2rpx dashed var(--color-border);
+  color: var(--color-text-hint);
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  padding: 8rpx 18rpx;
+}
+.pt-more.on {
+  background: var(--color-fill);
+  color: var(--color-text-secondary);
+  border-style: solid;
+}
+
 /* ===== 自测按钮（筛选栏，与速刷并排） ===== */
 .ft-test {
   color: #F59E0B;

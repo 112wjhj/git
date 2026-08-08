@@ -58,6 +58,11 @@ function shouldBackup(key) {
   if (key.indexOf('learning_sessions_index_') === 0) return true
   if (key.indexOf('ai_articles_index_') === 0) return true
 
+  // ★ 自定义词库必须备份：用户本地导入，云端无法重新下载，丢失即永久丢失
+  //   （优先级高于下面的 qb_bank_ 排除规则；分块 key __N 单独排除——恢复主 key 后缺块会触发重新导入提示）
+  if (key.indexOf('qb_bank_custom_') === 0 && !/__\d+$/.test(key)) return true
+  if (key === 'qb_custom_banks') return true
+
   if (EXCLUDE_KEYS.indexOf(key) >= 0) return false
   for (var i = 0; i < EXCLUDE_PREFIXES.length; i++) {
     if (key.indexOf(EXCLUDE_PREFIXES[i]) === 0) return false

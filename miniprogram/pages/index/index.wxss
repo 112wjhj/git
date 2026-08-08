@@ -1021,8 +1021,25 @@
    ============================================= */
 
 /* Header 精简（仅标题） */
-.header { padding: 60rpx 40rpx 32rpx; text-align: center; }
+.header { padding: 60rpx 40rpx 32rpx; text-align: center; position: relative; }
 .h-title { font-size: 52rpx; }
+
+/* ★ 右上角设置入口 */
+.header-settings {
+  position: absolute;
+  top: 40rpx;
+  right: 32rpx;
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-card);
+  border-radius: 50%;
+  box-shadow: var(--shadow-elevated);
+}
+.header-settings:active { opacity: 0.7; }
+.header-settings-icon { font-size: 34rpx; line-height: 1; }
 
 /* ★ 顶部词库切换器 */
 .bank-switcher {
@@ -1269,6 +1286,8 @@
   /* Header */
   .header { padding: 30px 20px 16px; }
   .h-title { font-size: 26px; }
+  .header-settings { top: 16px; right: 14px; width: 36px; height: 36px; }
+  .header-settings-icon { font-size: 18px; }
 
   /* 通知区 */
   .comeback-banner { margin: 0 16px 12px; padding: 10px 12px; gap: 8px; }

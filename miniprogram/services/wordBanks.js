@@ -355,17 +355,9 @@ function _invalidateCacheIfNeeded() {
     // ★ 同步清除例句缓存（v18 修复 GBK 乱码）
     try { wx.removeStorageSync('qb_examples_' + b.id) } catch (e) {}
   }
-  // ★ 自定义词库缓存同样需要清理（qb_custom_banks 列表中用户导入的词库，
-  //   否则版本升级后自定义词库仍读到旧数据）
-  try {
-    const customBanks = wx.getStorageSync('qb_custom_banks') || []
-    for (const cb of customBanks) {
-      if (cb && cb.id) {
-        try { require('../utils/bankStorage').removeBank(cb.id) } catch (e) {}
-        try { wx.removeStorageSync('qb_examples_' + cb.id) } catch (e) {}
-      }
-    }
-  } catch (e) {}
+  // ★★ 自定义词库【绝不可】随版本号清理：用户本地导入的数据云端不存在，
+  //   无法重新下载，清掉缓存 = 词库永久丢失（v20 事故：用户反馈"导入的词库不能用了"）。
+  //   系统词库释义修订与自定义词库无关，直接跳过。
   // ★ 清除公共例句库缓存（v18 重点修复；含分块）
   try { require('../utils/bankStorage').removeChunked('qb_common_examples') } catch (e) {}
   _setCachedVersion(BANK_DATA_VERSION)

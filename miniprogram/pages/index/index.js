@@ -596,6 +596,11 @@ Page({
     wx.navigateTo({ url: '/pages/banks/banks' })
   },
 
+  /** ★ 右上角设置入口 */
+  onGoSettings() {
+    wx.navigateTo({ url: '/pages/settings/settings' })
+  },
+
   /** ★ 顶部词库切换器：弹自定义弹窗选词库 */
   onSwitchBankMenu() {
     const plans = dataManager.getAllStudyPlans()

@@ -27,9 +27,18 @@ function markWord(word, meaning) {
   for (var i = 0; i < _markedWords.length; i++) {
     if (_markedWords[i].word === word) return false
   }
-  _markedWords.push({ word: word, meaning: meaning || '' })
+  // ★ 释义兜底：页面传的 meaning 为空时，从全局词表查（用户既然要看详解，
+  //   就是对词不熟，弹窗里必须能看到释义，否则看完详解也不知道词义）
+  var finalMeaning = meaning || ''
+  if (!finalMeaning) {
+    try {
+      var fm = getApp().globalData && getApp().globalData.fullWordMap
+      finalMeaning = (fm && fm[word.toLowerCase()]) || ''
+    } catch (e) {}
+  }
+  _markedWords.push({ word: word, meaning: finalMeaning })
   // 加入预加载队列
-  _queue.push({ word: word, meaning: meaning || '' })
+  _queue.push({ word: word, meaning: finalMeaning })
   _processQueue()
   return true
 }

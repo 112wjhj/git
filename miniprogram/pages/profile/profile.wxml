@@ -1,94 +1,45 @@
 <view class="page {{themeClass}}" style="padding-bottom: {{tabBarPad}}px;">
 
-  <!-- ===== 打卡展示区：突出连续打卡 ===== -->
-  <view class="streak-section">
-    <view class="streak-card">
-      <view class="streak-fire">🔥</view>
-      <text class="streak-num">{{streakDays}}</text>
-      <text class="streak-label" data-debugtap="1" bindtap="onDebugTap">连续打卡天数</text>
-      <text class="streak-sub">每一次坚持，都在让未来更清晰</text>
-      <text class="streak-status {{checkedInToday ? 'checked' : ''}}">
-        {{checkedInToday ? '今日已打卡 ✅' : '今日尚未打卡'}}
-      </text>
-      <view class="comeback-hint" wx:if="{{comebackText}}">{{comebackText}}</view>
-      <view class="daily-goal-row" bindtap="onSetDailyGoal">
-        <text class="daily-goal-text">今日已学 {{todayLearnCount}}/{{dailyGoal}} 词</text>
-        <text class="daily-goal-setting">设置目标 ›</text>
+  <!-- ===== 顶部问候区 ===== -->
+  <view class="greeting">
+    <text class="greeting-date">{{greetingDate}}</text>
+    <text class="greeting-text">{{greetingText}}</text>
+  </view>
+
+  <!-- ===== 打卡卡片区：我的打卡 + 搭子打卡 ===== -->
+  <view class="checkin-cards">
+    <!-- 我的打卡 → 详情弹层 -->
+    <view class="checkin-card checkin-mine" bindtap="onOpenStreakDetail">
+      <text class="checkin-card-arrow">›</text>
+      <text class="checkin-card-icon">🔥</text>
+      <view class="checkin-card-num-row">
+        <text class="checkin-card-num">{{streakDays}}</text>
+        <text class="checkin-card-unit">天</text>
       </view>
-      <view class="streak-actions">
-        <view class="streak-action-btn primary" bindtap="onDailyPoster">📮 打卡海报</view>
-        <view class="streak-action-btn secondary" bindtap="onMakeupEntry">补签</view>
+      <text class="checkin-card-label">连续打卡</text>
+    </view>
+    <!-- 搭子打卡 → 队伍详情页 -->
+    <view class="checkin-card checkin-team" bindtap="onGoTeam">
+      <text class="checkin-card-arrow">›</text>
+      <text class="checkin-card-icon">👥</text>
+      <view class="checkin-card-num-row">
+        <text class="checkin-card-num">{{hasTeam ? (teamStreak || 0) : '—'}}</text>
+        <text class="checkin-card-unit">天</text>
       </view>
+      <text class="checkin-card-label">{{hasTeam ? '搭子连续打卡' : '未组队'}}</text>
     </view>
   </view>
 
-  <!-- ★ 搭子打卡入口（打卡卡片区域） -->
-  <view class="team-entry" bindtap="onGoTeam">
-    <view class="team-entry-left">
-      <text class="team-entry-icon">👥</text>
-      <text class="team-entry-text">搭子打卡 · 组队互相监督</text>
+  <!-- ===== 打卡日历入口（细行，点击弹层） ===== -->
+  <view class="cal-entry" bindtap="onOpenCalendar">
+    <view class="cal-entry-left">
+      <text class="cal-entry-icon">📅</text>
+      <text class="cal-entry-text">打卡日历</text>
     </view>
-    <text class="team-entry-arrow">›</text>
-  </view>
-
-  <!-- ===== 三个小卡片统计 ===== -->
-  <view class="mini-stats">
-    <view class="mini-card">
-      <text class="mini-num">{{totalWords}}</text>
-      <text class="mini-label">累计学习单词</text>
+    <view class="cal-entry-right">
+      <text class="cal-entry-status {{checkedInToday ? 'checked' : ''}}">{{checkedInToday ? '今日已打卡 ✅' : '今日未打卡'}}</text>
+      <text class="cal-entry-arrow">›</text>
     </view>
-    <view class="mini-card">
-      <text class="mini-num">{{totalStudyDays}}</text>
-      <text class="mini-label">坚持学习天数</text>
-    </view>
-    <view class="mini-card">
-      <text class="mini-num">{{completedBanks}}</text>
-      <text class="mini-label">已完成词库</text>
-    </view>
-  </view>
-
-  <!-- ===== 打卡日历视图（可折叠） ===== -->
-  <view class="cal-section" wx:if="{{calendarData}}">
-    <view class="cal-toggle" bindtap="onToggleCalendar">
-      <text>📅 打卡日历</text>
-      <text class="cal-toggle-icon {{calendarOpen ? 'open' : ''}}">{{calendarOpen ? '▲' : '▼'}}</text>
-    </view>
-    <view wx:if="{{calendarOpen}}">
-      <view class="cal-nav">
-        <view class="cal-arrow" bindtap="onPrevMonth">‹</view>
-        <text class="cal-title">{{calendarData.year}}年{{calendarData.month}}月</text>
-        <view class="cal-arrow" bindtap="onNextMonth">›</view>
-      </view>
-      <view class="cal-weekdays">
-        <text class="cal-wd">日</text>
-        <text class="cal-wd">一</text>
-        <text class="cal-wd">二</text>
-        <text class="cal-wd">三</text>
-        <text class="cal-wd">四</text>
-        <text class="cal-wd">五</text>
-        <text class="cal-wd">六</text>
-      </view>
-      <view class="cal-grid">
-        <view
-          class="cal-day {{item.isPlaceholder ? 'cal-placeholder' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.hasStudy ? 'has-study' : ''}} {{item.isMakeup ? 'is-makeup' : ''}} {{item.isFuture ? 'is-future' : ''}}"
-          wx:for="{{calendarData.days}}"
-          wx:key="*this"
-          bindtap="onTapDay"
-          data-date="{{item.date}}"
-        >
-          <view class="cal-day-num" wx:if="{{!item.isPlaceholder}}">{{item.day}}</view>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <!-- ★ 设置入口卡片 -->
-  <view class="settings-card" bindtap="onGoSettings">
-    <view class="sc-left">
-      <text class="sc-icon">⚙️</text>
-      <text class="sc-text">设置</text>
-    </view>
-    <text class="sc-arrow">›</text>
   </view>
 
   <!-- 当前词库进度 -->
@@ -96,10 +47,12 @@
     <view class="section-title">📖 当前学习词库</view>
     <view class="cp-card">
       <view class="cp-top">
-        <text class="cp-icon">{{currentBank.icon}}</text>
+        <view class="cp-icon-chip" style="background:{{currentBank.bg}}">
+          <text class="cp-icon">{{currentBank.icon}}</text>
+        </view>
         <view class="cp-info">
           <text class="cp-name">{{currentBank.bankName}}</text>
-          <text class="cp-progress-text">进度 {{currentBank.percent}}%</text>
+          <text class="cp-progress-text {{currentBank.percent > 0 ? 'on' : 'not-started'}}">{{currentBank.percent > 0 ? '进度 ' + currentBank.percent + '%' : '未开始'}}</text>
         </view>
         <text class="cp-arrow">→</text>
       </view>
@@ -117,6 +70,10 @@
     <view class="review-alert" wx:if="{{dueReviewCount > 0}}">
       <text class="ra-icon">⏰</text>
       <text class="ra-text">{{dueReviewCount}} 个单词等待复习</text>
+      <view class="ra-btn" bindtap="onGoReviewList">
+        <text>去复习</text>
+        <text class="ra-arrow">›</text>
+      </view>
     </view>
   </view>
 
@@ -131,38 +88,42 @@
         data-bankid="{{item.bankId}}"
         bindtap="onSwitchBank"
       >
-        <text class="bl-icon">{{item.icon}}</text>
-        <view class="bl-info">
-          <text class="bl-name">{{item.bankName}}</text>
-          <text class="bl-meta" wx:if="{{item.completed}}">✅ 已完成</text>
-          <text class="bl-meta" wx:else>{{item.mastered}}/{{item.total}} 词 · {{item.percent}}%</text>
+        <view class="bl-top">
+          <view class="bl-icon-chip" style="background:{{item.bg}}">
+            <text class="bl-icon">{{item.icon}}</text>
+          </view>
+          <view class="bl-info">
+            <text class="bl-name">{{item.bankName}}</text>
+            <text class="bl-meta" wx:if="{{item.completed}}">✅ 已完成</text>
+            <text class="bl-meta" wx:else>{{item.mastered}}/{{item.total}} 词 · {{item.percent > 0 ? item.percent + '%' : '未开始'}}</text>
+          </view>
+          <view class="bl-right">
+            <text class="bl-percent {{item.percent > 0 ? 'on' : 'not-started'}}">{{item.percent > 0 ? item.percent + '%' : '未开始'}}</text>
+            <view class="bl-badges" wx:if="{{item.completed}}">
+              <view
+                class="bl-badge"
+                catchtap="onGraduatePoster"
+                data-bankid="{{item.bankId}}"
+                data-bankname="{{item.bankName}}"
+                data-wordscount="{{item.total}}"
+              >
+                <text>🎓</text>
+              </view>
+              <view
+                class="bl-badge practice"
+                catchtap="onGoPractice"
+                data-bankid="{{item.bankId}}"
+                data-bankname="{{item.bankName}}"
+              >
+                <text>🎯</text>
+              </view>
+            </view>
+          </view>
         </view>
         <view class="bl-bar-wrap">
           <view class="bl-bar">
             <view class="bl-fill" style="width:{{item.percent}}%; background:{{item.color}}"></view>
           </view>
-        </view>
-        <text class="bl-percent">{{item.percent}}%</text>
-        <!-- 已完成词库：结业海报入口 -->
-        <view
-          class="bl-badge"
-          wx:if="{{item.completed}}"
-          catchtap="onGraduatePoster"
-          data-bankid="{{item.bankId}}"
-          data-bankname="{{item.bankName}}"
-          data-wordscount="{{item.total}}"
-        >
-          <text>🎓</text>
-        </view>
-        <!-- 已完成词库：语境练习入口 -->
-        <view
-          class="bl-badge practice"
-          wx:if="{{item.completed}}"
-          catchtap="onGoPractice"
-          data-bankid="{{item.bankId}}"
-          data-bankname="{{item.bankName}}"
-        >
-          <text>🎯</text>
         </view>
       </view>
     </view>
@@ -201,6 +162,96 @@
   <view class="footer-quote">
     <text class="fq-line">不积跬步，无以至千里</text>
     <text class="fq-line">不积小流，无以成江海</text>
+  </view>
+
+  <!-- ===== ★ 我的打卡详情弹层 ===== -->
+  <view class="sd-mask" wx:if="{{streakDetailOpen}}" bindtap="onCloseStreakDetail">
+    <view class="sd-panel" catchtap="noop">
+      <view class="sd-handle"></view>
+      <view class="sd-header">
+        <text class="sd-title">🔥 我的打卡</text>
+        <text class="sd-close" bindtap="onCloseStreakDetail">✕</text>
+      </view>
+      <scroll-view class="sd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <!-- 今日打卡状态 -->
+        <view class="sd-status {{checkedInToday ? 'checked' : ''}}">
+          {{checkedInToday ? '今日已打卡 ✅' : '今日尚未打卡'}}
+        </view>
+
+        <!-- 连续打卡 -->
+        <view class="sd-hero">
+          <text class="sd-hero-num">{{streakDays}}</text>
+          <text class="sd-hero-label">天连续打卡</text>
+        </view>
+
+        <!-- 每日目标 -->
+        <view class="sd-row" bindtap="onSetDailyGoal">
+          <text class="sd-row-label">今日已学 {{todayLearnCount}}/{{dailyGoal}} 词</text>
+          <text class="sd-row-action">设置目标 ›</text>
+        </view>
+
+        <!-- 打卡海报 & 补签 -->
+        <view class="sd-actions">
+          <view class="sd-btn primary" bindtap="onDailyPoster">📮 打卡海报</view>
+          <view class="sd-btn secondary" bindtap="onMakeupEntry">补签</view>
+        </view>
+
+        <!-- 三项统计 -->
+        <view class="sd-stats">
+          <view class="sd-stat">
+            <text class="sd-stat-num">{{totalWords}}</text>
+            <text class="sd-stat-label">累计学习单词</text>
+          </view>
+          <view class="sd-stat">
+            <text class="sd-stat-num">{{totalStudyDays}}</text>
+            <text class="sd-stat-label">坚持学习天数</text>
+          </view>
+          <view class="sd-stat">
+            <text class="sd-stat-num">{{completedBanks}}</text>
+            <text class="sd-stat-label">已完成词库</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ===== ★ 打卡日历弹层 ===== -->
+  <view class="sd-mask" wx:if="{{calPopupOpen}}" bindtap="onCloseCalendar">
+    <view class="sd-panel" catchtap="noop">
+      <view class="sd-handle"></view>
+      <view class="sd-header">
+        <text class="sd-title">📅 打卡日历</text>
+        <text class="sd-close" bindtap="onCloseCalendar">✕</text>
+      </view>
+      <scroll-view class="sd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="cal-nav">
+          <view class="cal-arrow" bindtap="onPrevMonth">‹</view>
+          <text class="cal-title">{{calendarData.year}}年{{calendarData.month}}月</text>
+          <view class="cal-arrow" bindtap="onNextMonth">›</view>
+        </view>
+        <view class="cal-weekdays">
+          <text class="cal-wd">日</text>
+          <text class="cal-wd">一</text>
+          <text class="cal-wd">二</text>
+          <text class="cal-wd">三</text>
+          <text class="cal-wd">四</text>
+          <text class="cal-wd">五</text>
+          <text class="cal-wd">六</text>
+        </view>
+        <view class="cal-grid">
+          <view
+            class="cal-day {{item.isPlaceholder ? 'cal-placeholder' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.hasStudy ? 'has-study' : ''}} {{item.isMakeup ? 'is-makeup' : ''}} {{item.isFuture ? 'is-future' : ''}}"
+            wx:for="{{calendarData.days}}"
+            wx:key="*this"
+            bindtap="onTapDay"
+            data-date="{{item.date}}"
+          >
+            <view class="cal-day-num" wx:if="{{!item.isPlaceholder}}">{{item.day}}</view>
+          </view>
+        </view>
+        <view class="cal-foot-hint">点击未打卡日期可补签</view>
+      </scroll-view>
+    </view>
   </view>
 
   <!-- ===== 🛠 开发者调试面板 ===== -->

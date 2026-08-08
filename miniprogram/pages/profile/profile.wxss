@@ -2,40 +2,6 @@
    七遍词 · 成长足迹 — 知识手账风格
    ============================================= */
 
-/* ===== 设置入口卡片（与打卡日历卡片风格一致） ===== */
-.settings-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--color-card-warm);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg) var(--space-md);
-  margin: 0 var(--space-md) var(--space-md);
-  box-shadow: var(--shadow-card);
-  transition: opacity 0.15s;
-}
-.settings-card:active {
-  opacity: 0.6;
-}
-.sc-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-.sc-icon {
-  font-size: 36rpx;
-}
-.sc-text {
-  font-size: var(--font-md);
-  font-weight: 700;
-  color: var(--color-text);
-}
-.sc-arrow {
-  font-size: 36rpx;
-  color: var(--color-text-hint);
-  font-weight: 700;
-}
-
 .page {
   min-height: 100vh;
   background: var(--color-bg);
@@ -57,177 +23,246 @@
   gap: var(--space-xs);
 }
 
-/* ===== 打卡展示区 — 手账风格 ===== */
-.streak-section {
-  padding: 0 var(--space-md);
-  margin-bottom: var(--space-sm);
+/* ===== 顶部问候区 + 打卡卡片 ===== */
+.greeting {
+  padding: var(--space-xl) var(--space-md) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.greeting-date {
+  font-size: var(--font-xxs);
+  color: var(--color-text-hint);
+  letter-spacing: 1rpx;
+}
+.greeting-text {
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  line-height: 1.35;
 }
 
-.streak-card {
+.checkin-cards {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+}
+
+.checkin-card {
+  flex: 1;
+  min-width: 0;
   position: relative;
-  background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: var(--space-lg) var(--space-sm);
   border-radius: var(--radius-lg);
-  padding: var(--space-xl) var(--space-lg) var(--space-lg);
-  text-align: center;
-  box-shadow: 0 8rpx 32rpx rgba(255, 107, 53, 0.35);
-  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.15s;
+}
+.checkin-card:active { opacity: 0.75; }
+
+.checkin-mine {
+  background: linear-gradient(135deg, #FFF3E9 0%, #FFE8D6 100%);
+  border: 2rpx solid #FFDCC2;
+}
+.checkin-team {
+  background: linear-gradient(135deg, #EEF2FF 0%, #EDE9FE 100%);
+  border: 2rpx solid var(--color-primary-light);
 }
 
-/* 顶部装饰光晕 */
-.streak-card::before {
-  content: '';
+.checkin-card-arrow {
   position: absolute;
-  top: 0; left: var(--space-lg); right: var(--space-lg);
-  height: 3rpx;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-  border-radius: 2rpx;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+  line-height: 1;
 }
-
-.streak-fire {
-  font-size: 72rpx;
-  display: block;
-  margin-bottom: var(--space-xs);
-  animation: pulse 2.5s ease-in-out infinite;
+.checkin-card-icon {
+  font-size: 52rpx;
+  line-height: 1;
 }
-
-.streak-num {
-  font-size: 88rpx;
+.checkin-card-num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+}
+.checkin-card-num {
+  font-size: 64rpx;
   font-weight: 900;
-  color: var(--color-card);
-  display: block;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -2rpx;
-  text-shadow: 0 2rpx 8rpx rgba(255,255,255,0.2);
 }
+.checkin-mine .checkin-card-num { color: var(--color-warning-deep); }
+.checkin-team .checkin-card-num { color: var(--color-primary-dark); }
 
-.streak-label {
-  font-size: var(--font-md);
-  color: rgba(255,255,255,0.9);
+.checkin-card-unit {
+  font-size: var(--font-xxs);
   font-weight: 600;
-  display: block;
-  margin-top: var(--space-xs);
-  margin-bottom: var(--space-sm);
+  color: var(--color-text-hint);
 }
-
-.streak-sub {
-  display: block;
-  font-size: var(--font-xs);
-  color: rgba(255,255,255,0.75);
-  font-style: italic;
-  margin-bottom: var(--space-sm);
-  line-height: 1.5;
-}
-
-.streak-status {
-  display: inline-block;
-  font-size: var(--font-xs);
+.checkin-card-label {
+  font-size: var(--font-xxs);
   font-weight: 600;
-  color: rgba(255,255,255,0.7);
-  padding: 4rpx 18rpx;
-  border-radius: var(--radius-round);
-  line-height: 1.4;
-  margin-bottom: var(--space-md);
-  background: rgba(255,255,255,0.15);
+  color: var(--color-text-secondary);
 }
 
-.streak-status.checked {
-  color: var(--color-card);
-  background: rgba(255,255,255,0.25);
+/* ===== 我的打卡详情弹层 ===== */
+.sd-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
-
-/* 召回文案 */
-.comeback-hint {
-  margin: var(--space-sm) 0;
-  padding: var(--space-sm) var(--space-md);
-  background: rgba(255,255,255,0.18);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-xs);
-  color: var(--color-card);
-  line-height: 1.6;
-  text-align: center;
+.sd-panel {
+  width: 100%;
+  max-width: 600rpx;
+  max-height: 78vh;
+  background: var(--color-card);
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 16rpx 24rpx calc(constant(safe-area-inset-bottom) + 16rpx);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 16rpx);
+  display: flex;
+  flex-direction: column;
+  animation: sdSlideUp 0.3s ease;
 }
-
-/* 每日目标 */
-.daily-goal-row {
+@keyframes sdSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sd-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: var(--color-border);
+  margin: 0 auto var(--space-sm);
+}
+.sd-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-sm) var(--space-md);
-  background: rgba(255,255,255,0.18);
-  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-sm);
+}
+.sd-title {
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: var(--color-text);
+}
+.sd-close {
+  font-size: 36rpx;
+  color: var(--color-text-hint);
+  padding: 8rpx;
+}
+.sd-scroll {
+  flex: 1;
+  overflow-y: auto;
 }
 
-.daily-goal-text {
-  font-size: var(--font-xs);
-  font-weight: 600;
-  color: var(--color-card);
-}
-.daily-goal-setting {
-  font-size: var(--font-xxs);
-  color: rgba(255,255,255,0.7);
-}
-
-/* 打卡海报 & 补签 */
-.streak-actions {
-  display: flex;
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
-  justify-content: center;
-}
-
-.streak-action-btn {
+.sd-status {
   display: flex;
   align-items: center;
-  gap: 6rpx;
-  padding: 12rpx 28rpx;
-  border-radius: var(--radius-round);
+  justify-content: center;
   font-size: var(--font-xs);
   font-weight: 600;
-  transition: all 0.15s;
-}
-
-.streak-action-btn:active {
-  transform: scale(0.95);
-}
-
-.streak-action-btn.primary {
-  background: var(--color-card);
-  color: #FF6B35;
-  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.12);
-}
-
-.streak-action-btn.secondary {
-  background: rgba(255,255,255,0.25);
-  color: var(--color-card);
-}
-
-.makeup-link {
-  display: inline-block;
-  font-size: var(--font-xxs);
   color: var(--color-text-hint);
-  margin-top: var(--space-sm);
-  padding: 4rpx 12rpx;
-}
-
-/* ===== 三个小卡片统计 ===== */
-.mini-stats {
-  display: flex;
-  gap: var(--space-sm);
-  padding: 0 var(--space-md);
+  background: var(--color-fill);
+  border-radius: var(--radius-round);
+  padding: 8rpx 20rpx;
   margin-bottom: var(--space-md);
 }
+.sd-status.checked {
+  color: var(--color-success-deep);
+  background: var(--color-success-light);
+}
 
-.mini-card {
+.sd-hero {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8rpx;
+  margin-bottom: var(--space-lg);
+}
+.sd-hero-num {
+  font-size: 96rpx;
+  font-weight: 900;
+  color: #FF6B35;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sd-hero-label {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.sd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-card-warm);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-sm);
+  border: 1rpx solid var(--color-border);
+}
+.sd-row:active { background: var(--color-fill); }
+.sd-row-label {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+.sd-row-action {
+  font-size: var(--font-xs);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.sd-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.sd-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  padding: var(--space-sm) 0;
+  border-radius: var(--radius-round);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.sd-btn:active { transform: scale(0.96); }
+.sd-btn.primary {
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+  color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(255,107,53,0.3);
+}
+.sd-btn.secondary {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.sd-stats {
+  display: flex;
+  gap: var(--space-sm);
+}
+.sd-stat {
   flex: 1;
   background: var(--color-card-warm);
   border-radius: var(--radius-md);
-  padding: var(--space-md) var(--space-sm) var(--space-sm);
+  padding: var(--space-md) var(--space-sm);
   box-shadow: var(--shadow-card);
   text-align: center;
 }
-
-.mini-num {
+.sd-stat-num {
   font-size: var(--font-lg);
   font-weight: 800;
   color: var(--color-text);
@@ -235,42 +270,52 @@
   margin-bottom: 4rpx;
   font-variant-numeric: tabular-nums;
 }
-
-.mini-label {
+.sd-stat-label {
   font-size: var(--font-xxs);
   color: var(--color-text-hint);
   display: block;
   line-height: 1.3;
 }
 
-/* ===== 打卡日历 ===== */
-.cal-section {
-  background: var(--color-card-warm);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg) var(--space-md) var(--space-md);
-  margin: 0 var(--space-md) var(--space-md);
-  box-shadow: var(--shadow-card);
+/* ===== 夜间模式覆盖（打卡卡片 + 弹层） ===== */
+.theme-dark .checkin-mine {
+  background: linear-gradient(135deg, #3A2C20 0%, #33241C 100%);
+  border-color: #4A3A2C;
 }
+.theme-dark .checkin-team {
+  background: linear-gradient(135deg, #2A2A4A 0%, #252447 100%);
+  border-color: var(--color-primary-light);
+}
+.theme-dark .checkin-mine .checkin-card-num { color: var(--color-warning); }
+.theme-dark .checkin-team .checkin-card-num { color: var(--color-primary); }
+.theme-dark .greeting-text { color: var(--color-primary); }
 
-.cal-toggle {
+/* ===== 打卡日历 ===== */
+.cal-entry {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: var(--font-md);
-  font-weight: 700;
-  color: var(--color-text);
-  padding: 4rpx 0;
+  background: var(--color-card-warm);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0 var(--space-md) var(--space-md);
+  box-shadow: var(--shadow-card);
   transition: opacity 0.15s;
 }
+.cal-entry:active { opacity: 0.7; }
+.cal-entry-left { display: flex; align-items: center; gap: var(--space-sm); }
+.cal-entry-icon { font-size: 32rpx; }
+.cal-entry-text { font-size: var(--font-sm); font-weight: 600; color: var(--color-text); }
+.cal-entry-right { display: flex; align-items: center; gap: var(--space-sm); }
+.cal-entry-status { font-size: var(--font-xxs); color: var(--color-text-hint); font-weight: 600; }
+.cal-entry-status.checked { color: var(--color-success-deep); }
+.cal-entry-arrow { font-size: 32rpx; color: var(--color-text-hint); font-weight: 700; }
 
-.cal-toggle:active {
-  opacity: 0.6;
-}
-
-.cal-toggle-icon {
-  font-size: var(--font-xs);
+.cal-foot-hint {
+  text-align: center;
+  font-size: var(--font-xxs);
   color: var(--color-text-hint);
-  transition: transform 0.2s var(--ease-out);
+  padding: var(--space-sm) 0 var(--space-xs);
 }
 
 .cal-nav {
@@ -506,10 +551,21 @@
   margin-bottom: var(--space-sm);
 }
 
-.cp-icon { font-size: 40rpx; }
+.cp-icon-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+.cp-icon { font-size: 36rpx; }
 .cp-info { flex: 1; display: flex; flex-direction: column; gap: 2rpx; }
 .cp-name { font-size: var(--font-md); font-weight: 700; color: var(--color-text); }
-.cp-progress-text { font-size: var(--font-xs); color: var(--color-text-hint); }
+.cp-progress-text { font-size: var(--font-xs); font-weight: 700; color: var(--color-text-secondary); }
+.cp-progress-text.on { color: var(--color-primary-dark); }
+.cp-progress-text.not-started { color: var(--color-text-hint); font-weight: 600; }
 .cp-arrow { font-size: var(--font-sm); color: var(--color-text-hint); }
 
 .cp-bar-wrap { margin-bottom: var(--space-xs); }
@@ -524,13 +580,27 @@
   gap: var(--space-sm);
   margin-top: var(--space-sm);
   padding: var(--space-sm) var(--space-md);
-  background: var(--color-warning-bg);
+  background: var(--color-primary-bg);
   border-radius: var(--radius-sm);
-  border: 1rpx solid var(--color-warning-light);
+  border: 1rpx solid var(--color-primary-light);
 }
 
 .ra-icon { font-size: 28rpx; }
-.ra-text { font-size: var(--font-xs); font-weight: 600; color: var(--color-warning-dark); }
+.ra-text { font-size: var(--font-xs); font-weight: 600; color: var(--color-primary-dark); flex: 1; }
+.ra-btn {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 8rpx 22rpx;
+  border-radius: var(--radius-round);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-xxs);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.ra-btn:active { opacity: 0.85; transform: scale(0.96); }
+.ra-arrow { font-size: 24rpx; line-height: 1; }
 
 /* ===== 全部词库列表 ===== */
 .bank-list {
@@ -555,9 +625,6 @@
 .toggle-arrow.up { transform: rotate(180deg); }
 
 .bl-item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
   padding: var(--space-md);
   background: var(--color-card-warm);
   border-radius: var(--radius-md);
@@ -570,22 +637,28 @@
   transform: scale(0.98);
 }
 
-.bl-icon { font-size: 34rpx; flex-shrink: 0; }
+.bl-top { display: flex; align-items: center; gap: var(--space-sm); }
+.bl-icon-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.bl-icon { font-size: 32rpx; }
 .bl-info { flex: 1; display: flex; flex-direction: column; gap: 2rpx; min-width: 0; }
 .bl-name { font-size: var(--font-sm); font-weight: 700; color: var(--color-text); }
 .bl-meta { font-size: var(--font-xxs); color: var(--color-text-hint); }
+.bl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4rpx; flex-shrink: 0; }
+.bl-percent { font-size: var(--font-xs); font-weight: 800; color: var(--color-primary-dark); font-variant-numeric: tabular-nums; }
+.bl-percent.not-started { color: var(--color-text-hint); font-weight: 600; }
+.bl-badges { display: flex; gap: 6rpx; }
 
-.bl-bar-wrap { width: 80rpx; margin-right: var(--space-xs); }
-.bl-bar { height: 5rpx; background: var(--color-divider); border-radius: 3rpx; overflow: hidden; }
+.bl-bar-wrap { margin-top: var(--space-sm); }
+.bl-bar { height: 6rpx; background: var(--color-divider); border-radius: 3rpx; overflow: hidden; }
 .bl-fill { height: 100%; border-radius: 3rpx; }
-
-.bl-percent {
-  font-size: var(--font-xxs);
-  font-weight: 700;
-  color: var(--color-text-secondary);
-  min-width: 44rpx;
-  text-align: right;
-}
 
 /* 结业徽章 */
 .bl-badge {
@@ -739,16 +812,17 @@
 /* ===== 底部激励语 ===== */
 .footer-quote {
   text-align: center;
-  padding: var(--space-lg) var(--space-md) var(--space-md);
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
 }
 
 .fq-line {
   display: block;
-  font-size: var(--font-xs);
+  font-size: var(--font-xxs);
   color: var(--color-text-placeholder);
   font-style: italic;
-  line-height: 2;
+  line-height: 1.8;
 }
+
 /* ★ 复习提醒开关 */
 .notify-card{display:flex;align-items:center;justify-content:space-between;background: var(--color-card);border-radius:16rpx;padding:24rpx;margin:16rpx 0;box-shadow:0 2rpx 8rpx rgba(0,0,0,0.04);}
 .nc-info{flex:1;}
@@ -841,38 +915,3 @@
 .theme-dark .wd-btn-disabled, .theme-dark .backup-btn-disabled { color: var(--color-text-hint); }
 .theme-dark .debug-btn-demo:active { background: var(--color-primary-lighter); }
 .theme-dark .cal-day.is-missed .cal-day-num::after { background: var(--color-danger-light); }
-
-/* ===== 搭子打卡入口卡片（打卡卡片区域下方，主色 #6366F1） ===== */
-.team-entry {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: linear-gradient(135deg, #EEF2FF 0%, #EDE9FE 100%);
-  border: 2rpx solid var(--color-primary-light);
-  border-radius: var(--radius-lg);
-  padding: var(--space-md) var(--space-lg);
-  margin: 0 var(--space-md) var(--space-md);
-  box-shadow: var(--shadow-card);
-  transition: opacity 0.15s;
-}
-.team-entry:active {
-  opacity: 0.7;
-}
-.team-entry-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-.team-entry-icon {
-  font-size: 36rpx;
-}
-.team-entry-text {
-  font-size: var(--font-sm);
-  font-weight: 700;
-  color: var(--color-primary-dark);
-}
-.team-entry-arrow {
-  font-size: 36rpx;
-  color: var(--color-primary);
-  font-weight: 700;
-}
