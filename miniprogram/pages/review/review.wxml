@@ -129,7 +129,7 @@
       <!-- 会员：正常态 -->
       <view class="sentence-row" wx:else>
         <view class="sentence-bar" bindtap="onMarkForSentence">
-          <text class="sentence-icon"><image class="icon-repl" src="/images/icons/write.png" mode="aspectFit" /></text>️
+          <text class="sentence-icon"><image class="icon-repl" src="/images/icons/write.png" mode="aspectFit" /></text>
           <text class="sentence-text">加入造句{{aiSentenceWords.length > 0 ? ' (' + aiSentenceWords.length + ')' : ''}}</text>
         </view>
         <view class="sentence-gen-btn {{aiSentenceWords.length >= 3 ? 'ready' : ''}}" bindtap="onOpenSentenceSelect" wx:if="{{aiSentenceWords.length > 0}}">

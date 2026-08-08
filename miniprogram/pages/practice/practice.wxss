@@ -24,7 +24,7 @@
 /* ★ 历史文章按钮 */
 .article-history-btn { display: flex; align-items: center; background: var(--color-card); border-radius: 16rpx; padding: 24rpx 24rpx; margin-bottom: 24rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); }
 .article-history-btn:active { transform: scale(0.98); }
-.ah-icon { font-size: 36rpx; margin-right: 16rpx; }
+.ah-icon { width: 36rpx; height: 36rpx; margin-right: 16rpx; }
 .ah-text { flex: 1; font-size: 28rpx; font-weight: 600; color: #374151; }
 .ah-arrow { font-size: 32rpx; color: #9CA3AF; }
 .ns-icon { font-size: 40rpx; margin-right: 16rpx; }

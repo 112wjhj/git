@@ -66,7 +66,7 @@
 
     <!-- ===== 省钱对比 ===== -->
     <view class="saving-tip">
-      <text class="saving-text"><image class="icon-repl" src="/images/icons/money.png" mode="aspectFit" /></text> 备考算账：月卡连开 3 个月 ¥29.7 ＞ 季卡 ¥24.9（省 ¥4.8）；买断 ¥18 一次付清更省
+      <text class="saving-text"><image class="icon-repl" src="/images/icons/money.png" mode="aspectFit" />备考算账：月卡连开 3 个月 ¥29.7 ＞ 季卡 ¥24.9（省 ¥4.8）；买断 ¥18 一次付清更省</text>
     </view>
 
     <!-- ===== 开通按钮 ===== -->

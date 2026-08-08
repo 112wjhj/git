@@ -71,6 +71,57 @@ function computeStreakDays() {
   return streakDays
 }
 
+/**
+ * 计算历史最高连续打卡天数（老用户补发用）
+ * 遍历所有学习日期，找最长的连续段
+ * @returns {number}
+ */
+function computeMaxStreakDays() {
+  var allPlans = dataManager.getAllStudyPlans()
+  var allStudyDates = new Set()
+
+  for (var i = 0; i < allPlans.length; i++) {
+    var bankId = allPlans[i].bankId
+    var progress = dataManager.getProgress(bankId)
+    if (!progress) continue
+    for (var id in progress) {
+      var wp = progress[id]
+      if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
+        allStudyDates.add(dateToStr(new Date(wp.firstStudyAt)))
+      }
+    }
+  }
+
+  // 注入补签日期
+  try {
+    var makeupDays = wx.getStorageSync('qb_makeup_days') || []
+    if (Array.isArray(makeupDays)) {
+      for (var j = 0; j < makeupDays.length; j++) {
+        allStudyDates.add(makeupDays[j])
+      }
+    }
+  } catch (e) {}
+
+  var dates = Array.from(allStudyDates).sort()
+  if (dates.length === 0) return 0
+
+  var maxStreak = 1
+  var curStreak = 1
+  for (var k = 1; k < dates.length; k++) {
+    var prev = new Date(dates[k - 1])
+    var curr = new Date(dates[k])
+    var diff = (curr.getTime() - prev.getTime()) / (24 * 3600 * 1000)
+    if (Math.abs(diff - 1) < 0.1) {
+      curStreak++
+      if (curStreak > maxStreak) maxStreak = curStreak
+    } else {
+      curStreak = 1
+    }
+  }
+  return maxStreak
+}
+
 module.exports = {
-  computeStreakDays: computeStreakDays
+  computeStreakDays: computeStreakDays,
+  computeMaxStreakDays: computeMaxStreakDays
 }

@@ -28,7 +28,7 @@
     <!-- 操作按钮 -->
     <view class="ps-actions" wx:if="{{posterUrl}}">
       <view class="ps-btn ps-btn-save" bindtap="onSave"><image class="btn-icon" src="/images/icons/disk.png" mode="aspectFit" />保存相册</view>
-      <button class="ps-btn ps-btn-share" open-type="share"><image class="btn-icon" src="/images/icons/share.png" mode="aspectFit" />分享给朋友</button>
+      <button class="ps-btn ps-btn-share" open-type="share"><image class="btn-icon" src="/images/icons/share_white.png" mode="aspectFit" />分享给朋友</button>
     </view>
   </view>
 

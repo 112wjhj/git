@@ -4,7 +4,7 @@
 /* 搜索框 */
 .search-bar { padding: 16rpx 24rpx; background: var(--color-card); border-bottom: 1rpx solid var(--color-divider); }
 .search-input-wrap { display: flex; align-items: center; background: var(--color-fill); border-radius: 32rpx; padding: 12rpx 24rpx; }
-.search-icon { font-size: 28rpx; margin-right: 12rpx; opacity: 0.5; }
+.search-icon { width: 28rpx; height: 28rpx; margin-right: 12rpx; opacity: 0.5; }
 .search-input { flex: 1; font-size: 28rpx; color: #1F2937; }
 .search-clear { font-size: 28rpx; color: #9CA3AF; padding: 4rpx 8rpx; }
 

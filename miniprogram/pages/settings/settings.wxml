@@ -222,11 +222,11 @@
       <text class="nc-arrow">{{maintOpen ? '▲' : '▼'}}</text>
     </view>
     <view hidden="{{!maintOpen}}" class="maint-body">
-      <view class="maint-row" bindtap="onPreloadAudio"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />预载发音</view> 预载发音
+      <view class="maint-row" bindtap="onPreloadAudio"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />预载发音</view>
       <view class="maint-row" bindtap="onResetPart"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />重置当前及之后份</view>
-      <view class="maint-row" bindtap="onReshuffleParts"><image class="btn-icon" src="/images/icons/swap.png" mode="aspectFit" />重分剩余份</view> 重分剩余份
+      <view class="maint-row" bindtap="onReshuffleParts"><image class="btn-icon" src="/images/icons/swap.png" mode="aspectFit" />重分剩余份</view>
       <view class="maint-row" bindtap="onFixTimeline"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />修复复习时间线</view>
-      <view class="maint-row" bindtap="onResetToday"><image class="btn-icon" src="/images/icons/recycle.png" mode="aspectFit" />重置今日新词</view> 重置今日新词
+      <view class="maint-row" bindtap="onResetToday"><image class="btn-icon" src="/images/icons/recycle.png" mode="aspectFit" />重置今日新词</view>
       <view class="maint-row danger" bindtap="onReset"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清空当前词库进度</view>
       <view class="maint-row" bindtap="onDebugTap" data-debugtap="1"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />开发者调试面板</view>
     </view>
@@ -247,10 +247,10 @@
       <view class="debug-body">
         <view class="debug-btn debug-btn-demo" bindtap="onDebugDemoDetail"><image class="btn-icon" src="/images/icons/image.png" mode="aspectFit" />演示详解弹窗（本地假数据）</view>
         <view class="debug-btn debug-btn-e2e" bindtap="onDebugE2ETest"><image class="btn-icon" src="/images/icons/rocket.png" mode="aspectFit" />端到端测试：混元AI详解（真实）</view>
-        <view class="debug-btn debug-btn-test" bindtap="onDebugTestDetail"><image class="btn-icon" src="/images/icons/lab.png" mode="aspectFit" />测试：五维详解生成（abandon）</view> 测试：五维详解生成（abandon）
+        <view class="debug-btn debug-btn-test" bindtap="onDebugTestDetail"><image class="btn-icon" src="/images/icons/lab.png" mode="aspectFit" />测试：五维详解生成（abandon）</view>
         <view class="debug-btn" bindtap="onDebugSimulateFew"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />模拟完成学习（少量标记：5 词）</view>
-        <view class="debug-btn" bindtap="onDebugSimulateMany"><image class="btn-icon" src="/images/icons/library.png" mode="aspectFit" />模拟完成学习（大量标记：25 词）</view> 模拟完成学习（大量标记：25 词）
-        <view class="debug-btn" bindtap="onDebugSimulateNone"><image class="btn-icon" src="/images/icons/ban.png" mode="aspectFit" />模拟完成学习（无标记）</view> 模拟完成学习（无标记）
+        <view class="debug-btn" bindtap="onDebugSimulateMany"><image class="btn-icon" src="/images/icons/library.png" mode="aspectFit" />模拟完成学习（大量标记：25 词）</view>
+        <view class="debug-btn" bindtap="onDebugSimulateNone"><image class="btn-icon" src="/images/icons/ban.png" mode="aspectFit" />模拟完成学习（无标记）</view>
         <view class="debug-btn debug-btn-danger" bindtap="onDebugClear"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清空测试数据</view>
         <view class="debug-btn" bindtap="onDebugShowMarked"><image class="btn-icon" src="/images/icons/eye.png" mode="aspectFit" />查看今日标记单词</view>
         <view class="debug-btn debug-btn-warn" bindtap="onDebugForceGenerate"><image class="btn-icon" src="/images/icons/bolt.png" mode="aspectFit" />强制生成详解</view>

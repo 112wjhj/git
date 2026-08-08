@@ -82,7 +82,7 @@
 
 .fb-tip { display: flex; align-items: flex-start; gap: var(--space-xs); background: var(--color-primary-light); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-md); }
 
-.fb-tip-icon { font-size: var(--font-sm); flex-shrink: 0; }
+.fb-tip-icon { width: var(--font-sm); height: var(--font-sm); flex-shrink: 0; }
 
 .fb-tip-text { font-size: var(--font-xs); color: var(--color-primary); line-height: 1.5; }
 

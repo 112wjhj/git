@@ -9,7 +9,7 @@
   border: 2rpx dashed #D1D5DB;
   flex: 1;
 }
-.sentence-bar.locked .sentence-icon { font-size: 30rpx; }
+.sentence-bar.locked .sentence-icon { width: 30rpx; height: 30rpx; }
 .sentence-bar.locked .sentence-text { color: #9CA3AF; font-weight: 500; }
 .ai-btn-close {
   width: 48rpx;
@@ -37,7 +37,7 @@
   margin: 8rpx 0;
 }
 .ai-btn-mini-icon {
-  font-size: 24rpx;
+  width: 24rpx; height: 24rpx;
   color: #D1D5DB;
 }
 
@@ -125,7 +125,7 @@
   transform: scale(0.96);
   background: var(--color-primary-lighter);
 }
-.sentence-icon { font-size: 28rpx; }
+.sentence-icon { width: 28rpx; height: 28rpx; }
 .sentence-text { font-size: 26rpx; color: var(--color-primary); font-weight: 600; }
 
 /* ===== ★ 造句确认弹窗 ===== */
@@ -287,7 +287,7 @@
 }
 
 .word-sound-icon {
-  font-size: 44rpx;
+  width: 44rpx; height: 44rpx;
   opacity: 0.4;
   transition: all 0.2s;
   position: absolute;
@@ -361,7 +361,7 @@
   transform: scale(0.96);
   background: var(--color-primary-lighter);
 }
-.sentence-icon { font-size: 28rpx; }
+.sentence-icon { width: 28rpx; height: 28rpx; }
 .sentence-text { font-size: 26rpx; color: var(--color-primary); font-weight: 600; }
 
 /* ===== ★ 造句确认弹窗 ===== */
@@ -478,7 +478,7 @@
 }
 
 .placeholder-icon {
-  font-size: 52rpx;
+  width: 52rpx; height: 52rpx;
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -523,7 +523,7 @@
   border-color: #FCD34D;
 }
 .mark-bar:active { transform: scale(0.96); }
-.mark-icon { font-size: 30rpx; }
+.mark-icon { width: 30rpx; height: 30rpx; flex-shrink: 0; }
 .mark-text { font-size: 26rpx; color: #6B7280; font-weight: 500; }
 .mark-bar.on .mark-text { color: #D97706; }
 
@@ -916,7 +916,7 @@
 }
 
 .qt-icon {
-  font-size: 44rpx;
+  width: 44rpx; height: 44rpx;
   flex-shrink: 0;
 }
 
@@ -951,7 +951,7 @@
   transform: scale(0.96);
   background: var(--color-primary-lighter);
 }
-.sentence-icon { font-size: 28rpx; }
+.sentence-icon { width: 28rpx; height: 28rpx; }
 .sentence-text { font-size: 26rpx; color: var(--color-primary); font-weight: 600; }
 
 /* ===== ★ 造句确认弹窗 ===== */
@@ -1041,7 +1041,7 @@
   transition: all 0.2s;
 }
 .sentence-bar:active { transform: scale(0.96); background: var(--color-primary-lighter); }
-.sentence-icon { font-size: 28rpx; }
+.sentence-icon { width: 28rpx; height: 28rpx; }
 .sentence-text { font-size: 26rpx; color: var(--color-primary); font-weight: 600; }
 
 /* ===== ★ 造句确认弹窗 ===== */
@@ -1106,7 +1106,7 @@
   transform: scale(0.96);
   background: var(--color-primary-lighter);
 }
-.sentence-icon { font-size: 28rpx; }
+.sentence-icon { width: 28rpx; height: 28rpx; }
 .sentence-text { font-size: 26rpx; color: var(--color-primary); font-weight: 600; }
 
 /* ===== ★ 造句确认弹窗 ===== */
@@ -1185,7 +1185,7 @@
   .word-card-glow { top: -80px; left: -80px; right: -80px; height: 160px; }
   .word-main { gap: 14px; margin-bottom: 14px; padding: 14px; }
   .word-text { font-size: 64px; letter-spacing: 4px; line-height: 1.2; }
-  .word-sound-icon { font-size: 38px; }
+  .word-sound-icon { width: 38px; height: 38px; }
   .word-frq { font-size: 17px; padding: 4px 11px; }
   .word-phonetic { font-size: 22px; margin-bottom: 14px; }
   .word-meaning { font-size: 28px; line-height: 1.6; }
@@ -1195,11 +1195,11 @@
 
   /* 标记/造句按钮 */
   .mark-bar { padding: 14px 22px; gap: 10px; border-radius: 12px; }
-  .mark-icon { font-size: 22px; }
+  .mark-icon { width: 22px; height: 22px; }
   .mark-text { font-size: 20px; }
   .sentence-row { gap: 14px; }
   .sentence-bar { padding: 14px 22px; gap: 10px; border-radius: 12px; }
-  .sentence-icon { font-size: 22px; }
+  .sentence-icon { width: 22px; height: 22px; }
   .sentence-text { font-size: 20px; }
 
   /* ★ 辅助信息字号覆盖（确保层级：单词64px > 释义28px > 音标22px > 例句21px > 词根/相近词20px） */

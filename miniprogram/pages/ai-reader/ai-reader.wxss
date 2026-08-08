@@ -28,7 +28,7 @@
   transform: scale(0.97);
 }
 .pe-icon {
-  font-size: 36rpx;
+  width: 36rpx; height: 36rpx;
 }
 .pe-info {
   flex: 1;
@@ -103,7 +103,7 @@
 }
 
 .empty-icon {
-  font-size: 100rpx;
+  width: 100rpx; height: 100rpx;
 }
 
 .empty-title {
@@ -401,7 +401,7 @@
 }
 
 .grammar-header-lock {
-  font-size: 28rpx;
+  width: 28rpx; height: 28rpx;
 }
 
 .grammar-header-arrow {
@@ -813,7 +813,8 @@
   position: absolute;
   top: 6rpx;
   right: 6rpx;
-  font-size: 20rpx;
+  width: 20rpx;
+  height: 20rpx;
 }
 
 /* ===== 5. 生成按钮 ===== */
@@ -1773,7 +1774,8 @@
   }
 
   .genre-emoji {
-    font-size: 56rpx;
+    width: 56rpx;
+    height: 56rpx;
   }
 
   .word-list {

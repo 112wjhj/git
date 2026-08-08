@@ -12,7 +12,7 @@
 /* ★ 选词入口 */
 .word-picker-entry { display: flex; align-items: center; gap: 16rpx; background: var(--color-success-light); border: 2rpx solid #BBF7D0; border-radius: 14rpx; padding: 24rpx; margin-top: 24rpx; }
 .word-picker-entry:active { transform: scale(0.98); }
-.wpe-icon { font-size: 40rpx; flex-shrink: 0; }
+.wpe-icon { width: 40rpx; height: 40rpx; flex-shrink: 0; }
 .wpe-info { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
 .wpe-text { font-size: 30rpx; font-weight: 700; color: var(--color-success-dark); }
 .wpe-count { font-size: 24rpx; color: #4ADE80; }

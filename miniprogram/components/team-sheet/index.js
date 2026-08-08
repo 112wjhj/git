@@ -38,7 +38,9 @@ Component({
     showJoin: false,
     joinCode: '',
     membersExpanded: false,  // ★ 成员列表默认收起（摘要行显示人数）
-    dragY: 0
+    dragY: 0,
+    showTeamReward: false,   // ★ 搭子连续打卡奖励弹窗
+    teamRewardCoupon: null
   },
 
   observers: {
@@ -132,6 +134,9 @@ Component({
       this._shareTeamId = (team && (team._id || team.teamId)) || ''
       this._prefetchInvite()
       this._writeShareConfig()
+
+      // ★ 搭子连续打卡奖励：检测云端 coupon（vip_days + source=team）→ 弹窗领取
+      this._checkTeamReward()
 
       this.setData({
         loading: false,
@@ -296,6 +301,52 @@ Component({
       try {
         subscribeMessage.requestTeamSubscribe().catch(function () {})
       } catch (e) {}
+    },
+
+    // ===== ★ 搭子连续打卡奖励：检测云端 coupon 并弹窗领取 =====
+    _checkTeamReward() {
+      var self = this
+      try {
+        var membershipService = require('../../services/membershipService')
+        // ★ 先强制同步云端会员态（拿到刚发放的搭子奖励 coupon，避免 24h 缓存延迟）
+        membershipService.refreshFromCloud(true).then(function (m) {
+          var coupon = (m && m.coupon) || null
+          if (!coupon || coupon.type !== 'vip_days' || coupon.source !== 'team') return
+          // 已领取过（本地标记）或非本队来源 → 跳过
+          var claimedKey = 'qb_team_reward_claimed_' + (coupon.tier || '')
+          try {
+            if (wx.getStorageSync(claimedKey)) return
+          } catch (e) {}
+          self.setData({ showTeamReward: true, teamRewardCoupon: coupon })
+        }).catch(function () {})
+      } catch (e) {}
+    },
+
+    /** 领取搭子奖励 → 直接发放会员天数 */
+    onTeamRewardClaim() {
+      var self = this
+      var coupon = this.data.teamRewardCoupon || {}
+      var days = coupon.days || 2
+      try {
+        var membershipService = require('../../services/membershipService')
+        var r = membershipService.grantVipDays(days)
+        var claimedKey = 'qb_team_reward_claimed_' + (coupon.tier || '')
+        try { wx.setStorageSync(claimedKey, Date.now()) } catch (e) {}
+        this.setData({ showTeamReward: false })
+        wx.showModal({
+          title: '🎉 搭子奖励已到账',
+          content: (coupon.title || '搭子连续打卡奖励') + '：' + days + ' 天会员已发放！',
+          showCancel: false,
+          confirmText: '太棒了'
+        })
+      } catch (e) {
+        wx.showToast({ title: '领取失败，请稍后重试', icon: 'none' })
+      }
+    },
+
+    /** 关闭搭子奖励弹窗（不领取，稍后再说） */
+    onTeamRewardClose() {
+      this.setData({ showTeamReward: false })
     },
 
     // ===== 搭子打卡实时提醒（手动开启 / 补充今日额度）=====

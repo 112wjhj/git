@@ -141,7 +141,7 @@
   box-shadow: 0 8rpx 32rpx rgba(180, 130, 80, 0.15);
 }
 .empty-icon {
-  font-size: 88rpx;
+  width: 88rpx; height: 88rpx;
   margin-bottom: 24rpx;
   display: block;
 }

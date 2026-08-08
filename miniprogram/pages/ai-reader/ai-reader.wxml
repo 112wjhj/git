@@ -320,8 +320,8 @@
         <text class="gift-desc">恭喜你坚持连续打卡！这是对你努力的奖励：</text>
         <view class="gift-coupon">
           <text class="gift-coupon-title">{{streakGiftCoupon.title}}</text>
-          <text class="gift-coupon-desc">月卡仅 {{streakGiftCoupon.fee / 100}}元（原价{{streakGiftCoupon.originalFee / 100}}元）</text>
-          <text class="gift-coupon-time">⏰ 限时 1 小时有效</text>
+          <text class="gift-coupon-desc">全功能会员免费体验 {{streakGiftCoupon.days}} 天：AI 单词详解 / 语境练习场 / AI 短文 全部解锁</text>
+          <text class="gift-coupon-time">⏰ 30 天内可领取</text>
         </view>
       </view>
       <view class="gift-btn" catchtap="onStreakGiftClaim">立即领取</view>

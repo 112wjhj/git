@@ -966,20 +966,69 @@ Page({
 
   // ===== 成就 & 海报 & 报告 =====
 
-  /** 检查连续打卡礼包（app.js 存入 qb_pending_streak_gift） */
+  /** 检查连续打卡礼包（app.js 存入 qb_pending_streak_gift_<档位>，支持多档位排队领取） */
   _checkStreakGift() {
     try {
-      var coupon = wx.getStorageSync('qb_pending_streak_gift')
-      if (coupon) {
-        wx.removeStorageSync('qb_pending_streak_gift')
-        this.setData({ showStreakGift: true, streakGiftCoupon: coupon })
+      var pending = this._nextPendingGift()
+      if (pending) {
+        this.setData({ showStreakGift: true, streakGiftCoupon: pending })
       }
     } catch (e) {}
   },
 
-  /** 领取打卡礼包 → 弹付费弹窗（自动带优惠券） */
+  /** 取下一个待领取的档位奖励（7/14/21... 顺序） */
+  _nextPendingGift() {
+    try {
+      for (var t = 7; t <= 56; t += 7) {
+        var key = 'qb_pending_streak_gift_' + t
+        var coupon = wx.getStorageSync(key)
+        if (coupon) {
+          wx.removeStorageSync(key)
+          return coupon
+        }
+      }
+      // 兼容旧单键格式
+      var old = wx.getStorageSync('qb_pending_streak_gift')
+      if (old) {
+        wx.removeStorageSync('qb_pending_streak_gift')
+        return old
+      }
+    } catch (e) {}
+    return null
+  },
+
+  /** 领取打卡礼包 → 直接发放会员天数（领完自动弹下一个） */
   onStreakGiftClaim() {
-    this.setData({ showStreakGift: false, showPaywall: true })
+    var self = this
+    var coupon = this.data.streakGiftCoupon || {}
+    var days = coupon.days || 1
+    var r = membershipService.grantVipDays(days)
+    this.setData({ showStreakGift: false })
+    wx.showModal({
+      title: '🎉 会员奖励已到账',
+      content: '连续打卡奖励：' + days + ' 天会员已发放！' + (r.expireAt ? '\n当前会员有效期至 ' + self._fmtExpire(r.expireAt) : ''),
+      showCancel: false,
+      confirmText: '太棒了',
+      success: function () {
+        // 刷新会员状态
+        var app = getApp()
+        if (app && app.globalData) app.globalData.vipStatus = membershipService.getVipStatus()
+        // ★ 领取完自动检查下一个待领档位
+        var next = self._nextPendingGift()
+        if (next) {
+          setTimeout(function () {
+            self.setData({ showStreakGift: true, streakGiftCoupon: next })
+          }, 300)
+        }
+      }
+    })
+  },
+
+  /** 格式化会员到期时间 */
+  _fmtExpire(ts) {
+    if (!ts) return ''
+    var d = new Date(ts)
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
   },
 
   /** 关闭打卡礼包 */

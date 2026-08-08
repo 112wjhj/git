@@ -723,7 +723,7 @@
   text-align: center;
 }
 
-.rc-celebrate { font-size: 60rpx; display: block; margin-bottom: var(--space-xs); }
+.rc-celebrate { width: 60rpx; height: 60rpx; display: block; margin-bottom: var(--space-xs); }
 .rc-title { font-size: var(--font-md); font-weight: 800; color: var(--color-text); display: block; margin-bottom: var(--space-sm); }
 .rc-message { font-size: var(--font-xs); color: var(--color-text-secondary); display: block; line-height: 1.6; margin-bottom: var(--space-md); }
 .rc-next { background: rgba(255,255,255,0.6); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-md); }
@@ -962,7 +962,7 @@
 }
 .rec-card:active { background: var(--color-primary-light); }
 .rec-main { display: flex; align-items: center; gap: var(--space-md); }
-.rec-icon { font-size: 48rpx; line-height: 1; }
+.rec-icon { width: 48rpx; height: 48rpx; line-height: 1; }
 .rec-text { flex: 1; display: flex; flex-direction: column; gap: 4rpx; min-width: 0; }
 .rec-title { font-size: var(--font-md); font-weight: 700; color: var(--color-text); }
 .rec-desc { font-size: var(--font-xs); color: var(--color-text-hint); }

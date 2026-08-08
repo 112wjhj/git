@@ -144,7 +144,7 @@
 }
 
 .empty-icon {
-  font-size: 64rpx;
+  width: 64rpx; height: 64rpx;
 }
 
 .empty-title {
@@ -992,7 +992,7 @@
 /* ★ 复习提醒卡片 */
 .review-card{display:flex;align-items:center;gap:16rpx;background: var(--color-warning-light);border-radius:16rpx;padding:24rpx;margin-bottom:16rpx;border:1rpx solid #FBBF24;box-shadow:0 2rpx 8rpx rgba(251,191,36,0.15);}
 .review-card:active{transform:scale(0.98);}
-.rc-icon{font-size:40rpx;flex-shrink:0;}
+.rc-icon{width:40rpx;height:40rpx;flex-shrink:0;}
 .rc-info{flex:1;min-width:0;}
 .rc-title{font-size:28rpx;font-weight:700;color:#92400E;display:block;}
 .rc-desc{font-size:22rpx;color:#B45309;margin-top:4rpx;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -1039,7 +1039,7 @@
   box-shadow: var(--shadow-elevated);
 }
 .header-settings:active { opacity: 0.7; }
-.header-settings-icon { font-size: 34rpx; line-height: 1; }
+.header-settings-icon { width: 40rpx; height: 40rpx; }
 
 /* ★ 顶部词库切换器 */
 .bank-switcher {
@@ -1301,7 +1301,7 @@
   .header { padding: 30px 20px 16px; }
   .h-title { font-size: 26px; }
   .header-settings { top: 16px; right: 14px; width: 36px; height: 36px; }
-  .header-settings-icon { font-size: 18px; }
+  .header-settings-icon { width: 22px; height: 22px; }
 
   /* 通知区 */
   .comeback-banner { margin: 0 16px 12px; padding: 10px 12px; gap: 8px; }
@@ -1309,7 +1309,7 @@
   .comeback-text { font-size: 12px; }
   .comeback-close { font-size: 14px; }
   .review-card { margin: 0 16px 12px; padding: 12px; gap: 8px; }
-  .rc-icon { font-size: 20px; }
+  .rc-icon { width: 20px; height: 20px; }
   .rc-title { font-size: 14px; }
   .rc-desc { font-size: 11px; }
   .rc-btn { font-size: 12px; }
@@ -1349,7 +1349,7 @@
 
   /* 空状态 */
   .empty-state { padding: 60px 20px; }
-  .empty-icon { font-size: 48px; }
+  .empty-icon { width: 48px; height: 48px; }
   .empty-title { font-size: 18px; }
   .empty-desc { font-size: 13px; }
   .empty-btn { padding: 10px 24px; font-size: 15px; border-radius: 999px; }

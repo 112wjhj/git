@@ -118,6 +118,12 @@
   font-size: 28rpx;
   font-weight: 600;
 }
+.ps-btn .btn-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
 .ps-btn-save {
   background: #F3F4F6;
   color: #374151;
@@ -126,7 +132,6 @@
   background: linear-gradient(135deg, #6366F1, #8B5CF6);
   color: #FFFFFF;
   border: none;
-  line-height: 88rpx;
   padding: 0;
   margin: 0;
 }

@@ -226,7 +226,7 @@
 }
 
 .w-mark {
-  font-size: 18rpx;
+  width: 18rpx; height: 18rpx;
   flex-shrink: 0;
   margin-top: 2rpx;
 }
@@ -261,7 +261,7 @@
 }
 
 .w-speaker {
-  font-size: 24rpx;
+  width: 24rpx; height: 24rpx;
   flex-shrink: 0;
   opacity: 0.35;
   padding: 4rpx 6rpx;

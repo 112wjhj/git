@@ -383,3 +383,62 @@
     border-radius: 20px 20px 0 0;
   }
 }
+
+/* ===== 搭子连续打卡奖励弹窗 ===== */
+.ts-reward-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ts-reward-card {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 36rpx 32rpx;
+  text-align: center;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.2);
+}
+.ts-reward-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+  gap: 8rpx;
+  margin-bottom: 20rpx;
+}
+.ts-reward-body {
+  margin-bottom: 28rpx;
+}
+.ts-reward-desc {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4F46E5;
+  margin-bottom: 12rpx;
+}
+.ts-reward-sub {
+  display: block;
+  font-size: 24rpx;
+  color: #888;
+  line-height: 1.5;
+}
+.ts-reward-btn {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  padding: 20rpx 0;
+  margin-bottom: 16rpx;
+}
+.ts-reward-close {
+  font-size: 24rpx;
+  color: #999;
+  padding: 8rpx 0;
+}

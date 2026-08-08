@@ -497,31 +497,78 @@ function getCoupon() {
 }
 
 /**
- * 【沉没成本促单】连续打卡 7/14 天 → 发放月卡 5 折券
+ * 【连续打卡奖励】7/14 天 → 送会员体验天数（个人 1 天）
  * @param {number} streakDays
  * @returns {{ gift: boolean, coupon?: Object, already?: boolean }}
  */
 function checkStreakGift(streakDays) {
-  if (streakDays !== 7 && streakDays !== 14) return { gift: false }
+  // ★ ≥档位即触发：连续 10 天 → 发 7 档；15 天 → 发 14 档（向下取整到最近的 7 的倍数）
+  if (streakDays < 7) return { gift: false }
 
-  // 防重复：同一 streak 里程碑只触发一次
-  var todayKey = 'qb_streak_gift_' + streakDays + '_' + new Date().toISOString().split('T')[0]
+  var tier = Math.floor(streakDays / 7) * 7
+  if (tier < 7) return { gift: false }
+
+  // 防重复：同一 tier 里程碑只触发一次（按档位记录，非按天）
+  var tierKey = 'qb_streak_gift_tier_' + tier
   try {
-    if (wx.getStorageSync(todayKey)) return { gift: false, already: true }
+    if (wx.getStorageSync(tierKey)) return { gift: false, already: true }
   } catch (e) {}
-  try { wx.setStorageSync(todayKey, Date.now()) } catch (e) {}
+  try { wx.setStorageSync(tierKey, Date.now()) } catch (e) {}
 
   var coupon = {
-    type: 'discount',
-    target: 'monthly',
-    discount: 0.5,
-    originalFee: PRICE_TABLE.monthly.fee,
-    fee: Math.round(PRICE_TABLE.monthly.fee * 0.5),
-    expireAt: Date.now() + 3600 * 1000,
-    title: '月卡 5 折券',
-    desc: '连续打卡 ' + streakDays + ' 天专属奖励'
+    type: 'vip_days',
+    days: 1,
+    tier: tier,
+    expireAt: Date.now() + 30 * 24 * 3600 * 1000,  // 30 天内领取有效
+    title: '连续打卡 ' + tier + ' 天 · 送 1 天会员',
+    desc: '坚持打卡的奖励：免费体验 1 天全功能会员'
   }
   return { gift: true, coupon: coupon }
+}
+
+/**
+ * ★ 领取会员天数奖励：在现有会员有效期上累加（无会员则从今天起算）
+ * @param {number} days 赠送天数
+ * @returns {{ ok: boolean, expireAt: number, addedDays: number }}
+ */
+function grantVipDays(days) {
+  var m = getCache() || {}
+  var now = Date.now()
+  var base = (m.level === 'monthly' && m.expireAt > now) ? m.expireAt : now
+  m.level = 'monthly'
+  m.expireAt = base + days * 24 * 3600 * 1000
+  m.lastSync = 0  // 强制下次从云端同步（云端也会有对应记录）
+  setCache(m)
+  return { ok: true, expireAt: m.expireAt, addedDays: days }
+}
+
+/**
+ * ★ 老用户补发：按历史最高连续打卡天数一次性补发会员天数
+ * 规则：历史最高 N 天 → 补发 floor(N/7) 天会员（7 天=1天，14 天=2天...）
+ * 只补发一次（qb_legacy_reward_done 标记），之后不再触发
+ * @param {number} maxStreakDays 历史最高连续天数
+ * @returns {{ gift: boolean, days?: number, maxStreak?: number, already?: boolean }}
+ */
+function grantLegacyStreakReward(maxStreakDays) {
+  if (!maxStreakDays || maxStreakDays < 7) return { gift: false }
+
+  try {
+    if (wx.getStorageSync('qb_legacy_reward_done')) return { gift: false, already: true }
+  } catch (e) {}
+  try { wx.setStorageSync('qb_legacy_reward_done', Date.now()) } catch (e) {}
+
+  var days = Math.floor(maxStreakDays / 7)
+  if (days < 1) return { gift: false }
+
+  grantVipDays(days)
+  // 同步标记已领取的各 tier（防与 checkStreakGift 重复发放）
+  try {
+    for (var t = 7; t <= maxStreakDays; t += 7) {
+      wx.setStorageSync('qb_streak_gift_tier_' + t, Date.now())
+    }
+  } catch (e) {}
+
+  return { gift: true, days: days, maxStreak: maxStreakDays }
 }
 
 // ====== ★ 调试用：手动切换会员状态 ======
@@ -596,6 +643,8 @@ module.exports = {
   shareUnlock: shareUnlock,
   payOrder: payOrder,
   checkStreakGift: checkStreakGift,
+  grantVipDays: grantVipDays,
+  grantLegacyStreakReward: grantLegacyStreakReward,
   getPriceList: getPriceList,
   getCoupon: getCoupon,
   getLevel: getLevel,

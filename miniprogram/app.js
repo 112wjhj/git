@@ -252,13 +252,35 @@ App({
   _checkStreakGift() {
     try {
       var streakCalculator = require('./utils/streakCalculator')
+      var membershipService = require('./services/membershipService')
+
+      // ★ 老用户补发（只发一次）：历史最高连续天数 ≥7 → 按档位一次性补发
+      //   章程：历史最高 N 天 → 补发 floor(N/7) 天会员；上线后不再追溯
+      var maxStreak = streakCalculator.computeMaxStreakDays()
+      if (maxStreak >= 7) {
+        var legacy = membershipService.grantLegacyStreakReward(maxStreak)
+        if (legacy.gift) {
+          wx.setStorageSync('qb_pending_streak_gift', {
+            type: 'vip_days',
+            days: legacy.days,
+            tier: maxStreak,
+            expireAt: Date.now() + 30 * 24 * 3600 * 1000,
+            title: '老用户专属补发 · 送 ' + legacy.days + ' 天会员',
+            desc: '感谢你坚持打卡 ' + maxStreak + ' 天！补发 ' + legacy.days + ' 天全功能会员'
+          })
+          console.log('[app] 🎁 老用户补发：历史最高', maxStreak, '天 →', legacy.days, '天会员')
+          return  // 补发后不再走当前连续检查（防同一天弹两次）
+        }
+      }
+
+      // ★ 当前连续打卡奖励：≥7 天触发最近档位（连续 10 天 → 7 档；15 天 → 14 档）
       var streakDays = streakCalculator.computeStreakDays()
-      if (streakDays !== 7 && streakDays !== 14) return
+      if (streakDays < 7) return
 
       var result = membershipService.checkStreakGift(streakDays)
       if (result.gift) {
         wx.setStorageSync('qb_pending_streak_gift', result.coupon)
-        console.log('[app] 🎁 连续打卡', streakDays, '天，发放月卡5折券')
+        console.log('[app] 🎁 连续打卡', streakDays, '天，发放', result.coupon.days, '天会员')
       }
     } catch (e) {
       console.warn('[app] streak gift check failed:', e.message)

@@ -4,7 +4,7 @@
   <view class="header">
     <text class="h-title" bindtap="onTitleTap">七遍词</text>
     <view class="header-settings" bindtap="onGoSettings">
-      <image class="icon-repl" src="/images/icons/gear.png" mode="aspectFit" />
+      <image class="header-settings-icon" src="/images/icons/gear.png" mode="aspectFit" />
     </view>
   </view>
 

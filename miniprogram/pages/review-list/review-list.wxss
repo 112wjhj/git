@@ -70,7 +70,7 @@
   transform: scale(0.97);
 }
 .me-icon {
-  font-size: 28rpx;
+  width: 28rpx; height: 28rpx;
 }
 .me-text {
   flex: 1;

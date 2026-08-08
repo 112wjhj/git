@@ -55,7 +55,7 @@
 
           <!-- 付费引导 -->
           <view class="wdp-section" wx:if="{{item.dynamicLocked}}">
-            <view class="wdp-locked"><image class="icon-repl" src="/images/icons/lock.png" mode="aspectFit" /></view> 开通会员，解锁 AI 联想记忆 + 联动例句
+            <view class="wdp-locked"><image class="icon-repl" src="/images/icons/lock.png" mode="aspectFit" />开通会员，解锁 AI 联想记忆 + 联动例句</view>
           </view>
         </block>
       </view>

@@ -8,7 +8,7 @@
           catchtouchend="onGripTouchEnd">
       <view class="ts-handle"></view>
       <view class="ts-head">
-        <text class="ts-title"><image class="section-icon" src="/images/icons/team.png" mode="aspectFit" /></text> 搭子打卡
+        <text class="ts-title"><image class="section-icon" src="/images/icons/team.png" mode="aspectFit" />搭子打卡</text>
         <text class="ts-close" catchtap="onClose">✕</text>
       </view>
     </view>
@@ -61,7 +61,7 @@
           <view class="team-btn primary" bindtap="onJoinTeam">加入</view>
         </view>
 
-        <view class="nt-tip"><image class="icon-repl" src="/images/icons/bulb.png" mode="aspectFit" />每日完成一份学习后自动打卡，搭子互相监督不掉队</view> 每日完成一份学习后自动打卡，搭子互相监督不掉队
+        <view class="nt-tip"><image class="icon-repl" src="/images/icons/bulb.png" mode="aspectFit" />每日完成一份学习后自动打卡，搭子互相监督不掉队</view>
       </view>
 
       <!-- ===== 有队伍：队伍面板 ===== -->
@@ -145,9 +145,22 @@
           </view>
 
           <view class="tp-tip" wx:if="{{teamFull}}">队伍已满（最多 5 人），无法继续邀请</view>
-          <view class="tp-tip"><image class="btn-icon" src="/images/icons/mail.png" mode="aspectFit" /></view> 点击右上角「···」也可转发邀请卡片
+          <view class="tp-tip"><image class="btn-icon" src="/images/icons/mail.png" mode="aspectFit" />点击右上角「···」也可转发邀请卡片</view>
         </block>
       </view>
     </scroll-view>
+  </view>
+
+  <!-- ★ 搭子连续打卡奖励弹窗 -->
+  <view class="ts-reward-mask" wx:if="{{showTeamReward}}" bindtap="onTeamRewardClose">
+    <view class="ts-reward-card" catchtap="noop">
+      <view class="ts-reward-title"><image class="btn-icon" src="/images/icons/gift.png" mode="aspectFit" />🎉 队伍奖励</view>
+      <view class="ts-reward-body">
+        <text class="ts-reward-desc">{{teamRewardCoupon.title}}</text>
+        <text class="ts-reward-sub">{{teamRewardCoupon.desc}}</text>
+      </view>
+      <view class="ts-reward-btn" catchtap="onTeamRewardClaim">立即领取</view>
+      <view class="ts-reward-close" catchtap="onTeamRewardClose">稍后再说</view>
+    </view>
   </view>
 </view>
