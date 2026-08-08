@@ -1391,8 +1391,13 @@ Page({
   onSharePoster() {
     const pd = this.data.posterData
     if (!pd) return
-    const q = Object.entries(pd).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
-    wx.navigateTo({ url: `/pages/poster/poster?${q}` })
+    // ★ 海报改为半屏弹层（不再跳转页面，下滑即关闭）
+    this.setData({ posterShow: true, posterOptions: pd })
+  },
+
+  /** 海报半屏弹层关闭 */
+  onPosterClose() {
+    this.setData({ posterShow: false })
   },
 
   /** ★ 学习完成面板：一键开启复习提醒（点击事件同步调用） */

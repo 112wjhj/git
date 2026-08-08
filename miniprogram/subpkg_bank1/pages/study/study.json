@@ -2,7 +2,8 @@
   "usingComponents": {
     "ai-article-entry": "/components/ai-article-entry/index",
     "word-detail-popup": "/components/word-detail-popup/index",
-    "paywall": "/components/paywall/index"
+    "paywall": "/components/paywall/index",
+    "poster-sheet": "/components/poster-sheet/index"
   },
   "disableScroll": true
 }

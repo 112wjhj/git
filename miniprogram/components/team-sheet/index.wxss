@@ -1,11 +1,61 @@
-/* =============================================
-   搭子打卡 · 与 profile 页一致（蓝紫 #6366F1 主色 / 卡片圆角 / 白底浅灰背景）
-   ============================================= */
+/* ===== 搭子打卡 · 半屏弹层 ===== */
+.ts-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
 
-.page {
-  min-height: 100vh;
-  background: var(--color-bg);
-  padding: var(--space-md) var(--space-md) 60rpx;
+.ts-sheet {
+  width: 100%;
+  max-height: 85vh;
+  background: var(--color-bg, #F9FAFB);
+  border-radius: 32rpx 32rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  animation: tsSlideUp 0.3s ease;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 16rpx);
+}
+
+@keyframes tsSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.ts-grip {
+  padding: 16rpx 32rpx 8rpx;
+  flex-shrink: 0;
+}
+.ts-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #E5E7EB;
+  margin: 0 auto 12rpx;
+}
+.ts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ts-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+.ts-close {
+  font-size: 32rpx;
+  color: #9CA3AF;
+  padding: 8rpx 12rpx;
+}
+
+.ts-body {
+  flex: 1;
+  min-height: 40vh;
+  padding: 8rpx 32rpx 24rpx;
   box-sizing: border-box;
 }
 
@@ -14,7 +64,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 200rpx;
+  padding-top: 120rpx;
 }
 .tl-spinner { font-size: 56rpx; }
 .tl-text {
@@ -24,9 +74,7 @@
 }
 
 /* ===== 无队伍：创建/加入入口 ===== */
-.no-team {
-  padding-top: 60rpx;
-}
+.no-team { padding-top: 24rpx; }
 .nt-hero {
   display: flex;
   flex-direction: column;
@@ -131,9 +179,7 @@
 }
 
 /* ===== 队伍面板 ===== */
-.team-panel {
-  padding-top: var(--space-sm);
-}
+.team-panel { padding-top: var(--space-sm); }
 .tp-head {
   display: flex;
   align-items: center;
@@ -155,7 +201,6 @@
   color: var(--color-primary);
 }
 
-/* 今日打卡状态 */
 .tp-today {
   display: flex;
   flex-direction: column;
@@ -178,7 +223,24 @@
   color: var(--color-text-hint);
 }
 
-/* 统计卡片 */
+.tp-remind {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-primary-bg);
+  border: 2rpx solid var(--color-primary-lighter);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.tp-remind-hover { opacity: 0.8; transform: scale(0.99); }
+.tp-remind-icon { font-size: 36rpx; flex-shrink: 0; }
+.tp-remind-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tp-remind-title { font-size: var(--font-sm); font-weight: 700; color: var(--color-primary); }
+.tp-remind-desc { margin-top: 4rpx; font-size: var(--font-xxs); color: var(--color-text-hint); }
+.tp-remind-arrow { font-size: 40rpx; line-height: 1; color: var(--color-primary-lighter); flex-shrink: 0; }
+
 .tp-stats {
   display: flex;
   gap: var(--space-sm);
@@ -206,7 +268,6 @@
   text-align: center;
 }
 
-/* 成员列表 */
 .tp-section-title {
   margin: var(--space-md) var(--space-sm) var(--space-sm);
   font-size: var(--font-sm);
@@ -282,13 +343,9 @@
   background: var(--color-primary-bg);
   color: var(--color-primary);
 }
-.tp-m-status {
-  font-size: 32rpx;
-  flex-shrink: 0;
-}
+.tp-m-status { font-size: 32rpx; flex-shrink: 0; }
 .tp-member-empty { opacity: 0.6; }
 
-/* 操作按钮 */
 .tp-actions {
   display: flex;
   flex-direction: column;
@@ -301,4 +358,12 @@
   font-size: var(--font-xxs);
   color: var(--color-text-hint);
   text-align: center;
+}
+
+/* 平板端限宽居中 */
+@media (min-width: 768px) {
+  .ts-sheet {
+    max-width: 680px;
+    border-radius: 20px 20px 0 0;
+  }
 }

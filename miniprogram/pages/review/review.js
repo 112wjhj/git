@@ -897,9 +897,10 @@ Page({
         content: '连续打卡 ' + streak + ' 天',
         confirmText: '去分享',
         cancelText: '知道了',
-        success: function (res) {
+        success: (res) => {
           if (res.confirm) {
-            wx.navigateTo({ url: '/pages/poster/poster?mode=daily&wordsCount=' + ci.count })
+            // ★ 海报改为半屏弹层（不再跳转页面，下滑即关闭）
+            this.setData({ posterShow: true, posterOptions: { mode: 'daily', wordsCount: ci.count } })
           }
         }
       })
@@ -1070,9 +1071,13 @@ Page({
         percent: plan ? Math.round((plan.currentPart / plan.partCount) * 100) : 0
       }
     }, () => {
-      const pd = this.data.posterData
-      const q = Object.entries(pd).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
-      wx.navigateTo({ url: `/pages/poster/poster?${q}` })
+      // ★ 海报改为半屏弹层（不再跳转页面，下滑即关闭）
+      this.setData({ posterShow: true, posterOptions: this.data.posterData })
     })
+  },
+
+  /** 海报半屏弹层关闭 */
+  onPosterClose() {
+    this.setData({ posterShow: false })
   }
 })

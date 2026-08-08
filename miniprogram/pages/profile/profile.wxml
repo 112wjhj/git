@@ -30,18 +30,6 @@
     </view>
   </view>
 
-  <!-- ===== 打卡日历入口（细行，点击弹层） ===== -->
-  <view class="cal-entry" bindtap="onOpenCalendar">
-    <view class="cal-entry-left">
-      <text class="cal-entry-icon">📅</text>
-      <text class="cal-entry-text">打卡日历</text>
-    </view>
-    <view class="cal-entry-right">
-      <text class="cal-entry-status {{checkedInToday ? 'checked' : ''}}">{{checkedInToday ? '今日已打卡 ✅' : '今日未打卡'}}</text>
-      <text class="cal-entry-arrow">›</text>
-    </view>
-  </view>
-
   <!-- 当前词库进度 -->
   <view class="section" wx:if="{{currentBank}}">
     <view class="section-title">📖 当前学习词库</view>
@@ -166,11 +154,17 @@
 
   <!-- ===== ★ 我的打卡详情弹层 ===== -->
   <view class="sd-mask" wx:if="{{streakDetailOpen}}" bindtap="onCloseStreakDetail">
-    <view class="sd-panel" catchtap="noop">
-      <view class="sd-handle"></view>
-      <view class="sd-header">
-        <text class="sd-title">🔥 我的打卡</text>
-        <text class="sd-close" bindtap="onCloseStreakDetail">✕</text>
+    <view class="sd-panel" catchtap="noop" style="transform: translateY({{sdDragY}}px);">
+      <!-- 抓手区：下滑关闭手势只绑在这里，不拦截内容滚动 -->
+      <view class="sd-grip"
+            catchtouchstart="onSdGripStart"
+            catchtouchmove="onSdGripMove"
+            catchtouchend="onSdGripEnd">
+        <view class="sd-handle"></view>
+        <view class="sd-header">
+          <text class="sd-title">🔥 我的打卡</text>
+          <text class="sd-close" catchtap="onCloseStreakDetail">✕</text>
+        </view>
       </view>
       <scroll-view class="sd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
         <!-- 今日打卡状态 -->
@@ -211,19 +205,9 @@
             <text class="sd-stat-label">已完成词库</text>
           </view>
         </view>
-      </scroll-view>
-    </view>
-  </view>
 
-  <!-- ===== ★ 打卡日历弹层 ===== -->
-  <view class="sd-mask" wx:if="{{calPopupOpen}}" bindtap="onCloseCalendar">
-    <view class="sd-panel" catchtap="noop">
-      <view class="sd-handle"></view>
-      <view class="sd-header">
-        <text class="sd-title">📅 打卡日历</text>
-        <text class="sd-close" bindtap="onCloseCalendar">✕</text>
-      </view>
-      <scroll-view class="sd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <!-- ★ 打卡日历（从主页迁入，点开打卡即见） -->
+        <view class="sd-cal-title">📅 打卡日历</view>
         <view class="cal-nav">
           <view class="cal-arrow" bindtap="onPrevMonth">‹</view>
           <text class="cal-title">{{calendarData.year}}年{{calendarData.month}}月</text>
@@ -253,6 +237,9 @@
       </scroll-view>
     </view>
   </view>
+
+  <!-- ===== ★ 搭子打卡半屏弹层 ===== -->
+  <team-sheet show="{{teamSheetShow}}" options="{{teamSheetOptions}}" bind:close="onTeamSheetClose" />
 
   <!-- ===== 🛠 开发者调试面板 ===== -->
   <view class="debug-mask" wx:if="{{debugPanelOpen}}" bindtap="onDebugClose">
@@ -348,4 +335,7 @@
   <!-- ★ 付费引导弹窗（统一公共 paywall 组件：双档价格 + 词库选择器）-->
   <paywall show="{{showWdPaywall}}" feature="wordDetail" bankId="{{wdPaywallBankId}}"
            bind:paid="onWdPaywallPaid" bind:close="onCloseWdPaywall" />
+
+  <!-- ★ 海报半屏弹层（下滑关闭，不跳转页面） -->
+  <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
 </view>

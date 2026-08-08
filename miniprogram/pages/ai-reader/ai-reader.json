@@ -1,7 +1,8 @@
 {
   "navigationBarTitleText": "AI 语境短文",
   "usingComponents": {
-    "paywall": "/components/paywall/index"
+    "paywall": "/components/paywall/index",
+    "poster-sheet": "/components/poster-sheet/index"
   },
   "disableScroll": false
 }

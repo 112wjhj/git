@@ -1,0 +1,146 @@
+<!-- 搭子打卡 · 半屏弹层：下滑/点遮罩/点✕ 关闭 -->
+<view class="ts-mask" wx:if="{{show}}" bindtap="onMaskTap">
+  <view class="ts-sheet" style="transform: translateY({{dragY}}px);" catchtap="noop">
+    <!-- 顶部抓手区 -->
+    <view class="ts-grip"
+          catchtouchstart="onGripTouchStart"
+          catchtouchmove="onGripTouchMove"
+          catchtouchend="onGripTouchEnd">
+      <view class="ts-handle"></view>
+      <view class="ts-head">
+        <text class="ts-title">👥 搭子打卡</text>
+        <text class="ts-close" catchtap="onClose">✕</text>
+      </view>
+    </view>
+
+    <scroll-view class="ts-body" scroll-y enhanced show-scrollbar="{{false}}">
+      <!-- ===== 加载中 ===== -->
+      <view class="team-loading" wx:if="{{loading}}">
+        <text class="tl-spinner">⏳</text>
+        <text class="tl-text">加载中...</text>
+      </view>
+
+      <!-- ===== 无队伍：创建 / 加入入口 ===== -->
+      <view class="no-team" wx:elif="{{!hasTeam}}">
+        <view class="nt-hero">
+          <text class="nt-icon">👥</text>
+          <text class="nt-title">搭子打卡</text>
+          <text class="nt-desc">2~5 人组队，互相监督每日背词</text>
+          <text class="nt-desc">全队连续打卡 7 天，人人有奖励</text>
+        </view>
+
+        <view class="nt-err" wx:if="{{errMsg}}">{{errMsg}}</view>
+
+        <view class="nt-actions">
+          <view class="team-btn primary" bindtap="onShowCreate">🚀 创建队伍</view>
+          <view class="team-btn secondary" bindtap="onShowJoin">🔗 加入队伍</view>
+        </view>
+
+        <!-- 创建队伍输入 -->
+        <view class="input-panel" wx:if="{{showCreate}}">
+          <input
+            class="team-input"
+            placeholder="给队伍起个名字（可留空）"
+            value="{{createName}}"
+            bindinput="onCreateInput"
+            maxlength="12"
+            confirm-type="done"
+          />
+          <view class="team-btn primary" bindtap="onCreateTeam">创建</view>
+        </view>
+
+        <!-- 加入队伍输入 -->
+        <view class="input-panel" wx:if="{{showJoin}}">
+          <input
+            class="team-input"
+            placeholder="输入邀请码（来自好友的分享卡片）"
+            value="{{joinCode}}"
+            bindinput="onJoinInput"
+            confirm-type="done"
+          />
+          <view class="team-btn primary" bindtap="onJoinTeam">加入</view>
+        </view>
+
+        <view class="nt-tip">💡 每日完成一份学习后自动打卡，搭子互相监督不掉队</view>
+      </view>
+
+      <!-- ===== 有队伍：队伍面板 ===== -->
+      <view class="team-panel" wx:else>
+        <!-- 队伍头部 -->
+        <view class="tp-head">
+          <text class="tp-name">{{teamName}}</text>
+          <text class="tp-role" wx:if="{{isLeader}}">队长</text>
+        </view>
+
+        <!-- 今日打卡状态 -->
+        <view class="tp-today {{todayCheckedIn ? 'done' : ''}}">
+          <text class="tp-today-text">{{todayCheckedIn ? '今日已打卡 ✅' : '今日尚未打卡 ⏳'}}</text>
+          <text class="tp-today-hint">完成一份学习后自动打卡</text>
+        </view>
+
+        <!-- 搭子打卡实时提醒 -->
+        <view class="tp-remind" hover-class="tp-remind-hover" bindtap="onTapTeamRemind">
+          <text class="tp-remind-icon">🔔</text>
+          <view class="tp-remind-text">
+            <text class="tp-remind-title">搭子打卡实时提醒</text>
+            <text class="tp-remind-desc">搭子一打卡，马上通知你（每日授权一次）</text>
+          </view>
+          <text class="tp-remind-arrow">›</text>
+        </view>
+
+        <!-- 统计：连续天数 + 满勤进度 + 人数 -->
+        <view class="tp-stats">
+          <view class="tp-stat">
+            <text class="tp-stat-num">{{currentStreak}}</text>
+            <text class="tp-stat-label">全队连续打卡(天)</text>
+          </view>
+          <view class="tp-stat">
+            <text class="tp-stat-num">{{progressText}}</text>
+            <text class="tp-stat-label">满勤进度</text>
+          </view>
+          <view class="tp-stat">
+            <text class="tp-stat-num">{{members.length}}/5</text>
+            <text class="tp-stat-label">队伍人数</text>
+          </view>
+        </view>
+
+        <!-- 成员列表 -->
+        <view class="tp-section-title">成员（{{members.length}}/5）</view>
+        <view class="tp-members">
+          <view class="tp-member" wx:for="{{members}}" wx:key="openid">
+            <image wx:if="{{item.avatarUrl}}" class="tp-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="tp-avatar tp-avatar-fallback">{{item.nickName[0]}}</view>
+            <view class="tp-m-info">
+              <view class="tp-m-name-row">
+                <text class="tp-m-name">{{item.nickName}}</text>
+                <text class="tp-m-tag leader" wx:if="{{item.isLeader}}">队长</text>
+                <text class="tp-m-tag self" wx:if="{{item.isSelf}}">我</text>
+              </view>
+            </view>
+            <text class="tp-m-status {{item.checkedInToday ? 'done' : ''}}">{{item.checkedInToday ? '✅' : '⏳'}}</text>
+          </view>
+          <view class="tp-member tp-member-empty" wx:if="{{members.length < 5}}">
+            <view class="tp-avatar tp-avatar-empty">＋</view>
+            <view class="tp-m-info">
+              <text class="tp-m-name">邀请好友加入</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="tp-actions">
+          <button
+            class="team-btn invite"
+            open-type="share"
+            bindtap="onInviteTap"
+            disabled="{{teamFull}}"
+          >{{teamFull ? '队伍已满' : '👥 邀请队友'}}</button>
+          <view class="team-btn danger" bindtap="onQuitTeam">退出队伍</view>
+        </view>
+
+        <view class="tp-tip" wx:if="{{teamFull}}">队伍已满（最多 5 人），无法继续邀请</view>
+        <view class="tp-tip">📮 点击右上角「···」也可转发邀请卡片</view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

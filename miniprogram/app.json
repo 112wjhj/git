@@ -7,7 +7,6 @@
     "pages/review/review",
     "pages/review-list/review-list",
     "pages/wordlist/wordlist",
-    "pages/poster/poster",
     "pages/quicktest/quicktest",
     "pages/quickbrush/quickbrush",
     "pages/ai-reader/ai-reader",
@@ -18,7 +17,6 @@
     "pages/practice-sentence/practice-sentence",
     "pages/practice-dialogue/practice-dialogue",
     "pages/review-reminder/review-reminder",
-    "pages/team/team",
     "pages/wordPicker/wordPicker",
     "pages/agreement/agreement"
   ],

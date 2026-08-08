@@ -21,6 +21,8 @@
 var PRICE_TABLE = {
   monthly:       { id: 'monthly',        label: '月卡',          fee: 990,  unit: '30天',
                    desc: '解锁全部 AI 功能 · 每天 0.33 元', hot: true },
+  quarterly:     { id: 'quarterly',      label: '季卡',          fee: 2490, unit: '90天',
+                   desc: '解锁全部 AI 功能 · 平均每天 0.28 元', hot: true },
   bank_lifetime: { id: 'bank_lifetime',  label: '词库永久解锁',  fee: 1800, unit: '终身',
                    desc: '永久解锁该词库 AI 单词详解 / 语境练习场 / AI 短文' }
 }
@@ -297,11 +299,34 @@ async function shareUnlock() {
  * @param {string} [bankId] - 词库解锁必传
  * @returns {Promise<{ ok: boolean, productId?, degraded?, pending?, cancel?, outTradeNo?, tip?, error? }>}
  */
+/** 支付日志静默上报（fail/cancel），仅供开发者在云端查看，不影响用户流程 */
+function _reportPayLog(type, productId, bankId, envVersion, errCode, errMsg) {
+  try {
+    wx.cloud.database().collection('pay_fail_logs').add({
+      data: {
+        type: type,
+        productId: productId || '',
+        bankId: bankId || '',
+        envVersion: envVersion || '',
+        errCode: errCode != null ? String(errCode) : '',
+        errMsg: errMsg || '',
+        time: Date.now()
+      }
+    }).catch(function () {})
+  } catch (e) {}
+}
+
 async function payOrder(productId, bankId) {
   // 体验版：本地模拟（不涉及真实付费）
+  // ★ 例外：开发者白名单微信号在开发/体验版也走真实支付链路（沙箱环境，不扣真钱），
+  //   用于发布前验证 下单→支付面板→payCallback 发货 完整流程
   if (!isRelease()) {
-    _localPayUpdate(productId, bankId)
-    return { ok: true, productId: productId, degraded: true }
+    var devRealPay = await _isDevPayUser()
+    if (!devRealPay) {
+      _localPayUpdate(productId, bankId)
+      return { ok: true, productId: productId, degraded: true }
+    }
+    console.log('[membership] 🛠 开发者账号：体验版走真实（沙箱）支付链路')
   }
 
   try {
@@ -353,12 +378,17 @@ async function payOrder(productId, bankId) {
           resolve({ ok: true, pending: true, outTradeNo: res.result.outTradeNo })
         },
         fail: function (err) {
-          if (err && err.errCode === -2) {
-            // 用户主动取消支付
+          var errCode = err && err.errCode
+          var errMsg = (err && err.errMsg) || ''
+          if (errCode === -2) {
+            // 用户主动取消支付：仅统计，不进失败日志
+            _reportPayLog('cancel', productId, bankId, envInfo.envVersion, errCode, errMsg)
             resolve({ ok: false, cancel: true })
           } else {
-            var errCode = err && err.errCode
-            resolve({ ok: false, error: VPAY_ERROR_MAP[String(errCode)] || '支付失败，请重试' })
+            _reportPayLog('fail', productId, bankId, envInfo.envVersion, errCode, errMsg)
+            var isIOS = false
+            try { isIOS = wx.getSystemInfoSync().platform === 'ios' } catch (e) {}
+            resolve({ ok: false, error: (isIOS ? '当前系统支付暂不可用，请联系客服' : (VPAY_ERROR_MAP[String(errCode)] || '支付失败，请重试')) })
           }
         }
       })
@@ -377,7 +407,7 @@ async function payOrder(productId, bankId) {
       await new Promise(function (resolve) { setTimeout(resolve, 3000) })
       var m = await refreshFromCloud(true)
       var confirmed = false
-      if (productId === 'vip_monthly' || productId === 'monthly') {
+      if (productId === 'vip_monthly' || productId === 'monthly' || productId === 'vip_quarterly' || productId === 'quarterly') {
         confirmed = !!(m && m.level === 'monthly' && m.expireAt > Date.now())
       } else if (productId === 'unlock_bank' || productId === 'bank_lifetime') {
         confirmed = !!(m && m.bankUnlocks && m.bankUnlocks[bankId])
@@ -391,6 +421,30 @@ async function payOrder(productId, bankId) {
   }
 }
 
+// ====== ★ 开发者支付测试白名单 ======
+// 名单内的微信号在开发/体验版也走真实支付链路（沙箱环境，不扣真钱）
+var DEV_PAY_OPENIDS = [
+  'od9RJ3Qfp4E-5OgTcAfKP8w3E90Q',  // 主号（iPhone）
+  'od9RJ3R-87J1WJFZMap4HzvB6EFo'   // 测试号（安卓）
+]
+var DEV_OPENID_CACHE_KEY = 'qb_dev_openid'
+
+/** 判断当前用户是否为开发者白名单（openid 云函数获取，本地缓存） */
+async function _isDevPayUser() {
+  try {
+    var openid = ''
+    try { openid = wx.getStorageSync(DEV_OPENID_CACHE_KEY) || '' } catch (e) {}
+    if (!openid) {
+      var res = await wx.cloud.callFunction({ name: 'getOpenid' })
+      openid = (res && res.result && res.result.openid) || ''
+      if (openid) { try { wx.setStorageSync(DEV_OPENID_CACHE_KEY, openid) } catch (e) {} }
+    }
+    return !!openid && DEV_PAY_OPENIDS.indexOf(openid) >= 0
+  } catch (e) {
+    return false  // 获取失败保守按普通用户处理（本地模拟）
+  }
+}
+
 /** 本地模拟支付更新（仅体验版 / 云端降级时；首发版支付失败不再走此路径） */
 function _localPayUpdate(productId, bankId) {
   var m = getCache() || ensureLocalDefault()
@@ -399,6 +453,10 @@ function _localPayUpdate(productId, bankId) {
     m.level = 'monthly'
     var base = (m.expireAt > now && m.level === 'monthly') ? m.expireAt : now
     m.expireAt = base + 30 * 24 * 3600 * 1000
+  } else if (productId === 'quarterly') {
+    m.level = 'monthly'
+    var baseQ = (m.expireAt > now && m.level === 'monthly') ? m.expireAt : now
+    m.expireAt = baseQ + 90 * 24 * 3600 * 1000
   } else if (productId === 'bank_lifetime') {
     if (!m.bankUnlocks) m.bankUnlocks = {}
     if (bankId) m.bankUnlocks[bankId] = true

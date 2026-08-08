@@ -359,4 +359,7 @@
   </view>
   </view>
 
+  <!-- ★ 海报半屏弹层（下滑关闭，不跳转页面） -->
+  <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
+
 </view>

@@ -5,11 +5,5 @@
       "subscribeMessage.send"
     ]
   },
-  "triggers": [
-    {
-      "name": "dailyTeamReminder",
-      "type": "timer",
-      "config": "0 0 21 * * * *"
-    }
-  ]
+  "triggers": []
 }

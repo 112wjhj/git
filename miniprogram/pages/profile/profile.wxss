@@ -121,15 +121,22 @@
 }
 .sd-panel {
   width: 100%;
-  max-width: 600rpx;
+  /* ★ 手机端全宽展开（原 max-width:600rpx 导致两侧留白） */
   max-height: 78vh;
   background: var(--color-card);
   border-radius: 24rpx 24rpx 0 0;
-  padding: 16rpx 24rpx calc(constant(safe-area-inset-bottom) + 16rpx);
+  padding: 16rpx 32rpx calc(constant(safe-area-inset-bottom) + 16rpx);
   padding-bottom: calc(env(safe-area-inset-bottom) + 16rpx);
   display: flex;
   flex-direction: column;
   animation: sdSlideUp 0.3s ease;
+}
+/* 平板端限宽居中，避免内容被拉得过长 */
+@media (min-width: 768px) {
+  .sd-panel {
+    max-width: 640px;
+    border-radius: 16px 16px 0 0;
+  }
 }
 @keyframes sdSlideUp {
   from { transform: translateY(100%); }
@@ -154,9 +161,14 @@
   color: var(--color-text);
 }
 .sd-close {
-  font-size: 36rpx;
+  font-size: 40rpx;
   color: var(--color-text-hint);
-  padding: 8rpx;
+  /* ★ 加大触控热区，避免点不中 */
+  padding: 16rpx 20rpx;
+  margin: -16rpx -20rpx -16rpx 0;
+}
+.sd-grip {
+  flex-shrink: 0;
 }
 .sd-scroll {
   flex: 1;
@@ -316,6 +328,14 @@
   font-size: var(--font-xxs);
   color: var(--color-text-hint);
   padding: var(--space-sm) 0 var(--space-xs);
+}
+
+/* ★ 打卡弹层内的日历标题 */
+.sd-cal-title {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: var(--space-lg) 0 var(--space-sm);
 }
 
 .cal-nav {

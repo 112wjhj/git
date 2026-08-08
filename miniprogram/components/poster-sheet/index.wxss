@@ -1,0 +1,148 @@
+/* ===== 海报半屏弹层 ===== */
+.ps-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ps-sheet {
+  width: 100%;
+  max-height: 88vh;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  animation: psSlideUp 0.3s ease;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 16rpx);
+}
+
+@keyframes psSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* 顶部抓手区 */
+.ps-grip {
+  padding: 16rpx 32rpx 8rpx;
+  flex-shrink: 0;
+}
+.ps-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #E5E7EB;
+  margin: 0 auto 12rpx;
+}
+.ps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ps-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+.ps-close {
+  font-size: 32rpx;
+  color: #9CA3AF;
+  padding: 8rpx 12rpx;
+}
+
+/* 预览区 */
+.ps-body {
+  flex: 1;
+  min-height: 40vh;
+  max-height: 62vh;
+  padding: 16rpx 32rpx;
+  box-sizing: border-box;
+}
+.ps-img {
+  width: 100%;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 加载态 */
+.ps-loading {
+  padding: 120rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+.ps-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 5rpx solid #E5E7EB;
+  border-top-color: #6366F1;
+  border-radius: 50%;
+  animation: psSpin 0.9s linear infinite;
+}
+@keyframes psSpin {
+  to { transform: rotate(360deg); }
+}
+.ps-loading-text {
+  font-size: 26rpx;
+  color: #9CA3AF;
+}
+
+/* 换一张 */
+.ps-regen {
+  text-align: center;
+  font-size: 24rpx;
+  color: #6366F1;
+  font-weight: 600;
+  padding: 4rpx 0 8rpx;
+}
+.ps-regen:active { opacity: 0.6; }
+
+/* 操作按钮 */
+.ps-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 32rpx 8rpx;
+  flex-shrink: 0;
+}
+.ps-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.ps-btn-save {
+  background: #F3F4F6;
+  color: #374151;
+}
+.ps-btn-share {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFFFFF;
+  border: none;
+  line-height: 88rpx;
+  padding: 0;
+  margin: 0;
+}
+.ps-btn-share::after { border: none; }
+
+/* 隐藏 canvas：移出视口但保持可渲染导出 */
+.ps-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+}
+
+/* 平板端限宽居中 */
+@media (min-width: 768px) {
+  .ps-sheet {
+    max-width: 680px;
+    border-radius: 20px 20px 0 0;
+  }
+}

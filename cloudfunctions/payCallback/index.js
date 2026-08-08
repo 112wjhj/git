@@ -148,11 +148,12 @@ async function grantMembership(openid, productId, bankId) {
   const now = Date.now()
   const updateData = { updatedAt: db.serverDate() }
 
-  if (productId === 'vip_monthly') {
-    // 月卡：原到期时间有效则叠加 30 天，否则从当前时间起 30 天
+  if (productId === 'vip_monthly' || productId === 'vip_quarterly') {
+    // 月卡/季卡：原到期时间有效则叠加对应天数，否则从当前时间起算
+    const days = (productId === 'vip_quarterly') ? 90 : 30
     const baseTime = (rec.level === 'monthly' && rec.expireAt && rec.expireAt > now) ? rec.expireAt : now
     updateData.level = 'monthly'
-    updateData.expireAt = baseTime + DAY_MS
+    updateData.expireAt = baseTime + days * 24 * 3600 * 1000
   } else if (productId === 'unlock_bank') {
     // 词库永久解锁：写 bankUnlocks，不改 level
     if (!bankId) throw new Error('词库解锁缺少 bankId')
@@ -176,7 +177,7 @@ async function revokeMembership(openid, productId, bankId) {
   if (!rec) return // 无记录则无需回收
 
   const updateData = { updatedAt: db.serverDate() }
-  if (productId === 'vip_monthly') {
+  if (productId === 'vip_monthly' || productId === 'vip_quarterly') {
     if (rec.level === 'lifetime') {
       // lifetime 永久会员不因月卡退款降级
       console.log('[payCallback] lifetime 用户月卡退款，保持 lifetime | openid:', openid)

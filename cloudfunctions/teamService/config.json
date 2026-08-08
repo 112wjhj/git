@@ -1,4 +1,9 @@
 {
-  "timeout": 15,
-  "envVariables": {}
+  "timeout": 30,
+  "envVariables": {},
+  "permissions": {
+    "openapi": [
+      "subscribeMessage.send"
+    ]
+  }
 }

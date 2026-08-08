@@ -32,15 +32,25 @@
     <!-- ===== 价格列表 ===== -->
     <view class="price-list">
 
-      <!-- 月卡（★ 推荐 · 高亮）-->
-      <view class="price-card recommend {{selectedId === 'monthly' ? 'selected' : ''}}"
+      <!-- 月卡 -->
+      <view class="price-card {{selectedId === 'monthly' ? 'selected' : ''}}"
             catchtap="onSelect" data-id="monthly">
-        <view class="recommend-badge">推荐</view>
         <view class="price-left">
           <text class="price-name">月卡</text>
           <text class="price-desc">解锁全部 AI 功能 · 30 天（一天不到 3 毛钱）</text>
         </view>
         <text class="price-fee">{{monthlyFee}}</text>
+      </view>
+
+      <!-- 季卡（★ 推荐 · 更划算）-->
+      <view class="price-card recommend {{selectedId === 'quarterly' ? 'selected' : ''}}"
+            catchtap="onSelect" data-id="quarterly">
+        <view class="recommend-badge">更划算</view>
+        <view class="price-left">
+          <text class="price-name">季卡</text>
+          <text class="price-desc">90 天会员 · 相当于 ¥8.3/月，比月卡连开省 ¥4.8</text>
+        </view>
+        <text class="price-fee">{{quarterlyFee}}</text>
       </view>
 
       <!-- 词库永久解锁（★ 始终显示；无 bankId 时点击弹出词库选择器）-->
@@ -52,6 +62,11 @@
         </view>
         <text class="price-fee">{{bankFee}}</text>
       </view>
+    </view>
+
+    <!-- ===== 省钱对比 ===== -->
+    <view class="saving-tip">
+      <text class="saving-text">💰 备考算账：月卡连开 3 个月 ¥29.7 ＞ 季卡 ¥24.9（省 ¥4.8）；买断 ¥18 一次付清更省</text>
     </view>
 
     <!-- ===== 开通按钮 ===== -->

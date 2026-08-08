@@ -14,6 +14,8 @@ var KEY_SUBSCRIBED = 'review_subscribe_status'
 var KEY_LAST_SUBSCRIBE = 'last_subscribe_time'
 var KEY_LAST_SUBSCRIBE_DATE = 'last_subscribe_date'   // ★ 最近授权日期（YYYY-MM-DD），用于每日额度检查
 var KEY_LAST_REJECT = 'last_subscribe_reject_time'
+var KEY_TEAM_LAST_REJECT = 'team_subscribe_reject_time'            // ★ 搭子提醒独立拒绝冷却键（不与复习提醒互相污染）
+var KEY_TEAM_LAST_SUBSCRIBE_DATE = 'team_last_subscribe_date'      // ★ 搭子提醒最近授权日期（独立于复习提醒）
 var KEY_REMINDER_TIME = 'reminder_time'        // 用户设定的提醒时间 "20:00"
 var KEY_STUDY_TIMES = 'study_times'            // 最近7天学习时间 ["08:30","20:15",...]
 var KEY_LAST_SENT = 'last_reminder_sent'       // 上次发送提醒的时间戳
@@ -62,21 +64,26 @@ function requestSubscribe() {
  * 注意：不修改 KEY_SUBSCRIBED（那是复习提醒的授权状态，避免互相污染 UI）
  */
 function requestTeamSubscribe() {
-  var lastReject = wx.getStorageSync(KEY_LAST_REJECT) || 0
+  // ★ 独立冷却键：搭子拒绝不影响复习提醒（反之亦然）
+  var lastReject = wx.getStorageSync(KEY_TEAM_LAST_REJECT) || 0
   if (lastReject && (Date.now() - lastReject < REJECT_COOLDOWN)) {
     return Promise.resolve({ subscribed: false, reason: 'cooldown' })
+  }
+  // ★ 独立日期键：今天已授权过搭子模板则不再弹（明天可再授权补额度）
+  var lastDate = wx.getStorageSync(KEY_TEAM_LAST_SUBSCRIBE_DATE) || ''
+  if (lastDate === _todayStr()) {
+    return Promise.resolve({ subscribed: false, reason: 'daily_done' })
   }
   return new Promise(function (resolve) {
     wx.requestSubscribeMessage({
       tmplIds: [TEMPLATE_ID_TEAM],
       success: function (res) {
         if (res[TEMPLATE_ID_TEAM] === 'accept') {
-          wx.setStorageSync(KEY_LAST_SUBSCRIBE, Date.now())
-          // ★ 记录今日已授权（今天不重复弹，明天可再弹补额度）
-          wx.setStorageSync(KEY_LAST_SUBSCRIBE_DATE, _todayStr())
+          // ★ 独立记录搭子授权日期（不再写复习提醒的 KEY_LAST_SUBSCRIBE_DATE，避免互相污染）
+          wx.setStorageSync(KEY_TEAM_LAST_SUBSCRIBE_DATE, _todayStr())
           resolve({ subscribed: true })
         } else {
-          wx.setStorageSync(KEY_LAST_REJECT, Date.now())
+          wx.setStorageSync(KEY_TEAM_LAST_REJECT, Date.now())
           resolve({ subscribed: false, reason: 'rejected' })
         }
       },

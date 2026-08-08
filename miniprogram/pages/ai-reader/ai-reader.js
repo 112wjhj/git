@@ -1006,19 +1006,26 @@ Page({
     return Object.keys(dateSet).length
   },
 
-  /** ★ 炫耀一下 → 生成成绩单海报 */
+  /** ★ 炫耀一下 → 生成成绩单海报（半屏弹层，下滑关闭） */
   onPoster() {
     var a = this.data.article
     if (!a) return
-    var params = {
-      mode: 'ai-article',
-      articleTitle: encodeURIComponent(a.title || 'AI 专属短文'),
-      goldenLine: encodeURIComponent(a.goldenLine || ''),
-      genreLabel: encodeURIComponent(this.data.articleGenre ? this.data.articleGenre.label : ''),
-      totalStudyDays: this._getTotalStudyDays()
-    }
-    var q = Object.keys(params).map(function (k) { return k + '=' + params[k] }).join('&')
-    wx.navigateTo({ url: '/pages/poster/poster?' + q })
+    // ★ 组件直传原始值，无需 encodeURIComponent
+    this.setData({
+      posterShow: true,
+      posterOptions: {
+        mode: 'ai-article',
+        articleTitle: a.title || 'AI 专属短文',
+        goldenLine: a.goldenLine || '',
+        genreLabel: this.data.articleGenre ? this.data.articleGenre.label : '',
+        totalStudyDays: this._getTotalStudyDays()
+      }
+    })
+  },
+
+  /** 海报半屏弹层关闭 */
+  onPosterClose() {
+    this.setData({ posterShow: false })
   },
 
   /** ★ 跳转学习报告页 */

@@ -43,7 +43,7 @@ Page({
     calendarData: null,
     calendarYear: 0,
     calendarMonth: 0,
-    // ★ 日历折叠
+    // ★ 日历折叠（已并入打卡弹层，保留字段防旧缓存引用）
     calPopupOpen: false,
     // ★ 复习提醒订阅
     reviewNotifyEnabled: false,
@@ -76,6 +76,20 @@ Page({
     teamStreak: 0,
     hasTeam: false,
     streakDetailOpen: false,
+    sdDragY: 0,
+    // ★ 搭子打卡半屏弹层
+    teamSheetShow: false,
+    teamSheetOptions: {},
+  },
+
+  /** ★ 搭子邀请卡片进入（分享路径 /pages/profile/profile?joinTeamId=xxx） */
+  onLoad(options) {
+    if (options && options.joinTeamId) {
+      this.setData({
+        teamSheetOptions: { joinTeamId: options.joinTeamId },
+        teamSheetShow: true
+      })
+    }
   },
 
   onShow() {
@@ -518,7 +532,6 @@ onExportBank() {
     for (const { bankId, plan } of allPlans) {
       const stats = dataManager.getStats(bankId)
       const style = BANK_STYLE[bankId] || {}
-      totalWords += (stats.masteredWords || 0)
 
       if (plan.currentPart > plan.partCount) {
         completedBanks++
@@ -528,6 +541,11 @@ onExportBank() {
       if (progress) {
         for (const id of Object.keys(progress)) {
           const wp = progress[id]
+          // ★ 累计学习 = 所有"学过"的单词数（有任何学习痕迹即算）
+          //   原口径 masteredWords（stage>=7 七遍全过）导致绝大多数用户显示 0
+          if (wp && (wp.stage >= 1 || wp.firstStudyAt > 0)) {
+            totalWords++
+          }
           if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
             const d = new Date(wp.firstStudyAt)
             allStudyDates.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)
@@ -763,21 +781,34 @@ onExportBank() {
     })
   },
 
-  /** 生成成长足迹海报 */
+  /** 生成成长足迹海报（半屏弹层，下滑关闭） */
   onDailyPoster(e) {
-    const params = {
-      mode: 'profile',
-      totalWords: this.data.totalWords,
-      streakDays: this.data.streakDays,
-      totalStudyDays: this.data.totalStudyDays
-    }
-    const q = Object.entries(params).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
-    wx.navigateTo({ url: '/pages/poster/poster?' + q })
+    this.setData({
+      posterShow: true,
+      posterOptions: {
+        mode: 'profile',
+        totalWords: this.data.totalWords,
+        streakDays: this.data.streakDays,
+        totalStudyDays: this.data.totalStudyDays,
+        todayCount: dataManager.getTodayLearnCount()  // ★ 今日学习数（海报统计项优先级候补）
+      }
+    })
   },
 
-  /** ★ 搭子打卡入口 */
+  /** 海报半屏弹层关闭 */
+  onPosterClose() {
+    this.setData({ posterShow: false })
+  },
+
+  /** ★ 搭子打卡入口（半屏弹层，下滑关闭，不再跳转页面） */
   onGoTeam() {
-    wx.navigateTo({ url: '/pages/team/team' })
+    this.setData({ teamSheetOptions: {}, teamSheetShow: true })
+  },
+
+  /** 搭子弹层关闭：刷新顶部胶囊的搭子连续天数 */
+  onTeamSheetClose() {
+    this.setData({ teamSheetShow: false, teamSheetOptions: {} })
+    this._loadTeamSummary()
   },
 
   /** ★ 静默加载搭子队伍摘要（顶部胶囊展示用） */
@@ -805,24 +836,36 @@ onExportBank() {
 
   /** ★ 关闭我的打卡详情弹层 */
   onCloseStreakDetail() {
-    this.setData({ streakDetailOpen: false })
+    this.setData({ streakDetailOpen: false, sdDragY: 0 })
   },
 
-  /** 生成结业海报 */
+  /** ★ 打卡弹层下滑手势关闭（只绑在抓手区，不拦截内容滚动） */
+  onSdGripStart(e) { this._sdGripY = e.touches[0].clientY },
+  onSdGripMove(e) {
+    var dy = e.touches[0].clientY - this._sdGripY
+    if (dy > 0) this.setData({ sdDragY: dy })
+  },
+  onSdGripEnd() {
+    if (this.data.sdDragY > 100) { this.onCloseStreakDetail(); return }
+    this.setData({ sdDragY: 0 })
+  },
+
+  /** 生成结业海报（半屏弹层，下滑关闭） */
   onGraduatePoster(e) {
     const { bankid, bankname, wordscount } = e.currentTarget.dataset
-    const params = {
-      mode: 'graduate',
-      bankId: bankid,
-      bankName: bankname,
-      wordsCount: wordscount,
-      totalWords: this.data.totalWords,
-      streakDays: this.data.streakDays,
-      totalStudyDays: this.data.totalStudyDays,
-      percent: 100
-    }
-    const q = Object.entries(params).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
-    wx.navigateTo({ url: '/pages/poster/poster?' + q })
+    this.setData({
+      posterShow: true,
+      posterOptions: {
+        mode: 'graduate',
+        bankId: bankid,
+        bankName: bankname,
+        wordsCount: wordscount,
+        totalWords: this.data.totalWords,
+        streakDays: this.data.streakDays,
+        totalStudyDays: this.data.totalStudyDays,
+        percent: 100
+      }
+    })
   },
 
   onSwitchBank(e) {
@@ -905,14 +948,7 @@ onExportBank() {
     }
   },
 
-  /* ======== 打卡日历弹层 ======== */
-  onOpenCalendar() {
-    this.setData({ calPopupOpen: true })
-  },
-
-  onCloseCalendar() {
-    this.setData({ calPopupOpen: false })
-  },
+  /* ======== 打卡日历已并入「我的打卡」弹层 ======== */
 
   /** ★ 去复习：跳转复习列表页 */
   onGoReviewList() {
@@ -1236,6 +1272,14 @@ onExportBank() {
   noop() {},
 
   onShareAppMessage() {
+    // ★ 搭子邀请分享（team-sheet 组件写入的覆盖配置，一次性读取）
+    try {
+      var override = getApp().globalData && getApp().globalData._teamShare
+      if (override) {
+        getApp().globalData._teamShare = null
+        return override
+      }
+    } catch (e) {}
     return {
       title: '七遍词 · 我已累计学习 ' + this.data.totalWords + ' 个单词',
       path: '/pages/index/index',

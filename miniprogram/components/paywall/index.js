@@ -2,7 +2,7 @@
  * 付费弹窗组件 Paywall v2
  * ─────────────────────────────
  * ★ 动态标题：根据 feature 显示 "AI单词详解/语境练习场/AI短文 - 会员专属"
- * ★ 双档价格：月卡 ¥9.9 / 词库永久解锁 ¥18（词库卡始终显示，无 bankId 时先弹词库选择器）
+ * ★ 三档价格：月卡 ¥9.9 / 季卡 ¥24.9（推荐·更划算）/ 词库永久解锁 ¥18（词库卡始终显示，无 bankId 时先弹词库选择器）
  * ★ 免费/付费对比 + 会员权益列表
  * ★ 测试解锁：连点标题 5 次（仅开发/体验版）
  *
@@ -22,6 +22,7 @@ function fmtFee(fee) {
 /** 内部档位ID → 微信虚拟支付道具ID 映射（旧ID → 新道具ID） */
 var PRODUCT_ID_MAP = {
   monthly: 'vip_monthly',
+  quarterly: 'vip_quarterly',
   bank_lifetime: 'unlock_bank'
 }
 
@@ -69,6 +70,7 @@ Component({
   data: {
     meta: FEATURE_META.default,
     monthlyFee: '¥9.9',
+    quarterlyFee: '¥24.9',
     bankFee: '¥18',
     bankName: '',
     selectedId: 'monthly',
@@ -121,9 +123,10 @@ Component({
 
       // 价格从 PRICE_TABLE 派生（改价只改一处）
       var prices = membershipService.getPriceList()
-      var monthlyFee = '¥9.9', bankFee = '¥18'
+      var monthlyFee = '¥9.9', quarterlyFee = '¥24.9', bankFee = '¥18'
       for (var i = 0; i < prices.length; i++) {
         if (prices[i].id === 'monthly') monthlyFee = fmtFee(prices[i].fee)
+        if (prices[i].id === 'quarterly') quarterlyFee = fmtFee(prices[i].fee)
         if (prices[i].id === 'bank_lifetime') bankFee = fmtFee(prices[i].fee)
       }
 
@@ -140,19 +143,20 @@ Component({
         }
         if (!bankName) bankName = bId
       }
-      // 档位默认：context 且已有词库 → 词库档（更划算）；其余默认月卡；
+      // 档位默认：context 且已有词库 → 词库档（更划算）；其余默认季卡（推荐）；
       // 用户已通过词库选择器明确选词库档且有词库 → 保留选择
       var prevSelected = this.data.selectedId
       var selectedId
       if (prevSelected === 'bank_lifetime' && bId) {
         selectedId = 'bank_lifetime'
       } else {
-        selectedId = (bId && f === 'context') ? 'bank_lifetime' : 'monthly'
+        selectedId = (bId && f === 'context') ? 'bank_lifetime' : 'quarterly'
       }
 
       this.setData({
         meta: meta,
         monthlyFee: monthlyFee,
+        quarterlyFee: quarterlyFee,
         bankFee: bankFee,
         bankName: bankName,
         selectedId: selectedId

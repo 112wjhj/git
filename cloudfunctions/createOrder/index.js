@@ -29,6 +29,7 @@ const ORDER_COL = 'orders'
 // 商品价格表（单位：分）
 const PRICE_TABLE = {
   vip_monthly: { id: 'vip_monthly', fee: 990,  days: 30 }, // 月卡 ¥9.9 / 30 天
+  vip_quarterly: { id: 'vip_quarterly', fee: 2490, days: 90 }, // 季卡 ¥24.9 / 90 天
   unlock_bank: { id: 'unlock_bank', fee: 1800, days: 0 }   // 词库永久解锁 ¥18
 }
 

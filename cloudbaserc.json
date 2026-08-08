@@ -85,7 +85,7 @@
     },
     {
       "name": "teamService",
-      "timeout": 15,
+      "timeout": 30,
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
@@ -97,14 +97,7 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main",
-      "triggers": [
-        {
-          "name": "dailyTeamReminder",
-          "type": "timer",
-          "config": "0 0 21 * * * *"
-        }
-      ]
+      "handler": "index.main"
     },
     {
       "name": "sendReviewReminder",

@@ -222,7 +222,49 @@ async function _checkin(openid, event) {
 
   await db.collection('teams').doc(teamId).update({ data: updateData })
   console.log('[teamService] checkin ok | teamId:', teamId, '| openid:', openid, '| today:', todayList.length, '/', totalMembers)
+
+  // ★ 实时提醒队友：打卡后给其他成员发订阅消息（一次性订阅额度，43101 静默跳过，失败不影响打卡）
+  try {
+    await _notifyTeammates(team, openid, todayList.length)
+  } catch (notifyErr) {
+    console.warn('[teamService] 搭子实时提醒失败(不影响打卡):', notifyErr.message)
+  }
+
   return { ok: true, streak: streak }
+}
+
+/** ★ 打卡后实时提醒其他成员（复用「待办事项提醒」模板，字段：thing4/time23/time2/number16） */
+async function _notifyTeammates(team, checkedOpenid, checkedCount) {
+  var now = new Date()
+  var timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')
+
+  var members = team.members || []
+  for (var i = 0; i < members.length; i++) {
+    var m = members[i]
+    if (!m || !m.openid || m.openid === checkedOpenid) continue
+    try {
+      var result = await cloud.openapi.subscribeMessage.send({
+        touser: m.openid,
+        templateId: 'Xu9X7CjpqG1dNNivxsZZDa6Zqc-ipi6Dav8RzUzovUI',
+        page: 'pages/team/team',
+        data: {
+          thing4: { value: '你的搭子已完成打卡，今日全队更近了' },
+          time23: { value: timeStr },
+          time2: { value: '今天 ' + timeStr },
+          number16: { value: String(checkedCount) }
+        }
+      })
+      if (result && result.errCode !== 0 && result.errCode !== 43101) {
+        console.warn('[teamService] 搭子提醒返回非0 openid:', m.openid, 'errCode:', result.errCode)
+      }
+    } catch (sendErr) {
+      if (sendErr.errCode !== 43101) {
+        console.warn('[teamService] 搭子提醒发送异常 openid:', m.openid, 'errCode:', sendErr.errCode, 'msg:', sendErr.errMsg)
+      }
+    }
+    // 限速（200ms），避免触发订阅消息频率限制
+    await new Promise(function (r) { setTimeout(r, 200) })
+  }
 }
 
 /** 查询我的队伍状态 */
