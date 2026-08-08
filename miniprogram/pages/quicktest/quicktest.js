@@ -75,6 +75,7 @@ Page({
     this._part = options && options.part ? parseInt(options.part) : 0
     this._bankId = (options && options.bankId) || ''
     this._markedMode = options && options.markedMode === '1'
+    this._makeupTask = options && options.makeupTask === '1'  // ★ 补签任务模式（答完即补签）
     this._limit = options && options.limit ? parseInt(options.limit) : 0
     this.loadQuiz()
   },
@@ -91,7 +92,16 @@ Page({
     let emptyMsg = ''
     let emptyTitle = ''
 
-    if (this._markedMode) {
+    if (this._makeupTask) {
+      // ★ 补签任务模式：当前词库全部已学单词抽题（不限份，保证能完成任务）
+      const bankId = this._bankId || dataManager.getCurrentBankId()
+      const unknownWords = dataManager.getUnknownWords(bankId) || []
+      const learnProgress = dataManager.getProgress(bankId)
+      poolWords = unknownWords
+      quizWords = unknownWords.filter(w => learnProgress[w.id])
+      emptyTitle = '暂无已学单词'
+      emptyMsg = '请先学习单词再来自测'
+    } else if (this._markedMode) {
       // ★ 标记词自测模式：如果有 part 参数，只取该份的标记词；否则取所有份
       const bankId = this._bankId || dataManager.getCurrentBankId()
       const unknownWords = dataManager.getUnknownWords(bankId) || []
@@ -228,8 +238,13 @@ Page({
     const nextIdx = currentIndex + 1
 
     if (nextIdx >= totalCount) {
-      // 答题完毕，显示结果
+      // 答题完毕
       if (this._timer) clearInterval(this._timer)
+      // ★ 补签任务模式：答完 → 直接执行补签（不展示结果页，成功后弹窗返回）
+      if (this._makeupTask) {
+        this._finishMakeupTask()
+        return
+      }
       const elapsed = Math.floor((Date.now() - this._startTime) / 1000)
       const rating = getRating(this.data.correctCount, totalCount)
       this.setData({
@@ -248,6 +263,28 @@ Page({
     })
     // ★ 自动播放下一个单词发音
     this._playCurrentWord()
+  },
+
+  /** ★ 补签任务完成：补最近断签日期，成功弹窗后返回（中途退出不触发，不会补签） */
+  _finishMakeupTask() {
+    const info = dataManager.getMakeupInfo()
+    const dateStr = info.missedDays && info.missedDays[0]
+    if (!dateStr) {
+      wx.showToast({ title: '暂无需补签', icon: 'none' })
+      return
+    }
+    const r = dataManager.doMakeup(dateStr)
+    if (r && r.success) {
+      wx.showModal({
+        title: '✅ 补签成功！',
+        content: '连续打卡已恢复，本次补签已记录。',
+        showCancel: false,
+        confirmText: '好的',
+        success: () => wx.navigateBack()
+      })
+    } else {
+      wx.showToast({ title: (r && r.message) || '补签失败', icon: 'none' })
+    }
   },
 
   /** 再来一次 */

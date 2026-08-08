@@ -82,6 +82,44 @@
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main"
+    },
+    {
+      "name": "teamService",
+      "timeout": 15,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "sendTeamReminder",
+      "timeout": 30,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "triggers": [
+        {
+          "name": "dailyTeamReminder",
+          "type": "timer",
+          "config": "0 0 21 * * * *"
+        }
+      ]
+    },
+    {
+      "name": "sendReviewReminder",
+      "timeout": 30,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "triggers": [
+        {
+          "name": "reviewReminderLoop",
+          "type": "timer",
+          "config": "0 */30 * * * * *"
+        }
+      ]
     }
   ]
 }

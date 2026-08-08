@@ -1,0 +1,380 @@
+/* =============================================
+   付费弹窗 Paywall · 价格锚定布局
+   ============================================= */
+
+.paywall-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: pwFadeIn 0.3s ease;
+}
+
+@keyframes pwFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.paywall-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  /* ★ 底部预留 tabBar 高度（手机100rpx/平板120rpx）+ 安全区，确保"立即开通"按钮不被 TabBar 遮挡 */
+  padding: 48rpx 40rpx calc(40rpx + env(safe-area-inset-bottom) + 120rpx);
+  width: 100%;
+  max-width: 750rpx;
+  animation: pwSlideUp 0.3s ease;
+}
+
+@keyframes pwSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* 关闭按钮 */
+.paywall-close-btn {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #9CA3AF;
+  border-radius: 50%;
+  background: #F5F5F5;
+}
+
+/* 标题 */
+.paywall-title {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1F2937;
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+
+.paywall-subtitle {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+/* 优惠券横幅 */
+.coupon-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border-radius: 16rpx;
+  padding: 16rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.coupon-icon { font-size: 28rpx; }
+.coupon-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* ===== 价格列表 ===== */
+.price-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+/* 通用价格卡 */
+.price-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #E5E7EB;
+  background: #FFFFFF;
+  transition: all 0.25s;
+}
+
+.price-card.selected {
+  border-color: #6366F1;
+  background: #EEF2FF;
+}
+
+/* ★ 永久卡（锚定 · 淡化）*/
+.price-card.anchor {
+  background: #F9FAFB;
+  border: 2rpx solid #E5E7EB;
+  opacity: 0.6;
+}
+
+.price-card.anchor.selected {
+  opacity: 1;
+  border-color: #6366F1;
+  background: #EEF2FF;
+}
+
+/* ★ 月卡（推荐）：未选中普通态，选中才渐变高亮 */
+.price-card.recommend {
+  position: relative;
+  background: #FFFFFF;
+  border: 2rpx solid #E5E7EB;
+}
+
+.price-card.recommend.selected {
+  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+  border: 3rpx solid #6366F1;
+  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.15);
+}
+
+.recommend-badge {
+  position: absolute;
+  top: -16rpx;
+  right: 24rpx;
+  background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 4rpx 16rpx;
+  border-radius: 100rpx;
+}
+
+.price-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.price-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+}
+
+.price-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.price-desc {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.price-fee {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #6366F1;
+}
+
+.price-fee.fee-discount {
+  color: #EF4444;
+}
+
+.price-original {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  text-decoration: line-through;
+}
+
+/* 小卡（周卡 + 单次）*/
+.price-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.price-card.small {
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 24rpx 16rpx;
+}
+
+.price-name-sm {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.price-fee-sm {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #6366F1;
+}
+
+.price-desc-sm {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* ===== 分享按钮 ===== */
+.share-btn {
+  width: 100% !important;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: #F3F4F6 !important;
+  color: #4B5563 !important;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 100rpx;
+  margin-bottom: 16rpx;
+  border: none;
+  padding: 0;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+/* ===== 开通按钮 ===== */
+.pay-btn {
+  width: 100%;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 700;
+  border-radius: 100rpx;
+  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.4);
+  transition: all 0.25s;
+}
+
+.pay-btn:active {
+  transform: scale(0.97);
+}
+
+.pay-btn.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ===== 协议小字 ===== */
+.paywall-agreement {
+  margin-top: 20rpx;
+  text-align: center;
+}
+
+.pa-text {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* 可点击链接：略深灰 + 下划线提示可点 */
+.pa-link {
+  font-size: 22rpx;
+  color: #6B7280;
+  text-decoration: underline;
+  padding: 4rpx 2rpx;
+}
+
+.pa-link:active {
+  color: #6366F1;
+}
+
+/* ===== 免费/付费对比 ===== */
+.compare-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.compare-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+}
+
+.compare-row.free {
+  background: #F3F4F6;
+}
+
+.compare-row.paid {
+  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+}
+
+.compare-tag {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 4rpx 14rpx;
+  border-radius: 100rpx;
+  margin-top: 2rpx;
+}
+
+.free-tag {
+  background: #E5E7EB;
+  color: #6B7280;
+}
+
+.paid-tag {
+  background: #6366F1;
+  color: #FFFFFF;
+}
+
+.compare-text {
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* ===== 权益列表 ===== */
+.benefits-box {
+  background: #F9FAFB;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 28rpx;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 8rpx 0;
+}
+
+.benefit-check {
+  color: #10B981;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.benefit-text {
+  font-size: 26rpx;
+  color: #4B5563;
+}
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .paywall-mask {
+    align-items: center;
+  }
+
+  .paywall-card {
+    max-width: 600rpx;
+    border-radius: 32rpx;
+  }
+
+  @keyframes pwSlideUp {
+    from { transform: translateY(40rpx); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}

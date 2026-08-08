@@ -229,10 +229,10 @@ function canAccess(feature, bankId) {
   // 全局会员
   if (m && m.level === 'lifetime') return { ok: true, reason: 'lifetime' }
   if (isMonthlyActive()) return { ok: true, reason: 'monthly' }
-  // 词库解锁
+  // 词库解锁（article 与 wordDetailAi 同逻辑：解锁哪个词库，只能在该词库用 AI 功能）
   if (bankId && hasBankUnlock(bankId)) return { ok: true, reason: 'bank' }
-  // AI 短文：跨库（任一词库已解锁）+ 分享额度
-  if (feature === 'article') {
+  // 学习报告：跨词库总结场景，任一词库已解锁即可用
+  if (feature === 'report') {
     if (m && m.bankUnlocks) {
       for (var k in m.bankUnlocks) { if (m.bankUnlocks[k]) return { ok: true, reason: 'bank' } }
     }

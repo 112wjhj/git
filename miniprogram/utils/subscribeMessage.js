@@ -8,9 +8,11 @@
  */
 
 var TEMPLATE_ID = 'gA6YeX3bPLPI1l1cDShtGXYHrTlnInglkuqDz5VIvDw'
+var TEMPLATE_ID_TEAM = 'Xu9X7CjpqG1dNNivxsZZDa6Zqc-ipi6Dav8RzUzovUI'  // ★ 搭子打卡提醒模板
 
 var KEY_SUBSCRIBED = 'review_subscribe_status'
 var KEY_LAST_SUBSCRIBE = 'last_subscribe_time'
+var KEY_LAST_SUBSCRIBE_DATE = 'last_subscribe_date'   // ★ 最近授权日期（YYYY-MM-DD），用于每日额度检查
 var KEY_LAST_REJECT = 'last_subscribe_reject_time'
 var KEY_REMINDER_TIME = 'reminder_time'        // 用户设定的提醒时间 "20:00"
 var KEY_STUDY_TIMES = 'study_times'            // 最近7天学习时间 ["08:30","20:15",...]
@@ -19,6 +21,12 @@ var REJECT_COOLDOWN = 3 * 24 * 3600 * 1000
 
 var DEFAULT_TIME = '20:00'
 var TIME_OPTIONS = ['08:00', '12:00', '14:00', '18:00', '20:00', '21:00']
+
+/** ★ 今天日期 YYYY-MM-DD（本地时区，与云端订阅记录格式一致） */
+function _todayStr() {
+  var d = new Date()
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+}
 
 /** 请求订阅消息授权 */
 function requestSubscribe() {
@@ -33,6 +41,8 @@ function requestSubscribe() {
         if (res[TEMPLATE_ID] === 'accept') {
           wx.setStorageSync(KEY_SUBSCRIBED, true)
           wx.setStorageSync(KEY_LAST_SUBSCRIBE, Date.now())
+          // ★ 记录今日已授权（一次性订阅额度用完，明天可再弹补额度）
+          wx.setStorageSync(KEY_LAST_SUBSCRIBE_DATE, _todayStr())
           resolve({ subscribed: true })
         } else {
           wx.setStorageSync(KEY_SUBSCRIBED, false)
@@ -47,10 +57,45 @@ function requestSubscribe() {
   })
 }
 
+/**
+ * ★ 请求搭子打卡提醒授权（一次性订阅，逻辑同 requestSubscribe：每天可弹一次补额度）
+ * 注意：不修改 KEY_SUBSCRIBED（那是复习提醒的授权状态，避免互相污染 UI）
+ */
+function requestTeamSubscribe() {
+  var lastReject = wx.getStorageSync(KEY_LAST_REJECT) || 0
+  if (lastReject && (Date.now() - lastReject < REJECT_COOLDOWN)) {
+    return Promise.resolve({ subscribed: false, reason: 'cooldown' })
+  }
+  return new Promise(function (resolve) {
+    wx.requestSubscribeMessage({
+      tmplIds: [TEMPLATE_ID_TEAM],
+      success: function (res) {
+        if (res[TEMPLATE_ID_TEAM] === 'accept') {
+          wx.setStorageSync(KEY_LAST_SUBSCRIBE, Date.now())
+          // ★ 记录今日已授权（今天不重复弹，明天可再弹补额度）
+          wx.setStorageSync(KEY_LAST_SUBSCRIBE_DATE, _todayStr())
+          resolve({ subscribed: true })
+        } else {
+          wx.setStorageSync(KEY_LAST_REJECT, Date.now())
+          resolve({ subscribed: false, reason: 'rejected' })
+        }
+      },
+      fail: function (err) {
+        resolve({ subscribed: false, reason: 'error', error: err })
+      }
+    })
+  })
+}
+
+/**
+ * ★ 每日额度检查：一次性订阅每授权一次只有 1 条发送额度
+ * 今天已授权过 → 不重复弹；明天可再弹补额度（拒绝冷却 3 天保留）
+ */
 function shouldRequest() {
-  if (wx.getStorageSync(KEY_SUBSCRIBED)) return false
   var lastReject = wx.getStorageSync(KEY_LAST_REJECT) || 0
   if (lastReject && (Date.now() - lastReject < REJECT_COOLDOWN)) return false
+  var lastDate = wx.getStorageSync(KEY_LAST_SUBSCRIBE_DATE) || ''
+  if (lastDate === _todayStr()) return false
   return true
 }
 
@@ -197,7 +242,9 @@ function getReminderStatus() {
 
 module.exports = {
   TEMPLATE_ID: TEMPLATE_ID,
+  TEMPLATE_ID_TEAM: TEMPLATE_ID_TEAM,
   requestSubscribe: requestSubscribe,
+  requestTeamSubscribe: requestTeamSubscribe,
   requestReviewReminder: requestReviewReminder,
   getReminderStatus: getReminderStatus,
   shouldRequest: shouldRequest,

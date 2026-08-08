@@ -1,7 +1,6 @@
 const dataManager = require('../../../services/dataManager')
 const ttsService = require('../../../services/ttsService')
 const wordBanks = require('../../../services/wordBanks')
-const sylMap = require('../../../services/syllables')
 const exampleLookup = require('../../../utils/exampleLookup')
 const studyTips = require('../../../utils/studyTips')
 const { getMotivationalText } = require('../../../utils/motivationalTexts')
@@ -366,8 +365,9 @@ Page({
   },
 
 
-  /** 从本地音节表补充 syllables */
+  /** 从全局音节表补充 syllables（音节表走云端静态数据，app.globalData 共享） */
   _enrichWords(partWords) {
+    var sylMap = (getApp().globalData && getApp().globalData.syllablesMap) || {}
     for (const pw of partWords) {
       if (!pw.syllables) {
         if (sylMap[pw.word]) {
@@ -377,7 +377,7 @@ Page({
         }
       }
     }
-  
+
 },
 
   /** ★ 三层补充词根词缀（静态库→AI缓存→规则引擎） */
@@ -1064,7 +1064,7 @@ Page({
 
     // ★ 付费判断（统一 vipCheck：月卡/词库解锁/分享额度）
     var app = getApp()
-    var check = app.vipCheck('article')
+    var check = app.vipCheck('article', this.data.currentBankId)
     if (!check.ok) {
       // 非会员：静默忽略，不弹窗不跳转（付费墙仅由用户主动点锁定按钮触发）
       try { wx.removeStorageSync('qb_ai_pending_words') } catch (e) {}
@@ -1225,6 +1225,15 @@ Page({
     if (this._phase === 'done') return
     this._phase = 'done'
     this.stopAllTimers()
+
+    // ★ 搭子打卡：学习完成自动打卡（fire-and-forget，不阻塞学习流程，失败静默；一份学习只触发一次）
+    if (!this._teamCheckinDone) {
+      this._teamCheckinDone = true
+      try {
+        wx.cloud.callFunction({ name: 'teamService', data: { action: 'checkin' } }).catch(function () {})
+      } catch (e) {}
+    }
+
     try { wx.removeStorageSync(this.SAVE_KEY) } catch (e) {}
 
     // 兜底：确保所有已学单词已提交
@@ -1409,7 +1418,8 @@ Page({
         self.setData({ finishReminder: null })
       }
     })
-  },
+  },
+
 
   onToggleTopHide() {
     this.setData({ topHidden: !this.data.topHidden })

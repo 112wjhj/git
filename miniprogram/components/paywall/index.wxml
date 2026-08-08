@@ -38,18 +38,17 @@
         <view class="recommend-badge">推荐</view>
         <view class="price-left">
           <text class="price-name">月卡</text>
-          <text class="price-desc">解锁全部 AI 功能 · 30 天</text>
+          <text class="price-desc">解锁全部 AI 功能 · 30 天（一天不到 3 毛钱）</text>
         </view>
         <text class="price-fee">{{monthlyFee}}</text>
       </view>
 
-      <!-- 词库永久解锁（仅当有 bankId 时显示）-->
+      <!-- 词库永久解锁（★ 始终显示；无 bankId 时点击弹出词库选择器）-->
       <view class="price-card {{selectedId === 'bank_lifetime' ? 'selected' : ''}}"
-            wx:if="{{showBankOption}}"
             catchtap="onSelect" data-id="bank_lifetime">
         <view class="price-left">
           <text class="price-name">词库永久解锁</text>
-          <text class="price-desc">永久解锁该词库 AI 功能 · 终身</text>
+          <text class="price-desc">{{bankId ? '永久解锁「' + (bankName || '该词库') + '」AI 功能 · 终身' : '永久解锁一个词库 AI 功能 · 终身'}}</text>
         </view>
         <text class="price-fee">{{bankFee}}</text>
       </view>
@@ -69,5 +68,20 @@
       <text class="pa-link" catchtap="onOpenAgreement">《退款说明》</text>
     </view>
 
+  </view>
+
+  <!-- ===== 词库选择弹层（无 bankId 时点词库卡弹出）===== -->
+  <view class="bank-picker-mask" wx:if="{{showBankPicker}}" catchtap="onCloseBankPicker">
+    <view class="bank-picker-card" catchtap="noop">
+      <view class="bank-picker-title">选择要解锁的词库</view>
+      <scroll-view class="bank-picker-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="bank-picker-item" wx:for="{{availableBanks}}" wx:key="id"
+              catchtap="onPickBank" data-id="{{item.id}}" data-name="{{item.name}}">
+          <text class="bank-picker-name">{{item.name}}</text>
+          <text class="bank-picker-count">{{item.count}} 词</text>
+        </view>
+      </scroll-view>
+      <view class="bank-picker-cancel" catchtap="onCloseBankPicker">取消</view>
+    </view>
   </view>
 </view>

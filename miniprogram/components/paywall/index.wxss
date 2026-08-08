@@ -398,3 +398,94 @@
 .theme-dark .compare-text { color: var(--color-text); }
 .theme-dark .benefits-box { background: var(--color-fill); }
 .theme-dark .benefit-text { color: var(--color-text-secondary); }
+
+/* ===== 词库选择弹层（无 bankId 场景）===== */
+.bank-picker-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pwFadeIn 0.25s ease;
+}
+
+.bank-picker-card {
+  width: 620rpx;
+  max-width: 80vw;
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border-radius: 28rpx;
+  padding: 36rpx 28rpx calc(28rpx + env(safe-area-inset-bottom));
+  animation: pwSlideUp 0.25s ease;
+}
+
+.bank-picker-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2937;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.bank-picker-list {
+  flex: 1;
+  min-height: 0;
+  max-height: 480rpx;
+}
+
+.bank-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 28rpx;
+  border-radius: 16rpx;
+  background: var(--color-fill);
+  margin-bottom: 14rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.bank-picker-item:active {
+  background: #EEF2FF;
+  border-color: var(--color-primary);
+}
+
+.bank-picker-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.bank-picker-count {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.bank-picker-cancel {
+  margin-top: 24rpx;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100rpx;
+  background: var(--color-fill);
+  color: #6B7280;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.bank-picker-cancel:active {
+  opacity: 0.7;
+}
+
+/* 词库选择弹层 · 夜间模式覆盖 */
+.theme-dark .bank-picker-title { color: var(--color-text); }
+.theme-dark .bank-picker-item { background: var(--color-fill); }
+.theme-dark .bank-picker-item:active { background: var(--color-primary-light); border-color: var(--color-primary); }
+.theme-dark .bank-picker-name { color: var(--color-text); }
+.theme-dark .bank-picker-count { color: var(--color-text-hint); }
+.theme-dark .bank-picker-cancel { color: var(--color-text-secondary); }

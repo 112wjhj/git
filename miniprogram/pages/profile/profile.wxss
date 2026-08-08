@@ -841,3 +841,38 @@
 .theme-dark .wd-btn-disabled, .theme-dark .backup-btn-disabled { color: var(--color-text-hint); }
 .theme-dark .debug-btn-demo:active { background: var(--color-primary-lighter); }
 .theme-dark .cal-day.is-missed .cal-day-num::after { background: var(--color-danger-light); }
+
+/* ===== 搭子打卡入口卡片（打卡卡片区域下方，主色 #6366F1） ===== */
+.team-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #EEF2FF 0%, #EDE9FE 100%);
+  border: 2rpx solid var(--color-primary-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin: 0 var(--space-md) var(--space-md);
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.15s;
+}
+.team-entry:active {
+  opacity: 0.7;
+}
+.team-entry-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.team-entry-icon {
+  font-size: 36rpx;
+}
+.team-entry-text {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+.team-entry-arrow {
+  font-size: 36rpx;
+  color: var(--color-primary);
+  font-weight: 700;
+}

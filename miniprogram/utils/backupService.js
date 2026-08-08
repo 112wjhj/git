@@ -33,8 +33,9 @@ var EXCLUDE_PREFIXES = [
   'temp_session_',           // ★ 学习流 in_progress 临时缓存（可从云端重新下载）
   'context_articles_',      // ★ AI 文章历史（已云端归档）
   'qb_syncq_',               // 同步队列（临时）
-  'qb_common_examples'       // ★ 公共例句库缓存（含 __N 分块，共 2.3MB，可从云端重新下载）
+  'qb_common_examples',      // ★ 公共例句库缓存（含 __N 分块，共 2.3MB，可从云端重新下载）
                              //   ★ 必须前缀匹配：分块 key（qb_common_examples__0 等）也要排除
+  'qb_static_'               // ★ 静态数据缓存（基础词表/音节/词根，可从云端 staticDataLoader 重新下载）
 ]
 // ★ 排除单 key
 var EXCLUDE_KEYS = [

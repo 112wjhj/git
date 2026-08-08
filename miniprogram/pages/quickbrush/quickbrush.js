@@ -46,6 +46,7 @@ Page({
     this._part = options.part ? parseInt(options.part) : 0
     this._markedMode = options.markedMode === '1'
     this._hardMode = options.hardMode === '1'  // ★ 攻坚遍模式
+    this._makeupTask = options.makeupTask === '1'  // ★ 补签任务模式（刷完即补签）
     this._limit = options.limit ? parseInt(options.limit) : 0
     this._load()
   },
@@ -65,7 +66,7 @@ Page({
       const unknownWords = dataManager.getUnknownWords(bankId) || []
       const progress = dataManager.getProgress(bankId)
       list = unknownWords
-        .filter(w => w.part === part)
+        .filter(w => this._makeupTask ? true : w.part === part)  // ★ 补签任务模式：不限份，全份已学词都能刷
         .filter(w => progress[w.id])
       if (this._markedMode) {
         list = list.filter(w => progress[w.id] && progress[w.id].marked)
@@ -119,11 +120,38 @@ Page({
   onQuickNext() {
     const next = this.data.quickIdx + 1
     if (next >= this.data.quickWords.length) {
+      // ★ 补签任务模式：刷完 → 执行补签并返回
+      if (this._makeupTask) {
+        this._finishMakeupTask()
+        return
+      }
       wx.showToast({ title: '已完成速刷', icon: 'none' })
       return
     }
     this.setData({ quickIdx: next })
     this._play()
+  },
+
+  /** ★ 补签任务完成：补最近断签日期，成功弹窗后返回（中途退出不触发，不会补签） */
+  _finishMakeupTask() {
+    const info = dataManager.getMakeupInfo()
+    const dateStr = info.missedDays && info.missedDays[0]
+    if (!dateStr) {
+      wx.showToast({ title: '暂无需补签', icon: 'none' })
+      return
+    }
+    const r = dataManager.doMakeup(dateStr)
+    if (r && r.success) {
+      wx.showModal({
+        title: '✅ 补签成功！',
+        content: '连续打卡已恢复，本次补签已记录。',
+        showCancel: false,
+        confirmText: '好的',
+        success: () => wx.navigateBack()
+      })
+    } else {
+      wx.showToast({ title: (r && r.message) || '补签失败', icon: 'none' })
+    }
   },
 
   onQuickPrev() {

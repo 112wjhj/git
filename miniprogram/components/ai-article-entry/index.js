@@ -14,6 +14,7 @@
  */
 var membershipService = require('../../services/membershipService')
 var aiArticleService = require('../../services/aiArticleService')
+var dataManager = require('../../services/dataManager')
 
 Component({
   properties: {
@@ -43,8 +44,8 @@ Component({
         return
       }
 
-      // ====== 【付费判断逻辑】统一 vipCheck（月卡/词库解锁/分享额度）======
-      var check = getApp().vipCheck('article')
+      // ====== 【付费判断逻辑】统一 vipCheck（月卡/词库解锁/分享额度），按当前词库判断 ======
+      var check = getApp().vipCheck('article', dataManager.getCurrentBankId() || '')
       if (!check.ok) {
         this.setData({ showPaywall: true })
         return

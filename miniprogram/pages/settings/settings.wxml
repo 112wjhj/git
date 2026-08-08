@@ -369,9 +369,10 @@
       <scroll-view class="changelog-scroll" scroll-y>
         <view class="manual-block" wx:for="{{changelogList}}" wx:key="version">
           <view class="manual-block-title">V{{item.version}} <text class="changelog-date">{{item.date}}</text></view>
-          <view class="manual-block-body" wx:for="{{item.groups}}" wx:for-item="g" wx:key="title">
-            <text class="manual-line emphasize">{{g.title}}</text>
-            <text class="manual-line sub" wx:for="{{g.items}}" wx:for-item="it" wx:key="*this">· {{it}}</text>
+          <view class="manual-block-body">
+            <text class="manual-line emphasize">{{item.title}}</text>
+            <text class="manual-line sub" wx:for="{{item.items}}" wx:for-item="it" wx:key="*this">{{it}}</text>
+            <text class="manual-line sub changelog-note" wx:if="{{item.note}}">{{item.note}}</text>
           </view>
         </view>
       </scroll-view>

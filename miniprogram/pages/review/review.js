@@ -793,7 +793,7 @@ Page({
       articleBannerText: bannerText,
       articleBannerHidden: false
     })
-    var check = getApp().vipCheck('article')
+    var check = getApp().vipCheck('article', this.data.currentBankId)
     if (!check.ok) {
       // 非会员：静默忽略，不弹窗不跳转（付费墙仅由用户主动点锁定按钮触发）
       try { wx.removeStorageSync('qb_ai_pending_words') } catch (e) {}

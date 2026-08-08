@@ -1,0 +1,210 @@
+/**
+ * 学习趋势柱状图组件样式
+ * 配色与打卡日历火焰色呼应：#FF8C42 → #FF6B35 渐变
+ */
+
+.chart-card {
+  margin: 0 32rpx 32rpx;
+  padding: 24rpx 20rpx 18rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 顶部标题 + 切换标签 */
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+.chart-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+  letter-spacing: 1rpx;
+}
+.chart-tabs {
+  display: flex;
+  background: #F3F4F6;
+  border-radius: 999rpx;
+  padding: 4rpx;
+}
+.chart-tab {
+  font-size: 22rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  color: #6B7280;
+  transition: all 0.2s;
+}
+.chart-tab.active {
+  background: #FFFFFF;
+  color: #FF6B35;
+  font-weight: 600;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.08);
+}
+
+/* Canvas 容器（相对定位，用于 tooltip 绝对定位） */
+.chart-body {
+  position: relative;
+  width: 100%;
+  height: 280rpx;
+}
+.chart-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* 点击 tooltip */
+.chart-tooltip {
+  position: absolute;
+  background: rgba(31, 41, 55, 0.92);
+  color: #FFFFFF;
+  padding: 10rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  pointer-events: none;
+  z-index: 10;
+  min-width: 110rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  animation: ttFadeIn 0.15s ease-out;
+}
+.chart-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6rpx solid transparent;
+  border-top-color: rgba(31, 41, 55, 0.92);
+}
+.chart-tooltip.below::after {
+  top: -8rpx;
+  bottom: auto;
+  border-top-color: transparent;
+  border-bottom-color: rgba(31, 41, 55, 0.92);
+}
+@keyframes ttFadeIn {
+  from { opacity: 0; transform: translateY(-4rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tt-date {
+  font-weight: 600;
+  font-size: 22rpx;
+}
+.tt-content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6rpx;
+}
+.tt-total {
+  color: #FFF;
+  font-weight: 500;
+}
+.tt-row {
+  color: #D1D5DB;
+}
+.tt-empty {
+  color: #9CA3AF;
+  font-size: 20rpx;
+}
+
+/* 空状态 */
+.chart-empty {
+  padding: 32rpx 0 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+.empty-hint {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+.empty-hint-sub {
+  font-size: 20rpx;
+  color: #D1D5DB;
+}
+
+/* ===== 拖动跟随浮层（触摸交互）===== */
+.touch-tooltip {
+  position: absolute;
+  background: #FFFFFF;
+  color: #1F2937;
+  padding: 12rpx 18rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+  font-size: 20rpx;
+  pointer-events: none;
+  z-index: 11;
+  min-width: 140rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6rpx;
+  animation: ttFadeIn 0.1s ease-out;
+}
+.touch-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6rpx solid transparent;
+  border-top-color: #FFFFFF;
+}
+.touch-tooltip.below::after {
+  top: -8rpx;
+  bottom: auto;
+  border-top-color: transparent;
+  border-bottom-color: #FFFFFF;
+}
+.touch-tooltip .tt-date {
+  font-weight: 600;
+  font-size: 22rpx;
+  color: #1F2937;
+  text-align: center;
+  margin-bottom: 2rpx;
+}
+.touch-tooltip .tt-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.touch-tooltip .tt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20rpx;
+}
+.touch-tooltip .tt-label {
+  color: #6B7280;
+}
+.touch-tooltip .tt-val {
+  font-weight: 600;
+  color: #1F2937;
+}
+.touch-tooltip .tt-row.total {
+  border-top: 1rpx solid #F3F4F6;
+  padding-top: 4rpx;
+  margin-top: 2rpx;
+}
+.touch-tooltip .tt-row.total .tt-val {
+  color: #FF6B35;
+}
+
+/* 平板端适配 */
+@media (min-width: 768px) {
+  .chart-card {
+    max-width: 600px;
+    margin: 0 auto 32rpx;
+  }
+}

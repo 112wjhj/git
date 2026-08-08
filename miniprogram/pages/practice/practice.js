@@ -30,6 +30,19 @@ Page({
       bankId: options.bankId || '',
       bankName: decodeURIComponent(options.bankName || '词库')
     })
+    // ★ 入口拦截：未解锁词库（或非月卡/永久会员）直接挡住，不加载数据
+    //   非 release（开发版/体验版）canAccess 已返回 ok:true reason:'dev'，不拦截
+    var bankId = options.bankId || ''
+    if (bankId && !getApp().vipCheck('context', bankId).ok) {
+      wx.showModal({
+        title: '语境练习场 · 会员专属',
+        content: '开通月卡或解锁该词库，即可使用 5 步学习流。',
+        confirmText: '去开通',
+        showCancel: false,
+        success: function (res) { if (res.confirm) wx.navigateBack() }
+      })
+      return  // 不加载数据
+    }
     this._loadWords()
   },
 

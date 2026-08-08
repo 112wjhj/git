@@ -13,8 +13,6 @@ const backupService = require('../../utils/backupService')
 const wordBanks = require('../../services/wordBanks')
 const storageCleaner = require('../../utils/storageCleaner')  // ★ 统一存储管理
 
-// 激励视频广告实例（闭包变量，供 onMakeup 访问）
-let videoAd = null
 let debugTapCount = 0
 let debugTapTimer = null
 
@@ -69,18 +67,10 @@ Page({
     wordDetailData: [],
     canRegenerate: false,
     showWdPaywall: false,
+    wdPaywallBankId: '',   // ★ 单词详解付费墙当前词库（无词库时为空 → 走词库选择器）
     storageCurrentKB: 0,
     storageLimitKB: 0,
     cleanableKB: 0,
-  },
-
-  onLoad() {
-    // 创建激励视频广告实例（onClose 在 onMakeup 中按需绑定，避免重复）
-    if (wx.createRewardedVideoAd) {
-      videoAd = wx.createRewardedVideoAd({ adUnitId: 'adunit-a0220a0845e630aa' })
-      videoAd.onLoad(() => {})
-      videoAd.onError((err) => { console.error('激励视频广告加载失败', err) })
-    }
   },
 
   onShow() {
@@ -775,6 +765,11 @@ onExportBank() {
     wx.navigateTo({ url: '/pages/poster/poster?' + q })
   },
 
+  /** ★ 搭子打卡入口 */
+  onGoTeam() {
+    wx.navigateTo({ url: '/pages/team/team' })
+  },
+
   /** 生成结业海报 */
   onGraduatePoster(e) {
     const { bankid, bankname, wordscount } = e.currentTarget.dataset
@@ -832,72 +827,43 @@ onExportBank() {
     }
   },
 
-  /* ======== 补签：看广告补打卡 ======== */
-  onMakeup() {
-    const { canMakeup } = this.data.makeupInfo
-    if (!canMakeup) {
-      wx.showToast({ title: '当前无需补签或已达本月上限', icon: 'none' })
-      return
-    }
-
-    if (!videoAd) {
-      wx.showToast({ title: '广告加载中，请稍后重试', icon: 'none' })
-      return
-    }
-
-    // 显示广告
-    videoAd.show().catch(() => {
-      // 如果 show 失败则尝试 load 后再 show
-      videoAd.load().then(() => videoAd.show())
-    })
-
-    // 先解绑旧的 onClose 监听，避免重复绑定
-    videoAd.offClose()
-
-    // 监听广告关闭
-    videoAd.onClose((res) => {
-      if (res && res.isEnded) {
-        // 完整看完广告 → 执行补签
-        const today = new Date()
-        const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
-        const result = dataManager.doMakeup(dateStr)
-        if (result.success) {
-          this.setData({ makeupDone: true })
-          wx.showToast({ title: '✅ 补签成功！', icon: 'none' })
-          this.computeStats()
-          // 刷新日历数据
-          const { calendarYear, calendarMonth } = this.data
-          const calendarData = this.buildCalendarData(calendarYear, calendarMonth)
-          this.setData({ calendarData })
-        } else {
-          wx.showToast({ title: result.message || '补签失败', icon: 'none' })
-        }
-      } else {
-        wx.showToast({ title: '看完广告才能补签哦', icon: 'none' })
-      }
-    })
-  },
-
-  /* ======== 补签入口（打卡卡片底部常驻） ======== */
+  /* ======== 补签：做任务补签（速刷 50 词 / 自测 30 题，二选一，不依赖广告） ======== */
   onMakeupEntry() {
     const { canMakeup, makeupCountThisMonth, missedDays } = this.data.makeupInfo
-    if (canMakeup) {
-      wx.showModal({
-        title: '补签',
-        content: '看广告补签今天，恢复连续打卡？',
-        confirmText: '看广告补签',
-        success: (res) => {
-          if (res.confirm) {
-            this.onMakeup()
-          }
-        }
-      })
-    } else {
+    if (!canMakeup) {
       if (makeupCountThisMonth >= 3) {
         wx.showToast({ title: '本月补签次数已用完', icon: 'none' })
       } else if (!missedDays || missedDays.length === 0) {
         wx.showToast({ title: '连续打卡未中断，暂时无需补签', icon: 'none' })
+      } else {
+        wx.showToast({ title: '当前无需补签', icon: 'none' })
       }
+      return
+    }
+    // 弹三选项（wx.showActionSheet 自带底部"取消"按钮，故只需两项任务）
+    wx.showActionSheet({
+      itemList: ['速刷 50 词补签', '自测 30 题补签'],
+      success: (res) => {
+        if (res.tapIndex === 0) {
+          this._jumpMakeupTask('quickbrush')
+        } else if (res.tapIndex === 1) {
+          this._jumpMakeupTask('quicktest')
+        }
+      }
+    })
+  },
+
+  /** 跳转补签任务页：带当前词库 + 任务标记 + 固定任务量（速刷 50 / 自测 30） */
+  _jumpMakeupTask(type) {
+    const bankId = dataManager.getCurrentBankId()
+    if (!bankId) {
+      wx.showToast({ title: '暂无可用的词库，请先学习', icon: 'none' })
+      return
+    }
+    if (type === 'quickbrush') {
+      wx.navigateTo({ url: '/pages/quickbrush/quickbrush?bankId=' + bankId + '&limit=50&makeupTask=1' })
+    } else {
+      wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + bankId + '&limit=30&makeupTask=1' })
     }
   },
 
@@ -938,54 +904,8 @@ onExportBank() {
       return
     }
 
-    // 未打卡 → 询问补签
-    wx.showModal({
-      title: '漏打卡了？',
-      content: `看广告补签 ${dateStr}，恢复连续打卡`,
-      confirmText: '看广告补签',
-      success: (res) => {
-        if (res.confirm) {
-          this._doMakeupAndRefresh(dateStr)
-        }
-      }
-    })
-  },
-
-  /** 补签指定日期：播放广告 → 补签 → 刷新 */
-  _doMakeupAndRefresh(dateStr) {
-    const { canMakeup } = this.data.makeupInfo
-    if (!canMakeup) {
-      wx.showToast({ title: '本月补签次数已用完', icon: 'none' })
-      return
-    }
-
-    if (!videoAd) {
-      wx.showToast({ title: '广告加载中，请稍后重试', icon: 'none' })
-      return
-    }
-
-    videoAd.show().catch(() => {
-      videoAd.load().then(() => videoAd.show())
-    })
-
-    videoAd.offClose()
-    videoAd.onClose((res) => {
-      if (res && res.isEnded) {
-        const result = dataManager.doMakeup(dateStr)
-        if (result.success) {
-          wx.showToast({ title: '✅ 补签成功！', icon: 'none' })
-          // 刷新所有统计 + 日历数据
-          this.computeStats()
-          const { calendarYear, calendarMonth } = this.data
-          const calendarData = this.buildCalendarData(calendarYear, calendarMonth)
-          this.setData({ calendarData })
-        } else {
-          wx.showToast({ title: result.message || '补签失败', icon: 'none' })
-        }
-      } else {
-        wx.showToast({ title: '看完广告才能补签哦', icon: 'none' })
-      }
-    })
+    // 未打卡 → 走补签入口（做任务补签，与打卡卡片底部入口一致）
+    this.onMakeupEntry()
   },
 
   /** ★ 复习提醒订阅开关 — 必须在点击事件中同步调用 wx.requestSubscribeMessage */
@@ -1210,11 +1130,17 @@ onExportBank() {
   },
 
     _isPaidUser() {
-    return getApp().vipCheck('wordDetailAi').ok
+    // ★ 按当前词库判断：解锁哪个词库，只能在该词库用 AI 单词详解
+    var bankId = dataManager.getCurrentBankId() || ''
+    return getApp().vipCheck('wordDetailAi', bankId).ok
   },
 
     onWdGenArticle() {
-    if (!getApp().vipCheck('article').ok) { this.setData({ showWdPaywall: true }); return }
+    var bankId = dataManager.getCurrentBankId() || ''
+    if (!getApp().vipCheck('article', bankId).ok) {
+      this.setData({ wdPaywallBankId: bankId, showWdPaywall: true })
+      return
+    }
     var words = (this.data.wordDetailData || []).map(function (d) { return d.word })
     if (words.length === 0) return
     getApp().globalData.pendingAiWordList = words
@@ -1223,7 +1149,11 @@ onExportBank() {
   },
 
     onWdRegenerate() {
-    if (!getApp().vipCheck('wordDetailAi').ok) { this.setData({ showWdPaywall: true }); return }
+    var bankId = dataManager.getCurrentBankId() || ''
+    if (!getApp().vipCheck('wordDetailAi', bankId).ok) {
+      this.setData({ wdPaywallBankId: bankId, showWdPaywall: true })
+      return
+    }
     if (!this.data.canRegenerate) {
       wx.showToast({ title: '已无更多难词', icon: 'none' })
       return
@@ -1234,19 +1164,11 @@ onExportBank() {
 
     onCloseWdPaywall() { this.setData({ showWdPaywall: false }) },
 
-    onWdPaywallTry() {
-    // ★ 免费体验仅限一次，标记存本地（换设备会丢失，个人主体可接受；如需持久化改云数据库）
-    var used = wx.getStorageSync('free_trial_used')
-    if (used) {
-      wx.showToast({ title: '免费体验已用过，请开通会员', icon: 'none' })
-      return
-    }
-    this.setData({ showWdPaywall: false })
-    var membershipService = require('../../services/membershipService')
-    membershipService.triggerDevUnlock()
-    wx.setStorageSync('free_trial_used', true)
-    wx.showToast({ title: '已开启体验', icon: 'success' })
-  },
+    /** wd paywall 支付成功 → 关闭弹窗，刷新会员态（复用 settings 同款模式） */
+    onWdPaywallPaid() {
+      this.setData({ showWdPaywall: false })
+      wx.showToast({ title: '已开通，可继续操作', icon: 'none' })
+    },
 
     onGoPractice(e) {
     var bankId = e.currentTarget.dataset.bankid
@@ -1263,6 +1185,8 @@ onExportBank() {
     }
     wx.navigateTo({ url: '/pages/practice/practice?bankId=' + bankId + '&bankName=' + encodeURIComponent(bankName) })
   },
+
+  noop() {},
 
   onShareAppMessage() {
     return {

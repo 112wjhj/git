@@ -2,9 +2,9 @@ const dataManager = require('./services/dataManager')
 const changelog = require('./utils/changelog')
 const perfMonitor = require('./utils/perfMonitor')
 const membershipService = require('./services/membershipService')
-const BASIC_WORD_MAP = require('./utils/basicWordMap')
-const ETYMOLOGY_MAP = require('./data/etymology')
-const SYLLABLES_MAP = require('./services/syllables')  // ★ 音节表（分包 study.js 共用）
+// ★ 基础词表/词根词缀/音节表（合计 360KB+）已移到云存储，由 staticDataLoader 异步加载，
+//   不再打进主包（主包体积优化）
+const staticDataLoader = require('./utils/staticDataLoader')
 
 const theme = require('./utils/theme')
 
@@ -52,11 +52,12 @@ App({
 
     /** ★ 全局词根词缀映射表
      *   格式: { "concept": { r:"con- + cept", m:"把东西拿到一起→概念" }, ... }
-     *   启动时从 static data 加载，运行期通过 etymologyLookup 补充 AI 数据 */
-    etymologyMap: ETYMOLOGY_MAP,
+     *   ★ 云端静态数据，由 staticDataLoader 启动后 Object.assign 原地填充（引用不失效），
+     *     运行期通过 etymologyLookup 补充 AI 数据 */
+    etymologyMap: {},
 
-    /** ★ 全局音节映射表（分包 study.js 共用，避免各分包重复存储） */
-    syllablesMap: SYLLABLES_MAP,
+    /** ★ 全局音节映射表（分包 study/exam 共用，staticDataLoader 原地填充） */
+    syllablesMap: {},
 
     /** ★ 云调用计数器（控制台输入 getApp().cloudStats() 查看） */
     cloudCallStats: {},
@@ -125,6 +126,9 @@ App({
 
       // ★ 构建全局单词映射表
       self.buildGlobalWordMap()
+
+      // ★ 静态数据（基础词表/音节/词根）云端加载，完成后自动填充 globalData 并重建词表
+      staticDataLoader.preloadAll(self)
 
       // 非关键启动任务（再延迟1秒，等首屏完全渲染后）
       setTimeout(function () {
@@ -347,9 +351,11 @@ App({
       }
 
       // ★ 3. 合并内置基础词表（the/is/was 等常见词）
-      for (var bk2 in BASIC_WORD_MAP) {
+      //   ★ 已移到云存储：staticDataLoader 缓存命中则合并，未下载完成则下次重建时补齐
+      var basicMap = staticDataLoader.getSync('basicWords') || {}
+      for (var bk2 in basicMap) {
         if (!map[bk2]) {
-          map[bk2] = BASIC_WORD_MAP[bk2]
+          map[bk2] = basicMap[bk2]
         }
       }
 

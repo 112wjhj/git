@@ -159,7 +159,8 @@ Page({
     }
 
     // ====== 【付费判断】统一 vipCheck（月卡/永久/词库解锁）======
-    var articleCheck = getApp().vipCheck('article')
+    // ★ 用 dataManager.getCurrentBankId() 实时取：此时 currentBankId 尚未 setData，且切词库后需取最新值
+    var articleCheck = getApp().vipCheck('article', dataManager.getCurrentBankId() || '')
     var vs = membershipService.getVipStatus()
     var isPaid = articleCheck.ok && articleCheck.reason !== 'share'  // 月卡/永久/词库解锁
     var maxCount = isPaid ? 100 : 20
@@ -363,7 +364,7 @@ Page({
 
   onGrammarToggle(e) {
     // ★ 语法仅月卡/永久/词库解锁可用，share 试用用户不可
-    var c = getApp().vipCheck('article')
+    var c = getApp().vipCheck('article', dataManager.getCurrentBankId() || '')
     if (!c.ok) {
       this.setData({ showPaywall: true })
       return
@@ -446,7 +447,7 @@ Page({
     }
 
     // ====== 【付费判断逻辑】统一 vipCheck（月卡/词库解锁/分享额度）======
-    var check = getApp().vipCheck('article')
+    var check = getApp().vipCheck('article', dataManager.getCurrentBankId() || '')
     if (!check.ok) {
       this.setData({ showPaywall: true })
       return

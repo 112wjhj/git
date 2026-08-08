@@ -576,7 +576,7 @@ Page({
     var changelog = require('../../utils/changelog')
     this.setData({
       showChangelog: true,
-      changelogList: changelog.CHANGELOG,
+      changelogList: changelog.getAllChangelog(),
       appVersion: changelog.CURRENT_VERSION
     })
   },
@@ -871,12 +871,14 @@ Page({
   },
 
   _isPaidUser() {
-    // ★ 统一改用 vipCheck（兼容旧调用）
-    return getApp().vipCheck('wordDetailAi').ok
+    // ★ 统一改用 vipCheck（兼容旧调用），按当前词库判断：解锁哪个词库，只能在该词库用 AI 单词详解
+    var bankId = dataManager.getCurrentBankId() || ''
+    return getApp().vipCheck('wordDetailAi', bankId).ok
   },
 
   onWdGenArticle() {
-    if (!getApp().vipCheck('article').ok) { this.setData({ showWdPaywall: true, wdPaywallFeature: 'article' }); return }
+    var bankId = dataManager.getCurrentBankId() || ''
+    if (!getApp().vipCheck('article', bankId).ok) { this.setData({ showWdPaywall: true, wdPaywallFeature: 'article' }); return }
     var words = (this.data.wordDetailData || []).map(function (d) { return d.word })
     if (words.length === 0) return
     getApp().globalData.pendingAiWordList = words
@@ -885,7 +887,8 @@ Page({
   },
 
   onWdRegenerate() {
-    if (!getApp().vipCheck('wordDetailAi').ok) { this.setData({ showWdPaywall: true, wdPaywallFeature: 'wordDetail' }); return }
+    var bankId = dataManager.getCurrentBankId() || ''
+    if (!getApp().vipCheck('wordDetailAi', bankId).ok) { this.setData({ showWdPaywall: true, wdPaywallFeature: 'wordDetail' }); return }
     if (!this.data.canRegenerate) { wx.showToast({ title: '已无更多难词', icon: 'none' }); return }
     var excludeWords = (this.data.wordDetailData || []).map(function (d) { return d.word })
     debugPanel.regenerateWordDetail(this, excludeWords)

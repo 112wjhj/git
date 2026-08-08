@@ -409,6 +409,10 @@
   font-weight: 400;
   margin-left: 8rpx;
 }
+.changelog-note {
+  color: #9CA3AF;
+  margin-top: 12rpx;
+}
 
 .manual-block {
   margin-bottom: 28rpx;

@@ -31,6 +31,13 @@ const TEMP_URL_TTL = 110 * 60 * 1000  // 110 分钟
 
 // ==================== 内部工具 ====================
 
+/** ★ 词形归一化：去掉括号补充说明（如 "a (an)" → "a"）
+ *   1. 有道音频按主词查询更准；2. 避免云存储路径含空格/括号导致签名 403；
+ *   3. 与主词的缓存记录共享，减少重复下载 */
+function _normalizeWord(word) {
+  return String(word).replace(/\s*[([（【][^)\]）】]*[)\]）】]/g, '').trim()
+}
+
 /** 停止当前播放并清除回调（★ 不销毁，复用全局 AudioContext） */
 function _cleanup() {
   _seq++
@@ -271,6 +278,11 @@ function _playFromFileID(word, fileID, seq) {
           ctx.onError(err => {
             try { console.warn('[TTS] 云端播放失败:', word, err && (err.errCode || err.errMsg)) } catch (e) {}
             try { ctx.stop() } catch (e) {}
+            // ★ 自愈：签名 URL 真实下载失败（403/文件已删/路径签名异常）→ 删除本地+云端坏记录，
+            //   下次播放走云函数重新下载。避免个别用户因坏缓存记录反复命中而永久无声
+            _removeLocalStorageEntry(word)
+            _removeDBEntry(word)
+            _reportBroken(word)  // ★ 客户端删 DB 无权限，走云函数管理员删除
             finish(false)
           })
 
@@ -320,6 +332,19 @@ function _removeDBEntry(word) {
   } catch (e) {}
 }
 
+/** ★ 上报云端坏记录（云函数管理员权限删除）
+ *   客户端直连 DB 删除大概率无权限（记录由云函数创建），_removeDBEntry 只是尽力而为，
+ *   真正的删除走这个云函数接口，确保坏记录被清除、下次触发重新下载 */
+function _reportBroken(word) {
+  if (!word) return
+  try {
+    wx.cloud.callFunction({
+      name: 'ttsAudio',
+      data: { action: 'reportBroken', word: word }
+    }).catch(function () {})
+  } catch (e) {}
+}
+
 /** 保存 fileID + tempURL 到 localStorage */
 function _setStorageWithTempURL(word, fileID, tempURL) {
   try {
@@ -337,6 +362,8 @@ function _setStorageWithTempURL(word, fileID, tempURL) {
  * @param {boolean} [options.showError] 失败时是否弹 Toast，默认 false
  */
 async function playWord(word, options = {}) {
+  if (!word) return
+  word = _normalizeWord(word)  // ★ "a (an)" → "a"，避免特殊字符 403 + 缓存共享
   if (!word) return
 
   // ---- 节流：1.5s 内连续点击忽略 ----
@@ -422,7 +449,7 @@ async function playWord(word, options = {}) {
         return
       }
 
-      const { url: playUrl, directUrl, fileID } = cfRes.result
+      const { url: playUrl, directUrl, fileID, cached } = cfRes.result
 
       // ★ 降级顺序：云存储链接 → 客户端重取 → 有道直链兜底
       const ctx = _getAudioCtx()
@@ -435,6 +462,12 @@ async function playWord(word, options = {}) {
         // ★ 超过最大重试次数：停止重试，提示用户（避免持续失败无限循环浪费流量）
         if (retries >= MAX_PLAY_RETRIES) {
           console.warn('[TTS] 播放失败已达上限（' + MAX_PLAY_RETRIES + ' 次），停止重试:', word)
+          // ★ 云函数缓存链接彻底失败 → 上报删除云端坏记录，避免后续用户/下次启动再踩坑
+          //   （仅 cached 响应上报；新鲜下载失败多为网络问题，不误删好记录）
+          if (cached) {
+            _removeLocalStorageEntry(word)
+            _reportBroken(word)
+          }
           if (options.showError) {
             wx.showToast({ title: '音频加载失败，请检查网络', icon: 'none', duration: 1500 })
           }
@@ -509,6 +542,9 @@ async function preloadAudio(words, onProgress) {
     return { cached: 0, skipped: words.length }
   }
 
+  // ★ 词形归一化（与 playWord 的缓存 key 保持一致）
+  words = words.map(_normalizeWord).filter(Boolean)
+
   let cached = 0, skipped = 0
   const batchSize = 20
 
@@ -537,7 +573,7 @@ async function preloadAudio(words, onProgress) {
 
 /** 检查单词是否有本地缓存记录 */
 function hasCache(word) {
-  return !!_getStorage(word)
+  return !!_getStorage(_normalizeWord(word))
 }
 
 /** 停止播放 */
@@ -551,6 +587,8 @@ function stop() {
  * @param {string} word
  */
 async function prefetch(word) {
+  if (!word) return
+  word = _normalizeWord(word)
   if (!word) return
   // L1: localStorage 中有 fileID，预取它的 tempURL
   const storedData = _getStorage(word)
@@ -580,6 +618,7 @@ async function prefetch(word) {
  */
 async function prefetchTempUrls(words) {
   if (!words || words.length === 0) return
+  words = words.map(_normalizeWord).filter(Boolean)  // ★ 词形归一化（与 playWord 缓存 key 一致）
   const pendingFileIDs = []
   for (const word of words) {
     const storedData = _getStorage(word)

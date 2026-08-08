@@ -51,8 +51,8 @@ Page({
     var monthLabel = now.getFullYear() + '年' + (now.getMonth() + 1) + '月'
     this.setData({ monthLabel: monthLabel })
 
-    // ★ 会员判断：与 AI 短文同档（月卡/永久/词库解锁均可）
-    var check = getApp().vipCheck('article')
+    // ★ 会员判断：学习报告为跨词库总结场景，任一词库已解锁即可用（feature='report' 跨库放行）
+    var check = getApp().vipCheck('report')
     if (!check.ok) {
       this.setData({ showPaywall: true })
       return

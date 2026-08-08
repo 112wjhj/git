@@ -1,7 +1,6 @@
 const wordBanks = require('../../services/wordBanks')
 const dataManager = require('../../../services/dataManager')
 const ttsService = require('../../../services/ttsService')
-const sylMap = require('../../../services/syllables')
 const SLOGANS = ['加油！每一遍都在加深记忆 💪','坚持下去，七遍之后就是你的词库 🎯','别急，慢慢来，扎实最重要 🌱','今天多记一个词，明天少一分烦恼 ✨','你已经很棒了，继续前进！🚀','语感就是这样一遍遍磨出来的 🔥','千里之行，始于一词 📖','每认识一个词都是一次胜利 🏆']
 const randomSlogan = () => SLOGANS[Math.floor(Math.random() * SLOGANS.length)]
 const exampleLookup = require('../../../utils/exampleLookup')
@@ -63,8 +62,9 @@ Page({
     }
   },
 
-  /** 从本地音节表补充 syllables */
+  /** 从全局音节表补充 syllables（音节表走云端静态数据，app.globalData 共享） */
   _enrichWords(partWords) {
+    var sylMap = (getApp().globalData && getApp().globalData.syllablesMap) || {}
     for (const pw of partWords) {
       if (!pw.syllables && sylMap[pw.word]) pw.syllables = sylMap[pw.word]
     }

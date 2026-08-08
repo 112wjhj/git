@@ -4,11 +4,13 @@ const db = cloud.database()
 const _ = db.command
 
 var TEMPLATE_ID = 'gA6YeX3bPLPI1l1cDShtGXYHrTlnInglkuqDz5VIvDw'
+var PAGE_SIZE = 100
 
 /**
  * 定时触发器：每30分钟执行
  * 检查当前时间附近（±30分钟）需要提醒的用户
  * 按用户设定的提醒时间发送订阅消息
+ * 分页查询：每页100条，直到取完所有订阅用户（修复 limit(100) 只取前100人的问题）
  */
 exports.main = async (event, context) => {
   var now = new Date()
@@ -17,72 +19,81 @@ exports.main = async (event, context) => {
 
   console.log('[sendReviewReminder] 执行 | 当前:', currentHM, '| 日期:', today)
 
+  var sentCount = 0
+  var skipCount = 0
+  var total = 0
+  var page = 0
+
   try {
-    // 1. 查询所有已订阅用户（每用户一条记录）
-    var subRes = await db.collection('review_subscribers')
-      .where({ subscribed: true })
-      .limit(100)
-      .get()
+    // 1. 分页查询所有已订阅用户（每用户一条记录），每页100条，直到取完
+    while (true) {
+      var subRes = await db.collection('review_subscribers')
+        .where({ subscribed: true })
+        .skip(page * PAGE_SIZE)
+        .limit(PAGE_SIZE)
+        .get()
 
-    if (!subRes.data || subRes.data.length === 0) {
-      return { sent: 0, message: 'no_subscribers' }
-    }
+      var list = subRes.data || []
+      if (list.length === 0) break
+      total += list.length
 
-    // 2. 逐个检查是否在当前时间窗口内
-    var sentCount = 0
-    var skipCount = 0
+      // 2. 逐个检查是否在当前时间窗口内
+      for (var i = 0; i < list.length; i++) {
+        var sub = list[i]
+        if (!sub._openid) { skipCount++; continue }
 
-    for (var i = 0; i < subRes.data.length; i++) {
-      var sub = subRes.data[i]
-      if (!sub._openid) { skipCount++; continue }
+        // 获取用户设定的提醒时间（HH:mm）
+        var userTime = sub.reminderTime || '20:00'
 
-      // 获取用户设定的提醒时间
-      var userTime = sub.reminderTime || '20:00'
+        // 检查当前时间是否在用户提醒时间的 ±30分钟内
+        if (!_isInTimeWindow(currentHM, userTime, 30)) {
+          continue
+        }
 
-      // 检查当前时间是否在用户提醒时间的 ±30分钟内
-      if (!_isInTimeWindow(currentHM, userTime, 30)) {
-        continue
-      }
+        // 检查今天是否已发送过
+        if (sub.lastSentDate === today) {
+          continue
+        }
 
-      // 检查今天是否已发送过
-      if (sub.lastSentDate === today) {
-        continue
-      }
+        try {
+          var result = await cloud.openapi.subscribeMessage.send({
+            touser: sub._openid,
+            templateId: TEMPLATE_ID,
+            page: 'pages/index/index',
+            data: {
+              // 模板实际字段：time5(提醒时间 HH:mm)、phrase6(学习进度 ≤5字)
+              time5: { value: userTime },
+              phrase6: { value: '待复习' }
+            }
+          })
 
-      try {
-        var result = await cloud.openapi.subscribeMessage.send({
-          touser: sub._openid,
-          templateId: TEMPLATE_ID,
-          page: 'pages/index/index',
-          data: {
-            thing1: { value: '该复习单词啦，快来巩固记忆！' },
-            time2: { value: '今天 ' + userTime },
-            thing3: { value: '打开七遍词，开始复习' }
+          if (result.errCode === 0) {
+            sentCount++
+            // 标记今天已发送
+            try {
+              await db.collection('review_subscribers').doc(sub._id).update({
+                data: { lastSentDate: today }
+              })
+            } catch (e) {}
           }
-        })
-
-        if (result.errCode === 0) {
-          sentCount++
-          // 标记今天已发送
-          try {
-            await db.collection('review_subscribers').doc(sub._id).update({
-              data: { lastSentDate: today }
-            })
-          } catch (e) {}
+        } catch (sendErr) {
+          if (sendErr.errCode !== 43101) {
+            console.warn('[sendReviewReminder] 发送异常:', sendErr.errCode)
+          }
         }
-      } catch (sendErr) {
-        if (sendErr.errCode !== 43101) {
-          console.warn('[sendReviewReminder] 发送异常:', sendErr.errCode)
+
+        if (i < list.length - 1) {
+          await new Promise(function (r) { setTimeout(r, 200) })
         }
       }
 
-      if (i < subRes.data.length - 1) {
-        await new Promise(function (r) { setTimeout(r, 200) })
-      }
+      // 本页不足一页 = 已取完
+      if (list.length < PAGE_SIZE) break
+      page++
     }
 
-    console.log('[sendReviewReminder] 完成 | 发送:', sentCount, '| 跳过:', skipCount)
-    return { sent: sentCount, skipped: skipCount, total: subRes.data.length }
+    console.log('[sendReviewReminder] 完成 | 发送:', sentCount, '| 跳过:', skipCount, '| 总数:', total)
+    return { sent: sentCount, skipped: skipCount, total: total }
 
   } catch (err) {
     console.error('[sendReviewReminder] ❌ 失败:', err.message)

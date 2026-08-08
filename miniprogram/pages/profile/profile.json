@@ -2,5 +2,7 @@
   "navigationBarTitleText": "成长足迹",
   "navigationBarBackgroundColor": "#FFFFFF",
   "navigationBarTextStyle": "black",
-  "usingComponents": {}
+  "usingComponents": {
+    "paywall": "/components/paywall/index"
+  }
 }

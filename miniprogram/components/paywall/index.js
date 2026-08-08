@@ -2,7 +2,7 @@
  * 付费弹窗组件 Paywall v2
  * ─────────────────────────────
  * ★ 动态标题：根据 feature 显示 "AI单词详解/语境练习场/AI短文 - 会员专属"
- * ★ 双档价格：月卡 ¥9.9 / 词库永久解锁 ¥18（词库卡仅在有 bankId 时显示）
+ * ★ 双档价格：月卡 ¥9.9 / 词库永久解锁 ¥18（词库卡始终显示，无 bankId 时先弹词库选择器）
  * ★ 免费/付费对比 + 会员权益列表
  * ★ 测试解锁：连点标题 5 次（仅开发/体验版）
  *
@@ -11,6 +11,7 @@
  *   close  — 用户关闭弹窗
  */
 var membershipService = require('../../services/membershipService')
+var wordBanks = require('../../services/wordBanks')
 
 /** 分转元显示：990→¥9.9，1800→¥18 */
 function fmtFee(fee) {
@@ -24,25 +25,25 @@ var PRODUCT_ID_MAP = {
   bank_lifetime: 'unlock_bank'
 }
 
-// 各功能场景文案
+// 各功能场景文案（★ 效果/价值型，诱惑力优先）
 var FEATURE_META = {
   wordDetail: {
     title: 'AI 单词详解 · 会员专属',
-    subtitle: '解锁 AI 联想记忆与联动例句',
+    subtitle: 'AI 帮你把难词变成故事，过目不忘',
     freeText: '基础三维度（词根词缀 / 常见搭配 / 近义词辨析）',
     paidText: 'AI 联想记忆 + 联动例句 + 用这些词生成短文 + 再生成一批'
   },
   context: {
     title: '语境练习场 · 会员专属',
-    subtitle: '5 步学习流，全方位吃透每个词',
-    freeText: '不可使用',
+    subtitle: '学 1 个词顶 5 遍，5 步吃透不遗忘',
+    freeText: '基础背词（无 AI 语境练习）',
     paidText: 'AI 短文 → 精读 → 完形填空 → 造句 → 对话 全四模式'
   },
   article: {
     title: 'AI 短文 · 会员专属',
-    subtitle: '用你学过的词，AI 写出专属语境短文',
-    freeText: '不可使用',
-    paidText: '无限生成 · 手动选词 · 可选语法/时态/风格'
+    subtitle: '你学的词，AI 帮你写成专属英文故事',
+    freeText: '基础背词（无 AI 短文）',
+    paidText: '无限生成 · 选词自由 · 语法/时态/风格自选'
   },
   default: {
     title: '会员专属功能',
@@ -69,16 +70,21 @@ Component({
     meta: FEATURE_META.default,
     monthlyFee: '¥9.9',
     bankFee: '¥18',
-    showBankOption: false,      // 仅当 bankId 非空时才显示词库解锁卡
+    bankName: '',
     selectedId: 'monthly',
     paying: false,
     tapCount: 0,
     themeClass: '',
+    // ★ 词库选择器（无 bankId 场景：先选词库再解锁）
+    showBankPicker: false,
+    availableBanks: [],
+    pendingBankId: '',
     benefits: [
       'AI 单词详解：联想记忆 + 联动例句',
       '语境练习场：5 步学习流全模式',
-      'AI 短文：无限生成 · 语法/时态/风格自选',
-      '智能加练：永久免费'
+      'AI 短文：无限生成 · 风格自选',
+      '词库永久解锁：一次付费终身使用',
+      '持续更新：新词库新功能优先体验'
     ]
   },
 
@@ -93,7 +99,7 @@ Component({
     'show, feature, bankId': function (show, feature, bankId) {
       if (show) {
         this._refresh(feature, bankId)
-        this.setData({ tapCount: 0 })
+        this.setData({ tapCount: 0, showBankPicker: false })
       }
       this._syncTheme()
     }
@@ -121,24 +127,93 @@ Component({
         if (prices[i].id === 'bank_lifetime') bankFee = fmtFee(prices[i].fee)
       }
 
-      // 仅当有 bankId 时才显示词库解锁卡
+      // ★ 词库卡始终显示（无 bankId 时走词库选择器流程）
       var bId = bankId !== undefined ? bankId : this.data.bankId
-      var showBankOption = !!bId
-      // context 场景默认选词库解锁（更划算）；其余默认月卡
-      var selectedId = (showBankOption && f === 'context') ? 'bank_lifetime' : 'monthly'
+      // 同步加载可选词库列表（wordBanks.getBankList 已合并内置 + 自定义词库）
+      this._loadAvailableBanks()
+      // 词库卡 desc 显示词库名（有 bankId 时从列表反查）
+      var bankName = ''
+      if (bId) {
+        var banks = this.data.availableBanks
+        for (var j = 0; j < banks.length; j++) {
+          if (banks[j].id === bId) { bankName = banks[j].name; break }
+        }
+        if (!bankName) bankName = bId
+      }
+      // 档位默认：context 且已有词库 → 词库档（更划算）；其余默认月卡；
+      // 用户已通过词库选择器明确选词库档且有词库 → 保留选择
+      var prevSelected = this.data.selectedId
+      var selectedId
+      if (prevSelected === 'bank_lifetime' && bId) {
+        selectedId = 'bank_lifetime'
+      } else {
+        selectedId = (bId && f === 'context') ? 'bank_lifetime' : 'monthly'
+      }
 
       this.setData({
         meta: meta,
         monthlyFee: monthlyFee,
         bankFee: bankFee,
-        showBankOption: showBankOption,
+        bankName: bankName,
         selectedId: selectedId
       })
     },
 
+    /** ★ 加载可选词库列表（本地词库，不新增云调用） */
+    _loadAvailableBanks() {
+      var list = []
+      try {
+        // wordBanks.getBankList() 已合并内置词库(BANK_META) + 自定义词库(localStorage)
+        var banks = wordBanks.getBankList ? wordBanks.getBankList() : []
+        for (var i = 0; i < banks.length; i++) {
+          var b = banks[i]
+          if (!b || !b.id) continue
+          list.push({ id: b.id, name: b.name || b.id, count: b.count || 0 })
+        }
+      } catch (e) {
+        list = []
+      }
+      this.setData({ availableBanks: list })
+    },
+
     /** 选择价格档位 */
     onSelect(e) {
-      this.setData({ selectedId: e.currentTarget.dataset.id })
+      var id = e.currentTarget.dataset.id
+      // ★ 无 bankId 时点词库卡：先弹词库选择器，暂不切换选中档
+      if (id === 'bank_lifetime' && !this.data.bankId) {
+        if (this.data.availableBanks.length === 0) {
+          wx.showToast({ title: '暂无可解锁词库', icon: 'none' })
+          return
+        }
+        this.setData({ showBankPicker: true })
+        return
+      }
+      this.setData({ selectedId: id })
+    },
+
+    /** ★ 词库选择器：选中某个词库 → 锁定 bank_lifetime 档 */
+    onPickBank(e) {
+      var id = e.currentTarget.dataset.id
+      var name = e.currentTarget.dataset.name || id
+      this.setData({
+        bankId: id,
+        bankName: name,
+        showBankPicker: false,
+        pendingBankId: '',
+        selectedId: 'bank_lifetime'
+      })
+      // 刷新词库档价格显示（价格由 PRICE_TABLE 派生，保持同步）
+      var prices = membershipService.getPriceList()
+      var bankFee = '¥18'
+      for (var i = 0; i < prices.length; i++) {
+        if (prices[i].id === 'bank_lifetime') bankFee = fmtFee(prices[i].fee)
+      }
+      this.setData({ bankFee: bankFee })
+    },
+
+    /** 关闭词库选择器 */
+    onCloseBankPicker() {
+      this.setData({ showBankPicker: false })
     },
 
     /** ====== 点击开通 ====== */
@@ -147,9 +222,14 @@ Component({
       var internalId = this.data.selectedId
       var productId = PRODUCT_ID_MAP[internalId] || internalId
       var bankId = this.data.bankId
-      // 词库解锁必须有 bankId
+      // ★ 词库解锁必须有 bankId：无 bankId 时先弹词库选择器，不发起支付
       if (internalId === 'bank_lifetime' && !bankId) {
-        wx.showToast({ title: '请先选择词库', icon: 'none' })
+        this._loadAvailableBanks()
+        if (this.data.availableBanks.length === 0) {
+          wx.showToast({ title: '暂无可解锁词库', icon: 'none' })
+        } else {
+          this.setData({ showBankPicker: true })
+        }
         return
       }
       this.setData({ paying: true })
@@ -180,6 +260,8 @@ Component({
 
     /** 关闭弹窗 */
     onClose() {
+      // ★ 同时关闭词库选择器（若已打开）
+      this.setData({ showBankPicker: false })
       this.triggerEvent('close')
     },
 

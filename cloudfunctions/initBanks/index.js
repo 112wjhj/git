@@ -52,6 +52,24 @@ async function uploadInBatches(items, batchSize) {
 }
 
 exports.main = async (event) => {
+  // ★ 静态数据分发（基础词表/音节表/词根词缀，主包瘦身移出，均 <250KB 无需分片）
+  if (event && event.action === 'getStaticData') {
+    const STATIC_FILES = {
+      basicWords: 'basic_word_map',
+      syllables: 'syllables_map',
+      etymology: 'etymology_map'
+    }
+    const fileId = STATIC_FILES[event.name]
+    if (!fileId) return { ok: false, error: 'unknown name: ' + event.name }
+    try {
+      const data = require('./banks/' + fileId + '.json')
+      console.log('[initBanks] 静态数据分发:', event.name, Object.keys(data).length, '条')
+      return { ok: true, name: event.name, count: Object.keys(data).length, data }
+    } catch (e) {
+      return { ok: false, error: e.message }
+    }
+  }
+
   // 公共例句库：分片返回（避免云函数 1MB 响应限制，仅首屏调用一次）
   if (event && event.action === 'getCommonExamples') {
     try {

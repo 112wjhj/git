@@ -182,26 +182,7 @@ Page({
       self.setData({ tabBarPad: getTabBarPad() })
       self._checkComeback()
       self._checkReviewReminder()
-      self._checkUpdateLog()
     }, 0)
-  },
-
-  /** ★ 版本更新日志：更新后首次进入首页弹窗展示一次 */
-  _checkUpdateLog() {
-    try {
-      var changelog = require('../../utils/changelog')
-      var entry = changelog.checkNewVersion()
-      if (!entry) return
-      // 延迟 1.2s，避开启动期的打卡/恢复等其他弹窗
-      setTimeout(function () {
-        wx.showModal({
-          title: '🎉 已更新到 V' + entry.version,
-          content: changelog.toPlainText(entry),
-          showCancel: false,
-          confirmText: '知道了'
-        })
-      }, 1200)
-    } catch (e) {}
   },
 
   /** ★ 检测今天的复习提醒 */

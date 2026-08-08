@@ -12,6 +12,22 @@ exports.main = async (event) => {
 
   const collection = db.collection('word_audio_cache')
 
+  // ★ 坏记录上报（客户端播放云端链接失败时调用）：管理员权限删除缓存记录
+  //   客户端直连数据库删除无权限（记录是云函数创建的），必须走这里
+  if (event.action === 'reportBroken') {
+    try {
+      await collection.where({ word }).remove()
+      console.log('[ttsAudio] 坏记录已删除:', word)
+      return { ok: true }
+    } catch (e) {
+      return { ok: false, error: e.message }
+    }
+  }
+
+  // 有道直链（提前定义，缓存命中时也要附带，供客户端降级用）
+  const youdaoUrl = 'https://dict.youdao.com/dictvoice?audio='
+    + encodeURIComponent(word) + '&type=1'
+
   // ====== 1. 查数据库缓存 ======
   try {
     const { data: rows } = await collection.where({ word }).limit(1).get()
@@ -26,7 +42,9 @@ exports.main = async (event) => {
       // ★ 关键修复：检查 status 字段，403/404 表示云存储文件已失效
       // 此时必须删除数据库缓存记录并重新下载，否则所有设备都会反复拿到无效链接
       if (playUrl && item.status !== 403 && item.status !== 404) {
-        return { url: playUrl, word, cached: true }
+        // ★ 附带 directUrl + fileID：getTempFileURL 只能验证"签名链接生成成功"，
+        //   真实下载仍可能 403（特殊字符路径等），客户端需要降级字段兜底
+        return { url: playUrl, directUrl: youdaoUrl, fileID: rows[0].cloudFileID, word, cached: true }
       }
 
       // ★ 云存储文件已失效 → 清除数据库中的过期记录
@@ -44,9 +62,6 @@ exports.main = async (event) => {
   }
 
   // ====== 2. 从有道下载音频 ======
-  const youdaoUrl = 'https://dict.youdao.com/dictvoice?audio='
-    + encodeURIComponent(word) + '&type=1'
-
   const buffer = await new Promise((resolve) => {
     https.get(youdaoUrl, (res) => {
       if (res.statusCode !== 200) { resolve(null); return }
@@ -63,8 +78,11 @@ exports.main = async (event) => {
 
   // ====== 3. 上传云存储 ======
   try {
+    // ★ encodeURIComponent 不编码 ()'!~* 等字符，路径含这些字符时 CDN 验签会 403
+    //   （如 "a (an)" → a%20(an).mp3 下载 403），统一替换为下划线
+    const safeName = encodeURIComponent(word).replace(/[()'!~*]/g, '_')
     const uploadRes = await cloud.uploadFile({
-      cloudPath: 'ttsCache/' + encodeURIComponent(word) + '.mp3',
+      cloudPath: 'ttsCache/' + safeName + '.mp3',
       fileContent: buffer
     })
 
