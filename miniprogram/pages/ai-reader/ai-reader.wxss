@@ -51,7 +51,6 @@
   font-weight: 700;
 }
 
-
 .status-card {
   display: flex;
   align-items: center;
@@ -1321,48 +1320,6 @@
 }
 
 /* ===== 学习报告入口 ===== */
-.report-entry {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  background: var(--color-card);
-  border-radius: var(--radius-lg);
-  padding: var(--space-md);
-  box-shadow: var(--shadow-xs);
-  transition: all 0.25s;
-}
-
-.report-entry:active {
-  transform: scale(0.98);
-  background: var(--color-primary-light);
-}
-
-.report-entry-icon {
-  font-size: 48rpx;
-}
-
-.report-entry-text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4rpx;
-}
-
-.report-entry-title {
-  font-size: var(--font-md);
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.report-entry-desc {
-  font-size: var(--font-xs);
-  color: var(--color-text-hint);
-}
-
-.report-entry-arrow {
-  font-size: var(--font-lg);
-  color: var(--color-text-hint);
-}
 
 /* ===== 连续打卡礼包 ===== */
 .gift-mask {

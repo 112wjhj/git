@@ -287,17 +287,6 @@
       </view>
     </view>
 
-    <!-- ===== 学习报告入口 ===== -->
-    <view class="section">
-      <view class="report-entry" bindtap="onReport">
-        <text class="report-entry-icon">📊</text>
-        <view class="report-entry-text">
-          <text class="report-entry-title">AI 学习报告</text>
-          <text class="report-entry-desc">AI 撰写你的本月学习总结</text>
-        </view>
-        <text class="report-entry-arrow">→</text>
-      </view>
-    </view>
 
     <!-- ===== 7. 历史记录 ===== -->
     <view class="section" wx:if="{{history.length > 0}}">

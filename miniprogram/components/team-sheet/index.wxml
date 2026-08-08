@@ -104,42 +104,47 @@
           </view>
         </view>
 
-        <!-- 成员列表 -->
-        <view class="tp-section-title">成员（{{members.length}}/5）</view>
-        <view class="tp-members">
-          <view class="tp-member" wx:for="{{members}}" wx:key="openid">
-            <image wx:if="{{item.avatarUrl}}" class="tp-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
-            <view wx:else class="tp-avatar tp-avatar-fallback">{{item.nickName[0]}}</view>
-            <view class="tp-m-info">
-              <view class="tp-m-name-row">
-                <text class="tp-m-name">{{item.nickName}}</text>
-                <text class="tp-m-tag leader" wx:if="{{item.isLeader}}">队长</text>
-                <text class="tp-m-tag self" wx:if="{{item.isSelf}}">我</text>
+        <!-- ★ 成员（默认收起为摘要行，点击展开成员列表 + 邀请/退出） -->
+        <view class="tp-members-toggle" bindtap="onToggleMembers">
+          <text class="tp-members-summary">👥 成员 {{members.length}}/5{{teamFull ? ' · 已满员' : ' · 可邀请'}}</text>
+          <text class="tp-members-arrow">{{membersExpanded ? '收起 ▲' : '展开 ▼'}}</text>
+        </view>
+        <block wx:if="{{membersExpanded}}">
+          <view class="tp-members">
+            <view class="tp-member" wx:for="{{members}}" wx:key="openid">
+              <image wx:if="{{item.avatarUrl}}" class="tp-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+              <view wx:else class="tp-avatar tp-avatar-fallback">{{item.nickName[0]}}</view>
+              <view class="tp-m-info">
+                <view class="tp-m-name-row">
+                  <text class="tp-m-name">{{item.nickName}}</text>
+                  <text class="tp-m-tag leader" wx:if="{{item.isLeader}}">队长</text>
+                  <text class="tp-m-tag self" wx:if="{{item.isSelf}}">我</text>
+                </view>
+              </view>
+              <text class="tp-m-status {{item.checkedInToday ? 'done' : ''}}">{{item.checkedInToday ? '✅' : '⏳'}}</text>
+            </view>
+            <view class="tp-member tp-member-empty" wx:if="{{members.length < 5}}">
+              <view class="tp-avatar tp-avatar-empty">＋</view>
+              <view class="tp-m-info">
+                <text class="tp-m-name">邀请好友加入</text>
               </view>
             </view>
-            <text class="tp-m-status {{item.checkedInToday ? 'done' : ''}}">{{item.checkedInToday ? '✅' : '⏳'}}</text>
           </view>
-          <view class="tp-member tp-member-empty" wx:if="{{members.length < 5}}">
-            <view class="tp-avatar tp-avatar-empty">＋</view>
-            <view class="tp-m-info">
-              <text class="tp-m-name">邀请好友加入</text>
-            </view>
+
+          <!-- 操作按钮 -->
+          <view class="tp-actions">
+            <button
+              class="team-btn invite"
+              open-type="share"
+              bindtap="onInviteTap"
+              disabled="{{teamFull}}"
+            >{{teamFull ? '队伍已满' : '👥 邀请队友'}}</button>
+            <view class="team-btn danger" bindtap="onQuitTeam">退出队伍</view>
           </view>
-        </view>
 
-        <!-- 操作按钮 -->
-        <view class="tp-actions">
-          <button
-            class="team-btn invite"
-            open-type="share"
-            bindtap="onInviteTap"
-            disabled="{{teamFull}}"
-          >{{teamFull ? '队伍已满' : '👥 邀请队友'}}</button>
-          <view class="team-btn danger" bindtap="onQuitTeam">退出队伍</view>
-        </view>
-
-        <view class="tp-tip" wx:if="{{teamFull}}">队伍已满（最多 5 人），无法继续邀请</view>
-        <view class="tp-tip">📮 点击右上角「···」也可转发邀请卡片</view>
+          <view class="tp-tip" wx:if="{{teamFull}}">队伍已满（最多 5 人），无法继续邀请</view>
+          <view class="tp-tip">📮 点击右上角「···」也可转发邀请卡片</view>
+        </block>
       </view>
     </scroll-view>
   </view>

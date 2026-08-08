@@ -185,7 +185,7 @@
   background: var(--color-fill);
   border-radius: var(--radius-round);
   padding: 8rpx 20rpx;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 .sd-status.checked {
   color: var(--color-success-deep);
@@ -197,10 +197,11 @@
   align-items: baseline;
   justify-content: center;
   gap: 8rpx;
-  margin-bottom: var(--space-lg);
+  /* ★ 压缩整体高度 */
+  margin-bottom: var(--space-sm);
 }
 .sd-hero-num {
-  font-size: 96rpx;
+  font-size: 72rpx;
   font-weight: 900;
   color: #FF6B35;
   line-height: 1;
@@ -237,7 +238,7 @@
 .sd-actions {
   display: flex;
   gap: var(--space-sm);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
 }
 .sd-btn {
   flex: 1;
@@ -270,7 +271,7 @@
   flex: 1;
   background: var(--color-card-warm);
   border-radius: var(--radius-md);
-  padding: var(--space-md) var(--space-sm);
+  padding: var(--space-sm);
   box-shadow: var(--shadow-card);
   text-align: center;
 }
@@ -330,12 +331,27 @@
   padding: var(--space-sm) 0 var(--space-xs);
 }
 
-/* ★ 打卡弹层内的日历标题 */
+/* ★ 打卡弹层内的日历（默认收起的切换行） */
+.sd-cal-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-card-warm);
+  border-radius: var(--radius-md);
+  border: 1rpx solid var(--color-border);
+}
+.sd-cal-toggle:active { background: var(--color-fill); }
 .sd-cal-title {
-  font-size: var(--font-md);
+  font-size: var(--font-sm);
   font-weight: 700;
   color: var(--color-text);
-  margin: var(--space-lg) 0 var(--space-sm);
+}
+.sd-cal-toggle-arrow {
+  font-size: var(--font-xxs);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 .cal-nav {
@@ -935,3 +951,30 @@
 .theme-dark .wd-btn-disabled, .theme-dark .backup-btn-disabled { color: var(--color-text-hint); }
 .theme-dark .debug-btn-demo:active { background: var(--color-primary-lighter); }
 .theme-dark .cal-day.is-missed .cal-day-num::after { background: var(--color-danger-light); }
+
+/* ===== 成长推荐卡片（AI 学习报告 + 个性化推荐） ===== */
+.rec-card {
+  margin: 0 var(--space-md) var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.rec-card:active { background: var(--color-primary-light); }
+.rec-main { display: flex; align-items: center; gap: var(--space-md); }
+.rec-icon { font-size: 48rpx; line-height: 1; }
+.rec-text { flex: 1; display: flex; flex-direction: column; gap: 4rpx; min-width: 0; }
+.rec-title { font-size: var(--font-md); font-weight: 700; color: var(--color-text); }
+.rec-desc { font-size: var(--font-xs); color: var(--color-text-hint); }
+.rec-arrow { font-size: 40rpx; color: var(--color-text-hint); line-height: 1; }
+.rec-tips {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: 1rpx solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+.rec-tip { display: flex; align-items: center; justify-content: space-between; }
+.rec-tip-text { font-size: var(--font-xs); color: var(--color-text-secondary); }
+.rec-tip-action { font-size: var(--font-xs); font-weight: 600; color: var(--color-primary); }

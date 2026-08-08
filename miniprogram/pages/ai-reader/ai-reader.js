@@ -1028,10 +1028,6 @@ Page({
     this.setData({ posterShow: false })
   },
 
-  /** ★ 跳转学习报告页 */
-  onReport() {
-    wx.navigateTo({ url: '/pages/report/report' })
-  },
 
   /** ★ 语境练习场入口（所有用户可用，免费用户点"开始新学习流"时弹付费墙） */
   onGoPractice() {

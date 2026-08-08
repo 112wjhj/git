@@ -30,40 +30,29 @@
     </view>
   </view>
 
-  <!-- 当前词库进度 -->
-  <view class="section" wx:if="{{currentBank}}">
-    <view class="section-title">📖 当前学习词库</view>
-    <view class="cp-card">
-      <view class="cp-top">
-        <view class="cp-icon-chip" style="background:{{currentBank.bg}}">
-          <text class="cp-icon">{{currentBank.icon}}</text>
-        </view>
-        <view class="cp-info">
-          <text class="cp-name">{{currentBank.bankName}}</text>
-          <text class="cp-progress-text {{currentBank.percent > 0 ? 'on' : 'not-started'}}">{{currentBank.percent > 0 ? '进度 ' + currentBank.percent + '%' : '未开始'}}</text>
-        </view>
-        <text class="cp-arrow">→</text>
+  <!-- ===== 成长推荐：AI 学习报告 + 个性化推荐 ===== -->
+  <view class="rec-card" bindtap="onGoReport">
+    <view class="rec-main">
+      <text class="rec-icon">📊</text>
+      <view class="rec-text">
+        <text class="rec-title">成长推荐</text>
+        <text class="rec-desc">AI 学习报告 · 本月学习总结</text>
       </view>
-      <view class="cp-bar-wrap">
-        <view class="cp-bar">
-          <view class="cp-fill" style="width:{{currentBank.percent}}%; background:{{currentBank.color}}"></view>
-        </view>
-      </view>
-      <view class="cp-meta">
-        <text>{{currentBank.mastered}}/{{currentBank.total}} 词</text>
-        <text>第 {{currentBank.currentPart}}/{{currentBank.partCount}} 份</text>
-      </view>
+      <text class="rec-arrow">›</text>
     </view>
-    <!-- 到期复习提示 -->
-    <view class="review-alert" wx:if="{{dueReviewCount > 0}}">
-      <text class="ra-icon">⏰</text>
-      <text class="ra-text">{{dueReviewCount}} 个单词等待复习</text>
-      <view class="ra-btn" bindtap="onGoReviewList">
-        <text>去复习</text>
-        <text class="ra-arrow">›</text>
+    <view class="rec-tips" wx:if="{{dueReviewCount > 0 || recCard}}">
+      <view class="rec-tip" wx:if="{{dueReviewCount > 0}}" catchtap="onGoReviewList">
+        <text class="rec-tip-text">{{dueReviewCount}} 个单词待复习</text>
+        <text class="rec-tip-action">去复习 ›</text>
+      </view>
+      <view class="rec-tip" wx:if="{{recCard}}" catchtap="onGoSuggestedBank" data-bankid="{{recCard.suggestedBankId}}">
+        <text class="rec-tip-text">推荐下一本「{{recCard.suggestedBankName}}」{{recCard.suggestedCount}}词</text>
+        <text class="rec-tip-action">去看看 ›</text>
       </view>
     </view>
   </view>
+
+  <!-- ★「当前学习词库」卡片和「N 个单词等待复习」提示已移除（与下方全部词库进度/成长推荐重复） -->
 
   <!-- 所有词库列表 -->
   <view class="section" wx:if="{{bankList.length > 0}}">
@@ -206,34 +195,39 @@
           </view>
         </view>
 
-        <!-- ★ 打卡日历（从主页迁入，点开打卡即见） -->
-        <view class="sd-cal-title">📅 打卡日历</view>
-        <view class="cal-nav">
-          <view class="cal-arrow" bindtap="onPrevMonth">‹</view>
-          <text class="cal-title">{{calendarData.year}}年{{calendarData.month}}月</text>
-          <view class="cal-arrow" bindtap="onNextMonth">›</view>
+        <!-- ★ 打卡日历（默认收起，点击展开，保持弹层清爽） -->
+        <view class="sd-cal-toggle" bindtap="onToggleCalendar">
+          <text class="sd-cal-title">📅 打卡日历</text>
+          <text class="sd-cal-toggle-arrow">{{calExpanded ? '收起 ▲' : '展开 ▼'}}</text>
         </view>
-        <view class="cal-weekdays">
-          <text class="cal-wd">日</text>
-          <text class="cal-wd">一</text>
-          <text class="cal-wd">二</text>
-          <text class="cal-wd">三</text>
-          <text class="cal-wd">四</text>
-          <text class="cal-wd">五</text>
-          <text class="cal-wd">六</text>
-        </view>
-        <view class="cal-grid">
-          <view
-            class="cal-day {{item.isPlaceholder ? 'cal-placeholder' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.hasStudy ? 'has-study' : ''}} {{item.isMakeup ? 'is-makeup' : ''}} {{item.isFuture ? 'is-future' : ''}}"
-            wx:for="{{calendarData.days}}"
-            wx:key="*this"
-            bindtap="onTapDay"
-            data-date="{{item.date}}"
-          >
-            <view class="cal-day-num" wx:if="{{!item.isPlaceholder}}">{{item.day}}</view>
+        <block wx:if="{{calExpanded}}">
+          <view class="cal-nav">
+            <view class="cal-arrow" bindtap="onPrevMonth">‹</view>
+            <text class="cal-title">{{calendarData.year}}年{{calendarData.month}}月</text>
+            <view class="cal-arrow" bindtap="onNextMonth">›</view>
           </view>
-        </view>
-        <view class="cal-foot-hint">点击未打卡日期可补签</view>
+          <view class="cal-weekdays">
+            <text class="cal-wd">日</text>
+            <text class="cal-wd">一</text>
+            <text class="cal-wd">二</text>
+            <text class="cal-wd">三</text>
+            <text class="cal-wd">四</text>
+            <text class="cal-wd">五</text>
+            <text class="cal-wd">六</text>
+          </view>
+          <view class="cal-grid">
+            <view
+              class="cal-day {{item.isPlaceholder ? 'cal-placeholder' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.hasStudy ? 'has-study' : ''}} {{item.isMakeup ? 'is-makeup' : ''}} {{item.isFuture ? 'is-future' : ''}}"
+              wx:for="{{calendarData.days}}"
+              wx:key="*this"
+              bindtap="onTapDay"
+              data-date="{{item.date}}"
+            >
+              <view class="cal-day-num" wx:if="{{!item.isPlaceholder}}">{{item.day}}</view>
+            </view>
+          </view>
+          <view class="cal-foot-hint">点击未打卡日期可补签</view>
+        </block>
       </scroll-view>
     </view>
   </view>

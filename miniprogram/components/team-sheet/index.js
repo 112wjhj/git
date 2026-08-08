@@ -37,6 +37,7 @@ Component({
     createName: '',
     showJoin: false,
     joinCode: '',
+    membersExpanded: false,  // ★ 成员列表默认收起（摘要行显示人数）
     dragY: 0
   },
 
@@ -178,6 +179,9 @@ Component({
         }
       } catch (e) {}
     },
+
+    /** 展开/收起成员列表 */
+    onToggleMembers() { this.setData({ membersExpanded: !this.data.membersExpanded }) },
 
     // ===== 创建 / 加入输入 =====
     onShowCreate() { this.setData({ showCreate: true, showJoin: false }) },

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light Design 按钮风格预览</title>
+<style>
+  body { font-family: -apple-system, sans-serif; background: #F5F5F7; margin: 0; padding: 24px; }
+  h2 { font-size: 16px; color: #333; margin: 20px 0 12px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .label { font-size: 12px; color: #999; margin-bottom: 8px; }
+  /* Light Design 按钮样式（从 index.less 提取） */
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 64rpx; font-size: 26rpx; line-height: 1;
+         border: none; border-radius: 8rpx; padding: 0 24rpx; cursor: pointer; font-family: inherit;
+         transform: scale(1); transition: all 0.15s; position: relative; overflow: hidden; }
+  .btn:active { transform: scale(0.97); }
+  .size-small { height: 54rpx; font-size: 20rpx; padding: 0 16rpx; }
+  .size-large { height: 80rpx; font-size: 30rpx; padding: 0 32rpx; }
+  .type-primary { background: #000; color: #fff; }
+  .type-warning { background: #FFB74D; color: #fff; }
+  .type-success { background: #81C784; color: #fff; }
+  .type-error { background: #E57373; color: #fff; }
+  .type-border { border: 2px solid #000; background: transparent; color: #000; }
+  .type-default { border: 2px solid whitesmoke; background: #fff; color: #000; }
+  .type-dashed { border: 2px dashed #eee; background: transparent; color: #000; }
+  .ghost-primary { border: 2px solid #000; background: transparent; color: #000; }
+  .circle { border-radius: 300rpx; }
+  .loading { width: 24px; height: 24px; border: 3px solid rgba(255,255,255,0.4); border-top-color: #fff;
+             border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 8px; display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .icon-btn { width: 40px; height: 40px; border-radius: 8rpx; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .icon-btn .ico { width: 20px; height: 20px; }
+  svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="label">▲ 尺寸 Small / Normal / Large</div>
+    <div class="row">
+      <button class="btn size-small type-primary">小按钮</button>
+      <button class="btn type-primary">普通按钮</button>
+      <button class="btn size-large type-primary">大按钮</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">▲ 类型 Primary / Warning / Success / Error / Border / Default / Dashed</div>
+    <div class="row">
+      <button class="btn type-primary">主按钮</button>
+      <button class="btn type-warning">警示</button>
+      <button class="btn type-success">成功</button>
+      <button class="btn type-error">危险</button>
+      <button class="btn type-border">描边</button>
+      <button class="btn type-default">默认</button>
+      <button class="btn type-dashed">虚线</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">▲ Ghost 幽灵按钮（透明底）</div>
+    <div class="row">
+      <button class="btn ghost-primary">幽灵主按钮</button>
+      <button class="btn type-default ghost">幽灵默认</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">▲ 圆形按钮 Shape=Circle + 带图标</div>
+    <div class="row">
+      <button class="btn type-primary circle">圆形按钮</button>
+      <button class="btn type-warning circle">＋</button>
+      <button class="btn type-success circle">✓</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">▲ 图标（线性图标 style 示例：add_person / chat / pay / right / scan）</div>
+    <div class="row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v12H4z" stroke="none" fill="none"/><path d="M4 6l8 6 8-6"/><path d="M4 6v12h16V6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M12 10V7a3 3 0 0 1 6 0"/><circle cx="9" cy="15" r="0.8" fill="black"/><circle cx="15" cy="15" r="0.8" fill="black"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" stroke-dasharray="2 2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">▲ Tab 风格（light-design Tab 组件：下划线式）</div>
+    <div class="row" style="display:flex; width:100%; border-bottom: 1px solid #eee;">
+      <div style="padding: 10px 16px; font-size: 14px; color: black; border-bottom: 3px solid black; cursor:pointer;">首页</div>
+      <div style="padding: 10px 16px; font-size: 14px; color: #999; cursor:pointer;">AI短文</div>
+      <div style="padding: 10px 16px; font-size: 14px; color: #999; cursor:pointer;">成长足迹</div>
+    </div>
+  </div>
+</body>
+</html>

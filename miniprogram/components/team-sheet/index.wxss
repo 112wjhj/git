@@ -268,11 +268,27 @@
   text-align: center;
 }
 
-.tp-section-title {
-  margin: var(--space-md) var(--space-sm) var(--space-sm);
+/* ★ 成员摘要切换行（默认收起） */
+.tp-members-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-md) 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.tp-members-toggle:active { opacity: 0.75; }
+.tp-members-summary {
   font-size: var(--font-sm);
   font-weight: 700;
   color: var(--color-text);
+}
+.tp-members-arrow {
+  font-size: var(--font-xxs);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 .tp-members {
   background: var(--color-card);

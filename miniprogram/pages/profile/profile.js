@@ -34,6 +34,7 @@ Page({
     // 结业推荐
     recommendation: null,
     showRecommendation: false,
+    recCard: null,
     // ★ 底部 TabBar 动态留白（px）
     tabBarPad: 80,
     // ★ 补签相关
@@ -45,6 +46,7 @@ Page({
     calendarMonth: 0,
     // ★ 日历折叠（已并入打卡弹层，保留字段防旧缓存引用）
     calPopupOpen: false,
+    calExpanded: false,   // ★ 弹层内日历默认收起
     // ★ 复习提醒订阅
     reviewNotifyEnabled: false,
     reminderTime: '20:00',
@@ -98,6 +100,7 @@ Page({
     setTimeout(() => this.computeStats(), 0)  // ★ 延迟执行，避免大词库同步IO卡UI
     this._loadTeamSummary()
     this.checkRecommendation()
+    this._buildRecCard()
     // ★ 加载订阅状态
     try {
       var subscribeMessage = require('../../utils/subscribeMessage')
@@ -765,6 +768,31 @@ onExportBank() {
     this.setData({ showRecommendation: false })
   },
 
+  /** ★ 成长推荐卡片：跳转 AI 学习报告页 */
+  onGoReport() {
+    wx.navigateTo({ url: '/pages/report/report' })
+  },
+
+  /** ★ 成长推荐卡片：跳转推荐的下一本词库 */
+  onGoSuggestedBank(e) {
+    const bankId = e.currentTarget.dataset.bankid
+    if (!bankId) return
+    wx.navigateTo({
+      url: '/' + wordBanks.getBankPkg(bankId) + '/pages/exam/exam?bankId=' + bankId
+    })
+  },
+
+  /** ★ 成长推荐卡片：计算"下一本词库"推荐（尊重用户已忽略的状态） */
+  _buildRecCard() {
+    const rec = getRecommendation()
+    let recCard = null
+    if (rec) {
+      const dismissedKey = 'qb_rec_dismissed_' + rec.completedBankId
+      if (!wx.getStorageSync(dismissedKey)) recCard = rec
+    }
+    this.setData({ recCard: recCard })
+  },
+
   /** ★ 设置每日学习目标 */
   onSetDailyGoal() {
     var self = this
@@ -948,7 +976,10 @@ onExportBank() {
     }
   },
 
-  /* ======== 打卡日历已并入「我的打卡」弹层 ======== */
+  /* ======== 打卡日历（已并入「我的打卡」弹层，默认收起） ======== */
+  onToggleCalendar() {
+    this.setData({ calExpanded: !this.data.calExpanded })
+  },
 
   /** ★ 去复习：跳转复习列表页 */
   onGoReviewList() {
