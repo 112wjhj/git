@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<Error>
+	<Code>AccessDenied</Code>
+	<Message>Access Denied.</Message>
+	<Resource>/openapi/text2img/4a5d612e9e1de46ddbbb81db913aff4d.png</Resource>
+	<RequestId>NmE3NzU5MjBfOGVjZGY0MDlfZjg1Nl9jNmFmYjJh</RequestId>
+	<TraceId>OGVmYzZiMmQzYjA2OWNhODk0NTRkMTBiOWVmMDAxODc0OWRkZjk0ZDM1NmI1M2E2MTRlY2MzZDhmNmI5MWI1OWEzMDE4ZGI4NTE5MWE4YmYxODQ1NWI3YzFiOTg0ZjdlOTI3ODEwYWE4ZmUwM2VlNTNjYmE4YWU2NjM4MDdmYmM=</TraceId>
+</Error>
+

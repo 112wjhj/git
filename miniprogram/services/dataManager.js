@@ -409,9 +409,20 @@ function updateWordProgress(wordId, d, bankId) {
 }
 
 // ===== 未知单词 =====
+/** ★ 会话内已自愈过的词库（避免每次读取都重复扫描写回） */
+var _enrichChecked = {}
+
+/** ★ 生词本释义懒自愈：本地生词本缺 meaning/phonetic（旧数据 / 备份恢复未补全）时，
+ *  从词库缓存 qb_bank_* 补回并写回，覆盖速刷 / 自测 / 复习等所有入口 */
 function getUnknownWords(bankId) {
   const id = bankId || _currentBankId
-  return id ? (get(KEYS.UNKNOWN_WORDS + id) || []) : []
+  if (!id) return []
+  var words = get(KEYS.UNKNOWN_WORDS + id) || []
+  if (words.length > 0 && !_enrichChecked[id]) {
+    try { enrichUnknownWords(id) } catch (e) {}
+    words = get(KEYS.UNKNOWN_WORDS + id) || []   // 补全可能已写回，重新读取
+  }
+  return words
 }
 function saveUnknownWords(w, bankId) {
   const id = bankId || _currentBankId
@@ -424,6 +435,43 @@ function saveUnknownWords(w, bankId) {
     _emergencyCleanup()
     try { set(KEYS.UNKNOWN_WORDS + id, w) } catch (e2) { console.error('[dataManager] ❌ 清理后仍无法保存生词本:', id) }
   }
+}
+
+
+/** ★ 生词本释义自愈：从词库缓存补回缺失的 meaning/phonetic 并写回
+ *  修复旧数据 / 备份恢复未补全导致的速刷、自测、复习缺释义问题 */
+function enrichUnknownWords(bankId) {
+  var id = bankId || _currentBankId
+  if (!id) return { fixed: 0 }
+  _enrichChecked[id] = true
+  var words = get(KEYS.UNKNOWN_WORDS + id) || []   // 直接读 storage，避免与 getUnknownWords 懒自愈互相触发
+  if (!words || words.length === 0) return { fixed: 0 }
+  var bank = null
+  try { bank = bankStorage.readBank(id) } catch (e) { return { fixed: 0 } }
+  if (!bank || !bank.words || bank.words.length === 0) return { fixed: 0 }
+  var map = {}
+  for (var i = 0; i < bank.words.length; i++) {
+    var bw = bank.words[i]
+    if (bw && bw.id) map[bw.id] = bw
+  }
+  var fixed = 0
+  for (var j = 0; j < words.length; j++) {
+    var w = words[j]
+    if (!w || !w.id) continue
+    var src = map[w.id]
+    if (!src) continue
+    if ((w.meaning === undefined || w.meaning === '') && src.meaning) { w.meaning = src.meaning; fixed++ }
+    if ((w.phonetic === undefined || w.phonetic === '') && src.phonetic) { w.phonetic = src.phonetic; fixed++ }
+  }
+  if (fixed > 0) {
+    try {
+      saveUnknownWords(words, id)
+      console.log('[dataManager] 生词本释义补全:', id, fixed, '个字段')
+    } catch (e) {
+      console.warn('[dataManager] 生词本释义补全写回失败（忽略）:', e.message || e)
+    }
+  }
+  return { fixed: fixed }
 }
 
 // ===== 难词本（与"没印象"标记合并，基于 progress.marked + failCount 判定）=====
@@ -2005,7 +2053,7 @@ module.exports = {
   setCurrentBankId, getCurrentBankId,
   getStudyPlan, saveStudyPlan, removeStudyPlan, getAllStudyPlans,
   getProgress, getProgressLite, saveProgress, getWordProgress, updateWordProgress,
-  getUnknownWords, saveUnknownWords,
+  getUnknownWords, saveUnknownWords, enrichUnknownWords,
   getHardWords, getHardWordCount, isHardWord, addHardWord, removeHardWord,
   getTodayReviewedWords,
   getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates,

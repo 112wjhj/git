@@ -2,5 +2,6 @@
   "component": true,
   "usingComponents": {
     "paywall": "/components/paywall/index"
-  }
+  },
+  "styleIsolation": "apply-shared"
 }

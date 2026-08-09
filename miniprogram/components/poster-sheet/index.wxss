@@ -99,6 +99,12 @@
   font-weight: 600;
   padding: 4rpx 0 8rpx;
 }
+.ps-regen .icon-repl {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 6rpx;
+  vertical-align: middle;
+}
 .ps-regen:active { opacity: 0.6; }
 
 /* 操作按钮 */

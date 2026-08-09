@@ -36,6 +36,12 @@
   border-radius: 999rpx;
   font-weight: 600;
 }
+.ai-entry-badge .section-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 6rpx;
+  vertical-align: middle;
+}
 .ai-entry-arrow {
   font-size: 40rpx;
   color: rgba(255, 255, 255, 0.8);
