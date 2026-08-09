@@ -620,54 +620,34 @@ Component({
 
       ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 52px sans-serif'; ctx.textAlign = 'center'
       ctx.fillText('成长足迹', w / 2, 100)
-      ctx.font = 'bold 36px sans-serif'; ctx.fillText('七遍词', w / 2, 155)
-      ctx.font = '22px sans-serif'; ctx.fillText('我的学习数据', w / 2, 190)
+      ctx.font = 'italic 24px sans-serif'
+      ctx.fillText('MY LEARNING JOURNEY', w / 2, 145)
 
-      ctx.fillStyle = '#9CA3AF'; ctx.font = '24px sans-serif'; ctx.fillText(date, w / 2, 260)
-
-      // ★ 动态统计项：优先级 连续打卡 > 今日学习 > 累计学习 > 坚持学习（0 值不显示）
-      const stats = this._buildProfileStats()
-      const statCount = stats.length
-      const cardGap = 20
-      const cardW = (w - 160 - (statCount - 1) * cardGap) / statCount
-      const cardH = 140
-      const cardY = 310
-
-      stats.forEach((s, i) => {
-        const cx = 80 + i * (cardW + cardGap)
-
-        ctx.save()
-        ctx.fillStyle = '#F5F3FF'
-        ctx.shadowColor = 'rgba(99,102,241,0.08)'
-        ctx.shadowBlur = 10
-        ctx.shadowOffsetY = 2
-        this._roundRect(ctx, cx, cardY, cardW, cardH, 16)
-        ctx.fill()
-        ctx.restore()
-
-        ctx.textAlign = 'center'
-        ctx.fillStyle = '#1F2937'
-        ctx.font = 'bold ' + (statCount >= 3 ? 36 : 44) + 'px sans-serif'
-        ctx.fillText(s.value, cx + cardW / 2, cardY + 55)
-
-        ctx.fillStyle = '#6B7280'
-        ctx.font = '20px sans-serif'
-        ctx.fillText(s.desc, cx + cardW / 2, cardY + 115)
-      })
-
-      const sepY = cardY + cardH + 40
-      ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1
-      ctx.beginPath(); ctx.moveTo(80, sepY); ctx.lineTo(w - 80, sepY); ctx.stroke()
-
+      // ★ 主视觉：连续打卡大数字（唯一主角）
+      const streak = this._streakDays || 0
+      ctx.fillStyle = '#1F2937'
+      ctx.font = 'bold 140px sans-serif'
+      ctx.fillText(String(streak), w / 2, 340)
       ctx.fillStyle = '#6366F1'
-      ctx.font = 'bold 28px sans-serif'
-      ctx.fillText('每一次坚持，都在让未来更清晰', w / 2, sepY + 60)
+      ctx.font = 'bold 32px sans-serif'
+      ctx.fillText('天 · 连续打卡', w / 2, 395)
 
-      ctx.fillStyle = '#9CA3AF'
-      ctx.font = 'italic 22px sans-serif'
-      ctx.fillText('不积跬步，无以至千里', w / 2, sepY + 100)
+      // 次要数据：一行小字（累计/坚持）
+      ctx.fillStyle = '#6B7280'
+      ctx.font = '24px sans-serif'
+      ctx.fillText('累计 ' + (this._totalWords || 0) + ' 词 · 坚持 ' + (this._totalStudyDays || 0) + ' 天', w / 2, 450)
 
-      const brandY = sepY + 135
+      // 装饰分隔线
+      const sepY = 500
+      ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1
+      ctx.beginPath(); ctx.moveTo(w / 2 - 120, sepY); ctx.lineTo(w / 2 + 120, sepY); ctx.stroke()
+
+      // 一句话落款
+      ctx.fillStyle = '#6366F1'
+      ctx.font = 'bold 26px sans-serif'
+      ctx.fillText('每一次坚持，都在让未来更清晰', w / 2, sepY + 45)
+
+      const brandY = sepY + 80
       ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1
       ctx.beginPath(); ctx.moveTo(80, brandY); ctx.lineTo(w - 80, brandY); ctx.stroke()
       ctx.fillStyle = '#6B7280'; ctx.font = '22px sans-serif'; ctx.fillText('七遍词 · 艾宾浩斯遗忘曲线记忆法', w / 2, brandY + 35)
@@ -836,139 +816,76 @@ Component({
       const percent = this._percent
       const date = this._date
 
-      // 1. 背景：AI 背景图 + 淡遮罩
+      // 1. 背景：极浅色（杂志风要干净——AI 背景图淡化至接近白色）
       if (this._bgImage) {
         ctx.drawImage(this._bgImage, 0, 0, w, h)
         var bgMask = ctx.createLinearGradient(0, 0, 0, h)
-        bgMask.addColorStop(0, 'rgba(255,255,255,0.45)')
-        bgMask.addColorStop(0.35, 'rgba(255,255,255,0.75)')
-        bgMask.addColorStop(0.7, 'rgba(255,255,255,0.6)')
-        bgMask.addColorStop(1, 'rgba(255,255,255,0.45)')
+        bgMask.addColorStop(0, 'rgba(255,255,255,0.82)')
+        bgMask.addColorStop(0.4, 'rgba(255,255,255,0.92)')
+        bgMask.addColorStop(1, 'rgba(255,255,255,0.9)')
         ctx.fillStyle = bgMask
         ctx.fillRect(0, 0, w, h)
       } else {
         var fallback = ctx.createLinearGradient(0, 0, w, h)
-        fallback.addColorStop(0, this._lightenColor(color, 0.6))
+        fallback.addColorStop(0, this._lightenColor(color, 0.85))
         fallback.addColorStop(1, '#FFFFFF')
         ctx.fillStyle = fallback
         ctx.fillRect(0, 0, w, h)
       }
 
-      // 2. 顶部：品牌区
-      ctx.textAlign = 'center'
-      ctx.save()
-      ctx.shadowColor = 'rgba(0,0,0,0.25)'
-      ctx.shadowBlur = 8
-      ctx.shadowOffsetY = 2
-      ctx.fillStyle = '#FFFFFF'
-      ctx.font = 'bold 48px sans-serif'
-      ctx.fillText(icon, w / 2, 85)
-      ctx.font = 'bold 38px sans-serif'
-      ctx.fillText(name, w / 2, 140)
-      ctx.font = '22px sans-serif'
-      ctx.fillText('艾宾浩斯遗忘曲线打卡', w / 2, 175)
-      ctx.restore()
-
-      // 日期
-      ctx.save()
-      ctx.shadowColor = 'rgba(0,0,0,0.2)'
-      ctx.shadowBlur = 6
-      ctx.fillStyle = '#FFFFFF'
-      ctx.font = '24px sans-serif'
-      ctx.fillText(date, w / 2, 225)
-      ctx.restore()
-
-      // 3. 中部：白色半透明圆角卡片
-      var cardX = 60, cardY = 270, cardW = w - 120, cardH = 400
-      ctx.save()
-      ctx.shadowColor = 'rgba(0,0,0,0.12)'
-      ctx.shadowBlur = 20
-      ctx.shadowOffsetY = 4
-      ctx.fillStyle = 'rgba(255,255,255,0.92)'
-      this._roundRect(ctx, cardX, cardY, cardW, cardH, 24)
-      ctx.fill()
-      ctx.restore()
-
+      // 2. 品牌区：左上角小字（杂志风）
+      ctx.textAlign = 'left'
       ctx.fillStyle = color
-      ctx.font = 'bold 88px sans-serif'
-      ctx.fillText(String(words), w / 2, cardY + 100)
+      ctx.font = 'bold 26px sans-serif'
+      ctx.fillText(icon + ' ' + name, 50, 70)
+      ctx.fillStyle = '#9CA3AF'
+      ctx.font = '18px sans-serif'
+      ctx.fillText(date, 50, 100)
+
+      // 3. 主视觉：超大数字居中（占画面 40%）
+      ctx.textAlign = 'center'
+      ctx.fillStyle = '#1F2937'
+      ctx.font = 'bold 200px sans-serif'
+      ctx.fillText(String(words), w / 2, 470)
+      // 英文小字跟数字（设计感点缀）
+      ctx.fillStyle = color
+      ctx.font = 'italic 34px sans-serif'
+      ctx.fillText('W O R D S', w / 2, 540)
+
+      // 副信息一行
       ctx.fillStyle = '#6B7280'
       ctx.font = '26px sans-serif'
-      ctx.fillText('今日学习词汇', w / 2, cardY + 135)
+      ctx.fillText('今日学习词汇 · 第 ' + dayDone + '/' + dayTotal + ' 天', w / 2, 620)
 
-      ctx.strokeStyle = '#E5E7EB'
-      ctx.lineWidth = 1
-      ctx.beginPath()
-      ctx.moveTo(cardX + 40, cardY + 170)
-      ctx.lineTo(cardX + cardW - 40, cardY + 170)
-      ctx.stroke()
-
-      ctx.fillStyle = '#1F2937'
-      ctx.font = 'bold 44px sans-serif'
-      ctx.fillText('第 ' + dayDone + ' 天', w * 0.3, cardY + 230)
+      // 4. 极细进度线 + 百分比
+      var barY2 = 690
+      var barW2 = 400
+      var barX2 = (w - barW2) / 2
+      ctx.fillStyle = 'rgba(0,0,0,0.06)'
+      this._roundRect(ctx, barX2, barY2, barW2, 4, 2)
+      ctx.fill()
+      var fillW2 = Math.max(4, barW2 * percent / 100)
+      ctx.fillStyle = color
+      this._roundRect(ctx, barX2, barY2, fillW2, 4, 2)
+      ctx.fill()
       ctx.fillStyle = '#9CA3AF'
       ctx.font = '22px sans-serif'
-      ctx.fillText('已完成', w * 0.3, cardY + 258)
+      ctx.fillText(percent + '%', w / 2, barY2 + 40)
 
-      var remaining = Math.max(0, dayTotal - dayDone)
-      ctx.fillStyle = '#1F2937'
-      ctx.font = 'bold 44px sans-serif'
-      ctx.fillText(remaining + ' 天', w * 0.7, cardY + 230)
-      ctx.fillStyle = '#9CA3AF'
-      ctx.font = '22px sans-serif'
-      ctx.fillText('剩余', w * 0.7, cardY + 258)
-
-      ctx.strokeStyle = '#E5E7EB'
-      ctx.lineWidth = 1
-      ctx.beginPath()
-      ctx.moveTo(w / 2, cardY + 200)
-      ctx.lineTo(w / 2, cardY + 275)
-      ctx.stroke()
-
-      // 进度条
-      var barY2 = cardY + 310
-      var barW2 = cardW - 80
-      var barX2 = cardX + 40
-      var barH2 = 18
-      ctx.fillStyle = '#F3F4F6'
-      this._roundRect(ctx, barX2, barY2, barW2, barH2, 9)
-      ctx.fill()
-      var fillW2 = Math.max(barH2, barW2 * percent / 100)
-      var barGrad2 = ctx.createLinearGradient(barX2, 0, barX2 + barW2, 0)
-      barGrad2.addColorStop(0, color)
-      barGrad2.addColorStop(1, this._lightenColor(color, 0.3))
-      ctx.fillStyle = barGrad2
-      this._roundRect(ctx, barX2, barY2, fillW2, barH2, 9)
-      ctx.fill()
-
-      ctx.fillStyle = '#1F2937'
-      ctx.font = 'bold 36px sans-serif'
-      ctx.fillText(percent + '%', w / 2, cardY + 365)
-      ctx.fillStyle = '#9CA3AF'
-      ctx.font = '20px sans-serif'
-      ctx.fillText('整体进度', w / 2, cardY + 388)
-
-      // 4. 底部：激励语
-      ctx.fillStyle = '#6B7280'
-      ctx.font = 'italic 24px sans-serif'
-      ctx.fillText('每一次坚持，都在让未来更清晰', w / 2, 720)
-
-      // 5. 二维码区
-      var qrCardY = 760
-      var qrCardH = 240
-      ctx.save()
-      ctx.shadowColor = 'rgba(0,0,0,0.1)'
-      ctx.shadowBlur = 16
-      ctx.shadowOffsetY = 3
-      ctx.fillStyle = 'rgba(255,255,255,0.9)'
-      this._roundRect(ctx, w / 2 - 130, qrCardY, 260, qrCardH, 20)
-      ctx.fill()
-      ctx.restore()
-
-      var qrSize = 140
+      // 5. 二维码区（杂志风：底部无卡片，直接放二维码 + 落款）
+      var qrCardY = 780
+      var qrSize = 130
       var qrX = (w - qrSize) / 2
-      var qrY = qrCardY + 20
+      var qrY = qrCardY
       if (this._qrImage) {
+        ctx.save()
+        ctx.shadowColor = 'rgba(0,0,0,0.1)'
+        ctx.shadowBlur = 16
+        ctx.shadowOffsetY = 3
+        ctx.fillStyle = 'rgba(255,255,255,0.95)'
+        this._roundRect(ctx, qrX - 14, qrY - 14, qrSize + 28, qrSize + 28, 16)
+        ctx.fill()
+        ctx.restore()
         ctx.drawImage(this._qrImage, qrX, qrY, qrSize, qrSize)
       } else {
         ctx.save()
@@ -976,7 +893,7 @@ Component({
         ctx.strokeStyle = '#D1D5DB'
         ctx.lineWidth = 2
         ctx.setLineDash([8, 6])
-        this._roundRect(ctx, qrX, qrY, qrSize, qrSize, 16)
+        this._roundRect(ctx, qrX - 14, qrY - 14, qrSize + 28, qrSize + 28, 16)
         ctx.fill()
         ctx.stroke()
         ctx.setLineDash([])
@@ -989,14 +906,13 @@ Component({
         ctx.restore()
       }
 
-      ctx.fillStyle = '#9CA3AF'
-      ctx.font = '18px sans-serif'
+      // 落款：品牌一行
+      ctx.fillStyle = '#6B7280'
+      ctx.font = '20px sans-serif'
       ctx.textAlign = 'center'
-      ctx.fillText('长按识别小程序码', w / 2, qrCardY + qrCardH - 20)
+      ctx.fillText('七遍词 · 今日单词，明日底气', w / 2, qrY + qrSize + 45)
 
-      ctx.fillStyle = '#B0B7C3'
-      ctx.font = '18px sans-serif'
-      ctx.fillText('七遍词 · 艾宾浩斯遗忘曲线记忆法', w / 2, 1030)
+      console.log('[poster-sheet] _renderDaily 完成 → _exportImage')
 
       this._exportImage()
     },

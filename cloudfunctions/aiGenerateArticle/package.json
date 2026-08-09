@@ -5,5 +5,8 @@
   "dependencies": {
     "wx-server-sdk": "3.0.5-beta.1",
     "got": "11"
+  },
+  "config": {
+    "timeout": 60
   }
 }

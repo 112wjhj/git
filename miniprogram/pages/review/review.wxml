@@ -57,48 +57,42 @@
   <!-- ===== 单词卡片滚动区 ===== -->
   <scroll-view class="word-card-wrap" scroll-y wx:if="{{!showDone && !showWaiting && currentWord}}">
     <view class="word-card">
-      <!-- 卡片顶部光效 -->
-      <view class="word-card-glow"></view>
-
-      <!-- 单词主体区 -->
-      <view class="word-main">
-        <text class="word-frq frq-{{currentWord.frq}}" wx:if="{{currentWord.frq}}">{{currentWord.frq === 1 ? '高' : currentWord.frq === 2 ? '中' : '低'}}</text>
-        <text class="word-text" bindtap="onPlaySound">{{currentWord.word}}</text>
-        <image class="icon-repl word-sound-icon" src="/images/icons/speaker.png" mode="aspectFit" bindtap="onPlaySound" />
+      <!-- ★ 频度徽章（右上角，与学习页一致） -->
+      <view class="word-frq-badge frq-{{currentWord.frq}}" wx:if="{{currentWord.frq}}">
+        {{currentWord.frq === 1 ? '高频' : currentWord.frq === 2 ? '中频' : '低频'}}
+      </view>
+      <!-- 单词主体区（整个区域点击播放发音，与学习页一致） -->
+      <view class="word-main" bindtap="onPlaySound">
+        <text class="word-text">{{currentWord.word}}</text>
+        <image class="icon-repl word-sound-icon" src="/images/icons/speaker.png" mode="aspectFit" />
       </view>
 
-      <!-- 自然拼读音节划分 -->
-      <view class="word-syllables" wx:if="{{currentWord.syllables}}">
-        <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
-          <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
-          <text class="syl-dot" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
-        </block>
+      <!-- ★ 音标 + 音节划分：同一行（左音标、右音节，与学习页一致） -->
+      <view class="pron-row">
+        <view class="word-phonetic" wx:if="{{currentWord.phonetic}}">{{currentWord.phonetic}}</view>
+        <view class="word-syllables" wx:if="{{currentWord.syllables}}">
+          <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
+            <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
+            <text class="syl-dot" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
+          </block>
+        </view>
       </view>
-
-      <!-- 音标 -->
-      <text class="word-phonetic" wx:if="{{currentWord.phonetic}}">{{currentWord.phonetic}}</text>
 
       <!-- 释义区：点击翻转揭示 -->
       <view class="meaning-area" bindtap="onReveal">
         <view class="meaning-content" wx:if="{{revealed}}">
-          <text class="meaning-label">释义</text>
           <text class="meaning-text">{{currentWord.meaning}}</text>
+          <!-- ★ 词根：灰色小字一行（弱化，与学习页一致） -->
           <view class="etymology-row" wx:if="{{currentWord.etymology}}">
             <text class="ety-label">词根</text>
             <text class="ety-text">{{currentWord.etymology.r}}{{currentWord.etymology.m ? ' · ' + currentWord.etymology.m : ''}}</text>
           </view>
-          <!-- 相似词小标签 -->
-          <view class="cf-tags" wx:if="{{confusables.length > 0}}">
-            <block wx:for="{{confusables}}" wx:key="word">
-              <text class="cf-tag"><text class="cf-tag-word">{{item.word}}</text> <text class="cf-tag-brief">{{item.brief}}</text></text>
-              <text class="cf-tag-sep" wx:if="{{index < confusables.length - 1}}"> </text>
-            </block>
-          </view>
-        <!-- 例句（融入释义区域） -->
-        <view class="word-example" wx:if="{{exampleEn}}">
-          <view class="example-label"><image class="icon-repl" src="/images/icons/chat.png" mode="aspectFit" />例句</view>
+        <!-- ★ 例句：默认英文一行，点击展开中文翻译（与学习页一致） -->
+        <view class="word-example" wx:if="{{exampleEn}}" bindtap="onToggleExample">
+          <view class="example-label"><image class="icon-repl example-icon" src="/images/icons/chat.png" mode="aspectFit" />例句<text class="ai-gen-tag">AI生成</text></view>
           <text class="example-en">{{exampleEn}}</text>
-          <text class="example-zh">{{exampleZh}}</text>
+          <text class="example-zh" wx:if="{{exampleZhShown}}">{{exampleZh}}</text>
+          <text class="example-toggle" wx:else>{{exampleZh ? '点击展开翻译' : ''}}</text>
         </view>
         </view>
         <view class="meaning-placeholder" wx:else>
@@ -107,6 +101,7 @@
           <text class="placeholder-hint">先自己回忆一下</text>
         </view>
       </view>
+
 
       <!-- 标记按钮 + 造句按钮 -->
       <view class="mark-bar {{currentWord.marked ? 'on' : ''}}" bindtap="onToggleMark">
@@ -151,10 +146,11 @@
 
   <!-- ===== 底部固定操作栏 ===== -->
   <view class="action-bar" wx:if="{{!showDone && !showWaiting}}">
-    <view class="btn btn-outline btn-prev" bindtap="onPrevious">上一个</view>
+    <view class="btn btn-outline btn-prev" bindtap="onPrevious">
+      <image class="icon-repl btn-prev-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />上一个
+    </view>
     <view class="btn btn-primary btn-lg btn-remember" bindtap="onRemember">
-      <text class="btn-icon">✓</text>
-      <text>记得了</text>
+      记得了 <image class="icon-repl btn-check-icon" src="/images/icons/check.png" mode="aspectFit" />
     </view>
   </view>
 
@@ -248,7 +244,7 @@
     </view>
   </view>
 
-  <word-detail-popup show="{{showDetailPopup}}" detailData="{{detailData}}" bind:close="onCloseDetail" />
+  <word-detail-popup show="{{showDetailPopup}}" detailData="{{detailData}}" bind:close="onCloseDetail" bind:paywall="onDetailPaywall" />
 
   <!-- ★ 造句生成短文付费墙（非会员点锁定按钮弹出，原地付费不跳转）-->
   <paywall show="{{showSentencePaywall}}" feature="article" bankId="{{currentBankId}}"

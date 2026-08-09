@@ -141,10 +141,13 @@
       <text class="rp-text">本轮已练习 {{rotationProgress.used}}/{{rotationProgress.total}} 个单词（{{rotationProgress.percent}}%），第 {{rotationProgress.round}} 轮</text>
     </view>
 
-    <!-- 核心单词 -->
+    <!-- 核心单词（默认收起，点击展开） -->
     <view class="core-words-section" wx:if="{{article.coreWords.length > 0}}">
-      <text class="cw-section-title">核心单词</text>
-      <view class="cw-list">
+      <view class="cw-header" bindtap="onToggleCoreWords">
+        <text class="cw-section-title">核心单词 · {{article.coreWords.length}} 个</text>
+        <text class="cw-toggle">{{showAllCoreWords ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+      <view class="cw-list" wx:if="{{showAllCoreWords}}">
         <view class="cw-item" wx:for="{{article.coreWords}}" wx:key="word">
           <view class="cw-item-header">
             <text class="cw-word">{{item.word}}</text>
@@ -152,6 +155,17 @@
           </view>
           <text class="cw-reason">{{item.reason}}</text>
         </view>
+      </view>
+      <!-- 收起时的前 2 个预览 -->
+      <view class="cw-preview" wx:else>
+        <view class="cw-item" wx:for="{{article.coreWords.slice(0, 2)}}" wx:key="word">
+          <view class="cw-item-header">
+            <text class="cw-word">{{item.word}}</text>
+            <text class="cw-freq {{item.frequency}}">{{item.frequency === 'high' ? '高频' : (item.frequency === 'medium' ? '中频' : '低频')}}</text>
+          </view>
+          <text class="cw-reason">{{item.reason}}</text>
+        </view>
+        <view class="cw-more" bindtap="onToggleCoreWords">还有 {{article.coreWords.length - 2}} 个核心单词，点击展开 →</view>
       </view>
     </view>
 

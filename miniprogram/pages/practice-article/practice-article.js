@@ -36,6 +36,15 @@ var GENRES = [
   { key: 'daily', icon: '🏠', label: '日常叙事' }
 ]
 
+// ★ 按词库匹配的「真题风」专属风格（有明确考试场景的词库才配，置顶展示）
+var GENRE_BANK_MAP = {
+  cet4:    { key: 'cet4exam',    icon: '🎯', label: '四级真题' },
+  cet6:    { key: 'cet6exam',    icon: '🎯', label: '六级真题' },
+  gaokao:  { key: 'gaokaoexam',  icon: '🎯', label: '高考真题' },
+  quanya:  { key: 'ielts',       icon: '🎯', label: '雅思真题' },
+  ky:      { key: 'kaoyan',      icon: '🎯', label: '考研真题' }
+}
+
 Page({
   data: {
     bankId: '',
@@ -48,6 +57,7 @@ Page({
     errorMsg: '',
     // ★ 全局开关：显示/收起所有知识卡片
     showAllCards: false,
+    showAllCoreWords: false,   // ★ 核心单词收起/展开
     // ★ 单句卡片控制（-1=无）
     individualCardIdx: -1,
     showCoverage: false,
@@ -75,15 +85,19 @@ Page({
       isStep2: options.step === '2',
       isReview: options.review === '1'
     })
+    // ★ 按词库组装风格（考试词库 → 真题风置顶）
+    var genres = this._buildGenres()
+    this.setData({ genres: genres, selectedGenre: genres[0].key, genreLabel: genres[0].label })
     // 步骤2/回顾模式：从学习流加载已有文章
     if ((this.data.isStep2 || this.data.isReview) && this.data.sessionId) {
       var sessions = learningSession.getSessions(this.data.bankId)
       var session = sessions.find((s) => s.sessionId === this.data.sessionId)
       if (session && session.article) {
+        // ★ 先设置 _allWords（否则 _processArticle 里 bankWordSet 为空 → 单词不高亮）
+        this._allWords = (session.article.usedWords || []).map(function (w) { return w })
         var article = this._processArticle(session.article)
         article.usedWordsInArticle = article.usedWords || []
         article.coreWords = article.coreWords || []
-        this._allWords = (article.usedWords || []).map(function (w) { return w })
         this.setData({ article: article, generating: false })
         this._loadNotes()
         console.log('[article] 加载已有文章 | 步骤2/回顾')
@@ -91,6 +105,15 @@ Page({
       }
     }
     this._loadWordList()
+  },
+
+  /** ★ 按当前词库组装风格列表：匹配到考试词库 → 真题风置顶 */
+  _buildGenres() {
+    var bankId = this.data.bankId || ''
+    var exam = GENRE_BANK_MAP[bankId]
+    if (!exam) return GENRES
+    // 真题风置顶（去重：避免与通用 GENRES 重复）
+    return [exam].concat(GENRES.filter(function (g) { return g.key !== exam.key }))
   },
 
   _loadWordList() {
@@ -365,6 +388,11 @@ Page({
   /* ===== ★ 全局开关：显示/收起所有知识卡片 ===== */
   onToggleAllCards() {
     this.setData({ showAllCards: !this.data.showAllCards, individualCardIdx: -1 })
+  },
+
+  /** ★ 核心单词收起/展开 */
+  onToggleCoreWords() {
+    this.setData({ showAllCoreWords: !this.data.showAllCoreWords })
   },
 
   /* ★ 小圆点：单句卡片切换 */

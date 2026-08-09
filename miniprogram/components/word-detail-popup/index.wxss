@@ -18,6 +18,39 @@
 .wdp-value.en { font-style: italic; color: #4B5563; }
 .wdp-value.zh { color: #9CA3AF; margin-top: 4rpx; }
 .wdp-locked { font-size: 24rpx; color: #9CA3AF; background: var(--color-fill); padding: 16rpx; border-radius: 12rpx; text-align: center; }
+
+/* ★ 半透明预览（非会员看得到付费内容的存在，吸引开通） */
+.wdp-locked-sec {
+  background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.4) 100%);
+  border: 1rpx dashed #E5E7EB;
+  border-radius: 12rpx;
+  padding: 12rpx;
+}
+.wdp-preview-text {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  line-height: 1.7;
+  letter-spacing: 2rpx;
+}
+.wdp-preview-lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  margin-top: 12rpx;
+  padding: 12rpx 0;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 600;
+  border-radius: 12rpx;
+}
+.wdp-preview-lock .icon-repl { width: 26rpx; height: 26rpx; }
+.theme-dark .wdp-locked-sec {
+  background: linear-gradient(180deg, rgba(39,37,64,0.92) 0%, rgba(39,37,64,0.4) 100%);
+  border-color: var(--color-fill-hover);
+}
+.theme-dark .wdp-preview-text { color: var(--color-text-hint); }
 .wdp-empty { text-align: center; padding: 60rpx 0; color: #D1D5DB; font-size: 28rpx; }
 .wdp-footer { display: flex; align-items: center; justify-content: space-between; padding: 16rpx 28rpx; border-top: 1rpx solid var(--color-divider); }
 .wdp-count { font-size: 24rpx; color: #9CA3AF; }

@@ -248,15 +248,13 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* 卡片顶部渐变光晕 */
-.word-card-glow {
+/* 卡片顶部渐变条（与学习页一致） */
+.word-card::before {
+  content: '';
   position: absolute;
-  top: -100rpx;
-  left: -100rpx;
-  right: -100rpx;
-  height: 200rpx;
-  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.06) 0%, transparent 70%);
-  pointer-events: none;
+  top: 0; left: 0; right: 0;
+  height: 6rpx;
+  background: linear-gradient(90deg, var(--color-primary) 0%, #818CF8 50%, #A5B4FC 100%);
 }
 
 /* 单词主体 */
@@ -265,7 +263,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-md);
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
   padding: var(--space-md);
   border-radius: var(--radius-lg);
   transition: all 0.2s;
@@ -279,8 +277,8 @@
 }
 
 .word-text {
-  font-size: 80rpx;
-  font-weight: 900;
+  font-size: 72rpx;
+  font-weight: 800;
   color: var(--color-text);
   letter-spacing: 4rpx;
   line-height: 1.2;
@@ -290,8 +288,9 @@
   width: 44rpx; height: 44rpx;
   opacity: 0.4;
   transition: all 0.2s;
-  position: absolute;
-  right: 0;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+  position: static;
 }
 
 .word-main:active .word-sound-icon {
@@ -300,32 +299,49 @@
 }
 
 /* ★ 考频标签 */
-.word-frq { font-size: 22rpx; font-weight: 700; padding: 4rpx 14rpx; border-radius: var(--radius-round); line-height: 1.4; align-self: center; color: #fff; }
-.frq-1 { background: var(--color-danger); }
-.frq-2 { background: #F59E0B; }
-.frq-3 { background: #9CA3AF; }
+/* ★ 频度徽章（右上角，与学习页一致） */
+.word-frq-badge {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  z-index: 2;
+}
+.word-frq-badge.frq-1 { color: #D97706; background: #FEF3C7; border: 1rpx solid #FCD34D; }
+.word-frq-badge.frq-2 { color: #6366F1; background: #EEF2FF; border: 1rpx solid #C7D2FE; }
+.word-frq-badge.frq-3 { color: #6B7280; background: var(--color-fill); border: 1rpx solid var(--color-fill-hover); }
 
-/* 自然拼读音节划分 */
+/* ★ 音标 + 音节同行（左音标右音节，与学习页一致） */
+.pron-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
 .word-syllables {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 2rpx;
-  margin-bottom: var(--space-md);
 }
 .syl-a {
-  font-size: 40rpx;
+  font-size: 32rpx;
   font-weight: 700;
   color: #1e3a5f;
 }
 .syl-b {
-  font-size: 40rpx;
+  font-size: 32rpx;
   font-weight: 700;
   color: var(--color-primary-dark);
 }
 .syl-dot {
-  font-size: 32rpx;
+  font-size: 26rpx;
   color: var(--color-text-hint);
   margin: 0 4rpx;
   opacity: 0.45;
@@ -333,12 +349,8 @@
 
 /* 音标 */
 .word-phonetic {
-  display: block;
-  width: 100%;
-  text-align: center;
-  font-size: var(--font-lg);
+  font-size: var(--font-md);
   color: var(--color-text-hint);
-  margin-bottom: var(--space-xl);
   font-style: italic;
   letter-spacing: 2rpx;
 }
@@ -451,16 +463,6 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.meaning-label {
-  display: block;
-  font-size: var(--font-xs);
-  color: var(--color-primary);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 4rpx;
-  margin-bottom: var(--space-sm);
-}
-
 .meaning-text {
   display: block;
   font-size: var(--font-lg);
@@ -543,7 +545,11 @@
   color: #999;
   margin-bottom: 6rpx;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
 }
+.example-icon { width: 24rpx; height: 24rpx; opacity: 0.7; }
 .example-en {
   display: block;
   font-size: 26rpx;
@@ -556,39 +562,15 @@
   color: #999;
   margin-top: 4rpx;
 }
+.example-toggle {
+  display: block;
+  font-size: 20rpx;
+  color: var(--color-primary);
+  margin-top: 6rpx;
+  opacity: 0.7;
+}
 
 /* ===== 相似词小标签（释义末尾）===== */
-.cf-tags {
-  margin-top: var(--space-md);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 2rpx;
-}
-.cf-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6rpx;
-  background: var(--color-warning-light);
-  border: 1rpx solid #FDE68A;
-  border-radius: 6rpx;
-  padding: 4rpx 12rpx;
-}
-.cf-tag-word {
-  font-size: 22rpx;
-  font-weight: 700;
-  color: #1e3a5f;
-}
-.cf-tag-brief {
-  font-size: 20rpx;
-  color: #92400E;
-}
-.cf-tag-sep {
-  font-size: 20rpx;
-  color: #D1D5DB;
-  margin: 0 2rpx;
-}
 
 /* ============================================
    5️⃣ 操作按钮区（固定底部）
@@ -658,6 +640,11 @@
   font-size: 36rpx;
   font-weight: 900;
 }
+
+/* ★ 底部按钮线性图标（与学习页一致） */
+.btn-prev { gap: 10rpx; }
+.btn-prev-icon { width: 30rpx; height: 30rpx; }
+.btn-check-icon { width: 32rpx; height: 32rpx; filter: brightness(0) invert(1); }
 
 /* ============================================
    6️⃣ 等待倒计时 — 圆环进度
@@ -1162,9 +1149,9 @@
 
 
 /* 词根词缀拆解 */
-.etymology-row{display:flex;align-items:flex-start;justify-content:center;gap:8rpx;margin-top:10rpx;padding:8rpx 14rpx;background:rgba(99,102,241,0.06);border-radius:8rpx;border:1rpx solid rgba(99,102,241,0.12);}
-.ety-label{font-size:22rpx;color:var(--color-primary);font-weight:700;background: var(--color-primary-light);padding:4rpx 14rpx;border-radius:6rpx;flex-shrink:0;line-height:1.4;}
-.ety-text{font-size:24rpx;color:#6B7280;line-height:1.6;flex:1;}
+.etymology-row{display:flex;align-items:center;justify-content:center;gap:8rpx;margin-top:8rpx;}
+.ety-label{font-size:20rpx;color:#9CA3AF;font-weight:600;flex-shrink:0;}
+.ety-text{font-size:20rpx;color:#9CA3AF;line-height:1.6;flex:1;text-align:center;}
 .top-toggle{font-size:28rpx;color:#9CA3AF;padding:4rpx 8rpx;}
 .top-info-area{max-height:300rpx;overflow:hidden;transition:max-height 0.2s ease,opacity 0.2s ease;opacity:1;}
 .top-info-area.top-info-hidden,.progress-compact.top-info-hidden{max-height:0;opacity:0;overflow:hidden;}
@@ -1182,16 +1169,16 @@
 
   /* 单词卡片 */
   .word-card { padding: 28px 40px; border-radius: 18px; max-width: 800px; margin: 0 auto 24px; }
-  .word-card-glow { top: -80px; left: -80px; right: -80px; height: 160px; }
   .word-main { gap: 14px; margin-bottom: 14px; padding: 14px; }
   .word-text { font-size: 64px; letter-spacing: 4px; line-height: 1.2; }
   .word-sound-icon { width: 38px; height: 38px; }
-  .word-frq { font-size: 17px; padding: 4px 11px; }
-  .word-phonetic { font-size: 22px; margin-bottom: 14px; }
+  .word-frq-badge { font-size: 14px; padding: 3px 10px; top: 16px; right: 16px; }
+  .word-phonetic { font-size: 20px; }
   .word-meaning { font-size: 28px; line-height: 1.6; }
-  .word-syllables { gap: 2px; margin-bottom: 8px; }
-  .syl-a, .syl-b { font-size: 32px; }
-  .syl-dot { font-size: 27px; }
+  .pron-row { gap: 16px; margin-bottom: 12px; }
+  .word-syllables { gap: 2px; }
+  .syl-a, .syl-b { font-size: 26px; }
+  .syl-dot { font-size: 22px; }
 
   /* 标记/造句按钮 */
   .mark-bar { padding: 14px 22px; gap: 10px; border-radius: 12px; }
@@ -1203,13 +1190,11 @@
   .sentence-text { font-size: 20px; }
 
   /* ★ 辅助信息字号覆盖（确保层级：单词64px > 释义28px > 音标22px > 例句21px > 词根/相近词20px） */
-  .ety-text { font-size: 20px; }
-  .ety-label { font-size: 17px; padding: 4px 11px; }
+  .ety-text { font-size: 16px; }
+  .ety-label { font-size: 15px; }
   .example-en { font-size: 21px; }
   .example-zh { font-size: 18px; }
   .example-label { font-size: 16px; }
-  .cf-tag-word { font-size: 17px; }
-  .cf-tag-brief { font-size: 16px; }
 
   /* ★ 底部按钮 — 只控制居中，形状/尺寸完全继承手机端 */
   .action-bar { max-width: 880px !important; margin: 0 auto !important; padding: 12px 28px; display: flex !important; justify-content: center !important; align-items: center !important; gap: 14px; }
@@ -1228,8 +1213,6 @@
 .theme-dark .sc-btn-ghost { color: var(--color-text-secondary); }
 .theme-dark .progress-compact { background: rgba(39,37,64,0.90); }
 .theme-dark .word-card { border-color: var(--color-border); }
-.theme-dark .word-card-glow { background: radial-gradient(ellipse at center, var(--color-primary-bg) 0%, transparent 70%); }
-.theme-dark .etymology-row { background: var(--color-primary-bg); border-color: var(--color-primary-bg); }
 .theme-dark .syl-a { color: var(--color-primary); }
 .theme-dark .frq-2 { background: var(--color-warning); }
 .theme-dark .frq-3 { background: var(--color-fill-hover); }
@@ -1241,10 +1224,6 @@
 .theme-dark .example-label { color: var(--color-text-hint); }
 .theme-dark .example-en { color: var(--color-text); }
 .theme-dark .example-zh { color: var(--color-text-hint); }
-.theme-dark .cf-tag { border-color: rgba(251,191,36,0.35); }
-.theme-dark .cf-tag-word { color: var(--color-primary); }
-.theme-dark .cf-tag-brief { color: var(--color-warning); }
-.theme-dark .cf-tag-sep { color: var(--color-text-hint); }
 .theme-dark .action-bar { background: rgba(39,37,64,0.95); }
 .theme-dark .done-hard-hint { color: var(--color-danger); border-color: rgba(248,113,113,0.30); }
 .theme-dark .done-marked-summary { border-color: rgba(52,211,153,0.30); }
@@ -1253,8 +1232,40 @@
 .theme-dark .dms-item.known { color: var(--color-success); }
 .theme-dark .dms-item.unknown { color: var(--color-danger); }
 .theme-dark .dms-hint { color: var(--color-text-hint); }
-.theme-dark .ety-text { color: var(--color-text-secondary); }
+.theme-dark .ety-label, .theme-dark .ety-text { color: var(--color-text-hint); }
 .theme-dark .top-toggle { color: var(--color-text-hint); }
 .theme-dark .top-restore-btn { color: var(--color-text-hint); background: rgba(39,37,64,0.85); }
 .theme-dark .btn-quick-test { background: linear-gradient(135deg, var(--color-warning) 0%, #F97316 100%); }
 .theme-dark .btn-share-lg { background: linear-gradient(135deg, var(--color-warning), #F97316); }
+
+
+/* ===== ★ 已加入/生成短文按钮（与学习页一致：独立按钮，sentence-bar 缩小）===== */
+.sentence-gen-btn {
+  flex-shrink: 0;
+  padding: 12rpx 24rpx;
+  background: var(--color-fill);
+  color: #9CA3AF;
+  font-size: 24rpx;
+  font-weight: 600;
+  border-radius: 24rpx;
+  transition: all 0.2s;
+}
+.sentence-gen-btn.ready {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #FFF;
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.3);
+}
+.sentence-gen-btn:active {
+  transform: scale(0.95);
+}
+
+
+/* ===== ★ 造句行容器（sentence-bar + gen-btn 并排，与学习页一致）===== */
+.sentence-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: var(--space-sm);
+  width: 100%;
+}

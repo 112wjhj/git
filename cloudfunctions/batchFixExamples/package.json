@@ -1,10 +1,13 @@
-﻿{
-    "name":  "batchFixExamples",
-    "version":  "2.1.0",
-    "description":  "鎵归噺淇渚嬪彞",
-    "main":  "index.js",
-    "dependencies":  {
-                         "wx-server-sdk":  "3.0.5-beta.1",
-                         "got":  "11"
-                     }
+{
+  "name": "batchFixExamples",
+  "version": "2.1.0",
+  "description": "批量修复例句",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "3.0.5-beta.1",
+    "got": "11"
+  },
+  "config": {
+    "timeout": 60
+  }
 }

@@ -5,7 +5,7 @@
   border: 2rpx dashed #D1D5DB;
   flex: 1;
 }
-.sentence-bar.locked .sentence-icon { font-size: 30rpx; }
+.sentence-bar.locked .sentence-icon { width: 30rpx; height: 30rpx; }
 .sentence-bar.locked .sentence-text { color: #9CA3AF; font-weight: 500; }
 .ai-btn-close {
   width: 48rpx;
@@ -33,8 +33,9 @@
   margin: 8rpx 0;
 }
 .ai-btn-mini-icon {
-  font-size: 24rpx;
-  color: #D1D5DB;
+  width: 28rpx;
+  height: 28rpx;
+  opacity: 0.5;
 }
 
 .page { height:100vh; display:flex; flex-direction:column; overflow:hidden; background: var(--color-primary-light); }
@@ -74,60 +75,78 @@
 }
 .word-card { background:var(--color-card); border-radius:var(--radius-xl); box-shadow:var(--shadow-card); padding:var(--space-2xl) var(--space-xl); width:100%; max-width:100%; box-sizing:border-box; text-align:center; margin-bottom:var(--space-xl); border:1rpx solid rgba(255,255,255,0.9); position:relative; overflow:hidden; }
 
+/* ★ 频度徽章（右上角） */
+.word-frq-badge {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  z-index: 2;
+}
+.word-frq-badge.frq-1 { color: #D97706; background: #FEF3C7; border: 1rpx solid #FCD34D; }
+.word-frq-badge.frq-2 { color: #6366F1; background: #EEF2FF; border: 1rpx solid #C7D2FE; }
+.word-frq-badge.frq-3 { color: #6B7280; background: var(--color-fill); border: 1rpx solid var(--color-fill-hover); }
+
 .word-card::before { content:''; position:absolute; top:0; left:0; right:0; height:6rpx; background:linear-gradient(90deg, var(--color-primary) 0%, #818CF8 50%, #A5B4FC 100%); }
 
 .word-main { display:flex; align-items:center; justify-content:center; gap:var(--space-md); margin-bottom:var(--space-md); padding:var(--space-md); border-radius:var(--radius-lg); transition:background 0.2s; }
 .word-main:active { background:var(--color-primary-light); }
 .word-text { font-size:72rpx; font-weight:800; color:var(--color-text); letter-spacing:4rpx; }
-.word-sound { font-size:48rpx; opacity:0.5; transition:all 0.2s; }
-.word-main:active .word-sound { opacity:1; transform:scale(1.2); }
+.word-sound-icon { width: 40rpx; height: 40rpx; opacity: 0.55; transition: all 0.2s; }
+.word-main:active .word-sound-icon { opacity: 1; transform: scale(1.15); }
 
-/* 自然拼读音节划分 */
-.word-syllables { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2rpx; margin-bottom:var(--space-sm); }
-.syl-a { font-size:36rpx; font-weight:700; color:#1e3a5f; }
-.syl-b { font-size:36rpx; font-weight:700; color:var(--color-primary-dark); }
-.syl-dot { font-size:28rpx; color:var(--color-text-hint); margin:0 4rpx; opacity:0.45; }
+/* ★ 音标 + 音节同行（左音标右音节，视觉平衡） */
+.pron-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+.word-syllables { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2rpx; }
+.syl-a { font-size:32rpx; font-weight:700; color:#1e3a5f; }
+.syl-b { font-size:32rpx; font-weight:700; color:var(--color-primary-dark); }
+.syl-dot { font-size:26rpx; color:var(--color-text-hint); margin:0 4rpx; opacity:0.45; }
 
-.word-phonetic { display:block; text-align:center; width:100%; font-size:var(--font-md); color:var(--color-text-secondary); margin-bottom:var(--space-md); font-style:italic; }
+.word-phonetic { font-size:var(--font-md); color:var(--color-text-secondary); font-style:italic; }
 .word-meaning { display:block; text-align:center; width:100%; font-size:var(--font-lg); color:var(--color-text); line-height:2; font-weight:500; }
 
-/* 词根词缀拆解 */
+/* 词根词缀拆解（弱化：灰字一行，不抢释义） */
 .etymology-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
   gap: 8rpx;
-  margin-top: 10rpx;
-  padding: 8rpx 14rpx;
-  background: rgba(99, 102, 241, 0.06);
-  border-radius: 8rpx;
-  border: 1rpx solid rgba(99, 102, 241, 0.12);
+  margin-top: 8rpx;
 }
 
 .ety-label {
-  font-size: 22rpx;
-  color: var(--color-primary);
-  font-weight: 700;
-  background: var(--color-primary-light);
-  padding: 4rpx 14rpx;
-  border-radius: 6rpx;
+  font-size: 20rpx;
+  color: #9CA3AF;
+  font-weight: 600;
   flex-shrink: 0;
-  line-height: 1.4;
 }
 
 .ety-text {
-  font-size: 22rpx;
-  color: #6B7280;
+  font-size: 20rpx;
+  color: #9CA3AF;
   line-height: 1.6;
   flex: 1;
+  text-align: center;
 }
 
-/* 例句 */
-.word-example { margin-top:var(--space-md); padding:var(--space-md) var(--space-lg); background:rgba(99,102,241,0.04); border:1rpx solid rgba(99,102,241,0.2); border-radius:var(--radius-lg); text-align:center; width:100%; box-sizing:border-box; }
+/* 例句（默认英文一行，点击展开翻译） */
+.word-example { margin-top:var(--space-sm); padding:var(--space-sm) var(--space-lg); background:rgba(99,102,241,0.04); border:1rpx solid rgba(99,102,241,0.2); border-radius:var(--radius-lg); text-align:center; width:100%; box-sizing:border-box; }
 .example-loading { opacity: 0.5; }
-.example-label { font-size:var(--font-xs); color:var(--color-text-hint); margin-bottom:6rpx; font-weight:600; }
+.example-label { font-size:var(--font-xs); color:var(--color-text-hint); margin-bottom:6rpx; font-weight:600; display:flex; align-items:center; justify-content:center; gap:6rpx; }
+.example-icon { width: 24rpx; height: 24rpx; opacity: 0.7; }
 .example-en { display:block; font-size:var(--font-md); color:var(--color-text-secondary); line-height:1.8; font-style:italic; text-align:center; }
 .example-zh { display:block; font-size:var(--font-sm); color:var(--color-text-hint); margin-top:4rpx; text-align:center; }
+.example-toggle { display:block; font-size:var(--font-xs); color:var(--color-primary); margin-top:6rpx; opacity:0.7; }
 
 /* ★ 单词详解按钮 */
 .detail-bar {
@@ -167,47 +186,18 @@
   border-color: #FCD34D;
 }
 .mark-bar:active { transform: scale(0.96); }
-.mark-icon { font-size: 30rpx; }
+.mark-icon { width: 30rpx; height: 30rpx; }
 .mark-text { font-size: 26rpx; color: #6B7280; font-weight: 500; }
 .mark-bar.on .mark-text { color: #D97706; }
 
 /* ===== 相似词小标签（释义末尾）===== */
-.cf-tags {
-  margin-top: var(--space-md);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 2rpx;
-}
-.cf-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6rpx;
-  background: var(--color-warning-light);
-  border: 1rpx solid #FDE68A;
-  border-radius: 6rpx;
-  padding: 4rpx 12rpx;
-}
-.cf-tag-word {
-  font-size: 22rpx;
-  font-weight: 700;
-  color: #1e3a5f;
-}
-.cf-tag-brief {
-  font-size: 20rpx;
-  color: #92400E;
-}
-.cf-tag-sep {
-  font-size: 20rpx;
-  color: #D1D5DB;
-  margin: 0 2rpx;
-}
 
 /* ===== 操作按钮 ===== */
 .study-actions { width:100%; display:flex; gap:var(--space-sm); justify-content:center; align-items:center; }
-.btn-prev { flex:0 0 40% !important; height:76rpx !important; font-size:30rpx !important; font-weight:600; border-radius:38rpx; padding:0 24rpx; white-space:nowrap !important; overflow:hidden; }
-.btn-remember { flex:1 !important; height:76rpx !important; font-size:34rpx !important; font-weight:700; letter-spacing:4rpx; border-radius:38rpx; padding:0 24rpx; white-space:nowrap !important; overflow:hidden; }
+.btn-prev { flex:0 0 40% !important; height:76rpx !important; font-size:30rpx !important; font-weight:600; border-radius:38rpx; padding:0 24rpx; white-space:nowrap !important; overflow:hidden; display:flex !important; align-items:center; justify-content:center; gap:10rpx; }
+.btn-prev-icon { width: 30rpx; height: 30rpx; }
+.btn-remember { flex:1 !important; height:76rpx !important; font-size:34rpx !important; font-weight:700; letter-spacing:4rpx; border-radius:38rpx; padding:0 24rpx; white-space:nowrap !important; overflow:hidden; display:flex !important; align-items:center; justify-content:center; gap:10rpx; }
+.btn-check-icon { width: 32rpx; height: 32rpx; filter: brightness(0) invert(1); }
 
 /* ===== 完成面板 ===== */
 .finish-area { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:var(--space-lg) var(--space-lg); overflow-y:auto; -webkit-overflow-scrolling:touch; }
@@ -243,6 +233,7 @@
 /* ===== 释义隐藏开关 ===== */
 .meaning-hidden {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 40rpx;
@@ -256,6 +247,19 @@
   font-size: 28rpx;
   color: #ADB5BD;
   letter-spacing: 4rpx;
+}
+/* ★ 释义虚化预览：模糊文字勾起回忆 */
+.meaning-preview {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 1.8;
+  max-height: 90rpx;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.15) 85%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.15) 85%, rgba(0,0,0,0) 100%);
 }
 .meaning-section {
   margin-top: 16rpx;
@@ -363,9 +367,7 @@
   transform: scale(0.96);
   background: var(--color-primary-lighter);
 }
-.sentence-icon {
-  font-size: 28rpx;
-}
+.sentence-icon { width: 32rpx; height: 32rpx; }
 .sentence-text {
   font-size: 26rpx;
   color: var(--color-primary);
@@ -613,7 +615,7 @@
   .word-card::before { height: 5px; }
   .word-main { gap: 14px; margin-bottom: 14px; padding: 14px; border-radius: 12px; }
   .word-text { font-size: 64px; letter-spacing: 4px; }
-  .word-sound { font-size: 40px; }
+  .word-sound-icon { width: 34px; height: 34px; }
   .word-syllables { gap: 2px; margin-bottom: 8px; }
   .syl-a, .syl-b { font-size: 32px; }
   .syl-dot { font-size: 27px; }
@@ -624,11 +626,11 @@
 
   /* 标记/造句按钮 */
   .mark-bar { padding: 14px 22px; gap: 10px; border-radius: 12px; }
-  .mark-icon { font-size: 22px; }
+  .mark-icon { width: 20px; height: 20px; }
   .mark-text { font-size: 20px; }
   .sentence-row { gap: 14px; }
   .sentence-bar { padding: 14px 22px; gap: 10px; border-radius: 12px; }
-  .sentence-icon { font-size: 22px; }
+  .sentence-icon { width: 20px; height: 20px; }
   .sentence-text { font-size: 20px; }
 
   /* 顶部信息区 */
@@ -640,9 +642,6 @@
   .example-en { font-size: 21px; }
   .example-zh { font-size: 18px; }
   .example-label { font-size: 16px; }
-  .cf-tag-word { font-size: 17px; }
-  .cf-tag-brief { font-size: 16px; }
-  .cf-tag-sep { font-size: 16px; }
 
   /* ★ 完成区域按钮 — 防止 flex 压缩 */
   .finish-area { padding: 28px 40px; }
@@ -675,12 +674,8 @@
 .theme-dark .mark-bar.on { border-color: var(--color-warning); }
 .theme-dark .mark-text { color: var(--color-text-secondary); }
 .theme-dark .mark-bar.on .mark-text { color: var(--color-warning); }
-.theme-dark .cf-tag { border-color: rgba(251,191,36,0.35); }
 .theme-dark .marked-hint { color: var(--color-warning); border-color: rgba(251,191,36,0.35); }
 .theme-dark .ai-gen-tag { color: #A78BFA; background: rgba(139,92,246,0.15); }
-.theme-dark .cf-tag-word { color: var(--color-primary); }
-.theme-dark .cf-tag-brief { color: var(--color-warning); }
-.theme-dark .cf-tag-sep { color: var(--color-text-hint); }
 .theme-dark .meaning-hidden { border-color: var(--color-border); }
 .theme-dark .meaning-hint-text { color: var(--color-text-hint); }
 .theme-dark .az-index-bar { border-bottom-color: var(--color-border); }

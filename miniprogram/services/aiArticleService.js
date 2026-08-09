@@ -23,7 +23,10 @@ var GENRES = [
   { key: 'family', label: '家庭温情', emoji: '🏠', desc: '温暖感人的家庭故事' },
   { key: 'academic', label: '学术议论', emoji: '📚', desc: '严谨的学术论述与思辨' },
   { key: 'lyrical', label: '抒情散文', emoji: '🌙', desc: '细腻深情的散文诗篇' },
-  { key: 'business', label: '商业报道', emoji: '📊', desc: '商业分析与财经报道' }
+  { key: 'business', label: '商业报道', emoji: '📊', desc: '商业分析与财经报道' },
+  // ★ 会员专属风格（vipOnly: true 前端锁定，会员可选）
+  { key: 'kaoyan', label: '考研真题风', emoji: '🎓', desc: '贴近考研英语真题的学术长难句风格', vipOnly: true },
+  { key: 'ielts', label: '雅思考试风', emoji: '🛫', desc: '贴近雅思阅读/写作的学术语篇风格', vipOnly: true }
 ]
 
 // ====== ★ 智能风格匹配关键词配置 ======
@@ -188,7 +191,14 @@ function getTodayGenre() {
 }
 
 function getAllGenres() {
-  return GENRES
+  // ★ 会员专属风格排最前（紧跟"推荐"之后），确保用户能看到；非会员显示金色 VIP 徽章
+  var normal = []
+  var vip = []
+  for (var i = 0; i < GENRES.length; i++) {
+    if (GENRES[i].vipOnly) vip.push(GENRES[i])
+    else normal.push(GENRES[i])
+  }
+  return vip.concat(normal)
 }
 
 /**

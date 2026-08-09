@@ -345,10 +345,12 @@ Page({
 
   onGenreSelect(e) {
     var key = e.currentTarget.dataset.key
-    // ★ "推荐"(biling) 所有用户可用；其他风格仅会员，非会员点锁定项弹付费墙
-    if (key !== 'biling' && !this.data.isGenreVip) {
-      this.setData({ showPaywall: true })
-      return
+    // ★ 推荐(biling) 所有用户可用；会员专属风格(kaoyan/ielts) 仅会员；其他普通风格所有用户可用
+    if (key === 'kaoyan' || key === 'ielts') {
+      if (!this.data.isGenreVip) {
+        this.setData({ showPaywall: true })
+        return
+      }
     }
     this.setData({
       selectedGenre: key,
@@ -452,6 +454,12 @@ Page({
       this.setData({ showPaywall: true })
       return
     }
+
+    // ★ 免费用户每日 AI 短文限额：每天 1 次（会员/词库解锁用户不限）
+    //   判断依据：reason 为 share（分享试用）或 free 时受限；monthly/lifetime/bank 不限
+    if (check.reason === 'share' || check.reason === 'free') {
+      if (!this._checkDailyArticleLimit()) return
+    }
     // ====== 调用云函数生成 ======
     this.setData({ generating: true })
     wx.showLoading({ title: 'AI 正在为你创作，预计 10-15 秒', mask: true })
@@ -493,6 +501,8 @@ Page({
       wx.hideLoading()
 
       if (res.ok) {
+        // ★ 生成成功：确认当日额度 +1（免费用户每日 1 次限制）
+        this._confirmDailyArticle()
         var prepared = aiArticleService.prepareForReader(res.data)
         this._meaningMap = prepared.meaningMap || {}
 
@@ -563,6 +573,50 @@ Page({
         showCancel: false
       })
     }
+  },
+
+  /** ★ 免费用户每日 AI 短文限额检查：每天 1 次；超限弹付费引导 */
+  _checkDailyArticleLimit() {
+    var today = new Date()
+    var todayStr = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate()
+    var key = 'qb_article_daily_' + todayStr
+    try {
+      var used = wx.getStorageSync(key) || 0
+      if (used >= 1) {
+        wx.showModal({
+          title: '今日免费额度已用完',
+          content: '每天可免费生成 1 篇 AI 短文。开通会员后不限次数，还可解锁全部文体风格！',
+          confirmText: '开通会员',
+          cancelText: '下次再说',
+          success: (res) => {
+            if (res.confirm) this.setData({ showPaywall: true })
+          }
+        })
+        return false
+      }
+      // 记录本次使用（生成成功后才有意义，这里预占位，失败回滚）
+      this._dailyLimitPreClaimed = { key: key, used: used }
+    } catch (e) {}
+    return true
+  },
+
+  /** ★ 生成成功后确认当日额度 +1 */
+  _confirmDailyArticle() {
+    try {
+      if (this._dailyLimitPreClaimed) {
+        var key = this._dailyLimitPreClaimed.key
+        var used = wx.getStorageSync(key) || 0
+        wx.setStorageSync(key, used + 1)
+        this._dailyLimitPreClaimed = null
+      } else {
+        // 没有预占位（比如分享额度路径）也正常累计
+        var today = new Date()
+        var todayStr = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate()
+        var k2 = 'qb_article_daily_' + todayStr
+        var u2 = wx.getStorageSync(k2) || 0
+        wx.setStorageSync(k2, u2 + 1)
+      }
+    } catch (e) {}
   },
 
   // ===== 历史记录 =====

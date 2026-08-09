@@ -4,14 +4,6 @@
   "envId": "cloud1-d8gj73kil262dd09a",
   "functions": [
     {
-      "name": "aiGenerateArticle",
-      "timeout": 90,
-      "memorySize": 1024,
-      "runtime": "Nodejs18.15",
-      "installDependency": true,
-      "handler": "index.main"
-    },
-    {
       "name": "aiContextArticle",
       "timeout": 60,
       "memorySize": 512,
@@ -21,7 +13,7 @@
     },
     {
       "name": "aiDialogue",
-      "timeout": 30,
+      "timeout": 60,
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
@@ -29,7 +21,7 @@
     },
     {
       "name": "aiFixExample",
-      "timeout": 30,
+      "timeout": 60,
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
@@ -39,6 +31,14 @@
       "name": "batchFixExamples",
       "timeout": 60,
       "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiGenerateArticle",
+      "timeout": 60,
+      "memorySize": 1024,
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main"
@@ -69,6 +69,30 @@
     },
     {
       "name": "aiStudyReport",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "aiTest",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "genExampleAudio",
+      "timeout": 60,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "etymologyGenerate",
       "timeout": 60,
       "memorySize": 512,
       "runtime": "Nodejs18.15",

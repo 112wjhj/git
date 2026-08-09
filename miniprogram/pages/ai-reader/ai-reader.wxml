@@ -22,10 +22,26 @@
 
   <!-- ===== 语境练习场入口 ===== -->
   <view class="practice-entry" bindtap="onGoPractice">
-    <image class="btn-icon pe-icon" src="/images/icons/target.png" mode="aspectFit" />
+    <view class="pe-icon-wrap">
+      <image class="btn-icon pe-icon" src="/images/icons/target.png" mode="aspectFit" />
+    </view>
     <view class="pe-info">
-      <text class="pe-title">语境练习场</text>
-      <text class="pe-desc">5 步学习流 · 单词蜕变</text>
+      <view class="pe-title-row">
+        <text class="pe-title">语境练习场</text>
+        <text class="pe-vip-tag">会员</text>
+      </view>
+      <text class="pe-desc">5 步学习流：短文 → 精读 → 完形 → 造句 → 对话</text>
+      <view class="pe-steps">
+        <view class="pe-step-dot active"></view>
+        <view class="pe-step-line"></view>
+        <view class="pe-step-dot"></view>
+        <view class="pe-step-line"></view>
+        <view class="pe-step-dot"></view>
+        <view class="pe-step-line"></view>
+        <view class="pe-step-dot"></view>
+        <view class="pe-step-line"></view>
+        <view class="pe-step-dot"></view>
+      </view>
     </view>
     <text class="pe-arrow">›</text>
   </view>
@@ -93,12 +109,12 @@
           <image class="genre-emoji" src="/images/icons/sparkle.png" mode="aspectFit" />
           <text class="genre-label">推荐</text>
         </view>
-        <!-- 手动选择风格（非会员锁定） -->
-        <view class="genre-card {{selectedGenre === item.key ? 'active' : ''}} {{!isGenreVip ? 'locked' : ''}}"
+        <!-- 手动选择风格（会员专属风格 kaoyan/ielts 置顶 + 金色 VIP 徽章，其他风格所有用户可用） -->
+        <view class="genre-card {{selectedGenre === item.key ? 'active' : ''}} {{item.vipOnly ? 'genre-vip' : ''}} {{item.vipOnly && !isGenreVip ? 'locked' : ''}}"
               wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
           <text class="genre-emoji">{{item.emoji}}</text>
           <text class="genre-label">{{item.label}}</text>
-          <image class="icon-repl genre-lock" src="/images/icons/lock.png" mode="aspectFit" wx:if="{{!isGenreVip}}" />
+          <text class="genre-vip-tag" wx:if="{{item.vipOnly}}">VIP</text>
         </view>
       </scroll-view>
     </view>

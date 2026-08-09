@@ -1,10 +1,13 @@
-﻿{
-    "name":  "aiFixExample",
-    "version":  "2.1.0",
-    "description":  "AI 渚嬪彞鐢熸垚",
-    "main":  "index.js",
-    "dependencies":  {
-                         "wx-server-sdk":  "3.0.5-beta.1",
-                         "got":  "11"
-                     }
+{
+  "name": "aiFixExample",
+  "version": "2.1.0",
+  "description": "AI 例句生成",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "3.0.5-beta.1",
+    "got": "11"
+  },
+  "config": {
+    "timeout": 60
+  }
 }

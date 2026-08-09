@@ -33,30 +33,37 @@
             <text class="wdp-value">{{item.synonymDiff}}</text>
           </view>
 
-          <!-- ④ AI 联想记忆（付费） -->
-          <view class="wdp-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+          <!-- ④ AI 联想记忆（付费：非会员显示半透明预览吸引购买） -->
+          <view class="wdp-section {{item.dynamicLocked ? 'wdp-locked-sec' : ''}}">
             <view class="wdp-sec-head"><text class="wdp-sec-num">④</text><text class="wdp-label">AI 联想记忆</text><text class="wdp-paid">付费</text><text class="ai-gen-tag">AI生成</text></view>
-            <text class="wdp-value" wx:if="{{item.dynamicLoaded}}">{{item.memoryTip}}</text>
+            <block wx:if="{{item.dynamicLoaded}}">
+              <text class="wdp-value">{{item.memoryTip}}</text>
+            </block>
+            <block wx:elif="{{item.dynamicLocked}}">
+              <!-- ★ 半透明预览：显示模糊占位，吸引开通会员 -->
+              <view class="wdp-preview-text">AI 记忆法：把单词编成画面…</view>
+              <view class="wdp-preview-lock" bindtap="onPreviewLockTap"><image class="icon-repl" src="/images/icons/lock.png" mode="aspectFit" />开通会员查看完整内容</view>
+            </block>
             <view class="wdp-loading" wx:else>生成中...</view>
           </view>
 
-          <!-- ⑤ 联动例句（付费） -->
-          <view class="wdp-section" wx:if="{{item.dynamicLoaded || !item.dynamicLocked}}">
+          <!-- ⑤ 联动例句（付费：非会员显示半透明预览吸引购买） -->
+          <view class="wdp-section {{item.dynamicLocked ? 'wdp-locked-sec' : ''}}">
             <view class="wdp-sec-head"><text class="wdp-sec-num">⑤</text><text class="wdp-label">联动例句</text><text class="wdp-paid">付费</text><text class="ai-gen-tag">AI生成</text></view>
             <block wx:if="{{item.dynamicLoaded && item.example}}">
               <text class="wdp-value en">{{item.example}}</text>
               <text class="wdp-value zh" wx:if="{{item.exampleZh}}">{{item.exampleZh}}</text>
+            </block>
+            <block wx:elif="{{item.dynamicLocked}}">
+              <!-- ★ 半透明预览：显示模糊占位，吸引开通会员 -->
+              <view class="wdp-preview-text">例句：把单词放进真实语境里…</view>
+              <view class="wdp-preview-lock" bindtap="onPreviewLockTap"><image class="icon-repl" src="/images/icons/lock.png" mode="aspectFit" />开通会员查看完整内容</view>
             </block>
             <view class="wdp-loading" wx:else>生成中...</view>
           </view>
 
           <!-- AI 内容免责声明 -->
           <view class="ai-disclaimer">以上内容由 AI 生成，仅供参考</view>
-
-          <!-- 付费引导 -->
-          <view class="wdp-section" wx:if="{{item.dynamicLocked}}">
-            <view class="wdp-locked"><image class="icon-repl" src="/images/icons/lock.png" mode="aspectFit" />开通会员，解锁 AI 联想记忆 + 联动例句</view>
-          </view>
         </block>
       </view>
 

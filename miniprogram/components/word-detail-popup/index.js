@@ -31,6 +31,10 @@ Component({
     onClose() {
       this.triggerEvent('close')
     },
+    /** ★ 点击"开通会员查看完整内容"→ 通知页面打开付费墙 */
+    onPreviewLockTap() {
+      this.triggerEvent('paywall')
+    },
     noop() {}
   }
 })

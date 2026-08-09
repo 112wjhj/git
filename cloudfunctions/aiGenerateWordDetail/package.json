@@ -1,10 +1,13 @@
-﻿{
-    "name":  "aiGenerateWordDetail",
-    "version":  "2.1.0",
-    "description":  "AI 单词详解动态生成",
-    "main":  "index.js",
-    "dependencies":  {
-                         "wx-server-sdk":  "3.0.5-beta.1",
-                         "got":  "11"
-                     }
+{
+  "name": "aiGenerateWordDetail",
+  "version": "2.1.0",
+  "description": "AI 单词详解动态生成",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "3.0.5-beta.1",
+    "got": "11"
+  },
+  "config": {
+    "timeout": 60
+  }
 }

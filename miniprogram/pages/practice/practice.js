@@ -10,7 +10,17 @@ const wordRotation = require('../../utils/wordRotation')
 const learningSession = require('../../utils/learningSession')
 
 var STEP_NAMES = ['', 'AI 短文', '精读', '完形填空', '造句挑战', '情景对话']
-var STEP_ICONS = ['', '📝', '📖', '✏️', '🎯', '💬']
+// ★ 线性图标（与练习场 5 步卡片一致）
+var STEP_ICONS = ['', '/images/icons/pen.png', '/images/icons/book.png', '/images/icons/mark.png', '/images/icons/target.png', '/images/icons/chat.png']
+
+// ★ 非会员介绍页：5 步学习流展示数据（线性图标与正式页一致）
+var INTRO_STEPS = [
+  { step: 1, icon: '/images/icons/pen.png', name: 'AI 短文', desc: '用你今天学的单词，AI 生成一篇专属短文，单词活起来' },
+  { step: 2, icon: '/images/icons/book.png', name: '精读', desc: '逐句精读，理解生词在真实语境中的用法和搭配' },
+  { step: 3, icon: '/images/icons/mark.png', name: '完形填空', desc: '挖空练习，检验你是否真的掌握了单词的意思' },
+  { step: 4, icon: '/images/icons/target.png', name: '造句挑战', desc: '用学到的单词自己造句，从"认识"到"会用"' },
+  { step: 5, icon: '/images/icons/chat.png', name: '情景对话', desc: '和 AI 角色对话，把单词说出口，告别哑巴英语' }
+]
 
 Page({
   data: {
@@ -18,9 +28,15 @@ Page({
     bankName: '',
     progress: { used: 0, total: 0, percent: 0, round: 1 },
     currentSession: null,     // 当前进行中的学习流
+    activeSession: null,      // ★ 正在展示5步的会话（当前进行中 或 点击的历史学习流）
+    activeSteps: [],          // ★ 展示中的 5 步状态列表（可独立点击）
+    viewSession: null,        // ★ 正在查看的历史学习流（非空时显示历史模式）
     historySessions: [],      // 所有学习流（含已完成）
     sessionCount: 0,
-    showPaywall: false        // 付费弹窗
+    showPaywall: false,       // 付费弹窗
+    showIntro: false,         // ★ 非会员：展示 5 步学习流介绍页
+    isMember: false,          // ★ 是否会员（决定展示介绍页还是正常页面）
+    introSteps: INTRO_STEPS   // ★ 介绍页 5 步数据
   },
 
   _words: [],
@@ -30,25 +46,30 @@ Page({
       bankId: options.bankId || '',
       bankName: decodeURIComponent(options.bankName || '词库')
     })
-    // ★ 入口拦截：未解锁词库（或非月卡/永久会员）直接挡住，不加载数据
+    // ★ 入口拦截：未解锁词库（或非月卡/永久会员）→ 展示"5 步学习流"介绍页（不再直接退出）
     //   非 release（开发版/体验版）canAccess 已返回 ok:true reason:'dev'，不拦截
     var bankId = options.bankId || ''
     if (bankId && !getApp().vipCheck('context', bankId).ok) {
-      wx.showModal({
-        title: '语境练习场 · 会员专属',
-        content: '开通月卡或解锁该词库，即可使用 5 步学习流。',
-        confirmText: '去开通',
-        showCancel: false,
-        success: function (res) { if (res.confirm) wx.navigateBack() }
-      })
-      return  // 不加载数据
+      this.setData({ showIntro: true, isMember: false })
+      return  // 不加载数据，展示介绍页
     }
+    this.setData({ showIntro: false, isMember: true })
     this._loadWords()
   },
 
   onShow() {
     this._loadSessions()
     if (this.data.bankId) this._loadProgress()
+  },
+
+  /** ★ 非会员介绍页：点击"开通会员" → 打开付费墙 */
+  onIntroUnlock() {
+    this.setData({ showPaywall: true })
+  },
+
+  /** ★ 非会员介绍页：返回上一页 */
+  onIntroBack() {
+    wx.navigateBack()
   },
 
   _loadWords() {
@@ -92,54 +113,61 @@ Page({
     this.setData({
       currentSession: current,
       historySessions: history,
-      sessionCount: sessions.length
+      sessionCount: sessions.length,
+      // ★ activeSession = 正在展示5步的会话（默认当前进行中的；点历史则切换）
+      activeSession: current,
+      activeSteps: current ? this._buildSessionSteps(current) : []
     })
     console.log('[practice] 学习流: 总', sessions.length, '| 当前:', current ? '第' + current.currentStep + '步' : '无')
   },
 
-  /** ★ 查看历史文章（语境练习场生成的） */
-  onViewArticleHistory() {
-    var sessions = learningSession.getSessions(this.data.bankId) || []
-    var articles = []
-    sessions.forEach(function (s) {
-      if (s.article && s.article.title) {
-        console.log('[practice] 文章数据:', s.article.title, '| content:', (s.article.content||'').length, '字符 | sentences:', (s.article.sentences||[]).length, '句')
-        articles.push({
-          title: s.article.title,
-          content: s.article.content,
-          sentences: s.article.sentences || [],
-          coreWords: s.article.coreWords || [],
-          usedWords: s.article.usedWords || [],
-          grammarHighlights: s.article.grammarHighlights || [],
-          tenseHighlights: s.article.tenseHighlights || [],
-          createdStr: s.createdStr || ''
-        })
-      }
-    })
-    if (articles.length === 0) {
-      wx.showToast({ title: '暂无文章，先开始新学习流', icon: 'none' })
+  /** ★ 生成 5 步状态列表（每步可独立点击/重复进入） */
+  _buildSessionSteps(session) {
+    var hasArticle = !!(session.article && session.article.title)
+    var cur = session.currentStep || 1
+    var steps = [
+      { step: 1, key: 'article',  icon: '/images/icons/pen.png',   name: 'AI 短文',     desc: '生成专属短文', status: cur > 1 ? 'done' : 'active' },
+      { step: 2, key: 'read',     icon: '/images/icons/book.png',  name: '精读',        desc: hasArticle ? '逐句精读文章' : '等待生成文章', status: cur > 2 ? 'done' : (cur === 2 ? 'active' : (hasArticle ? 'ready' : 'locked')) },
+      { step: 3, key: 'cloze',    icon: '/images/icons/mark.png',  name: '完形填空',    desc: hasArticle ? '挖空练习' : '等待生成文章', status: cur > 3 ? 'done' : (cur === 3 ? 'active' : (hasArticle ? 'ready' : 'locked')) },
+      { step: 4, key: 'sentence', icon: '/images/icons/target.png', name: '造句挑战',   desc: hasArticle ? '用单词造句' : '等待生成文章', status: cur > 4 ? 'done' : (cur === 4 ? 'active' : (hasArticle ? 'ready' : 'locked')) },
+      { step: 5, key: 'dialogue', icon: '/images/icons/chat.png',  name: '情景对话',    desc: hasArticle ? '和 AI 角色对话' : '等待生成文章', status: cur > 5 ? 'done' : (cur === 5 ? 'active' : (hasArticle ? 'ready' : 'locked')) }
+    ]
+    return steps
+  },
+
+  /** ★ 点击步骤卡片 → 自由跳转（可重复进入任意步骤） */
+  onStepTap(e) {
+    var step = Number(e.currentTarget.dataset.step)
+    var session = this.data.activeSession || this.data.currentSession
+    if (!session) return
+    // 付费判断
+    if (!getApp().vipCheck('context', this.data.bankId).ok) {
+      this.setData({ showPaywall: true })
       return
     }
-    var self = this
-    wx.showActionSheet({
-      itemList: articles.map(function (a) { return a.title + ' · ' + a.createdStr }),
-      success: function (res) {
-        var article = articles[res.tapIndex]
-        var app = getApp()
-        app.globalData.clozeArticleData = {
-          title: article.title,
-          content: article.content,
-          sentences: article.sentences,
-          coreWords: article.coreWords,
-          usedWords: article.usedWords,
-          grammarHighlights: article.grammarHighlights || [],
-          tenseHighlights: article.tenseHighlights || [],
-          bankId: self.data.bankId,
-          bankName: self.data.bankName
-        }
-        wx.navigateTo({ url: '/subpkg_ai/pages/reader/reader' })
-      }
-    })
+    var hasArticle = !!(session.article && session.article.title)
+    var app = getApp()
+    app.globalData.currentSessionId = session.sessionId
+    app.globalData.currentBankId = this.data.bankId
+    app.globalData.currentBankName = this.data.bankName
+    app.globalData.clozeArticleData = session.article
+
+    if (step === 1) {
+      // AI 短文（重新生成/查看）
+      wx.navigateTo({ url: '/pages/practice-article/practice-article?bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName) + '&sessionId=' + session.sessionId })
+    } else if (step === 2) {
+      if (!hasArticle) { wx.showToast({ title: '请先生成 AI 短文', icon: 'none' }); return }
+      wx.navigateTo({ url: '/pages/practice-article/practice-article?bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName) + '&sessionId=' + session.sessionId + '&step=2' })
+    } else if (step === 3) {
+      if (!hasArticle) { wx.showToast({ title: '请先生成 AI 短文', icon: 'none' }); return }
+      wx.navigateTo({ url: '/pages/practice-cloze/practice-cloze?sessionId=' + session.sessionId + '&bankId=' + this.data.bankId })
+    } else if (step === 4) {
+      if (!hasArticle) { wx.showToast({ title: '请先生成 AI 短文', icon: 'none' }); return }
+      wx.navigateTo({ url: '/pages/practice-sentence/practice-sentence?sessionId=' + session.sessionId + '&bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName) })
+    } else if (step === 5) {
+      if (!hasArticle) { wx.showToast({ title: '请先生成 AI 短文', icon: 'none' }); return }
+      wx.navigateTo({ url: '/pages/practice-dialogue/practice-dialogue?sessionId=' + session.sessionId + '&bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName) })
+    }
   },
 
   /** ★ 开始新学习流 */
@@ -251,25 +279,30 @@ Page({
     }
   },
 
-  /** 查看历史学习流（回顾模式） */
+  /** 查看历史学习流（展示 5 步流程，可自由跳转/重复进入） */
   onViewSession(e) {
     var sessionId = e.currentTarget.dataset.sessionid
     var session = this.data.historySessions.find(function (s) { return s.sessionId === sessionId })
     if (!session) return
 
-    if (session.status === 'completed' && session.article) {
-      // 回顾模式：展示文章
-      var app = getApp()
-      app.globalData.clozeArticleData = session.article
-      app.globalData.reviewMode = true
-      wx.navigateTo({
-        url: '/pages/practice-article/practice-article?bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName) + '&review=1'
-      })
-    } else if (session.status === 'in_progress') {
-      // 继续未完成的
-      this._continueSession(session)
-    }
-  }
+    // ★ 展示该学习流的 5 步流程（不直接跳文章）
+    this.setData({
+      activeSession: session,
+      activeSteps: this._buildSessionSteps(session),
+      viewSession: session
+    })
+    // 滚动到顶部让用户看到 5 步
+    wx.pageScrollTo({ scrollTop: 0, duration: 200 })
+  },
+
+  /** ★ 关闭历史学习流查看，回到当前学习流 */
+  onCloseViewSession() {
+    this.setData({
+      activeSession: this.data.currentSession,
+      activeSteps: this.data.currentSession ? this._buildSessionSteps(this.data.currentSession) : [],
+      viewSession: null
+    })
+  },
 })
 
 function _formatDate(ts) {

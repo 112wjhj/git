@@ -1,9 +1,12 @@
-﻿{
-    "name":  "aiSentenceChallenge",
-    "version":  "2.1.0",
-    "main":  "index.js",
-    "dependencies":  {
-                         "wx-server-sdk":  "3.0.5-beta.1",
-                         "got":  "11"
-                     }
+{
+  "name": "aiSentenceChallenge",
+  "version": "2.1.0",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "3.0.5-beta.1",
+    "got": "11"
+  },
+  "config": {
+    "timeout": 60
+  }
 }
