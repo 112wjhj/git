@@ -61,8 +61,10 @@ Page({
     this.setData({
       hasData: true,
       articleTitle: data.title || 'AI 语境短文',
-      bankId: data.bankId || '',
-      bankName: data.bankName || ''
+      // ★ bankId 三重兜底：article 内嵌（学习流保存）→ URL 参数 → 全局当前词库
+      //   （学习流恢复时 article 曾不含 bankId，导致笔记/保存写错键、第3步无法推进）
+      bankId: data.bankId || (options && options.bankId) || (app.globalData.currentBankId || ''),
+      bankName: data.bankName || (app.globalData.currentBankName || '')
     })
     this._generateAllSets(data)
   },

@@ -96,3 +96,25 @@
 .theme-dark .empty-text, .theme-dark .np-text, .theme-dark .cni-text, .theme-dark .exp-text { color: var(--color-text-secondary); }
 .theme-dark .score-bar { border-color: var(--color-primary-lighter); }
 .theme-dark .ai-gen-tag { color: #A78BFA; background: rgba(139,92,246,0.15); }
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .cloze-title { font-size: 18px; }
+  .cloze-sub { font-size: 13px; }
+  .sb-score { font-size: 20px; }
+  .sb-text { font-size: 13px; }
+  .article-area { max-width: 720px; margin-left: auto; margin-right: auto; padding: 16px 20px; }
+  .seg-text, .word-clickable { font-size: 16px; }
+  .sentence-content { line-height: 2.2; }
+  .cloze-input { font-size: 15px; height: 30px; line-height: 30px; }
+  .blank-answer, .note-btn { font-size: 13px; }
+  .sentence-zh { font-size: 13px; }
+  .exp-word { font-size: 13px; }
+  .exp-text { font-size: 12px; }
+  .cni-text { font-size: 13px; }
+  .action-btn { font-size: 15px; padding: 12px 0; }
+  .cloze-actions { max-width: 720px; left: 50%; transform: translateX(-50%); }
+  .set-dot { width: 32px; height: 32px; font-size: 13px; }
+  .wp-word { font-size: 22px; }
+  .wp-meaning { font-size: 15px; }
+}

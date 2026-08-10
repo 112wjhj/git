@@ -147,7 +147,10 @@ Page({
 
   onGenreSelect(e) {
     var key = e.currentTarget.dataset.key
-    var genre = GENRES.find(function (g) { return g.key === key })
+    // ★ 在 this.data.genres（含动态前置的真题风）中查找，而非固定 GENRES 常量
+    //   （真题风不在 GENRES 里，之前选中后 genreLabel 被置空）
+    var list = this.data.genres || GENRES
+    var genre = list.find(function (g) { return g.key === key })
     this.setData({ selectedGenre: key, genreLabel: genre ? genre.label : '' })
   },
 

@@ -17,6 +17,7 @@ Component({
       type: Boolean,
       value: false,
       observer: function (newVal) {
+        this._syncTheme()
         // show 变 true 时，同步内部 _visible
         if (newVal) {
           this.setData({ _visible: true, selectedParts: 10, freqMode: 'concentrate' })
@@ -44,10 +45,20 @@ Component({
     customParts: '',
     partOptions: [10, 15, 20],
     wordsPerPart: 0,
-    freqMode: 'concentrate'
+    freqMode: 'concentrate',
+    themeClass: ''
   },
 
   methods: {
+    /** 夜间模式同步 */
+    _syncTheme: function () {
+      try {
+        var dark = wx.getStorageSync('themeMode') === 'dark'
+        var tc = dark ? 'theme-dark' : ''
+        if (this.data.themeClass !== tc) this.setData({ themeClass: tc })
+      } catch (e) {}
+    },
+
     /** 更新每份词数预览 */
     _updatePreview: function () {
       var count = this.data.wordCount || 0

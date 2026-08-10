@@ -64,10 +64,10 @@ function refreshCurrent() {
     const pages = getCurrentPages()
     const top = pages[pages.length - 1]
     if (top) applyTo(top)
-    // 自定义 tabBar 也需刷新（它是一个独立组件实例）
-    const app = getApp()
-    if (app && app.getTabBar && typeof app.getTabBar === 'function') {
-      const bar = app.getTabBar()
+    // ★ getTabBar 是 Page 实例方法（App 实例没有），从栈顶页面取；
+    //   自定义 tabBar 组件自身也有 pageLifetimes.show 兜底刷新
+    if (top && typeof top.getTabBar === 'function') {
+      const bar = top.getTabBar()
       if (bar && typeof bar.onThemeChange === 'function') bar.onThemeChange(getMode())
     }
   } catch (e) {}

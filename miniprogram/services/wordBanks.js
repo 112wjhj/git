@@ -127,7 +127,8 @@ function getExampleFileID(bankId) {
 async function downloadExamples(bankId) {
   const cacheKey = 'qb_examples_' + bankId
   try {
-    const cached = wx.getStorageSync(cacheKey)
+    // ★ 走分块读（大词库例句可能超单 key 1MB，裸写必失败 → 每次重下）
+    const cached = require('../utils/bankStorage').readChunked(cacheKey)
     if (cached && Object.keys(cached).length > 0) {
       console.log('[examples] 缓存命中:', bankId, Object.keys(cached).length, '条')
       return cached
@@ -144,7 +145,7 @@ async function downloadExamples(bankId) {
     const result = cfRes.result
     if (result && result.ok && result.data) {
       console.log('[examples] ✅ 云函数下载成功:', bankId, result.count, '条')
-      try { wx.setStorageSync(cacheKey, result.data) } catch (e) {}
+      try { require('../utils/bankStorage').writeChunked(cacheKey, result.data) } catch (e) {}
       return result.data
     }
     console.warn('[examples] 云函数返回异常:', JSON.stringify(result))
@@ -174,7 +175,7 @@ async function downloadExamples(bankId) {
       const data = JSON.parse(content)
       const keyCount = Object.keys(data).length
       console.log('[examples] ✅ 直接下载成功:', bankId, keyCount, '条')
-      try { wx.setStorageSync(cacheKey, data) } catch (e) {}
+      try { require('../utils/bankStorage').writeChunked(cacheKey, data) } catch (e) {}
       return data
     }
   } catch (e) {
@@ -332,10 +333,11 @@ async function downloadBank(id) {
 }
 
 // 词库数据版本号 — 升级后自动刷新所有缓存
+// ★ v21: 考研词库（ky）例句重建——原例句文件 ID 错位（7-22 词库扩容 4533→6716 未同步例句），改用 _common_examples 按单词文本重建 6277 条例句，强制老用户刷新缓存
 // ★ v20: 新增「全雅思词汇」词库（quanya.json, 4467词），触发老用户缓存刷新拉取新词库
 // ★ v19: 高考词库（gaokao.json）释义全面修订（陶然词库替换/补充常考义项，共修改1691词），强制老用户刷新词库缓存拉取新释义
 // ★ v18: 修复 _common_examples.json 编码损坏（GBK→UTF-8），强制清掉用户本地乱码缓存
-const BANK_DATA_VERSION = 20
+const BANK_DATA_VERSION = 21
 const BANK_VERSION_KEY = 'qb_bank_version'
 
 function _getCachedVersion() {
@@ -352,8 +354,8 @@ function _invalidateCacheIfNeeded() {
   console.log(`[wordBanks] 词库版本升级 ${cachedVer} → ${BANK_DATA_VERSION}，清除旧缓存...`)
   for (const b of BANK_META) {
     try { require('../utils/bankStorage').removeBank(b.id) } catch (e) {}
-    // ★ 同步清除例句缓存（v18 修复 GBK 乱码）
-    try { wx.removeStorageSync('qb_examples_' + b.id) } catch (e) {}
+    // ★ 同步清除例句缓存（v18 修复 GBK 乱码；含分块）
+    try { require('../utils/bankStorage').removeChunked('qb_examples_' + b.id) } catch (e) {}
   }
   // ★★ 自定义词库【绝不可】随版本号清理：用户本地导入的数据云端不存在，
   //   无法重新下载，清掉缓存 = 词库永久丢失（v20 事故：用户反馈"导入的词库不能用了"）。
@@ -406,6 +408,8 @@ async function forceRefreshBank(id) {
   // 先删除本地缓存（含分块）
   try { require('../utils/bankStorage').removeBank(id) } catch (e) {}
   try { wx.removeStorageSync('qb_bank_check_' + id) } catch (e) {}
+  // ★ 同步清除该词库的例句缓存（分块），确保刷新后例句也是最新
+  try { require('../utils/bankStorage').removeChunked('qb_examples_' + id) } catch (e) {}
   // 重新下载
   const data = await downloadBank(id)
   if (data && data.words) {

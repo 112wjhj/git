@@ -217,7 +217,7 @@
           </view>
           <view class="cal-grid">
             <view
-              class="cal-day {{item.isPlaceholder ? 'cal-placeholder' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.hasStudy ? 'has-study' : ''}} {{item.isMakeup ? 'is-makeup' : ''}} {{item.isFuture ? 'is-future' : ''}}"
+              class="cal-day {{item.isPlaceholder ? 'cal-placeholder' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.hasStudy ? 'has-study' : ''}} {{item.isMakeup ? 'is-makeup' : ''}} {{item.isFuture ? 'is-future' : ''}} {{item.isMissed ? 'is-missed' : ''}}"
               wx:for="{{calendarData.days}}"
               wx:key="*this"
               bindtap="onTapDay"

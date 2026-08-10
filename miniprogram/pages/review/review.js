@@ -403,15 +403,18 @@ Page({
     //   否则自定义导入词库/词库数据更新后，进度条显示的旧总数跟实际列表不一致
     const restored = this._tryRestoreProgress(words)
     this._initialTotal = words.length
-    if (restored && restored.reviewedCount > 0) {
+    if (restored && restored.reviewedCount > 0 && restored.reviewedCount < words.length) {
+      // ★ 恢复位置：doneIds 是 words 的前缀切片，必须从第 rc 个词继续
+      //   （曾错误地从 words[0] 重学：已复习词重复出现、进度可超 100%、
+      //     恢复后立即退出会用空 doneIds 覆盖掉已保存的进度）
       const rc = Math.min(restored.reviewedCount, this._initialTotal)
-      console.log('[review] 恢复进度 | 当前列表:', words.length, '| 已复习:', rc, '| 上次保存总数:', restored.initialTotal)
+      console.log('[review] 恢复进度 | 当前列表:', words.length, '| 从第', rc + 1, '个词继续 | 上次保存总数:', restored.initialTotal)
       this.setData({
         showWaiting: false, words,
         totalCount: this._initialTotal,
-        currentWord: words[0], wordIndex: 0,
+        currentWord: words[rc], wordIndex: rc,
         reviewedCount: rc,
-        progressPercent: Math.round(rc / this._initialTotal * 100)
+        progressPercent: Math.min(100, Math.round(rc / this._initialTotal * 100))
       })
     } else {
       this.setData({ showWaiting: false, words, totalCount: this._initialTotal, currentWord: words[0], wordIndex: 0, reviewedCount: 0, progressPercent: 0 })
@@ -547,7 +550,7 @@ Page({
     this._wordShowTime = Date.now()
   },
 
-  /** ★ 智能加练：检查停留时间，超过8秒则追加到队列末尾 */
+  /** ★ 智能加练：停留超过 5 秒则追加到队列末尾 */
   _checkSmartRepeat() {
     try {
       var enabled = wx.getStorageSync('smart_repeat_enabled')
@@ -565,7 +568,7 @@ Page({
     if (this._markedReviewMode) return
 
     var hesitateMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
-    if (hesitateMs < 8000) return
+    if (hesitateMs < 5000) return
 
     var count = this._smartRepeatCount[w.id] || 0
     if (count >= 3) return
@@ -941,7 +944,8 @@ Page({
     this.setData({
       wordIndex: nextIdx, currentWord: words[nextIdx],
       reviewedCount: newRC,
-      progressPercent: Math.round(newRC / initialTotal * 100),
+      // ★ 智能加练会往队列追加单词，reviewedCount 可能超过 initialTotal，进度条封顶 100%
+      progressPercent: Math.min(100, Math.round(newRC / initialTotal * 100)),
       revealed: false,
       detailMarked: false
     })

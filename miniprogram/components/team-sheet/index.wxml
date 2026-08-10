@@ -1,5 +1,5 @@
 <!-- 搭子打卡 · 半屏弹层：下滑/点遮罩/点✕ 关闭 -->
-<view class="ts-mask" wx:if="{{show}}" bindtap="onMaskTap">
+<view class="ts-mask {{themeClass}}" wx:if="{{show}}" bindtap="onMaskTap">
   <view class="ts-sheet" style="transform: translateY({{dragY}}px);" catchtap="noop">
     <!-- 顶部抓手区 -->
     <view class="ts-grip"

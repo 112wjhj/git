@@ -87,6 +87,19 @@
 .hi-title { font-size: 28rpx; font-weight: 600; color: #1A1A2E; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hi-meta { font-size: 22rpx; color: #9CA3AF; margin-top: 4rpx; display: block; }
 .hi-arrow { font-size: 32rpx; color: #D1D5DB; flex-shrink: 0; }
+/* ★ 云端归档加载入口 */
+.archive-load {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+  background: var(--color-primary-light);
+  border-radius: 14rpx;
+  padding: 20rpx;
+  margin-top: 16rpx;
+}
+.archive-load:active { opacity: 0.7; }
+
 /* 空状态 */
 .empty-state { text-align: center; padding: 80rpx 40rpx; }
 .empty-icon { font-size: 72rpx; display: block; }
@@ -220,4 +233,24 @@
 }
 .theme-dark .intro-step-icon {
   background: rgba(99, 102, 241, 0.2);
+}
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .practice-title { font-size: 20px; }
+  .practice-progress { font-size: 13px; }
+  .cs-title, .csc-name, .hi-title, .history-title { font-size: 16px; }
+  .cs-article-name, .cs-date, .csc-desc, .hi-meta { font-size: 12px; }
+  .csc-status { font-size: 11px; }
+  .ns-text { font-size: 16px; }
+  .empty-text { font-size: 16px; }
+  .empty-desc { font-size: 13px; }
+  .intro-title { font-size: 20px; }
+  .intro-subtitle, .ib-text { font-size: 13px; }
+  .intro-step-name { font-size: 16px; }
+  .intro-step-desc { font-size: 12px; }
+  .iu-title { font-size: 16px; }
+  .iu-sub { font-size: 12px; }
+  .current-session, .new-session-btn, .intro-step { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .history-list { max-width: 720px; margin-left: auto; margin-right: auto; }
 }

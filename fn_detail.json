@@ -1,0 +1,100 @@
+- 数据加载中...
+- 获取函数信息中...
+{
+  "data": {
+    "Qualifier": "$LATEST",
+    "Description": "",
+    "Timeout": 15,
+    "InitTimeout": 65,
+    "MemorySize": 512,
+    "Runtime": "Nodejs16.13",
+    "VpcConfig": {
+      "VpcId": "",
+      "SubnetId": ""
+    },
+    "Environment": {
+      "Variables": []
+    },
+    "Handler": "index.main",
+    "UseGpu": "FALSE",
+    "Role": "TCB_QcsRole",
+    "CodeSize": 7638828,
+    "FunctionVersion": "$LATEST",
+    "FunctionName": "aiContextArticle",
+    "Namespace": "cloud1-d8gj73kil262dd09a",
+    "InstallDependency": "TRUE",
+    "Status": "Active",
+    "AvailableStatus": "Available",
+    "StatusDesc": "",
+    "FunctionId": "lam-g6upmlxd",
+    "L5Enable": "FALSE",
+    "DnsCache": "FALSE",
+    "EipConfig": {
+      "EipFixed": "FALSE",
+      "Eips": []
+    },
+    "ModTime": "2026-08-09 15:27:26",
+    "AddTime": "2026-07-17 11:42:44",
+    "Layers": [],
+    "DeadLetterConfig": {
+      "Type": "",
+      "Name": "",
+      "FilterType": ""
+    },
+    "OnsEnable": "FALSE",
+    "NodeType": "CPU",
+    "NodeSpec": "",
+    "SFType": null,
+    "PublicNetConfig": {
+      "PublicNetStatus": "ENABLE",
+      "EipConfig": {
+        "EipStatus": "DISABLE",
+        "EipAddress": []
+      }
+    },
+    "DeployMode": "code",
+    "ProtocolType": "",
+    "OverClockConfig": {
+      "TimeOut": 0
+    },
+    "DiskSize": 512,
+    "CpuSize": 0.4,
+    "Triggers": [],
+    "ResourceId": "scf-sh-g6upmlxd",
+    "ClsLogsetId": "1ba08b66-5be7-44bb-90d4-fb184c4c73a7",
+    "ClsTopicId": "563e5748-0399-4d2a-a8c0-b68f1629fcfd",
+    "LogFormat": "tcb-default",
+    "CodeInfo": "const cloud = require('wx-server-sdk')\r\ncloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })\r\n\r\nconst { callAI } = require('./aiProvider')\r\n\r\n\r\nconst db = cloud.database()\r\n\r\n\r\n// ★ 缓存配置\r\nvar CACHE_COLLECTION = 'context_article_cache'\r\nvar CACHE_TTL = 60 * 60 * 1000 // 1 小时\r\n\r\nfunction parseJSON(text) {\r\n  var s = (text || '').trim()\r\n  s = s.replace(/^```(?:json)?\\s*\\n?/i, '').replace(/\\n?\\s*```\\s*$/, '').trim()\r\n  try { return JSON.parse(s) } catch (e) {}\r\n  var m = s.match(/\\{[\\s\\S]*\\}/)\r\n  if (m) { try { return JSON.parse(m[0]) } catch (e2) {} }\r\n  return null\r\n}\r\n\r\n/**\r\n * ★ 查缓存：bankId + genre → 最近1小时内的文章\r\n * ★★ 修复：排除当前用户（excludeOpenid），避免同一用户的不同学习流复用自己的文章\r\n *   不同用户之间仍可共享缓存（减少 AI 并发压力）\r\n *\r\n *   ★ 实现方式：查询最近10条，在代码中遍历排除当前用户的文章\r\n *   （不用 db.command.neq，因为旧记录没有 ownerOpenid 字段，neq 会误匹配）\r\n */\r\nasync function getCache(bankId, genre, excludeOpenid) {\r\n  try {\r\n    var cutoff = Date.now() - CACHE_TTL\r\n    var res = await db.collection(CACHE_COLLECTION)\r\n      .where({ bankId: bankId, genre: genre, createdAt: db.command.gte(cutoff) })\r\n      .orderBy('createdAt', 'desc')\r\n      .limit(10)  // ★ 多取几条，代码中过滤后取第一条\r\n      .get()\r\n\r\n    if (res.data && res.data.length > 0) {\r\n      // ★ 在代码中遍历，排除当前用户的文章\r\n      for (var i = 0; i < res.data.length; i++) {\r\n        var item = res.data[i]\r\n        // 兼容新旧字段：ownerOpenid（新）或 _openid（系统自动注入）\r\n        var ownerOpenid = item.ownerOpenid || item._openid || ''\r\n        if (ownerOpenid !== excludeOpenid) {\r\n          console.log('[aiContextArticle] 📦 缓存命中（来自其他用户）| bankId:', bankId, '| genre:', genre, '| owner:', ownerOpenid ? ownerOpenid.slice(0, 8) : 'unknown')\r\n          return item.article\r\n        }\r\n      }\r\n      // 所有缓存都是当前用户的 → 不复用，调 AI 重新生成\r\n      console.log('[aiContextArticle] 缓存存在但全为当前用户，不复用 | bankId:', bankId, '| genre:', genre, '| 缓存数:', res.data.length)\r\n    }\r\n  } catch (e) {\r\n    console.warn('[aiContextArticle] getCache 异常:', e.message || e)\r\n  }\r\n  return null\r\n}\r\n\r\n/** ★ 存缓存（带 sessionId 和 ownerOpenid，供按需清理和排除） */\r\nasync function setCache(bankId, genre, article, sessionId, openid) {\r\n  try {\r\n    await db.collection(CACHE_COLLECTION).add({\r\n      data: {\r\n        bankId: bankId,\r\n        genre: genre,\r\n        article: article,\r\n        sessionId: sessionId || '',\r\n        ownerOpenid: openid || '',  // ★ 自定义字段，用于查询时排除当前用户\r\n        createdAt: Date.now()\r\n      }\r\n    })\r\n    console.log('[aiContextArticle] 📦 缓存已存储 | bankId:', bankId, '| genre:', genre, '| sessionId:', sessionId || '(无)', '| owner:', openid ? openid.slice(0, 8) : 'unknown')\r\n  } catch (e) {\r\n    // 集合不存在时自动创建后重试\r\n    if (e.errCode === -502005) {\r\n      try { await db.createCollection(CACHE_COLLECTION) } catch (e2) {}\r\n      try {\r\n        await db.collection(CACHE_COLLECTION).add({\r\n          data: {\r\n            bankId: bankId,\r\n            genre: genre,\r\n            article: article,\r\n            sessionId: sessionId || '',\r\n            ownerOpenid: openid || '',\r\n            createdAt: Date.now()\r\n          }\r\n        })\r\n      } catch (e3) {}\r\n    }\r\n  }\r\n}\r\n\r\n/** ★ 清理过期缓存（概率触发，避免每次都清理） */\r\nasync function cleanExpiredCache() {\r\n  if (Math.random() > 0.1) return // 10% 概率执行\r\n  try {\r\n    var cutoff = Date.now() - CACHE_TTL\r\n    await db.collection(CACHE_COLLECTION)\r\n      .where({ createdAt: db.command.lt(cutoff) })\r\n      .remove()\r\n  } catch (e) {}\r\n}\r\n\r\nexports.main = async (event) => {\r\n  var { bankId, genre, unusedWords, usedWords, sessionId, useGateway } = event\r\n\r\n  // ★ 用户确认后走资源点\r\n  if (useGateway) {\r\n    require('./aiProvider').enableGateway()\r\n  }\r\n\r\n  var words = unusedWords || event.wordList || []\r\n  if (!words || !Array.isArray(words) || words.length === 0) {\r\n    return { ok: false, error: '缺少未使用单词列表' }\r\n  }\r\n\r\n  // ★ 获取当前用户 openid（用于缓存排除）\r\n  var wxCtx = cloud.getWXContext()\r\n  var openid = (wxCtx && wxCtx.OPENID) || ''\r\n\r\n  // ★ 1. 查缓存（排除当前用户，避免同一用户复用自己的文章）\r\n  var cached = await getCache(bankId, genre, openid)\r\n  if (cached) {\r\n    // 异步清理过期缓存\r\n    cleanExpiredCache()\r\n    return { ok: true, data: cached, cached: true }\r\n  }\r\n\r\n  // 2. 缓存未命中 → 调 AI 生成\r\n  var unusedStr = words.slice(0, 500).join(', ')\r\n  var usedList = usedWords || []\r\n  var usedStr = usedList.slice(0, 200).join(', ')\r\n\r\n  var genreMap = {\r\n    story: '故事（有情节、人物、冲突和结局）',\r\n    news: '新闻报道（客观简洁，有导语和正文）',\r\n    science: '科普文章（解释原理，逻辑清晰）',\r\n    essay: '散文（抒情优美，有画面感）',\r\n    argument: '议论文（有论点、论据、论证过程）',\r\n    daily: '日常叙事（生活化场景，对话自然）',\r\n    // ★ 前端 13 种文体风格：每种映射到真实体裁描述，杜绝\"样子货\"\r\n    scifi: '科幻设定故事（未来世界、星际冒险、科技想象，充满惊奇感）',\r\n    mystery: '悬疑推理故事（充满悬念与反转，侦探破案或谜题解开）',\r\n    travel: '旅行见闻（异国他乡的奇遇与发现，场景描写生动，有游记感）',\r\n    comedy: '生活喜剧（日常生活中的幽默故事，语言轻松诙谐，有笑点）',\r\n    campus: '校园故事（校园里的青春与成长，人物对话自然，有校园气息）',\r\n    workplace: '职场故事（职场中的挑战与收获，办公室场景真实，有职场张力）',\r\n    history: '历史奇遇（穿越时空或历史背景下的传奇经历，有历史厚重感）',\r\n    fairy: '童话新编（奇幻纯真的童话世界，想象力丰富，结局温暖）',\r\n    friendship: '友情故事（真挚动人的友情故事，情感细腻，有共鸣）',\r\n    family: '家庭温情（温暖感人的家庭故事，亲情主题，细节动人）',\r\n    academic: '学术议论（严谨的学术论述与思辨，逻辑严密，有学术论文感）',\r\n    lyrical: '抒情散文（细腻深情的散文诗篇，语言优美，意象丰富）',\r\n    business: '商业报道（商业分析与财经报道，数据客观，有财经新闻感）',\r\n    kaoyan: '考研英语真题风格的学术文章（句式贴近考研阅读真题，多用长难句、学术词汇，风格严谨正式）',\r\n    ielts: '雅思考试风格的学术文章（贴近雅思阅读和写作 Task 2 的学术语篇，逻辑严密，衔接词丰富，正式书面语）',\r\n    // ★ 语境练习场·按词库真题风（四级/六级/高考）\r\n    cet4exam: '大学英语四级（CET-4）真题风格的阅读文章（贴近四级阅读真题：篇章主题典型、句式规范、难度适合四级水平，逻辑清晰）',\r\n    cet6exam: '大学英语六级（CET-6）真题风格的阅读文章（贴近六级阅读真题：长难句更多、词汇更高级、论证更复杂）',\r\n    gaokaoexam: '高考英语真题风格的阅读文章（贴近高考英语阅读理解：篇章地道、题目导向明显、难度适中，兼顾记叙文和说明文）'\r\n  }\r\n  var genreText = genreMap[genre] || genreMap.story\r\n\r\n  var systemPrompt = '你是一位专业的英语文学作家和英语教育专家。你擅长用生动、地道的英语创作各类体裁的文章，同时深谙英语学习者的认知规律。你的文章读起来像正式发表的专业文章，流畅自然，绝不会有生硬堆砌词汇的痕迹。你还擅长分析单词的常用度，能在文章中巧妙地让高频词构建骨架、低频词自然客串。'\r\n\r\n  var userPrompt = [\r\n    '基于以下\"未使用\"单词列表，创作一篇高质量的英语' + genreText + '。',\r\n    '',\r\n    '【核心原则】',\r\n    '1. 文章质量是第一优先级。写一篇真正好看、地道、自然的文章',\r\n    '2. 只能从以下\"未使用\"单词列表中选择词库单词融入文章',\r\n    '3. 你需要自己分析单词常用度：高频词多用，低频词少用或不用',\r\n    '4. 巧妙融入，绝不生硬堆砌，流畅度和自然度第一',\r\n    '5. 文章长度 500-1000 词，结构完整',\r\n    '6. 为后续完形填空和造句提供素材，选择核心单词作为出题重点',\r\n    '',\r\n    '【核心单词选择规则（重要）】',\r\n    '从文章中使用的词库单词中选择 15-20 个作为核心单词，选择时综合考虑以下维度：',\r\n    '1. 常用度：高频词优先（日常英语最高频使用的词），中频词适量，低频词少选',\r\n    '2. 语境适配度：优先选择与文章主题高度相关、在文中作用重要的单词',\r\n    '3. 词性多样性：名词、动词、形容词、副词各占一定比例，避免全是一种词性',\r\n    '4. 教学价值：优先选择值得学习者重点掌握的单词（用法丰富、搭配多、易混淆）',\r\n    '每个核心单词的 reason 字段要写详细的语法解释：说明该词在句中的语法作用、时态意义或语境重要性。例如：\"过去式went，因为段落描述过去发生的事，go是不规则动词\"或\"名词analysis，因为前面有冠词an，需要名词而非动词analyze\"或\"副词quickly修饰动词ran，表示动作方式\"',\r\n    '每个核心单词的 pos 字段标注词性（noun/verb/adjective/adverb/preposition/conjunction等）',\r\n    '',\r\n    '【未使用单词列表（只能从中选）】',\r\n    unusedStr,\r\n    ''\r\n  ]\r\n\r\n  if (usedStr) {\r\n    userPrompt.push('【已使用单词（请避开，不要再用）】')\r\n    userPrompt.push(usedStr)\r\n    userPrompt.push('')\r\n  }\r\n\r\n  userPrompt.push('【输出要求】严格返回 JSON（不要 markdown 包裹）：')\r\n  userPrompt.push('{')\r\n  userPrompt.push('  \"title\": \"文章标题（英文）\",')\r\n  userPrompt.push('  \"content\": \"文章正文纯文本，按段落用换行分隔\",')\r\n  userPrompt.push('  \"sentences\": [{\"en\": \"英文句子\", \"zh\": \"流畅的中文翻译\"}],')\r\n  userPrompt.push('  \"coreWords\": [')\r\n  userPrompt.push('    {\"word\": \"单词\", \"frequency\": \"high/medium/low\", \"reason\": \"语法解释：该词在句中的语法作用/时态意义/语境重要性（如：过去式，因为描述过去的事；名词，因为前面有冠词an）\", \"pos\": \"noun/verb/adjective/adverb等\"}')\r\n  userPrompt.push('  ],')\r\n  userPrompt.push('  \"usedWordsInArticle\": [\"文章中实际使用的词库单词（小写）\"],')\r\n  userPrompt.push('  \"grammarHighlights\": [{\"sentence\": \"英文句子\", \"grammar\": \"语法名称\", \"explanation\": \"用法说明\", \"example\": \"一个例句\"}],')\r\n  userPrompt.push('  \"tenseHighlights\": [{\"sentence\": \"英文句子\", \"tense\": \"时态名称\", \"explanation\": \"使用场景\", \"example\": \"一个例句\"}],')\r\n  userPrompt.push('  \"sentencePatterns\": [{\"sentence\": \"英文句子\", \"pattern\": \"句型名称\", \"structure\": \"结构公式\", \"analysis\": \"本句分析\", \"example\": \"一个例句\"}]')\r\n  userPrompt.push('}')\r\n  userPrompt.push('')\r\n  userPrompt.push('- sentences：按句号拆分，每句提供中文翻译')\r\n  userPrompt.push('- coreWords：15-20 个核心词库单词，标注常用度(frequency)、语法解释(reason：说明该词在句中的语法作用/时态/语境)、词性(pos)，综合常用度+语境适配+词性多样性选择')\r\n  userPrompt.push('- usedWordsInArticle：文章中实际使用的所有词库单词（小写）')\r\n  userPrompt.push('只返回 JSON。')\r\n\r\n  console.log('[aiContextArticle] 请求 | genre:', genre, '| 未使用:', words.length, '| 已使用:', usedList.length)\r\n\r\n  // ★ 带重试的请求（429 限流时自动等待重试）\r\n  var maxRetries = 2\r\n  var lastErr = null\r\n  var res = null\r\n\r\n  for (var attempt = 0; attempt <= maxRetries; attempt++) {\r\n    try {\r\n      res = await callAI({\r\n        messages: [\r\n          { role: 'system', content: systemPrompt },\r\n          { role: 'user', content: userPrompt.join('\\n') }\r\n        ]\r\n      })\r\n      break\r\n    } catch (e) {\r\n      lastErr = e\r\n      var msg = (e.message || '').toLowerCase()\r\n      var is429 = msg.indexOf('429') >= 0 || msg.indexOf('rate') >= 0 || msg.indexOf('busy') >= 0 || msg.indexOf('capacity') >= 0\r\n      if (is429 && attempt < maxRetries) {\r\n        var wait = 3000 * Math.pow(2, attempt)\r\n        console.log('[aiContextArticle] 429限流，第' + (attempt + 1) + '次重试，等待' + wait + 'ms')\r\n        await new Promise(function (r) { setTimeout(r, wait) })\r\n      } else {\r\n        break\r\n      }\r\n    }\r\n  }\r\n\r\n  if (!res) {\r\n    var errStr = (lastErr && lastErr.message) || '未知错误'\r\n    var is429Final = errStr.indexOf('429') >= 0 || errStr.indexOf('rate') >= 0\r\n    return {\r\n      ok: false,\r\n      error: is429Final ? 'AI服务繁忙，请等待10秒后重试' : '生成失败：' + errStr\r\n    }\r\n  }\r\n\r\n  try {\r\n    var content = res\r\n    var result = parseJSON(content)\r\n    if (!result) throw new Error('JSON解析失败: ' + (content || '').slice(0, 100))\r\n\r\n    var usedInArticle = result.usedWordsInArticle || []\r\n    var coverage = words.length > 0 ? Math.round((usedInArticle.length / words.length) * 1000) / 10 : 0\r\n    if (!result.wordCount && result.content) {\r\n      result.wordCount = result.content.split(/\\s+/).length\r\n    }\r\n\r\n    console.log('[aiContextArticle] ✅ 成功 | 标题:', result.title,\r\n      '| 用词:', usedInArticle.length, '| 覆盖率:', coverage + '%',\r\n      '| 核心词:', (result.coreWords || []).length)\r\n\r\n    var articleData = {\r\n      title: result.title || 'AI 语境短文',\r\n      content: result.content || '',\r\n      sentences: Array.isArray(result.sentences) ? result.sentences.filter(function (s) { return s && s.en && s.zh }) : [],\r\n      coreWords: Array.isArray(result.coreWords) ? result.coreWords.filter(function (c) { return c && c.word }) : [],\r\n      usedWordsInArticle: usedInArticle,\r\n      usedWords: usedInArticle,\r\n      coverage: coverage,\r\n      wordCount: result.wordCount || 0,\r\n      grammarHighlights: Array.isArray(result.grammarHighlights) ? result.grammarHighlights : [],\r\n      tenseHighlights: Array.isArray(result.tenseHighlights) ? result.tenseHighlights : [],\r\n      sentencePatterns: Array.isArray(result.sentencePatterns) ? result.sentencePatterns : []\r\n    }\r\n\r\n    // ★ 3. 存缓存（带 sessionId 和 openid）\r\n    await setCache(bankId, genre, articleData, sessionId, openid)\r\n    // 异步清理过期缓存\r\n    cleanExpiredCache()\r\n\r\n    return { ok: true, data: articleData, cached: false }\r\n  } catch (err) {\r\n    console.error('[aiContextArticle] ❌ 失败:', err.message || err)\r\n    return { ok: false, error: '生成失败：' + (err.message || '请稍后重试') }\r\n  }\r\n}\r\n",
+    "CodeResult": "success",
+    "CodeError": "",
+    "ErrNo": 0,
+    "Tags": [],
+    "AccessInfo": {
+      "Host": "",
+      "Vip": ""
+    },
+    "Type": "Event",
+    "CfsConfig": {
+      "CfsInsList": []
+    },
+    "CosFsConfig": {
+      "CosFsInsList": []
+    },
+    "GooseFsConfigs": [],
+    "StatusReasons": [],
+    "AsyncRunEnable": "FALSE",
+    "TraceEnable": "FALSE",
+    "LogType": "normal",
+    "IgnoreSysLog": false,
+    "ProtocolParams": null,
+    "ImageConfig": null,
+    "ApmConfig": null,
+    "InstanceConcurrencyConfig": null,
+    "IntranetConfig": {
+      "IpFixed": "DISABLE"
+    },
+    "Plugins": [],
+    "ClusterName": "ap-shanghai-tcb-cube-1",
+    "RequestId": "1f9094ba-7c74-4cb4-a60e-07ee56fb69cf"
+  }
+}

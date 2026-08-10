@@ -743,3 +743,19 @@
 .theme-dark .pp-custom { border-color: var(--color-divider); }
 .theme-dark .pp-custom-label { color: var(--color-text-secondary); }
 .theme-dark .ety-text { color: var(--color-text-secondary); }
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .word-card { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .word-text { font-size: 44px; }
+  .word-sound { font-size: 28px; }
+  .skip-text, .skip-icon { font-size: 15px; }
+  .btn-hidemean, .back-text, .wordlist-text { font-size: 13px; }
+  .back-icon, .wordlist-icon { font-size: 15px; }
+  .slogan-text { font-size: 14px; }
+  .mr-icon { font-size: 28px; }
+  .ety-label { font-size: 12px; }
+  .ety-text { font-size: 13px; }
+  .bottom-bar { max-width: 720px; margin: 0 auto; }
+  .card-area-inner { max-width: 720px; margin: 0 auto; }
+}

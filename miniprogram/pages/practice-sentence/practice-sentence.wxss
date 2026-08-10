@@ -88,3 +88,31 @@
 .theme-dark .wcs-phonetic, .theme-dark .gi-q, .theme-dark .fb-text { color: var(--color-text-secondary); }
 .theme-dark .word-card-single { border-color: var(--color-primary-lighter); background: var(--color-primary-bg); }
 .theme-dark .ai-gen-tag { color: #A78BFA; background: rgba(139,92,246,0.15); }
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .sc-title { font-size: 18px; }
+  .sc-score { font-size: 13px; }
+  .word-card-single { max-width: 640px; margin-left: auto; margin-right: auto; padding: 20px 24px; }
+  .wcs-word { font-size: 30px; }
+  .wcs-phonetic { font-size: 14px; }
+  .wcs-pos { font-size: 12px; }
+  .wcs-meaning { font-size: 14px; }
+  .reference-area, .guide-area, .input-area, .feedback-area { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .ref-title, .guide-title { font-size: 14px; }
+  .rs-en { font-size: 13px; }
+  .rs-zh { font-size: 12px; }
+  .gi-label { font-size: 13px; width: 60px; }
+  .gi-q { font-size: 12px; }
+  .gi-ex { font-size: 11px; }
+  .ge-text { font-size: 13px; }
+  .sc-input { font-size: 15px; }
+  .sc-submit { font-size: 15px; padding: 12px; }
+  .fb-score { font-size: 15px; }
+  .fb-feedback { font-size: 15px; }
+  .fb-label { font-size: 13px; }
+  .fb-text { font-size: 13px; }
+  .fb-suggestion { font-size: 14px; }
+  .action-btn { font-size: 15px; padding: 12px 0; }
+  .sc-actions { max-width: 720px; left: 50%; transform: translateX(-50%); }
+}

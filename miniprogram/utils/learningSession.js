@@ -102,7 +102,8 @@ function saveArticle(bankId, sessionId, article) {
       usedWords: article.usedWords || [],
       grammarHighlights: article.grammarHighlights || [],
       tenseHighlights: article.tenseHighlights || [],
-      sentencePatterns: article.sentencePatterns || []
+      sentencePatterns: article.sentencePatterns || [],
+      bankId: bankId || ''  // ★ 内嵌 bankId：学习流恢复时子页面（完形填空等）依赖它定位存储键
     },
     currentStep: 2
   })

@@ -997,11 +997,13 @@ Page({
     this.onGenerate()
   },
 
-  /** 换一批单词（清空选择） */
+  /** 换一批单词（清空选择，回到选词区重新勾选）
+   *  ★ 之前清空后直接调 onGenerate → 必弹"至少需要3个单词"，功能失效 */
   onChangeWords() {
     this._selectedWordsCache = null
-    this.setData({ selectedMap: {}, selectedCount: 0 })
-    this.onGenerate()
+    this.setData({ selectedMap: {}, selectedCount: 0, article: null })
+    // 滚回顶部选词区
+    wx.pageScrollTo({ scrollTop: 0, duration: 200 })
   },
 
   // ===== 付费弹窗 =====

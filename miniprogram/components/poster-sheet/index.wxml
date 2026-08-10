@@ -1,5 +1,5 @@
 <!-- 海报半屏弹层：上滑弹出，下滑/点遮罩/点✕ 关闭 -->
-<view class="ps-mask" wx:if="{{show}}" bindtap="onMaskTap">
+<view class="ps-mask {{themeClass}}" wx:if="{{show}}" bindtap="onMaskTap">
   <view class="ps-sheet" style="transform: translateY({{dragY}}px);" catchtap="noop">
     <!-- 顶部抓手区（下滑关闭手势只绑定在这里，不拦截内容滚动） -->
     <view class="ps-grip"

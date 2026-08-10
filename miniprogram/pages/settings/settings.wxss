@@ -523,3 +523,19 @@
 .theme-dark .wd-paid-tag { color: var(--color-warning); border-color: rgba(251,191,36,0.35); }
 .theme-dark .wd-btn-disabled { color: var(--color-text-hint); }
 .theme-dark .bank-tag { background: rgba(33,33,44,0.85); }
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .page { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .dm-name, .nc-title { font-size: 16px; }
+  .dm-desc, .nc-desc { font-size: 12px; }
+  .dm-btn { font-size: 14px; padding: 8px 16px; }
+  .dm-sync-label, .dm-sync-time { font-size: 12px; }
+  .dm-sync-label { width: 80px; }
+  .member-btn { height: 44px; line-height: 44px; font-size: 16px; }
+  .nc-switch { width: 44px; height: 24px; border-radius: 12px; }
+  .nc-dot { width: 20px; height: 20px; top: 2px; left: 2px; }
+  .nc-switch.on .nc-dot { left: 22px; }
+  .maint-row { font-size: 15px; padding: 14px 12px; }
+  .guide-card, .manual-card { max-width: 640px; }
+}

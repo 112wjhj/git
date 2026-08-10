@@ -137,3 +137,17 @@
   font-size: 22rpx;
   color: #9CA3AF;
 }
+
+/* ★ 夜间模式 */
+.theme-dark .pp-sheet { background: var(--color-card); }
+.theme-dark .pp-title, .theme-dark .pp-freq-item-title { color: var(--color-text); }
+.theme-dark .pp-option { color: var(--color-text); background: var(--color-fill); }
+.theme-dark .pp-option.active { color: var(--color-primary); background: var(--color-primary-light); border-color: var(--color-primary); }
+.theme-dark .pp-custom { border-color: var(--color-divider); }
+.theme-dark .pp-custom-label { color: var(--color-text-secondary); }
+.theme-dark .pp-custom-input { background: var(--color-fill); color: var(--color-text); }
+.theme-dark .pp-freq-item { border-color: var(--color-border); }
+.theme-dark .pp-freq-item.active { border-color: var(--color-primary); background: var(--color-primary-light); }
+.theme-dark .pp-freq-item.active .pp-freq-item-title { color: var(--color-primary); }
+.theme-dark .pp-preview { color: var(--color-primary); }
+.theme-dark .pp-custom-btn { color: var(--color-primary); background: var(--color-primary-light); }

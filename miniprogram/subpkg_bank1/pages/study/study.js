@@ -132,7 +132,6 @@ Page({
     exampleZh: '',      // 当前单词例句（中文）
     exampleZhShown: false,  // ★ 例句中文翻译是否展开
     studyTip: '',           // ★ 场景1：学习结束时的背词方法提示
-    exampleLoading: true,
     azIndex: [],
     activeLetter: '',
     // ★ 学习完成面板的"开启复习提醒"按钮数据
@@ -784,7 +783,7 @@ Page({
     if (!wp || (wp.stage || 0) < 4) return
 
     var hesitateMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
-    if (hesitateMs < 8000) return
+    if (hesitateMs < 5000) return
 
     // 检查重复次数（最多3次）
     var count = this._smartRepeatCount[w.id] || 0

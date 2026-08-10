@@ -97,3 +97,39 @@
 
 /* ★ 夜间模式：golden 卡片浅色渐变 → 深色暖调渐变 */
 .theme-dark .reader-golden { background: linear-gradient(135deg, var(--color-card) 0%, var(--color-warning-light) 100%); }
+
+/* ★ 夜间模式：硬编码深色文字 → 主题变量（否则暗底深字不可读） */
+.theme-dark .article-title, .theme-dark .kc-name, .theme-dark .cw-word,
+.theme-dark .cw-section-title, .theme-dark .wp-word { color: var(--color-text); }
+.theme-dark .sentence-en-words > text, .theme-dark .word-clickable,
+.theme-dark .tt-text, .theme-dark .kc-text, .theme-dark .kc-analysis,
+.theme-dark .grammar-list-header, .theme-dark .grammar-list-sentence { color: var(--color-text); }
+.theme-dark .wp-meaning { color: var(--color-text-secondary); }
+.theme-dark .knowledge-card, .theme-dark .grammar-list-item,
+.theme-dark .cw-item { border-color: var(--color-border); }
+.theme-dark .word-bank { color: var(--color-primary); }
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .reader-page { max-width: 720px; margin: 0 auto; }
+  .article-title { font-size: 19px; }
+  .article-genre { font-size: 12px; }
+  .tt-text { font-size: 14px; }
+  .sentence-en-words > text { font-size: 16px; }
+  .article-content { line-height: 1.9; }
+  .kc-label { font-size: 12px; }
+  .kc-text { font-size: 14px; }
+  .kc-name { font-size: 13px; }
+  .kc-analysis { font-size: 13px; }
+  .golden-text { font-size: 16px; }
+  .golden-zh { font-size: 13px; }
+  .coverage-title, .coverage-word { font-size: 12px; }
+  .cw-section-title { font-size: 16px; }
+  .cw-word { font-size: 15px; }
+  .cw-reason { font-size: 13px; }
+  .grammar-list-header { font-size: 14px; }
+  .grammar-list-sentence { font-size: 13px; }
+  .grammar-list-explanation { font-size: 12px; }
+  .wp-word { font-size: 22px; }
+  .wp-meaning { font-size: 15px; }
+}

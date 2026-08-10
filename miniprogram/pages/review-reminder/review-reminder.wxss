@@ -24,3 +24,27 @@
 .wp-word { font-size: 40rpx; font-weight: 800; color: #1A1A2E; display: block; margin-bottom: 12rpx; }
 .wp-meaning { font-size: 28rpx; color: #374151; line-height: 1.6; display: block; }
 .wp-meaning.empty { color: #9CA3AF; font-style: italic; }
+
+/* ★ 夜间模式：硬编码深色文字 → 主题变量 */
+.theme-dark .rr-title { color: var(--color-text); }
+.theme-dark .seg-text, .theme-dark .word-clickable { color: var(--color-text); }
+.theme-dark .wp-word { color: var(--color-text); }
+.theme-dark .wp-meaning { color: var(--color-text-secondary); }
+.theme-dark .rr-hint { color: var(--color-warning-dark); }
+.theme-dark .word-review { color: var(--color-warning-dark); }
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .rr-title { font-size: 18px; }
+  .rr-hint { font-size: 13px; }
+  .article-area { max-width: 720px; margin-left: auto; margin-right: auto; padding: 16px 20px; }
+  .seg-text, .word-clickable, .word-review { font-size: 16px; }
+  .sentence-content { line-height: 2.2; }
+  .sentence-zh { font-size: 13px; }
+  .rr-complete-btn { font-size: 15px; padding: 12px; }
+  .rr-actions { max-width: 720px; left: 50%; transform: translateX(-50%); }
+  .wp-word { font-size: 22px; }
+  .wp-meaning { font-size: 15px; }
+}
+
+/* 夜间模式 */

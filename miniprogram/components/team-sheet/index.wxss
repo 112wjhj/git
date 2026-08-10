@@ -442,3 +442,13 @@
   color: #999;
   padding: 8rpx 0;
 }
+
+/* ★ 夜间模式 */
+.theme-dark .ts-sheet { background: var(--color-bg); }
+.theme-dark .ts-title { color: var(--color-text); }
+.theme-dark .ts-handle { background: var(--color-fill-hover); }
+.theme-dark .ts-close { color: var(--color-text-hint); }
+.theme-dark .ts-reward-card { background: var(--color-card); }
+.theme-dark .ts-reward-title { color: var(--color-primary); }
+.theme-dark .ts-reward-sub { color: var(--color-text-hint); }
+.theme-dark .ts-reward-close { color: var(--color-text-hint); }

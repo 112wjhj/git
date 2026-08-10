@@ -40,11 +40,13 @@ Component({
     membersExpanded: false,  // ★ 成员列表默认收起（摘要行显示人数）
     dragY: 0,
     showTeamReward: false,   // ★ 搭子连续打卡奖励弹窗
-    teamRewardCoupon: null
+    teamRewardCoupon: null,
+    themeClass: ''
   },
 
   observers: {
     show(val) {
+      this._syncTheme()
       if (!val) return
       var opts = this.data.options || {}
       if (opts.joinTeamId) {
@@ -73,6 +75,15 @@ Component({
   },
 
   methods: {
+    /** 夜间模式同步 */
+    _syncTheme() {
+      try {
+        var dark = wx.getStorageSync('themeMode') === 'dark'
+        var tc = dark ? 'theme-dark' : ''
+        if (this.data.themeClass !== tc) this.setData({ themeClass: tc })
+      } catch (e) {}
+    },
+
     // ===== 弹层交互 =====
     onMaskTap() { this.onClose() },
     noop() {},

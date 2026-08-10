@@ -35,7 +35,8 @@ var EXCLUDE_PREFIXES = [
   'qb_syncq_',               // 同步队列（临时）
   'qb_common_examples',      // ★ 公共例句库缓存（含 __N 分块，共 2.3MB，可从云端重新下载）
                              //   ★ 必须前缀匹配：分块 key（qb_common_examples__0 等）也要排除
-  'qb_static_'               // ★ 静态数据缓存（基础词表/音节/词根，可从云端 staticDataLoader 重新下载）
+  'qb_static_',              // ★ 静态数据缓存（基础词表/音节/词根，可从云端 staticDataLoader 重新下载）
+  'qb_examples_'             // ★ 分词库例句缓存（可从云端重新下载，单库数百 KB，排除防备份膨胀）
 ]
 // ★ 排除单 key
 var EXCLUDE_KEYS = [
@@ -86,6 +87,20 @@ function collectData() {
     var key = keys[i]
     if (!shouldBackup(key)) continue
     var raw
+    // ★ 自定义词库分块处理：主 key 只是 {__chunks:N} 清单，
+    //   直接备份清单会导致恢复后缺块丢失（云端无法重新下载自定义词库）
+    //   → 用 readBank 读拼装后的全量数据入备份
+    if (key.indexOf('qb_bank_custom_') === 0 && !/__\d+$/.test(key)) {
+      try {
+        var bankStorage = require('./bankStorage')
+        var fullBank = bankStorage.readBank(key.substring('qb_bank_'.length))
+        if (fullBank) {
+          data[key] = fullBank
+          jsonKeys.push(key)
+          continue
+        }
+      } catch (e) {}
+    }
     try { raw = wx.getStorageSync(key) } catch (e) { continue }
     // ★ 兼容 dataManager 的 JSON 字符串存储：解析成对象/数组后备份，瘦身才能生效、体积最小
     if (typeof raw === 'string') {
@@ -757,6 +772,17 @@ async function restore() {
     if (bk.indexOf('qb_unknown_words_') === 0 && Array.isArray(writeVal)) {
       _enrichUnknownWords(writeVal, bk.substring('qb_unknown_words_'.length))
     }
+    // ★ 自定义词库：走 writeBank（超 950KB 自动分块），直接 setStorageSync 大单 key 会写失败
+    if (bk.indexOf('qb_bank_custom_') === 0 && !/__\d+$/.test(bk) && writeVal && typeof writeVal === 'object') {
+      try {
+        require('./bankStorage').writeBank(bk.substring('qb_bank_'.length), writeVal)
+        continue
+      } catch (e) {
+        console.error('[backup] ❌ 写入失败:', bk, '|', e.message || e)
+        failedKeys.push(bk)
+        continue
+      }
+    }
     // ★ 写回格式与本地存储约定一致：JSON 字符串 key → JSON.stringify；其他（微信原生对象/数组/字符串）→ 原样
     var writeRaw = writeVal
     if (writeVal !== null && typeof writeVal === 'object') {
@@ -802,8 +828,8 @@ async function restore() {
   }
   // 8. 恢复成功后，记录备份时间到本地（用于展示"上次备份时间"）
   if (parsed.backupTime) {
-    wx.setStorageSync('lastBackupTime', parsed.backupTime)
-    wx.setStorageSync('lastBackupFileID', fileID)
+    try { wx.setStorageSync('lastBackupTime', parsed.backupTime) } catch (e) {}
+    try { wx.setStorageSync('lastBackupFileID', fileID) } catch (e) {}
   }
   console.log('[backup] ✅ 恢复成功, 备份时间:', formatTime(parsed.backupTime))
   return { ok: true, time: parsed.backupTime }

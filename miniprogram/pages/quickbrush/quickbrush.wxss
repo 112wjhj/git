@@ -157,6 +157,23 @@
   font-weight: 600;
   border-radius: 40rpx;
 }
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .quick-back, .quick-title { font-size: 15px; }
+  .quick-progress { font-size: 13px; }
+  .quick-card { max-width: 640px; margin: 0 auto; padding: 32px 28px; }
+  .quick-word { font-size: 42px; }
+  .quick-phonetic { font-size: 15px; margin-bottom: 20px; }
+  .quick-pos { font-size: 13px; }
+  .quick-primary { font-size: 19px; }
+  .quick-rest { font-size: 16px; }
+  .quick-actions { max-width: 640px; margin: 0 auto; width: 100%; }
+  .qbtn { height: 48px; font-size: 16px; border-radius: 24px; }
+  .empty-title { font-size: 18px; }
+  .empty-msg { font-size: 14px; }
+  .empty-btn { font-size: 15px; }
+}
+
 /* ===== 夜间模式覆盖（日间视觉不变，暗色适配） ===== */
 .theme-dark .quick-title { color: var(--color-text); }
 .theme-dark .quick-progress { color: var(--color-primary); }

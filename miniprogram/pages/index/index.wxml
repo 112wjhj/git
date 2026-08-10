@@ -142,7 +142,7 @@
 
     <!-- ★ 学习趋势柱状图（7天/30天切换，Canvas 2D 绘制） -->
     <!-- ★ 弹窗显示时隐藏 Canvas，防止原生组件层级穿透 -->
-    <study-chart wx:if="{{hasPlan && !showDebug && !showBankSwitch && !showAdjustParts && !showGuide}}"></study-chart>
+    <study-chart wx:if="{{hasPlan && !showDebug && !showBankSwitch && !showAdjustParts && !showGuide && !showComplete}}"></study-chart>
 
   </block>
 

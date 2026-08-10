@@ -53,3 +53,16 @@
   color: #4B5563;
   line-height: 1.7;
 }
+
+/* ★ 夜间模式：硬编码深色文字 → 主题变量（否则暗底深字不可读） */
+.theme-dark .agreement-title { color: var(--color-text); border-bottom-color: var(--color-divider); }
+.theme-dark .agreement-section-title { color: var(--color-text); }
+.theme-dark .agreement-text { color: var(--color-text-secondary); }
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .agreement-page { max-width: 720px; margin: 0 auto; }
+  .agreement-title { font-size: 19px; }
+  .agreement-section-title { font-size: 16px; }
+  .agreement-text { font-size: 14px; }
+}

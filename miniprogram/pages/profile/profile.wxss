@@ -439,9 +439,9 @@
   transition: all 0.2s var(--ease-out);
 }
 
-/* 已打卡：靛蓝渐变实心圆 */
+/* 已打卡：绿色渐变实心圆 */
 .cal-day.has-study .cal-day-num {
-  background: linear-gradient(135deg, var(--color-primary) 0%, #818CF8 100%);
+  background: linear-gradient(135deg, var(--color-success) 0%, #34D399 100%);
   color: #fff;
   font-weight: 700;
   box-shadow: inset 0 -2rpx 4rpx rgba(0,0,0,0.08);
@@ -501,7 +501,7 @@
   top: 50%;
   width: calc(50% + 2rpx);
   height: 3rpx;
-  background: linear-gradient(90deg, transparent, var(--color-primary-light));
+  background: linear-gradient(90deg, transparent, var(--color-success-light));
   transform: translateY(-50%);
   z-index: 0;
   pointer-events: none;
@@ -514,7 +514,7 @@
   top: 50%;
   width: calc(50% + 2rpx);
   height: 3rpx;
-  background: linear-gradient(90deg, var(--color-primary-light), transparent);
+  background: linear-gradient(90deg, var(--color-success-light), transparent);
   transform: translateY(-50%);
   z-index: 0;
   pointer-events: none;

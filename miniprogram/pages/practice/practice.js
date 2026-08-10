@@ -33,6 +33,11 @@ Page({
     viewSession: null,        // ★ 正在查看的历史学习流（非空时显示历史模式）
     historySessions: [],      // 所有学习流（含已完成）
     sessionCount: 0,
+    // ★ 云端归档学习流（本地保留 20 个以外的历史，按需下载）
+    archivedSessions: [],
+    archivedTotal: 0,
+    archivedLoaded: false,
+    archivedLoading: false,
     showPaywall: false,       // 付费弹窗
     showIntro: false,         // ★ 非会员：展示 5 步学习流介绍页
     isMember: false,          // ★ 是否会员（决定展示介绍页还是正常页面）
@@ -255,18 +260,10 @@ Page({
         url: '/pages/practice-cloze/practice-cloze?sessionId=' + session.sessionId + '&bankId=' + this.data.bankId
       })
     } else if (step === 4) {
-      // 第4步：造句挑战（即将上线）
-      wx.showModal({
-        title: '造句挑战',
-        content: '造句挑战功能即将上线，是否标记为完成并进入下一步？',
-        confirmText: '标记完成',
-        success: (res) => {
-          if (res.confirm) {
-            learningSession.saveSentence(this.data.bankId, session.sessionId, [])
-            this._loadSessions()
-            wx.showToast({ title: '已进入第5步', icon: 'none' })
-          }
-        }
+      // 第4步：造句挑战（★ 与 onStepTap 一致直接跳页面；此前弹"即将上线"是功能未上线时的遗留）
+      app.globalData.clozeArticleData = session.article
+      wx.navigateTo({
+        url: '/pages/practice-sentence/practice-sentence?sessionId=' + session.sessionId + '&bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName)
       })
     } else if (step === 5) {
       // 第5步：情景对话
@@ -293,6 +290,55 @@ Page({
     })
     // 滚动到顶部让用户看到 5 步
     wx.pageScrollTo({ scrollTop: 0, duration: 200 })
+  },
+
+  /** ★ 加载云端归档学习流（本地 20 个以外的历史，分页加载） */
+  async onLoadArchived() {
+    if (this.data.archivedLoading) return
+    this.setData({ archivedLoading: true })
+    try {
+      var res = await learningSession.getArchivedSessions(this.data.bankId, this.data.archivedSessions.length, 20)
+      var list = (res.list || []).map(function (s) {
+        return {
+          sessionId: s.sessionId,
+          status: s.status || 'completed',
+          currentStep: s.currentStep || 5,
+          articleTitle: (s.article && s.article.title) || s.articleTitle || '云端学习流',
+          createdStr: _formatDate(s.createdAt),
+          fromArchive: true
+        }
+      })
+      this.setData({
+        archivedSessions: this.data.archivedSessions.concat(list),
+        archivedTotal: res.total || 0,
+        archivedLoaded: true,
+        archivedLoading: false
+      })
+    } catch (e) {
+      this.setData({ archivedLoading: false })
+      wx.showToast({ title: '加载失败，请稍后重试', icon: 'none' })
+    }
+  },
+
+  /** ★ 点击云端归档学习流 → 下载完整数据后按历史流程查看 */
+  async onTapArchived(e) {
+    var sessionId = e.currentTarget.dataset.sessionid
+    if (!sessionId) return
+    wx.showLoading({ title: '加载中...', mask: true })
+    try {
+      var session = await learningSession.getArchivedSessionDetail(sessionId)
+      wx.hideLoading()
+      if (!session) { wx.showToast({ title: '加载失败', icon: 'none' }); return }
+      this.setData({
+        activeSession: session,
+        activeSteps: this._buildSessionSteps(session),
+        viewSession: session
+      })
+      wx.pageScrollTo({ scrollTop: 0, duration: 200 })
+    } catch (err) {
+      wx.hideLoading()
+      wx.showToast({ title: '加载失败，请稍后重试', icon: 'none' })
+    }
   },
 
   /** ★ 关闭历史学习流查看，回到当前学习流 */

@@ -509,6 +509,24 @@
   padding: 20rpx 0 10rpx;
 }
 
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .back-btn { font-size: 20px; }
+  .top-title { font-size: 16px; }
+  .tg, .ft { font-size: 12px; }
+  .pt { font-size: 13px; }
+  .pt-frq { font-size: 10px; }
+  .top-bar, .filter-bar, .parts-bar { padding-left: 16px; padding-right: 16px; }
+  .wlist { max-width: 800px; margin: 0 auto; width: 100%; }
+  .w-word { font-size: 15px; }
+  .w-phonetic { font-size: 11px; }
+  .w-mean-primary { font-size: 13px; }
+  .w-mean-rest, .w-pos { font-size: 12px; }
+  .w-more { font-size: 11px; }
+  .letter-group-header { font-size: 15px; }
+  .empty { font-size: 15px; }
+}
+
 /* ===== 夜间模式覆盖（日间视觉不变，暗色适配） ===== */
 .theme-dark .top-title { color: var(--color-text); }
 .theme-dark .tg { color: var(--color-text-hint); }

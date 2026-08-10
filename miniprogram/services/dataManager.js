@@ -1936,6 +1936,16 @@ function getMonthStudyDates(bankId) {
     }
   } catch (e) { /* 静默降级 */ }
 
+  // 3. ★ 合并打卡记录（qb_checkin_records 的日期键）
+  //   口径统一：纯复习达标产生的打卡日也算已打卡，
+  //   否则日历上显示漏卡、断签判定会误判
+  try {
+    const records = wx.getStorageSync(CHECKIN_RECORDS_KEY) || {}
+    for (const day in records) {
+      if (records[day]) studyDates.add(day)
+    }
+  } catch (e) { /* 静默降级 */ }
+
   return studyDates
 }
 

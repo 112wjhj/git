@@ -458,6 +458,23 @@
 }
 
 
+/* ===== 平板适配（var(--font-*) 已由全局平板块覆盖，这里只收硬编码项） ===== */
+@media (min-width: 768px) {
+  .quiz-area { max-width: 640px; margin: 0 auto; width: 100%; }
+  .quiz-word-text { font-size: 38px; }
+  .quiz-sound-icon { width: 22px; height: 22px; }
+  .opt-en { font-size: 12px; }
+  .opt-mark { font-size: 20px; }
+  .quiz-skip-hint { font-size: 12px; }
+  .quiz-option { padding: 14px 18px; }
+  .result-icon { font-size: 56px; }
+  .result-icon-wrap { width: 110px; height: 110px; }
+  .result-num { font-size: 56px; }
+  .result-num.total, .result-slash { font-size: 32px; }
+  .result-card { max-width: 480px; }
+  .btn-retry, .btn-home { height: 50px; }
+}
+
 /* ★ 夜间模式：页面浅色渐变背景 → 深色渐变 */
 .theme-dark.page { background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-warm) 100%); }
 /* ===== 夜间模式覆盖（日间视觉不变，暗色适配） ===== */

@@ -90,3 +90,23 @@
 .theme-dark .dh-arrow, .theme-dark .typing, .theme-dark .wr-arrow, .theme-dark .sw-arrow, .theme-dark .sw-source, .theme-dark .ai-disclaimer { color: var(--color-text-hint); }
 .theme-dark .dh-scene-detail, .theme-dark .sr-label, .theme-dark .sw-example { color: var(--color-text-secondary); }
 .theme-dark .ai-gen-tag { color: #A78BFA; background: rgba(139,92,246,0.15); }
+
+/* ===== 平板适配 ===== */
+@media (min-width: 768px) {
+  .dh-scene { font-size: 15px; }
+  .dh-scene-detail { font-size: 13px; }
+  .dh-stat { font-size: 12px; }
+  .chat-area { max-width: 720px; margin: 0 auto; width: 100%; }
+  .msg-text { font-size: 15px; }
+  .mc-text { font-size: 13px; }
+  .wr-title { font-size: 13px; }
+  .wr-word { font-size: 12px; }
+  .input-bar { max-width: 720px; margin: 0 auto; width: 100%; }
+  .ib-input { font-size: 15px; height: 40px; }
+  .ib-send { font-size: 14px; padding: 9px 16px; }
+  .sum-title { font-size: 19px; }
+  .sr-label, .sr-val, .sum-eval { font-size: 14px; }
+  .sum-btn { font-size: 15px; padding: 11px 0; }
+  .sw-word { font-size: 14px; }
+  .sw-example { font-size: 12px; }
+}

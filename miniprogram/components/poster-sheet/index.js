@@ -97,11 +97,13 @@ Component({
     canvasWpx: 0,
     canvasHpx: 0,
     dragY: 0,
-    title: '打卡海报'
+    title: '打卡海报',
+    themeClass: ''
   },
 
   observers: {
     show(val) {
+      this._syncTheme()
       if (val) {
         this._unloading = false
         this.setData({ posterUrl: '', dragY: 0 })
@@ -129,6 +131,15 @@ Component({
 
   methods: {
     // ====== 弹层交互 ======
+
+    /** 夜间模式同步 */
+    _syncTheme() {
+      try {
+        var dark = wx.getStorageSync('themeMode') === 'dark'
+        var tc = dark ? 'theme-dark' : ''
+        if (this.data.themeClass !== tc) this.setData({ themeClass: tc })
+      } catch (e) {}
+    },
 
     onMaskTap() { this.onClose() },
     noop() {},

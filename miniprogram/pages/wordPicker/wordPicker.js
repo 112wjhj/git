@@ -381,10 +381,8 @@ Page({
     this._filteredWords = filtered
     this._scrollTop = 0
 
-    var selectedCount = 0
-    for (var k = 0; k < this._allWords.length; k++) {
-      if (this._allWords[k].selected) selectedCount++
-    }
+    // ★ 已选数从全局 _selectedSet 统计（跨 Tab/份数勾选也计入，与回传口径一致）
+    var selectedCount = Object.keys(this._selectedSet).length
 
     var emptyHint = ''
     if (filtered.length === 0) {
@@ -492,10 +490,8 @@ Page({
       if (target) this._selectedSet[w.word.toLowerCase()] = true
       else delete this._selectedSet[w.word.toLowerCase()]
     }
-    var selectedCount = 0
-    for (var k = 0; k < this._allWords.length; k++) {
-      if (this._allWords[k].selected) selectedCount++
-    }
+    // ★ 已选数从全局 _selectedSet 统计（跨 Tab 口径一致）
+    var selectedCount = Object.keys(this._selectedSet).length
     this._selectedCount = selectedCount
     this.setData({ selectedCount: selectedCount })
     this._renderWindow()

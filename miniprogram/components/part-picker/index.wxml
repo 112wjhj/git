@@ -1,5 +1,5 @@
 <!-- ★ catch:tap="onClose" → 点蒙层关闭，且不冒泡到页面 -->
-<view class="pp-overlay" wx:if="{{show && _visible}}" catch:tap="onClose">
+<view class="pp-overlay {{themeClass}}" wx:if="{{show && _visible}}" catch:tap="onClose">
 
   <!-- ★ catch:tap="noop" → 阻断点击弹窗主体的冒泡，不会触发 onClose -->
   <view class="pp-sheet" catch:tap="noop">

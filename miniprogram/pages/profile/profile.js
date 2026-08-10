@@ -682,7 +682,9 @@ onExportBank() {
         isToday,
         hasStudy: hasStudy && !isFuture,
         isMakeup,
-        isFuture
+        isFuture,
+        // ★ 漏卡标记：过去的日期、非今天、无学习记录 → 淡红提示
+        isMissed: !isFuture && !isToday && !hasStudy
       })
     }
 
