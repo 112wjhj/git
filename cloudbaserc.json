@@ -37,7 +37,7 @@
     },
     {
       "name": "aiGenerateArticle",
-      "timeout": 60,
+      "timeout": 120,
       "memorySize": 1024,
       "runtime": "Nodejs18.15",
       "installDependency": true,

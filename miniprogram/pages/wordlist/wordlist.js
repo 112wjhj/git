@@ -1,6 +1,23 @@
 const dataManager = require('../../services/dataManager')
 const tts = require('../../services/ttsService')
 
+/** 缺音节表时的兜底分词（简单规则，与学习页一致）；无法拆分时返回原单词，保证永远显示单词本身 */
+function guessSyllables(word) {
+  if (!word || word.length < 2) return word
+  const w = word.toLowerCase()
+  const vowels = 'aeiouy'
+  const parts = []
+  let i = 0
+  while (i < w.length) {
+    let seg = w[i++]
+    while (i < w.length && vowels.indexOf(w[i]) === -1) seg += w[i++]
+    while (i < w.length && vowels.indexOf(w[i]) >= 0) seg += w[i++]
+    if (i < w.length && vowels.indexOf(w[i]) === -1) seg += w[i++]
+    parts.push(seg)
+  }
+  return parts.length <= 1 ? word : parts.join('-')
+}
+
 /** 从完整释义中剥离词性、切分首要/次要意思 */
 function parseMeaning(raw) {
   if (!raw) return { primary: '', rest: '', hasMore: false, pos: '' }
@@ -47,6 +64,7 @@ Page({
     partInfos: [],    // ★ 每份考频分布 [{part, high, mid, low}]
     partLimit: 5,     // ★ 份号栏折叠：默认一行显示的份数
     partsExpanded: false, // ★ 份号栏是否展开全部
+    showSyllables: false, // ★ 音节划分显示模式
   },
 
   _allWords: [],        // 全量未知词（含 part 字段）或已掌握词
@@ -62,6 +80,8 @@ Page({
     this._autoQuickMarked = options.quickMarked === '1'
     this._quickLimit = options.limit ? parseInt(options.limit) : 0
     dataManager.setCurrentBankId(bankId)
+    // ★ 音节划分模式：读取本地持久化的开关状态
+    try { this.setData({ showSyllables: !!wx.getStorageSync('qb_wordlist_syllables') }) } catch (e) {}
 
     if (this._mode === 'mastered') {
       this._initMastered(bankId)
@@ -341,6 +361,7 @@ Page({
         idx,
         word: w.word || '',
         phonetic: w.phonetic || '',
+        syllables: w.syllables || '',  // ★ 音节划分模式用（无则切换时补全）
         frq: w.frq || (this._frqMap && this._frqMap[w.id]) || 0,
         primary: parsed.primary,
         rest: parsed.rest,
@@ -363,6 +384,8 @@ Page({
     // 'all' 模式保持原序，不重排
 
     this.setData({ wlPart: part, words: words, markedCount: markedWords.length })
+    // ★ 音节划分模式开启时，为缺少音节数据的词补全
+    if (this.data.showSyllables) this._enrichSyllables()
     // ★ 预加载限制：低端机型只预加载前10个（减少并发网络请求）
     var perfConfig = getApp().globalData.perfConfig || { maxListItems: 999 }
     var wordTexts = words.map(function(w) { return w.word }).filter(Boolean)
@@ -403,6 +426,29 @@ Page({
   /** 切换释义列 */
   onToggleMeaning() {
     this.setData({ showMeaning: !this.data.showMeaning })
+  },
+
+  /** ★ 切换音节划分显示模式（状态本地持久化） */
+  onToggleSyllables() {
+    var on = !this.data.showSyllables
+    this.setData({ showSyllables: on })
+    try { wx.setStorageSync('qb_wordlist_syllables', on) } catch (e) {}
+    if (on) this._enrichSyllables()
+  },
+
+  /** ★ 为当前列表单词补音节数据（静态音节表 → 规则算法兜底，与学习页一致） */
+  _enrichSyllables() {
+    var sylMap = (getApp().globalData && getApp().globalData.syllablesMap) || {}
+    var words = this.data.words
+    var changed = false
+    for (var i = 0; i < words.length; i++) {
+      // ★ 只接受字符串音节数据（数字等异常值一律重算，避免 WXS 拆分崩溃导致单词不显示）
+      if (typeof words[i].syllables !== 'string' || !words[i].syllables) {
+        words[i].syllables = sylMap[words[i].word] || guessSyllables(words[i].word) || ''
+        changed = true
+      }
+    }
+    if (changed) this.setData({ words: words })
   },
 
   /** 切换筛选：全部 / 标记 */

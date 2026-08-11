@@ -78,11 +78,18 @@
           <text class="example-zh" wx:if="{{exampleZhShown}}">{{exampleZh}}</text>
           <text class="example-toggle" wx:else>{{exampleZh ? '点击展开翻译' : ''}}</text>
         </view>
+        <!-- ★ 相似词小标签（例句后独立区，视线看完例句再辨析，不挤词根） -->
+        <view class="cf-tags" wx:if="{{confusables.length > 0}}">
+          <text class="cf-label">易混词</text>
+          <block wx:for="{{confusables}}" wx:key="word">
+            <text class="cf-tag"><text class="cf-tag-word">{{item.word}}</text> <text class="cf-tag-brief">{{item.brief}}</text></text>
+            <text class="cf-tag-sep" wx:if="{{index < confusables.length - 1}}"> </text>
+          </block>
+        </view>
       </view>
       <view wx:else class="meaning-hidden" bindtap="onShowMeaning">
         <text class="meaning-hint-text">点击显示释义</text>
-        <!-- ★ 释义虚化预览：先看到模糊内容，勾起回忆 -->
-        <text class="meaning-preview">{{currentWord.meaning}}</text>
+        <!-- ★ 已删除"释义虚化预览"：mask-image 在部分机型失效导致释义直接泄露，用户反馈"遮住了还露一行字" -->
       </view>
 
       <!-- 标记按钮 + 造句按钮 -->

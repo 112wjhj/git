@@ -1953,8 +1953,288 @@
 .theme-dark .ai-gen-tag { color: #A78BFA; background: rgba(139,92,246,0.15); }
 
 .genre-card { position: relative; }
+/* ★ 热门主题（去你的岛） */
+.genre-hot {
+  border: 2rpx solid #FB7185;
+  background: linear-gradient(180deg, #FFF1F2 0%, #FFE4E6 100%);
+}
+.genre-hot-tag {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  font-size: 16rpx;
+  color: #BE123C;
+  background: #FFE4E6;
+  padding: 2rpx 8rpx;
+  border-radius: 8rpx;
+  font-weight: 700;
+}
+.theme-dark .genre-hot {
+  background: linear-gradient(180deg, #3F1D27 0%, #33232A 100%);
+  border-color: #9F4A5C;
+}
+.theme-dark .genre-hot-tag { color: #FDA4AF; background: rgba(190, 18, 60, 0.25); }
 .theme-dark .genre-vip {
   background: linear-gradient(180deg, #3E3318 0%, #332B14 100%);
   border-color: #8A6D2F;
 }
 .theme-dark .genre-vip .genre-label { color: #FDE68A; }
+
+/* ============================================================
+   ★ 全屏阅读器（"去你的岛"风格专属）
+   ============================================================ */
+.fs-reader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;   /* ★ 盖过 tab 栏（9999） */
+  background: #0F172A;
+}
+.fs-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 顶部栏（状态栏下方） */
+.fs-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx 12rpx;
+  z-index: 3;
+}
+.fs-close {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fs-close-x { font-size: 30rpx; color: #FFF; }
+.fs-top-title {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  letter-spacing: 6rpx;
+  text-align: center;
+  margin-bottom: 16rpx;
+  text-transform: uppercase;
+}
+.fs-close-placeholder { width: 60rpx; height: 60rpx; }
+
+/* ★ 全文滚动区：背景固定，内容滚动 */
+.fs-scroll {
+  position: absolute;
+  top: 0;
+  bottom: 90rpx;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+/* ★ 全文卡片：标题 + 正文 + 金句，上下滚动阅读（顶部 padding 由 JS 动态计算，避免被顶栏盖住） */
+.fs-card {
+  padding: 105px 44rpx 60rpx;
+}
+.fs-title {
+  font-size: 52rpx;
+  font-weight: 800;
+  color: #FFF;
+  text-align: center;
+  letter-spacing: 2rpx;
+  line-height: 1.25;
+}
+.fs-subtitle {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  margin: 12rpx 0 30rpx;
+  letter-spacing: 2rpx;
+}
+.fs-paragraph {
+  margin-bottom: 22rpx;
+  padding: 18rpx 24rpx;
+  background: rgba(10, 15, 30, 0.45);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+}
+.fs-para-line {
+  font-size: inherit;
+  line-height: inherit;
+  color: rgba(255, 255, 255, 0.95);
+  text-align: justify;
+  letter-spacing: 0.5rpx;
+  display: block;
+  word-break: break-word;
+}
+.fs-para-zh {
+  font-size: 22rpx;
+  color: rgba(255, 224, 178, 0.85);
+  line-height: 1.6;
+  margin-top: 10rpx;
+  display: block;
+}
+
+/* 金句区 */
+.fs-golden {
+  margin-top: 20rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+.fs-golden-line {
+  width: 56rpx;
+  height: 4rpx;
+  background: rgba(255, 224, 178, 0.8);
+  margin: 0 auto 16rpx;
+  border-radius: 2rpx;
+}
+.fs-golden-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #FFE0B2;
+  font-style: italic;
+  line-height: 1.6;
+  display: block;
+}
+.fs-golden-zh {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 10rpx;
+  line-height: 1.5;
+  display: block;
+}
+
+/* 底部提示 */
+.fs-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16rpx 0 calc(env(safe-area-inset-bottom) + 20rpx);
+  text-align: center;
+  z-index: 3;
+}
+.fs-footer-text {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2rpx;
+}
+
+/* 全屏阅读按钮（"去你的岛"风格，普通视图内） */
+.fs-reader-btn {
+  background: #FFF1F2;
+  border: 2rpx solid #FB7185;
+  color: #BE123C;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.fs-reader-btn:active { opacity: 0.7; }
+
+/* 隐藏截图 canvas（绘制用，移出视口；尺寸由 JS 按屏幕设置） */
+.fs-capture-canvas {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+}
+
+/* ============================================================
+   ★ 长按截图预览弹层（星光效果 → 预览 → 保存/分享）
+   ============================================================ */
+.fs-preview-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fs-preview-wrap {
+  width: 82%;
+  max-height: 85%;
+  background: #1E1B4B;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 12rpx 48rpx rgba(0, 0, 0, 0.5);
+}
+.fs-preview-img {
+  width: 100%;
+  max-height: 70%;
+  border-radius: 16rpx;
+  background: #0F172A;
+}
+
+/* 星光闪烁 */
+.fs-sparkle {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sparkle-star {
+  position: absolute;
+  color: #FFE0B2;
+  font-size: 40rpx;
+  animation: sparkleTwinkle 1.2s ease-in-out infinite;
+}
+.sparkle-star.s1 { top: 20%; left: 15%; animation-delay: 0s; }
+.sparkle-star.s2 { top: 15%; right: 20%; animation-delay: 0.2s; font-size: 28rpx; }
+.sparkle-star.s3 { top: 55%; left: 10%; animation-delay: 0.4s; font-size: 32rpx; }
+.sparkle-star.s4 { top: 60%; right: 12%; animation-delay: 0.1s; font-size: 24rpx; }
+.sparkle-star.s5 { top: 35%; left: 45%; animation-delay: 0.5s; font-size: 52rpx; }
+.sparkle-star.s6 { top: 75%; left: 50%; animation-delay: 0.3s; font-size: 30rpx; }
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+}
+.sparkle-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+  margin-top: 240rpx;
+}
+
+/* 操作按钮 */
+.fs-preview-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+  width: 100%;
+}
+.fs-preview-btn {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.fs-save {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #FFF;
+}
+.fs-share {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFF;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+.fs-preview-btn:active { opacity: 0.8; }

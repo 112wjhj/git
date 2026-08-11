@@ -37,7 +37,7 @@
   <!-- 音节拆分 WXS -->
   <wxs module="sy">
     function split(str) {
-      if (!str) return [];
+      if (typeof str !== 'string' || !str) return [];
       return str.split('-');
     }
     module.exports = { split: split };
@@ -93,6 +93,14 @@
           <text class="example-en">{{exampleEn}}</text>
           <text class="example-zh" wx:if="{{exampleZhShown}}">{{exampleZh}}</text>
           <text class="example-toggle" wx:else>{{exampleZh ? '点击展开翻译' : ''}}</text>
+        </view>
+        <!-- ★ 相似词小标签（例句后独立区，看完例句再辨析，不挤词根） -->
+        <view class="cf-tags" wx:if="{{confusables.length > 0}}">
+          <text class="cf-label">易混词</text>
+          <block wx:for="{{confusables}}" wx:key="word">
+            <text class="cf-tag"><text class="cf-tag-word">{{item.word}}</text> <text class="cf-tag-brief">{{item.brief}}</text></text>
+            <text class="cf-tag-sep" wx:if="{{index < confusables.length - 1}}"> </text>
+          </block>
         </view>
         </view>
         <view class="meaning-placeholder" wx:else>

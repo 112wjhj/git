@@ -41,7 +41,9 @@ Page({
     showPaywall: false,       // 付费弹窗
     showIntro: false,         // ★ 非会员：展示 5 步学习流介绍页
     isMember: false,          // ★ 是否会员（决定展示介绍页还是正常页面）
-    introSteps: INTRO_STEPS   // ★ 介绍页 5 步数据
+    introSteps: INTRO_STEPS,  // ★ 介绍页 5 步数据
+    sessionExpanded: false,   // ★ 学习流卡片默认收起（点击展开）
+    sessionSummary: ''        // ★ 收起时显示的摘要（如"精读进行中"）
   },
 
   _words: [],
@@ -115,13 +117,23 @@ Page({
       s.progressPercent = Math.round((s.currentStep / 5) * 100)
     })
 
+    // ★ 收起状态摘要（如"精读进行中"）
+    var summary = ''
+    if (current) {
+      var curStep = current.currentStep || 1
+      if (curStep > 5) summary = '已全部完成 ✓'
+      else summary = STEP_NAMES[curStep] + '进行中'
+    }
     this.setData({
       currentSession: current,
       historySessions: history,
       sessionCount: sessions.length,
       // ★ activeSession = 正在展示5步的会话（默认当前进行中的；点历史则切换）
       activeSession: current,
-      activeSteps: current ? this._buildSessionSteps(current) : []
+      activeSteps: current ? this._buildSessionSteps(current) : [],
+      sessionSummary: summary,
+      // ★ 默认收起；仅当无学习流时保持收起状态
+      sessionExpanded: this.data.sessionExpanded
     })
     console.log('[practice] 学习流: 总', sessions.length, '| 当前:', current ? '第' + current.currentStep + '步' : '无')
   },
@@ -274,6 +286,21 @@ Page({
         url: '/pages/practice-dialogue/practice-dialogue?sessionId=' + session.sessionId + '&bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName)
       })
     }
+  },
+
+  /** ★ 学习流卡片展开/收起切换 */
+  onToggleSession() {
+    this.setData({ sessionExpanded: !this.data.sessionExpanded })
+  },
+
+  /** ★ 专项训练入口（针对特殊句型/语法的沉浸式训练） */
+  onOpenSpecialTrain() {
+    // 付费判断
+    if (!getApp().vipCheck('context', this.data.bankId).ok) {
+      this.setData({ showPaywall: true })
+      return
+    }
+    wx.navigateTo({ url: '/pages/practice-special/practice-special?bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName) })
   },
 
   /** 查看历史学习流（展示 5 步流程，可自由跳转/重复进入） */

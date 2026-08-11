@@ -1,0 +1,45 @@
+<view class="page {{themeClass}}">
+  <!-- 标题 -->
+  <view class="header">
+    <view class="header-back" bindtap="onBack">
+      <text class="header-back-arrow">‹</text>
+    </view>
+    <view class="header-info">
+      <text class="header-title">专项训练</text>
+      <text class="header-sub">{{bankName}} · 时态 & 句式沉浸式强化</text>
+    </view>
+  </view>
+
+  <!-- 说明 -->
+  <view class="intro-card">
+    <view class="intro-icon-wrap"><image class="icon-repl intro-icon" src="/images/icons/target.png" mode="aspectFit" /></view>
+    <view class="intro-text">
+      <text class="intro-title">选一个语法点，练到形成语感</text>
+      <text class="intro-desc">时态篇：全文统一该时态；句式篇：大量使用该句型。完形填空、造句、对话都围绕它展开。</text>
+    </view>
+  </view>
+
+  <!-- 分组列表（可折叠） -->
+  <view class="group" wx:for="{{trainGroups}}" wx:key="name" wx:for-item="group">
+    <!-- ★ 分组头：点击展开/收起 -->
+    <view class="group-header" bindtap="onToggleGroup" data-name="{{group.name}}">
+      <view class="gh-icon-wrap"><image class="icon-repl gh-icon" src="{{group.icon}}" mode="aspectFit" /></view>
+      <view class="gh-info">
+        <text class="gh-name">{{group.name}}</text>
+        <text class="gh-desc">{{group.desc}}</text>
+      </view>
+      <text class="gh-count">{{group.items.length}} 项</text>
+      <text class="gh-arrow {{expandedGroups[group.name] ? 'open' : ''}}">▾</text>
+    </view>
+    <view class="grammar-list" wx:if="{{expandedGroups[group.name]}}">
+      <view class="grammar-card" wx:for="{{group.items}}" wx:key="key" wx:for-item="item"
+            bindtap="onSelectGrammar" data-key="{{item.key}}" data-name="{{item.name}}">
+        <view class="gc-info">
+          <text class="gc-name">{{item.name}}</text>
+          <text class="gc-desc">{{item.desc}}</text>
+        </view>
+        <text class="gc-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -44,8 +44,22 @@
     <text class="practice-progress">已练习 {{progress.used}}/{{progress.total}} 个单词（{{progress.percent}}%），第 {{progress.round}} 轮</text>
   </view>
 
-  <!-- 学习流 5 步（当前 或 查看的历史） -->
+  <!-- 学习流 5 步（当前 或 查看的历史）★ 默认收起，点击展开 -->
   <view class="current-session" wx:if="{{activeSession}}">
+    <!-- ★ 收起态：一行摘要（点击展开） -->
+    <view class="cs-collapsed" wx:if="{{!sessionExpanded}}" bindtap="onToggleSession">
+      <view class="cs-collapsed-left">
+        <image class="btn-icon" src="/images/icons/library.png" mode="aspectFit" />
+        <text class="cs-collapsed-title">{{viewSession ? '历史学习流' : '当前学习流'}}</text>
+        <text class="cs-collapsed-summary" wx:if="{{sessionSummary}}">{{sessionSummary}}</text>
+      </view>
+      <view class="cs-collapsed-right">
+        <text class="cs-collapsed-arrow">▾</text>
+      </view>
+    </view>
+
+    <!-- ★ 展开态：完整 5 步卡片 -->
+    <block wx:else>
     <view class="cs-header">
       <view class="cs-header-left">
         <view class="cs-title-row">
@@ -59,6 +73,7 @@
       <view class="cs-header-right">
         <text class="cs-close" wx:if="{{viewSession}}" bindtap="onCloseViewSession">返回当前 ✕</text>
         <text class="cs-date" wx:else>{{activeSession.createdStr}}</text>
+        <text class="cs-collapse-btn" bindtap="onToggleSession">▴</text>
       </view>
     </view>
 
@@ -85,6 +100,17 @@
 
     <!-- 流程提示：自由跳转/重复练习 -->
     <view class="cs-tip">{{viewSession ? '可以重新练习这个学习流的任意步骤' : '可以自由跳转到任意步骤，也可以重复练习想巩固的环节'}}</view>
+    </block>
+  </view>
+
+  <!-- ★ 专项训练入口（紧跟学习流卡片，不被遮挡） -->
+  <view class="special-train-btn" bindtap="onOpenSpecialTrain">
+    <view class="st-icon-wrap"><image class="icon-repl st-icon" src="/images/icons/target.png" mode="aspectFit" /></view>
+    <view class="st-info">
+      <text class="st-title">专项训练</text>
+      <text class="st-desc">针对特殊句型/语法，沉浸式强化练习</text>
+    </view>
+    <text class="st-arrow">›</text>
   </view>
 
   <!-- 开始新学习流 -->

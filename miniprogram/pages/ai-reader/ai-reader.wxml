@@ -109,12 +109,13 @@
           <image class="genre-emoji" src="/images/icons/sparkle.png" mode="aspectFit" />
           <text class="genre-label">推荐</text>
         </view>
-        <!-- 手动选择风格（会员专属风格 kaoyan/ielts 置顶 + 金色 VIP 徽章，其他风格所有用户可用） -->
-        <view class="genre-card {{selectedGenre === item.key ? 'active' : ''}} {{item.vipOnly ? 'genre-vip' : ''}} {{item.vipOnly && !isGenreVip ? 'locked' : ''}}"
+        <!-- 手动选择风格（会员专属风格 kaoyan/ielts 置顶 + 金色 VIP 徽章，其他风格所有用户可用；热门主题带🔥标记） -->
+        <view class="genre-card {{selectedGenre === item.key ? 'active' : ''}} {{item.vipOnly ? 'genre-vip' : ''}} {{item.vipOnly && !isGenreVip ? 'locked' : ''}} {{item.hot ? 'genre-hot' : ''}}"
               wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
           <text class="genre-emoji">{{item.emoji}}</text>
           <text class="genre-label">{{item.label}}</text>
           <text class="genre-vip-tag" wx:if="{{item.vipOnly}}">VIP</text>
+          <text class="genre-hot-tag" wx:if="{{item.hot}}">🔥热门</text>
         </view>
       </scroll-view>
     </view>
@@ -190,6 +191,10 @@
         <view class="article-actions">
           <view class="favorite-btn" catch:tap="onFavorite">
             <text>{{isFavorited ? '❤️ 已收藏' : '♡ 收藏'}}</text>
+          </view>
+          <!-- ★ "去你的岛"风格：全屏阅读入口 -->
+          <view class="fs-reader-btn" catch:tap="onOpenReaderFromView" wx:if="{{articleGenre && articleGenre.key === 'qunidao'}}">
+            <text>📖 全屏阅读</text>
           </view>
           <view class="highlight-btn {{highlightMode ? 'active' : ''}}" catch:tap="onToggleHighlightMode">
             <text><image class="icon-repl" src="/images/icons/write.png" mode="aspectFit" />{{highlightMode ? '标亮中' : '标亮'}}</text>
@@ -366,5 +371,65 @@
 
   <!-- ★ 海报半屏弹层（下滑关闭，不跳转页面） -->
   <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
+
+  <!-- ★ 全屏阅读器（"去你的岛"风格专属，覆盖全屏含 tab 栏） -->
+  <view class="fs-reader" wx:if="{{fullscreenReader}}" bindlongpress="onFsLongPress">
+    <image class="fs-bg" src="{{fsBgImage}}" mode="aspectFill" />
+    <!-- 顶部：仅保留关闭按钮（"去你的岛"标题随内容滚动） -->
+    <view class="fs-topbar" style="padding-top: {{fsStatusBarH + 12}}px;">
+      <view class="fs-close" bindtap="onCloseFullscreenReader">
+        <text class="fs-close-x">✕</text>
+      </view>
+      <view class="fs-close-placeholder"></view>
+    </view>
+
+    <!-- 全文阅读：背景固定，内容上下滚动 -->
+    <scroll-view scroll-y class="fs-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="fs-card" style="padding-top: {{fsTopPadding}}px;">
+        <view class="fs-top-title">去你的岛</view>
+        <view class="fs-title">{{fsTitle}}</view>
+        <view class="fs-subtitle">—— 关于"说不出口的爱" ——</view>
+
+        <view class="fs-paragraph" wx:for="{{fsParagraphs}}" wx:key="index" data-idx="{{index}}" bindtap="onFsToggleZh" style="font-size: {{fsFontSize}}px; line-height: {{fsLineH}}px;">
+          <!-- ★ 逐行渲染：标点跟词走，不单独成行 -->
+          <view class="fs-para-line" wx:for="{{item.lines}}" wx:for-item="line" wx:key="*this">{{line}}</view>
+          <text class="fs-para-zh" wx:if="{{item.showZh}}">{{item.zh}}</text>
+        </view>
+
+        <!-- 金句 -->
+        <view class="fs-golden" wx:if="{{fsGolden}}">
+          <view class="fs-golden-line"></view>
+          <text class="fs-golden-text">{{fsGolden}}</text>
+          <text class="fs-golden-zh" wx:if="{{fsGoldenZh}}">{{fsGoldenZh}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- ★ 长按截图预览弹层（星光效果 → 预览 → 保存/分享） -->
+    <view class="fs-preview-mask" wx:if="{{fsPreviewShow}}" catchtap="onFsPreviewClose">
+      <view class="fs-preview-wrap" catchtap="noop">
+        <!-- 星光闪烁效果 -->
+        <view class="fs-sparkle" wx:if="{{fsSparkling}}">
+          <view class="sparkle-star s1">✦</view>
+          <view class="sparkle-star s2">✦</view>
+          <view class="sparkle-star s3">✦</view>
+          <view class="sparkle-star s4">✦</view>
+          <view class="sparkle-star s5">✦</view>
+          <view class="sparkle-star s6">✦</view>
+          <text class="sparkle-text">正在生成精美卡片...</text>
+        </view>
+        <!-- 预览图 -->
+        <image wx:if="{{fsPreviewPath}}" class="fs-preview-img" src="{{fsPreviewPath}}" mode="aspectFit" />
+        <!-- 操作按钮 -->
+        <view class="fs-preview-actions" wx:if="{{fsPreviewPath}}">
+          <view class="fs-preview-btn fs-save" bindtap="onFsSave">保存截图</view>
+          <view class="fs-preview-btn fs-share" bindtap="onFsShare">分享给好友</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ★ 隐藏 canvas：长按截图用（绘制整卡 → 保存相册） -->
+    <canvas type="2d" id="fsCaptureCanvas" class="fs-capture-canvas" style="width:{{fsCanvasW}}px;height:{{fsCanvasH}}px;"></canvas>
+  </view>
 
 </view>

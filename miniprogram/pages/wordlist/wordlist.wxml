@@ -1,4 +1,12 @@
 <view class="page {{themeClass}}">
+  <!-- 音节拆分 WXS -->
+  <wxs module="sy">
+    function split(str) {
+      if (typeof str !== 'string' || !str) return [];
+      return str.split('-');
+    }
+    module.exports = { split: split };
+  </wxs>
   <!-- 顶栏 -->
   <view class="top-bar" wx:if="{{!quickMode}}">
     <text class="back-btn" bindtap="onBack">←</text>
@@ -6,6 +14,7 @@
     <view class="top-toggles">
       <text class="tg {{showWord ? 'on' : ''}}" bindtap="onToggleWord">单词</text>
       <text class="tg {{showMeaning ? 'on' : ''}}" bindtap="onToggleMeaning">释义</text>
+      <text class="tg {{showSyllables ? 'on' : ''}}" bindtap="onToggleSyllables">音节</text>
       <view class="tg tg-quick" bindtap="onQuickStart" wx:if="{{isMastered}}"><image class="btn-icon-sm" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
     </view>
   </view>
@@ -57,7 +66,9 @@
       <image class="icon-repl w-mark" src="/images/icons/pin.png" mode="aspectFit" wx:if="{{w.marked}}" />
       <text class="w-frq frq-{{w.frq}}" wx:if="{{w.frq}}">●</text>
       <view class="w-word-info">
-            <text class="w-word">{{w.word}}</text>
+            <!-- ★ 音节划分模式：按自然拼读音节分组显示（与学习页一致的交替配色） -->
+            <view class="w-word w-syl" wx:if="{{showSyllables && w.syllables}}"><block wx:for="{{sy.split(w.syllables)}}" wx:for-item="part" wx:for-index="si" wx:key="si"><text class="syl-{{si % 2 === 0 ? 'a' : 'b'}}">{{part}}</text><text class="syl-dot" wx:if="{{si < sy.split(w.syllables).length - 1}}">·</text></block></view>
+            <text class="w-word" wx:else>{{w.word}}</text>
             <text class="w-phonetic" wx:if="{{w.phonetic}}">{{w.phonetic}}</text>
           </view>
           <image class="icon-repl w-speaker" src="/images/icons/speaker.png" mode="aspectFit" catchtap="onWordTap" data-word="{{w.word}}" />

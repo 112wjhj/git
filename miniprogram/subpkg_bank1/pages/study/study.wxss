@@ -248,19 +248,7 @@
   color: #ADB5BD;
   letter-spacing: 4rpx;
 }
-/* ★ 释义虚化预览：模糊文字勾起回忆 */
-.meaning-preview {
-  margin-top: 12rpx;
-  font-size: 26rpx;
-  color: #6B7280;
-  line-height: 1.8;
-  max-height: 90rpx;
-  overflow: hidden;
-  position: relative;
-  text-align: center;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.15) 85%, rgba(0,0,0,0) 100%);
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.15) 85%, rgba(0,0,0,0) 100%);
-}
+/* ★ 释义虚化预览已移除（mask-image 兼容性差导致释义泄露） */
 .meaning-section {
   margin-top: 16rpx;
 }
@@ -692,3 +680,45 @@
 .theme-dark .ety-text { color: var(--color-text-secondary); }
 .theme-dark .sentence-gen-btn { color: var(--color-text-hint); }
 .theme-dark .btn-share { background: linear-gradient(135deg, var(--color-warning), #F97316); }
+
+/* ===== 相似词小标签（例句后独立区，蓝色系）===== */
+.cf-tags {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1rpx dashed var(--color-divider);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4rpx;
+}
+.cf-label {
+  font-size: 20rpx;
+  font-weight: 600;
+  color: var(--color-text-hint);
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+.cf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  background: var(--color-primary-light);
+  border: 1rpx solid var(--color-primary-lighter);
+  border-radius: 6rpx;
+  padding: 4rpx 12rpx;
+}
+.cf-tag-word {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+.cf-tag-brief {
+  font-size: 20rpx;
+  color: var(--color-primary-darker);
+}
+.cf-tag-sep {
+  font-size: 20rpx;
+  color: #D1D5DB;
+  margin: 0 2rpx;
+}

@@ -4,7 +4,24 @@ const wordBanks = require('../../services/wordBanks')
 const exampleLookup = require('../../utils/exampleLookup')
 const { getMotivationalText } = require('../../utils/motivationalTexts')
 const motivation = require('../../utils/motivation')
-const { editDist, lcsLen, jaccard, guessSyllables } = require('../../utils/stringDistance')
+const { editDist, lcsLen, jaccard } = require('../../utils/stringDistance')
+
+/** 缺音节表时的兜底分词（简单规则，与学习页一致）；无法拆分时返回原单词，保证永远显示单词本身 */
+function guessSyllables(word) {
+  if (!word || word.length < 2) return word
+  const w = word.toLowerCase()
+  const vowels = 'aeiouy'
+  const parts = []
+  let i = 0
+  while (i < w.length) {
+    let seg = w[i++]
+    while (i < w.length && vowels.indexOf(w[i]) === -1) seg += w[i++]
+    while (i < w.length && vowels.indexOf(w[i]) >= 0) seg += w[i++]
+    if (i < w.length && vowels.indexOf(w[i]) === -1) seg += w[i++]
+    parts.push(seg)
+  }
+  return parts.length <= 1 ? word : parts.join('-')
+}
 const aiArticleService = require('../../services/aiArticleService')
 const membershipService = require('../../services/membershipService')
 const wordDetailManager = require('../../utils/wordDetailManager')
@@ -275,6 +292,7 @@ Page({
     self._wordShowTime = Date.now()
     self._playCurrentWord()
     self._updateCurrentExample()
+    self._asyncBackfillMeanings(bankId)
 
     // 预载发音
     var wordTexts = words.map(function (w) { return w.word }).filter(Boolean)
@@ -422,9 +440,49 @@ Page({
     this._wordShowTime = Date.now()
     this._playCurrentWord()
     this._updateCurrentExample()
+    this._asyncBackfillMeanings(bankId)
     // 预载发音：先获取 fileID，再预取 tempURL，播放时秒播
     const wordsToPrefetch = (this.data.words || []).map(w => w.word)
     ttsService.preloadAndPrefetch(wordsToPrefetch).catch(() => {})
+  },
+
+  /** ★ 异步补全缺失的释义/音标：本地词库缓存缺失/损坏时，从云端下载词库兜底。
+   *  修复旧数据或备份恢复的设备上，复习页只有音节/例句/词根、没有音标释义的问题 */
+  _asyncBackfillMeanings(bankId) {
+    if (this._backfillTried || !bankId) return
+    var list = this.data.words || []
+    var need = false
+    for (var i = 0; i < list.length; i++) {
+      if (!list[i].meaning || !list[i].phonetic) { need = true; break }
+    }
+    if (!need) return
+    this._backfillTried = true
+    var self = this
+    wordBanks.getBank(bankId).then(function (bank) {
+      if (!bank || !bank.words) return
+      var map = {}
+      bank.words.forEach(function (bw) { if (bw && bw.id) map[bw.id] = bw })
+      var words = self.data.words || []
+      var changed = false
+      words.forEach(function (w) {
+        var src = map[w.id]
+        if (!src) return
+        if (!w.meaning && src.meaning) { w.meaning = src.meaning; changed = true }
+        if (!w.phonetic && src.phonetic) { w.phonetic = src.phonetic; changed = true }
+      })
+      if (!changed) return
+      var updates = { words: words }
+      var cw = self.data.currentWord
+      if (cw && map[cw.id]) {
+        if (!cw.meaning && map[cw.id].meaning) cw.meaning = map[cw.id].meaning
+        if (!cw.phonetic && map[cw.id].phonetic) cw.phonetic = map[cw.id].phonetic
+        updates.currentWord = cw
+      }
+      self.setData(updates)
+      // 词库缓存现已就绪，触发生词本自愈写回，其他页面（速刷/自测/词表）一并根治
+      try { dataManager.enrichUnknownWords(bankId) } catch (e) {}
+      console.log('[review] 云端词库兜底：释义/音标补全完成')
+    }).catch(function () {})
   },
 
   /** 补充 syllables（静态音节表优先，规则算法兜底）+ 三层补充 etymology */
@@ -432,7 +490,8 @@ Page({
     // ★ 静态音节表（4405 词，质量高于规则拆分）— 走 globalData 共享（云端静态数据加载后原地填充）
     var sylMap = (getApp().globalData && getApp().globalData.syllablesMap) || {}
     for (const pw of words) {
-      if (!pw.syllables) {
+      // ★ 只接受字符串音节数据（数字等异常值一律重算，避免 WXS 拆分崩溃）
+      if (typeof pw.syllables !== 'string' || !pw.syllables) {
         pw.syllables = sylMap[pw.word] || guessSyllables(pw.word)
       }
     }
@@ -489,8 +548,75 @@ Page({
 
 
   _refreshCurrentConfusables() {
-    // ★ 相似词功能已移除（2026-08），保留空实现避免调用点报错
-    this.setData({ confusables: [] })
+    const cw = this.data.currentWord
+    if (!cw || !cw.word) { this.setData({ confusables: [] }); return }
+    const cf = this._findConfusables(cw.word)
+    this.setData({ confusables: cf })
+  },
+
+  /** ★ 相似词查找：编辑距离 + 字母相似 + 首尾匹配 + 音节 + 释义（2026-08 恢复） */
+  _findConfusables(word) {
+    if (!word || !this._prefixIndex || word.length < 2) return []
+    if (word.length <= 5) return []
+
+    const w = word.toLowerCase(), len = w.length
+    const key = w.substring(0, 2)
+    const candidates = this._prefixIndex[key] || []
+    const results = []
+
+    const maxLenDiff = len >= 8 ? 5 : 3
+    const maxShow = len >= 8 ? 5 : 3
+
+    // 当前词音节 & 释义词集合
+    const cw = this.data.currentWord
+    const sylStr = cw && cw.syllables ? cw.syllables : (guessSyllables(word) || '')
+    const mySyl = String(sylStr).split('-').filter(Boolean)
+    const myMeaningRaw = (cw && cw.meaning ? cw.meaning : '').toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean)
+
+    for (const item of candidates) {
+      const iw = (item.word || '').toLowerCase()
+      if (iw === w || iw.length < 2) continue
+      if (Math.abs(iw.length - len) > maxLenDiff) continue
+
+      const dist = editDist(w, iw)
+      if (dist < 1 || dist > (len >= 8 ? 4 : 3)) continue
+
+      let score = 0
+      // 1) 编辑距离得分：越近分越高
+      if (dist === 1) score += 2
+      else if (dist === 2) score += 1.5
+      else if (dist <= 3) score += 1
+
+      // 2) 字母顺序相似（LCS 长度接近原词长度）
+      const lcs = lcsLen(w, iw)
+      if (lcs >= len - 1) score += 1
+      else if (lcs >= len - 2 && dist <= 2) score += 0.5
+
+      // 3) 首/尾字母匹配
+      if (w[0] === iw[0]) score += 0.5
+      if (w[w.length - 1] === iw[iw.length - 1]) score += 0.5
+
+      // 4) 音节相似
+      const itemSylStr = item.syllables || (guessSyllables(item.word) || '')
+      const itemSyl = String(itemSylStr).split('-').filter(Boolean)
+      if (mySyl.length > 1 && itemSyl.length > 1 && jaccard(mySyl, itemSyl) >= 0.3) score += 1
+
+      // 5) 释义相似
+      if (myMeaningRaw.length > 1) {
+        const imw = (item.meaning || '').toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean)
+        if (imw.length > 1 && jaccard(myMeaningRaw, imw) >= 0.2) score += 0.5
+      }
+
+      if (score >= 2) {
+        let brief = (item.meaning || '').trim().replace(/^[a-z]+\.\s*/i, '')
+        const s1 = brief.indexOf('；'), s2 = brief.indexOf('; ')
+        const cut = (s1 >= 0 && s2 >= 0) ? Math.min(s1, s2) : (s1 >= 0 ? s1 : s2)
+        if (cut > 0) brief = brief.substring(0, cut)
+        results.push({ word: item.word, brief, score })
+      }
+    }
+    results.sort((a, b) => b.score - a.score)
+    return results.slice(0, maxShow)
   },
 
   // ===== 等待倒计时 =====

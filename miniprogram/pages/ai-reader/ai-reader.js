@@ -81,6 +81,23 @@ Page({
     showStats: false,
     isFavorited: false,
     paragraphs: [],
+    // ★ 全屏阅读器（"去你的岛"风格专属）
+    fullscreenReader: false,
+    fsBgImage: '',      // 全屏背景图
+    fsParagraphs: [],   // 全屏阅读正文（简化版段落）
+    fsTitle: '',
+    fsGolden: '',
+    fsGoldenZh: '',
+    fsStatusBarH: 0,    // 状态栏高度（刘海屏适配）
+    fsTopPadding: 105,  // 卡片顶部 padding（px），避免标题被顶栏盖住
+    fsFontSize: 14,     // ★ 正文自适应字号（px）
+    fsLineH: 24,        // ★ 正文自适应行高（px）
+    fsCanvasW: 375,     // 截图 canvas 宽（px，打开时按屏幕更新）
+    fsCanvasH: 667,     // 截图 canvas 高（px，打开时按屏幕更新）
+    // ★ 长按截图预览弹层
+    fsPreviewShow: false,  // 预览弹层是否显示
+    fsPreviewPath: '',     // 预览图路径
+    fsSparkling: false,    // 星光闪烁效果中
 
     // ===== 历史 =====
     history: [],
@@ -126,6 +143,20 @@ Page({
       this.getTabBar().setData({ selected: 1 })
     }
     this.setData({ tabBarPad: getTabBarPad() })
+    // ★ 选词状态自愈：页面实例被重建后（重编译/系统回收），实例缓存和 selectedMap 会丢失，
+    //   但用户并没有主动清空选词 → 从 Storage 恢复，避免"选了 22 词却提示至少需要 3 个单词"
+    if (!this.data.selectedCount && (!this._selectedWordsCache || this._selectedWordsCache.length === 0)) {
+      try {
+        var storedPicked = wx.getStorageSync('qb_ai_selected_words')
+        if (storedPicked && Array.isArray(storedPicked) && storedPicked.length > 0) {
+          var restoreMap = {}
+          for (var si = 0; si < storedPicked.length; si++) restoreMap[storedPicked[si]] = true
+          this._selectedWordsCache = storedPicked.slice()
+          this.setData({ selectedMap: restoreMap, selectedCount: storedPicked.length })
+          console.log('[ai-reader] onShow 自愈 | 从 Storage 恢复选词:', storedPicked.length, '词')
+        }
+      } catch (e) {}
+    }
     // ★ 检测是否有外部传入的待勾选单词（来自单词详解弹窗"生成短文"按钮）
     var app = getApp()
     if (app.globalData.pendingAiWordList && app.globalData.pendingAiWordList.length > 0) {
@@ -148,6 +179,493 @@ Page({
   },
 
   // ===== 数据初始化 =====
+
+  // ===== ★ 全屏阅读器（"去你的岛"风格专属） =====
+  _openFullscreenReader(prepared) {
+    if (!prepared || !prepared.paragraphs) return
+    var self = this
+    // 1. 正文：单词带空格拼接 + 保留中文译文
+    var fsParas = prepared.paragraphs.map(function (p) {
+      var txt = ''
+      if (p.words && p.words.length > 0) {
+        txt = p.words.map(function (w) {
+          return (w.text || '') + (w.space || ' ')
+        }).join('').trim()
+      }
+      return {
+        en: txt,
+        zh: p.zh || '',
+        showZh: false
+      }
+    }).filter(function (t) { return t.en })
+
+    // 2. 状态栏高度（适配刘海屏）
+    var statusBarH = 0
+    var winW = 375, winH = 667
+    try {
+      var sys = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
+      statusBarH = sys.statusBarHeight || 0
+      winW = sys.windowWidth || 375
+      winH = sys.windowHeight || 667
+    } catch (e) {}
+    // ★ topbar 总高 = 状态栏 + 关闭按钮区（60rpx 按钮 + 上下 padding）≈ 状态栏 + 90rpx
+    //   卡片顶部 padding 要大于 topbar，避免文章标题被"去你的岛"盖住
+    var topbarH = statusBarH + 12 + 90 / 2  // px：状态栏 + 12px + 45px(90rpx)
+    var topPad = topbarH + 10
+
+    // ★ 3. 每段拆成行（标点跟词走，不单独成行）+ 计算铺满屏幕的字号
+    //   屏幕逻辑宽度（px），正文区 = 屏宽 - 左右 padding(44rpx≈22px×2)
+    var contentW = winW - 44
+    // 基准字号（px）：13 = 26rpx。内容短 → 放大字号铺满；内容长 → 保持基准可滚动
+    var baseFont = 14
+    var lineH = baseFont * 1.7
+    // 估算总内容高度
+    var totalH = topPad + 20 + 28 + 14 + 26  // 顶部标识+标题+副标题+间距
+    for (var i = 0; i < fsParas.length; i++) {
+      var lines = self._wrapText(fsParas[i].en, contentW - 20, baseFont)
+      totalH += lines.length * lineH + 22  // 段落 + 间距
+    }
+    // 屏幕可用高度（减底部提示区）
+    var availH = winH - 60
+    // 内容少于屏幕 → 放大字号铺满（最多放大到 1.35 倍）
+    var fontScale = Math.min(1.35, Math.max(1, availH / totalH))
+    var finalFont = baseFont * fontScale
+    var finalLineH = finalFont * 1.7
+    // 重新按最终字号拆行
+    for (var j = 0; j < fsParas.length; j++) {
+      fsParas[j].lines = self._wrapText(fsParas[j].en, contentW - 20, finalFont)
+    }
+
+    this.setData({
+      fullscreenReader: true,
+      fsBgImage: '/images/fs_bg_qunidao.png',   // ★ 先显示本地兜底图，AI 图异步替换
+      fsParagraphs: fsParas,
+      fsTitle: prepared.title || '',
+      fsGolden: prepared.goldenLine || '',
+      fsGoldenZh: prepared.goldenLineZh || '',
+      fsStatusBarH: statusBarH,
+      fsTopPadding: topPad,
+      fsFontSize: finalFont,    // ★ 自适应字号（px）
+      fsLineH: finalLineH,      // ★ 自适应行高（px）
+      fsCanvasW: winW,   // 截图 canvas 按屏幕尺寸
+      fsCanvasH: winH
+    })
+    // ★ 异步加载 AI 生成的背景图（缓存到本地，成功后替换）
+    this._loadFsBg()
+  },
+
+  /** ★ AI 生成全屏背景图（懒加载 + 本地缓存） */
+  _loadFsBg() {
+    var self = this
+    // ★ 本地缓存优先（带版本号 v2：旧暗图缓存失效，重新生成亮图）
+    var cacheKey = 'qb_fs_bg'
+    try {
+      var cached = wx.getStorageSync(cacheKey)
+      if (cached && cached.filePath && cached.version === 'v2') {
+        this.setData({ fsBgImage: cached.filePath })
+        return
+      }
+    } catch (e) {}
+    // 无缓存 / 旧版本 → 调用生图云函数（亮色梦幻风）
+    wx.cloud.callFunction({
+      name: 'generateImage-ujRnxk',
+      data: {
+        prompt: '明亮唯美的梦幻海边小岛，浅蓝紫色天空，柔和的暖金色阳光从右上角洒下，白云朵朵，海面波光粼粼，远处小岛上一棵开花的树，几只白色千纸鹤在阳光中飞翔，清新明亮治愈的氛围，吉卜力动画风格，高清壁纸，无文字，画面明亮通透'
+      },
+      config: { timeout: 60000 }
+    }).then(function (res) {
+      var result = res && res.result
+      if (result && result.success && result.imageUrl) {
+        // 下载到本地临时文件
+        wx.downloadFile({
+          url: result.imageUrl,
+          success: function (dl) {
+            if (dl.statusCode === 200 && dl.tempFilePath) {
+              var fs = wx.getFileSystemManager()
+              var savePath = wx.env.USER_DATA_PATH + '/fs_bg_qunidao.png'
+              // ★ 先保存到持久目录（USER_DATA_PATH，重启不丢）
+              try { fs.copyFileSync(dl.tempFilePath, savePath) } catch (e) {}
+              // 展示 + 缓存（优先持久路径）
+              var showPath = savePath
+              try {
+                if (fs.accessSync(savePath)) showPath = savePath
+              } catch (e) { showPath = dl.tempFilePath }
+              self.setData({ fsBgImage: showPath })
+              try {
+                wx.setStorageSync(cacheKey, { filePath: showPath, ts: Date.now(), version: 'v2' })
+              } catch (e3) {}
+            }
+          },
+          fail: function () {}
+        })
+      }
+    }).catch(function () {})
+  },
+
+  onCloseFullscreenReader() {
+    this.setData({ fullscreenReader: false })
+  },
+
+  /** ★ 全屏阅读：点击段落切换译文显示 */
+  onFsToggleZh(e) {
+    var idx = e.currentTarget.dataset.idx
+    var paras = this.data.fsParagraphs.slice()
+    if (paras[idx]) {
+      paras[idx].showZh = !paras[idx].showZh
+      this.setData({ fsParagraphs: paras })
+    }
+  },
+
+  /** ★ 估算截图内容高度（基准字号下的总高度，用于决定 canvas 高度） */
+  _fsEstimateHeight(W, baseH) {
+    var d = this.data
+    var basePara = 13, baseLineH = 22, basePad = 20, baseGap = 14
+    var contentW = W - 44 - basePad  // 与 _drawFsScreen 的段落内容宽一致（W-44-20）
+    var estH = 32 + 38 + 26 + 8 + 10 + 32
+    for (var i = 0; i < d.fsParagraphs.length; i++) {
+      var lines = this._wrapText(d.fsParagraphs[i].en, contentW - basePad, basePara)
+      estH += lines.length * baseLineH + basePad + baseGap
+    }
+    if (d.fsGolden) {
+      estH += 8 + 14 + 22
+      estH += this._wrapText(d.fsGolden, contentW - 30, 14).length * 19
+      if (d.fsGoldenZh) {
+        estH += this._wrapText(d.fsGoldenZh, contentW - 30, 11).length * 17
+      }
+    }
+    estH += 16  // 底部留白
+    return estH
+  },
+
+  /** ★ 长按截图：生成整篇文章卡片图 → 星光效果 → 预览 → 保存/分享 */
+  onFsLongPress() {
+    var self = this
+    // ★ 星光闪烁效果（生成期间）
+    this.setData({ fsSparkling: true, fsPreviewShow: true, fsPreviewPath: '' })
+    var query = wx.createSelectorQuery().in(this)
+    query.select('#fsCaptureCanvas').fields({ node: true, size: true }).exec(function (res) {
+      if (!res || !res[0] || !res[0].node) {
+        self.setData({ fsSparkling: false })
+        wx.showToast({ title: '截图失败，请重试', icon: 'none' })
+        return
+      }
+      var canvas = res[0].node
+      self._fsCanvasNode = canvas
+      var ctx = canvas.getContext('2d')
+      var dpr = wx.getSystemInfoSync().pixelRatio || 2
+      var sys = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
+      var W = sys.windowWidth || 375
+      var baseH = sys.windowHeight || 667
+      // ★ 高度自适应：先按基准字号算内容高度，短文=屏幕高（正常比例），超长文章拉长（上限 2.2 倍）
+      var estContentH = self._fsEstimateHeight(W, baseH)
+      var H = Math.min(baseH * 2.2, Math.max(baseH, estContentH))
+
+      canvas.width = W * dpr
+      canvas.height = H * dpr
+      ctx.scale(dpr, dpr)
+
+      // 背景图（aspectFill 铺满）
+      var bgImg = canvas.createImage()
+      bgImg.onload = function () {
+        try {
+          var imgW = bgImg.width, imgH = bgImg.height
+          var scale = Math.max(W / imgW, H / imgH)
+          var dw = imgW * scale, dh = imgH * scale
+          ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh)
+        } catch (e) {
+          self._fsDrawFallbackBg(ctx, W, H)
+        }
+        self._drawFsScreen(ctx, W, H)
+        self._fsFinishCapture()
+      }
+      bgImg.onerror = function () {
+        self._fsDrawFallbackBg(ctx, W, H)
+        self._drawFsScreen(ctx, W, H)
+        self._fsFinishCapture()
+      }
+      bgImg.src = self.data.fsBgImage
+    })
+  },
+
+  /** ★ 生成完成：关闭星光 → 显示预览图 */
+  _fsFinishCapture() {
+    var self = this
+    wx.canvasToTempFilePath({
+      canvas: self._fsCanvasNode,
+      success: function (res) {
+        self._fsPreviewPath = res.tempFilePath
+        self.setData({ fsSparkling: false, fsPreviewPath: res.tempFilePath })
+      },
+      fail: function () {
+        self.setData({ fsSparkling: false })
+        wx.showToast({ title: '截图失败，请重试', icon: 'none' })
+      }
+    }, self)
+  },
+
+  /** ★ 兜底背景（深色渐变） */
+  _fsDrawFallbackBg(ctx, W, H) {
+    var grad = ctx.createLinearGradient(0, 0, 0, H)
+    grad.addColorStop(0, '#1E2A5A')
+    grad.addColorStop(1, '#6B3F7A')
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, W, H)
+  },
+
+  /** ★ 关闭预览弹层 */
+  onFsPreviewClose() {
+    this.setData({ fsPreviewShow: false, fsPreviewPath: '', fsSparkling: false })
+  },
+
+  /** ★ 保存截图到相册 */
+  onFsSave() {
+    var self = this
+    if (!this._fsPreviewPath) return
+    wx.saveImageToPhotosAlbum({
+      filePath: this._fsPreviewPath,
+      success: function () {
+        wx.showToast({ title: '已保存到相册', icon: 'success' })
+        self.onFsPreviewClose()
+      },
+      fail: function (err) {
+        if (err.errMsg && err.errMsg.indexOf('auth') >= 0) {
+          wx.showModal({
+            title: '需要相册权限',
+            content: '请在设置中开启"保存到相册"权限',
+            confirmText: '去设置',
+            success: function (r) {
+              if (r.confirm) wx.openSetting()
+            }
+          })
+        } else {
+          wx.showToast({ title: '保存失败', icon: 'none' })
+        }
+      }
+    })
+  },
+
+  /** ★ 分享给好友（图片文件） */
+  onFsShare() {
+    var self = this
+    if (!this._fsPreviewPath) return
+    wx.shareFileMessage({
+      filePath: this._fsPreviewPath,
+      fileName: '去你的岛-短文卡片.png',
+      success: function () {
+        self.onFsPreviewClose()
+      },
+      fail: function () {
+        wx.showToast({ title: '分享已取消', icon: 'none' })
+      }
+    })
+  },
+
+  noop() {},
+
+  /** ★ 绘制卡片：固定高度 + 内容自适应字号（内容少放大铺满，内容多缩小适配） */
+  _drawFsScreen(ctx, W, H) {
+    var self = this
+    var d = self.data
+    var padL = 22, padR = 22
+    var contentW = W - padL - padR
+    var x = padL
+    var availH = H - 16  // 底部留 8px
+
+    // ★★ 第一遍：计算布局（不绘制），确定字号缩放 + 剩余空间分配
+    // 基准字号（px）
+    var baseTop = 11, baseTitle = 26, baseSub = 10, basePara = 13, baseGolden = 14, baseZh = 11
+    var baseLineH = 22, basePad = 20, baseGap = 14
+    // 估算内容总高度（基准字号）
+    var estH = 32 + 38 + 26 + 8 + 10 + 32  // 顶部边距+去你的岛+标题+紧挨+副标题+副标题下距
+    var paraInfos = []
+    for (var i = 0; i < d.fsParagraphs.length; i++) {
+      var lines = self._wrapText(d.fsParagraphs[i].en, contentW - basePad, basePara)
+      var cardH = lines.length * baseLineH + basePad
+      paraInfos.push({ lines: lines, cardH: cardH })
+      estH += cardH + baseGap
+    }
+    var goldenH = 0
+    if (d.fsGolden) {
+      goldenH = 8 + 14 + 22
+      var gLines = self._wrapText(d.fsGolden, contentW - 30, baseGolden)
+      goldenH += gLines.length * 19
+      if (d.fsGoldenZh) {
+        var zhLines = self._wrapText(d.fsGoldenZh, contentW - 30, baseZh)
+        goldenH += zhLines.length * 17
+      }
+    }
+    estH += goldenH
+
+    // ★ 缩放因子：内容多 → 缩小（最小 0.6）；内容少 → 放大铺满（上限 1.6）
+    var scale = Math.min(1.6, Math.max(0.6, availH / estH))
+
+    // 各实际值 × scale
+    var fsTop = baseTop * scale
+    var fsTitle = baseTitle * scale
+    var fsSub = baseSub * scale
+    var fsPara = basePara * scale
+    var fsGolden = baseGolden * scale
+    var fsZh = baseZh * scale
+    var lineH = baseLineH * scale
+    var paraPad = basePad * scale
+    var gap = baseGap * scale
+
+    // ★ 第二遍：计算实际总高度 → 剩余空间均分到所有间隙（保证精确铺满）
+    // 间隙槽位：顶部边距 + 去你的岛后 + 副标题后 + 每段之间 + 金句前 = (段落数 + 3) 个
+    var totalH = 32 + 38 + 26 + 8 + 10 + 32  // 固定结构（缩放前）
+    for (var p = 0; p < paraInfos.length; p++) {
+      totalH += paraInfos[p].cardH + baseGap
+    }
+    totalH += goldenH
+    // 缩放后的总高度
+    var scaledH = totalH * scale
+    // ★ 剩余空间 → 均分到所有间隙槽位，保证结束位置 = availH
+    var extraGap = 0
+    var slots = paraInfos.length + 3  // 顶部 + 去你的岛后 + 副标题后 + 每段间 + 金句前
+    if (scaledH < availH && slots > 0) {
+      extraGap = Math.floor((availH - scaledH) / slots)
+    }
+
+    // ===== 开始绘制 =====
+    var y = 32 + extraGap  // 顶部边距 + 第一个间隙
+
+    // "去你的岛"标识（★ 顶部，与标题保持距离）
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'
+    ctx.font = '600 ' + fsTop + 'px sans-serif'
+    ctx.textAlign = 'center'
+    ctx.letterSpacing = '3px'
+    ctx.fillText('去 你 的 岛', W / 2, y)
+    y += 38 * scale + extraGap  // 与标题保持距离 + 间隙
+
+    // 文章标题
+    ctx.fillStyle = '#FFFFFF'
+    ctx.font = '800 ' + fsTitle + 'px sans-serif'
+    ctx.letterSpacing = '1px'
+    ctx.fillText(self._truncate(d.fsTitle, 20), W / 2, y)
+    y += 8 * scale  // 标题与副标题紧挨
+
+    // 副标题
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'
+    ctx.font = fsSub + 'px sans-serif'
+    ctx.fillText('—— 关于"说不出口的爱" ——', W / 2, y)
+    y += 32 * scale + extraGap
+
+    // 正文段落（逐段绘制，间距已铺满分配）
+    ctx.textAlign = 'left'
+    for (var pi = 0; pi < paraInfos.length; pi++) {
+      var info = paraInfos[pi]
+      ctx.fillStyle = 'rgba(10,15,30,0.45)'
+      self._roundRect(ctx, x, y, contentW, info.cardH * scale, 10 * scale)
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'
+      ctx.lineWidth = 0.5
+      ctx.stroke()
+      ctx.fillStyle = 'rgba(255,255,255,0.95)'
+      ctx.font = fsPara + 'px sans-serif'
+      var ty = y + paraPad * 0.8
+      for (var j = 0; j < info.lines.length; j++) {
+        ctx.fillText(info.lines[j], x + paraPad * 0.5, ty)
+        ty += lineH
+      }
+      y += info.cardH * scale + gap + extraGap
+    }
+
+    // 金句区（铺满后自然有空间；若画布放不下则跳过防止被裁）
+    if (d.fsGolden && y < H - 30) {
+      y += (8 + extraGap) * 1
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(x, y)
+      ctx.lineTo(W - padR, y)
+      ctx.stroke()
+      y += 14 * scale
+      ctx.fillStyle = '#FFE0B2'
+      ctx.font = 'italic 700 ' + fsGolden + 'px sans-serif'
+      ctx.textAlign = 'center'
+      var gl = self._wrapText(d.fsGolden, contentW - 30, fsGolden)
+      for (var g = 0; g < gl.length; g++) {
+        ctx.fillText(gl[g], W / 2, y)
+        y += 19 * scale
+      }
+      if (d.fsGoldenZh) {
+        ctx.fillStyle = 'rgba(255,255,255,0.8)'
+        ctx.font = fsZh + 'px sans-serif'
+        var zl = self._wrapText(d.fsGoldenZh, contentW - 30, fsZh)
+        for (var z = 0; z < zl.length; z++) {
+          ctx.fillText(zl[z], W / 2, y)
+          y += 17 * scale
+        }
+      }
+    }
+    // ★ 绘制完成 → 交给 _fsFinishCapture 处理预览（不自动保存！）
+  },
+
+  /** ★ 圆角矩形 */
+  _roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath()
+    ctx.moveTo(x + r, y)
+    ctx.lineTo(x + w - r, y)
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r)
+    ctx.lineTo(x + w, y + h - r)
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h)
+    ctx.lineTo(x + r, y + h)
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r)
+    ctx.lineTo(x, y + r)
+    ctx.quadraticCurveTo(x, y, x + r, y)
+    ctx.closePath()
+  },
+
+  /** ★ 文本换行（按单词切 + 标点不单独成行） */
+  _wrapText(text, maxWidth, fontSize) {
+    if (!text) return ['']
+    // ★ 按单词切分（空格分隔），标点跟随前一个单词
+    var words = text.split(/\s+/).filter(function (w) { return w })
+    var lines = []
+    var line = ''
+    var PUNCT = /^[.,;:!?"')\]}\u201d\u2019\u201c»]/
+    for (var i = 0; i < words.length; i++) {
+      var word = words[i]
+      // ★ 单词本身超宽 → 按字符强制切
+      if (word.length * fontSize * 0.55 >= maxWidth && !line) {
+        lines.push(word)
+        continue
+      }
+      var candidate = line ? (line + ' ' + word) : word
+      // 如果当前行 + 新词超宽 → 换行（但标点开头的词并入上一行）
+      if (line && candidate.length * fontSize * 0.55 >= maxWidth) {
+        if (PUNCT.test(word)) {
+          line += ' ' + word  // 标点跟上一行走，不单独成行
+        } else {
+          lines.push(line)
+          line = word
+        }
+      } else {
+        line = candidate
+      }
+    }
+    if (line) lines.push(line)
+    // ★ 防止最后一行只有一个标点（合并到上一行）
+    if (lines.length > 1) {
+      var last = lines[lines.length - 1]
+      if (PUNCT.test(last) && last.replace(/[.,;:!?"')\]}\u201d\u2019\u201c»]/g, '').length === 0) {
+        lines[lines.length - 2] += ' ' + last
+        lines.pop()
+      }
+    }
+    return lines
+  },
+
+  /** ★ 截断标题 */
+  _truncate(str, maxLen) {
+    if (!str) return ''
+    return str.length > maxLen ? str.slice(0, maxLen) + '...' : str
+  },
+
+  /** ★ 从普通视图进入全屏阅读器（仅"去你的岛"风格） */
+  onOpenReaderFromView() {
+    this._openFullscreenReader(this.data.article)
+  },
 
   _initData() {
     var allWords = this._collectAllLearnedWords()
@@ -183,8 +701,9 @@ Page({
       isPro: articleCheck.ok,              // 能生成即会员级显示
       canGenerate: articleCheck.ok,
       isGenreVip: isPaid,                  // 文体风格：月卡/永久/词库解锁可用
-      selectedMap: {},             // ★ 初始为空，不自动勾选任何词
-      selectedCount: 0,
+      // ★ 保留用户已选词（不再无条件清空！之前生成成功后 _initData 会把 selectedMap 重置为空，导致二次生成"至少需要3个单词"）
+      selectedMap: this.data.selectedMap || {},
+      selectedCount: this.data.selectedCount || 0,
       todayWords: todayList,        // ★ 今日所学单词（倒序）
       currentBankId: dataManager.getCurrentBankId() || ''  // ★ paywall 词库解锁用
     })
@@ -315,10 +834,15 @@ Page({
     for (var i = 0; i < selectedWords.length; i++) {
       map[selectedWords[i]] = true
     }
-    // ★ 同步缓存到 JS 层变量，避免 setData 时序问题
+    // ★ 同步缓存到 JS 层变量 + Storage（避免 setData 时序/页面重建导致丢失）
     this._selectedWordsCache = selectedWords.slice()
+    try {
+      wx.setStorageSync('qb_ai_selected_words', selectedWords)
+    } catch (e) {
+      console.warn('[ai-reader] 选词存储写入失败（Storage 可能已满）:', e)
+    }
     this.setData({ selectedMap: map, selectedCount: selectedWords.length })
-    console.log('[ai-reader] 选词回传 | 选中:', selectedWords.length, '词')
+    console.log('[ai-reader] 选词回传 | 选中:', selectedWords.length, '词 | 校验 selectedMap:', Object.keys(this.data.selectedMap).length, '缓存:', this._selectedWordsCache.length)
   },
 
   _shuffle(arr) {
@@ -429,7 +953,18 @@ Page({
 
     // ★ 优先用 _selectedWordsCache（选词回传缓存），避免 setData 时序问题
     var words
-    if (this._selectedWordsCache && this._selectedWordsCache.length > 0) {
+    var cachedList = this._selectedWordsCache
+    // 兜底：实例缓存丢失时从 Storage 恢复（页面重建场景）
+    if (!cachedList || cachedList.length === 0) {
+      try {
+        var stored = wx.getStorageSync('qb_ai_selected_words')
+        if (stored && Array.isArray(stored) && stored.length > 0) {
+          cachedList = stored
+          this._selectedWordsCache = stored.slice()
+        }
+      } catch (e) {}
+    }
+    if (cachedList && cachedList.length > 0) {
       var meaningMap = {}
       for (var i = 0; i < (this._allLearnedWords || []).length; i++) {
         meaningMap[(this._allLearnedWords[i].word || '').toLowerCase()] = this._allLearnedWords[i].meaning || ''
@@ -443,6 +978,9 @@ Page({
       console.log('[ai-reader] onGenerate | 用 selectedMap:', Object.keys(this.data.selectedMap).length, '词')
     }
     console.log('[ai-reader] _getSelectedWords | 返回:', words.length, '词')
+    if (!words || words.length === 0) {
+      console.warn('[ai-reader] onGenerate | 三处选词存储均为空（cache/selectedMap/Storage），请检查回传校验日志')
+    }
     if (!words || words.length < 3) {
       wx.showToast({ title: '至少需要 3 个单词', icon: 'none' })
       return
@@ -527,6 +1065,12 @@ Page({
         setTimeout(function () {
           wx.pageScrollTo({ selector: '#article-section', duration: 300 })
         }, 100)
+
+        // ★ "去你的岛"风格：自动进入全屏阅读器（背景图 + 沉浸阅读，方便截图分享）
+        var genreKey2 = res.data.genre ? res.data.genre.key : ''
+        if (genreKey2 === 'qunidao') {
+          this._openFullscreenReader(prepared)
+        }
       } else {
         this.setData({ generating: false })
         // ★ 区分限流（429）和其他错误
@@ -1001,6 +1545,8 @@ Page({
    *  ★ 之前清空后直接调 onGenerate → 必弹"至少需要3个单词"，功能失效 */
   onChangeWords() {
     this._selectedWordsCache = null
+    // ★ 三处存储一起清（漏清 Storage 会导致 onGenerate 的兜底逻辑把旧选词"复活"）
+    try { wx.removeStorageSync('qb_ai_selected_words') } catch (e) {}
     this.setData({ selectedMap: {}, selectedCount: 0, article: null })
     // 滚回顶部选词区
     wx.pageScrollTo({ scrollTop: 0, duration: 200 })

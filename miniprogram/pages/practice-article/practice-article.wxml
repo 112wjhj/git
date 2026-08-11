@@ -1,15 +1,16 @@
 <view class="page {{themeClass}}">
   <view class="pa-header">
     <text class="pa-title">{{bankName}} · 语境短文</text>
-    <text class="pa-sub">AI 自由选取词库单词，生成高质量英语文章</text>
+    <text class="pa-sub">{{specialGrammarLabel ? '专项训练：' + specialGrammarLabel + '（全文围绕该语法点生成）' : 'AI 自由选取词库单词，生成高质量英语文章'}}</text>
   </view>
 
   <view class="genre-section" wx:if="{{!article}}">
     <text class="genre-section-title">选择体裁</text>
     <view class="genre-grid">
-      <view class="genre-item {{selectedGenre === item.key ? 'active' : ''}}" wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
+      <view class="genre-item {{selectedGenre === item.key ? 'active' : ''}} {{item.hot ? 'genre-item-hot' : ''}}" wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
         <text class="genre-item-icon">{{item.icon}}</text>
         <text class="genre-item-label">{{item.label}}</text>
+        <text class="genre-item-hot-tag" wx:if="{{item.hot}}">🔥</text>
       </view>
     </view>
 
@@ -21,6 +22,21 @@
         <text class="wpe-count">{{unusedWordCount}} 个单词可选</text>
       </view>
       <text class="wpe-arrow">›</text>
+    </view>
+
+    <!-- ★ 生成模式：单词覆盖优先 / 故事优美优先 -->
+    <view class="gen-mode-section">
+      <text class="gen-mode-title">生成模式</text>
+      <view class="gen-mode-options">
+        <view class="gen-mode-opt {{genMode === 'coverage' ? 'active' : ''}}" bindtap="onSelectGenMode" data-mode="coverage">
+          <text class="gen-mode-name">单词覆盖优先</text>
+          <text class="gen-mode-desc">尽量多融入词库单词，适合背词</text>
+        </view>
+        <view class="gen-mode-opt {{genMode === 'beauty' ? 'active' : ''}}" bindtap="onSelectGenMode" data-mode="beauty">
+          <text class="gen-mode-name">故事优美优先</text>
+          <text class="gen-mode-desc">少选单词，文章更优美流畅</text>
+        </view>
+      </view>
     </view>
 
     <view class="generate-btn {{generating ? 'disabled' : ''}}" bindtap="onGenerate">

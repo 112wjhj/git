@@ -28,11 +28,11 @@ function parseJSON(text) {
  *   ★ 实现方式：查询最近10条，在代码中遍历排除当前用户的文章
  *   （不用 db.command.neq，因为旧记录没有 ownerOpenid 字段，neq 会误匹配）
  */
-async function getCache(bankId, genre, excludeOpenid) {
+async function getCache(bankId, genre, excludeOpenid, genMode) {
   try {
     var cutoff = Date.now() - CACHE_TTL
     var res = await db.collection(CACHE_COLLECTION)
-      .where({ bankId: bankId, genre: genre, createdAt: db.command.gte(cutoff) })
+      .where({ bankId: bankId, genre: genre, genMode: genMode || 'coverage', createdAt: db.command.gte(cutoff) })
       .orderBy('createdAt', 'desc')
       .limit(10)  // ★ 多取几条，代码中过滤后取第一条
       .get()
@@ -58,12 +58,13 @@ async function getCache(bankId, genre, excludeOpenid) {
 }
 
 /** ★ 存缓存（带 sessionId 和 ownerOpenid，供按需清理和排除） */
-async function setCache(bankId, genre, article, sessionId, openid) {
+async function setCache(bankId, genre, article, sessionId, openid, genMode) {
   try {
     await db.collection(CACHE_COLLECTION).add({
       data: {
         bankId: bankId,
         genre: genre,
+        genMode: genMode || 'coverage',
         article: article,
         sessionId: sessionId || '',
         ownerOpenid: openid || '',  // ★ 自定义字段，用于查询时排除当前用户
@@ -80,6 +81,7 @@ async function setCache(bankId, genre, article, sessionId, openid) {
           data: {
             bankId: bankId,
             genre: genre,
+            genMode: genMode || 'coverage',
             article: article,
             sessionId: sessionId || '',
             ownerOpenid: openid || '',
@@ -103,12 +105,45 @@ async function cleanExpiredCache() {
 }
 
 exports.main = async (event) => {
-  var { bankId, genre, unusedWords, usedWords, sessionId, useGateway } = event
+  var { bankId, genre, unusedWords, usedWords, sessionId, useGateway, mode, grammar } = event
 
   // ★ 用户确认后走资源点
   if (useGateway) {
     require('./aiProvider').enableGateway()
   }
+
+  // ★ 生成模式：coverage（单词覆盖优先，默认）/ beauty（故事优美优先）
+  var genMode = (mode === 'beauty') ? 'beauty' : 'coverage'
+
+  // ★ 专项训练：指定句型/时态（如 relative → 定语从句；present_simple → 一般现在时）
+  var specialGrammar = grammar || ''
+  var GRAMMAR_LABEL_MAP = {
+    'relative': '定语从句', 'adverbial': '状语从句', 'passive': '被动语态',
+    'subjunctive': '虚拟语气', 'inversion': '倒装句', 'emphatic': '强调句',
+    'nonfinite': '非谓语动词', 'noun_clause': '名词性从句', 'parallel': '并列结构',
+    'rhetorical': '修辞问句',
+    'present_simple': '一般现在时', 'past_simple': '一般过去时',
+    'present_perfect': '现在完成时', 'past_perfect': '过去完成时',
+    'present_continuous': '现在进行时', 'past_continuous': '过去进行时',
+    'present_perfect_continuous': '现在完成进行时', 'future_simple': '一般将来时',
+    'passive_voice': '被动语态为主', 'active_voice': '主动语态为主',
+    // ★ 高级篇（四六级/考研/雅思高频高阶语法）
+    'modal_perfect': '情态动词+完成式', 'absolute': '独立主格结构',
+    'mixed_conditional': '混合条件句', 'prep_relative': '介词+关系代词',
+    'as_relative': 'as引导定语从句', 'appositive': '同位语从句',
+    'ellipsis': '省略句', 'parenthesis': '插入语',
+    'not_until': 'not until结构', 'perfect_participle': '分词完成式'
+  }
+  // 时态类（全文统一时态）vs 句式类（大量使用该句型）
+  var TENSE_KEYS = ['present_simple', 'past_simple', 'present_perfect', 'past_perfect',
+    'present_continuous', 'past_continuous', 'present_perfect_continuous', 'future_simple',
+    'active_voice', 'passive_voice']
+  var specialGrammarLabel = GRAMMAR_LABEL_MAP[specialGrammar] || specialGrammar
+  var isTenseMode = TENSE_KEYS.indexOf(specialGrammar) >= 0
+  // ★ 高级篇：语法点较复杂，需要"刻意突出 + 上下文解释"而非单纯堆砌
+  var ADVANCED_KEYS = ['modal_perfect', 'absolute', 'mixed_conditional', 'prep_relative',
+    'as_relative', 'appositive', 'ellipsis', 'parenthesis', 'not_until', 'perfect_participle']
+  var isAdvancedMode = ADVANCED_KEYS.indexOf(specialGrammar) >= 0
 
   var words = unusedWords || event.wordList || []
   if (!words || !Array.isArray(words) || words.length === 0) {
@@ -119,8 +154,8 @@ exports.main = async (event) => {
   var wxCtx = cloud.getWXContext()
   var openid = (wxCtx && wxCtx.OPENID) || ''
 
-  // ★ 1. 查缓存（排除当前用户，避免同一用户复用自己的文章）
-  var cached = await getCache(bankId, genre, openid)
+  // ★ 1. 查缓存（排除当前用户，避免同一用户复用自己的文章；按生成模式区分）
+  var cached = await getCache(bankId, genre, openid, genMode)
   if (cached) {
     // 异步清理过期缓存
     cleanExpiredCache()
@@ -158,22 +193,35 @@ exports.main = async (event) => {
     // ★ 语境练习场·按词库真题风（四级/六级/高考）
     cet4exam: '大学英语四级（CET-4）真题风格的阅读文章（贴近四级阅读真题：篇章主题典型、句式规范、难度适合四级水平，逻辑清晰）',
     cet6exam: '大学英语六级（CET-6）真题风格的阅读文章（贴近六级阅读真题：长难句更多、词汇更高级、论证更复杂）',
-    gaokaoexam: '高考英语真题风格的阅读文章（贴近高考英语阅读理解：篇章地道、题目导向明显、难度适中，兼顾记叙文和说明文）'
+    gaokaoexam: '高考英语真题风格的阅读文章（贴近高考英语阅读理解：篇章地道、题目导向明显、难度适中，兼顾记叙文和说明文）',
+    // ★ 《去你的岛》主题（蹭热度活动）：内核是"两种性格的错位" + 独特叙事结构
+    qunidao: '关于"说不出口的爱"的凄美爱情故事（【内核】两个人明明相爱，却因性格错位走向遗憾：一方热烈直白、渴望回应和明确承诺，付出情绪价值也渴望情绪价值；另一方把爱藏在行动里、从不把喜欢说出口，给得出物质付出却给不出情绪回应。一个要"一句笃定的我爱你"，一个以为"做了就是爱"。【人物命名】女方用明确的女性英文名（如 Mia、Lily、Emma、Sophie、Nora），男方用明确的男性英文名（如 Jack、Noah、Ethan、Owen、Adam），禁止两个同性名或性别模糊的名字。【★ 叙事结构（必须遵守，防止流水账）】1. 悬念开场：第一段用具体场景/细节钩住读者（如"她走后的第182天，他还在楼下等她"），制造悬念，禁止抽象抒情开头；2. 记忆锚点：全文反复出现一个具象物件（未寄出的信、备用钥匙、凉掉的咖啡、翻旧的书）至少3次且含义递进；3. 转折揭示：中间至少一次反转（读者以为他冷漠，其实他在默默做某件事；或她从未真正怪过他），让前文细节突然有意义；4. 独特升华：不要复述电影桥段，结局要有自己的视角（遗憾是教会人珍惜当下的起点；爱不是不说，是说得太晚，但晚说总比不说好）；5. 细节质感：用感官细节写场景，对话有停顿和潜台词；6. 情绪曲线：情绪起伏转折，结尾温柔释然，让读者从中看到自己——那些没说出口的话，趁还来得及，去说吧）'
   }
   var genreText = genreMap[genre] || genreMap.story
 
-  var systemPrompt = '你是一位专业的英语文学作家和英语教育专家。你擅长用生动、地道的英语创作各类体裁的文章，同时深谙英语学习者的认知规律。你的文章读起来像正式发表的专业文章，流畅自然，绝不会有生硬堆砌词汇的痕迹。你还擅长分析单词的常用度，能在文章中巧妙地让高频词构建骨架、低频词自然客串。'
+  var systemPrompt = '你是一位专业的英语文学作家和英语教育专家。你擅长用生动、地道的英语创作各类体裁的文章，同时深谙英语学习者的认知规律。你的文章读起来像正式发表的专业文章，流畅自然，绝不会有生硬堆砌词汇的痕迹。你还擅长分析单词的常用度，能在文章中巧妙地让高频词构建骨架、低频词自然客串。当创作凄美爱情主题时，你同时是一位深谙"遗憾与和解"情绪的写作高手：你懂得如何用平凡的细节制造情感张力，懂得在故事结尾给读者温柔的释然而非二次伤害，你写的告别场景克制而动人，能让读者在合上文章后感到被理解、被安慰。'
 
   var userPrompt = [
     '基于以下"未使用"单词列表，创作一篇高质量的英语' + genreText + '。',
     '',
     '【核心原则】',
-    '1. 文章质量是第一优先级。写一篇真正好看、地道、自然的文章',
+    (genMode === 'beauty'
+      ? '1. 故事完整性和文笔优美是第一优先级。从单词列表中自主挑选 8-15 个最能自然融入故事的单词使用，绝不为了塞词破坏剧情'
+      : '1. 单词覆盖是第一优先级（语境背词场景）：在保证故事基本通顺的前提下，尽量多地融入词库单词（目标覆盖率 80% 以上），让用户能在语境中反复遇到要背的单词'),
     '2. 只能从以下"未使用"单词列表中选择词库单词融入文章',
     '3. 你需要自己分析单词常用度：高频词多用，低频词少用或不用',
-    '4. 巧妙融入，绝不生硬堆砌，流畅度和自然度第一',
+    (genMode === 'beauty'
+      ? '4. 巧妙融入，绝不生硬堆砌，流畅度和自然度第一；未使用的单词不必全部列出'
+      : '4. 融入时尽量自然，但覆盖优先——个别词生硬一点可以接受，用户自己选的词能理解'),
     '5. 文章长度 500-1000 词，结构完整',
     '6. 为后续完形填空和造句提供素材，选择核心单词作为出题重点',
+    (specialGrammar
+      ? (isTenseMode
+        ? '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料。全文必须统一使用该时态（贯穿始终，包括叙述、描写、对话），让读者在语境中反复接触该时态的动词形式和用法；tenseHighlights 里要重点标注这些时态；核心单词优先选择用在该时态句子中的单词'
+        : (isAdvancedMode
+          ? '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料（考试高频高阶语法）。全文使用该语法点 5 次以上，且每次出现都要自然融入故事、便于读者在语境中体会结构；grammarHighlights 里重点标注并解释该语法点的构成和含义；核心单词优先选择用在该语法点句子中的单词'
+          : '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料。文章必须大量使用该句型/语法（每段至少 2-3 处，全文 8 处以上），让读者在语境中反复接触；grammarHighlights 里要重点标注这些句型；核心单词优先选择用在该句型中的单词'))
+      : ''),
     '',
     '【核心单词选择规则（重要）】',
     '从文章中使用的词库单词中选择 15-20 个作为核心单词，选择时综合考虑以下维度：',
@@ -206,12 +254,16 @@ exports.main = async (event) => {
   userPrompt.push('  "usedWordsInArticle": ["文章中实际使用的词库单词（小写）"],')
   userPrompt.push('  "grammarHighlights": [{"sentence": "英文句子", "grammar": "语法名称", "explanation": "用法说明", "example": "一个例句"}],')
   userPrompt.push('  "tenseHighlights": [{"sentence": "英文句子", "tense": "时态名称", "explanation": "使用场景", "example": "一个例句"}],')
-  userPrompt.push('  "sentencePatterns": [{"sentence": "英文句子", "pattern": "句型名称", "structure": "结构公式", "analysis": "本句分析", "example": "一个例句"}]')
+  userPrompt.push('  "sentencePatterns": [{"sentence": "英文句子", "pattern": "句型名称", "structure": "结构公式", "analysis": "本句分析", "example": "一个例句"}],')
+  userPrompt.push('  "goldenLine": "结尾金句（一句直击情绪的英文，可分享可收藏）",')
+  userPrompt.push('  "goldenLineZh": "金句的中文翻译（戳中情绪）"')
   userPrompt.push('}')
   userPrompt.push('')
   userPrompt.push('- sentences：按句号拆分，每句提供中文翻译')
   userPrompt.push('- coreWords：15-20 个核心词库单词，标注常用度(frequency)、语法解释(reason：说明该词在句中的语法作用/时态/语境)、词性(pos)，综合常用度+语境适配+词性多样性选择')
   userPrompt.push('- usedWordsInArticle：文章中实际使用的所有词库单词（小写）')
+  userPrompt.push('- goldenLine：文章结尾一句话，浓缩全文情绪（如遗憾与和解），读者看了会想截图/收藏/分享')
+  userPrompt.push('- goldenLineZh：goldenLine 的中文翻译，同样要戳中情绪')
   userPrompt.push('只返回 JSON。')
 
   console.log('[aiContextArticle] 请求 | genre:', genre, '| 未使用:', words.length, '| 已使用:', usedList.length)
@@ -283,7 +335,7 @@ exports.main = async (event) => {
     }
 
     // ★ 3. 存缓存（带 sessionId 和 openid）
-    await setCache(bankId, genre, articleData, sessionId, openid)
+    await setCache(bankId, genre, articleData, sessionId, openid, genMode)
     // 异步清理过期缓存
     cleanExpiredCache()
 

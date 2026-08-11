@@ -11,6 +11,8 @@
 
 // ====== 每日盲盒文体（与云函数 GENRES 保持一致）======
 var GENRES = [
+  // ★ 《去你的岛》热门主题（蹭热度，置顶，所有用户可用）
+  { key: 'qunidao', label: '去你的岛', emoji: '🕊️', desc: '千纸鹤带你回到那个岛，把没说完的话说完', hot: true },
   { key: 'scifi', label: '科幻设定', emoji: '🚀', desc: '未来世界与星际冒险' },
   { key: 'mystery', label: '悬疑推理', emoji: '🔍', desc: '充满悬念与反转的侦探推理' },
   { key: 'travel', label: '旅行见闻', emoji: '✈️', desc: '异国他乡的奇遇与发现' },
@@ -364,7 +366,7 @@ async function generateArticle(words, opts, onProgress) {
   // ====== DB 轮询（直接查数据库，不走云函数，无 3 秒限制）======
   var db = wx.cloud.database()
   var taskCollection = db.collection('ai_article_tasks')
-  var maxPolls = 20  // 20 × 3s = 60s 上限（减少数据库调用）
+  var maxPolls = 40  // 40 × 3s = 120s 上限（匹配云函数 120s 超时；生成+审核+重试可能超过 60s）
   var delay = 3000
 
   for (var i = 0; i < maxPolls; i++) {

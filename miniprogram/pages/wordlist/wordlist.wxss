@@ -527,6 +527,13 @@
   .empty { font-size: 15px; }
 }
 
+/* ===== ★ 音节划分模式（与学习页一致的交替配色） ===== */
+.w-syl { display: flex; flex-wrap: wrap; align-items: baseline; }
+.w-syl .syl-a { font-weight: 700; color: #1e3a5f; }
+.w-syl .syl-b { font-weight: 700; color: var(--color-primary-dark); }
+.w-syl .syl-dot { color: var(--color-text-hint); margin: 0 2rpx; opacity: 0.45; }
+.theme-dark .w-syl .syl-a { color: var(--color-primary); }
+
 /* ===== 夜间模式覆盖（日间视觉不变，暗色适配） ===== */
 .theme-dark .top-title { color: var(--color-text); }
 .theme-dark .tg { color: var(--color-text-hint); }

@@ -570,7 +570,47 @@
   opacity: 0.7;
 }
 
-/* ===== 相似词小标签（释义末尾）===== */
+/* ===== 相似词小标签（例句后独立区，蓝色系）===== */
+.cf-tags {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1rpx dashed var(--color-divider);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4rpx;
+}
+.cf-label {
+  font-size: 20rpx;
+  font-weight: 600;
+  color: var(--color-text-hint);
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+.cf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  background: var(--color-primary-light);
+  border: 1rpx solid var(--color-primary-lighter);
+  border-radius: 6rpx;
+  padding: 4rpx 12rpx;
+}
+.cf-tag-word {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+.cf-tag-brief {
+  font-size: 20rpx;
+  color: var(--color-primary-darker);
+}
+.cf-tag-sep {
+  font-size: 20rpx;
+  color: #D1D5DB;
+  margin: 0 2rpx;
+}
 
 /* ============================================
    5️⃣ 操作按钮区（固定底部）

@@ -52,6 +52,9 @@ Page({
     genres: GENRES,
     selectedGenre: 'story',
     genreLabel: '故事',
+    genMode: 'coverage',   // ★ 生成模式：coverage（单词覆盖优先，默认）/ beauty（故事优美优先）
+    specialGrammar: '',    // ★ 专项训练：指定句型（如 relative）
+    specialGrammarLabel: '',  // ★ 句型中文名（专项训练提示）
     generating: false,
     article: null,
     errorMsg: '',
@@ -83,7 +86,9 @@ Page({
       bankName: decodeURIComponent(options.bankName || '词库'),
       sessionId: options.sessionId || '',
       isStep2: options.step === '2',
-      isReview: options.review === '1'
+      isReview: options.review === '1',
+      specialGrammar: options.grammar || '',   // ★ 专项训练：指定句型（如 relative）
+      specialGrammarLabel: decodeURIComponent(options.grammarLabel || '')  // ★ 句型中文名
     })
     // ★ 按词库组装风格（考试词库 → 真题风置顶）
     var genres = this._buildGenres()
@@ -107,13 +112,15 @@ Page({
     this._loadWordList()
   },
 
-  /** ★ 按当前词库组装风格列表：匹配到考试词库 → 真题风置顶 */
+  /** ★ 按当前词库组装风格列表：热门主题"去你的岛"置顶 + 真题风次之 */
   _buildGenres() {
     var bankId = this.data.bankId || ''
     var exam = GENRE_BANK_MAP[bankId]
-    if (!exam) return GENRES
-    // 真题风置顶（去重：避免与通用 GENRES 重复）
-    return [exam].concat(GENRES.filter(function (g) { return g.key !== exam.key }))
+    // ★ 热门主题：所有词库都可选，放最前
+    var hot = { key: 'qunidao', icon: '🕊️', label: '去你的岛', hot: true }
+    if (!exam) return [hot].concat(GENRES)
+    // 真题风次之（去重）
+    return [hot].concat([exam].concat(GENRES.filter(function (g) { return g.key !== exam.key })))
   },
 
   _loadWordList() {
@@ -154,6 +161,12 @@ Page({
     this.setData({ selectedGenre: key, genreLabel: genre ? genre.label : '' })
   },
 
+  /** ★ 生成模式切换：coverage（单词覆盖优先）/ beauty（故事优美优先） */
+  onSelectGenMode(e) {
+    var mode = e.currentTarget.dataset.mode
+    this.setData({ genMode: mode })
+  },
+
   async onGenerate() {
     if (this.data.generating) return
     if (!this._unusedWords || this._unusedWords.length === 0) {
@@ -167,7 +180,7 @@ Page({
     try {
       var res = await wx.cloud.callFunction({
         name: 'aiContextArticle',
-        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId, useGateway: useGateway },
+        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId, useGateway: useGateway, mode: this.data.genMode || 'coverage', grammar: this.data.specialGrammar || '' },
         config: { timeout: 60000 }  // ★ 60秒超时（AI 生成文章需要较长时间）
       })
       var r = res.result || {}

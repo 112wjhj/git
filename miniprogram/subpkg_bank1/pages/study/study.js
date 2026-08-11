@@ -417,8 +417,67 @@ Page({
 
 
   _refreshCurrentConfusables() {
-    // ★ 相似词功能已移除（2026-08），保留空实现避免调用点报错
-    this.setData({ confusables: [] })
+    const cw = this.data.currentWord
+    if (!cw || !cw.word) { this.setData({ confusables: [] }); return }
+    const cf = this._findConfusables(cw.word)
+    this.setData({ confusables: cf })
+  },
+
+  /** ★ 相似词查找：编辑距离 + 字母相似 + 首尾匹配 + 音节 + 释义（2026-08 恢复） */
+  _findConfusables(word) {
+    if (!word || !this._prefixIndex || word.length < 2) return []
+    if (word.length <= 5) return []
+
+    const w = word.toLowerCase(), len = w.length
+    const key = w.substring(0, 2)
+    const candidates = this._prefixIndex[key] || []
+    const results = []
+
+    const maxLenDiff = len >= 8 ? 5 : 3
+    const maxShow = len >= 8 ? 5 : 3
+
+    const cw = this.data.currentWord
+    const mySyl = (cw && cw.syllables ? cw.syllables : guessSyllables(word)).split('-').filter(Boolean)
+    const myMeaningRaw = (cw && cw.meaning ? cw.meaning : '').toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean)
+
+    for (const item of candidates) {
+      const iw = (item.word || '').toLowerCase()
+      if (iw === w || iw.length < 2) continue
+      if (Math.abs(iw.length - len) > maxLenDiff) continue
+
+      const dist = editDist(w, iw)
+      if (dist < 1 || dist > (len >= 8 ? 4 : 3)) continue
+
+      let score = 0
+      if (dist === 1) score += 2
+      else if (dist === 2) score += 1.5
+      else if (dist <= 3) score += 1
+
+      const lcs = lcsLen(w, iw)
+      if (lcs >= len - 1) score += 1
+      else if (lcs >= len - 2 && dist <= 2) score += 0.5
+
+      if (w[0] === iw[0]) score += 0.5
+      if (w[w.length - 1] === iw[iw.length - 1]) score += 0.5
+
+      const itemSyl = (item.syllables || guessSyllables(item.word)).split('-').filter(Boolean)
+      if (mySyl.length > 1 && itemSyl.length > 1 && jaccard(mySyl, itemSyl) >= 0.3) score += 1
+
+      if (myMeaningRaw.length > 1) {
+        const imw = (item.meaning || '').toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean)
+        if (imw.length > 1 && jaccard(myMeaningRaw, imw) >= 0.2) score += 0.5
+      }
+
+      if (score >= 2) {
+        let brief = (item.meaning || '').trim().replace(/^[a-z]+\.\s*/i, '')
+        const s1 = brief.indexOf('；'), s2 = brief.indexOf('; ')
+        const cut = (s1 >= 0 && s2 >= 0) ? Math.min(s1, s2) : (s1 >= 0 ? s1 : s2)
+        if (cut > 0) brief = brief.substring(0, cut)
+        results.push({ word: item.word, brief, score })
+      }
+    }
+    results.sort((a, b) => b.score - a.score)
+    return results.slice(0, maxShow)
   },
 
   /** 构建 A-Z 首字母索引 */

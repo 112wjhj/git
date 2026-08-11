@@ -1,0 +1,45 @@
+.page { padding: 24rpx 32rpx 60rpx; }
+
+/* 标题 */
+.header { display: flex; align-items: center; gap: 16rpx; margin-bottom: 24rpx; }
+.header-back { width: 56rpx; height: 56rpx; border-radius: 50%; background: var(--color-primary-light); display: flex; align-items: center; justify-content: center; }
+.header-back-arrow { font-size: 40rpx; color: var(--color-primary); line-height: 1; }
+.header-info { flex: 1; }
+.header-title { font-size: 34rpx; font-weight: 800; color: var(--color-text); display: block; }
+.header-sub { font-size: 22rpx; color: var(--color-text-hint); margin-top: 4rpx; display: block; }
+
+/* 说明卡 */
+.intro-card { display: flex; align-items: flex-start; gap: 20rpx; background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%); border-radius: 20rpx; padding: 28rpx; margin-bottom: 32rpx; border: 2rpx solid #C7D2FE; }
+.intro-icon-wrap { width: 72rpx; height: 72rpx; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.intro-icon { width: 38rpx; height: 38rpx; }
+.intro-text { flex: 1; }
+.intro-title { font-size: 28rpx; font-weight: 700; color: #3730A3; display: block; }
+.intro-desc { font-size: 22rpx; color: #6366F1; margin-top: 8rpx; line-height: 1.6; display: block; }
+
+/* 分组 */
+.group { margin-bottom: 16rpx; }
+.group-header { display: flex; align-items: center; gap: 16rpx; margin-bottom: 16rpx; padding: 16rpx; border-radius: 16rpx; }
+.group-header:active { background: rgba(99, 102, 241, 0.06); }
+.gh-icon-wrap { width: 56rpx; height: 56rpx; border-radius: 50%; background: var(--color-primary-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.gh-icon { width: 30rpx; height: 30rpx; }
+.gh-info { flex: 1; }
+.gh-name { font-size: 30rpx; font-weight: 800; color: var(--color-text); display: block; }
+.gh-desc { font-size: 22rpx; color: var(--color-text-hint); margin-top: 2rpx; display: block; }
+.gh-count { font-size: 20rpx; color: var(--color-primary); background: var(--color-primary-light); padding: 4rpx 14rpx; border-radius: 16rpx; font-weight: 600; flex-shrink: 0; }
+.gh-arrow { font-size: 24rpx; color: #9CA3AF; transition: transform 0.2s; flex-shrink: 0; }
+.gh-arrow.open { transform: rotate(180deg); color: var(--color-primary); }
+
+/* 训练项列表 */
+.grammar-list { display: flex; flex-direction: column; gap: 14rpx; }
+.grammar-card { display: flex; align-items: center; background: var(--color-card); border-radius: 16rpx; padding: 22rpx 24rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); border: 2rpx solid #F3F4F6; }
+.grammar-card:active { transform: scale(0.98); }
+.gc-info { flex: 1; }
+.gc-name { font-size: 28rpx; font-weight: 700; color: var(--color-text); display: block; }
+.gc-desc { font-size: 22rpx; color: var(--color-text-hint); margin-top: 4rpx; display: block; }
+.gc-arrow { font-size: 32rpx; color: #C7C9D9; flex-shrink: 0; }
+
+.theme-dark .intro-card { background: linear-gradient(135deg, #1E1B4B 0%, #2E1B3A 100%); border-color: #3730A3; }
+.theme-dark .intro-title { color: #A5B4FC; }
+.theme-dark .intro-desc { color: #818CF8; }
+.theme-dark .intro-icon-wrap { background: #1F2937; }
+.theme-dark .grammar-card { background: var(--color-card); border-color: var(--color-border); }
