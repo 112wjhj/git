@@ -1,0 +1,23 @@
+最终词条: 4550
+词名清洗修正: 44
+音标替换为ECDICT: 4483
+丢弃垃圾词: 36
+缺音标: 0
+有词根: 901
+有例句: 1020
+
+丢弃样例: ralonally, well-noted, cerified, certifhcation, deeoralive, harmfu, rnover, ilongside, automatiex, isnp, electrlcal, dephiant, Celevcn, Cbhim, Dhinself, mathematieal, Doieset, juete, qick, recolleet
+
+===== 随机抽检 =====
+{"word": "product", "phonetic": "/'prɒdʌkt/", "meaning": "n.产品，制品；产物financialproducts金融产品by-product/bar'prodakt/n.副产品", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_0913"}
+{"word": "representative", "phonetic": "/repri'zentətiv/", "meaning": "n.代表，代理人adj.典型的，有代表性的", "etymology": "", "example": "I was the sole representative of the committee.我是该委员会的唯一代表。", "exampleZh": "", "id": "lxy_0205"}
+{"word": "hall", "phonetic": "/hɒ:l/", "meaning": "n.礼堂；走廊；门厅", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_2254"}
+{"word": "coarse", "phonetic": "/kɒ:s/", "meaning": "adj.粗糙的；粗俗的coast /kaust/n、海岸，海滨", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_2007"}
+{"word": "badminton", "phonetic": "/'bædmintən/", "meaning": "n.羽毛球运动", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_1829"}
+{"word": "construction", "phonetic": "/kən'strʌkʃən/", "meaning": "n.建筑，建造；创造，创立", "etymology": "", "example": "Another nationwideconcerniswhether publicfundsfrom other agencies aregoinginto construction in fire-prone districts.另一个全国", "exampleZh": "性的担忧是，其他机构的公共资金是否会用于火 灾多发地区的建设。", "id": "lxy_1144"}
+{"word": "mood", "phonetic": "/mu:d/", "meaning": "n.情绪，心情；气氛，氛围", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_0840"}
+{"word": "vast", "phonetic": "/vɑ:st/", "meaning": "adj.巨大的;辽阔的；大量的", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_4468"}
+{"word": "tent", "phonetic": "/tent/", "meaning": "n.帐篷", "etymology": "", "example": "Everyone was sleeping outside in tents. 每个", "exampleZh": "人都睡在外面的帐篷里。", "id": "lxy_0713"}
+{"word": "panorama", "phonetic": "/pænə'rɑ:mə/", "meaning": "n.全景；全景画", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3457"}
+{"word": "vulnerable", "phonetic": "/'vʌlnərəbl/", "meaning": "adj.脆弱的,易受伤害的", "etymology": "谐音：发音类似“哇你弱爆了”→脆弱的，易 受伤害的。", "example": "These jobs are sovulnerable to technology in", "exampleZh": "", "id": "lxy_0261"}
+{"word": "frank", "phonetic": "/fræŋk/", "meaning": "adj.坦白的，率直的；直言不讳的，坦率的", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_0245"}

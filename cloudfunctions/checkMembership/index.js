@@ -72,14 +72,30 @@ exports.main = async function (event, context) {
       }
     }
 
+    // ★ bonusDays（连续打卡赠送的额外天数）：折算进有效会员到期时间
+    //   有主会员 → expireAt 基础上 + bonusDays 天；无主会员 → bonusDays 天免费体验（level=bonus）
+    const bonusDays = rec.bonusDays || 0
+    let effectiveExpireAt = (effectiveLevel === 'monthly') ? (rec.expireAt || 0) : 0
+    if (bonusDays > 0) {
+      const base = Math.max(effectiveExpireAt, now)
+      const withBonus = base + bonusDays * 24 * 3600 * 1000
+      if (withBonus > now) {
+        effectiveExpireAt = withBonus
+        if (effectiveLevel === 'free' || (effectiveLevel === 'monthly' && (rec.expireAt || 0) <= now)) {
+          effectiveLevel = 'bonus'   // ★ 额外天数带来的会员（即使主会员已过期/免费用户）
+        }
+      }
+    }
+
     return {
       ok: true,
       membership: {
         level: effectiveLevel,
-        expireAt: (effectiveLevel === 'monthly') ? (rec.expireAt || 0) : 0,
+        expireAt: effectiveExpireAt,
         bankUnlocks: rec.bankUnlocks || {},
         shareUnlocks: rec.shareUnlocks || 0,
         coupon: coupon,
+        bonusDays: bonusDays,
         openid: openid
       }
     }
@@ -96,6 +112,7 @@ exports.main = async function (event, context) {
         bankUnlocks: {},
         shareUnlocks: 0,
         coupon: null,
+        bonusDays: 0,
         openid: openid
       }
     }

@@ -228,6 +228,7 @@
       <view class="maint-row" bindtap="onFixTimeline"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />修复复习时间线</view>
       <view class="maint-row" bindtap="onResetToday"><image class="btn-icon" src="/images/icons/recycle.png" mode="aspectFit" />重置今日新词</view>
       <view class="maint-row danger" bindtap="onReset"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清空当前词库进度</view>
+      <view class="maint-row danger" bindtap="onClearAll"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清除全部数据（重置打卡）</view>
       <view class="maint-row" bindtap="onDebugTap" data-debugtap="1"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />开发者调试面板</view>
     </view>
   </view>
@@ -235,6 +236,46 @@
   <!-- 联系方式 -->
   <view class="contact-hint">
     <text class="ch-text">交流反馈 · 微信号 Ww057854</text>
+  </view>
+
+  <!-- ★ 导出词库：选择词库弹层（自定义，替代 showActionSheet——真机 showActionSheet 可能被系统拦截） -->
+  <view class="ex-mask" wx:if="{{exportBankOpen}}" bindtap="onExportBankClose">
+    <view class="ex-panel" catchtap="noop">
+      <view class="ex-header">
+        <text class="ex-title">选择要导出的词库</text>
+        <text class="ex-close" bindtap="onExportBankClose">✕</text>
+      </view>
+      <scroll-view scroll-y class="ex-list">
+        <view class="ex-item" wx:for="{{exportBankOptions}}" wx:key="id" bindtap="onExportBankPick" data-id="{{item.id}}" data-name="{{item.name}}">
+          <text class="ex-item-name">{{item.name}}</text>
+          <text class="ex-item-arrow">›</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ★ 导出词库：选择导出类型弹层 -->
+  <view class="ex-mask" wx:if="{{exportTypeOpen}}" bindtap="onExportTypeClose">
+    <view class="ex-panel" catchtap="noop">
+      <view class="ex-header">
+        <text class="ex-title">导出「{{exportBankName}}」</text>
+        <text class="ex-close" bindtap="onExportTypeClose">✕</text>
+      </view>
+      <view class="ex-list">
+        <view class="ex-item" bindtap="onExportTypePick" data-type="0">
+          <text class="ex-item-name">导出全部单词</text>
+          <text class="ex-item-arrow">›</text>
+        </view>
+        <view class="ex-item" bindtap="onExportTypePick" data-type="1">
+          <text class="ex-item-name">导出不认识的词</text>
+          <text class="ex-item-arrow">›</text>
+        </view>
+        <view class="ex-item" bindtap="onExportTypePick" data-type="2">
+          <text class="ex-item-name">导出标记词</text>
+          <text class="ex-item-arrow">›</text>
+        </view>
+      </view>
+    </view>
   </view>
 
   <!-- ===== 开发者调试面板 ===== -->

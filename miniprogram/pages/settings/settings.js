@@ -62,6 +62,12 @@ Page({
     canRegenerate: false,
     showWdPaywall: false,
     wdPaywallFeature: 'wordDetail',
+    // ★ 导出词库弹层（自定义替代 showActionSheet）
+    exportBankOpen: false,
+    exportTypeOpen: false,
+    exportBankOptions: [],
+    exportBankId: '',
+    exportBankName: '',
     // 会员中心
     vipLevel: 'free',
     vipExpireText: '',
@@ -329,20 +335,33 @@ Page({
       var p = plans[i]
       availableBanks.push({ id: p.bankId, name: (p.plan && p.plan.bankName) || p.bankId })
     }
-    wx.showActionSheet({
-      itemList: availableBanks.map(function (b) { return b.name }),
-      success: function (res) {
-        var bank = availableBanks[res.tapIndex]
-        wx.showActionSheet({
-          itemList: ['导出全部单词', '导出不认识的词', '导出标记词'],
-          success: function (res2) {
-            if (res2.tapIndex === 0) self._exportAllWords(bank.id, bank.name)
-            else if (res2.tapIndex === 1) self._exportUnknownWords(bank.id, bank.name)
-            else if (res2.tapIndex === 2) self._doExportTxt(bank.id, bank.name)
-          }
-        })
-      }
-    })
+    // ★ 修复：真机 showActionSheet 可能被系统拦截（点了没反应）
+    //   改用页面内自定义弹层，完全可控
+    this.setData({ exportBankOptions: availableBanks, exportBankOpen: true })
+  },
+
+  /** 导出：关闭词库选择弹层 */
+  onExportBankClose() { this.setData({ exportBankOpen: false }) },
+
+  /** 导出：选中词库 → 弹类型选择 */
+  onExportBankPick(e) {
+    var id = e.currentTarget.dataset.id
+    var name = e.currentTarget.dataset.name
+    this.setData({ exportBankOpen: false, exportTypeOpen: true, exportBankId: id, exportBankName: name })
+  },
+
+  /** 导出：关闭类型选择弹层 */
+  onExportTypeClose() { this.setData({ exportTypeOpen: false }) },
+
+  /** 导出：选中类型 → 执行导出 */
+  onExportTypePick(e) {
+    var type = e.currentTarget.dataset.type
+    var bankId = this.data.exportBankId
+    var bankName = this.data.exportBankName
+    this.setData({ exportTypeOpen: false })
+    if (type === '0') this._exportAllWords(bankId, bankName)
+    else if (type === '1') this._exportUnknownWords(bankId, bankName)
+    else if (type === '2') this._doExportTxt(bankId, bankName)
   },
 
   _exportAllWords(bankId, bankName) {
@@ -420,24 +439,60 @@ Page({
       try { require('../../utils/backupService').freeUpSpace() } catch (e) { console.warn('[settings] 释放空间异常:', e && e.message || e) }
       fs.writeFileSync(filePath, content, 'utf-8')
       wx.hideLoading()
-      wx.shareFileMessage({
-        filePath: filePath,
-        success: function () {
-          // 用后即删：防止临时导出文件累积占满本地存储（10MB限额）
-          try { fs.unlinkSync(filePath) } catch (e) {}
-          wx.showToast({ title: '导出成功', icon: 'success' })
-        },
-        fail: function (err) {
-          try { fs.unlinkSync(filePath) } catch (e) {}
-          wx.showToast({ title: (err && err.errMsg) ? err.errMsg : '分享失败', icon: 'none' })
-        }
-      })
+      // ★ 修复：shareFileMessage 需基础库 2.16.1+；旧版本直接调用会报错（用户反馈导出没用）
+      var sysInfo = null
+      try { sysInfo = wx.getSystemInfoSync() } catch (e) {}
+      var baseLib = (sysInfo && sysInfo.SDKVersion) || '0'
+      var verNum = parseInt(String(baseLib).split('.')[1] || '0', 10)
+      var canShareFile = verNum >= 16 || (String(baseLib).split('.')[0] === '3')
+      if (canShareFile) {
+        wx.shareFileMessage({
+          filePath: filePath,
+          success: function () {
+            // 用后即删：防止临时导出文件累积占满本地存储（10MB限额）
+            try { fs.unlinkSync(filePath) } catch (e) {}
+            wx.showToast({ title: '导出成功', icon: 'success' })
+          },
+          fail: function (err) {
+            try { fs.unlinkSync(filePath) } catch (e) {}
+            // ★ 降级：shareFileMessage 失败 → 保存文件并提示复制路径/引导
+            wx.showModal({
+              title: '导出完成',
+              content: '文件已保存到小程序本地（' + filePath + '）。\n当前微信版本不支持直接发送文件，建议升级微信后重试。',
+              showCancel: false
+            })
+          }
+        })
+      } else {
+        // ★ 旧版本：无法发送文件 → 提示升级
+        wx.showModal({
+          title: '导出完成',
+          content: '文件已保存到小程序本地。\n当前微信版本（基础库 ' + baseLib + '）不支持直接发送文件，请升级微信后再导出到聊天。',
+          showCancel: false
+        })
+      }
     } catch (e) { wx.hideLoading(); wx.showToast({ title: '导出失败：' + e.message, icon: 'none' }) }
   },
 
   onImportBank() {
+    var self = this
+    // ★ 兼容性说明弹窗：引导用户把文件发到"文件传输助手"再选（chooseMessageFile 从聊天记录选文件）
+    wx.showModal({
+      title: '导入词库',
+      content: '请先把词库文件（JSON/TXT/CSV）发送到"文件传输助手"或任意聊天，再从聊天记录中选择。\n\n即将打开文件选择器…',
+      confirmText: '选择文件',
+      cancelText: '取消',
+      success: function (m) {
+        if (!m.confirm) return
+        self._doImportBank()
+      }
+    })
+  },
+
+  _doImportBank() {
     wx.chooseMessageFile({
-      count: 1, type: 'file',
+      count: 1,
+      type: 'all',   // ★ 修复：部分机型 type:'file' 无反应，用 'all' 更稳
       success: function (res) {
         var file = res.tempFiles[0]
         if (!file || !file.path) return
@@ -459,6 +514,15 @@ Page({
             })
           } else { wx.showToast({ title: result.message || '导入失败', icon: 'none' }) }
         } catch (e) { wx.showToast({ title: '读取文件失败', icon: 'none' }) }
+      },
+      fail: function (err) {
+        console.error('[settings] chooseMessageFile 失败:', err)
+        // ★ 兜底：选择器打不开时提示
+        wx.showModal({
+          title: '无法打开文件选择器',
+          content: '请在微信聊天中选择词库文件后重试；或确认微信已升级到最新版本。',
+          showCancel: false
+        })
       }
     })
   },
@@ -790,6 +854,34 @@ Page({
           }
         }
       })
+    })
+  },
+
+  /** ★ 清除全部数据（重置打卡）：删除所有本地学习/打卡/偏好数据，会员权益不受影响（云端权威） */
+  onClearAll() {
+    console.log('[settings] onClearAll 被点击')
+    var self = this
+    wx.showModal({
+      title: '清除全部数据',
+      content: '将删除：所有词库进度、打卡天数、补签记录、每日目标与偏好设置。\n\n此操作不可恢复！已购买会员与云端备份不受影响。确认继续？',
+      confirmText: '确认清除',
+      confirmColor: '#e64340',
+      success: res => {
+        if (!res.confirm) return
+        wx.showLoading({ title: '清除中...', mask: true })
+        setTimeout(() => {
+          try {
+            var r = dataManager.clearAllData()
+            wx.hideLoading()
+            wx.showToast({ title: '已清除 ' + (r.removed || 0) + ' 项数据', icon: 'none' })
+            // 回到首页，强制重新加载所有数据
+            setTimeout(() => { wx.reLaunch({ url: '/pages/index/index' }) }, 800)
+          } catch (e) {
+            wx.hideLoading()
+            wx.showToast({ title: '清除失败：' + (e.message || e), icon: 'none' })
+          }
+        }, 200)
+      }
     })
   },
 

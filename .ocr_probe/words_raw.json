@@ -1,0 +1,1094 @@
+[
+ {
+  "page": 2,
+  "y": 267,
+  "x": 584,
+  "word": "ambition",
+  "red": 0.2202
+ },
+ {
+  "page": 2,
+  "y": 326,
+  "x": 141,
+  "word": "ambition",
+  "red": 0.0653
+ },
+ {
+  "page": 2,
+  "y": 764,
+  "x": 138,
+  "word": "action",
+  "red": 0.0344
+ },
+ {
+  "page": 3,
+  "y": 450,
+  "x": 593,
+  "word": "interact",
+  "red": 0.025
+ },
+ {
+  "page": 4,
+  "y": 90,
+  "x": 147,
+  "word": "semiconductor",
+  "red": 0.0234
+ },
+ {
+  "page": 4,
+  "y": 127,
+  "x": 642,
+  "word": "implement",
+  "red": 0.0815
+ },
+ {
+  "page": 4,
+  "y": 309,
+  "x": 147,
+  "word": "direct",
+  "red": 0.0297
+ },
+ {
+  "page": 5,
+  "y": 85,
+  "x": 583,
+  "word": "flesh",
+  "red": 0.0381
+ },
+ {
+  "page": 5,
+  "y": 348,
+  "x": 585,
+  "word": "renew",
+  "red": 0.109
+ },
+ {
+  "page": 5,
+  "y": 442,
+  "x": 87,
+  "word": "ancient",
+  "red": 0.0755
+ },
+ {
+  "page": 5,
+  "y": 643,
+  "x": 586,
+  "word": "restore",
+  "red": 0.0645
+ },
+ {
+  "page": 5,
+  "y": 700,
+  "x": 86,
+  "word": "stale",
+  "red": 0.0812
+ },
+ {
+  "page": 5,
+  "y": 1027,
+  "x": 592,
+  "word": "storage",
+  "red": 0.0402
+ },
+ {
+  "page": 5,
+  "y": 1113,
+  "x": 87,
+  "word": "refresh",
+  "red": 0.0266
+ },
+ {
+  "page": 6,
+  "y": 92,
+  "x": 643,
+  "word": "recur",
+  "red": 0.0724
+ },
+ {
+  "page": 6,
+  "y": 426,
+  "x": 152,
+  "word": "innovate",
+  "red": 0.0521
+ },
+ {
+  "page": 6,
+  "y": 465,
+  "x": 644,
+  "word": "incur",
+  "red": 0.1037
+ },
+ {
+  "page": 6,
+  "y": 1087,
+  "x": 158,
+  "word": "curb",
+  "red": 0.017
+ },
+ {
+  "page": 6,
+  "y": 1088,
+  "x": 643,
+  "word": "steer",
+  "red": 0.0918
+ },
+ {
+  "page": 7,
+  "y": 158,
+  "x": 580,
+  "word": "domestic",
+  "red": 0.124
+ },
+ {
+  "page": 7,
+  "y": 316,
+  "x": 83,
+  "word": "harness",
+  "red": 0.0538
+ },
+ {
+  "page": 7,
+  "y": 684,
+  "x": 579,
+  "word": "reign",
+  "red": 0.0704
+ },
+ {
+  "page": 7,
+  "y": 728,
+  "x": 85,
+  "word": "dominate",
+  "red": 0.0863
+ },
+ {
+  "page": 7,
+  "y": 1099,
+  "x": 584,
+  "word": "sovereign",
+  "red": 0.0918
+ },
+ {
+  "page": 8,
+  "y": 475,
+  "x": 149,
+  "word": "award",
+  "red": 0.1858
+ },
+ {
+  "page": 8,
+  "y": 626,
+  "x": 643,
+  "word": "awkward",
+  "red": 0.0942
+ },
+ {
+  "page": 8,
+  "y": 849,
+  "x": 152,
+  "word": "reward",
+  "red": 0.1469
+ },
+ {
+  "page": 9,
+  "y": 498,
+  "x": 64,
+  "word": "embarrass",
+  "red": 0.033
+ },
+ {
+  "page": 9,
+  "y": 533,
+  "x": 563,
+  "word": "bare",
+  "red": 0.0325
+ },
+ {
+  "page": 9,
+  "y": 861,
+  "x": 566,
+  "word": "bargain",
+  "red": 0.0251
+ },
+ {
+  "page": 10,
+  "y": 325,
+  "x": 129,
+  "word": "margin",
+  "red": 0.0648
+ },
+ {
+  "page": 10,
+  "y": 398,
+  "x": 617,
+  "word": "boundary",
+  "red": 0.1621
+ },
+ {
+  "page": 10,
+  "y": 692,
+  "x": 616,
+  "word": "border",
+  "red": 0.1461
+ },
+ {
+  "page": 10,
+  "y": 772,
+  "x": 134,
+  "word": "frontier",
+  "red": 0.1394
+ },
+ {
+  "page": 10,
+  "y": 1202,
+  "x": 618,
+  "word": "arise",
+  "red": 0.1221
+ },
+ {
+  "page": 11,
+  "y": 102,
+  "x": 596,
+  "word": "enterprise",
+  "red": 0.0324
+ },
+ {
+  "page": 11,
+  "y": 358,
+  "x": 418,
+  "word": "aroused",
+  "red": 0.0189
+ },
+ {
+  "page": 11,
+  "y": 438,
+  "x": 105,
+  "word": "raise",
+  "red": 0.0294
+ },
+ {
+  "page": 11,
+  "y": 595,
+  "x": 598,
+  "word": "pneidde",
+  "red": 0.0593
+ },
+ {
+  "page": 11,
+  "y": 973,
+  "x": 599,
+  "word": "clap",
+  "red": 0.0795
+ },
+ {
+  "page": 11,
+  "y": 1079,
+  "x": 106,
+  "word": "praise",
+  "red": 0.0202
+ },
+ {
+  "page": 12,
+  "y": 400,
+  "x": 153,
+  "word": "astonish",
+  "red": 0.1677
+ },
+ {
+  "page": 12,
+  "y": 524,
+  "x": 637,
+  "word": "amuse",
+  "red": 0.1671
+ },
+ {
+  "page": 12,
+  "y": 735,
+  "x": 152,
+  "word": "dismay",
+  "red": 0.1427
+ },
+ {
+  "page": 12,
+  "y": 848,
+  "x": 637,
+  "word": "recreation",
+  "red": 0.1681
+ },
+ {
+  "page": 12,
+  "y": 999,
+  "x": 156,
+  "word": "amaze",
+  "red": 0.1831
+ },
+ {
+  "page": 12,
+  "y": 1287,
+  "x": 636,
+  "word": "entertain",
+  "red": 0.0507
+ },
+ {
+  "page": 13,
+  "y": 483,
+  "x": 73,
+  "word": "attain",
+  "red": 0.1066
+ },
+ {
+  "page": 13,
+  "y": 629,
+  "x": 568,
+  "word": "maintain",
+  "red": 0.0795
+ },
+ {
+  "page": 13,
+  "y": 975,
+  "x": 73,
+  "word": "retain",
+  "red": 0.1017
+ },
+ {
+  "page": 13,
+  "y": 1027,
+  "x": 568,
+  "word": "obtain",
+  "red": 0.0856
+ },
+ {
+  "page": 13,
+  "y": 1237,
+  "x": 75,
+  "word": "sustain",
+  "red": 0.0154
+ },
+ {
+  "page": 13,
+  "y": 1316,
+  "x": 566,
+  "word": "pertain",
+  "red": 0.0187
+ },
+ {
+  "page": 14,
+  "y": 145,
+  "x": 632,
+  "word": "arrest",
+  "red": 0.1028
+ },
+ {
+  "page": 14,
+  "y": 220,
+  "x": 150,
+  "word": "detain",
+  "red": 0.1437
+ },
+ {
+  "page": 14,
+  "y": 728,
+  "x": 148,
+  "word": "leisure",
+  "red": 0.0479
+ },
+ {
+  "page": 14,
+  "y": 935,
+  "x": 633,
+  "word": "exhaust",
+  "red": 0.0934
+ },
+ {
+  "page": 14,
+  "y": 1074,
+  "x": 150,
+  "word": "retire",
+  "red": 0.0191
+ },
+ {
+  "page": 14,
+  "y": 1443,
+  "x": 148,
+  "word": "entire",
+  "red": 0.0233
+ },
+ {
+  "page": 15,
+  "y": 95,
+  "x": 596,
+  "word": "obese",
+  "red": 0.1755
+ },
+ {
+  "page": 15,
+  "y": 133,
+  "x": 104,
+  "word": "burnout",
+  "red": 0.1124
+ },
+ {
+  "page": 15,
+  "y": 285,
+  "x": 100,
+  "word": "fatigue",
+  "red": 0.1309
+ },
+ {
+  "page": 15,
+  "y": 290,
+  "x": 598,
+  "word": "weary",
+  "red": 0.1964
+ },
+ {
+  "page": 15,
+  "y": 790,
+  "x": 596,
+  "word": "require",
+  "red": 0.1209
+ },
+ {
+  "page": 15,
+  "y": 793,
+  "x": 102,
+  "word": "mere",
+  "red": 0.1024
+ },
+ {
+  "page": 15,
+  "y": 1078,
+  "x": 102,
+  "word": "acquire",
+  "red": 0.1164
+ },
+ {
+  "page": 15,
+  "y": 1224,
+  "x": 598,
+  "word": "inquire",
+  "red": 0.0452
+ },
+ {
+  "page": 16,
+  "y": 567,
+  "x": 139,
+  "word": "fare",
+  "red": 0.1566
+ },
+ {
+  "page": 16,
+  "y": 718,
+  "x": 634,
+  "word": "pension",
+  "red": 0.0461
+ },
+ {
+  "page": 16,
+  "y": 833,
+  "x": 142,
+  "word": "fee",
+  "red": 0.0815
+ },
+ {
+  "page": 16,
+  "y": 1001,
+  "x": 142,
+  "word": "farewell",
+  "red": 0.0722
+ },
+ {
+  "page": 16,
+  "y": 1015,
+  "x": 636,
+  "word": "allowance",
+  "red": 0.0669
+ },
+ {
+  "page": 16,
+  "y": 1272,
+  "x": 142,
+  "word": "welfare",
+  "red": 0.1422
+ },
+ {
+  "page": 16,
+  "y": 1313,
+  "x": 632,
+  "word": "bonus",
+  "red": 0.0454
+ },
+ {
+  "page": 17,
+  "y": 685,
+  "x": 590,
+  "word": "avenue",
+  "red": 0.0262
+ },
+ {
+  "page": 17,
+  "y": 938,
+  "x": 588,
+  "word": "profit",
+  "red": 0.015
+ },
+ {
+  "page": 18,
+  "y": 125,
+  "x": 137,
+  "word": "profound",
+  "red": 0.1491
+ },
+ {
+  "page": 18,
+  "y": 162,
+  "x": 638,
+  "word": "background",
+  "red": 0.2207
+ },
+ {
+  "page": 18,
+  "y": 420,
+  "x": 638,
+  "word": "capital",
+  "red": 0.178
+ },
+ {
+  "page": 18,
+  "y": 457,
+  "x": 138,
+  "word": "foundation",
+  "red": 0.2452
+ },
+ {
+  "page": 18,
+  "y": 653,
+  "x": 137,
+  "word": "basis",
+  "red": 0.1837
+ },
+ {
+  "page": 18,
+  "y": 1091,
+  "x": 136,
+  "word": "loom",
+  "red": 0.0904
+ },
+ {
+  "page": 18,
+  "y": 1436,
+  "x": 131,
+  "word": "boom",
+  "red": 0.0492
+ },
+ {
+  "page": 18,
+  "y": 1439,
+  "x": 638,
+  "word": "doom",
+  "red": 0.0633
+ },
+ {
+  "page": 19,
+  "y": 81,
+  "x": 589,
+  "word": "boost",
+  "red": 0.0253
+ },
+ {
+  "page": 19,
+  "y": 294,
+  "x": 98,
+  "word": "bloom",
+  "red": 0.0942
+ },
+ {
+  "page": 19,
+  "y": 414,
+  "x": 590,
+  "word": "boast",
+  "red": 0.0365
+ },
+ {
+  "page": 19,
+  "y": 590,
+  "x": 98,
+  "word": "gloom",
+  "red": 0.0386
+ },
+ {
+  "page": 19,
+  "y": 751,
+  "x": 591,
+  "word": "toast",
+  "red": 0.043
+ },
+ {
+  "page": 20,
+  "y": 361,
+  "x": 402,
+  "word": "dense",
+  "red": 0.0172
+ },
+ {
+  "page": 20,
+  "y": 484,
+  "x": 115,
+  "word": "dense",
+  "red": 0.0782
+ },
+ {
+  "page": 20,
+  "y": 562,
+  "x": 600,
+  "word": "compact",
+  "red": 0.1343
+ },
+ {
+  "page": 20,
+  "y": 721,
+  "x": 117,
+  "word": "condense",
+  "red": 0.1009
+ },
+ {
+  "page": 20,
+  "y": 1181,
+  "x": 119,
+  "word": "impact",
+  "red": 0.0341
+ },
+ {
+  "page": 20,
+  "y": 1259,
+  "x": 603,
+  "word": "influence",
+  "red": 0.0816
+ },
+ {
+  "page": 21,
+  "y": 171,
+  "x": 585,
+  "word": "force",
+  "red": 0.0944
+ },
+ {
+  "page": 21,
+  "y": 291,
+  "x": 79,
+  "word": "fluctuate",
+  "red": 0.1181
+ },
+ {
+  "page": 21,
+  "y": 475,
+  "x": 588,
+  "word": "enforce",
+  "red": 0.0493
+ },
+ {
+  "page": 21,
+  "y": 672,
+  "x": 78,
+  "word": "exert",
+  "red": 0.0869
+ },
+ {
+  "page": 21,
+  "y": 776,
+  "x": 586,
+  "word": "reinforce",
+  "red": 0.0836
+ },
+ {
+  "page": 21,
+  "y": 948,
+  "x": 75,
+  "word": "powerful",
+  "red": 0.0821
+ },
+ {
+  "page": 21,
+  "y": 1326,
+  "x": 77,
+  "word": "democratic",
+  "red": 0.0414
+ },
+ {
+  "page": 22,
+  "y": 246,
+  "x": 630,
+  "word": "generate",
+  "red": 0.1539
+ },
+ {
+  "page": 22,
+  "y": 294,
+  "x": 130,
+  "word": "snatch",
+  "red": 0.1098
+ },
+ {
+  "page": 22,
+  "y": 449,
+  "x": 133,
+  "word": "capture",
+  "red": 0.136
+ },
+ {
+  "page": 22,
+  "y": 699,
+  "x": 139,
+  "word": "capacity",
+  "red": 0.1618
+ },
+ {
+  "page": 22,
+  "y": 1137,
+  "x": 141,
+  "word": "squeeze",
+  "red": 0.1504
+ },
+ {
+  "page": 22,
+  "y": 1173,
+  "x": 630,
+  "word": "freeze",
+  "red": 0.0812
+ },
+ {
+  "page": 22,
+  "y": 1396,
+  "x": 138,
+  "word": "breeze",
+  "red": 0.0662
+ },
+ {
+  "page": 23,
+  "y": 334,
+  "x": 94,
+  "word": "frustrate",
+  "red": 0.0753
+ },
+ {
+  "page": 23,
+  "y": 546,
+  "x": 587,
+  "word": "confident",
+  "red": 0.057
+ },
+ {
+  "page": 23,
+  "y": 694,
+  "x": 92,
+  "word": "setback",
+  "red": 0.0499
+ },
+ {
+  "page": 23,
+  "y": 806,
+  "x": 588,
+  "word": "confidential",
+  "red": 0.0671
+ },
+ {
+  "page": 23,
+  "y": 882,
+  "x": 95,
+  "word": "discourage",
+  "red": 0.0804
+ },
+ {
+  "page": 23,
+  "y": 1125,
+  "x": 586,
+  "word": "bold",
+  "red": 0.0538
+ },
+ {
+  "page": 23,
+  "y": 1202,
+  "x": 97,
+  "word": "encourage",
+  "red": 0.109
+ },
+ {
+  "page": 23,
+  "y": 1443,
+  "x": 99,
+  "word": "encouragement",
+  "red": 0.0413
+ },
+ {
+  "page": 24,
+  "y": 539,
+  "x": 126,
+  "word": "bald",
+  "red": 0.1351
+ },
+ {
+  "page": 24,
+  "y": 539,
+  "x": 628,
+  "word": "blank",
+  "red": 0.1427
+ },
+ {
+  "page": 24,
+  "y": 837,
+  "x": 125,
+  "word": "bleak",
+  "red": 0.1213
+ },
+ {
+  "page": 24,
+  "y": 881,
+  "x": 629,
+  "word": "vacant",
+  "red": 0.1691
+ },
+ {
+  "page": 24,
+  "y": 1234,
+  "x": 629,
+  "word": "gap",
+  "red": 0.142
+ },
+ {
+  "page": 24,
+  "y": 1261,
+  "x": 124,
+  "word": "leak",
+  "red": 0.079
+ },
+ {
+  "page": 25,
+  "y": 93,
+  "x": 593,
+  "word": "shadow",
+  "red": 0.0596
+ },
+ {
+  "page": 25,
+  "y": 315,
+  "x": 594,
+  "word": "swallow",
+  "red": 0.0651
+ },
+ {
+  "page": 25,
+  "y": 344,
+  "x": 86,
+  "word": "shallow",
+  "red": 0.0993
+ },
+ {
+  "page": 25,
+  "y": 847,
+  "x": 92,
+  "word": "scatter",
+  "red": 0.0827
+ },
+ {
+  "page": 25,
+  "y": 995,
+  "x": 593,
+  "word": "appetite",
+  "red": 0.0505
+ },
+ {
+  "page": 25,
+  "y": 1309,
+  "x": 93,
+  "word": "category",
+  "red": 0.0384
+ },
+ {
+  "page": 26,
+  "y": 166,
+  "x": 620,
+  "word": "impulse",
+  "red": 0.1866
+ },
+ {
+  "page": 26,
+  "y": 245,
+  "x": 135,
+  "word": "impetus",
+  "red": 0.2116
+ },
+ {
+  "page": 26,
+  "y": 721,
+  "x": 133,
+  "word": "drama",
+  "red": 0.1847
+ },
+ {
+  "page": 26,
+  "y": 804,
+  "x": 621,
+  "word": "tragedy",
+  "red": 0.1836
+ },
+ {
+  "page": 26,
+  "y": 1024,
+  "x": 137,
+  "word": "dramatic",
+  "red": 0.2114
+ },
+ {
+  "page": 26,
+  "y": 1214,
+  "x": 621,
+  "word": "comedy",
+  "red": 0.1454
+ },
+ {
+  "page": 26,
+  "y": 1300,
+  "x": 134,
+  "word": "drastic",
+  "red": 0.1723
+ },
+ {
+  "page": 27,
+  "y": 99,
+  "x": 90,
+  "word": "fiction",
+  "red": 0.0239
+ },
+ {
+  "page": 27,
+  "y": 136,
+  "x": 587,
+  "word": "novel",
+  "red": 0.0672
+ },
+ {
+  "page": 27,
+  "y": 470,
+  "x": 91,
+  "word": "junction",
+  "red": 0.0921
+ },
+ {
+  "page": 27,
+  "y": 470,
+  "x": 588,
+  "word": "mystery",
+  "red": 0.0431
+ },
+ {
+  "page": 27,
+  "y": 939,
+  "x": 94,
+  "word": "render",
+  "red": 0.06
+ },
+ {
+  "page": 27,
+  "y": 974,
+  "x": 588,
+  "word": "damp",
+  "red": 0.0482
+ },
+ {
+  "page": 27,
+  "y": 1232,
+  "x": 95,
+  "word": "moist",
+  "red": 0.0567
+ },
+ {
+  "page": 28,
+  "y": 205,
+  "x": 612,
+  "word": "humble",
+  "red": 0.1003
+ },
+ {
+  "page": 28,
+  "y": 341,
+  "x": 126,
+  "word": "humid",
+  "red": 0.0707
+ },
+ {
+  "page": 28,
+  "y": 641,
+  "x": 129,
+  "word": "humiliate",
+  "red": 0.0932
+ },
+ {
+  "page": 28,
+  "y": 1123,
+  "x": 129,
+  "word": "humanity",
+  "red": 0.0454
+ },
+ {
+  "page": 28,
+  "y": 1199,
+  "x": 611,
+  "word": "individual",
+  "red": 0.0708
+ },
+ {
+  "page": 28,
+  "y": 1363,
+  "x": 131,
+  "word": "humane",
+  "red": 0.061
+ },
+ {
+  "page": 29,
+  "y": 519,
+  "x": 581,
+  "word": "chunk",
+  "red": 0.0154
+ },
+ {
+  "page": 30,
+  "y": 315,
+  "x": 121,
+  "word": "peer",
+  "red": 0.1919
+ },
+ {
+  "page": 30,
+  "y": 584,
+  "x": 608,
+  "word": "compatible",
+  "red": 0.0899
+ },
+ {
+  "page": 30,
+  "y": 768,
+  "x": 125,
+  "word": "pioneer",
+  "red": 0.2335
+ },
+ {
+  "page": 30,
+  "y": 1290,
+  "x": 117,
+  "word": "being",
+  "red": 0.133
+ },
+ {
+  "page": 30,
+  "y": 1365,
+  "x": 608,
+  "word": "animation",
+  "red": 0.0777
+ },
+ {
+  "page": 30,
+  "y": 1408,
+  "x": 118,
+  "word": "species",
+  "red": 0.1685
+ }
+]

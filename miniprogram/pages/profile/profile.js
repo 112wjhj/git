@@ -320,14 +320,17 @@ onExportBank() {
       itemList: availableBanks.map(function (b) { return b.name }),
       success: function (res) {
         var bank = availableBanks[res.tapIndex]
-        wx.showActionSheet({
-          itemList: ['导出全部单词', '导出不认识的词', '导出标记词'],
-          success: function (res2) {
-            if (res2.tapIndex === 0) self._exportAllWords(bank.id, bank.name)
-            else if (res2.tapIndex === 1) self._exportUnknownWords(bank.id, bank.name)
-            else if (res2.tapIndex === 2) self._doExportTxt(bank.id, bank.name)
-          }
-        })
+        // ★ 修复：真机上连续弹两个 showActionSheet，第二个可能被系统拦截（点了没反应）
+        setTimeout(function () {
+          wx.showActionSheet({
+            itemList: ['导出全部单词', '导出不认识的词', '导出标记词'],
+            success: function (res2) {
+              if (res2.tapIndex === 0) self._exportAllWords(bank.id, bank.name)
+              else if (res2.tapIndex === 1) self._exportUnknownWords(bank.id, bank.name)
+              else if (res2.tapIndex === 2) self._doExportTxt(bank.id, bank.name)
+            }
+          })
+        }, 350)
       }
     })
   },
@@ -462,47 +465,84 @@ onExportBank() {
       try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
       fs.writeFileSync(filePath, content, 'utf-8')
       wx.hideLoading()
-      wx.shareFileMessage({
-        filePath: filePath,
-        success: function () {
-          // 用后即删：防止临时导出文件累积占满本地存储（10MB限额）
-          try { fs.unlinkSync(filePath) } catch (e) {}
-          wx.showToast({ title: '导出成功', icon: 'success' })
-        },
-        fail: function (err) {
-          try { fs.unlinkSync(filePath) } catch (e) {}
-          var msg = (err && err.errMsg) ? err.errMsg : '分享失败'
-          wx.showToast({ title: msg, icon: 'none' })
-        }
-      })
+      // ★ 修复：shareFileMessage 需基础库 2.16.1+；旧版本直接调用会报错
+      var sysInfo = null
+      try { sysInfo = wx.getSystemInfoSync() } catch (e) {}
+      var baseLib = (sysInfo && sysInfo.SDKVersion) || '0'
+      var verNum = parseInt(String(baseLib).split('.')[1] || '0', 10)
+      var canShareFile = verNum >= 16 || (String(baseLib).split('.')[0] === '3')
+      if (canShareFile) {
+        wx.shareFileMessage({
+          filePath: filePath,
+          success: function () {
+            // 用后即删：防止临时导出文件累积占满本地存储（10MB限额）
+            try { fs.unlinkSync(filePath) } catch (e) {}
+            wx.showToast({ title: '导出成功', icon: 'success' })
+          },
+          fail: function (err) {
+            try { fs.unlinkSync(filePath) } catch (e) {}
+            var msg = (err && err.errMsg) ? err.errMsg : '分享失败'
+            wx.showModal({
+              title: '导出完成',
+              content: '文件已保存到小程序本地。\n发送失败：' + msg + '。建议升级微信后重试。',
+              showCancel: false
+            })
+          }
+        })
+      } else {
+        wx.showModal({
+          title: '导出完成',
+          content: '文件已保存到小程序本地。\n当前微信版本（基础库 ' + baseLib + '）不支持直接发送文件，请升级微信后再导出到聊天。',
+          showCancel: false
+        })
+      }
     } catch (e) { wx.hideLoading(); wx.showToast({ title: '导出失败：' + e.message, icon: 'none' }) }
   },
 
   /** 导入自定义词库 */
   onImportBank() {
-    wx.chooseMessageFile({
-      count: 1, type: 'file',
-      success: function (res) {
-        var file = res.tempFiles[0]
-        if (!file || !file.path) return
-        try {
-          var content = wx.getFileSystemManager().readFileSync(file.path, 'utf-8')
-          var result = dataManager.importCustomBank(content)
-          if (result.success) {
-            var fileName = (file.name || '').replace(/\.[^.]+$/, '').trim() || result.bankName
+    var self = this
+    // ★ 兼容性说明：引导用户先发文件到聊天再选
+    wx.showModal({
+      title: '导入词库',
+      content: '请先把词库文件（JSON/TXT/CSV）发送到"文件传输助手"或任意聊天，再从聊天记录中选择。\n\n即将打开文件选择器…',
+      confirmText: '选择文件',
+      cancelText: '取消',
+      success: function (m) {
+        if (!m.confirm) return
+        wx.chooseMessageFile({
+          count: 1,
+          type: 'all',   // ★ 修复：部分机型 type:'file' 无反应，用 'all' 更稳
+          success: function (res) {
+            var file = res.tempFiles[0]
+            if (!file || !file.path) return
+            try {
+              var content = wx.getFileSystemManager().readFileSync(file.path, 'utf-8')
+              var result = dataManager.importCustomBank(content)
+              if (result.success) {
+                var fileName = (file.name || '').replace(/\.[^.]+$/, '').trim() || result.bankName
+                wx.showModal({
+                  title: '导入成功（' + result.count + ' 词）',
+                  editable: true,
+                  content: fileName,
+                  placeholderText: '请输入词库名称',
+                  success: function (modalRes) {
+                    var finalName = result.bankName
+                    if (modalRes.confirm) { finalName = (modalRes.content || '').trim() || fileName; dataManager.renameCustomBank(result.bankId, finalName) }
+                    wx.showToast({ title: '已导入「' + finalName + '」', icon: 'success' })
+                  }
+                })
+              } else { wx.showToast({ title: result.message || '导入失败', icon: 'none' }) }
+            } catch (e) { wx.showToast({ title: '读取文件失败', icon: 'none' }) }
+          },
+          fail: function () {
             wx.showModal({
-              title: '导入成功（' + result.count + ' 词）',
-              editable: true,
-              content: fileName,
-              placeholderText: '请输入词库名称',
-              success: function (modalRes) {
-                var finalName = result.bankName
-                if (modalRes.confirm) { finalName = (modalRes.content || '').trim() || fileName; dataManager.renameCustomBank(result.bankId, finalName) }
-                wx.showToast({ title: '已导入「' + finalName + '」', icon: 'success' })
-              }
+              title: '无法打开文件选择器',
+              content: '请在微信聊天中选择词库文件后重试；或确认微信已升级到最新版本。',
+              showCancel: false
             })
-          } else { wx.showToast({ title: result.message || '导入失败', icon: 'none' }) }
-        } catch (e) { wx.showToast({ title: '读取文件失败', icon: 'none' }) }
+          }
+        })
       }
     })
   },

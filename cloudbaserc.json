@@ -68,6 +68,14 @@
       "handler": "index.main"
     },
     {
+      "name": "unlockContent",
+      "timeout": 60,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
       "name": "aiStudyReport",
       "timeout": 60,
       "memorySize": 512,
@@ -137,6 +145,22 @@
           "config": "0 */30 * * * * *"
         }
       ]
+    },
+    {
+      "name": "checkinReward",
+      "timeout": 30,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "checkMembership",
+      "timeout": 30,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
     }
   ]
 }

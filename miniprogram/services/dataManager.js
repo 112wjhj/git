@@ -2058,6 +2058,35 @@ function _rebuildUnknownWordsFromLocalBank(bankId, progress) {
   }
 }
 
+/** ★ 清除全部数据（重置打卡 / 重新开始）
+ *  删除所有本地学习、打卡、补签、目标、偏好、缓存等数据，
+ *  但【保留会员缓存 vip_status】（云端 membership 为权威源，避免误清导致付费权益显示异常）。
+ *  云端已上传的备份文件保留，仅清本地。
+ * @returns {{ removed: number }}
+ */
+function clearAllData() {
+  var removed = 0
+  var skip = {
+    vip_status: true            // 会员缓存：云端权威，不清避免付费权益显示异常
+  }
+  var keys = []
+  try { keys = wx.getStorageInfoSync().keys || [] } catch (e) {}
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i]
+    if (skip[k]) continue
+    var isOur = k.indexOf('qb_') === 0 ||
+      k === 'favorite_articles' || k === 'lastStudyTime' || k === 'poster_last_style' ||
+      k === 'themeMode' || k === 'guideShown' || k === 'tutorialShown' || k === 'audio_guide_shown' ||
+      k === 'smart_repeat_enabled' || k === 'last_subscribe_time' || k === 'last_subscribe_reject_time' ||
+      k === 'lastGrammarSettings' || k === 'marked_words_review_progress'
+    if (!isOur) continue
+    try { wx.removeStorageSync(k); removed++ } catch (e) {}
+  }
+  // 重置内存态
+  _currentBankId = ''
+  console.log('[dataManager] clearAllData: 清除', removed, '个 key')
+  return { removed: removed }
+}
 
 module.exports = {
   setCurrentBankId, getCurrentBankId,
@@ -2076,6 +2105,7 @@ module.exports = {
   fixStaleTimestamps,
   dedupeUnknownWords,
   exportAllProgress, exportUnknownWords,
+  clearAllData,
   importProgress, importCustomBank, renameCustomBank,
   debugStorageState,
   emergencyCleanup: _emergencyCleanup

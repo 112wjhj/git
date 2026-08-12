@@ -374,8 +374,12 @@
 
   <!-- ★ 全屏阅读器（"去你的岛"风格专属，覆盖全屏含 tab 栏） -->
   <view class="fs-reader" wx:if="{{fullscreenReader}}" bindlongpress="onFsLongPress">
-    <image class="fs-bg" src="{{fsBgImage}}" mode="aspectFill" />
-    <!-- 顶部：仅保留关闭按钮（"去你的岛"标题随内容滚动） -->
+    <!-- ★ 背景：纯 CSS 渐变（暖米→浅粉，暗色自动切换）+ 极简装饰圆，无图片依赖 -->
+    <view class="fs-bg">
+      <view class="fs-bg-circle fs-bg-c1"></view>
+      <view class="fs-bg-circle fs-bg-c2"></view>
+    </view>
+    <!-- 顶部：仅保留关闭按钮（"去你的岛"标题随内容滚动）★ 分享弹层打开时文章内容保持可见 -->
     <view class="fs-topbar" style="padding-top: {{fsStatusBarH + 12}}px;">
       <view class="fs-close" bindtap="onCloseFullscreenReader">
         <text class="fs-close-x">✕</text>
@@ -405,31 +409,48 @@
       </view>
     </scroll-view>
 
-    <!-- ★ 长按截图预览弹层（星光效果 → 预览 → 保存/分享） -->
-    <view class="fs-preview-mask" wx:if="{{fsPreviewShow}}" catchtap="onFsPreviewClose">
-      <view class="fs-preview-wrap" catchtap="noop">
-        <!-- 星光闪烁效果 -->
-        <view class="fs-sparkle" wx:if="{{fsSparkling}}">
-          <view class="sparkle-star s1">✦</view>
-          <view class="sparkle-star s2">✦</view>
-          <view class="sparkle-star s3">✦</view>
-          <view class="sparkle-star s4">✦</view>
-          <view class="sparkle-star s5">✦</view>
-          <view class="sparkle-star s6">✦</view>
-          <text class="sparkle-text">正在生成精美卡片...</text>
-        </view>
-        <!-- 预览图 -->
-        <image wx:if="{{fsPreviewPath}}" class="fs-preview-img" src="{{fsPreviewPath}}" mode="aspectFit" />
-        <!-- 操作按钮 -->
-        <view class="fs-preview-actions" wx:if="{{fsPreviewPath}}">
-          <view class="fs-preview-btn fs-save" bindtap="onFsSave">保存截图</view>
-          <view class="fs-preview-btn fs-share" bindtap="onFsShare">分享给好友</view>
-        </view>
+    <!-- ★ 长按截图：居中卡片（无深色遮罩，按钮在卡片内图片下方） -->
+    <view class="fs-share-mask" wx:if="{{fsPreviewShow}}" catchtap="onFsPreviewClose">
+      <view class="fs-share-card" catchtap="noop">
+        <view class="fs-share-close" catchtap="onFsPreviewClose">✕</view>
+        <!-- 生成失败提示 -->
+        <view class="fs-preview-fail" wx:if="{{fsPreviewFailed}}">截图生成失败，请重试</view>
+        <!-- 分享图：整篇文章内容（图=背景+文章，就是分享出去的样子） -->
+        <block wx:if="{{fsPreviewPath}}">
+          <image class="fs-share-thumb" src="{{fsPreviewPath}}" mode="aspectFit" />
+          <!-- 卡片内按钮（图下方，不固定在屏幕底部） -->
+          <view class="fs-share-actions">
+            <view class="fs-preview-btn fs-save" bindtap="onFsSave">保存图片</view>
+            <view class="fs-preview-btn fs-share" bindtap="onFsShare">预览分享</view>
+          </view>
+        </block>
+        <!-- 生成中 -->
+        <view class="fs-preview-wait" wx:if="{{!fsPreviewPath && !fsPreviewFailed}}">正在生成分享图片...</view>
       </view>
     </view>
 
-    <!-- ★ 隐藏 canvas：长按截图用（绘制整卡 → 保存相册） -->
-    <canvas type="2d" id="fsCaptureCanvas" class="fs-capture-canvas" style="width:{{fsCanvasW}}px;height:{{fsCanvasH}}px;"></canvas>
+    <!-- ★ 隐藏 canvas：长按截图用（绘制整卡 → 保存相册）
+         ★ 修复：opacity:0 在真机 canvas 上不生效（会全屏显示截图内容挡住界面）
+           改用 wx:if 控制——只在截图进行中存在，生成完成立即移除 -->
+    <canvas type="2d" id="fsCaptureCanvas" class="fs-capture-canvas" wx:if="{{fsCapturing}}" style="width:{{fsCanvasW}}px;height:{{fsCanvasH}}px;"></canvas>
+  </view>
+
+  <!-- ★ 去你的岛分享解锁弹窗（每日免费1次后，分享到群验证解锁） -->
+  <view class="qd-share-mask" wx:if="{{showQunidaoShare}}" catchtap="onQunidaoShareClose">
+    <view class="qd-share-wrap" catchtap="noop">
+      <view class="qd-share-icon">🕊️</view>
+      <view class="qd-share-title">去你的岛 · 免费额度已用完</view>
+      <view class="qd-share-desc">
+        今天已免费生成 1 篇啦\n分享到微信群，从群卡片点回小程序即可解锁再生成 1 篇
+      </view>
+      <view class="qd-share-steps">
+        <view class="qd-step">1. 点击下方按钮分享到微信群</view>
+        <view class="qd-step">2. 在群里点开分享的卡片</view>
+        <view class="qd-step">3. 回到小程序自动验证解锁 ✅</view>
+      </view>
+      <button class="qd-share-btn" open-type="share" bindtap="onQunidaoShareTap">分享到群解锁</button>
+      <view class="qd-share-cancel" bindtap="onQunidaoShareClose">暂不分享</view>
+    </view>
   </view>
 
 </view>

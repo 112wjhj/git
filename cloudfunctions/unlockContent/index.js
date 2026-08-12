@@ -78,6 +78,44 @@ exports.main = async function (event, context) {
       return { ok: true, remaining: { shareUnlocks: (rec.shareUnlocks || 0) - 1 } }
     }
 
+    if (action === 'verifyShare') {
+      // 【严格分享验证】解密 shareTicket 对应的群信息，确认用户确实分享到了真实群
+      // 前端流程：分享到群 → 从群卡片点回 → onLoad 带 shareTicket → wx.getShareInfo 拿到 encryptedData/iv
+      // → 本函数用 session_key 解密 → 有 openGId 即证明分享真实发生 → shareUnlocks +1
+      const crypto = require('crypto')
+      const { SESSION_KEY } = cloud.getWXContext()
+      if (!event.encryptedData || !event.iv || !SESSION_KEY) {
+        return { ok: false, error: '缺少解密参数', needShare: true }
+      }
+      try {
+        const sessionKeyBuf = Buffer.from(SESSION_KEY, 'base64')
+        const encryptedBuf = Buffer.from(event.encryptedData, 'base64')
+        const ivBuf = Buffer.from(event.iv, 'base64')
+        const decipher = crypto.createDecipheriv('aes-128-cbc', sessionKeyBuf, ivBuf)
+        decipher.setAutoPadding(true)
+        let decrypted = decipher.update(encryptedBuf, 'base64', 'utf8') + decipher.final('utf8')
+        const shareInfo = JSON.parse(decrypted)
+        // 解密结果含 openGId（群唯一ID）+ watermark.appid → 证明分享到真实群
+        if (!shareInfo.openGId) {
+          return { ok: false, error: 'share_not_group', needShare: true }
+        }
+        // 验证 appid 匹配（防止伪造）
+        if (shareInfo.watermark && shareInfo.watermark.appid !== cloud.getWXContext().APPID) {
+          return { ok: false, error: 'appid_mismatch', needShare: true }
+        }
+        // 验证通过 → 分享解锁 +1（原子）
+        await db.collection(COL).where({ openid: openid }).update({
+          data: { shareUnlocks: db.command.inc(1), updatedAt: db.serverDate() }
+        })
+        const verifiedRec = await db.collection(COL).where({ openid: openid }).limit(1).get()
+        const remaining2 = (verifiedRec.data[0] && verifiedRec.data[0].shareUnlocks) || 0
+        return { ok: true, verified: true, remaining: { shareUnlocks: remaining2 } }
+      } catch (e) {
+        console.error('[unlockContent] verifyShare 解密失败:', e.message)
+        return { ok: false, error: '解密失败，请重新从群卡片进入', needShare: true }
+      }
+    }
+
     return { ok: false, error: '未知 action: ' + action }
   } catch (e) {
     console.error('[unlockContent] 异常:', e.message)

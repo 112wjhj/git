@@ -267,7 +267,8 @@ Page({
   onImportProgress() {
     const self = this
     wx.chooseMessageFile({
-      count: 1, type: 'file',
+      count: 1,
+      type: 'all',   // ★ 修复：部分机型 type:'file' 无反应
       success(res) {
         const file = res.tempFiles[0]
         if (!file || !file.path) return
@@ -284,6 +285,13 @@ Page({
           wx.showToast({ title: '读取文件失败', icon: 'none' })
         }
         self.setData({ showImportPanel: false })
+      },
+      fail: function () {
+        wx.showModal({
+          title: '无法打开文件选择器',
+          content: '请先在微信聊天中发送备份文件，再从聊天记录中选择。',
+          showCancel: false
+        })
       }
     })
   },
@@ -291,7 +299,8 @@ Page({
   onImportBank() {
     const self = this
     wx.chooseMessageFile({
-      count: 1, type: 'file',
+      count: 1,
+      type: 'all',   // ★ 修复：部分机型 type:'file' 无反应
       success(res) {
         const file = res.tempFiles[0]
         if (!file || !file.path) return
@@ -308,6 +317,13 @@ Page({
           wx.showToast({ title: '读取文件失败', icon: 'none' })
         }
         self.setData({ showImportPanel: false })
+      },
+      fail: function () {
+        wx.showModal({
+          title: '无法打开文件选择器',
+          content: '请先在微信聊天中发送备份文件，再从聊天记录中选择。',
+          showCancel: false
+        })
       }
     })
   },

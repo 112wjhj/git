@@ -671,14 +671,16 @@ Page({
     }
   },
 
-  /** ★ 统计某份中已学单词数（progress 中有记录） */
+  /** ★ 统计某份中已学单词数（progress 中 stage>=2 才算真正学过） */
   _countLearnedInPart(bankId, part) {
     var dm = require('../../services/dataManager')
     var words = dm.getUnknownWords(bankId) || []
     var progress = dm.getProgress(bankId)
     var n = 0
     for (var i = 0; i < words.length; i++) {
-      if (words[i].part === parseInt(part) && progress[words[i].id]) n++
+      // ★ 修复：只算 stage>=2（真正学过的词）。之前 progress[w.id] 存在即算，
+      //   会把"标记没印象"(stage:0) 的词误计入已学 → 用户反馈"背20个变35个"
+      if (words[i].part === parseInt(part) && progress[words[i].id] && progress[words[i].id].stage >= 2) n++
     }
     return n
   },

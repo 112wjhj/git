@@ -24,6 +24,7 @@ const BANK_META = [
   { id: 'pte',         name: 'PTE核心词汇',    count: 3156,  pkg: 'subpkg_bank4' },
   { id: 'yilin',       name: '译林牛津版初中英语', count: 2048, pkg: 'subpkg_bank4' },
   { id: 'quanya',      name: '全雅思词汇', count: 4467, pkg: 'subpkg_bank3' },
+  { id: 'liuxiaoyan',  name: '刘晓艳考研词汇', count: 4550, pkg: 'subpkg_bank3' },
 ]
 
 const PKG_MAP = {}
@@ -64,7 +65,7 @@ const FILE_MAP_KEY = 'qb_cloud_file_map'
 const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
 const ENV_ID = 'cloud1-d8gj73kil262dd09a'
 
-const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya']
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan']
 const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
 // 公共例句文件 key（单独存储，多词库共享）
 const COMMON_EXAMPLES_KEY = '_common_examples'

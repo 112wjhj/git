@@ -282,9 +282,53 @@ App({
         wx.setStorageSync('qb_pending_streak_gift', result.coupon)
         console.log('[app] 🎁 连续打卡', streakDays, '天，发放', result.coupon.days, '天会员')
       }
+      // ★ 全局弹窗领取：不依赖进 AI 短文页（否则用户不进该页永远领不到）
+      self._promptStreakGift()
     } catch (e) {
       console.warn('[app] streak gift check failed:', e.message)
     }
+  },
+
+  /** ★ 全局打卡奖励领取弹窗（任何页面启动后都会检查） */
+  _promptStreakGift() {
+    try {
+      // 检查待领取奖励（7/14/21... 档位 key + 旧单键格式）
+      var pending = null
+      for (var t = 7; t <= 56; t += 7) {
+        var key = 'qb_pending_streak_gift_' + t
+        var coupon = wx.getStorageSync(key)
+        if (coupon) { pending = coupon; wx.removeStorageSync(key); break }
+      }
+      if (!pending) {
+        var old = wx.getStorageSync('qb_pending_streak_gift')
+        if (old) { pending = old; wx.removeStorageSync('qb_pending_streak_gift') }
+      }
+      if (!pending) return
+      var self = this
+      var days = pending.days || 1
+      // ★ 领取：直接在现有会员上累加天数（云端无记录，走本地 grantVipDays）
+      var membershipService = require('./services/membershipService')
+      var r = membershipService.grantVipDays(days)
+      wx.showModal({
+        title: '🎉 连续打卡奖励',
+        content: pending.title + '\n' + (pending.desc || '') + (r.expireAt ? '\n当前会员有效期至 ' + self._fmtExpire(r.expireAt) : ''),
+        showCancel: false,
+        confirmText: '领取',
+        success: function () {
+          // 刷新会员态
+          if (self.globalData) self.globalData.vipStatus = membershipService.getVipStatus()
+          // 领取完自动检查下一个档位
+          setTimeout(function () { self._promptStreakGift() }, 300)
+        }
+      })
+    } catch (e) { console.warn('[app] prompt streak gift failed:', e.message) }
+  },
+
+  /** 格式化会员到期时间 */
+  _fmtExpire(ts) {
+    if (!ts) return ''
+    var d = new Date(ts)
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
   },
 
   showChangelogIfNeeded() {

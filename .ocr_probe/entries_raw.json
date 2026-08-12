@@ -1,0 +1,13204 @@
+[
+ {
+  "page": 2,
+  "y": 267,
+  "x": 584,
+  "word": "ambition",
+  "red": 0.2202
+ },
+ {
+  "page": 2,
+  "y": 302,
+  "x": 66,
+  "word": "lesson",
+  "red": 0.0331
+ },
+ {
+  "page": 2,
+  "y": 764,
+  "x": 138,
+  "word": "action",
+  "red": 0.0344
+ },
+ {
+  "page": 3,
+  "y": 450,
+  "x": 593,
+  "word": "interact",
+  "red": 0.025
+ },
+ {
+  "page": 4,
+  "y": 90,
+  "x": 147,
+  "word": "semiconductor",
+  "red": 0.0234
+ },
+ {
+  "page": 4,
+  "y": 127,
+  "x": 642,
+  "word": "implement",
+  "red": 0.0815
+ },
+ {
+  "page": 4,
+  "y": 309,
+  "x": 147,
+  "word": "direct",
+  "red": 0.0297
+ },
+ {
+  "page": 4,
+  "y": 322,
+  "x": 75,
+  "word": "lesson",
+  "red": 0.037
+ },
+ {
+  "page": 5,
+  "y": 85,
+  "x": 583,
+  "word": "flesh",
+  "red": 0.0381
+ },
+ {
+  "page": 5,
+  "y": 312,
+  "x": 1068,
+  "word": "lesson",
+  "red": 0.0495
+ },
+ {
+  "page": 5,
+  "y": 348,
+  "x": 585,
+  "word": "renew",
+  "red": 0.109
+ },
+ {
+  "page": 5,
+  "y": 442,
+  "x": 87,
+  "word": "ancient",
+  "red": 0.0755
+ },
+ {
+  "page": 5,
+  "y": 643,
+  "x": 586,
+  "word": "restore",
+  "red": 0.0645
+ },
+ {
+  "page": 5,
+  "y": 700,
+  "x": 86,
+  "word": "stale",
+  "red": 0.0812
+ },
+ {
+  "page": 5,
+  "y": 1027,
+  "x": 592,
+  "word": "storage",
+  "red": 0.0402
+ },
+ {
+  "page": 5,
+  "y": 1113,
+  "x": 87,
+  "word": "refresh",
+  "red": 0.0266
+ },
+ {
+  "page": 6,
+  "y": 92,
+  "x": 643,
+  "word": "recur",
+  "red": 0.0724
+ },
+ {
+  "page": 6,
+  "y": 426,
+  "x": 152,
+  "word": "innovate",
+  "red": 0.0521
+ },
+ {
+  "page": 6,
+  "y": 465,
+  "x": 644,
+  "word": "incur",
+  "red": 0.1037
+ },
+ {
+  "page": 6,
+  "y": 1087,
+  "x": 158,
+  "word": "curb",
+  "red": 0.017
+ },
+ {
+  "page": 6,
+  "y": 1088,
+  "x": 643,
+  "word": "steer",
+  "red": 0.0918
+ },
+ {
+  "page": 7,
+  "y": 158,
+  "x": 580,
+  "word": "domestic",
+  "red": 0.124
+ },
+ {
+  "page": 7,
+  "y": 311,
+  "x": 1060,
+  "word": "lesson",
+  "red": 0.0224
+ },
+ {
+  "page": 7,
+  "y": 316,
+  "x": 83,
+  "word": "harness",
+  "red": 0.0538
+ },
+ {
+  "page": 7,
+  "y": 684,
+  "x": 579,
+  "word": "reign",
+  "red": 0.0704
+ },
+ {
+  "page": 7,
+  "y": 728,
+  "x": 85,
+  "word": "dominate",
+  "red": 0.0863
+ },
+ {
+  "page": 7,
+  "y": 1099,
+  "x": 584,
+  "word": "sovereign",
+  "red": 0.0918
+ },
+ {
+  "page": 8,
+  "y": 475,
+  "x": 149,
+  "word": "award",
+  "red": 0.1858
+ },
+ {
+  "page": 8,
+  "y": 626,
+  "x": 643,
+  "word": "awkward",
+  "red": 0.0942
+ },
+ {
+  "page": 8,
+  "y": 849,
+  "x": 152,
+  "word": "reward",
+  "red": 0.1469
+ },
+ {
+  "page": 9,
+  "y": 498,
+  "x": 64,
+  "word": "embarrass",
+  "red": 0.033
+ },
+ {
+  "page": 9,
+  "y": 533,
+  "x": 563,
+  "word": "bare",
+  "red": 0.0325
+ },
+ {
+  "page": 9,
+  "y": 861,
+  "x": 566,
+  "word": "bargain",
+  "red": 0.0251
+ },
+ {
+  "page": 10,
+  "y": 325,
+  "x": 129,
+  "word": "margin",
+  "red": 0.0648
+ },
+ {
+  "page": 10,
+  "y": 398,
+  "x": 617,
+  "word": "boundary",
+  "red": 0.1621
+ },
+ {
+  "page": 10,
+  "y": 692,
+  "x": 616,
+  "word": "border",
+  "red": 0.1461
+ },
+ {
+  "page": 10,
+  "y": 772,
+  "x": 134,
+  "word": "frontier",
+  "red": 0.1394
+ },
+ {
+  "page": 10,
+  "y": 1202,
+  "x": 618,
+  "word": "arise",
+  "red": 0.1221
+ },
+ {
+  "page": 11,
+  "y": 102,
+  "x": 596,
+  "word": "enterprise",
+  "red": 0.0324
+ },
+ {
+  "page": 11,
+  "y": 333,
+  "x": 1073,
+  "word": "lesson",
+  "red": 0.0673
+ },
+ {
+  "page": 11,
+  "y": 358,
+  "x": 418,
+  "word": "aroused",
+  "red": 0.0189
+ },
+ {
+  "page": 11,
+  "y": 438,
+  "x": 105,
+  "word": "raise",
+  "red": 0.0294
+ },
+ {
+  "page": 11,
+  "y": 595,
+  "x": 598,
+  "word": "pneidde",
+  "red": 0.0593
+ },
+ {
+  "page": 11,
+  "y": 973,
+  "x": 599,
+  "word": "clap",
+  "red": 0.0795
+ },
+ {
+  "page": 11,
+  "y": 1079,
+  "x": 106,
+  "word": "praise",
+  "red": 0.0202
+ },
+ {
+  "page": 12,
+  "y": 400,
+  "x": 153,
+  "word": "astonish",
+  "red": 0.1677
+ },
+ {
+  "page": 12,
+  "y": 524,
+  "x": 637,
+  "word": "amuse",
+  "red": 0.1671
+ },
+ {
+  "page": 12,
+  "y": 735,
+  "x": 152,
+  "word": "dismay",
+  "red": 0.1427
+ },
+ {
+  "page": 12,
+  "y": 848,
+  "x": 637,
+  "word": "recreation",
+  "red": 0.1681
+ },
+ {
+  "page": 12,
+  "y": 999,
+  "x": 156,
+  "word": "amaze",
+  "red": 0.1831
+ },
+ {
+  "page": 12,
+  "y": 1287,
+  "x": 636,
+  "word": "entertain",
+  "red": 0.0507
+ },
+ {
+  "page": 13,
+  "y": 483,
+  "x": 73,
+  "word": "attain",
+  "red": 0.1066
+ },
+ {
+  "page": 13,
+  "y": 629,
+  "x": 568,
+  "word": "maintain",
+  "red": 0.0795
+ },
+ {
+  "page": 13,
+  "y": 975,
+  "x": 73,
+  "word": "retain",
+  "red": 0.1017
+ },
+ {
+  "page": 13,
+  "y": 1027,
+  "x": 568,
+  "word": "obtain",
+  "red": 0.0856
+ },
+ {
+  "page": 13,
+  "y": 1237,
+  "x": 75,
+  "word": "sustain",
+  "red": 0.0154
+ },
+ {
+  "page": 13,
+  "y": 1316,
+  "x": 566,
+  "word": "pertain",
+  "red": 0.0187
+ },
+ {
+  "page": 14,
+  "y": 145,
+  "x": 632,
+  "word": "arrest",
+  "red": 0.1028
+ },
+ {
+  "page": 14,
+  "y": 220,
+  "x": 150,
+  "word": "detain",
+  "red": 0.1437
+ },
+ {
+  "page": 14,
+  "y": 335,
+  "x": 79,
+  "word": "lesson",
+  "red": 0.1414
+ },
+ {
+  "page": 14,
+  "y": 728,
+  "x": 148,
+  "word": "leisure",
+  "red": 0.0479
+ },
+ {
+  "page": 14,
+  "y": 935,
+  "x": 633,
+  "word": "exhaust",
+  "red": 0.0934
+ },
+ {
+  "page": 14,
+  "y": 1074,
+  "x": 150,
+  "word": "retire",
+  "red": 0.0191
+ },
+ {
+  "page": 14,
+  "y": 1443,
+  "x": 148,
+  "word": "entire",
+  "red": 0.0233
+ },
+ {
+  "page": 15,
+  "y": 95,
+  "x": 596,
+  "word": "obese",
+  "red": 0.1755
+ },
+ {
+  "page": 15,
+  "y": 133,
+  "x": 104,
+  "word": "burnout",
+  "red": 0.1124
+ },
+ {
+  "page": 15,
+  "y": 285,
+  "x": 100,
+  "word": "fatigue",
+  "red": 0.1309
+ },
+ {
+  "page": 15,
+  "y": 290,
+  "x": 598,
+  "word": "weary",
+  "red": 0.1964
+ },
+ {
+  "page": 15,
+  "y": 790,
+  "x": 596,
+  "word": "require",
+  "red": 0.1209
+ },
+ {
+  "page": 15,
+  "y": 793,
+  "x": 102,
+  "word": "mere",
+  "red": 0.1024
+ },
+ {
+  "page": 15,
+  "y": 1078,
+  "x": 102,
+  "word": "acquire",
+  "red": 0.1164
+ },
+ {
+  "page": 15,
+  "y": 1224,
+  "x": 598,
+  "word": "inquire",
+  "red": 0.0452
+ },
+ {
+  "page": 16,
+  "y": 567,
+  "x": 139,
+  "word": "fare",
+  "red": 0.1566
+ },
+ {
+  "page": 16,
+  "y": 718,
+  "x": 634,
+  "word": "pension",
+  "red": 0.0461
+ },
+ {
+  "page": 16,
+  "y": 833,
+  "x": 142,
+  "word": "fee",
+  "red": 0.0815
+ },
+ {
+  "page": 16,
+  "y": 1001,
+  "x": 142,
+  "word": "farewell",
+  "red": 0.0722
+ },
+ {
+  "page": 16,
+  "y": 1015,
+  "x": 636,
+  "word": "allowance",
+  "red": 0.0669
+ },
+ {
+  "page": 16,
+  "y": 1272,
+  "x": 142,
+  "word": "welfare",
+  "red": 0.1422
+ },
+ {
+  "page": 16,
+  "y": 1313,
+  "x": 632,
+  "word": "bonus",
+  "red": 0.0454
+ },
+ {
+  "page": 17,
+  "y": 685,
+  "x": 590,
+  "word": "avenue",
+  "red": 0.0262
+ },
+ {
+  "page": 17,
+  "y": 938,
+  "x": 588,
+  "word": "profit",
+  "red": 0.015
+ },
+ {
+  "page": 18,
+  "y": 125,
+  "x": 137,
+  "word": "profound",
+  "red": 0.1491
+ },
+ {
+  "page": 18,
+  "y": 162,
+  "x": 638,
+  "word": "background",
+  "red": 0.2207
+ },
+ {
+  "page": 18,
+  "y": 315,
+  "x": 64,
+  "word": "lesson",
+  "red": 0.0875
+ },
+ {
+  "page": 18,
+  "y": 420,
+  "x": 638,
+  "word": "capital",
+  "red": 0.178
+ },
+ {
+  "page": 18,
+  "y": 457,
+  "x": 138,
+  "word": "foundation",
+  "red": 0.2452
+ },
+ {
+  "page": 18,
+  "y": 653,
+  "x": 137,
+  "word": "basis",
+  "red": 0.1837
+ },
+ {
+  "page": 18,
+  "y": 1091,
+  "x": 136,
+  "word": "loom",
+  "red": 0.0904
+ },
+ {
+  "page": 18,
+  "y": 1436,
+  "x": 131,
+  "word": "boom",
+  "red": 0.0492
+ },
+ {
+  "page": 18,
+  "y": 1439,
+  "x": 638,
+  "word": "doom",
+  "red": 0.0633
+ },
+ {
+  "page": 19,
+  "y": 81,
+  "x": 589,
+  "word": "boost",
+  "red": 0.0253
+ },
+ {
+  "page": 19,
+  "y": 294,
+  "x": 98,
+  "word": "bloom",
+  "red": 0.0942
+ },
+ {
+  "page": 19,
+  "y": 414,
+  "x": 590,
+  "word": "boast",
+  "red": 0.0365
+ },
+ {
+  "page": 19,
+  "y": 590,
+  "x": 98,
+  "word": "gloom",
+  "red": 0.0386
+ },
+ {
+  "page": 19,
+  "y": 751,
+  "x": 591,
+  "word": "toast",
+  "red": 0.043
+ },
+ {
+  "page": 20,
+  "y": 361,
+  "x": 402,
+  "word": "dense",
+  "red": 0.0172
+ },
+ {
+  "page": 20,
+  "y": 562,
+  "x": 600,
+  "word": "compact",
+  "red": 0.1343
+ },
+ {
+  "page": 20,
+  "y": 721,
+  "x": 117,
+  "word": "condense",
+  "red": 0.1009
+ },
+ {
+  "page": 20,
+  "y": 1181,
+  "x": 119,
+  "word": "impact",
+  "red": 0.0341
+ },
+ {
+  "page": 20,
+  "y": 1259,
+  "x": 603,
+  "word": "influence",
+  "red": 0.0816
+ },
+ {
+  "page": 21,
+  "y": 171,
+  "x": 585,
+  "word": "force",
+  "red": 0.0944
+ },
+ {
+  "page": 21,
+  "y": 291,
+  "x": 79,
+  "word": "fluctuate",
+  "red": 0.1181
+ },
+ {
+  "page": 21,
+  "y": 475,
+  "x": 588,
+  "word": "enforce",
+  "red": 0.0493
+ },
+ {
+  "page": 21,
+  "y": 672,
+  "x": 78,
+  "word": "exert",
+  "red": 0.0869
+ },
+ {
+  "page": 21,
+  "y": 776,
+  "x": 586,
+  "word": "reinforce",
+  "red": 0.0836
+ },
+ {
+  "page": 21,
+  "y": 948,
+  "x": 75,
+  "word": "powerful",
+  "red": 0.0821
+ },
+ {
+  "page": 21,
+  "y": 1326,
+  "x": 77,
+  "word": "democratic",
+  "red": 0.0414
+ },
+ {
+  "page": 22,
+  "y": 246,
+  "x": 630,
+  "word": "generate",
+  "red": 0.1539
+ },
+ {
+  "page": 22,
+  "y": 294,
+  "x": 130,
+  "word": "snatch",
+  "red": 0.1098
+ },
+ {
+  "page": 22,
+  "y": 320,
+  "x": 63,
+  "word": "lesson",
+  "red": 0.0427
+ },
+ {
+  "page": 22,
+  "y": 449,
+  "x": 133,
+  "word": "capture",
+  "red": 0.136
+ },
+ {
+  "page": 22,
+  "y": 699,
+  "x": 139,
+  "word": "capacity",
+  "red": 0.1618
+ },
+ {
+  "page": 22,
+  "y": 1137,
+  "x": 141,
+  "word": "squeeze",
+  "red": 0.1504
+ },
+ {
+  "page": 22,
+  "y": 1173,
+  "x": 630,
+  "word": "freeze",
+  "red": 0.0812
+ },
+ {
+  "page": 22,
+  "y": 1396,
+  "x": 138,
+  "word": "breeze",
+  "red": 0.0662
+ },
+ {
+  "page": 23,
+  "y": 332,
+  "x": 1060,
+  "word": "lesson",
+  "red": 0.0366
+ },
+ {
+  "page": 23,
+  "y": 334,
+  "x": 94,
+  "word": "frustrate",
+  "red": 0.0753
+ },
+ {
+  "page": 23,
+  "y": 546,
+  "x": 587,
+  "word": "confident",
+  "red": 0.057
+ },
+ {
+  "page": 23,
+  "y": 694,
+  "x": 92,
+  "word": "setback",
+  "red": 0.0499
+ },
+ {
+  "page": 23,
+  "y": 806,
+  "x": 588,
+  "word": "confidential",
+  "red": 0.0671
+ },
+ {
+  "page": 23,
+  "y": 882,
+  "x": 95,
+  "word": "discourage",
+  "red": 0.0804
+ },
+ {
+  "page": 23,
+  "y": 1125,
+  "x": 586,
+  "word": "bold",
+  "red": 0.0538
+ },
+ {
+  "page": 23,
+  "y": 1202,
+  "x": 97,
+  "word": "encourage",
+  "red": 0.109
+ },
+ {
+  "page": 23,
+  "y": 1443,
+  "x": 99,
+  "word": "encouragement",
+  "red": 0.0413
+ },
+ {
+  "page": 24,
+  "y": 539,
+  "x": 126,
+  "word": "bald",
+  "red": 0.1351
+ },
+ {
+  "page": 24,
+  "y": 539,
+  "x": 628,
+  "word": "blank",
+  "red": 0.1427
+ },
+ {
+  "page": 24,
+  "y": 837,
+  "x": 125,
+  "word": "bleak",
+  "red": 0.1213
+ },
+ {
+  "page": 24,
+  "y": 881,
+  "x": 629,
+  "word": "vacant",
+  "red": 0.1691
+ },
+ {
+  "page": 24,
+  "y": 1234,
+  "x": 629,
+  "word": "gap",
+  "red": 0.142
+ },
+ {
+  "page": 24,
+  "y": 1261,
+  "x": 124,
+  "word": "leak",
+  "red": 0.079
+ },
+ {
+  "page": 25,
+  "y": 93,
+  "x": 593,
+  "word": "shadow",
+  "red": 0.0596
+ },
+ {
+  "page": 25,
+  "y": 315,
+  "x": 594,
+  "word": "swallow",
+  "red": 0.0651
+ },
+ {
+  "page": 25,
+  "y": 344,
+  "x": 86,
+  "word": "shallow",
+  "red": 0.0993
+ },
+ {
+  "page": 25,
+  "y": 847,
+  "x": 92,
+  "word": "scatter",
+  "red": 0.0827
+ },
+ {
+  "page": 25,
+  "y": 995,
+  "x": 593,
+  "word": "appetite",
+  "red": 0.0505
+ },
+ {
+  "page": 25,
+  "y": 1309,
+  "x": 93,
+  "word": "category",
+  "red": 0.0384
+ },
+ {
+  "page": 26,
+  "y": 166,
+  "x": 620,
+  "word": "impulse",
+  "red": 0.1866
+ },
+ {
+  "page": 26,
+  "y": 245,
+  "x": 135,
+  "word": "impetus",
+  "red": 0.2116
+ },
+ {
+  "page": 26,
+  "y": 721,
+  "x": 133,
+  "word": "drama",
+  "red": 0.1847
+ },
+ {
+  "page": 26,
+  "y": 804,
+  "x": 621,
+  "word": "tragedy",
+  "red": 0.1836
+ },
+ {
+  "page": 26,
+  "y": 1024,
+  "x": 137,
+  "word": "dramatic",
+  "red": 0.2114
+ },
+ {
+  "page": 26,
+  "y": 1214,
+  "x": 621,
+  "word": "comedy",
+  "red": 0.1454
+ },
+ {
+  "page": 26,
+  "y": 1300,
+  "x": 134,
+  "word": "drastic",
+  "red": 0.1723
+ },
+ {
+  "page": 27,
+  "y": 99,
+  "x": 90,
+  "word": "fiction",
+  "red": 0.0239
+ },
+ {
+  "page": 27,
+  "y": 136,
+  "x": 587,
+  "word": "novel",
+  "red": 0.0672
+ },
+ {
+  "page": 27,
+  "y": 470,
+  "x": 91,
+  "word": "junction",
+  "red": 0.0921
+ },
+ {
+  "page": 27,
+  "y": 470,
+  "x": 588,
+  "word": "mystery",
+  "red": 0.0431
+ },
+ {
+  "page": 27,
+  "y": 939,
+  "x": 94,
+  "word": "render",
+  "red": 0.06
+ },
+ {
+  "page": 27,
+  "y": 974,
+  "x": 588,
+  "word": "damp",
+  "red": 0.0482
+ },
+ {
+  "page": 27,
+  "y": 1232,
+  "x": 95,
+  "word": "moist",
+  "red": 0.0567
+ },
+ {
+  "page": 28,
+  "y": 205,
+  "x": 612,
+  "word": "humble",
+  "red": 0.1003
+ },
+ {
+  "page": 28,
+  "y": 322,
+  "x": 59,
+  "word": "lesson",
+  "red": 0.1001
+ },
+ {
+  "page": 28,
+  "y": 341,
+  "x": 126,
+  "word": "humid",
+  "red": 0.0707
+ },
+ {
+  "page": 28,
+  "y": 641,
+  "x": 129,
+  "word": "humiliate",
+  "red": 0.0932
+ },
+ {
+  "page": 28,
+  "y": 1123,
+  "x": 129,
+  "word": "humanity",
+  "red": 0.0454
+ },
+ {
+  "page": 28,
+  "y": 1199,
+  "x": 611,
+  "word": "individual",
+  "red": 0.0708
+ },
+ {
+  "page": 28,
+  "y": 1363,
+  "x": 131,
+  "word": "humane",
+  "red": 0.061
+ },
+ {
+  "page": 29,
+  "y": 519,
+  "x": 581,
+  "word": "chunk",
+  "red": 0.0154
+ },
+ {
+  "page": 30,
+  "y": 315,
+  "x": 121,
+  "word": "peer",
+  "red": 0.1919
+ },
+ {
+  "page": 30,
+  "y": 584,
+  "x": 608,
+  "word": "compatible",
+  "red": 0.0899
+ },
+ {
+  "page": 30,
+  "y": 768,
+  "x": 125,
+  "word": "pioneer",
+  "red": 0.2335
+ },
+ {
+  "page": 30,
+  "y": 1290,
+  "x": 117,
+  "word": "being",
+  "red": 0.133
+ },
+ {
+  "page": 30,
+  "y": 1365,
+  "x": 608,
+  "word": "animation",
+  "red": 0.0777
+ },
+ {
+  "page": 30,
+  "y": 1408,
+  "x": 118,
+  "word": "species",
+  "red": 0.1685
+ },
+ {
+  "page": 31,
+  "y": 96,
+  "x": 576,
+  "word": "creature",
+  "red": 0.1693
+ },
+ {
+  "page": 31,
+  "y": 270,
+  "x": 68,
+  "word": "existence",
+  "red": 0.1633
+ },
+ {
+  "page": 31,
+  "y": 397,
+  "x": 578,
+  "word": "concrete",
+  "red": 0.0801
+ },
+ {
+  "page": 31,
+  "y": 476,
+  "x": 71,
+  "word": "create",
+  "red": 0.1193
+ },
+ {
+  "page": 32,
+  "y": 623,
+  "x": 609,
+  "word": "representative",
+  "red": 0.0187
+ },
+ {
+  "page": 32,
+  "y": 864,
+  "x": 611,
+  "word": "resent",
+  "red": 0.0211
+ },
+ {
+  "page": 33,
+  "y": 446,
+  "x": 56,
+  "word": "submit",
+  "red": 0.0886
+ },
+ {
+  "page": 33,
+  "y": 553,
+  "x": 563,
+  "word": "admission",
+  "red": 0.0422
+ },
+ {
+  "page": 33,
+  "y": 745,
+  "x": 564,
+  "word": "summit",
+  "red": 0.0201
+ },
+ {
+  "page": 33,
+  "y": 860,
+  "x": 56,
+  "word": "dismiss",
+  "red": 0.0777
+ },
+ {
+  "page": 33,
+  "y": 1192,
+  "x": 52,
+  "word": "admit",
+  "red": 0.0177
+ },
+ {
+  "page": 34,
+  "y": 96,
+  "x": 127,
+  "word": "mission",
+  "red": 0.1459
+ },
+ {
+  "page": 34,
+  "y": 294,
+  "x": 606,
+  "word": "intermittent",
+  "red": 0.0791
+ },
+ {
+  "page": 34,
+  "y": 393,
+  "x": 124,
+  "word": "missionary",
+  "red": 0.1827
+ },
+ {
+  "page": 34,
+  "y": 574,
+  "x": 125,
+  "word": "emit",
+  "red": 0.1482
+ },
+ {
+  "page": 34,
+  "y": 641,
+  "x": 608,
+  "word": "commit",
+  "red": 0.1075
+ },
+ {
+  "page": 34,
+  "y": 908,
+  "x": 129,
+  "word": "omit",
+  "red": 0.1597
+ },
+ {
+  "page": 34,
+  "y": 926,
+  "x": 607,
+  "word": "committee",
+  "red": 0.1505
+ },
+ {
+  "page": 34,
+  "y": 1235,
+  "x": 124,
+  "word": "permit",
+  "red": 0.0686
+ },
+ {
+  "page": 34,
+  "y": 1240,
+  "x": 604,
+  "word": "commission",
+  "red": 0.0787
+ },
+ {
+  "page": 34,
+  "y": 1437,
+  "x": 600,
+  "word": "transmit",
+  "red": 0.0474
+ },
+ {
+  "page": 35,
+  "y": 525,
+  "x": 1069,
+  "word": "lesson",
+  "red": 0.0212
+ },
+ {
+  "page": 35,
+  "y": 556,
+  "x": 586,
+  "word": "vehicle",
+  "red": 0.0925
+ },
+ {
+  "page": 35,
+  "y": 557,
+  "x": 81,
+  "word": "translate",
+  "red": 0.0995
+ },
+ {
+  "page": 35,
+  "y": 759,
+  "x": 585,
+  "word": "transaction",
+  "red": 0.0635
+ },
+ {
+  "page": 35,
+  "y": 760,
+  "x": 83,
+  "word": "transplant",
+  "red": 0.1069
+ },
+ {
+  "page": 35,
+  "y": 1095,
+  "x": 79,
+  "word": "transport",
+  "red": 0.1446
+ },
+ {
+  "page": 35,
+  "y": 1100,
+  "x": 584,
+  "word": "transfer",
+  "red": 0.1103
+ },
+ {
+  "page": 36,
+  "y": 93,
+  "x": 600,
+  "word": "contemporary",
+  "red": 0.1087
+ },
+ {
+  "page": 36,
+  "y": 374,
+  "x": 111,
+  "word": "transient",
+  "red": 0.1016
+ },
+ {
+  "page": 36,
+  "y": 429,
+  "x": 600,
+  "word": "transparent",
+  "red": 0.0645
+ },
+ {
+  "page": 36,
+  "y": 767,
+  "x": 599,
+  "word": "opaque",
+  "red": 0.0677
+ },
+ {
+  "page": 36,
+  "y": 770,
+  "x": 112,
+  "word": "temporary",
+  "red": 0.058
+ },
+ {
+  "page": 36,
+  "y": 1022,
+  "x": 600,
+  "word": "apparent",
+  "red": 0.0653
+ },
+ {
+  "page": 37,
+  "y": 316,
+  "x": 86,
+  "word": "striking",
+  "red": 0.106
+ },
+ {
+  "page": 37,
+  "y": 587,
+  "x": 595,
+  "word": "evidence",
+  "red": 0.0866
+ },
+ {
+  "page": 37,
+  "y": 825,
+  "x": 593,
+  "word": "proof",
+  "red": 0.0581
+ },
+ {
+  "page": 37,
+  "y": 837,
+  "x": 89,
+  "word": "strike",
+  "red": 0.0857
+ },
+ {
+  "page": 37,
+  "y": 1161,
+  "x": 593,
+  "word": "approve",
+  "red": 0.0205
+ },
+ {
+  "page": 37,
+  "y": 1276,
+  "x": 91,
+  "word": "evident",
+  "red": 0.1331
+ },
+ {
+  "page": 38,
+  "y": 516,
+  "x": 118,
+  "word": "sharp",
+  "red": 0.19
+ },
+ {
+  "page": 38,
+  "y": 760,
+  "x": 608,
+  "word": "straightforward",
+  "red": 0.1244
+ },
+ {
+  "page": 38,
+  "y": 817,
+  "x": 123,
+  "word": "blunt",
+  "red": 0.1456
+ },
+ {
+  "page": 38,
+  "y": 912,
+  "x": 607,
+  "word": "vertical",
+  "red": 0.1487
+ },
+ {
+  "page": 38,
+  "y": 1113,
+  "x": 125,
+  "word": "blunder",
+  "red": 0.2084
+ },
+ {
+  "page": 38,
+  "y": 1159,
+  "x": 606,
+  "word": "cliff",
+  "red": 0.1446
+ },
+ {
+  "page": 38,
+  "y": 1436,
+  "x": 122,
+  "word": "frank",
+  "red": 0.1811
+ },
+ {
+  "page": 38,
+  "y": 1437,
+  "x": 604,
+  "word": "stiff",
+  "red": 0.1055
+ },
+ {
+  "page": 39,
+  "y": 255,
+  "x": 594,
+  "word": "sincere",
+  "red": 0.2356
+ },
+ {
+  "page": 39,
+  "y": 304,
+  "x": 102,
+  "word": "steep",
+  "red": 0.1546
+ },
+ {
+  "page": 39,
+  "y": 591,
+  "x": 107,
+  "word": "formidable",
+  "red": 0.2091
+ },
+ {
+  "page": 39,
+  "y": 631,
+  "x": 592,
+  "word": "awe",
+  "red": 0.1838
+ },
+ {
+  "page": 39,
+  "y": 1019,
+  "x": 104,
+  "word": "absurd",
+  "red": 0.183
+ },
+ {
+  "page": 39,
+  "y": 1054,
+  "x": 594,
+  "word": "ridiculous",
+  "red": 0.1983
+ },
+ {
+  "page": 40,
+  "y": 102,
+  "x": 617,
+  "word": "employment",
+  "red": 0.146
+ },
+ {
+  "page": 40,
+  "y": 103,
+  "x": 132,
+  "word": "plausible",
+  "red": 0.1391
+ },
+ {
+  "page": 40,
+  "y": 543,
+  "x": 63,
+  "word": "lesson",
+  "red": 0.0308
+ },
+ {
+  "page": 40,
+  "y": 551,
+  "x": 130,
+  "word": "deploy",
+  "red": 0.1819
+ },
+ {
+  "page": 40,
+  "y": 574,
+  "x": 614,
+  "word": "plot",
+  "red": 0.14
+ },
+ {
+  "page": 40,
+  "y": 775,
+  "x": 356,
+  "word": "deploying",
+  "red": 0.0624
+ },
+ {
+  "page": 40,
+  "y": 1129,
+  "x": 131,
+  "word": "tender",
+  "red": 0.1112
+ },
+ {
+  "page": 40,
+  "y": 1313,
+  "x": 620,
+  "word": "vulnerable",
+  "red": 0.1402
+ },
+ {
+  "page": 40,
+  "y": 1381,
+  "x": 129,
+  "word": "mild",
+  "red": 0.1275
+ },
+ {
+  "page": 41,
+  "y": 162,
+  "x": 101,
+  "word": "feeble",
+  "red": 0.1259
+ },
+ {
+  "page": 41,
+  "y": 373,
+  "x": 598,
+  "word": "lean",
+  "red": 0.1245
+ },
+ {
+  "page": 41,
+  "y": 615,
+  "x": 102,
+  "word": "tremble",
+  "red": 0.1627
+ },
+ {
+  "page": 41,
+  "y": 902,
+  "x": 598,
+  "word": "arrogant",
+  "red": 0.1
+ },
+ {
+  "page": 41,
+  "y": 903,
+  "x": 103,
+  "word": "amiable",
+  "red": 0.1971
+ },
+ {
+  "page": 41,
+  "y": 1164,
+  "x": 600,
+  "word": "eloquent",
+  "red": 0.078
+ },
+ {
+  "page": 41,
+  "y": 1200,
+  "x": 102,
+  "word": "anxious",
+  "red": 0.1322
+ },
+ {
+  "page": 42,
+  "y": 501,
+  "x": 111,
+  "word": "giant",
+  "red": 0.14
+ },
+ {
+  "page": 42,
+  "y": 537,
+  "x": 611,
+  "word": "tremendous",
+  "red": 0.1672
+ },
+ {
+  "page": 42,
+  "y": 737,
+  "x": 112,
+  "word": "gigantic",
+  "red": 0.1865
+ },
+ {
+  "page": 42,
+  "y": 885,
+  "x": 613,
+  "word": "enormous",
+  "red": 0.1967
+ },
+ {
+  "page": 42,
+  "y": 1042,
+  "x": 114,
+  "word": "immense",
+  "red": 0.205
+ },
+ {
+  "page": 42,
+  "y": 1309,
+  "x": 615,
+  "word": "numerous",
+  "red": 0.1704
+ },
+ {
+  "page": 43,
+  "y": 307,
+  "x": 586,
+  "word": "superfluous",
+  "red": 0.0371
+ },
+ {
+  "page": 43,
+  "y": 691,
+  "x": 588,
+  "word": "extravagant",
+  "red": 0.0312
+ },
+ {
+  "page": 43,
+  "y": 1459,
+  "x": 77,
+  "word": "redundant",
+  "red": 0.0212
+ },
+ {
+  "page": 44,
+  "y": 166,
+  "x": 607,
+  "word": "multitude",
+  "red": 0.2189
+ },
+ {
+  "page": 44,
+  "y": 342,
+  "x": 128,
+  "word": "addition",
+  "red": 0.206
+ },
+ {
+  "page": 44,
+  "y": 367,
+  "x": 606,
+  "word": "host",
+  "red": 0.1031
+ },
+ {
+  "page": 44,
+  "y": 530,
+  "x": 64,
+  "word": "lesson",
+  "red": 0.04
+ },
+ {
+  "page": 44,
+  "y": 543,
+  "x": 130,
+  "word": "supplement",
+  "red": 0.1967
+ },
+ {
+  "page": 44,
+  "y": 707,
+  "x": 134,
+  "word": "complement",
+  "red": 0.2115
+ },
+ {
+  "page": 44,
+  "y": 759,
+  "x": 608,
+  "word": "landlord",
+  "red": 0.1612
+ },
+ {
+  "page": 44,
+  "y": 1019,
+  "x": 609,
+  "word": "hostile",
+  "red": 0.1096
+ },
+ {
+  "page": 44,
+  "y": 1153,
+  "x": 124,
+  "word": "multiply",
+  "red": 0.0738
+ },
+ {
+  "page": 45,
+  "y": 478,
+  "x": 57,
+  "word": "persuade",
+  "red": 0.0388
+ },
+ {
+  "page": 45,
+  "y": 482,
+  "x": 573,
+  "word": "urge",
+  "red": 0.0984
+ },
+ {
+  "page": 45,
+  "y": 768,
+  "x": 573,
+  "word": "haste",
+  "red": 0.0722
+ },
+ {
+  "page": 45,
+  "y": 936,
+  "x": 57,
+  "word": "lobby",
+  "red": 0.0526
+ },
+ {
+  "page": 45,
+  "y": 1093,
+  "x": 570,
+  "word": "hasty",
+  "red": 0.0245
+ },
+ {
+  "page": 46,
+  "y": 99,
+  "x": 133,
+  "word": "agent",
+  "red": 0.0354
+ },
+ {
+  "page": 46,
+  "y": 311,
+  "x": 612,
+  "word": "client",
+  "red": 0.0477
+ },
+ {
+  "page": 46,
+  "y": 436,
+  "x": 138,
+  "word": "agency",
+  "red": 0.1242
+ },
+ {
+  "page": 46,
+  "y": 532,
+  "x": 614,
+  "word": "customer",
+  "red": 0.0443
+ },
+ {
+  "page": 46,
+  "y": 625,
+  "x": 135,
+  "word": "deputy",
+  "red": 0.0526
+ },
+ {
+  "page": 46,
+  "y": 976,
+  "x": 137,
+  "word": "custom",
+  "red": 0.0489
+ },
+ {
+  "page": 46,
+  "y": 1181,
+  "x": 133,
+  "word": "customs",
+  "red": 0.0205
+ },
+ {
+  "page": 46,
+  "y": 1439,
+  "x": 133,
+  "word": "convention",
+  "red": 0.0691
+ },
+ {
+  "page": 47,
+  "y": 84,
+  "x": 103,
+  "word": "treaty",
+  "red": 0.027
+ },
+ {
+  "page": 47,
+  "y": 166,
+  "x": 593,
+  "word": "retreat",
+  "red": 0.1035
+ },
+ {
+  "page": 47,
+  "y": 387,
+  "x": 101,
+  "word": "treat",
+  "red": 0.1062
+ },
+ {
+  "page": 47,
+  "y": 461,
+  "x": 595,
+  "word": "withdraw",
+  "red": 0.1242
+ },
+ {
+  "page": 47,
+  "y": 521,
+  "x": 1062,
+  "word": "lesson",
+  "red": 0.0282
+ },
+ {
+  "page": 47,
+  "y": 584,
+  "x": 100,
+  "word": "trick",
+  "red": 0.0893
+ },
+ {
+  "page": 47,
+  "y": 1048,
+  "x": 102,
+  "word": "rough",
+  "red": 0.0933
+ },
+ {
+  "page": 47,
+  "y": 1119,
+  "x": 592,
+  "word": "absolute",
+  "red": 0.0498
+ },
+ {
+  "page": 47,
+  "y": 1296,
+  "x": 108,
+  "word": "thorough",
+  "red": 0.1285
+ },
+ {
+  "page": 48,
+  "y": 142,
+  "x": 624,
+  "word": "tough",
+  "red": 0.0686
+ },
+ {
+  "page": 48,
+  "y": 679,
+  "x": 151,
+  "word": "negative",
+  "red": 0.0582
+ },
+ {
+  "page": 48,
+  "y": 941,
+  "x": 624,
+  "word": "passive",
+  "red": 0.0552
+ },
+ {
+  "page": 48,
+  "y": 1243,
+  "x": 149,
+  "word": "pessimistic",
+  "red": 0.0258
+ },
+ {
+  "page": 49,
+  "y": 279,
+  "x": 91,
+  "word": "passion",
+  "red": 0.0323
+ },
+ {
+  "page": 49,
+  "y": 507,
+  "x": 588,
+  "word": "enthusiastic",
+  "red": 0.0351
+ },
+ {
+  "page": 49,
+  "y": 806,
+  "x": 93,
+  "word": "compassion",
+  "red": 0.0515
+ },
+ {
+  "page": 49,
+  "y": 858,
+  "x": 585,
+  "word": "thrill",
+  "red": 0.0422
+ },
+ {
+  "page": 49,
+  "y": 1178,
+  "x": 91,
+  "word": "excitement",
+  "red": 0.0406
+ },
+ {
+  "page": 50,
+  "y": 245,
+  "x": 607,
+  "word": "dynamic",
+  "red": 0.1031
+ },
+ {
+  "page": 50,
+  "y": 394,
+  "x": 124,
+  "word": "energetic",
+  "red": 0.0569
+ },
+ {
+  "page": 50,
+  "y": 534,
+  "x": 51,
+  "word": "lesson",
+  "red": 0.0387
+ },
+ {
+  "page": 50,
+  "y": 731,
+  "x": 126,
+  "word": "vigorous",
+  "red": 0.1178
+ },
+ {
+  "page": 50,
+  "y": 1442,
+  "x": 124,
+  "word": "ignore",
+  "red": 0.0961
+ },
+ {
+  "page": 51,
+  "y": 621,
+  "x": 572,
+  "word": "bore",
+  "red": 0.0568
+ },
+ {
+  "page": 51,
+  "y": 623,
+  "x": 63,
+  "word": "annoy",
+  "red": 0.1627
+ },
+ {
+  "page": 51,
+  "y": 1011,
+  "x": 572,
+  "word": "tedious",
+  "red": 0.0589
+ },
+ {
+  "page": 51,
+  "y": 1054,
+  "x": 64,
+  "word": "bother",
+  "red": 0.188
+ },
+ {
+  "page": 52,
+  "y": 502,
+  "x": 129,
+  "word": "cheat",
+  "red": 0.1467
+ },
+ {
+  "page": 52,
+  "y": 664,
+  "x": 629,
+  "word": "perceive",
+  "red": 0.1407
+ },
+ {
+  "page": 52,
+  "y": 685,
+  "x": 371,
+  "word": "cheating",
+  "red": 0.0199
+ },
+ {
+  "page": 52,
+  "y": 843,
+  "x": 136,
+  "word": "fraud",
+  "red": 0.1696
+ },
+ {
+  "page": 52,
+  "y": 865,
+  "x": 630,
+  "word": "conceive",
+  "red": 0.096
+ },
+ {
+  "page": 52,
+  "y": 1105,
+  "x": 138,
+  "word": "deceive",
+  "red": 0.1684
+ },
+ {
+  "page": 53,
+  "y": 90,
+  "x": 103,
+  "word": "frame",
+  "red": 0.0789
+ },
+ {
+  "page": 53,
+  "y": 122,
+  "x": 589,
+  "word": "flee",
+  "red": 0.0553
+ },
+ {
+  "page": 53,
+  "y": 324,
+  "x": 98,
+  "word": "flame",
+  "red": 0.1758
+ },
+ {
+  "page": 53,
+  "y": 461,
+  "x": 591,
+  "word": "flatter",
+  "red": 0.0401
+ },
+ {
+  "page": 53,
+  "y": 617,
+  "x": 99,
+  "word": "flare",
+  "red": 0.1388
+ },
+ {
+  "page": 53,
+  "y": 1092,
+  "x": 98,
+  "word": "idle",
+  "red": 0.0683
+ },
+ {
+  "page": 53,
+  "y": 1093,
+  "x": 591,
+  "word": "adolescent",
+  "red": 0.0402
+ },
+ {
+  "page": 54,
+  "y": 88,
+  "x": 608,
+  "word": "stroll",
+  "red": 0.1554
+ },
+ {
+  "page": 54,
+  "y": 128,
+  "x": 127,
+  "word": "linger",
+  "red": 0.2222
+ },
+ {
+  "page": 54,
+  "y": 386,
+  "x": 124,
+  "word": "wander",
+  "red": 0.2716
+ },
+ {
+  "page": 54,
+  "y": 633,
+  "x": 606,
+  "word": "recruit",
+  "red": 0.063
+ },
+ {
+  "page": 54,
+  "y": 643,
+  "x": 126,
+  "word": "stride",
+  "red": 0.2208
+ },
+ {
+  "page": 54,
+  "y": 940,
+  "x": 134,
+  "word": "swarm",
+  "red": 0.2306
+ },
+ {
+  "page": 54,
+  "y": 996,
+  "x": 603,
+  "word": "register",
+  "red": 0.1673
+ },
+ {
+  "page": 54,
+  "y": 1221,
+  "x": 129,
+  "word": "crawl",
+  "red": 0.1803
+ },
+ {
+  "page": 54,
+  "y": 1385,
+  "x": 602,
+  "word": "drag",
+  "red": 0.1153
+ },
+ {
+  "page": 55,
+  "y": 199,
+  "x": 571,
+  "word": "challenge",
+  "red": 0.1558
+ },
+ {
+  "page": 55,
+  "y": 299,
+  "x": 74,
+  "word": "lag",
+  "red": 0.1029
+ },
+ {
+  "page": 55,
+  "y": 783,
+  "x": 77,
+  "word": "tag",
+  "red": 0.1091
+ },
+ {
+  "page": 55,
+  "y": 975,
+  "x": 572,
+  "word": "brand",
+  "red": 0.1976
+ },
+ {
+  "page": 55,
+  "y": 1082,
+  "x": 77,
+  "word": "label",
+  "red": 0.1473
+ },
+ {
+  "page": 56,
+  "y": 98,
+  "x": 612,
+  "word": "elegant",
+  "red": 0.1104
+ },
+ {
+  "page": 56,
+  "y": 102,
+  "x": 125,
+  "word": "faint",
+  "red": 0.0517
+ },
+ {
+  "page": 56,
+  "y": 402,
+  "x": 612,
+  "word": "grace",
+  "red": 0.0909
+ },
+ {
+  "page": 56,
+  "y": 405,
+  "x": 126,
+  "word": "stun",
+  "red": 0.0794
+ },
+ {
+  "page": 56,
+  "y": 742,
+  "x": 126,
+  "word": "dizzy",
+  "red": 0.0837
+ },
+ {
+  "page": 56,
+  "y": 816,
+  "x": 614,
+  "word": "disgrace",
+  "red": 0.1082
+ },
+ {
+  "page": 56,
+  "y": 906,
+  "x": 130,
+  "word": "dazzle",
+  "red": 0.0783
+ },
+ {
+  "page": 56,
+  "y": 1127,
+  "x": 611,
+  "word": "glow",
+  "red": 0.0784
+ },
+ {
+  "page": 56,
+  "y": 1201,
+  "x": 130,
+  "word": "charm",
+  "red": 0.0997
+ },
+ {
+  "page": 57,
+  "y": 86,
+  "x": 93,
+  "word": "polish",
+  "red": 0.1831
+ },
+ {
+  "page": 57,
+  "y": 238,
+  "x": 593,
+  "word": "flash",
+  "red": 0.2215
+ },
+ {
+  "page": 57,
+  "y": 420,
+  "x": 90,
+  "word": "sparkle",
+  "red": 0.1584
+ },
+ {
+  "page": 57,
+  "y": 611,
+  "x": 593,
+  "word": "glitter",
+  "red": 0.0613
+ },
+ {
+  "page": 57,
+  "y": 719,
+  "x": 94,
+  "word": "twinkle",
+  "red": 0.1171
+ },
+ {
+  "page": 57,
+  "y": 911,
+  "x": 593,
+  "word": "litter",
+  "red": 0.0913
+ },
+ {
+  "page": 57,
+  "y": 978,
+  "x": 94,
+  "word": "radiate",
+  "red": 0.1314
+ },
+ {
+  "page": 57,
+  "y": 1332,
+  "x": 606,
+  "word": "literacy",
+  "red": 0.0215
+ },
+ {
+  "page": 57,
+  "y": 1343,
+  "x": 330,
+  "word": "literary",
+  "red": 0.0169
+ },
+ {
+  "page": 57,
+  "y": 1416,
+  "x": 93,
+  "word": "literature",
+  "red": 0.1005
+ },
+ {
+  "page": 58,
+  "y": 168,
+  "x": 140,
+  "word": "literary",
+  "red": 0.1511
+ },
+ {
+  "page": 58,
+  "y": 449,
+  "x": 144,
+  "word": "literal",
+  "red": 0.1563
+ },
+ {
+  "page": 58,
+  "y": 568,
+  "x": 640,
+  "word": "verbal",
+  "red": 0.1491
+ },
+ {
+  "page": 58,
+  "y": 830,
+  "x": 151,
+  "word": "literacy",
+  "red": 0.1657
+ },
+ {
+  "page": 59,
+  "y": 470,
+  "x": 71,
+  "word": "scarce",
+  "red": 0.022
+ },
+ {
+  "page": 59,
+  "y": 662,
+  "x": 578,
+  "word": "career",
+  "red": 0.025
+ },
+ {
+  "page": 59,
+  "y": 891,
+  "x": 77,
+  "word": "scarcity",
+  "red": 0.072
+ },
+ {
+  "page": 59,
+  "y": 1094,
+  "x": 78,
+  "word": "carpenter",
+  "red": 0.026
+ },
+ {
+  "page": 59,
+  "y": 1117,
+  "x": 578,
+  "word": "carpet",
+  "red": 0.051
+ },
+ {
+  "page": 59,
+  "y": 1257,
+  "x": 71,
+  "word": "craft",
+  "red": 0.0257
+ },
+ {
+  "page": 60,
+  "y": 418,
+  "x": 119,
+  "word": "compensate",
+  "red": 0.1742
+ },
+ {
+  "page": 60,
+  "y": 493,
+  "x": 610,
+  "word": "candidate",
+  "red": 0.1265
+ },
+ {
+  "page": 60,
+  "y": 744,
+  "x": 53,
+  "word": "lesson",
+  "red": 0.1894
+ },
+ {
+  "page": 60,
+  "y": 792,
+  "x": 119,
+  "word": "hesitate",
+  "red": 0.1167
+ },
+ {
+  "page": 60,
+  "y": 866,
+  "x": 607,
+  "word": "considerate",
+  "red": 0.1916
+ },
+ {
+  "page": 60,
+  "y": 1199,
+  "x": 123,
+  "word": "negotiate",
+  "red": 0.1971
+ },
+ {
+  "page": 60,
+  "y": 1232,
+  "x": 607,
+  "word": "considerable",
+  "red": 0.1823
+ },
+ {
+  "page": 61,
+  "y": 172,
+  "x": 102,
+  "word": "imitate",
+  "red": 0.0753
+ },
+ {
+  "page": 61,
+  "y": 465,
+  "x": 592,
+  "word": "via",
+  "red": 0.0576
+ },
+ {
+  "page": 61,
+  "y": 543,
+  "x": 102,
+  "word": "analogy",
+  "red": 0.1666
+ },
+ {
+  "page": 61,
+  "y": 1018,
+  "x": 104,
+  "word": "simulate",
+  "red": 0.1041
+ },
+ {
+  "page": 61,
+  "y": 1219,
+  "x": 593,
+  "word": "simultaneous",
+  "red": 0.0479
+ },
+ {
+  "page": 61,
+  "y": 1345,
+  "x": 105,
+  "word": "stimulate",
+  "red": 0.2141
+ },
+ {
+  "page": 62,
+  "y": 212,
+  "x": 136,
+  "word": "similar",
+  "red": 0.1051
+ },
+ {
+  "page": 62,
+  "y": 284,
+  "x": 599,
+  "word": "absorb",
+  "red": 0.135
+ },
+ {
+  "page": 62,
+  "y": 488,
+  "x": 599,
+  "word": "incorporate",
+  "red": 0.075
+ },
+ {
+  "page": 62,
+  "y": 586,
+  "x": 137,
+  "word": "assimilate",
+  "red": 0.1285
+ },
+ {
+  "page": 62,
+  "y": 736,
+  "x": 69,
+  "word": "lesson",
+  "red": 0.0208
+ },
+ {
+  "page": 62,
+  "y": 1160,
+  "x": 135,
+  "word": "equal",
+  "red": 0.071
+ },
+ {
+  "page": 62,
+  "y": 1408,
+  "x": 601,
+  "word": "equivalent",
+  "red": 0.0607
+ },
+ {
+  "page": 62,
+  "y": 1409,
+  "x": 135,
+  "word": "even",
+  "red": 0.1511
+ },
+ {
+  "page": 63,
+  "y": 95,
+  "x": 593,
+  "word": "adequate",
+  "red": 0.111
+ },
+ {
+  "page": 63,
+  "y": 701,
+  "x": 92,
+  "word": "symphony",
+  "red": 0.1254
+ },
+ {
+  "page": 63,
+  "y": 810,
+  "x": 591,
+  "word": "delay",
+  "red": 0.0905
+ },
+ {
+  "page": 63,
+  "y": 1104,
+  "x": 89,
+  "word": "postpone",
+  "red": 0.0622
+ },
+ {
+  "page": 64,
+  "y": 368,
+  "x": 141,
+  "word": "defer",
+  "red": 0.0941
+ },
+ {
+  "page": 64,
+  "y": 570,
+  "x": 627,
+  "word": "suffer",
+  "red": 0.0259
+ },
+ {
+  "page": 64,
+  "y": 809,
+  "x": 149,
+  "word": "differ",
+  "red": 0.037
+ },
+ {
+  "page": 64,
+  "y": 1025,
+  "x": 628,
+  "word": "infer",
+  "red": 0.0192
+ },
+ {
+  "page": 64,
+  "y": 1308,
+  "x": 150,
+  "word": "indifferent",
+  "red": 0.0226
+ },
+ {
+  "page": 65,
+  "y": 179,
+  "x": 573,
+  "word": "fertile",
+  "red": 0.0223
+ },
+ {
+  "page": 65,
+  "y": 440,
+  "x": 51,
+  "word": "reference",
+  "red": 0.0376
+ },
+ {
+  "page": 65,
+  "y": 682,
+  "x": 52,
+  "word": "confer",
+  "red": 0.023
+ },
+ {
+  "page": 65,
+  "y": 757,
+  "x": 1078,
+  "word": "lesson",
+  "red": 0.0336
+ },
+ {
+  "page": 66,
+  "y": 511,
+  "x": 152,
+  "word": "previous",
+  "red": 0.0615
+ },
+ {
+  "page": 66,
+  "y": 512,
+  "x": 621,
+  "word": "prevail",
+  "red": 0.0673
+ },
+ {
+  "page": 66,
+  "y": 838,
+  "x": 621,
+  "word": "avail",
+  "red": 0.1143
+ },
+ {
+  "page": 66,
+  "y": 872,
+  "x": 152,
+  "word": "prior",
+  "red": 0.0537
+ },
+ {
+  "page": 66,
+  "y": 1135,
+  "x": 621,
+  "word": "prevalent",
+  "red": 0.1112
+ },
+ {
+  "page": 66,
+  "y": 1190,
+  "x": 152,
+  "word": "priority",
+  "red": 0.0497
+ },
+ {
+  "page": 67,
+  "y": 399,
+  "x": 70,
+  "word": "channel",
+  "red": 0.1809
+ },
+ {
+  "page": 67,
+  "y": 515,
+  "x": 574,
+  "word": "style",
+  "red": 0.1184
+ },
+ {
+  "page": 67,
+  "y": 637,
+  "x": 575,
+  "word": "fashion",
+  "red": 0.1338
+ },
+ {
+  "page": 67,
+  "y": 640,
+  "x": 71,
+  "word": "means",
+  "red": 0.1987
+ },
+ {
+  "page": 67,
+  "y": 840,
+  "x": 71,
+  "word": "mean",
+  "red": 0.1879
+ },
+ {
+  "page": 67,
+  "y": 1031,
+  "x": 576,
+  "word": "genre",
+  "red": 0.2345
+ },
+ {
+  "page": 67,
+  "y": 1113,
+  "x": 72,
+  "word": "generous",
+  "red": 0.1979
+ },
+ {
+  "page": 67,
+  "y": 1281,
+  "x": 573,
+  "word": "typical",
+  "red": 0.0884
+ },
+ {
+  "page": 67,
+  "y": 1443,
+  "x": 75,
+  "word": "manner",
+  "red": 0.1571
+ },
+ {
+  "page": 67,
+  "y": 1443,
+  "x": 575,
+  "word": "classic",
+  "red": 0.0216
+ },
+ {
+  "page": 68,
+  "y": 168,
+  "x": 155,
+  "word": "upgrade",
+  "red": 0.2005
+ },
+ {
+  "page": 68,
+  "y": 375,
+  "x": 642,
+  "word": "earnest",
+  "red": 0.2122
+ },
+ {
+  "page": 68,
+  "y": 528,
+  "x": 158,
+  "word": "degree",
+  "red": 0.257
+ },
+ {
+  "page": 68,
+  "y": 661,
+  "x": 640,
+  "word": "modify",
+  "red": 0.1945
+ },
+ {
+  "page": 68,
+  "y": 719,
+  "x": 157,
+  "word": "mode",
+  "red": 0.2514
+ },
+ {
+  "page": 68,
+  "y": 732,
+  "x": 92,
+  "word": "lesson",
+  "red": 0.0212
+ },
+ {
+  "page": 68,
+  "y": 931,
+  "x": 159,
+  "word": "modest",
+  "red": 0.201
+ },
+ {
+  "page": 68,
+  "y": 1272,
+  "x": 157,
+  "word": "moderate",
+  "red": 0.123
+ },
+ {
+  "page": 68,
+  "y": 1391,
+  "x": 639,
+  "word": "rate",
+  "red": 0.1769
+ },
+ {
+  "page": 69,
+  "y": 213,
+  "x": 74,
+  "word": "tolerate",
+  "red": 0.0655
+ },
+ {
+  "page": 69,
+  "y": 462,
+  "x": 564,
+  "word": "duration",
+  "red": 0.0532
+ },
+ {
+  "page": 69,
+  "y": 581,
+  "x": 78,
+  "word": "undergo",
+  "red": 0.0945
+ },
+ {
+  "page": 69,
+  "y": 701,
+  "x": 566,
+  "word": "exaggerate",
+  "red": 0.047
+ },
+ {
+  "page": 69,
+  "y": 911,
+  "x": 80,
+  "word": "endure",
+  "red": 0.0573
+ },
+ {
+  "page": 69,
+  "y": 1323,
+  "x": 78,
+  "word": "demonstrate",
+  "red": 0.0561
+ },
+ {
+  "page": 70,
+  "y": 132,
+  "x": 101,
+  "word": "illustrate",
+  "red": 0.143
+ },
+ {
+  "page": 70,
+  "y": 316,
+  "x": 610,
+  "word": "cue",
+  "red": 0.225
+ },
+ {
+  "page": 70,
+  "y": 513,
+  "x": 609,
+  "word": "glue",
+  "red": 0.1497
+ },
+ {
+  "page": 70,
+  "y": 599,
+  "x": 609,
+  "word": "clue",
+  "red": 0.0937
+ },
+ {
+  "page": 70,
+  "y": 606,
+  "x": 102,
+  "word": "exemplify",
+  "red": 0.2341
+ },
+ {
+  "page": 70,
+  "y": 741,
+  "x": 24,
+  "word": "lesson",
+  "red": 0.0779
+ },
+ {
+  "page": 70,
+  "y": 803,
+  "x": 608,
+  "word": "manifest",
+  "red": 0.1849
+ },
+ {
+  "page": 70,
+  "y": 851,
+  "x": 101,
+  "word": "indicate",
+  "red": 0.1343
+ },
+ {
+  "page": 70,
+  "y": 1148,
+  "x": 606,
+  "word": "embody",
+  "red": 0.1826
+ },
+ {
+  "page": 70,
+  "y": 1285,
+  "x": 100,
+  "word": "indication",
+  "red": 0.1922
+ },
+ {
+  "page": 70,
+  "y": 1492,
+  "x": 97,
+  "word": "hint",
+  "red": 0.0473
+ },
+ {
+  "page": 70,
+  "y": 1498,
+  "x": 608,
+  "word": "embrace",
+  "red": 0.0792
+ },
+ {
+  "page": 71,
+  "y": 193,
+  "x": 587,
+  "word": "prohibit",
+  "red": 0.0834
+ },
+ {
+  "page": 71,
+  "y": 328,
+  "x": 82,
+  "word": "imply",
+  "red": 0.0389
+ },
+ {
+  "page": 71,
+  "y": 521,
+  "x": 587,
+  "word": "forbid",
+  "red": 0.0918
+ },
+ {
+  "page": 71,
+  "y": 562,
+  "x": 85,
+  "word": "implicit",
+  "red": 0.078
+ },
+ {
+  "page": 71,
+  "y": 869,
+  "x": 89,
+  "word": "explicit",
+  "red": 0.0818
+ },
+ {
+  "page": 71,
+  "y": 1024,
+  "x": 591,
+  "word": "ban",
+  "red": 0.1182
+ },
+ {
+  "page": 71,
+  "y": 1060,
+  "x": 88,
+  "word": "display",
+  "red": 0.0167
+ },
+ {
+  "page": 71,
+  "y": 1256,
+  "x": 91,
+  "word": "exhibit",
+  "red": 0.0345
+ },
+ {
+  "page": 72,
+  "y": 586,
+  "x": 130,
+  "word": "advance",
+  "red": 0.1437
+ },
+ {
+  "page": 72,
+  "y": 703,
+  "x": 160,
+  "word": "his advanceincomputersshouldbe",
+  "red": 0.0177
+ },
+ {
+  "page": 72,
+  "y": 771,
+  "x": 57,
+  "word": "lesson",
+  "red": 0.08
+ },
+ {
+  "page": 72,
+  "y": 892,
+  "x": 624,
+  "word": "invest",
+  "red": 0.1555
+ },
+ {
+  "page": 72,
+  "y": 966,
+  "x": 129,
+  "word": "advent",
+  "red": 0.1721
+ },
+ {
+  "page": 72,
+  "y": 1166,
+  "x": 127,
+  "word": "invent",
+  "red": 0.1012
+ },
+ {
+  "page": 72,
+  "y": 1365,
+  "x": 626,
+  "word": "investigate",
+  "red": 0.2167
+ },
+ {
+  "page": 73,
+  "y": 232,
+  "x": 572,
+  "word": "crew",
+  "red": 0.0526
+ },
+ {
+  "page": 73,
+  "y": 305,
+  "x": 81,
+  "word": "examine",
+  "red": 0.0581
+ },
+ {
+  "page": 73,
+  "y": 387,
+  "x": 573,
+  "word": "staff",
+  "red": 0.1184
+ },
+ {
+  "page": 73,
+  "y": 640,
+  "x": 78,
+  "word": "scrutiny",
+  "red": 0.0704
+ },
+ {
+  "page": 73,
+  "y": 726,
+  "x": 574,
+  "word": "stuff",
+  "red": 0.1459
+ },
+ {
+  "page": 73,
+  "y": 782,
+  "x": 1053,
+  "word": "lessonl",
+  "red": 0.0885
+ },
+ {
+  "page": 73,
+  "y": 941,
+  "x": 77,
+  "word": "screw",
+  "red": 0.0853
+ },
+ {
+  "page": 74,
+  "y": 323,
+  "x": 608,
+  "word": "convey",
+  "red": 0.0417
+ },
+ {
+  "page": 74,
+  "y": 433,
+  "x": 106,
+  "word": "survey",
+  "red": 0.0681
+ },
+ {
+  "page": 74,
+  "y": 658,
+  "x": 609,
+  "word": "deliver",
+  "red": 0.0435
+ },
+ {
+  "page": 74,
+  "y": 755,
+  "x": 108,
+  "word": "statistic",
+  "red": 0.0754
+ },
+ {
+  "page": 74,
+  "y": 800,
+  "x": 38,
+  "word": "lesson",
+  "red": 0.0959
+ },
+ {
+  "page": 74,
+  "y": 981,
+  "x": 108,
+  "word": "data",
+  "red": 0.121
+ },
+ {
+  "page": 74,
+  "y": 1296,
+  "x": 606,
+  "word": "organic",
+  "red": 0.0507
+ },
+ {
+  "page": 74,
+  "y": 1301,
+  "x": 106,
+  "word": "organ",
+  "red": 0.0926
+ },
+ {
+  "page": 75,
+  "y": 193,
+  "x": 82,
+  "word": "organism",
+  "red": 0.086
+ },
+ {
+  "page": 75,
+  "y": 308,
+  "x": 572,
+  "word": "function",
+  "red": 0.1881
+ },
+ {
+  "page": 75,
+  "y": 771,
+  "x": 81,
+  "word": "silence",
+  "red": 0.0921
+ },
+ {
+  "page": 75,
+  "y": 784,
+  "x": 1050,
+  "word": "lesson",
+  "red": 0.1398
+ },
+ {
+  "page": 75,
+  "y": 924,
+  "x": 572,
+  "word": "diminish",
+  "red": 0.2336
+ },
+ {
+  "page": 75,
+  "y": 1088,
+  "x": 82,
+  "word": "mute",
+  "red": 0.1545
+ },
+ {
+  "page": 76,
+  "y": 391,
+  "x": 100,
+  "word": "slump",
+  "red": 0.0151
+ },
+ {
+  "page": 76,
+  "y": 720,
+  "x": 102,
+  "word": "lump",
+  "red": 0.0167
+ },
+ {
+  "page": 76,
+  "y": 780,
+  "x": 32,
+  "word": "lesson",
+  "red": 0.1429
+ },
+ {
+  "page": 76,
+  "y": 929,
+  "x": 608,
+  "word": "breakdown",
+  "red": 0.0551
+ },
+ {
+  "page": 76,
+  "y": 1035,
+  "x": 101,
+  "word": "slack",
+  "red": 0.0476
+ },
+ {
+  "page": 76,
+  "y": 1238,
+  "x": 609,
+  "word": "collapse",
+  "red": 0.073
+ },
+ {
+  "page": 77,
+  "y": 643,
+  "x": 564,
+  "word": "defend",
+  "red": 0.157
+ },
+ {
+  "page": 77,
+  "y": 1138,
+  "x": 563,
+  "word": "guard",
+  "red": 0.1153
+ },
+ {
+  "page": 77,
+  "y": 1215,
+  "x": 66,
+  "word": "offend",
+  "red": 0.0414
+ },
+ {
+  "page": 78,
+  "y": 309,
+  "x": 602,
+  "word": "tactic",
+  "red": 0.077
+ },
+ {
+  "page": 78,
+  "y": 489,
+  "x": 100,
+  "word": "attack",
+  "red": 0.1003
+ },
+ {
+  "page": 78,
+  "y": 970,
+  "x": 101,
+  "word": "strategy",
+  "red": 0.1042
+ },
+ {
+  "page": 78,
+  "y": 971,
+  "x": 601,
+  "word": "nasty",
+  "red": 0.0809
+ },
+ {
+  "page": 78,
+  "y": 1251,
+  "x": 601,
+  "word": "contrast",
+  "red": 0.0986
+ },
+ {
+  "page": 78,
+  "y": 1298,
+  "x": 100,
+  "word": "technique",
+  "red": 0.0525
+ },
+ {
+  "page": 79,
+  "y": 199,
+  "x": 569,
+  "word": "strip",
+  "red": 0.051
+ },
+ {
+  "page": 79,
+  "y": 279,
+  "x": 82,
+  "word": "comparison",
+  "red": 0.0662
+ },
+ {
+  "page": 79,
+  "y": 455,
+  "x": 570,
+  "word": "stripe",
+  "red": 0.0887
+ },
+ {
+  "page": 79,
+  "y": 594,
+  "x": 84,
+  "word": "compare",
+  "red": 0.1517
+ },
+ {
+  "page": 80,
+  "y": 601,
+  "x": 131,
+  "word": "desirable",
+  "red": 0.0726
+ },
+ {
+  "page": 80,
+  "y": 639,
+  "x": 626,
+  "word": "eagle",
+  "red": 0.1518
+ },
+ {
+  "page": 80,
+  "y": 766,
+  "x": 628,
+  "word": "discern",
+  "red": 0.1618
+ },
+ {
+  "page": 80,
+  "y": 791,
+  "x": 58,
+  "word": "lesson",
+  "red": 0.0774
+ },
+ {
+  "page": 80,
+  "y": 1084,
+  "x": 125,
+  "word": "keen",
+  "red": 0.0855
+ },
+ {
+  "page": 80,
+  "y": 1139,
+  "x": 624,
+  "word": "despair",
+  "red": 0.0829
+ },
+ {
+  "page": 80,
+  "y": 1345,
+  "x": 124,
+  "word": "eager",
+  "red": 0.074
+ },
+ {
+  "page": 80,
+  "y": 1515,
+  "x": 626,
+  "word": "desperately",
+  "red": 0.0892
+ },
+ {
+  "page": 81,
+  "y": 260,
+  "x": 563,
+  "word": "drought",
+  "red": 0.0346
+ },
+ {
+  "page": 81,
+  "y": 327,
+  "x": 78,
+  "word": "disaster",
+  "red": 0.0233
+ },
+ {
+  "page": 81,
+  "y": 593,
+  "x": 565,
+  "word": "laundry",
+  "red": 0.0563
+ },
+ {
+  "page": 81,
+  "y": 795,
+  "x": 76,
+  "word": "deadly",
+  "red": 0.1043
+ },
+ {
+  "page": 81,
+  "y": 951,
+  "x": 75,
+  "word": "famine",
+  "red": 0.0434
+ },
+ {
+  "page": 81,
+  "y": 1410,
+  "x": 72,
+  "word": "scandal",
+  "red": 0.0345
+ },
+ {
+  "page": 82,
+  "y": 346,
+  "x": 633,
+  "word": "glance",
+  "red": 0.0505
+ },
+ {
+  "page": 82,
+  "y": 569,
+  "x": 631,
+  "word": "gaze",
+  "red": 0.0621
+ },
+ {
+  "page": 82,
+  "y": 826,
+  "x": 133,
+  "word": "skim",
+  "red": 0.0587
+ },
+ {
+  "page": 82,
+  "y": 910,
+  "x": 634,
+  "word": "peep",
+  "red": 0.1123
+ },
+ {
+  "page": 82,
+  "y": 989,
+  "x": 132,
+  "word": "glare",
+  "red": 0.0369
+ },
+ {
+  "page": 82,
+  "y": 1209,
+  "x": 634,
+  "word": "browse",
+  "red": 0.0791
+ },
+ {
+  "page": 82,
+  "y": 1327,
+  "x": 133,
+  "word": "glimpse",
+  "red": 0.0269
+ },
+ {
+  "page": 83,
+  "y": 734,
+  "x": 595,
+  "word": "initiate",
+  "red": 0.1275
+ },
+ {
+  "page": 83,
+  "y": 735,
+  "x": 99,
+  "word": "dusk",
+  "red": 0.055
+ },
+ {
+  "page": 83,
+  "y": 993,
+  "x": 97,
+  "word": "dawn",
+  "red": 0.0621
+ },
+ {
+  "page": 83,
+  "y": 1191,
+  "x": 593,
+  "word": "primary",
+  "red": 0.1497
+ },
+ {
+  "page": 83,
+  "y": 1273,
+  "x": 601,
+  "word": "thequalityofwritingisofprimary",
+  "red": 0.0201
+ },
+ {
+  "page": 83,
+  "y": 1294,
+  "x": 86,
+  "word": "launch",
+  "red": 0.0337
+ },
+ {
+  "page": 83,
+  "y": 1389,
+  "x": 594,
+  "word": "primitive",
+  "red": 0.139
+ },
+ {
+  "page": 84,
+  "y": 434,
+  "x": 611,
+  "word": "cradle",
+  "red": 0.0649
+ },
+ {
+  "page": 84,
+  "y": 694,
+  "x": 609,
+  "word": "source",
+  "red": 0.0794
+ },
+ {
+  "page": 84,
+  "y": 796,
+  "x": 42,
+  "word": "lesson",
+  "red": 0.0649
+ },
+ {
+  "page": 84,
+  "y": 993,
+  "x": 108,
+  "word": "originate",
+  "red": 0.0212
+ },
+ {
+  "page": 84,
+  "y": 1021,
+  "x": 607,
+  "word": "resource",
+  "red": 0.045
+ },
+ {
+  "page": 84,
+  "y": 1419,
+  "x": 606,
+  "word": "timber",
+  "red": 0.0171
+ },
+ {
+  "page": 85,
+  "y": 601,
+  "x": 550,
+  "word": "schedule",
+  "red": 0.1037
+ },
+ {
+  "page": 85,
+  "y": 829,
+  "x": 40,
+  "word": "route",
+  "red": 0.0278
+ },
+ {
+  "page": 85,
+  "y": 943,
+  "x": 553,
+  "word": "scheme",
+  "red": 0.1839
+ },
+ {
+  "page": 85,
+  "y": 1206,
+  "x": 37,
+  "word": "agenda",
+  "red": 0.0177
+ },
+ {
+  "page": 86,
+  "y": 385,
+  "x": 92,
+  "word": "accomplish",
+  "red": 0.1843
+ },
+ {
+  "page": 86,
+  "y": 385,
+  "x": 595,
+  "word": "complete",
+  "red": 0.1892
+ },
+ {
+  "page": 86,
+  "y": 600,
+  "x": 352,
+  "word": "accomplishes",
+  "red": 0.1064
+ },
+ {
+  "page": 86,
+  "y": 655,
+  "x": 597,
+  "word": "victory",
+  "red": 0.1598
+ },
+ {
+  "page": 86,
+  "y": 776,
+  "x": 23,
+  "word": "lesson",
+  "red": 0.0386
+ },
+ {
+  "page": 86,
+  "y": 790,
+  "x": 95,
+  "word": "achieve",
+  "red": 0.2289
+ },
+ {
+  "page": 86,
+  "y": 911,
+  "x": 597,
+  "word": "triumph",
+  "red": 0.1819
+ },
+ {
+  "page": 87,
+  "y": 142,
+  "x": 115,
+  "word": "delight",
+  "red": 0.0187
+ },
+ {
+  "page": 87,
+  "y": 221,
+  "x": 592,
+  "word": "slight",
+  "red": 0.1507
+ },
+ {
+  "page": 87,
+  "y": 471,
+  "x": 105,
+  "word": "plight",
+  "red": 0.08
+ },
+ {
+  "page": 87,
+  "y": 551,
+  "x": 591,
+  "word": "ignite",
+  "red": 0.1069
+ },
+ {
+  "page": 87,
+  "y": 771,
+  "x": 106,
+  "word": "blight",
+  "red": 0.127
+ },
+ {
+  "page": 87,
+  "y": 848,
+  "x": 592,
+  "word": "highlight",
+  "red": 0.2095
+ },
+ {
+  "page": 87,
+  "y": 1108,
+  "x": 105,
+  "word": "alight",
+  "red": 0.129
+ },
+ {
+  "page": 88,
+  "y": 562,
+  "x": 133,
+  "word": "patience",
+  "red": 0.034
+ },
+ {
+  "page": 88,
+  "y": 862,
+  "x": 627,
+  "word": "apply",
+  "red": 0.1627
+ },
+ {
+  "page": 88,
+  "y": 904,
+  "x": 135,
+  "word": "pace",
+  "red": 0.1657
+ },
+ {
+  "page": 88,
+  "y": 1145,
+  "x": 627,
+  "word": "applicable",
+  "red": 0.1191
+ },
+ {
+  "page": 88,
+  "y": 1271,
+  "x": 132,
+  "word": "step",
+  "red": 0.0896
+ },
+ {
+  "page": 88,
+  "y": 1348,
+  "x": 625,
+  "word": "applicant",
+  "red": 0.0597
+ },
+ {
+  "page": 88,
+  "y": 1507,
+  "x": 133,
+  "word": "patent",
+  "red": 0.133
+ },
+ {
+  "page": 89,
+  "y": 508,
+  "x": 40,
+  "word": "apparatus",
+  "red": 0.1449
+ },
+ {
+  "page": 89,
+  "y": 545,
+  "x": 555,
+  "word": "instrument",
+  "red": 0.1496
+ },
+ {
+  "page": 89,
+  "y": 919,
+  "x": 47,
+  "word": "device",
+  "red": 0.1652
+ },
+ {
+  "page": 89,
+  "y": 922,
+  "x": 557,
+  "word": "mechanism",
+  "red": 0.2178
+ },
+ {
+  "page": 89,
+  "y": 1179,
+  "x": 48,
+  "word": "equip",
+  "red": 0.158
+ },
+ {
+  "page": 89,
+  "y": 1466,
+  "x": 568,
+  "word": "lame",
+  "red": 0.0227
+ },
+ {
+  "page": 90,
+  "y": 156,
+  "x": 143,
+  "word": "melt",
+  "red": 0.0659
+ },
+ {
+  "page": 90,
+  "y": 270,
+  "x": 624,
+  "word": "quarrel",
+  "red": 0.1267
+ },
+ {
+  "page": 90,
+  "y": 422,
+  "x": 144,
+  "word": "tame",
+  "red": 0.2
+ },
+ {
+  "page": 90,
+  "y": 576,
+  "x": 628,
+  "word": "curse",
+  "red": 0.1284
+ },
+ {
+  "page": 90,
+  "y": 682,
+  "x": 143,
+  "word": "lame",
+  "red": 0.1217
+ },
+ {
+  "page": 90,
+  "y": 838,
+  "x": 628,
+  "word": "accuse",
+  "red": 0.1676
+ },
+ {
+  "page": 90,
+  "y": 1057,
+  "x": 145,
+  "word": "blame",
+  "red": 0.192
+ },
+ {
+  "page": 91,
+  "y": 188,
+  "x": 588,
+  "word": "couple",
+  "red": 0.0699
+ },
+ {
+  "page": 91,
+  "y": 413,
+  "x": 589,
+  "word": "single",
+  "red": 0.1349
+ },
+ {
+  "page": 91,
+  "y": 425,
+  "x": 83,
+  "word": "marital",
+  "red": 0.1291
+ },
+ {
+  "page": 91,
+  "y": 615,
+  "x": 588,
+  "word": "household",
+  "red": 0.1548
+ },
+ {
+  "page": 91,
+  "y": 684,
+  "x": 85,
+  "word": "pregnant",
+  "red": 0.1417
+ },
+ {
+  "page": 91,
+  "y": 811,
+  "x": 89,
+  "word": "divorce",
+  "red": 0.1241
+ },
+ {
+  "page": 91,
+  "y": 990,
+  "x": 586,
+  "word": "heir",
+  "red": 0.1337
+ },
+ {
+  "page": 91,
+  "y": 1145,
+  "x": 86,
+  "word": "spouse",
+  "red": 0.1579
+ },
+ {
+  "page": 91,
+  "y": 1251,
+  "x": 587,
+  "word": "heritage",
+  "red": 0.1198
+ },
+ {
+  "page": 92,
+  "y": 188,
+  "x": 612,
+  "word": "inherit",
+  "red": 0.1138
+ },
+ {
+  "page": 92,
+  "y": 227,
+  "x": 108,
+  "word": "legacy",
+  "red": 0.0275
+ },
+ {
+  "page": 92,
+  "y": 722,
+  "x": 108,
+  "word": "uphold",
+  "red": 0.1466
+ },
+ {
+  "page": 92,
+  "y": 1089,
+  "x": 610,
+  "word": "lift",
+  "red": 0.1694
+ },
+ {
+  "page": 92,
+  "y": 1092,
+  "x": 105,
+  "word": "hoist",
+  "red": 0.0972
+ },
+ {
+  "page": 92,
+  "y": 1320,
+  "x": 107,
+  "word": "elevate",
+  "red": 0.1276
+ },
+ {
+  "page": 93,
+  "y": 149,
+  "x": 29,
+  "word": "heligible",
+  "red": 0.0151
+ },
+ {
+  "page": 93,
+  "y": 451,
+  "x": 35,
+  "word": "qualify",
+  "red": 0.0979
+ },
+ {
+  "page": 93,
+  "y": 785,
+  "x": 42,
+  "word": "ally",
+  "red": 0.0381
+ },
+ {
+  "page": 93,
+  "y": 788,
+  "x": 558,
+  "word": "liable",
+  "red": 0.1439
+ },
+ {
+  "page": 93,
+  "y": 1121,
+  "x": 46,
+  "word": "rely",
+  "red": 0.0636
+ },
+ {
+  "page": 93,
+  "y": 1207,
+  "x": 560,
+  "word": "credible",
+  "red": 0.1643
+ },
+ {
+  "page": 93,
+  "y": 1357,
+  "x": 50,
+  "word": "reliable",
+  "red": 0.095
+ },
+ {
+  "page": 93,
+  "y": 1510,
+  "x": 559,
+  "word": "incredible",
+  "red": 0.0317
+ },
+ {
+  "page": 94,
+  "y": 469,
+  "x": 102,
+  "word": "skeptical",
+  "red": 0.137
+ },
+ {
+  "page": 94,
+  "y": 586,
+  "x": 608,
+  "word": "doubtful",
+  "red": 0.1656
+ },
+ {
+  "page": 94,
+  "y": 773,
+  "x": 103,
+  "word": "dubious",
+  "red": 0.1376
+ },
+ {
+  "page": 94,
+  "y": 1180,
+  "x": 105,
+  "word": "ambiguous",
+  "red": 0.1638
+ },
+ {
+  "page": 94,
+  "y": 1514,
+  "x": 102,
+  "word": "dim",
+  "red": 0.1787
+ },
+ {
+  "page": 95,
+  "y": 362,
+  "x": 59,
+  "word": "dilemma",
+  "red": 0.098
+ },
+ {
+  "page": 95,
+  "y": 438,
+  "x": 566,
+  "word": "scale",
+  "red": 0.1537
+ },
+ {
+  "page": 95,
+  "y": 657,
+  "x": 63,
+  "word": "dimension",
+  "red": 0.1083
+ },
+ {
+  "page": 95,
+  "y": 814,
+  "x": 570,
+  "word": "cement",
+  "red": 0.1274
+ },
+ {
+  "page": 95,
+  "y": 960,
+  "x": 61,
+  "word": "measure",
+  "red": 0.1674
+ },
+ {
+  "page": 95,
+  "y": 999,
+  "x": 1064,
+  "word": "lesson",
+  "red": 0.0519
+ },
+ {
+  "page": 96,
+  "y": 603,
+  "x": 102,
+  "word": "fearful",
+  "red": 0.134
+ },
+ {
+  "page": 96,
+  "y": 853,
+  "x": 609,
+  "word": "intimidate",
+  "red": 0.2148
+ },
+ {
+  "page": 96,
+  "y": 865,
+  "x": 103,
+  "word": "fierce",
+  "red": 0.1516
+ },
+ {
+  "page": 96,
+  "y": 981,
+  "x": 33,
+  "word": "lesson",
+  "red": 0.0412
+ },
+ {
+  "page": 96,
+  "y": 1150,
+  "x": 608,
+  "word": "threat",
+  "red": 0.1852
+ },
+ {
+  "page": 96,
+  "y": 1243,
+  "x": 102,
+  "word": "coward",
+  "red": 0.1707
+ },
+ {
+  "page": 96,
+  "y": 1502,
+  "x": 604,
+  "word": "frighten",
+  "red": 0.1281
+ },
+ {
+  "page": 96,
+  "y": 1506,
+  "x": 101,
+  "word": "timid",
+  "red": 0.0793
+ },
+ {
+  "page": 97,
+  "y": 148,
+  "x": 592,
+  "word": "terrify",
+  "red": 0.0189
+ },
+ {
+  "page": 97,
+  "y": 396,
+  "x": 593,
+  "word": "rebel",
+  "red": 0.0776
+ },
+ {
+  "page": 97,
+  "y": 1028,
+  "x": 103,
+  "word": "ilarm",
+  "red": 0.183
+ },
+ {
+  "page": 97,
+  "y": 1213,
+  "x": 596,
+  "word": "caution",
+  "red": 0.1366
+ },
+ {
+  "page": 97,
+  "y": 1376,
+  "x": 90,
+  "word": "panic",
+  "red": 0.0454
+ },
+ {
+  "page": 97,
+  "y": 1506,
+  "x": 596,
+  "word": "precaution",
+  "red": 0.0942
+ },
+ {
+  "page": 98,
+  "y": 324,
+  "x": 620,
+  "word": "slip",
+  "red": 0.1329
+ },
+ {
+  "page": 98,
+  "y": 358,
+  "x": 131,
+  "word": "prudent",
+  "red": 0.1723
+ },
+ {
+  "page": 98,
+  "y": 608,
+  "x": 132,
+  "word": "alert",
+  "red": 0.1809
+ },
+ {
+  "page": 98,
+  "y": 887,
+  "x": 134,
+  "word": "tenant",
+  "red": 0.1869
+ },
+ {
+  "page": 98,
+  "y": 1068,
+  "x": 626,
+  "word": "lease",
+  "red": 0.1659
+ },
+ {
+  "page": 98,
+  "y": 1176,
+  "x": 134,
+  "word": "rent",
+  "red": 0.1402
+ },
+ {
+  "page": 99,
+  "y": 150,
+  "x": 86,
+  "word": "release",
+  "red": 0.0528
+ },
+ {
+  "page": 99,
+  "y": 292,
+  "x": 563,
+  "word": "punish",
+  "red": 0.0265
+ },
+ {
+  "page": 99,
+  "y": 541,
+  "x": 81,
+  "word": "publicity",
+  "red": 0.0965
+ },
+ {
+  "page": 99,
+  "y": 657,
+  "x": 562,
+  "word": "issue",
+  "red": 0.0784
+ },
+ {
+  "page": 99,
+  "y": 831,
+  "x": 83,
+  "word": "bulletin",
+  "red": 0.1346
+ },
+ {
+  "page": 99,
+  "y": 920,
+  "x": 564,
+  "word": "tissue",
+  "red": 0.1159
+ },
+ {
+  "page": 99,
+  "y": 1018,
+  "x": 77,
+  "word": "publish",
+  "red": 0.1305
+ },
+ {
+  "page": 99,
+  "y": 1206,
+  "x": 565,
+  "word": "phenomenon",
+  "red": 0.1414
+ },
+ {
+  "page": 99,
+  "y": 1318,
+  "x": 72,
+  "word": "private",
+  "red": 0.0629
+ },
+ {
+  "page": 100,
+  "y": 475,
+  "x": 101,
+  "word": "brilliant",
+  "red": 0.1593
+ },
+ {
+  "page": 100,
+  "y": 716,
+  "x": 603,
+  "word": "fabulous",
+  "red": 0.197
+ },
+ {
+  "page": 100,
+  "y": 837,
+  "x": 102,
+  "word": "terrific",
+  "red": 0.1602
+ },
+ {
+  "page": 100,
+  "y": 999,
+  "x": 33,
+  "word": "lesson",
+  "red": 0.0587
+ },
+ {
+  "page": 100,
+  "y": 1101,
+  "x": 603,
+  "word": "fabricate",
+  "red": 0.1969
+ },
+ {
+  "page": 100,
+  "y": 1125,
+  "x": 103,
+  "word": "magnificent",
+  "red": 0.1707
+ },
+ {
+  "page": 100,
+  "y": 1411,
+  "x": 600,
+  "word": "fabric",
+  "red": 0.0938
+ },
+ {
+  "page": 100,
+  "y": 1518,
+  "x": 103,
+  "word": "magnify",
+  "red": 0.0838
+ },
+ {
+  "page": 101,
+  "y": 180,
+  "x": 560,
+  "word": "oxcoplian",
+  "red": 0.1598
+ },
+ {
+  "page": 101,
+  "y": 331,
+  "x": 58,
+  "word": "marvel",
+  "red": 0.1419
+ },
+ {
+  "page": 101,
+  "y": 333,
+  "x": 565,
+  "word": "exceptional",
+  "red": 0.313
+ },
+ {
+  "page": 101,
+  "y": 480,
+  "x": 60,
+  "word": "extraordinary",
+  "red": 0.1519
+ },
+ {
+  "page": 101,
+  "y": 515,
+  "x": 563,
+  "word": "remark",
+  "red": 0.1779
+ },
+ {
+  "page": 101,
+  "y": 725,
+  "x": 56,
+  "word": "eminent",
+  "red": 0.1665
+ },
+ {
+  "page": 101,
+  "y": 794,
+  "x": 563,
+  "word": "remarkable",
+  "red": 0.1794
+ },
+ {
+  "page": 101,
+  "y": 976,
+  "x": 57,
+  "word": "prominent",
+  "red": 0.1971
+ },
+ {
+  "page": 101,
+  "y": 978,
+  "x": 1056,
+  "word": "lesson",
+  "red": 0.0189
+ },
+ {
+  "page": 101,
+  "y": 1149,
+  "x": 562,
+  "word": "remarkably",
+  "red": 0.156
+ },
+ {
+  "page": 101,
+  "y": 1295,
+  "x": 54,
+  "word": "outstanding",
+  "red": 0.2122
+ },
+ {
+  "page": 101,
+  "y": 1336,
+  "x": 562,
+  "word": "comment",
+  "red": 0.174
+ },
+ {
+  "page": 102,
+  "y": 581,
+  "x": 637,
+  "word": "irony",
+  "red": 0.1335
+ },
+ {
+  "page": 102,
+  "y": 582,
+  "x": 109,
+  "word": "critic",
+  "red": 0.1484
+ },
+ {
+  "page": 102,
+  "y": 860,
+  "x": 112,
+  "word": "criticism",
+  "red": 0.1758
+ },
+ {
+  "page": 102,
+  "y": 1021,
+  "x": 112,
+  "word": "critical",
+  "red": 0.1141
+ },
+ {
+  "page": 102,
+  "y": 1068,
+  "x": 639,
+  "word": "satire",
+  "red": 0.1567
+ },
+ {
+  "page": 102,
+  "y": 1261,
+  "x": 111,
+  "word": "criterion",
+  "red": 0.1434
+ },
+ {
+  "page": 103,
+  "y": 361,
+  "x": 78,
+  "word": "delete",
+  "red": 0.2464
+ },
+ {
+  "page": 103,
+  "y": 605,
+  "x": 78,
+  "word": "erase",
+  "red": 0.3616
+ },
+ {
+  "page": 103,
+  "y": 613,
+  "x": 574,
+  "word": "counsel",
+  "red": 0.2389
+ },
+ {
+  "page": 103,
+  "y": 798,
+  "x": 81,
+  "word": "eradicate",
+  "red": 0.3104
+ },
+ {
+  "page": 103,
+  "y": 946,
+  "x": 574,
+  "word": "consult",
+  "red": 0.2061
+ },
+ {
+  "page": 103,
+  "y": 1134,
+  "x": 76,
+  "word": "cancel",
+  "red": 0.3356
+ },
+ {
+  "page": 103,
+  "y": 1321,
+  "x": 574,
+  "word": "insult",
+  "red": 0.2276
+ },
+ {
+  "page": 103,
+  "y": 1428,
+  "x": 72,
+  "word": "console",
+  "red": 0.2382
+ },
+ {
+  "page": 104,
+  "y": 528,
+  "x": 613,
+  "word": "iind",
+  "red": 0.1519
+ },
+ {
+  "page": 104,
+  "y": 692,
+  "x": 618,
+  "word": "motion",
+  "red": 0.2067
+ },
+ {
+  "page": 104,
+  "y": 871,
+  "x": 117,
+  "word": "promote",
+  "red": 0.108
+ },
+ {
+  "page": 104,
+  "y": 1025,
+  "x": 614,
+  "word": "remote",
+  "red": 0.1619
+ },
+ {
+  "page": 104,
+  "y": 1212,
+  "x": 110,
+  "word": "promotion",
+  "red": 0.1441
+ },
+ {
+  "page": 104,
+  "y": 1324,
+  "x": 618,
+  "word": "motive",
+  "red": 0.1755
+ },
+ {
+  "page": 104,
+  "y": 1378,
+  "x": 106,
+  "word": "push",
+  "red": 0.0837
+ },
+ {
+  "page": 105,
+  "y": 209,
+  "x": 103,
+  "word": "motivate",
+  "red": 0.0497
+ },
+ {
+  "page": 105,
+  "y": 361,
+  "x": 575,
+  "word": "emotion",
+  "red": 0.2098
+ },
+ {
+  "page": 105,
+  "y": 507,
+  "x": 100,
+  "word": "remove",
+  "red": 0.1594
+ },
+ {
+  "page": 105,
+  "y": 620,
+  "x": 562,
+  "word": "emotions",
+  "red": 0.0543
+ },
+ {
+  "page": 105,
+  "y": 1022,
+  "x": 100,
+  "word": "rational",
+  "red": 0.1462
+ },
+ {
+  "page": 105,
+  "y": 1055,
+  "x": 575,
+  "word": "reasonable",
+  "red": 0.1998
+ },
+ {
+  "page": 105,
+  "y": 1398,
+  "x": 573,
+  "word": "advisable",
+  "red": 0.1393
+ },
+ {
+  "page": 106,
+  "y": 381,
+  "x": 95,
+  "word": "noticeable",
+  "red": 0.1865
+ },
+ {
+  "page": 106,
+  "y": 383,
+  "x": 612,
+  "word": "celebrity",
+  "red": 0.18
+ },
+ {
+  "page": 106,
+  "y": 588,
+  "x": 97,
+  "word": "noteworthy",
+  "red": 0.1908
+ },
+ {
+  "page": 106,
+  "y": 699,
+  "x": 615,
+  "word": "celebrate",
+  "red": 0.2352
+ },
+ {
+  "page": 106,
+  "y": 848,
+  "x": 97,
+  "word": "notable",
+  "red": 0.2277
+ },
+ {
+  "page": 106,
+  "y": 995,
+  "x": 24,
+  "word": "lesson",
+  "red": 0.0541
+ },
+ {
+  "page": 106,
+  "y": 1130,
+  "x": 614,
+  "word": "ceremony",
+  "red": 0.2118
+ },
+ {
+  "page": 106,
+  "y": 1223,
+  "x": 95,
+  "word": "nobie",
+  "red": 0.1271
+ },
+ {
+  "page": 106,
+  "y": 1513,
+  "x": 609,
+  "word": "feast",
+  "red": 0.116
+ },
+ {
+  "page": 107,
+  "y": 172,
+  "x": 565,
+  "word": "ritual",
+  "red": 0.123
+ },
+ {
+  "page": 107,
+  "y": 595,
+  "x": 62,
+  "word": "holy",
+  "red": 0.0713
+ },
+ {
+  "page": 107,
+  "y": 769,
+  "x": 564,
+  "word": "loyal",
+  "red": 0.1562
+ },
+ {
+  "page": 107,
+  "y": 881,
+  "x": 72,
+  "word": "sacred",
+  "red": 0.1325
+ },
+ {
+  "page": 107,
+  "y": 1068,
+  "x": 565,
+  "word": "faithful",
+  "red": 0.1585
+ },
+ {
+  "page": 107,
+  "y": 1270,
+  "x": 65,
+  "word": "royal",
+  "red": 0.0398
+ },
+ {
+  "page": 108,
+  "y": 221,
+  "x": 116,
+  "word": "stress",
+  "red": 0.0703
+ },
+ {
+  "page": 108,
+  "y": 431,
+  "x": 120,
+  "word": "distress",
+  "red": 0.0968
+ },
+ {
+  "page": 108,
+  "y": 444,
+  "x": 604,
+  "word": "torture",
+  "red": 0.1547
+ },
+ {
+  "page": 108,
+  "y": 714,
+  "x": 604,
+  "word": "torment",
+  "red": 0.1297
+ },
+ {
+  "page": 108,
+  "y": 842,
+  "x": 116,
+  "word": "agony",
+  "red": 0.1662
+ },
+ {
+  "page": 108,
+  "y": 1019,
+  "x": 600,
+  "word": "retort",
+  "red": 0.0859
+ },
+ {
+  "page": 108,
+  "y": 1143,
+  "x": 117,
+  "word": "misery",
+  "red": 0.0876
+ },
+ {
+  "page": 108,
+  "y": 1285,
+  "x": 601,
+  "word": "distort",
+  "red": 0.0855
+ },
+ {
+  "page": 108,
+  "y": 1505,
+  "x": 116,
+  "word": "painful",
+  "red": 0.0654
+ },
+ {
+  "page": 109,
+  "y": 571,
+  "x": 76,
+  "word": "derive",
+  "red": 0.0998
+ },
+ {
+  "page": 109,
+  "y": 733,
+  "x": 577,
+  "word": "strive",
+  "red": 0.1366
+ },
+ {
+  "page": 109,
+  "y": 956,
+  "x": 78,
+  "word": "deprive",
+  "red": 0.1377
+ },
+ {
+  "page": 109,
+  "y": 1111,
+  "x": 578,
+  "word": "contrive",
+  "red": 0.1716
+ },
+ {
+  "page": 109,
+  "y": 1328,
+  "x": 73,
+  "word": "thrive",
+  "red": 0.0568
+ },
+ {
+  "page": 110,
+  "y": 376,
+  "x": 90,
+  "word": "statement",
+  "red": 0.2011
+ },
+ {
+  "page": 110,
+  "y": 459,
+  "x": 116,
+  "word": "such statements",
+  "red": 0.0803
+ },
+ {
+  "page": 110,
+  "y": 528,
+  "x": 601,
+  "word": "statue",
+  "red": 0.232
+ },
+ {
+  "page": 110,
+  "y": 576,
+  "x": 91,
+  "word": "status",
+  "red": 0.2258
+ },
+ {
+  "page": 110,
+  "y": 1000,
+  "x": 90,
+  "word": "liberate",
+  "red": 0.1967
+ },
+ {
+  "page": 110,
+  "y": 1509,
+  "x": 90,
+  "word": "deliberate",
+  "red": 0.186
+ },
+ {
+  "page": 110,
+  "y": 1510,
+  "x": 603,
+  "word": "devote",
+  "red": 0.2059
+ },
+ {
+  "page": 111,
+  "y": 195,
+  "x": 568,
+  "word": "decay",
+  "red": 0.1462
+ },
+ {
+  "page": 111,
+  "y": 438,
+  "x": 570,
+  "word": "erode",
+  "red": 0.2195
+ },
+ {
+  "page": 111,
+  "y": 489,
+  "x": 69,
+  "word": "dedicate",
+  "red": 0.1833
+ },
+ {
+  "page": 111,
+  "y": 695,
+  "x": 569,
+  "word": "advocate",
+  "red": 0.1796
+ },
+ {
+  "page": 111,
+  "y": 783,
+  "x": 268,
+  "word": "dedicated  todepicting",
+  "red": 0.0397
+ },
+ {
+  "page": 111,
+  "y": 981,
+  "x": 68,
+  "word": "delicate",
+  "red": 0.1458
+ },
+ {
+  "page": 111,
+  "y": 1107,
+  "x": 571,
+  "word": "following",
+  "red": 0.1859
+ },
+ {
+  "page": 112,
+  "y": 169,
+  "x": 102,
+  "word": "provoke",
+  "red": 0.1441
+ },
+ {
+  "page": 112,
+  "y": 377,
+  "x": 614,
+  "word": "agitate",
+  "red": 0.2211
+ },
+ {
+  "page": 112,
+  "y": 489,
+  "x": 101,
+  "word": "trigger",
+  "red": 0.1536
+ },
+ {
+  "page": 112,
+  "y": 622,
+  "x": 612,
+  "word": "stir",
+  "red": 0.0842
+ },
+ {
+  "page": 112,
+  "y": 663,
+  "x": 133,
+  "word": "eye contact triggered",
+  "red": 0.0298
+ },
+ {
+  "page": 112,
+  "y": 772,
+  "x": 102,
+  "word": "evoke",
+  "red": 0.1921
+ },
+ {
+  "page": 112,
+  "y": 1062,
+  "x": 101,
+  "word": "blend",
+  "red": 0.1579
+ },
+ {
+  "page": 112,
+  "y": 1315,
+  "x": 100,
+  "word": "mixture",
+  "red": 0.1368
+ },
+ {
+  "page": 112,
+  "y": 1443,
+  "x": 608,
+  "word": "bend",
+  "red": 0.1027
+ },
+ {
+  "page": 112,
+  "y": 1509,
+  "x": 99,
+  "word": "turbulent",
+  "red": 0.102
+ },
+ {
+  "page": 113,
+  "y": 188,
+  "x": 571,
+  "word": "bound",
+  "red": 0.181
+ },
+ {
+  "page": 113,
+  "y": 323,
+  "x": 67,
+  "word": "bond",
+  "red": 0.0879
+ },
+ {
+  "page": 113,
+  "y": 552,
+  "x": 572,
+  "word": "abound",
+  "red": 0.2432
+ },
+ {
+  "page": 113,
+  "y": 570,
+  "x": 67,
+  "word": "bind",
+  "red": 0.1289
+ },
+ {
+  "page": 113,
+  "y": 721,
+  "x": 68,
+  "word": "bench",
+  "red": 0.1205
+ },
+ {
+  "page": 113,
+  "y": 1049,
+  "x": 66,
+  "word": "bid",
+  "red": 0.0574
+ },
+ {
+  "page": 113,
+  "y": 1157,
+  "x": 572,
+  "word": "sanction",
+  "red": 0.1444
+ },
+ {
+  "page": 113,
+  "y": 1370,
+  "x": 68,
+  "word": "auction",
+  "red": 0.1511
+ },
+ {
+  "page": 114,
+  "y": 376,
+  "x": 97,
+  "word": "protest",
+  "red": 0.222
+ },
+ {
+  "page": 114,
+  "y": 563,
+  "x": 614,
+  "word": "context",
+  "red": 0.2238
+ },
+ {
+  "page": 114,
+  "y": 668,
+  "x": 100,
+  "word": "detest",
+  "red": 0.2366
+ },
+ {
+  "page": 114,
+  "y": 920,
+  "x": 98,
+  "word": "contest",
+  "red": 0.1994
+ },
+ {
+  "page": 114,
+  "y": 923,
+  "x": 612,
+  "word": "setting",
+  "red": 0.1717
+ },
+ {
+  "page": 114,
+  "y": 1005,
+  "x": 27,
+  "word": "lesson",
+  "red": 0.0433
+ },
+ {
+  "page": 114,
+  "y": 1407,
+  "x": 97,
+  "word": "incline",
+  "red": 0.0878
+ },
+ {
+  "page": 115,
+  "y": 151,
+  "x": 87,
+  "word": "decline",
+  "red": 0.1086
+ },
+ {
+  "page": 115,
+  "y": 358,
+  "x": 580,
+  "word": "discipline",
+  "red": 0.2018
+ },
+ {
+  "page": 115,
+  "y": 404,
+  "x": 84,
+  "word": "prone",
+  "red": 0.19
+ },
+ {
+  "page": 115,
+  "y": 651,
+  "x": 84,
+  "word": "apt",
+  "red": 0.1288
+ },
+ {
+  "page": 115,
+  "y": 784,
+  "x": 578,
+  "word": "principal",
+  "red": 0.1336
+ },
+ {
+  "page": 115,
+  "y": 899,
+  "x": 88,
+  "word": "opt",
+  "red": 0.1914
+ },
+ {
+  "page": 115,
+  "y": 1039,
+  "x": 580,
+  "word": "principle",
+  "red": 0.1605
+ },
+ {
+  "page": 115,
+  "y": 1085,
+  "x": 86,
+  "word": "option",
+  "red": 0.1429
+ },
+ {
+  "page": 115,
+  "y": 1275,
+  "x": 85,
+  "word": "compulsory",
+  "red": 0.1627
+ },
+ {
+  "page": 116,
+  "y": 618,
+  "x": 143,
+  "word": "expand",
+  "red": 0.1132
+ },
+ {
+  "page": 116,
+  "y": 870,
+  "x": 635,
+  "word": "extend",
+  "red": 0.1561
+ },
+ {
+  "page": 116,
+  "y": 956,
+  "x": 141,
+  "word": "spread",
+  "red": 0.1516
+ },
+ {
+  "page": 116,
+  "y": 1181,
+  "x": 66,
+  "word": "lesson",
+  "red": 0.0433
+ },
+ {
+  "page": 116,
+  "y": 1218,
+  "x": 636,
+  "word": "extent",
+  "red": 0.1748
+ },
+ {
+  "page": 116,
+  "y": 1298,
+  "x": 138,
+  "word": "widespread",
+  "red": 0.1693
+ },
+ {
+  "page": 116,
+  "y": 1382,
+  "x": 160,
+  "word": "thewidespread",
+  "red": 0.0241
+ },
+ {
+  "page": 116,
+  "y": 1503,
+  "x": 136,
+  "word": "stretch",
+  "red": 0.1045
+ },
+ {
+  "page": 116,
+  "y": 1504,
+  "x": 636,
+  "word": "tend",
+  "red": 0.1045
+ },
+ {
+  "page": 117,
+  "y": 145,
+  "x": 560,
+  "word": "content",
+  "red": 0.1395
+ },
+ {
+  "page": 117,
+  "y": 256,
+  "x": 67,
+  "word": "tendency",
+  "red": 0.1504
+ },
+ {
+  "page": 117,
+  "y": 420,
+  "x": 556,
+  "word": "tent",
+  "red": 0.1505
+ },
+ {
+  "page": 117,
+  "y": 457,
+  "x": 66,
+  "word": "trend",
+  "red": 0.1966
+ },
+ {
+  "page": 117,
+  "y": 583,
+  "x": 556,
+  "word": "camp",
+  "red": 0.1193
+ },
+ {
+  "page": 117,
+  "y": 621,
+  "x": 68,
+  "word": "attend",
+  "red": 0.1817
+ },
+ {
+  "page": 117,
+  "y": 780,
+  "x": 557,
+  "word": "intend",
+  "red": 0.1055
+ },
+ {
+  "page": 117,
+  "y": 957,
+  "x": 71,
+  "word": "contend",
+  "red": 0.1799
+ },
+ {
+  "page": 117,
+  "y": 1037,
+  "x": 557,
+  "word": "intention",
+  "red": 0.1094
+ },
+ {
+  "page": 118,
+  "y": 148,
+  "x": 109,
+  "word": "pretend",
+  "red": 0.0995
+ },
+ {
+  "page": 118,
+  "y": 153,
+  "x": 615,
+  "word": "screen",
+  "red": 0.1753
+ },
+ {
+  "page": 118,
+  "y": 369,
+  "x": 109,
+  "word": "disguise",
+  "red": 0.1319
+ },
+ {
+  "page": 118,
+  "y": 445,
+  "x": 614,
+  "word": "veil",
+  "red": 0.1989
+ },
+ {
+  "page": 118,
+  "y": 631,
+  "x": 613,
+  "word": "conceal",
+  "red": 0.1646
+ },
+ {
+  "page": 118,
+  "y": 708,
+  "x": 106,
+  "word": "mask",
+  "red": 0.0956
+ },
+ {
+  "page": 118,
+  "y": 1159,
+  "x": 111,
+  "word": "reveal",
+  "red": 0.1497
+ },
+ {
+  "page": 118,
+  "y": 1339,
+  "x": 612,
+  "word": "uncover",
+  "red": 0.1028
+ },
+ {
+  "page": 118,
+  "y": 1505,
+  "x": 101,
+  "word": "betray",
+  "red": 0.1177
+ },
+ {
+  "page": 119,
+  "y": 161,
+  "x": 70,
+  "word": "disclose",
+  "red": 0.1521
+ },
+ {
+  "page": 119,
+  "y": 237,
+  "x": 567,
+  "word": "detect",
+  "red": 0.1472
+ },
+ {
+  "page": 119,
+  "y": 423,
+  "x": 75,
+  "word": "enclose",
+  "red": 0.2404
+ },
+ {
+  "page": 119,
+  "y": 967,
+  "x": 79,
+  "word": "ascertain",
+  "red": 0.2101
+ },
+ {
+  "page": 119,
+  "y": 1225,
+  "x": 74,
+  "word": "certify",
+  "red": 0.1164
+ },
+ {
+  "page": 119,
+  "y": 1452,
+  "x": 567,
+  "word": "diploma",
+  "red": 0.2017
+ },
+ {
+  "page": 119,
+  "y": 1505,
+  "x": 73,
+  "word": "certificate",
+  "red": 0.0741
+ },
+ {
+  "page": 120,
+  "y": 356,
+  "x": 122,
+  "word": "diplomat",
+  "red": 0.1465
+ },
+ {
+  "page": 120,
+  "y": 665,
+  "x": 121,
+  "word": "decorate",
+  "red": 0.1762
+ },
+ {
+  "page": 120,
+  "y": 821,
+  "x": 619,
+  "word": "ornament",
+  "red": 0.1729
+ },
+ {
+  "page": 120,
+  "y": 979,
+  "x": 621,
+  "word": "furnish",
+  "red": 0.2044
+ },
+ {
+  "page": 120,
+  "y": 1094,
+  "x": 42,
+  "word": "units",
+  "red": 0.7044
+ },
+ {
+  "page": 120,
+  "y": 1233,
+  "x": 116,
+  "word": "core",
+  "red": 0.1776
+ },
+ {
+  "page": 121,
+  "y": 153,
+  "x": 66,
+  "word": "lods",
+  "red": 0.1487
+ },
+ {
+  "page": 121,
+  "y": 235,
+  "x": 562,
+  "word": "permeate",
+  "red": 0.2325
+ },
+ {
+  "page": 121,
+  "y": 471,
+  "x": 563,
+  "word": "penetrate",
+  "red": 0.1431
+ },
+ {
+  "page": 121,
+  "y": 529,
+  "x": 72,
+  "word": "potential",
+  "red": 0.1956
+ },
+ {
+  "page": 121,
+  "y": 768,
+  "x": 564,
+  "word": "site",
+  "red": 0.1328
+ },
+ {
+  "page": 121,
+  "y": 849,
+  "x": 75,
+  "word": "permanent",
+  "red": 0.1731
+ },
+ {
+  "page": 121,
+  "y": 1006,
+  "x": 566,
+  "word": "cite",
+  "red": 0.0899
+ },
+ {
+  "page": 121,
+  "y": 1169,
+  "x": 569,
+  "word": "quote",
+  "red": 0.1357
+ },
+ {
+  "page": 121,
+  "y": 1179,
+  "x": 72,
+  "word": "perpetual",
+  "red": 0.1206
+ },
+ {
+  "page": 122,
+  "y": 695,
+  "x": 603,
+  "word": "sense",
+  "red": 0.0831
+ },
+ {
+  "page": 122,
+  "y": 944,
+  "x": 133,
+  "word": "intensive",
+  "red": 0.0444
+ },
+ {
+  "page": 122,
+  "y": 968,
+  "x": 603,
+  "word": "sensitive",
+  "red": 0.0452
+ },
+ {
+  "page": 122,
+  "y": 1310,
+  "x": 603,
+  "word": "senseless",
+  "red": 0.0359
+ },
+ {
+  "page": 123,
+  "y": 232,
+  "x": 569,
+  "word": "sensation",
+  "red": 0.1566
+ },
+ {
+  "page": 123,
+  "y": 344,
+  "x": 78,
+  "word": "nonsense",
+  "red": 0.0932
+ },
+ {
+  "page": 123,
+  "y": 775,
+  "x": 79,
+  "word": "vague",
+  "red": 0.1616
+ },
+ {
+  "page": 123,
+  "y": 809,
+  "x": 570,
+  "word": "obscure",
+  "red": 0.23
+ },
+ {
+  "page": 123,
+  "y": 1143,
+  "x": 568,
+  "word": "curious",
+  "red": 0.1993
+ },
+ {
+  "page": 123,
+  "y": 1185,
+  "x": 1044,
+  "word": "lesson",
+  "red": 0.1286
+ },
+ {
+  "page": 123,
+  "y": 1426,
+  "x": 570,
+  "word": "current",
+  "red": 0.1803
+ },
+ {
+  "page": 124,
+  "y": 348,
+  "x": 602,
+  "word": "secure",
+  "red": 0.1039
+ },
+ {
+  "page": 124,
+  "y": 490,
+  "x": 143,
+  "word": "accurate",
+  "red": 0.1182
+ },
+ {
+  "page": 124,
+  "y": 988,
+  "x": 138,
+  "word": "harm",
+  "red": 0.0522
+ },
+ {
+  "page": 124,
+  "y": 988,
+  "x": 601,
+  "word": "injure",
+  "red": 0.0655
+ },
+ {
+  "page": 124,
+  "y": 1265,
+  "x": 140,
+  "word": "impair",
+  "red": 0.0981
+ },
+ {
+  "page": 124,
+  "y": 1468,
+  "x": 602,
+  "word": "rescue",
+  "red": 0.0151
+ },
+ {
+  "page": 125,
+  "y": 552,
+  "x": 74,
+  "word": "particular",
+  "red": 0.1185
+ },
+ {
+  "page": 125,
+  "y": 709,
+  "x": 572,
+  "word": "expert",
+  "red": 0.2186
+ },
+ {
+  "page": 125,
+  "y": 917,
+  "x": 104,
+  "word": "he  specialises",
+  "red": 0.0327
+ },
+ {
+  "page": 125,
+  "y": 935,
+  "x": 572,
+  "word": "specific",
+  "red": 0.1934
+ },
+ {
+  "page": 125,
+  "y": 994,
+  "x": 76,
+  "word": "specialist",
+  "red": 0.1351
+ },
+ {
+  "page": 125,
+  "y": 1109,
+  "x": 1055,
+  "word": "units",
+  "red": 0.4644
+ },
+ {
+  "page": 126,
+  "y": 169,
+  "x": 611,
+  "word": "weird",
+  "red": 0.1475
+ },
+ {
+  "page": 126,
+  "y": 402,
+  "x": 119,
+  "word": "eccentric",
+  "red": 0.1809
+ },
+ {
+  "page": 126,
+  "y": 511,
+  "x": 609,
+  "word": "queer",
+  "red": 0.1869
+ },
+ {
+  "page": 126,
+  "y": 704,
+  "x": 119,
+  "word": "ppo",
+  "red": 0.2236
+ },
+ {
+  "page": 126,
+  "y": 770,
+  "x": 607,
+  "word": "exotic",
+  "red": 0.1206
+ },
+ {
+  "page": 126,
+  "y": 1353,
+  "x": 120,
+  "word": "exquisite",
+  "red": 0.0466
+ },
+ {
+  "page": 126,
+  "y": 1432,
+  "x": 605,
+  "word": "exile",
+  "red": 0.2084
+ },
+ {
+  "page": 127,
+  "y": 238,
+  "x": 571,
+  "word": "exploit",
+  "red": 0.1604
+ },
+ {
+  "page": 127,
+  "y": 278,
+  "x": 74,
+  "word": "exchange",
+  "red": 0.1295
+ },
+ {
+  "page": 127,
+  "y": 435,
+  "x": 73,
+  "word": "expedition",
+  "red": 0.1658
+ },
+ {
+  "page": 127,
+  "y": 604,
+  "x": 572,
+  "word": "explode",
+  "red": 0.21
+ },
+ {
+  "page": 127,
+  "y": 733,
+  "x": 76,
+  "word": "explore",
+  "red": 0.1892
+ },
+ {
+  "page": 127,
+  "y": 1331,
+  "x": 69,
+  "word": "coordinate",
+  "red": 0.0774
+ },
+ {
+  "page": 128,
+  "y": 235,
+  "x": 643,
+  "word": "supreme",
+  "red": 0.0452
+ },
+ {
+  "page": 128,
+  "y": 561,
+  "x": 640,
+  "word": "superiority",
+  "red": 0.1369
+ },
+ {
+  "page": 128,
+  "y": 630,
+  "x": 149,
+  "word": "inferior",
+  "red": 0.025
+ },
+ {
+  "page": 128,
+  "y": 724,
+  "x": 641,
+  "word": "superstition",
+  "red": 0.1698
+ },
+ {
+  "page": 128,
+  "y": 1004,
+  "x": 147,
+  "word": "superior",
+  "red": 0.0529
+ },
+ {
+  "page": 128,
+  "y": 1060,
+  "x": 639,
+  "word": "religion",
+  "red": 0.0727
+ },
+ {
+  "page": 128,
+  "y": 1318,
+  "x": 638,
+  "word": "regime",
+  "red": 0.0176
+ },
+ {
+  "page": 128,
+  "y": 1411,
+  "x": 145,
+  "word": "superb",
+  "red": 0.0776
+ },
+ {
+  "page": 129,
+  "y": 620,
+  "x": 568,
+  "word": "correlate",
+  "red": 0.0534
+ },
+ {
+  "page": 129,
+  "y": 824,
+  "x": 566,
+  "word": "relevant",
+  "red": 0.0438
+ },
+ {
+  "page": 129,
+  "y": 1069,
+  "x": 566,
+  "word": "regulate",
+  "red": 0.0203
+ },
+ {
+  "page": 130,
+  "y": 309,
+  "x": 630,
+  "word": "resort",
+  "red": 0.2232
+ },
+ {
+  "page": 130,
+  "y": 383,
+  "x": 124,
+  "word": "frequent",
+  "red": 0.2062
+ },
+ {
+  "page": 130,
+  "y": 899,
+  "x": 631,
+  "word": "virus",
+  "red": 0.1634
+ },
+ {
+  "page": 130,
+  "y": 900,
+  "x": 118,
+  "word": "sample",
+  "red": 0.1989
+ },
+ {
+  "page": 130,
+  "y": 1193,
+  "x": 45,
+  "word": "lesson",
+  "red": 0.0675
+ },
+ {
+  "page": 130,
+  "y": 1199,
+  "x": 632,
+  "word": "bacteria",
+  "red": 0.2127
+ },
+ {
+  "page": 130,
+  "y": 1245,
+  "x": 118,
+  "word": "specimen",
+  "red": 0.1205
+ },
+ {
+  "page": 130,
+  "y": 1371,
+  "x": 631,
+  "word": "germ",
+  "red": 0.1439
+ },
+ {
+  "page": 131,
+  "y": 195,
+  "x": 85,
+  "word": "immune",
+  "red": 0.1497
+ },
+ {
+  "page": 131,
+  "y": 230,
+  "x": 569,
+  "word": "alcohol",
+  "red": 0.1828
+ },
+ {
+  "page": 131,
+  "y": 519,
+  "x": 566,
+  "word": "drug",
+  "red": 0.1504
+ },
+ {
+  "page": 131,
+  "y": 599,
+  "x": 82,
+  "word": "exempt",
+  "red": 0.1651
+ },
+ {
+  "page": 131,
+  "y": 1038,
+  "x": 77,
+  "word": "physical",
+  "red": 0.1393
+ },
+ {
+  "page": 131,
+  "y": 1039,
+  "x": 569,
+  "word": "physician",
+  "red": 0.1791
+ },
+ {
+  "page": 131,
+  "y": 1185,
+  "x": 1052,
+  "word": "lesson",
+  "red": 0.0476
+ },
+ {
+  "page": 132,
+  "y": 143,
+  "x": 635,
+  "word": "fatal",
+  "red": 0.184
+ },
+ {
+  "page": 132,
+  "y": 146,
+  "x": 120,
+  "word": "mental",
+  "red": 0.145
+ },
+ {
+  "page": 132,
+  "y": 431,
+  "x": 634,
+  "word": "total",
+  "red": 0.2213
+ },
+ {
+  "page": 132,
+  "y": 432,
+  "x": 123,
+  "word": "fundamental",
+  "red": 0.227
+ },
+ {
+  "page": 132,
+  "y": 755,
+  "x": 636,
+  "word": "digital",
+  "red": 0.21
+ },
+ {
+  "page": 132,
+  "y": 791,
+  "x": 122,
+  "word": "refund",
+  "red": 0.1992
+ },
+ {
+  "page": 132,
+  "y": 1213,
+  "x": 52,
+  "word": "sson",
+  "red": 0.1224
+ },
+ {
+  "page": 132,
+  "y": 1298,
+  "x": 122,
+  "word": "talent",
+  "red": 0.1301
+ },
+ {
+  "page": 132,
+  "y": 1332,
+  "x": 633,
+  "word": "elite",
+  "red": 0.1489
+ },
+ {
+  "page": 133,
+  "y": 413,
+  "x": 87,
+  "word": "vital",
+  "red": 0.0938
+ },
+ {
+  "page": 133,
+  "y": 736,
+  "x": 584,
+  "word": "inevitable",
+  "red": 0.1611
+ },
+ {
+  "page": 133,
+  "y": 751,
+  "x": 90,
+  "word": "essential",
+  "red": 0.1362
+ },
+ {
+  "page": 133,
+  "y": 1076,
+  "x": 587,
+  "word": "imperative",
+  "red": 0.1559
+ },
+ {
+  "page": 133,
+  "y": 1129,
+  "x": 88,
+  "word": "crucial",
+  "red": 0.1093
+ },
+ {
+  "page": 133,
+  "y": 1511,
+  "x": 85,
+  "word": "indispensable",
+  "red": 0.0537
+ },
+ {
+  "page": 134,
+  "y": 156,
+  "x": 114,
+  "word": "decisive",
+  "red": 0.0578
+ },
+ {
+  "page": 134,
+  "y": 609,
+  "x": 109,
+  "word": "ponder",
+  "red": 0.1578
+ },
+ {
+  "page": 134,
+  "y": 645,
+  "x": 610,
+  "word": "respond",
+  "red": 0.1947
+ },
+ {
+  "page": 134,
+  "y": 1021,
+  "x": 610,
+  "word": "responsible",
+  "red": 0.2041
+ },
+ {
+  "page": 134,
+  "y": 1029,
+  "x": 108,
+  "word": "ponderous",
+  "red": 0.1523
+ },
+ {
+  "page": 134,
+  "y": 1241,
+  "x": 42,
+  "word": "on",
+  "red": 0.0871
+ },
+ {
+  "page": 134,
+  "y": 1297,
+  "x": 109,
+  "word": "clumsy",
+  "red": 0.1218
+ },
+ {
+  "page": 134,
+  "y": 1519,
+  "x": 611,
+  "word": "correspond",
+  "red": 0.108
+ },
+ {
+  "page": 135,
+  "y": 329,
+  "x": 591,
+  "word": "spontaneous",
+  "red": 0.2315
+ },
+ {
+  "page": 135,
+  "y": 518,
+  "x": 94,
+  "word": "phase",
+  "red": 0.1436
+ },
+ {
+  "page": 135,
+  "y": 626,
+  "x": 589,
+  "word": "sponsor",
+  "red": 0.2203
+ },
+ {
+  "page": 135,
+  "y": 929,
+  "x": 97,
+  "word": "phrase",
+  "red": 0.146
+ },
+ {
+  "page": 136,
+  "y": 585,
+  "x": 88,
+  "word": "feasible",
+  "red": 0.1825
+ },
+ {
+  "page": 136,
+  "y": 817,
+  "x": 590,
+  "word": "probable",
+  "red": 0.1998
+ },
+ {
+  "page": 136,
+  "y": 842,
+  "x": 84,
+  "word": "likely",
+  "red": 0.084
+ },
+ {
+  "page": 136,
+  "y": 1342,
+  "x": 93,
+  "word": "reckon",
+  "red": 0.1324
+ },
+ {
+  "page": 136,
+  "y": 1342,
+  "x": 590,
+  "word": "reckless",
+  "red": 0.2189
+ },
+ {
+  "page": 137,
+  "y": 146,
+  "x": 578,
+  "word": "check",
+  "red": 0.1598
+ },
+ {
+  "page": 137,
+  "y": 618,
+  "x": 92,
+  "word": "estimate",
+  "red": 0.1608
+ },
+ {
+  "page": 137,
+  "y": 700,
+  "x": 580,
+  "word": "ultimate",
+  "red": 0.2073
+ },
+ {
+  "page": 137,
+  "y": 1004,
+  "x": 579,
+  "word": "approximate",
+  "red": 0.1894
+ },
+ {
+  "page": 137,
+  "y": 1082,
+  "x": 87,
+  "word": "intimate",
+  "red": 0.1498
+ },
+ {
+  "page": 138,
+  "y": 415,
+  "x": 105,
+  "word": "climate",
+  "red": 0.2367
+ },
+ {
+  "page": 138,
+  "y": 564,
+  "x": 600,
+  "word": "sentiment",
+  "red": 0.2414
+ },
+ {
+  "page": 138,
+  "y": 706,
+  "x": 102,
+  "word": "surround",
+  "red": 0.2219
+ },
+ {
+  "page": 138,
+  "y": 938,
+  "x": 598,
+  "word": "temper",
+  "red": 0.18
+ },
+ {
+  "page": 138,
+  "y": 1115,
+  "x": 101,
+  "word": "atmosphere",
+  "red": 0.2495
+ },
+ {
+  "page": 138,
+  "y": 1223,
+  "x": 31,
+  "word": "son",
+  "red": 0.2421
+ },
+ {
+  "page": 138,
+  "y": 1407,
+  "x": 97,
+  "word": "mood",
+  "red": 0.1817
+ },
+ {
+  "page": 138,
+  "y": 1429,
+  "x": 599,
+  "word": "circumstance",
+  "red": 0.1926
+ },
+ {
+  "page": 139,
+  "y": 232,
+  "x": 572,
+  "word": "calculate",
+  "red": 0.031
+ },
+ {
+  "page": 139,
+  "y": 637,
+  "x": 575,
+  "word": "calendar",
+  "red": 0.1521
+ },
+ {
+  "page": 139,
+  "y": 774,
+  "x": 79,
+  "word": "ventilate",
+  "red": 0.0294
+ },
+ {
+  "page": 139,
+  "y": 969,
+  "x": 573,
+  "word": "algorithm",
+  "red": 0.0682
+ },
+ {
+  "page": 139,
+  "y": 1149,
+  "x": 78,
+  "word": "accumulate",
+  "red": 0.0196
+ },
+ {
+  "page": 140,
+  "y": 578,
+  "x": 132,
+  "word": "agriculture",
+  "red": 0.1076
+ },
+ {
+  "page": 140,
+  "y": 656,
+  "x": 628,
+  "word": "irrigate",
+  "red": 0.18
+ },
+ {
+  "page": 140,
+  "y": 953,
+  "x": 131,
+  "word": "sow",
+  "red": 0.1573
+ },
+ {
+  "page": 140,
+  "y": 1159,
+  "x": 628,
+  "word": "irritable",
+  "red": 0.1496
+ },
+ {
+  "page": 140,
+  "y": 1172,
+  "x": 135,
+  "word": "reap",
+  "red": 0.1511
+ },
+ {
+  "page": 140,
+  "y": 1499,
+  "x": 626,
+  "word": "yield",
+  "red": 0.0724
+ },
+ {
+  "page": 140,
+  "y": 1504,
+  "x": 133,
+  "word": "ripe",
+  "red": 0.0849
+ },
+ {
+  "page": 141,
+  "y": 158,
+  "x": 573,
+  "word": "output",
+  "red": 0.0827
+ },
+ {
+  "page": 141,
+  "y": 674,
+  "x": 87,
+  "word": "outlook",
+  "red": 0.1585
+ },
+ {
+  "page": 141,
+  "y": 782,
+  "x": 574,
+  "word": "overwhelm",
+  "red": 0.1659
+ },
+ {
+  "page": 141,
+  "y": 955,
+  "x": 83,
+  "word": "insight",
+  "red": 0.1315
+ },
+ {
+  "page": 141,
+  "y": 1147,
+  "x": 573,
+  "word": "wheel",
+  "red": 0.1776
+ },
+ {
+  "page": 141,
+  "y": 1341,
+  "x": 576,
+  "word": "overtime",
+  "red": 0.1803
+ },
+ {
+  "page": 141,
+  "y": 1383,
+  "x": 84,
+  "word": "overlook",
+  "red": 0.1019
+ },
+ {
+  "page": 142,
+  "y": 155,
+  "x": 93,
+  "word": "overcome",
+  "red": 0.1503
+ },
+ {
+  "page": 142,
+  "y": 182,
+  "x": 582,
+  "word": "overnight",
+  "red": 0.1622
+ },
+ {
+  "page": 142,
+  "y": 370,
+  "x": 581,
+  "word": "fortnight",
+  "red": 0.2266
+ },
+ {
+  "page": 142,
+  "y": 396,
+  "x": 92,
+  "word": "overflow",
+  "red": 0.2277
+ },
+ {
+  "page": 142,
+  "y": 652,
+  "x": 583,
+  "word": "overall",
+  "red": 0.1609
+ },
+ {
+  "page": 142,
+  "y": 678,
+  "x": 92,
+  "word": "overthrow",
+  "red": 0.1884
+ },
+ {
+  "page": 142,
+  "y": 942,
+  "x": 585,
+  "word": "comprehensive",
+  "red": 0.2416
+ },
+ {
+  "page": 142,
+  "y": 966,
+  "x": 92,
+  "word": "overturn",
+  "red": 0.2025
+ },
+ {
+  "page": 142,
+  "y": 1397,
+  "x": 22,
+  "word": "lesson",
+  "red": 0.1657
+ },
+ {
+  "page": 143,
+  "y": 195,
+  "x": 581,
+  "word": "scream",
+  "red": 0.0941
+ },
+ {
+  "page": 143,
+  "y": 404,
+  "x": 80,
+  "word": "sway",
+  "red": 0.0349
+ },
+ {
+  "page": 143,
+  "y": 606,
+  "x": 583,
+  "word": "scold",
+  "red": 0.1402
+ },
+ {
+  "page": 143,
+  "y": 659,
+  "x": 81,
+  "word": "swell",
+  "red": 0.0222
+ },
+ {
+  "page": 143,
+  "y": 1025,
+  "x": 583,
+  "word": "scorn",
+  "red": 0.1513
+ },
+ {
+  "page": 143,
+  "y": 1037,
+  "x": 83,
+  "word": "sweep",
+  "red": 0.0806
+ },
+ {
+  "page": 143,
+  "y": 1373,
+  "x": 85,
+  "word": "swear",
+  "red": 0.0495
+ },
+ {
+  "page": 143,
+  "y": 1408,
+  "x": 586,
+  "word": "scare",
+  "red": 0.1313
+ },
+ {
+  "page": 144,
+  "y": 301,
+  "x": 605,
+  "word": "pray",
+  "red": 0.229
+ },
+ {
+  "page": 144,
+  "y": 343,
+  "x": 105,
+  "word": "sprout",
+  "red": 0.1936
+ },
+ {
+  "page": 144,
+  "y": 518,
+  "x": 604,
+  "word": "prey",
+  "red": 0.2024
+ },
+ {
+  "page": 144,
+  "y": 591,
+  "x": 104,
+  "word": "spite",
+  "red": 0.167
+ },
+ {
+  "page": 144,
+  "y": 848,
+  "x": 604,
+  "word": "predator",
+  "red": 0.2175
+ },
+ {
+  "page": 144,
+  "y": 930,
+  "x": 105,
+  "word": "spray",
+  "red": 0.2087
+ },
+ {
+  "page": 144,
+  "y": 977,
+  "x": 605,
+  "word": "array",
+  "red": 0.2131
+ },
+ {
+  "page": 145,
+  "y": 153,
+  "x": 77,
+  "word": "sphere",
+  "red": 0.0171
+ },
+ {
+  "page": 145,
+  "y": 293,
+  "x": 573,
+  "word": "span",
+  "red": 0.1806
+ },
+ {
+  "page": 145,
+  "y": 413,
+  "x": 77,
+  "word": "spoil",
+  "red": 0.076
+ },
+ {
+  "page": 145,
+  "y": 623,
+  "x": 572,
+  "word": "scope",
+  "red": 0.12
+ },
+ {
+  "page": 145,
+  "y": 701,
+  "x": 77,
+  "word": "destroy",
+  "red": 0.0656
+ },
+ {
+  "page": 145,
+  "y": 876,
+  "x": 573,
+  "word": "realm",
+  "red": 0.0889
+ },
+ {
+  "page": 145,
+  "y": 977,
+  "x": 77,
+  "word": "deteriorate",
+  "red": 0.0697
+ },
+ {
+  "page": 145,
+  "y": 1135,
+  "x": 573,
+  "word": "field",
+  "red": 0.1714
+ },
+ {
+  "page": 145,
+  "y": 1273,
+  "x": 73,
+  "word": "poison",
+  "red": 0.0394
+ },
+ {
+  "page": 146,
+  "y": 151,
+  "x": 133,
+  "word": "vibrate",
+  "red": 0.1565
+ },
+ {
+  "page": 146,
+  "y": 345,
+  "x": 630,
+  "word": "virtue",
+  "red": 0.1783
+ },
+ {
+  "page": 146,
+  "y": 390,
+  "x": 134,
+  "word": "violent",
+  "red": 0.192
+ },
+ {
+  "page": 146,
+  "y": 713,
+  "x": 626,
+  "word": "merit",
+  "red": 0.1164
+ },
+ {
+  "page": 146,
+  "y": 726,
+  "x": 136,
+  "word": "violate",
+  "red": 0.1859
+ },
+ {
+  "page": 146,
+  "y": 970,
+  "x": 629,
+  "word": "charity",
+  "red": 0.1376
+ },
+ {
+  "page": 146,
+  "y": 1096,
+  "x": 129,
+  "word": "navigate",
+  "red": 0.1522
+ },
+ {
+  "page": 147,
+  "y": 633,
+  "x": 80,
+  "word": "retail",
+  "red": 0.0493
+ },
+ {
+  "page": 147,
+  "y": 635,
+  "x": 579,
+  "word": "tailor",
+  "red": 0.1486
+ },
+ {
+  "page": 147,
+  "y": 941,
+  "x": 580,
+  "word": "detail",
+  "red": 0.1513
+ },
+ {
+  "page": 147,
+  "y": 1054,
+  "x": 79,
+  "word": "tail",
+  "red": 0.0433
+ },
+ {
+  "page": 147,
+  "y": 1207,
+  "x": 580,
+  "word": "entail",
+  "red": 0.2068
+ },
+ {
+  "page": 147,
+  "y": 1294,
+  "x": 81,
+  "word": "wholesale",
+  "red": 0.0226
+ },
+ {
+  "page": 148,
+  "y": 191,
+  "x": 620,
+  "word": "product",
+  "red": 0.2023
+ },
+ {
+  "page": 148,
+  "y": 350,
+  "x": 125,
+  "word": "commerce",
+  "red": 0.3034
+ },
+ {
+  "page": 148,
+  "y": 360,
+  "x": 624,
+  "word": "productive",
+  "red": 0.2482
+ },
+ {
+  "page": 148,
+  "y": 560,
+  "x": 626,
+  "word": "productivity",
+  "red": 0.2383
+ },
+ {
+  "page": 148,
+  "y": 680,
+  "x": 123,
+  "word": "stall",
+  "red": 0.2602
+ },
+ {
+  "page": 148,
+  "y": 765,
+  "x": 626,
+  "word": "reproduce",
+  "red": 0.2213
+ },
+ {
+  "page": 148,
+  "y": 937,
+  "x": 124,
+  "word": "commodity",
+  "red": 0.1952
+ },
+ {
+  "page": 148,
+  "y": 1029,
+  "x": 626,
+  "word": "duplicate",
+  "red": 0.2423
+ },
+ {
+  "page": 148,
+  "y": 1175,
+  "x": 123,
+  "word": "merchant",
+  "red": 0.206
+ },
+ {
+  "page": 148,
+  "y": 1332,
+  "x": 625,
+  "word": "triple",
+  "red": 0.2188
+ },
+ {
+  "page": 148,
+  "y": 1435,
+  "x": 122,
+  "word": "merchandise",
+  "red": 0.1639
+ },
+ {
+  "page": 149,
+  "y": 150,
+  "x": 578,
+  "word": "trial",
+  "red": 0.0384
+ },
+ {
+  "page": 149,
+  "y": 741,
+  "x": 83,
+  "word": "companion",
+  "red": 0.1416
+ },
+ {
+  "page": 149,
+  "y": 959,
+  "x": 580,
+  "word": "gamble",
+  "red": 0.1549
+ },
+ {
+  "page": 149,
+  "y": 1086,
+  "x": 82,
+  "word": "accompany",
+  "red": 0.1169
+ },
+ {
+  "page": 149,
+  "y": 1351,
+  "x": 581,
+  "word": "hazard",
+  "red": 0.1738
+ },
+ {
+  "page": 149,
+  "y": 1472,
+  "x": 81,
+  "word": "venture",
+  "red": 0.032
+ },
+ {
+  "page": 150,
+  "y": 359,
+  "x": 598,
+  "word": "strap",
+  "red": 0.1325
+ },
+ {
+  "page": 150,
+  "y": 545,
+  "x": 97,
+  "word": "trap",
+  "red": 0.1484
+ },
+ {
+  "page": 150,
+  "y": 950,
+  "x": 98,
+  "word": "appropriate",
+  "red": 0.1209
+ },
+ {
+  "page": 150,
+  "y": 1035,
+  "x": 604,
+  "word": "ownership",
+  "red": 0.1895
+ },
+ {
+  "page": 150,
+  "y": 1277,
+  "x": 603,
+  "word": "estate",
+  "red": 0.1687
+ },
+ {
+  "page": 150,
+  "y": 1373,
+  "x": 98,
+  "word": "property",
+  "red": 0.1545
+ },
+ {
+  "page": 150,
+  "y": 1513,
+  "x": 605,
+  "word": "wealth",
+  "red": 0.1881
+ },
+ {
+  "page": 151,
+  "y": 273,
+  "x": 570,
+  "word": "asset",
+  "red": 0.1717
+ },
+ {
+  "page": 151,
+  "y": 395,
+  "x": 77,
+  "word": "poverty",
+  "red": 0.1756
+ },
+ {
+  "page": 151,
+  "y": 513,
+  "x": 569,
+  "word": "upset",
+  "red": 0.1799
+ },
+ {
+  "page": 151,
+  "y": 643,
+  "x": 79,
+  "word": "worthy",
+  "red": 0.2028
+ },
+ {
+  "page": 151,
+  "y": 865,
+  "x": 569,
+  "word": "settle",
+  "red": 0.1654
+ },
+ {
+  "page": 151,
+  "y": 1095,
+  "x": 79,
+  "word": "worthwhile",
+  "red": 0.1705
+ },
+ {
+  "page": 151,
+  "y": 1151,
+  "x": 572,
+  "word": "dwell",
+  "red": 0.1942
+ },
+ {
+  "page": 151,
+  "y": 1311,
+  "x": 77,
+  "word": "bless",
+  "red": 0.1474
+ },
+ {
+  "page": 151,
+  "y": 1423,
+  "x": 79,
+  "word": "possess",
+  "red": 0.1382
+ },
+ {
+  "page": 151,
+  "y": 1437,
+  "x": 573,
+  "word": "dwelling",
+  "red": 0.1935
+ },
+ {
+  "page": 152,
+  "y": 403,
+  "x": 95,
+  "word": "handle",
+  "red": 0.1842
+ },
+ {
+  "page": 152,
+  "y": 568,
+  "x": 595,
+  "word": "solve",
+  "red": 0.1789
+ },
+ {
+  "page": 152,
+  "y": 769,
+  "x": 98,
+  "word": "manage",
+  "red": 0.216
+ },
+ {
+  "page": 152,
+  "y": 836,
+  "x": 596,
+  "word": "resolve",
+  "red": 0.2029
+ },
+ {
+  "page": 152,
+  "y": 1159,
+  "x": 97,
+  "word": "tackle",
+  "red": 0.1591
+ },
+ {
+  "page": 152,
+  "y": 1236,
+  "x": 596,
+  "word": "dissolve",
+  "red": 0.1589
+ },
+ {
+  "page": 152,
+  "y": 1395,
+  "x": 27,
+  "word": "lesson",
+  "red": 0.0633
+ },
+ {
+  "page": 152,
+  "y": 1483,
+  "x": 98,
+  "word": "cope",
+  "red": 0.1133
+ },
+ {
+  "page": 153,
+  "y": 766,
+  "x": 568,
+  "word": "calm",
+  "red": 0.1014
+ },
+ {
+  "page": 153,
+  "y": 934,
+  "x": 72,
+  "word": "imagine",
+  "red": 0.0165
+ },
+ {
+  "page": 153,
+  "y": 1122,
+  "x": 566,
+  "word": "moral",
+  "red": 0.032
+ },
+ {
+  "page": 153,
+  "y": 1408,
+  "x": 566,
+  "word": "mortal",
+  "red": 0.0473
+ },
+ {
+  "page": 154,
+  "y": 202,
+  "x": 605,
+  "word": "ethic",
+  "red": 0.2352
+ },
+ {
+  "page": 154,
+  "y": 666,
+  "x": 100,
+  "word": "focus",
+  "red": 0.1841
+ },
+ {
+  "page": 154,
+  "y": 749,
+  "x": 609,
+  "word": "indulge",
+  "red": 0.2187
+ },
+ {
+  "page": 154,
+  "y": 983,
+  "x": 104,
+  "word": "concentrate",
+  "red": 0.2483
+ },
+ {
+  "page": 154,
+  "y": 1075,
+  "x": 607,
+  "word": "addict",
+  "red": 0.2015
+ },
+ {
+  "page": 155,
+  "y": 146,
+  "x": 100,
+  "word": "predict",
+  "red": 0.0286
+ },
+ {
+  "page": 155,
+  "y": 464,
+  "x": 593,
+  "word": "contradict",
+  "red": 0.1615
+ },
+ {
+  "page": 155,
+  "y": 505,
+  "x": 101,
+  "word": "abdicate",
+  "red": 0.1303
+ },
+ {
+  "page": 155,
+  "y": 755,
+  "x": 101,
+  "word": "dictate",
+  "red": 0.1134
+ },
+ {
+  "page": 155,
+  "y": 1090,
+  "x": 100,
+  "word": "extinguish",
+  "red": 0.1053
+ },
+ {
+  "page": 155,
+  "y": 1204,
+  "x": 591,
+  "word": "distinguish",
+  "red": 0.1456
+ },
+ {
+  "page": 155,
+  "y": 1392,
+  "x": 99,
+  "word": "extinct",
+  "red": 0.0735
+ },
+ {
+  "page": 156,
+  "y": 186,
+  "x": 95,
+  "word": "distinct",
+  "red": 0.1738
+ },
+ {
+  "page": 156,
+  "y": 222,
+  "x": 596,
+  "word": "pierce",
+  "red": 0.1885
+ },
+ {
+  "page": 156,
+  "y": 467,
+  "x": 594,
+  "word": "string",
+  "red": 0.1728
+ },
+ {
+  "page": 156,
+  "y": 481,
+  "x": 93,
+  "word": "instinct",
+  "red": 0.1867
+ },
+ {
+  "page": 156,
+  "y": 723,
+  "x": 596,
+  "word": "rope",
+  "red": 0.2254
+ },
+ {
+  "page": 156,
+  "y": 765,
+  "x": 91,
+  "word": "sting",
+  "red": 0.1508
+ },
+ {
+  "page": 156,
+  "y": 1189,
+  "x": 595,
+  "word": "invade",
+  "red": 0.2001
+ },
+ {
+  "page": 156,
+  "y": 1191,
+  "x": 97,
+  "word": "intrude",
+  "red": 0.2175
+ },
+ {
+  "page": 156,
+  "y": 1388,
+  "x": 19,
+  "word": "lesson",
+  "red": 0.1451
+ },
+ {
+  "page": 157,
+  "y": 151,
+  "x": 101,
+  "word": "evade",
+  "red": 0.0406
+ },
+ {
+  "page": 157,
+  "y": 185,
+  "x": 591,
+  "word": "internal",
+  "red": 0.1313
+ },
+ {
+  "page": 157,
+  "y": 338,
+  "x": 100,
+  "word": "intrinsic",
+  "red": 0.087
+ },
+ {
+  "page": 157,
+  "y": 342,
+  "x": 592,
+  "word": "external",
+  "red": 0.2105
+ },
+ {
+  "page": 157,
+  "y": 456,
+  "x": 591,
+  "word": "interior",
+  "red": 0.1663
+ },
+ {
+  "page": 157,
+  "y": 612,
+  "x": 591,
+  "word": "exterior",
+  "red": 0.1917
+ },
+ {
+  "page": 157,
+  "y": 699,
+  "x": 99,
+  "word": "extrinsic",
+  "red": 0.1415
+ },
+ {
+  "page": 157,
+  "y": 1058,
+  "x": 95,
+  "word": "hike",
+  "red": 0.0724
+ },
+ {
+  "page": 157,
+  "y": 1064,
+  "x": 592,
+  "word": "vocation",
+  "red": 0.1764
+ },
+ {
+  "page": 157,
+  "y": 1325,
+  "x": 98,
+  "word": "vacation",
+  "red": 0.1001
+ },
+ {
+  "page": 157,
+  "y": 1361,
+  "x": 590,
+  "word": "excursion",
+  "red": 0.1042
+ },
+ {
+  "page": 158,
+  "y": 193,
+  "x": 109,
+  "word": "occasion",
+  "red": 0.207
+ },
+ {
+  "page": 158,
+  "y": 272,
+  "x": 603,
+  "word": "opportunity",
+  "red": 0.2401
+ },
+ {
+  "page": 158,
+  "y": 350,
+  "x": 794,
+  "word": "opportunity for further",
+  "red": 0.0727
+ },
+ {
+  "page": 158,
+  "y": 825,
+  "x": 114,
+  "word": "diagnose",
+  "red": 0.1805
+ },
+ {
+  "page": 158,
+  "y": 832,
+  "x": 906,
+  "word": "severe",
+  "red": 0.1126
+ },
+ {
+  "page": 158,
+  "y": 906,
+  "x": 607,
+  "word": "acute",
+  "red": 0.1707
+ },
+ {
+  "page": 158,
+  "y": 1167,
+  "x": 610,
+  "word": "terminal",
+  "red": 0.209
+ },
+ {
+  "page": 158,
+  "y": 1202,
+  "x": 115,
+  "word": "clinic",
+  "red": 0.1856
+ },
+ {
+  "page": 158,
+  "y": 1383,
+  "x": 115,
+  "word": "picnic",
+  "red": 0.2034
+ },
+ {
+  "page": 158,
+  "y": 1443,
+  "x": 609,
+  "word": "chronic",
+  "red": 0.1667
+ },
+ {
+  "page": 159,
+  "y": 165,
+  "x": 584,
+  "word": "discover",
+  "red": 0.164
+ },
+ {
+  "page": 159,
+  "y": 341,
+  "x": 91,
+  "word": "surgery",
+  "red": 0.1881
+ },
+ {
+  "page": 159,
+  "y": 461,
+  "x": 583,
+  "word": "revive",
+  "red": 0.1889
+ },
+ {
+  "page": 159,
+  "y": 464,
+  "x": 92,
+  "word": "surgeon",
+  "red": 0.1567
+ },
+ {
+  "page": 159,
+  "y": 543,
+  "x": 92,
+  "word": "therapy",
+  "red": 0.1428
+ },
+ {
+  "page": 159,
+  "y": 664,
+  "x": 94,
+  "word": "remedy",
+  "red": 0.1872
+ },
+ {
+  "page": 159,
+  "y": 793,
+  "x": 584,
+  "word": "vivid",
+  "red": 0.1855
+ },
+ {
+  "page": 159,
+  "y": 921,
+  "x": 93,
+  "word": "heal",
+  "red": 0.1311
+ },
+ {
+  "page": 159,
+  "y": 972,
+  "x": 602,
+  "word": "avivid",
+  "red": 0.0454
+ },
+ {
+  "page": 159,
+  "y": 1083,
+  "x": 584,
+  "word": "survive",
+  "red": 0.1843
+ },
+ {
+  "page": 159,
+  "y": 1180,
+  "x": 95,
+  "word": "recovery",
+  "red": 0.1976
+ },
+ {
+  "page": 160,
+  "y": 542,
+  "x": 623,
+  "word": "grip",
+  "red": 0.0222
+ },
+ {
+  "page": 160,
+  "y": 902,
+  "x": 621,
+  "word": "grab",
+  "red": 0.0297
+ },
+ {
+  "page": 160,
+  "y": 1281,
+  "x": 623,
+  "word": "strain",
+  "red": 0.0158
+ },
+ {
+  "page": 161,
+  "y": 159,
+  "x": 575,
+  "word": "constrain",
+  "red": 0.1128
+ },
+ {
+  "page": 161,
+  "y": 275,
+  "x": 77,
+  "word": "restrain",
+  "red": 0.0944
+ },
+ {
+  "page": 161,
+  "y": 406,
+  "x": 572,
+  "word": "refrain",
+  "red": 0.1583
+ },
+ {
+  "page": 161,
+  "y": 902,
+  "x": 572,
+  "word": "obstruct",
+  "red": 0.1205
+ },
+ {
+  "page": 161,
+  "y": 903,
+  "x": 76,
+  "word": "hinder",
+  "red": 0.1161
+ },
+ {
+  "page": 161,
+  "y": 1295,
+  "x": 73,
+  "word": "inhibit",
+  "red": 0.0877
+ },
+ {
+  "page": 161,
+  "y": 1332,
+  "x": 573,
+  "word": "obstacle",
+  "red": 0.15
+ },
+ {
+  "page": 162,
+  "y": 269,
+  "x": 107,
+  "word": "block",
+  "red": 0.18
+ },
+ {
+  "page": 162,
+  "y": 307,
+  "x": 609,
+  "word": "hammer",
+  "red": 0.2295
+ },
+ {
+  "page": 162,
+  "y": 567,
+  "x": 108,
+  "word": "hamper",
+  "red": 0.1732
+ },
+ {
+  "page": 162,
+  "y": 604,
+  "x": 605,
+  "word": "nail",
+  "red": 0.1621
+ },
+ {
+  "page": 162,
+  "y": 989,
+  "x": 112,
+  "word": "mercy",
+  "red": 0.1332
+ },
+ {
+  "page": 162,
+  "y": 1224,
+  "x": 608,
+  "word": "sympathetic",
+  "red": 0.1801
+ },
+ {
+  "page": 162,
+  "y": 1416,
+  "x": 110,
+  "word": "sympathy",
+  "red": 0.0588
+ },
+ {
+  "page": 162,
+  "y": 1509,
+  "x": 605,
+  "word": "pathetic",
+  "red": 0.0241
+ },
+ {
+  "page": 163,
+  "y": 227,
+  "x": 91,
+  "word": "symbol",
+  "red": 0.0673
+ },
+ {
+  "page": 163,
+  "y": 310,
+  "x": 569,
+  "word": "assemble",
+  "red": 0.211
+ },
+ {
+  "page": 163,
+  "y": 602,
+  "x": 93,
+  "word": "resemble",
+  "red": 0.1284
+ },
+ {
+  "page": 163,
+  "y": 642,
+  "x": 567,
+  "word": "symptom",
+  "red": 0.1864
+ },
+ {
+  "page": 163,
+  "y": 1046,
+  "x": 90,
+  "word": "atom",
+  "red": 0.1225
+ },
+ {
+  "page": 163,
+  "y": 1049,
+  "x": 568,
+  "word": "nuclear",
+  "red": 0.1863
+ },
+ {
+  "page": 163,
+  "y": 1240,
+  "x": 89,
+  "word": "electron",
+  "red": 0.0762
+ },
+ {
+  "page": 163,
+  "y": 1349,
+  "x": 565,
+  "word": "pollute",
+  "red": 0.1414
+ },
+ {
+  "page": 164,
+  "y": 191,
+  "x": 110,
+  "word": "contaminate",
+  "red": 0.1197
+ },
+ {
+  "page": 164,
+  "y": 675,
+  "x": 606,
+  "word": "feed",
+  "red": 0.199
+ },
+ {
+  "page": 164,
+  "y": 679,
+  "x": 109,
+  "word": "rear",
+  "red": 0.1819
+ },
+ {
+  "page": 164,
+  "y": 846,
+  "x": 605,
+  "word": "foster",
+  "red": 0.1639
+ },
+ {
+  "page": 164,
+  "y": 984,
+  "x": 111,
+  "word": "cultivate",
+  "red": 0.115
+ },
+ {
+  "page": 164,
+  "y": 1199,
+  "x": 605,
+  "word": "nourish",
+  "red": 0.1631
+ },
+ {
+  "page": 164,
+  "y": 1373,
+  "x": 111,
+  "word": "breed",
+  "red": 0.1306
+ },
+ {
+  "page": 164,
+  "y": 1515,
+  "x": 608,
+  "word": "flourish",
+  "red": 0.0324
+ },
+ {
+  "page": 165,
+  "y": 229,
+  "x": 574,
+  "word": "nutrition",
+  "red": 0.2363
+ },
+ {
+  "page": 165,
+  "y": 435,
+  "x": 85,
+  "word": "flour",
+  "red": 0.2346
+ },
+ {
+  "page": 165,
+  "y": 592,
+  "x": 85,
+  "word": "powder",
+  "red": 0.2338
+ },
+ {
+  "page": 165,
+  "y": 673,
+  "x": 576,
+  "word": "nuisance",
+  "red": 0.2452
+ },
+ {
+  "page": 165,
+  "y": 777,
+  "x": 88,
+  "word": "feedback",
+  "red": 0.2724
+ },
+ {
+  "page": 165,
+  "y": 965,
+  "x": 574,
+  "word": "nutrient",
+  "red": 0.2159
+ },
+ {
+  "page": 165,
+  "y": 1114,
+  "x": 85,
+  "word": "nurture",
+  "red": 0.165
+ },
+ {
+  "page": 166,
+  "y": 532,
+  "x": 108,
+  "word": "fantasy",
+  "red": 0.1913
+ },
+ {
+  "page": 166,
+  "y": 533,
+  "x": 605,
+  "word": "illuminate",
+  "red": 0.231
+ },
+ {
+  "page": 166,
+  "y": 817,
+  "x": 603,
+  "word": "fancy",
+  "red": 0.1709
+ },
+ {
+  "page": 166,
+  "y": 968,
+  "x": 109,
+  "word": "illusion",
+  "red": 0.1014
+ },
+ {
+  "page": 166,
+  "y": 1185,
+  "x": 40,
+  "word": "lesson",
+  "red": 0.042
+ },
+ {
+  "page": 167,
+  "y": 150,
+  "x": 90,
+  "word": "dignity",
+  "red": 0.0471
+ },
+ {
+  "page": 167,
+  "y": 153,
+  "x": 564,
+  "word": "vicious",
+  "red": 0.1077
+ },
+ {
+  "page": 167,
+  "y": 412,
+  "x": 562,
+  "word": "evil",
+  "red": 0.1474
+ },
+ {
+  "page": 167,
+  "y": 487,
+  "x": 87,
+  "word": "dig",
+  "red": 0.0896
+ },
+ {
+  "page": 167,
+  "y": 649,
+  "x": 88,
+  "word": "indignant",
+  "red": 0.1632
+ },
+ {
+  "page": 167,
+  "y": 824,
+  "x": 563,
+  "word": "brutal",
+  "red": 0.1959
+ },
+ {
+  "page": 167,
+  "y": 1028,
+  "x": 88,
+  "word": "rage",
+  "red": 0.1552
+ },
+ {
+  "page": 167,
+  "y": 1234,
+  "x": 561,
+  "word": "bruise",
+  "red": 0.1935
+ },
+ {
+  "page": 167,
+  "y": 1325,
+  "x": 88,
+  "word": "outrage",
+  "red": 0.1703
+ },
+ {
+  "page": 168,
+  "y": 153,
+  "x": 99,
+  "word": "shrewd",
+  "red": 0.1684
+ },
+ {
+  "page": 168,
+  "y": 230,
+  "x": 601,
+  "word": "radical",
+  "red": 0.2245
+ },
+ {
+  "page": 168,
+  "y": 411,
+  "x": 99,
+  "word": "cunning",
+  "red": 0.1496
+ },
+ {
+  "page": 168,
+  "y": 600,
+  "x": 599,
+  "word": "racial",
+  "red": 0.176
+ },
+ {
+  "page": 168,
+  "y": 650,
+  "x": 100,
+  "word": "diligent",
+  "red": 0.1731
+ },
+ {
+  "page": 168,
+  "y": 1069,
+  "x": 99,
+  "word": "hospitable",
+  "red": 0.2241
+ },
+ {
+  "page": 168,
+  "y": 1136,
+  "x": 602,
+  "word": "ethnic",
+  "red": 0.2118
+ },
+ {
+  "page": 169,
+  "y": 341,
+  "x": 565,
+  "word": "collide",
+  "red": 0.1646
+ },
+ {
+  "page": 169,
+  "y": 505,
+  "x": 91,
+  "word": "fragile",
+  "red": 0.1126
+ },
+ {
+  "page": 169,
+  "y": 628,
+  "x": 565,
+  "word": "clash",
+  "red": 0.1934
+ },
+ {
+  "page": 169,
+  "y": 711,
+  "x": 94,
+  "word": "fraction",
+  "red": 0.0968
+ },
+ {
+  "page": 169,
+  "y": 1008,
+  "x": 563,
+  "word": "crash",
+  "red": 0.1282
+ },
+ {
+  "page": 169,
+  "y": 1163,
+  "x": 93,
+  "word": "friction",
+  "red": 0.0595
+ },
+ {
+  "page": 170,
+  "y": 150,
+  "x": 98,
+  "word": "harmony",
+  "red": 0.1402
+ },
+ {
+  "page": 170,
+  "y": 664,
+  "x": 101,
+  "word": "practically",
+  "red": 0.1845
+ },
+ {
+  "page": 170,
+  "y": 667,
+  "x": 601,
+  "word": "reality",
+  "red": 0.1875
+ },
+ {
+  "page": 170,
+  "y": 1079,
+  "x": 102,
+  "word": "virtual",
+  "red": 0.1843
+ },
+ {
+  "page": 170,
+  "y": 1255,
+  "x": 602,
+  "word": "theory",
+  "red": 0.1693
+ },
+ {
+  "page": 171,
+  "y": 378,
+  "x": 98,
+  "word": "fake",
+  "red": 0.0303
+ },
+ {
+  "page": 171,
+  "y": 411,
+  "x": 577,
+  "word": "authority",
+  "red": 0.1701
+ },
+ {
+  "page": 171,
+  "y": 649,
+  "x": 100,
+  "word": "authentic",
+  "red": 0.1293
+ },
+ {
+  "page": 171,
+  "y": 800,
+  "x": 576,
+  "word": "genuine",
+  "red": 0.1793
+ },
+ {
+  "page": 171,
+  "y": 984,
+  "x": 100,
+  "word": "author",
+  "red": 0.1301
+ },
+ {
+  "page": 171,
+  "y": 1359,
+  "x": 95,
+  "word": "genius",
+  "red": 0.0237
+ },
+ {
+  "page": 171,
+  "y": 1364,
+  "x": 579,
+  "word": "ingenious",
+  "red": 0.1276
+ },
+ {
+  "page": 172,
+  "y": 151,
+  "x": 626,
+  "word": "vulgar",
+  "red": 0.2174
+ },
+ {
+  "page": 172,
+  "y": 550,
+  "x": 112,
+  "word": "forge",
+  "red": 0.2014
+ },
+ {
+  "page": 172,
+  "y": 561,
+  "x": 622,
+  "word": "crude",
+  "red": 0.1947
+ },
+ {
+  "page": 172,
+  "y": 791,
+  "x": 624,
+  "word": "raw",
+  "red": 0.1956
+ },
+ {
+  "page": 172,
+  "y": 970,
+  "x": 109,
+  "word": "mortgage",
+  "red": 0.1524
+ },
+ {
+  "page": 172,
+  "y": 1053,
+  "x": 622,
+  "word": "gesture",
+  "red": 0.1776
+ },
+ {
+  "page": 172,
+  "y": 1204,
+  "x": 38,
+  "word": "lesson",
+  "red": 0.1187
+ },
+ {
+  "page": 173,
+  "y": 573,
+  "x": 91,
+  "word": "cognitive",
+  "red": 0.1114
+ },
+ {
+  "page": 173,
+  "y": 686,
+  "x": 583,
+  "word": "identity",
+  "red": 0.1523
+ },
+ {
+  "page": 173,
+  "y": 890,
+  "x": 583,
+  "word": "identical",
+  "red": 0.165
+ },
+ {
+  "page": 173,
+  "y": 1245,
+  "x": 90,
+  "word": "identify",
+  "red": 0.1305
+ },
+ {
+  "page": 173,
+  "y": 1268,
+  "x": 584,
+  "word": "dentist",
+  "red": 0.1544
+ },
+ {
+  "page": 174,
+  "y": 357,
+  "x": 118,
+  "word": "compound",
+  "red": 0.0644
+ },
+ {
+  "page": 174,
+  "y": 580,
+  "x": 617,
+  "word": "perplex",
+  "red": 0.0641
+ },
+ {
+  "page": 174,
+  "y": 724,
+  "x": 117,
+  "word": "hybrid",
+  "red": 0.0291
+ },
+ {
+  "page": 174,
+  "y": 876,
+  "x": 618,
+  "word": "puzzle",
+  "red": 0.0684
+ },
+ {
+  "page": 175,
+  "y": 293,
+  "x": 568,
+  "word": "moan",
+  "red": 0.1856
+ },
+ {
+  "page": 175,
+  "y": 580,
+  "x": 88,
+  "word": "groan",
+  "red": 0.0833
+ },
+ {
+  "page": 175,
+  "y": 618,
+  "x": 567,
+  "word": "mourn",
+  "red": 0.1951
+ },
+ {
+  "page": 175,
+  "y": 832,
+  "x": 90,
+  "word": "gross",
+  "red": 0.093
+ },
+ {
+  "page": 175,
+  "y": 1336,
+  "x": 85,
+  "word": "confuse",
+  "red": 0.0535
+ },
+ {
+  "page": 175,
+  "y": 1453,
+  "x": 568,
+  "word": "refuse",
+  "red": 0.1583
+ },
+ {
+  "page": 176,
+  "y": 306,
+  "x": 598,
+  "word": "fluent",
+  "red": 0.1702
+ },
+ {
+  "page": 176,
+  "y": 401,
+  "x": 98,
+  "word": "diffuse",
+  "red": 0.1155
+ },
+ {
+  "page": 176,
+  "y": 527,
+  "x": 600,
+  "word": "affluent",
+  "red": 0.2214
+ },
+ {
+  "page": 176,
+  "y": 988,
+  "x": 103,
+  "word": "mislead",
+  "red": 0.1267
+ },
+ {
+  "page": 176,
+  "y": 1143,
+  "x": 598,
+  "word": "fortune",
+  "red": 0.1459
+ },
+ {
+  "page": 176,
+  "y": 1246,
+  "x": 104,
+  "word": "misfortune",
+  "red": 0.0884
+ },
+ {
+  "page": 176,
+  "y": 1265,
+  "x": 599,
+  "word": "mischief",
+  "red": 0.1592
+ },
+ {
+  "page": 177,
+  "y": 363,
+  "x": 73,
+  "word": "discard",
+  "red": 0.0244
+ },
+ {
+  "page": 177,
+  "y": 555,
+  "x": 565,
+  "word": "digest",
+  "red": 0.19
+ },
+ {
+  "page": 177,
+  "y": 621,
+  "x": 73,
+  "word": "discharge",
+  "red": 0.1204
+ },
+ {
+  "page": 177,
+  "y": 966,
+  "x": 563,
+  "word": "summary",
+  "red": 0.1545
+ },
+ {
+  "page": 177,
+  "y": 1067,
+  "x": 73,
+  "word": "charge",
+  "red": 0.0991
+ },
+ {
+  "page": 177,
+  "y": 1205,
+  "x": 564,
+  "word": "sum",
+  "red": 0.1305
+ },
+ {
+  "page": 177,
+  "y": 1339,
+  "x": 72,
+  "word": "disgust",
+  "red": 0.0746
+ },
+ {
+  "page": 177,
+  "y": 1441,
+  "x": 568,
+  "word": "summon",
+  "red": 0.1455
+ },
+ {
+  "page": 178,
+  "y": 507,
+  "x": 118,
+  "word": "abandon",
+  "red": 0.2391
+ },
+ {
+  "page": 178,
+  "y": 720,
+  "x": 620,
+  "word": "abnormal",
+  "red": 0.2475
+ },
+ {
+  "page": 178,
+  "y": 745,
+  "x": 119,
+  "word": "abolish",
+  "red": 0.2405
+ },
+ {
+  "page": 178,
+  "y": 962,
+  "x": 143,
+  "word": "this law abolished",
+  "red": 0.069
+ },
+ {
+  "page": 178,
+  "y": 982,
+  "x": 618,
+  "word": "norm",
+  "red": 0.2379
+ },
+ {
+  "page": 178,
+  "y": 1194,
+  "x": 118,
+  "word": "abuse",
+  "red": 0.1548
+ },
+ {
+  "page": 179,
+  "y": 248,
+  "x": 556,
+  "word": "transform",
+  "red": 0.1328
+ },
+ {
+  "page": 179,
+  "y": 497,
+  "x": 74,
+  "word": "formation",
+  "red": 0.1066
+ },
+ {
+  "page": 179,
+  "y": 615,
+  "x": 556,
+  "word": "perform",
+  "red": 0.1543
+ },
+ {
+  "page": 179,
+  "y": 728,
+  "x": 74,
+  "word": "conform",
+  "red": 0.1162
+ },
+ {
+  "page": 179,
+  "y": 1026,
+  "x": 557,
+  "word": "inform",
+  "red": 0.1797
+ },
+ {
+  "page": 179,
+  "y": 1054,
+  "x": 75,
+  "word": "reform",
+  "red": 0.1254
+ },
+ {
+  "page": 179,
+  "y": 1376,
+  "x": 77,
+  "word": "uniform",
+  "red": 0.1207
+ },
+ {
+  "page": 179,
+  "y": 1394,
+  "x": 560,
+  "word": "formulate",
+  "red": 0.1967
+ },
+ {
+  "page": 180,
+  "y": 524,
+  "x": 105,
+  "word": "confirm",
+  "red": 0.1977
+ },
+ {
+  "page": 180,
+  "y": 603,
+  "x": 603,
+  "word": "affirm",
+  "red": 0.2095
+ },
+ {
+  "page": 180,
+  "y": 860,
+  "x": 604,
+  "word": "allege",
+  "red": 0.1997
+ },
+ {
+  "page": 180,
+  "y": 938,
+  "x": 108,
+  "word": "firm",
+  "red": 0.1689
+ },
+ {
+  "page": 180,
+  "y": 1098,
+  "x": 106,
+  "word": "infirm",
+  "red": 0.1551
+ },
+ {
+  "page": 180,
+  "y": 1496,
+  "x": 106,
+  "word": "pledge",
+  "red": 0.1235
+ },
+ {
+  "page": 181,
+  "y": 447,
+  "x": 582,
+  "word": "insure",
+  "red": 0.1082
+ },
+ {
+  "page": 181,
+  "y": 491,
+  "x": 95,
+  "word": "assure",
+  "red": 0.0802
+ },
+ {
+  "page": 181,
+  "y": 783,
+  "x": 97,
+  "word": "ensure",
+  "red": 0.1147
+ },
+ {
+  "page": 181,
+  "y": 820,
+  "x": 583,
+  "word": "premium",
+  "red": 0.1653
+ },
+ {
+  "page": 181,
+  "y": 1114,
+  "x": 98,
+  "word": "guarantee",
+  "red": 0.098
+ },
+ {
+  "page": 181,
+  "y": 1418,
+  "x": 94,
+  "word": "architecture",
+  "red": 0.0542
+ },
+ {
+  "page": 182,
+  "y": 155,
+  "x": 605,
+  "word": "sculpture",
+  "red": 0.15
+ },
+ {
+  "page": 182,
+  "y": 231,
+  "x": 109,
+  "word": "architect",
+  "red": 0.1732
+ },
+ {
+  "page": 182,
+  "y": 345,
+  "x": 606,
+  "word": "construction",
+  "red": 0.2548
+ },
+ {
+  "page": 182,
+  "y": 356,
+  "x": 110,
+  "word": "infrastructure",
+  "red": 0.2172
+ },
+ {
+  "page": 182,
+  "y": 654,
+  "x": 110,
+  "word": "structure",
+  "red": 0.226
+ },
+ {
+  "page": 182,
+  "y": 677,
+  "x": 604,
+  "word": "instruction",
+  "red": 0.2118
+ },
+ {
+  "page": 182,
+  "y": 1081,
+  "x": 109,
+  "word": "convince",
+  "red": 0.1879
+ },
+ {
+  "page": 182,
+  "y": 1193,
+  "x": 37,
+  "word": "lesson",
+  "red": 0.1065
+ },
+ {
+  "page": 182,
+  "y": 1237,
+  "x": 605,
+  "word": "facility",
+  "red": 0.1931
+ },
+ {
+  "page": 182,
+  "y": 1377,
+  "x": 108,
+  "word": "convenience",
+  "red": 0.1495
+ },
+ {
+  "page": 182,
+  "y": 1512,
+  "x": 606,
+  "word": "facilitate",
+  "red": 0.2125
+ },
+ {
+  "page": 183,
+  "y": 193,
+  "x": 588,
+  "word": "manipulate",
+  "red": 0.0983
+ },
+ {
+  "page": 183,
+  "y": 308,
+  "x": 95,
+  "word": "manufacture",
+  "red": 0.103
+ },
+ {
+  "page": 183,
+  "y": 522,
+  "x": 585,
+  "word": "handy",
+  "red": 0.1457
+ },
+ {
+  "page": 183,
+  "y": 759,
+  "x": 94,
+  "word": "manual",
+  "red": 0.1067
+ },
+ {
+  "page": 183,
+  "y": 1247,
+  "x": 89,
+  "word": "defect",
+  "red": 0.0558
+ },
+ {
+  "page": 183,
+  "y": 1248,
+  "x": 586,
+  "word": "effect",
+  "red": 0.1584
+ },
+ {
+  "page": 184,
+  "y": 229,
+  "x": 127,
+  "word": "affect",
+  "red": 0.172
+ },
+ {
+  "page": 184,
+  "y": 305,
+  "x": 624,
+  "word": "perfect",
+  "red": 0.1691
+ },
+ {
+  "page": 184,
+  "y": 645,
+  "x": 127,
+  "word": "affection",
+  "red": 0.1757
+ },
+ {
+  "page": 184,
+  "y": 844,
+  "x": 127,
+  "word": "infect",
+  "red": 0.1696
+ },
+ {
+  "page": 184,
+  "y": 855,
+  "x": 622,
+  "word": "utility",
+  "red": 0.1488
+ },
+ {
+  "page": 184,
+  "y": 1296,
+  "x": 129,
+  "word": "advantage",
+  "red": 0.1205
+ },
+ {
+  "page": 184,
+  "y": 1418,
+  "x": 625,
+  "word": "drawback",
+  "red": 0.1698
+ },
+ {
+  "page": 185,
+  "y": 154,
+  "x": 578,
+  "word": "shortcut",
+  "red": 0.0158
+ },
+ {
+  "page": 185,
+  "y": 318,
+  "x": 578,
+  "word": "error",
+  "red": 0.0397
+ },
+ {
+  "page": 185,
+  "y": 442,
+  "x": 93,
+  "word": "handicap",
+  "red": 0.0559
+ },
+ {
+  "page": 185,
+  "y": 725,
+  "x": 577,
+  "word": "fault",
+  "red": 0.1164
+ },
+ {
+  "page": 185,
+  "y": 1021,
+  "x": 579,
+  "word": "default",
+  "red": 0.1161
+ },
+ {
+  "page": 185,
+  "y": 1197,
+  "x": 94,
+  "word": "shortcoming",
+  "red": 0.0552
+ },
+ {
+  "page": 186,
+  "y": 151,
+  "x": 109,
+  "word": "surge",
+  "red": 0.0443
+ },
+ {
+  "page": 186,
+  "y": 151,
+  "x": 613,
+  "word": "submerge",
+  "red": 0.1856
+ },
+ {
+  "page": 186,
+  "y": 392,
+  "x": 111,
+  "word": "emerge",
+  "red": 0.2179
+ },
+ {
+  "page": 186,
+  "y": 412,
+  "x": 613,
+  "word": "emergency",
+  "red": 0.2258
+ },
+ {
+  "page": 186,
+  "y": 707,
+  "x": 612,
+  "word": "crisis",
+  "red": 0.192
+ },
+ {
+  "page": 186,
+  "y": 727,
+  "x": 109,
+  "word": "merger",
+  "red": 0.1642
+ },
+ {
+  "page": 186,
+  "y": 1185,
+  "x": 43,
+  "word": "lesson",
+  "red": 0.1045
+ },
+ {
+  "page": 187,
+  "y": 564,
+  "x": 92,
+  "word": "appearance",
+  "red": 0.1917
+ },
+ {
+  "page": 187,
+  "y": 676,
+  "x": 576,
+  "word": "vanish",
+  "red": 0.1956
+ },
+ {
+  "page": 187,
+  "y": 725,
+  "x": 96,
+  "word": "disappear",
+  "red": 0.1798
+ },
+ {
+  "page": 187,
+  "y": 934,
+  "x": 576,
+  "word": "perish",
+  "red": 0.1816
+ },
+ {
+  "page": 187,
+  "y": 999,
+  "x": 96,
+  "word": "evaporate",
+  "red": 0.1424
+ },
+ {
+  "page": 187,
+  "y": 1493,
+  "x": 100,
+  "word": "wrap",
+  "red": 0.1833
+ },
+ {
+  "page": 188,
+  "y": 184,
+  "x": 611,
+  "word": "package",
+  "red": 0.2016
+ },
+ {
+  "page": 188,
+  "y": 319,
+  "x": 109,
+  "word": "parcel",
+  "red": 0.2123
+ },
+ {
+  "page": 188,
+  "y": 847,
+  "x": 106,
+  "word": "inflation",
+  "red": 0.1388
+ },
+ {
+  "page": 188,
+  "y": 1157,
+  "x": 614,
+  "word": "finance",
+  "red": 0.1765
+ },
+ {
+  "page": 188,
+  "y": 1202,
+  "x": 107,
+  "word": "shrink",
+  "red": 0.1697
+ },
+ {
+  "page": 188,
+  "y": 1469,
+  "x": 612,
+  "word": "monetary",
+  "red": 0.1582
+ },
+ {
+  "page": 188,
+  "y": 1512,
+  "x": 104,
+  "word": "fade",
+  "red": 0.1076
+ },
+ {
+  "page": 189,
+  "y": 281,
+  "x": 568,
+  "word": "purpose",
+  "red": 0.1129
+ },
+ {
+  "page": 189,
+  "y": 314,
+  "x": 89,
+  "word": "loan",
+  "red": 0.0375
+ },
+ {
+  "page": 189,
+  "y": 481,
+  "x": 565,
+  "word": "goal",
+  "red": 0.1403
+ },
+ {
+  "page": 189,
+  "y": 534,
+  "x": 89,
+  "word": "deficit",
+  "red": 0.1014
+ },
+ {
+  "page": 189,
+  "y": 693,
+  "x": 568,
+  "word": "economy",
+  "red": 0.1637
+ },
+ {
+  "page": 189,
+  "y": 831,
+  "x": 86,
+  "word": "budget",
+  "red": 0.0723
+ },
+ {
+  "page": 189,
+  "y": 937,
+  "x": 569,
+  "word": "economical",
+  "red": 0.102
+ },
+ {
+  "page": 189,
+  "y": 1095,
+  "x": 88,
+  "word": "target",
+  "red": 0.1069
+ },
+ {
+  "page": 189,
+  "y": 1223,
+  "x": 571,
+  "word": "economics",
+  "red": 0.1502
+ },
+ {
+  "page": 190,
+  "y": 398,
+  "x": 104,
+  "word": "autonomy",
+  "red": 0.2284
+ },
+ {
+  "page": 190,
+  "y": 741,
+  "x": 103,
+  "word": "balance",
+  "red": 0.1996
+ },
+ {
+  "page": 190,
+  "y": 901,
+  "x": 603,
+  "word": "parade",
+  "red": 0.1895
+ },
+ {
+  "page": 190,
+  "y": 1053,
+  "x": 104,
+  "word": "parallel",
+  "red": 0.1431
+ },
+ {
+  "page": 190,
+  "y": 1244,
+  "x": 604,
+  "word": "paradox",
+  "red": 0.1937
+ },
+ {
+  "page": 191,
+  "y": 153,
+  "x": 589,
+  "word": "quantity",
+  "red": 0.1029
+ },
+ {
+  "page": 191,
+  "y": 323,
+  "x": 102,
+  "word": "paramount",
+  "red": 0.124
+ },
+ {
+  "page": 191,
+  "y": 380,
+  "x": 588,
+  "word": "utmost",
+  "red": 0.1497
+ },
+ {
+  "page": 191,
+  "y": 590,
+  "x": 107,
+  "word": "amount",
+  "red": 0.113
+ },
+ {
+  "page": 191,
+  "y": 669,
+  "x": 588,
+  "word": "mostly",
+  "red": 0.1801
+ },
+ {
+  "page": 191,
+  "y": 1198,
+  "x": 106,
+  "word": "shelter",
+  "red": 0.1328
+ },
+ {
+  "page": 191,
+  "y": 1285,
+  "x": 589,
+  "word": "reside",
+  "red": 0.1907
+ },
+ {
+  "page": 192,
+  "y": 144,
+  "x": 610,
+  "word": "inhabit",
+  "red": 0.0374
+ },
+ {
+  "page": 192,
+  "y": 310,
+  "x": 106,
+  "word": "preside",
+  "red": 0.0227
+ },
+ {
+  "page": 192,
+  "y": 487,
+  "x": 608,
+  "word": "habitat",
+  "red": 0.0728
+ },
+ {
+  "page": 192,
+  "y": 1046,
+  "x": 609,
+  "word": "urban",
+  "red": 0.0581
+ },
+ {
+  "page": 192,
+  "y": 1254,
+  "x": 105,
+  "word": "citizen",
+  "red": 0.0154
+ },
+ {
+  "page": 192,
+  "y": 1361,
+  "x": 608,
+  "word": "suburb",
+  "red": 0.0213
+ },
+ {
+  "page": 193,
+  "y": 192,
+  "x": 566,
+  "word": "metropolis",
+  "red": 0.0423
+ },
+ {
+  "page": 193,
+  "y": 763,
+  "x": 95,
+  "word": "local",
+  "red": 0.0598
+ },
+ {
+  "page": 193,
+  "y": 880,
+  "x": 570,
+  "word": "continent",
+  "red": 0.1138
+ },
+ {
+  "page": 193,
+  "y": 1025,
+  "x": 91,
+  "word": "locate",
+  "red": 0.1254
+ },
+ {
+  "page": 193,
+  "y": 1232,
+  "x": 93,
+  "word": "allocate",
+  "red": 0.1158
+ },
+ {
+  "page": 193,
+  "y": 1259,
+  "x": 567,
+  "word": "federal",
+  "red": 0.1212
+ },
+ {
+  "page": 194,
+  "y": 371,
+  "x": 99,
+  "word": "grave",
+  "red": 0.1989
+ },
+ {
+  "page": 194,
+  "y": 660,
+  "x": 595,
+  "word": "alleviate",
+  "red": 0.1992
+ },
+ {
+  "page": 194,
+  "y": 710,
+  "x": 100,
+  "word": "aggravate",
+  "red": 0.2304
+ },
+ {
+  "page": 194,
+  "y": 1080,
+  "x": 597,
+  "word": "ease",
+  "red": 0.2788
+ },
+ {
+  "page": 194,
+  "y": 1081,
+  "x": 100,
+  "word": "grind",
+  "red": 0.1646
+ },
+ {
+  "page": 194,
+  "y": 1242,
+  "x": 100,
+  "word": "grieve",
+  "red": 0.1569
+ },
+ {
+  "page": 194,
+  "y": 1375,
+  "x": 595,
+  "word": "grateful",
+  "red": 0.1525
+ },
+ {
+  "page": 194,
+  "y": 1510,
+  "x": 100,
+  "word": "relieve",
+  "red": 0.0438
+ },
+ {
+  "page": 195,
+  "y": 346,
+  "x": 78,
+  "word": "grant",
+  "red": 0.0548
+ },
+ {
+  "page": 195,
+  "y": 666,
+  "x": 565,
+  "word": "attach",
+  "red": 0.1301
+ },
+ {
+  "page": 195,
+  "y": 668,
+  "x": 80,
+  "word": "contact",
+  "red": 0.07
+ },
+ {
+  "page": 195,
+  "y": 966,
+  "x": 77,
+  "word": "intact",
+  "red": 0.0536
+ },
+ {
+  "page": 195,
+  "y": 1005,
+  "x": 567,
+  "word": "detach",
+  "red": 0.1866
+ },
+ {
+  "page": 195,
+  "y": 1262,
+  "x": 77,
+  "word": "tangible",
+  "red": 0.0961
+ },
+ {
+  "page": 195,
+  "y": 1340,
+  "x": 567,
+  "word": "adhere",
+  "red": 0.1347
+ },
+ {
+  "page": 196,
+  "y": 150,
+  "x": 89,
+  "word": "cling",
+  "red": 0.1721
+ },
+ {
+  "page": 196,
+  "y": 229,
+  "x": 595,
+  "word": "stick",
+  "red": 0.2521
+ },
+ {
+  "page": 196,
+  "y": 444,
+  "x": 89,
+  "word": "coherent",
+  "red": 0.1953
+ },
+ {
+  "page": 197,
+  "y": 682,
+  "x": 564,
+  "word": "distribute",
+  "red": 0.0493
+ },
+ {
+  "page": 197,
+  "y": 967,
+  "x": 63,
+  "word": "contribute",
+  "red": 0.0236
+ },
+ {
+  "page": 197,
+  "y": 1025,
+  "x": 561,
+  "word": "retribution",
+  "red": 0.0327
+ },
+ {
+  "page": 197,
+  "y": 1290,
+  "x": 561,
+  "word": "repay",
+  "red": 0.0242
+ },
+ {
+  "page": 197,
+  "y": 1349,
+  "x": 63,
+  "word": "attribute",
+  "red": 0.0207
+ },
+ {
+  "page": 198,
+  "y": 377,
+  "x": 601,
+  "word": "documentary",
+  "red": 0.2091
+ },
+ {
+  "page": 198,
+  "y": 380,
+  "x": 97,
+  "word": "record",
+  "red": 0.2251
+ },
+ {
+  "page": 198,
+  "y": 602,
+  "x": 600,
+  "word": "accord",
+  "red": 0.2066
+ },
+ {
+  "page": 198,
+  "y": 729,
+  "x": 98,
+  "word": "document",
+  "red": 0.2331
+ },
+ {
+  "page": 198,
+  "y": 960,
+  "x": 600,
+  "word": "accordingly",
+  "red": 0.2096
+ },
+ {
+  "page": 198,
+  "y": 992,
+  "x": 27,
+  "word": "lesson",
+  "red": 0.1227
+ },
+ {
+  "page": 198,
+  "y": 1366,
+  "x": 95,
+  "word": "regard",
+  "red": 0.0909
+ },
+ {
+  "page": 199,
+  "y": 256,
+  "x": 581,
+  "word": "recipe",
+  "red": 0.1031
+ },
+ {
+  "page": 199,
+  "y": 290,
+  "x": 100,
+  "word": "recommend",
+  "red": 0.0683
+ },
+ {
+  "page": 199,
+  "y": 511,
+  "x": 581,
+  "word": "reciprocal",
+  "red": 0.1579
+ },
+ {
+  "page": 199,
+  "y": 624,
+  "x": 99,
+  "word": "receipt",
+  "red": 0.0984
+ },
+ {
+  "page": 199,
+  "y": 1027,
+  "x": 107,
+  "word": "aware",
+  "red": 0.1629
+ },
+ {
+  "page": 199,
+  "y": 1138,
+  "x": 584,
+  "word": "conscience",
+  "red": 0.22
+ },
+ {
+  "page": 199,
+  "y": 1275,
+  "x": 108,
+  "word": "conscious",
+  "red": 0.1711
+ },
+ {
+  "page": 200,
+  "y": 348,
+  "x": 93,
+  "word": "adore",
+  "red": 0.1978
+ },
+ {
+  "page": 200,
+  "y": 579,
+  "x": 603,
+  "word": "admire",
+  "red": 0.2059
+ },
+ {
+  "page": 200,
+  "y": 766,
+  "x": 98,
+  "word": "worship",
+  "red": 0.2278
+ },
+ {
+  "page": 200,
+  "y": 1227,
+  "x": 93,
+  "word": "abstract",
+  "red": 0.1315
+ },
+ {
+  "page": 200,
+  "y": 1442,
+  "x": 600,
+  "word": "subtract",
+  "red": 0.1813
+ },
+ {
+  "page": 200,
+  "y": 1520,
+  "x": 93,
+  "word": "tractor",
+  "red": 0.1532
+ },
+ {
+  "page": 201,
+  "y": 267,
+  "x": 576,
+  "word": "attract",
+  "red": 0.1444
+ },
+ {
+  "page": 201,
+  "y": 361,
+  "x": 90,
+  "word": "extract",
+  "red": 0.0685
+ },
+ {
+  "page": 201,
+  "y": 600,
+  "x": 578,
+  "word": "distract",
+  "red": 0.2101
+ },
+ {
+  "page": 201,
+  "y": 699,
+  "x": 94,
+  "word": "contract",
+  "red": 0.1684
+ },
+ {
+  "page": 201,
+  "y": 1376,
+  "x": 91,
+  "word": "academic",
+  "red": 0.113
+ },
+ {
+  "page": 201,
+  "y": 1453,
+  "x": 575,
+  "word": "academy",
+  "red": 0.1423
+ },
+ {
+  "page": 202,
+  "y": 157,
+  "x": 602,
+  "word": "scholar",
+  "red": 0.1807
+ },
+ {
+  "page": 202,
+  "y": 275,
+  "x": 99,
+  "word": "faculty",
+  "red": 0.1866
+ },
+ {
+  "page": 202,
+  "y": 496,
+  "x": 602,
+  "word": "tutor",
+  "red": 0.2083
+ },
+ {
+  "page": 202,
+  "y": 755,
+  "x": 602,
+  "word": "tuition",
+  "red": 0.1896
+ },
+ {
+  "page": 202,
+  "y": 765,
+  "x": 102,
+  "word": "punctual",
+  "red": 0.1824
+ },
+ {
+  "page": 202,
+  "y": 992,
+  "x": 30,
+  "word": "lesson",
+  "red": 0.1131
+ },
+ {
+  "page": 202,
+  "y": 1062,
+  "x": 101,
+  "word": "epidemic",
+  "red": 0.175
+ },
+ {
+  "page": 202,
+  "y": 1133,
+  "x": 603,
+  "word": "notion",
+  "red": 0.1852
+ },
+ {
+  "page": 202,
+  "y": 1512,
+  "x": 602,
+  "word": "concept",
+  "red": 0.0895
+ },
+ {
+  "page": 203,
+  "y": 292,
+  "x": 86,
+  "word": "forum",
+  "red": 0.0167
+ },
+ {
+  "page": 203,
+  "y": 296,
+  "x": 572,
+  "word": "abroad",
+  "red": 0.1473
+ },
+ {
+  "page": 203,
+  "y": 460,
+  "x": 573,
+  "word": "seminar",
+  "red": 0.1966
+ },
+ {
+  "page": 203,
+  "y": 632,
+  "x": 88,
+  "word": "panel",
+  "red": 0.0611
+ },
+ {
+  "page": 203,
+  "y": 760,
+  "x": 576,
+  "word": "curriculum",
+  "red": 0.2183
+ },
+ {
+  "page": 203,
+  "y": 969,
+  "x": 90,
+  "word": "board",
+  "red": 0.1475
+ },
+ {
+  "page": 203,
+  "y": 1019,
+  "x": 576,
+  "word": "semester",
+  "red": 0.2407
+ },
+ {
+  "page": 203,
+  "y": 1263,
+  "x": 91,
+  "word": "aboard",
+  "red": 0.1147
+ },
+ {
+  "page": 204,
+  "y": 532,
+  "x": 113,
+  "word": "tempt",
+  "red": 0.102
+ },
+ {
+  "page": 204,
+  "y": 690,
+  "x": 624,
+  "word": "contempt",
+  "red": 0.1972
+ },
+ {
+  "page": 204,
+  "y": 834,
+  "x": 116,
+  "word": "attempt",
+  "red": 0.1367
+ },
+ {
+  "page": 204,
+  "y": 1010,
+  "x": 626,
+  "word": "contemplate",
+  "red": 0.2291
+ },
+ {
+  "page": 204,
+  "y": 1305,
+  "x": 625,
+  "word": "lure",
+  "red": 0.1239
+ },
+ {
+  "page": 204,
+  "y": 1391,
+  "x": 113,
+  "word": "sweat",
+  "red": 0.0848
+ },
+ {
+  "page": 205,
+  "y": 384,
+  "x": 102,
+  "word": "reluctant",
+  "red": 0.1713
+ },
+ {
+  "page": 205,
+  "y": 539,
+  "x": 592,
+  "word": "volunteer",
+  "red": 0.1838
+ },
+ {
+  "page": 205,
+  "y": 685,
+  "x": 103,
+  "word": "readily",
+  "red": 0.161
+ },
+ {
+  "page": 205,
+  "y": 1110,
+  "x": 108,
+  "word": "consequently",
+  "red": 0.1703
+ },
+ {
+  "page": 205,
+  "y": 1275,
+  "x": 595,
+  "word": "sequence",
+  "red": 0.1958
+ },
+ {
+  "page": 205,
+  "y": 1424,
+  "x": 597,
+  "word": "subsequent",
+  "red": 0.1958
+ },
+ {
+  "page": 205,
+  "y": 1512,
+  "x": 115,
+  "word": "vain",
+  "red": 0.0668
+ },
+ {
+  "page": 206,
+  "y": 267,
+  "x": 97,
+  "word": "serial",
+  "red": 0.2095
+ },
+ {
+  "page": 206,
+  "y": 302,
+  "x": 598,
+  "word": "episode",
+  "red": 0.2427
+ },
+ {
+  "page": 206,
+  "y": 427,
+  "x": 98,
+  "word": "series",
+  "red": 0.2263
+ },
+ {
+  "page": 206,
+  "y": 1016,
+  "x": 97,
+  "word": "counter",
+  "red": 0.1859
+ },
+ {
+  "page": 206,
+  "y": 1302,
+  "x": 598,
+  "word": "accountant",
+  "red": 0.1713
+ },
+ {
+  "page": 206,
+  "y": 1467,
+  "x": 94,
+  "word": "account",
+  "red": 0.0911
+ },
+ {
+  "page": 207,
+  "y": 283,
+  "x": 95,
+  "word": "counterpart",
+  "red": 0.1461
+ },
+ {
+  "page": 207,
+  "y": 318,
+  "x": 566,
+  "word": "contrary",
+  "red": 0.106
+ },
+ {
+  "page": 207,
+  "y": 519,
+  "x": 569,
+  "word": "discount",
+  "red": 0.1695
+ },
+ {
+  "page": 207,
+  "y": 658,
+  "x": 96,
+  "word": "encounter",
+  "red": 0.1937
+ },
+ {
+  "page": 207,
+  "y": 1092,
+  "x": 93,
+  "word": "compete",
+  "red": 0.1518
+ },
+ {
+  "page": 207,
+  "y": 1131,
+  "x": 568,
+  "word": "competitive",
+  "red": 0.2004
+ },
+ {
+  "page": 207,
+  "y": 1399,
+  "x": 567,
+  "word": "competent",
+  "red": 0.1532
+ },
+ {
+  "page": 207,
+  "y": 1472,
+  "x": 91,
+  "word": "competition",
+  "red": 0.0728
+ },
+ {
+  "page": 208,
+  "y": 311,
+  "x": 108,
+  "word": "versus",
+  "red": 0.259
+ },
+ {
+  "page": 208,
+  "y": 691,
+  "x": 107,
+  "word": "confine",
+  "red": 0.2007
+ },
+ {
+  "page": 208,
+  "y": 845,
+  "x": 610,
+  "word": "definite",
+  "red": 0.1938
+ },
+ {
+  "page": 208,
+  "y": 1033,
+  "x": 108,
+  "word": "refine",
+  "red": 0.1795
+ },
+ {
+  "page": 208,
+  "y": 1297,
+  "x": 610,
+  "word": "infinite",
+  "red": 0.1913
+ },
+ {
+  "page": 208,
+  "y": 1331,
+  "x": 106,
+  "word": "define",
+  "red": 0.1287
+ },
+ {
+  "page": 209,
+  "y": 193,
+  "x": 585,
+  "word": "restrictive",
+  "red": 0.0522
+ },
+ {
+  "page": 209,
+  "y": 433,
+  "x": 587,
+  "word": "rigorous",
+  "red": 0.0857
+ },
+ {
+  "page": 209,
+  "y": 577,
+  "x": 110,
+  "word": "preliminary",
+  "red": 0.0919
+ },
+ {
+  "page": 209,
+  "y": 809,
+  "x": 586,
+  "word": "rigid",
+  "red": 0.1442
+ },
+ {
+  "page": 209,
+  "y": 995,
+  "x": 113,
+  "word": "eliminate",
+  "red": 0.0715
+ },
+ {
+  "page": 209,
+  "y": 1291,
+  "x": 113,
+  "word": "restrict",
+  "red": 0.063
+ },
+ {
+  "page": 209,
+  "y": 1297,
+  "x": 589,
+  "word": "stern",
+  "red": 0.1122
+ },
+ {
+  "page": 210,
+  "y": 407,
+  "x": 126,
+  "word": "constant",
+  "red": 0.2377
+ },
+ {
+  "page": 210,
+  "y": 657,
+  "x": 626,
+  "word": "withstand",
+  "red": 0.2449
+ },
+ {
+  "page": 210,
+  "y": 855,
+  "x": 124,
+  "word": "instant",
+  "red": 0.19
+ },
+ {
+  "page": 210,
+  "y": 952,
+  "x": 626,
+  "word": "withhold",
+  "red": 0.241
+ },
+ {
+  "page": 210,
+  "y": 1116,
+  "x": 626,
+  "word": "substance",
+  "red": 0.2556
+ },
+ {
+  "page": 210,
+  "y": 1345,
+  "x": 125,
+  "word": "instantaneous",
+  "red": 0.1589
+ },
+ {
+  "page": 210,
+  "y": 1508,
+  "x": 123,
+  "word": "distant",
+  "red": 0.036
+ },
+ {
+  "page": 211,
+  "y": 614,
+  "x": 80,
+  "word": "steady",
+  "red": 0.0846
+ },
+ {
+  "page": 211,
+  "y": 656,
+  "x": 569,
+  "word": "stadium",
+  "red": 0.2384
+ },
+ {
+  "page": 211,
+  "y": 920,
+  "x": 81,
+  "word": "stable",
+  "red": 0.146
+ },
+ {
+  "page": 211,
+  "y": 956,
+  "x": 567,
+  "word": "audience",
+  "red": 0.1943
+ },
+ {
+  "page": 211,
+  "y": 1182,
+  "x": 82,
+  "word": "establish",
+  "red": 0.2024
+ },
+ {
+  "page": 211,
+  "y": 1336,
+  "x": 569,
+  "word": "auditorium",
+  "red": 0.1856
+ },
+ {
+  "page": 212,
+  "y": 445,
+  "x": 101,
+  "word": "census",
+  "red": 0.156
+ },
+ {
+  "page": 212,
+  "y": 606,
+  "x": 606,
+  "word": "comprise",
+  "red": 0.1947
+ },
+ {
+  "page": 212,
+  "y": 612,
+  "x": 104,
+  "word": "consensus",
+  "red": 0.2516
+ },
+ {
+  "page": 212,
+  "y": 937,
+  "x": 605,
+  "word": "premise",
+  "red": 0.1637
+ },
+ {
+  "page": 212,
+  "y": 989,
+  "x": 104,
+  "word": "compromise",
+  "red": 0.1349
+ },
+ {
+  "page": 213,
+  "y": 368,
+  "x": 569,
+  "word": "collaborate",
+  "red": 0.2351
+ },
+ {
+  "page": 213,
+  "y": 616,
+  "x": 95,
+  "word": "cooperate",
+  "red": 0.1789
+ },
+ {
+  "page": 213,
+  "y": 711,
+  "x": 568,
+  "word": "elaborate",
+  "red": 0.2523
+ },
+ {
+  "page": 213,
+  "y": 1071,
+  "x": 94,
+  "word": "corporation",
+  "red": 0.1451
+ },
+ {
+  "page": 213,
+  "y": 1475,
+  "x": 95,
+  "word": "dose",
+  "red": 0.1068
+ },
+ {
+  "page": 214,
+  "y": 157,
+  "x": 135,
+  "word": "suppose",
+  "red": 0.1499
+ },
+ {
+  "page": 214,
+  "y": 352,
+  "x": 628,
+  "word": "rid",
+  "red": 0.1814
+ },
+ {
+  "page": 214,
+  "y": 539,
+  "x": 136,
+  "word": "expose",
+  "red": 0.2356
+ },
+ {
+  "page": 214,
+  "y": 560,
+  "x": 626,
+  "word": "deposit",
+  "red": 0.1792
+ },
+ {
+  "page": 214,
+  "y": 867,
+  "x": 626,
+  "word": "propose",
+  "red": 0.2011
+ },
+ {
+  "page": 214,
+  "y": 914,
+  "x": 131,
+  "word": "posture",
+  "red": 0.1553
+ },
+ {
+  "page": 214,
+  "y": 1176,
+  "x": 132,
+  "word": "dispose",
+  "red": 0.1487
+ },
+ {
+  "page": 214,
+  "y": 1333,
+  "x": 626,
+  "word": "compose",
+  "red": 0.1799
+ },
+ {
+  "page": 215,
+  "y": 415,
+  "x": 586,
+  "word": "levy",
+  "red": 0.0964
+ },
+ {
+  "page": 215,
+  "y": 448,
+  "x": 105,
+  "word": "oppose",
+  "red": 0.0632
+ },
+ {
+  "page": 215,
+  "y": 753,
+  "x": 105,
+  "word": "opponent",
+  "red": 0.071
+ },
+ {
+  "page": 215,
+  "y": 764,
+  "x": 589,
+  "word": "envy",
+  "red": 0.1495
+ },
+ {
+  "page": 215,
+  "y": 919,
+  "x": 105,
+  "word": "rival",
+  "red": 0.0444
+ },
+ {
+  "page": 215,
+  "y": 1218,
+  "x": 593,
+  "word": "jealous",
+  "red": 0.0591
+ },
+ {
+  "page": 215,
+  "y": 1334,
+  "x": 106,
+  "word": "impose",
+  "red": 0.0659
+ },
+ {
+  "page": 216,
+  "y": 362,
+  "x": 122,
+  "word": "devise",
+  "red": 0.2117
+ },
+ {
+  "page": 216,
+  "y": 406,
+  "x": 630,
+  "word": "revise",
+  "red": 0.2266
+ },
+ {
+  "page": 216,
+  "y": 707,
+  "x": 123,
+  "word": "visible",
+  "red": 0.2142
+ },
+ {
+  "page": 216,
+  "y": 707,
+  "x": 630,
+  "word": "vision",
+  "red": 0.2006
+ },
+ {
+  "page": 216,
+  "y": 1225,
+  "x": 123,
+  "word": "view",
+  "red": 0.1204
+ },
+ {
+  "page": 216,
+  "y": 1432,
+  "x": 122,
+  "word": "review",
+  "red": 0.0745
+ },
+ {
+  "page": 216,
+  "y": 1444,
+  "x": 628,
+  "word": "viewpoint",
+  "red": 0.1968
+ },
+ {
+  "page": 217,
+  "y": 179,
+  "x": 584,
+  "word": "angle",
+  "red": 0.0636
+ },
+ {
+  "page": 217,
+  "y": 398,
+  "x": 107,
+  "word": "standpoint",
+  "red": 0.1276
+ },
+ {
+  "page": 217,
+  "y": 822,
+  "x": 103,
+  "word": "element",
+  "red": 0.0756
+ },
+ {
+  "page": 217,
+  "y": 1017,
+  "x": 587,
+  "word": "ingredient",
+  "red": 0.1406
+ },
+ {
+  "page": 217,
+  "y": 1304,
+  "x": 104,
+  "word": "factor",
+  "red": 0.0515
+ },
+ {
+  "page": 218,
+  "y": 150,
+  "x": 124,
+  "word": "prejudice",
+  "red": 0.1242
+ },
+ {
+  "page": 218,
+  "y": 345,
+  "x": 624,
+  "word": "independent",
+  "red": 0.216
+ },
+ {
+  "page": 218,
+  "y": 606,
+  "x": 123,
+  "word": "bias",
+  "red": 0.2037
+ },
+ {
+  "page": 218,
+  "y": 800,
+  "x": 622,
+  "word": "partial",
+  "red": 0.139
+ },
+ {
+  "page": 218,
+  "y": 968,
+  "x": 123,
+  "word": "neutral",
+  "red": 0.194
+ },
+ {
+  "page": 219,
+  "y": 607,
+  "x": 77,
+  "word": "apart",
+  "red": 0.0312
+ },
+ {
+  "page": 219,
+  "y": 836,
+  "x": 571,
+  "word": "impart",
+  "red": 0.1431
+ },
+ {
+  "page": 219,
+  "y": 908,
+  "x": 82,
+  "word": "particle",
+  "red": 0.0375
+ },
+ {
+  "page": 219,
+  "y": 1166,
+  "x": 573,
+  "word": "department",
+  "red": 0.1228
+ },
+ {
+  "page": 219,
+  "y": 1167,
+  "x": 86,
+  "word": "partner",
+  "red": 0.1085
+ },
+ {
+  "page": 219,
+  "y": 1445,
+  "x": 570,
+  "word": "apartment",
+  "red": 0.0271
+ },
+ {
+  "page": 220,
+  "y": 501,
+  "x": 109,
+  "word": "supervise",
+  "red": 0.1915
+ },
+ {
+  "page": 220,
+  "y": 653,
+  "x": 617,
+  "word": "envisage",
+  "red": 0.2266
+ },
+ {
+  "page": 220,
+  "y": 681,
+  "x": 166,
+  "word": "supervisesanumberofimportant",
+  "red": 0.0305
+ },
+ {
+  "page": 220,
+  "y": 829,
+  "x": 111,
+  "word": "custody",
+  "red": 0.2041
+ },
+ {
+  "page": 220,
+  "y": 1014,
+  "x": 616,
+  "word": "confront",
+  "red": 0.2216
+ },
+ {
+  "page": 220,
+  "y": 1239,
+  "x": 111,
+  "word": "visual",
+  "red": 0.1563
+ },
+ {
+  "page": 221,
+  "y": 318,
+  "x": 575,
+  "word": "compress",
+  "red": 0.0348
+ },
+ {
+  "page": 221,
+  "y": 485,
+  "x": 98,
+  "word": "depress",
+  "red": 0.0299
+ },
+ {
+  "page": 221,
+  "y": 611,
+  "x": 576,
+  "word": "repress",
+  "red": 0.1956
+ },
+ {
+  "page": 221,
+  "y": 868,
+  "x": 97,
+  "word": "burden",
+  "red": 0.0892
+ },
+ {
+  "page": 221,
+  "y": 898,
+  "x": 577,
+  "word": "suppress",
+  "red": 0.193
+ },
+ {
+  "page": 221,
+  "y": 1114,
+  "x": 99,
+  "word": "express",
+  "red": 0.0455
+ },
+ {
+  "page": 221,
+  "y": 1187,
+  "x": 580,
+  "word": "oppress",
+  "red": 0.1657
+ },
+ {
+  "page": 222,
+  "y": 398,
+  "x": 603,
+  "word": "preclude",
+  "red": 0.0354
+ },
+ {
+  "page": 222,
+  "y": 655,
+  "x": 604,
+  "word": "conclude",
+  "red": 0.0698
+ },
+ {
+  "page": 222,
+  "y": 1295,
+  "x": 600,
+  "word": "halt",
+  "red": 0.0212
+ },
+ {
+  "page": 223,
+  "y": 163,
+  "x": 572,
+  "word": "suspend",
+  "red": 0.1695
+ },
+ {
+  "page": 223,
+  "y": 671,
+  "x": 88,
+  "word": "expire",
+  "red": 0.1478
+ },
+ {
+  "page": 223,
+  "y": 747,
+  "x": 569,
+  "word": "aspire",
+  "red": 0.1501
+ },
+ {
+  "page": 223,
+  "y": 931,
+  "x": 84,
+  "word": "inspire",
+  "red": 0.1082
+ },
+ {
+  "page": 223,
+  "y": 1119,
+  "x": 571,
+  "word": "perspire",
+  "red": 0.169
+ },
+ {
+  "page": 223,
+  "y": 1304,
+  "x": 85,
+  "word": "inspiration",
+  "red": 0.1132
+ },
+ {
+  "page": 224,
+  "y": 374,
+  "x": 102,
+  "word": "approach",
+  "red": 0.2467
+ },
+ {
+  "page": 224,
+  "y": 458,
+  "x": 605,
+  "word": "assess",
+  "red": 0.2985
+ },
+ {
+  "page": 224,
+  "y": 714,
+  "x": 106,
+  "word": "access",
+  "red": 0.2442
+ },
+ {
+  "page": 224,
+  "y": 825,
+  "x": 605,
+  "word": "obsess",
+  "red": 0.2023
+ },
+ {
+  "page": 224,
+  "y": 1003,
+  "x": 105,
+  "word": "accessible",
+  "red": 0.1992
+ },
+ {
+  "page": 225,
+  "y": 160,
+  "x": 88,
+  "word": "profile",
+  "red": 0.0398
+ },
+ {
+  "page": 225,
+  "y": 167,
+  "x": 587,
+  "word": "compel",
+  "red": 0.1565
+ },
+ {
+  "page": 225,
+  "y": 428,
+  "x": 89,
+  "word": "propel",
+  "red": 0.1748
+ },
+ {
+  "page": 225,
+  "y": 541,
+  "x": 586,
+  "word": "proceed",
+  "red": 0.1731
+ },
+ {
+  "page": 225,
+  "y": 1387,
+  "x": 96,
+  "word": "excess",
+  "red": 0.1383
+ },
+ {
+  "page": 226,
+  "y": 237,
+  "x": 130,
+  "word": "ascend",
+  "red": 0.338
+ },
+ {
+  "page": 226,
+  "y": 313,
+  "x": 623,
+  "word": "accelerate",
+  "red": 0.3124
+ },
+ {
+  "page": 226,
+  "y": 533,
+  "x": 132,
+  "word": "descend",
+  "red": 0.2899
+ },
+ {
+  "page": 226,
+  "y": 681,
+  "x": 622,
+  "word": "precede",
+  "red": 0.2223
+ },
+ {
+  "page": 226,
+  "y": 834,
+  "x": 133,
+  "word": "descendant",
+  "red": 0.2752
+ },
+ {
+  "page": 226,
+  "y": 1018,
+  "x": 624,
+  "word": "precedent",
+  "red": 0.2343
+ },
+ {
+  "page": 226,
+  "y": 1131,
+  "x": 129,
+  "word": "offspring",
+  "red": 0.2229
+ },
+ {
+  "page": 226,
+  "y": 1294,
+  "x": 623,
+  "word": "procession",
+  "red": 0.2251
+ },
+ {
+  "page": 226,
+  "y": 1298,
+  "x": 132,
+  "word": "transcend",
+  "red": 0.2949
+ },
+ {
+  "page": 227,
+  "y": 424,
+  "x": 565,
+  "word": "successor",
+  "red": 0.1476
+ },
+ {
+  "page": 227,
+  "y": 540,
+  "x": 96,
+  "word": "process",
+  "red": 0.1013
+ },
+ {
+  "page": 227,
+  "y": 599,
+  "x": 563,
+  "word": "concede",
+  "red": 0.1419
+ },
+ {
+  "page": 227,
+  "y": 737,
+  "x": 98,
+  "word": "predecessor",
+  "red": 0.1297
+ },
+ {
+  "page": 227,
+  "y": 779,
+  "x": 685,
+  "word": "concedeshisresearch",
+  "red": 0.0502
+ },
+ {
+  "page": 227,
+  "y": 962,
+  "x": 565,
+  "word": "exceed",
+  "red": 0.2042
+ },
+ {
+  "page": 227,
+  "y": 1102,
+  "x": 97,
+  "word": "ancestor",
+  "red": 0.0823
+ },
+ {
+  "page": 227,
+  "y": 1247,
+  "x": 565,
+  "word": "recession",
+  "red": 0.179
+ },
+ {
+  "page": 227,
+  "y": 1426,
+  "x": 102,
+  "word": "succession",
+  "red": 0.1175
+ },
+ {
+  "page": 228,
+  "y": 225,
+  "x": 624,
+  "word": "latitude",
+  "red": 0.1725
+ },
+ {
+  "page": 228,
+  "y": 227,
+  "x": 123,
+  "word": "altitude",
+  "red": 0.2146
+ },
+ {
+  "page": 228,
+  "y": 793,
+  "x": 122,
+  "word": "aggressive",
+  "red": 0.146
+ },
+ {
+  "page": 228,
+  "y": 894,
+  "x": 629,
+  "word": "parliament",
+  "red": 0.2436
+ },
+ {
+  "page": 228,
+  "y": 988,
+  "x": 54,
+  "word": "lesson",
+  "red": 0.1361
+ },
+ {
+  "page": 228,
+  "y": 1082,
+  "x": 628,
+  "word": "senator",
+  "red": 0.2744
+ },
+ {
+  "page": 228,
+  "y": 1211,
+  "x": 122,
+  "word": "progress",
+  "red": 0.1955
+ },
+ {
+  "page": 228,
+  "y": 1377,
+  "x": 625,
+  "word": "council",
+  "red": 0.1498
+ },
+ {
+  "page": 229,
+  "y": 158,
+  "x": 564,
+  "word": "minister",
+  "red": 0.0641
+ },
+ {
+  "page": 229,
+  "y": 427,
+  "x": 564,
+  "word": "administer",
+  "red": 0.1354
+ },
+ {
+  "page": 229,
+  "y": 507,
+  "x": 101,
+  "word": "bureau",
+  "red": 0.0431
+ },
+ {
+  "page": 229,
+  "y": 771,
+  "x": 563,
+  "word": "delegate",
+  "red": 0.1193
+ },
+ {
+  "page": 229,
+  "y": 889,
+  "x": 106,
+  "word": "headquarters",
+  "red": 0.1353
+ },
+ {
+  "page": 229,
+  "y": 973,
+  "x": 105,
+  "word": "session",
+  "red": 0.1087
+ },
+ {
+  "page": 230,
+  "y": 591,
+  "x": 128,
+  "word": "evaluate",
+  "red": 0.1682
+ },
+ {
+  "page": 230,
+  "y": 783,
+  "x": 59,
+  "word": "lesson",
+  "red": 0.1478
+ },
+ {
+  "page": 230,
+  "y": 880,
+  "x": 626,
+  "word": "precious",
+  "red": 0.1849
+ },
+ {
+  "page": 230,
+  "y": 946,
+  "x": 131,
+  "word": "valuable",
+  "red": 0.2081
+ },
+ {
+  "page": 230,
+  "y": 1137,
+  "x": 626,
+  "word": "appreciate",
+  "red": 0.1832
+ },
+ {
+  "page": 230,
+  "y": 1157,
+  "x": 131,
+  "word": "devalue",
+  "red": 0.2065
+ },
+ {
+  "page": 230,
+  "y": 1517,
+  "x": 628,
+  "word": "treasure",
+  "red": 0.1963
+ },
+ {
+  "page": 231,
+  "y": 389,
+  "x": 105,
+  "word": "expend",
+  "red": 0.1339
+ },
+ {
+  "page": 231,
+  "y": 408,
+  "x": 581,
+  "word": "costly",
+  "red": 0.182
+ },
+ {
+  "page": 231,
+  "y": 839,
+  "x": 109,
+  "word": "consume",
+  "red": 0.2083
+ },
+ {
+  "page": 231,
+  "y": 1198,
+  "x": 108,
+  "word": "presume",
+  "red": 0.1602
+ },
+ {
+  "page": 231,
+  "y": 1319,
+  "x": 584,
+  "word": "resume",
+  "red": 0.2309
+ },
+ {
+  "page": 231,
+  "y": 1515,
+  "x": 111,
+  "word": "assume",
+  "red": 0.087
+ },
+ {
+  "page": 232,
+  "y": 523,
+  "x": 124,
+  "word": "sign",
+  "red": 0.1689
+ },
+ {
+  "page": 232,
+  "y": 800,
+  "x": 624,
+  "word": "accommodate",
+  "red": 0.1996
+ },
+ {
+  "page": 232,
+  "y": 841,
+  "x": 124,
+  "word": "signal",
+  "red": 0.1616
+ },
+ {
+  "page": 232,
+  "y": 1001,
+  "x": 122,
+  "word": "assign",
+  "red": 0.1304
+ },
+ {
+  "page": 232,
+  "y": 1171,
+  "x": 620,
+  "word": "adapt",
+  "red": 0.1313
+ },
+ {
+  "page": 232,
+  "y": 1374,
+  "x": 120,
+  "word": "appoint",
+  "red": 0.0158
+ },
+ {
+  "page": 232,
+  "y": 1514,
+  "x": 622,
+  "word": "adopt",
+  "red": 0.0465
+ },
+ {
+  "page": 233,
+  "y": 476,
+  "x": 98,
+  "word": "resign",
+  "red": 0.045
+ },
+ {
+  "page": 233,
+  "y": 703,
+  "x": 574,
+  "word": "significant",
+  "red": 0.1319
+ },
+ {
+  "page": 233,
+  "y": 808,
+  "x": 99,
+  "word": "quit",
+  "red": 0.0661
+ },
+ {
+  "page": 233,
+  "y": 955,
+  "x": 604,
+  "word": "there  is  a  significant",
+  "red": 0.0323
+ },
+ {
+  "page": 233,
+  "y": 966,
+  "x": 100,
+  "word": "design",
+  "red": 0.1016
+ },
+ {
+  "page": 233,
+  "y": 1073,
+  "x": 576,
+  "word": "signify",
+  "red": 0.1659
+ },
+ {
+  "page": 233,
+  "y": 1331,
+  "x": 106,
+  "word": "designate",
+  "red": 0.1285
+ },
+ {
+  "page": 234,
+  "y": 419,
+  "x": 104,
+  "word": "enable",
+  "red": 0.2098
+ },
+ {
+  "page": 234,
+  "y": 457,
+  "x": 601,
+  "word": "width",
+  "red": 0.2183
+ },
+ {
+  "page": 234,
+  "y": 623,
+  "x": 602,
+  "word": "strengthen",
+  "red": 0.2402
+ },
+ {
+  "page": 234,
+  "y": 800,
+  "x": 107,
+  "word": "fasten",
+  "red": 0.2001
+ },
+ {
+  "page": 234,
+  "y": 878,
+  "x": 600,
+  "word": "enhance",
+  "red": 0.1927
+ },
+ {
+  "page": 234,
+  "y": 927,
+  "x": 105,
+  "word": "enlarge",
+  "red": 0.1716
+ },
+ {
+  "page": 234,
+  "y": 1083,
+  "x": 104,
+  "word": "largely",
+  "red": 0.1315
+ },
+ {
+  "page": 234,
+  "y": 1254,
+  "x": 602,
+  "word": "enlighten",
+  "red": 0.195
+ },
+ {
+  "page": 234,
+  "y": 1330,
+  "x": 102,
+  "word": "heighten",
+  "red": 0.1554
+ },
+ {
+  "page": 235,
+  "y": 482,
+  "x": 99,
+  "word": "entitle",
+  "red": 0.1145
+ },
+ {
+  "page": 235,
+  "y": 817,
+  "x": 99,
+  "word": "privilege",
+  "red": 0.1508
+ },
+ {
+  "page": 235,
+  "y": 1291,
+  "x": 96,
+  "word": "mirror",
+  "red": 0.1144
+ },
+ {
+  "page": 235,
+  "y": 1293,
+  "x": 564,
+  "word": "miracle",
+  "red": 0.1674
+ },
+ {
+  "page": 236,
+  "y": 233,
+  "x": 117,
+  "word": "flexible",
+  "red": 0.1388
+ },
+ {
+  "page": 236,
+  "y": 368,
+  "x": 618,
+  "word": "blast",
+  "red": 0.1802
+ },
+ {
+  "page": 236,
+  "y": 414,
+  "x": 340,
+  "word": "moreflexible",
+  "red": 0.0687
+ },
+ {
+  "page": 236,
+  "y": 532,
+  "x": 116,
+  "word": "reflect",
+  "red": 0.1418
+ },
+ {
+  "page": 236,
+  "y": 625,
+  "x": 615,
+  "word": "plastic",
+  "red": 0.1589
+ },
+ {
+  "page": 236,
+  "y": 828,
+  "x": 116,
+  "word": "elastic",
+  "red": 0.1472
+ },
+ {
+  "page": 237,
+  "y": 590,
+  "x": 96,
+  "word": "theme",
+  "red": 0.0902
+ },
+ {
+  "page": 237,
+  "y": 765,
+  "x": 100,
+  "word": "subject",
+  "red": 0.1532
+ },
+ {
+  "page": 237,
+  "y": 840,
+  "x": 568,
+  "word": "objective",
+  "red": 0.1789
+ },
+ {
+  "page": 237,
+  "y": 1201,
+  "x": 567,
+  "word": "reject",
+  "red": 0.1717
+ },
+ {
+  "page": 237,
+  "y": 1230,
+  "x": 99,
+  "word": "subjective",
+  "red": 0.1726
+ },
+ {
+  "page": 237,
+  "y": 1466,
+  "x": 99,
+  "word": "object",
+  "red": 0.0363
+ },
+ {
+  "page": 238,
+  "y": 149,
+  "x": 129,
+  "word": "inject",
+  "red": 0.0471
+ },
+ {
+  "page": 238,
+  "y": 223,
+  "x": 629,
+  "word": "eject",
+  "red": 0.131
+ },
+ {
+  "page": 238,
+  "y": 470,
+  "x": 125,
+  "word": "project",
+  "red": 0.0991
+ },
+ {
+  "page": 238,
+  "y": 984,
+  "x": 124,
+  "word": "shortage",
+  "red": 0.1465
+ },
+ {
+  "page": 238,
+  "y": 986,
+  "x": 628,
+  "word": "deficient",
+  "red": 0.1707
+ },
+ {
+  "page": 238,
+  "y": 1213,
+  "x": 129,
+  "word": "sufficient",
+  "red": 0.1408
+ },
+ {
+  "page": 238,
+  "y": 1318,
+  "x": 625,
+  "word": "proficient",
+  "red": 0.1148
+ },
+ {
+  "page": 239,
+  "y": 191,
+  "x": 572,
+  "word": "superficial",
+  "red": 0.063
+ },
+ {
+  "page": 239,
+  "y": 297,
+  "x": 107,
+  "word": "artificial",
+  "red": 0.0313
+ },
+ {
+  "page": 239,
+  "y": 542,
+  "x": 568,
+  "word": "efficient",
+  "red": 0.1343
+ },
+ {
+  "page": 239,
+  "y": 621,
+  "x": 103,
+  "word": "articulate",
+  "red": 0.0808
+ },
+ {
+  "page": 239,
+  "y": 832,
+  "x": 571,
+  "word": "fruitful",
+  "red": 0.2051
+ },
+ {
+  "page": 239,
+  "y": 1363,
+  "x": 567,
+  "word": "majority",
+  "red": 0.1007
+ },
+ {
+  "page": 239,
+  "y": 1364,
+  "x": 102,
+  "word": "minority",
+  "red": 0.1016
+ },
+ {
+  "page": 239,
+  "y": 1515,
+  "x": 568,
+  "word": "major",
+  "red": 0.0536
+ },
+ {
+  "page": 240,
+  "y": 150,
+  "x": 602,
+  "word": "medium",
+  "red": 0.1589
+ },
+ {
+  "page": 240,
+  "y": 288,
+  "x": 107,
+  "word": "minimum",
+  "red": 0.2205
+ },
+ {
+  "page": 240,
+  "y": 374,
+  "x": 603,
+  "word": "intermediate",
+  "red": 0.2145
+ },
+ {
+  "page": 240,
+  "y": 498,
+  "x": 108,
+  "word": "miniature",
+  "red": 0.2116
+ },
+ {
+  "page": 240,
+  "y": 674,
+  "x": 105,
+  "word": "maximum",
+  "red": 0.1792
+ },
+ {
+  "page": 240,
+  "y": 694,
+  "x": 602,
+  "word": "lower",
+  "red": 0.1582
+ },
+ {
+  "page": 240,
+  "y": 775,
+  "x": 34,
+  "word": "lesson",
+  "red": 0.1168
+ },
+ {
+  "page": 240,
+  "y": 1105,
+  "x": 108,
+  "word": "acrobat",
+  "red": 0.1349
+ },
+ {
+  "page": 240,
+  "y": 1179,
+  "x": 604,
+  "word": "monster",
+  "red": 0.2165
+ },
+ {
+  "page": 240,
+  "y": 1352,
+  "x": 102,
+  "word": "beat",
+  "red": 0.018
+ },
+ {
+  "page": 240,
+  "y": 1438,
+  "x": 603,
+  "word": "debate",
+  "red": 0.1438
+ },
+ {
+  "page": 241,
+  "y": 489,
+  "x": 102,
+  "word": "argument",
+  "red": 0.111
+ },
+ {
+  "page": 241,
+  "y": 524,
+  "x": 582,
+  "word": "campaign",
+  "red": 0.192
+ },
+ {
+  "page": 241,
+  "y": 676,
+  "x": 98,
+  "word": "dispute",
+  "red": 0.0785
+ },
+ {
+  "page": 241,
+  "y": 844,
+  "x": 581,
+  "word": "champion",
+  "red": 0.1387
+ },
+ {
+  "page": 241,
+  "y": 997,
+  "x": 100,
+  "word": "battle",
+  "red": 0.0922
+ },
+ {
+  "page": 241,
+  "y": 998,
+  "x": 580,
+  "word": "campus",
+  "red": 0.1172
+ },
+ {
+  "page": 241,
+  "y": 1277,
+  "x": 102,
+  "word": "combat",
+  "red": 0.0908
+ },
+ {
+  "page": 242,
+  "y": 172,
+  "x": 105,
+  "word": "reputation",
+  "red": 0.1418
+ },
+ {
+  "page": 242,
+  "y": 379,
+  "x": 602,
+  "word": "monotonous",
+  "red": 0.2109
+ },
+ {
+  "page": 242,
+  "y": 665,
+  "x": 601,
+  "word": "monopoly",
+  "red": 0.1816
+ },
+ {
+  "page": 242,
+  "y": 671,
+  "x": 104,
+  "word": "prestige",
+  "red": 0.1668
+ },
+ {
+  "page": 242,
+  "y": 1074,
+  "x": 104,
+  "word": "esteem",
+  "red": 0.1017
+ },
+ {
+  "page": 242,
+  "y": 1102,
+  "x": 599,
+  "word": "policy",
+  "red": 0.1747
+ },
+ {
+  "page": 243,
+  "y": 587,
+  "x": 113,
+  "word": "vary",
+  "red": 0.1126
+ },
+ {
+  "page": 243,
+  "y": 801,
+  "x": 574,
+  "word": "alter",
+  "red": 0.1536
+ },
+ {
+  "page": 243,
+  "y": 943,
+  "x": 119,
+  "word": "various",
+  "red": 0.1283
+ },
+ {
+  "page": 243,
+  "y": 1272,
+  "x": 120,
+  "word": "variation",
+  "red": 0.0534
+ },
+ {
+  "page": 243,
+  "y": 1286,
+  "x": 573,
+  "word": "alternative",
+  "red": 0.1716
+ },
+ {
+  "page": 243,
+  "y": 1513,
+  "x": 572,
+  "word": "switch",
+  "red": 0.0959
+ },
+ {
+  "page": 244,
+  "y": 663,
+  "x": 107,
+  "word": "convert",
+  "red": 0.1882
+ },
+ {
+  "page": 244,
+  "y": 806,
+  "x": 608,
+  "word": "diverse",
+  "red": 0.2527
+ },
+ {
+  "page": 244,
+  "y": 978,
+  "x": 104,
+  "word": "conversely",
+  "red": 0.1632
+ },
+ {
+  "page": 244,
+  "y": 1132,
+  "x": 606,
+  "word": "reverse",
+  "red": 0.2519
+ },
+ {
+  "page": 244,
+  "y": 1342,
+  "x": 102,
+  "word": "divert",
+  "red": 0.0728
+ },
+ {
+  "page": 244,
+  "y": 1417,
+  "x": 603,
+  "word": "invert",
+  "red": 0.0723
+ },
+ {
+  "page": 245,
+  "y": 207,
+  "x": 590,
+  "word": "controversy",
+  "red": 0.0398
+ },
+ {
+  "page": 245,
+  "y": 582,
+  "x": 116,
+  "word": "anniversary",
+  "red": 0.0645
+ },
+ {
+  "page": 245,
+  "y": 583,
+  "x": 589,
+  "word": "versatile",
+  "red": 0.1142
+ },
+ {
+  "page": 245,
+  "y": 883,
+  "x": 118,
+  "word": "annual",
+  "red": 0.0174
+ },
+ {
+  "page": 245,
+  "y": 1270,
+  "x": 118,
+  "word": "evolve",
+  "red": 0.0153
+ },
+ {
+  "page": 245,
+  "y": 1271,
+  "x": 588,
+  "word": "revolve",
+  "red": 0.0486
+ },
+ {
+  "page": 246,
+  "y": 227,
+  "x": 595,
+  "word": "volume",
+  "red": 0.2298
+ },
+ {
+  "page": 246,
+  "y": 263,
+  "x": 94,
+  "word": "involve",
+  "red": 0.2273
+ },
+ {
+  "page": 246,
+  "y": 855,
+  "x": 92,
+  "word": "spy",
+  "red": 0.1821
+ },
+ {
+  "page": 246,
+  "y": 1060,
+  "x": 96,
+  "word": "aspect",
+  "red": 0.2219
+ },
+ {
+  "page": 246,
+  "y": 1130,
+  "x": 595,
+  "word": "susceptible",
+  "red": 0.2533
+ },
+ {
+  "page": 246,
+  "y": 1369,
+  "x": 94,
+  "word": "suspect",
+  "red": 0.2387
+ },
+ {
+  "page": 247,
+  "y": 478,
+  "x": 118,
+  "word": "inspection",
+  "red": 0.0642
+ },
+ {
+  "page": 247,
+  "y": 540,
+  "x": 587,
+  "word": "spectacular",
+  "red": 0.0878
+ },
+ {
+  "page": 247,
+  "y": 653,
+  "x": 119,
+  "word": "respect",
+  "red": 0.0913
+ },
+ {
+  "page": 247,
+  "y": 883,
+  "x": 588,
+  "word": "perspective",
+  "red": 0.0961
+ },
+ {
+  "page": 247,
+  "y": 1000,
+  "x": 118,
+  "word": "respective",
+  "red": 0.0658
+ },
+ {
+  "page": 247,
+  "y": 1246,
+  "x": 120,
+  "word": "spectator",
+  "red": 0.0245
+ },
+ {
+  "page": 247,
+  "y": 1298,
+  "x": 588,
+  "word": "prospect",
+  "red": 0.084
+ },
+ {
+  "page": 248,
+  "y": 186,
+  "x": 621,
+  "word": "despise",
+  "red": 0.1727
+ },
+ {
+  "page": 248,
+  "y": 187,
+  "x": 130,
+  "word": "promising",
+  "red": 0.1212
+ },
+ {
+  "page": 248,
+  "y": 425,
+  "x": 129,
+  "word": "prosper",
+  "red": 0.1997
+ },
+ {
+  "page": 248,
+  "y": 483,
+  "x": 622,
+  "word": "expectation",
+  "red": 0.2114
+ },
+ {
+  "page": 248,
+  "y": 875,
+  "x": 136,
+  "word": "conspicuous",
+  "red": 0.2032
+ },
+ {
+  "page": 249,
+  "y": 692,
+  "x": 563,
+  "word": "mutual",
+  "red": 0.1215
+ },
+ {
+  "page": 249,
+  "y": 693,
+  "x": 87,
+  "word": "communicate",
+  "red": 0.1183
+ },
+ {
+  "page": 249,
+  "y": 855,
+  "x": 564,
+  "word": "community",
+  "red": 0.102
+ },
+ {
+  "page": 249,
+  "y": 1100,
+  "x": 90,
+  "word": "commute",
+  "red": 0.079
+ },
+ {
+  "page": 249,
+  "y": 1260,
+  "x": 564,
+  "word": "social",
+  "red": 0.1337
+ },
+ {
+  "page": 250,
+  "y": 150,
+  "x": 125,
+  "word": "sociable",
+  "red": 0.1361
+ },
+ {
+  "page": 250,
+  "y": 232,
+  "x": 629,
+  "word": "integrate",
+  "red": 0.2322
+ },
+ {
+  "page": 250,
+  "y": 350,
+  "x": 124,
+  "word": "associate",
+  "red": 0.2223
+ },
+ {
+  "page": 250,
+  "y": 718,
+  "x": 628,
+  "word": "emigrate",
+  "red": 0.1938
+ },
+ {
+  "page": 250,
+  "y": 800,
+  "x": 125,
+  "word": "combine",
+  "red": 0.2044
+ },
+ {
+  "page": 250,
+  "y": 1094,
+  "x": 627,
+  "word": "immigrant",
+  "red": 0.1464
+ },
+ {
+  "page": 250,
+  "y": 1215,
+  "x": 128,
+  "word": "connection",
+  "red": 0.1788
+ },
+ {
+  "page": 250,
+  "y": 1335,
+  "x": 628,
+  "word": "migrant",
+  "red": 0.1674
+ },
+ {
+  "page": 250,
+  "y": 1377,
+  "x": 123,
+  "word": "link",
+  "red": 0.0379
+ },
+ {
+  "page": 251,
+  "y": 480,
+  "x": 115,
+  "word": "segregate",
+  "red": 0.0661
+ },
+ {
+  "page": 251,
+  "y": 792,
+  "x": 575,
+  "word": "union",
+  "red": 0.1519
+ },
+ {
+  "page": 251,
+  "y": 819,
+  "x": 114,
+  "word": "segment",
+  "red": 0.0971
+ },
+ {
+  "page": 251,
+  "y": 1047,
+  "x": 575,
+  "word": "joint",
+  "red": 0.1437
+ },
+ {
+  "page": 251,
+  "y": 1123,
+  "x": 113,
+  "word": "separate",
+  "red": 0.0697
+ },
+ {
+  "page": 251,
+  "y": 1249,
+  "x": 577,
+  "word": "adjoin",
+  "red": 0.1374
+ },
+ {
+  "page": 251,
+  "y": 1516,
+  "x": 577,
+  "word": "isolate",
+  "red": 0.0932
+ },
+ {
+  "page": 252,
+  "y": 158,
+  "x": 623,
+  "word": "insulate",
+  "red": 0.2188
+ },
+ {
+  "page": 252,
+  "y": 747,
+  "x": 126,
+  "word": "random",
+  "red": 0.2452
+ },
+ {
+  "page": 252,
+  "y": 782,
+  "x": 622,
+  "word": "coincide",
+  "red": 0.2058
+ },
+ {
+  "page": 252,
+  "y": 1036,
+  "x": 125,
+  "word": "arbitrary",
+  "red": 0.1701
+ },
+ {
+  "page": 252,
+  "y": 1144,
+  "x": 623,
+  "word": "incident",
+  "red": 0.1966
+ },
+ {
+  "page": 252,
+  "y": 1340,
+  "x": 623,
+  "word": "suicide",
+  "red": 0.2125
+ },
+ {
+  "page": 252,
+  "y": 1365,
+  "x": 121,
+  "word": "casual",
+  "red": 0.1299
+ },
+ {
+  "page": 252,
+  "y": 1510,
+  "x": 620,
+  "word": "pesticide",
+  "red": 0.1159
+ },
+ {
+  "page": 253,
+  "y": 334,
+  "x": 135,
+  "word": "precise",
+  "red": 0.0371
+ },
+ {
+  "page": 253,
+  "y": 388,
+  "x": 585,
+  "word": "range",
+  "red": 0.1476
+ },
+ {
+  "page": 253,
+  "y": 608,
+  "x": 587,
+  "word": "arrange",
+  "red": 0.1844
+ },
+ {
+  "page": 253,
+  "y": 703,
+  "x": 135,
+  "word": "concise",
+  "red": 0.0644
+ },
+ {
+  "page": 253,
+  "y": 989,
+  "x": 134,
+  "word": "subtle",
+  "red": 0.117
+ },
+ {
+  "page": 253,
+  "y": 1292,
+  "x": 129,
+  "word": "territory",
+  "red": 0.045
+ },
+ {
+  "page": 253,
+  "y": 1328,
+  "x": 586,
+  "word": "gallery",
+  "red": 0.0836
+ },
+ {
+  "page": 254,
+  "y": 153,
+  "x": 618,
+  "word": "landscape",
+  "red": 0.1495
+ },
+ {
+  "page": 254,
+  "y": 189,
+  "x": 119,
+  "word": "grocery",
+  "red": 0.16
+ },
+ {
+  "page": 254,
+  "y": 415,
+  "x": 614,
+  "word": "horizon",
+  "red": 0.1815
+ },
+ {
+  "page": 254,
+  "y": 445,
+  "x": 118,
+  "word": "nursery",
+  "red": 0.2084
+ },
+ {
+  "page": 254,
+  "y": 739,
+  "x": 616,
+  "word": "orient",
+  "red": 0.1613
+ },
+ {
+  "page": 254,
+  "y": 767,
+  "x": 118,
+  "word": "scenery",
+  "red": 0.1932
+ },
+ {
+  "page": 255,
+  "y": 607,
+  "x": 119,
+  "word": "describe",
+  "red": 0.1412
+ },
+ {
+  "page": 255,
+  "y": 729,
+  "x": 580,
+  "word": "ascribe",
+  "red": 0.2076
+ },
+ {
+  "page": 255,
+  "y": 945,
+  "x": 123,
+  "word": "subscribe",
+  "red": 0.1645
+ },
+ {
+  "page": 255,
+  "y": 996,
+  "x": 578,
+  "word": "script",
+  "red": 0.1519
+ },
+ {
+  "page": 255,
+  "y": 1259,
+  "x": 579,
+  "word": "prescribe",
+  "red": 0.1124
+ },
+ {
+  "page": 255,
+  "y": 1424,
+  "x": 123,
+  "word": "inscribe",
+  "red": 0.0793
+ },
+ {
+  "page": 256,
+  "y": 155,
+  "x": 127,
+  "word": "manuscript",
+  "red": 0.0932
+ },
+ {
+  "page": 256,
+  "y": 452,
+  "x": 318,
+  "word": "gradual",
+  "red": 0.0154
+ },
+ {
+  "page": 256,
+  "y": 670,
+  "x": 124,
+  "word": "graduate",
+  "red": 0.2087
+ },
+ {
+  "page": 256,
+  "y": 854,
+  "x": 621,
+  "word": "postgraduate",
+  "red": 0.1898
+ },
+ {
+  "page": 256,
+  "y": 1047,
+  "x": 622,
+  "word": "master",
+  "red": 0.2346
+ },
+ {
+  "page": 256,
+  "y": 1330,
+  "x": 125,
+  "word": "undergraduate",
+  "red": 0.2132
+ },
+ {
+  "page": 256,
+  "y": 1507,
+  "x": 619,
+  "word": "freshman",
+  "red": 0.1328
+ },
+ {
+  "page": 256,
+  "y": 1509,
+  "x": 123,
+  "word": "bachelor",
+  "red": 0.15
+ },
+ {
+  "page": 257,
+  "y": 430,
+  "x": 112,
+  "word": "sophomore",
+  "red": 0.0476
+ },
+ {
+  "page": 257,
+  "y": 437,
+  "x": 586,
+  "word": "purchase",
+  "red": 0.0547
+ },
+ {
+  "page": 257,
+  "y": 697,
+  "x": 113,
+  "word": "junior",
+  "red": 0.0173
+ },
+ {
+  "page": 257,
+  "y": 778,
+  "x": 587,
+  "word": "trace",
+  "red": 0.1047
+ },
+ {
+  "page": 257,
+  "y": 952,
+  "x": 112,
+  "word": "senior",
+  "red": 0.0627
+ },
+ {
+  "page": 257,
+  "y": 1150,
+  "x": 590,
+  "word": "track",
+  "red": 0.0839
+ },
+ {
+  "page": 257,
+  "y": 1267,
+  "x": 117,
+  "word": "pursue",
+  "red": 0.0524
+ },
+ {
+  "page": 257,
+  "y": 1468,
+  "x": 586,
+  "word": "trail",
+  "red": 0.051
+ },
+ {
+  "page": 258,
+  "y": 580,
+  "x": 122,
+  "word": "kidnap",
+  "red": 0.2292
+ },
+ {
+  "page": 258,
+  "y": 619,
+  "x": 621,
+  "word": "assist",
+  "red": 0.2259
+ },
+ {
+  "page": 258,
+  "y": 883,
+  "x": 128,
+  "word": "boycott",
+  "red": 0.267
+ },
+ {
+  "page": 258,
+  "y": 1034,
+  "x": 620,
+  "word": "persist",
+  "red": 0.1904
+ },
+ {
+  "page": 258,
+  "y": 1215,
+  "x": 126,
+  "word": "resist",
+  "red": 0.1598
+ },
+ {
+  "page": 258,
+  "y": 1378,
+  "x": 624,
+  "word": "persevere",
+  "red": 0.2974
+ },
+ {
+  "page": 259,
+  "y": 184,
+  "x": 566,
+  "word": "consistent",
+  "red": 0.0916
+ },
+ {
+  "page": 259,
+  "y": 296,
+  "x": 70,
+  "word": "consist",
+  "red": 0.0304
+ },
+ {
+  "page": 259,
+  "y": 897,
+  "x": 68,
+  "word": "stock",
+  "red": 0.1074
+ },
+ {
+  "page": 259,
+  "y": 976,
+  "x": 568,
+  "word": "disrupt",
+  "red": 0.2054
+ },
+ {
+  "page": 259,
+  "y": 1319,
+  "x": 68,
+  "word": "bankrupt",
+  "red": 0.0999
+ },
+ {
+  "page": 259,
+  "y": 1362,
+  "x": 565,
+  "word": "erupt",
+  "red": 0.1971
+ },
+ {
+  "page": 260,
+  "y": 273,
+  "x": 106,
+  "word": "corrupt",
+  "red": 0.182
+ },
+ {
+  "page": 260,
+  "y": 310,
+  "x": 600,
+  "word": "rotate",
+  "red": 0.2204
+ },
+ {
+  "page": 260,
+  "y": 678,
+  "x": 598,
+  "word": "bribe",
+  "red": 0.1771
+ },
+ {
+  "page": 260,
+  "y": 718,
+  "x": 105,
+  "word": "rot",
+  "red": 0.1373
+ },
+ {
+  "page": 260,
+  "y": 1169,
+  "x": 109,
+  "word": "interrupt",
+  "red": 0.1117
+ },
+ {
+  "page": 260,
+  "y": 1466,
+  "x": 107,
+  "word": "interfere",
+  "red": 0.0552
+ },
+ {
+  "page": 261,
+  "y": 425,
+  "x": 579,
+  "word": "journal",
+  "red": 0.0571
+ },
+ {
+  "page": 261,
+  "y": 570,
+  "x": 78,
+  "word": "interval",
+  "red": 0.0287
+ },
+ {
+  "page": 261,
+  "y": 818,
+  "x": 578,
+  "word": "edit",
+  "red": 0.0373
+ },
+ {
+  "page": 261,
+  "y": 833,
+  "x": 83,
+  "word": "interpret",
+  "red": 0.0245
+ },
+ {
+  "page": 261,
+  "y": 1096,
+  "x": 583,
+  "word": "version",
+  "red": 0.0411
+ },
+ {
+  "page": 262,
+  "y": 552,
+  "x": 125,
+  "word": "assert",
+  "red": 0.1853
+ },
+ {
+  "page": 262,
+  "y": 554,
+  "x": 631,
+  "word": "exsert",
+  "red": 0.215
+ },
+ {
+  "page": 262,
+  "y": 736,
+  "x": 632,
+  "word": "insert",
+  "red": 0.2173
+ },
+ {
+  "page": 262,
+  "y": 1008,
+  "x": 132,
+  "word": "desert",
+  "red": 0.2385
+ },
+ {
+  "page": 262,
+  "y": 1076,
+  "x": 629,
+  "word": "insect",
+  "red": 0.2123
+ },
+ {
+  "page": 262,
+  "y": 1309,
+  "x": 130,
+  "word": "dessert",
+  "red": 0.2123
+ },
+ {
+  "page": 262,
+  "y": 1340,
+  "x": 631,
+  "word": "worm",
+  "red": 0.2373
+ },
+ {
+  "page": 263,
+  "y": 378,
+  "x": 576,
+  "word": "acclaim",
+  "red": 0.0374
+ },
+ {
+  "page": 263,
+  "y": 645,
+  "x": 576,
+  "word": "declaim",
+  "red": 0.1078
+ },
+ {
+  "page": 263,
+  "y": 658,
+  "x": 94,
+  "word": "proclaim",
+  "red": 0.0356
+ },
+ {
+  "page": 263,
+  "y": 950,
+  "x": 578,
+  "word": "declare",
+  "red": 0.0757
+ },
+ {
+  "page": 263,
+  "y": 1004,
+  "x": 97,
+  "word": "reclaim",
+  "red": 0.0423
+ },
+ {
+  "page": 264,
+  "y": 150,
+  "x": 624,
+  "word": "advertise",
+  "red": 0.1102
+ },
+ {
+  "page": 264,
+  "y": 563,
+  "x": 748,
+  "word": "skilled",
+  "red": 0.0185
+ },
+ {
+  "page": 264,
+  "y": 670,
+  "x": 125,
+  "word": "confess",
+  "red": 0.2146
+ },
+ {
+  "page": 264,
+  "y": 708,
+  "x": 623,
+  "word": "occupy",
+  "red": 0.1975
+ },
+ {
+  "page": 264,
+  "y": 953,
+  "x": 625,
+  "word": "amateur",
+  "red": 0.202
+ },
+ {
+  "page": 264,
+  "y": 1010,
+  "x": 123,
+  "word": "profession",
+  "red": 0.1221
+ },
+ {
+  "page": 264,
+  "y": 1299,
+  "x": 629,
+  "word": "layman",
+  "red": 0.1887
+ },
+ {
+  "page": 264,
+  "y": 1357,
+  "x": 125,
+  "word": "occupation",
+  "red": 0.1439
+ },
+ {
+  "page": 265,
+  "y": 199,
+  "x": 560,
+  "word": "sophisticated",
+  "red": 0.0414
+ },
+ {
+  "page": 265,
+  "y": 445,
+  "x": 106,
+  "word": "skilled",
+  "red": 0.029
+ },
+ {
+  "page": 265,
+  "y": 914,
+  "x": 106,
+  "word": "sane",
+  "red": 0.069
+ },
+ {
+  "page": 265,
+  "y": 1164,
+  "x": 558,
+  "word": "wise",
+  "red": 0.052
+ },
+ {
+  "page": 265,
+  "y": 1199,
+  "x": 110,
+  "word": "renaissance",
+  "red": 0.0989
+ },
+ {
+  "page": 265,
+  "y": 1322,
+  "x": 559,
+  "word": "wisdom",
+  "red": 0.0763
+ },
+ {
+  "page": 265,
+  "y": 1511,
+  "x": 113,
+  "word": "intelligent",
+  "red": 0.0211
+ },
+ {
+  "page": 266,
+  "y": 149,
+  "x": 125,
+  "word": "intellectual",
+  "red": 0.2466
+ },
+ {
+  "page": 266,
+  "y": 193,
+  "x": 625,
+  "word": "select",
+  "red": 0.2682
+ },
+ {
+  "page": 266,
+  "y": 453,
+  "x": 124,
+  "word": "lecture",
+  "red": 0.2788
+ },
+ {
+  "page": 266,
+  "y": 541,
+  "x": 627,
+  "word": "elect",
+  "red": 0.2633
+ },
+ {
+  "page": 266,
+  "y": 793,
+  "x": 125,
+  "word": "dialect",
+  "red": 0.2525
+ },
+ {
+  "page": 266,
+  "y": 890,
+  "x": 627,
+  "word": "vote",
+  "red": 0.2142
+ },
+ {
+  "page": 266,
+  "y": 1134,
+  "x": 126,
+  "word": "collect",
+  "red": 0.2439
+ },
+ {
+  "page": 266,
+  "y": 1198,
+  "x": 625,
+  "word": "veto",
+  "red": 0.2414
+ },
+ {
+  "page": 266,
+  "y": 1502,
+  "x": 622,
+  "word": "deny",
+  "red": 0.137
+ },
+ {
+  "page": 267,
+  "y": 500,
+  "x": 78,
+  "word": "reserve",
+  "red": 0.1073
+ },
+ {
+  "page": 267,
+  "y": 608,
+  "x": 562,
+  "word": "conserve",
+  "red": 0.1541
+ },
+ {
+  "page": 267,
+  "y": 893,
+  "x": 80,
+  "word": "observe",
+  "red": 0.1031
+ },
+ {
+  "page": 267,
+  "y": 1076,
+  "x": 563,
+  "word": "preserve",
+  "red": 0.1385
+ },
+ {
+  "page": 267,
+  "y": 1318,
+  "x": 79,
+  "word": "deserve",
+  "red": 0.0512
+ },
+ {
+  "page": 267,
+  "y": 1390,
+  "x": 562,
+  "word": "reservoir",
+  "red": 0.0804
+ },
+ {
+  "page": 268,
+  "y": 500,
+  "x": 114,
+  "word": "undermine",
+  "red": 0.1709
+ },
+ {
+  "page": 268,
+  "y": 748,
+  "x": 616,
+  "word": "overtake",
+  "red": 0.1862
+ },
+ {
+  "page": 268,
+  "y": 1000,
+  "x": 644,
+  "word": "germany rapidly overtook",
+  "red": 0.0312
+ },
+ {
+  "page": 268,
+  "y": 1121,
+  "x": 618,
+  "word": "overpass",
+  "red": 0.2034
+ },
+ {
+  "page": 268,
+  "y": 1139,
+  "x": 120,
+  "word": "undercut",
+  "red": 0.1402
+ },
+ {
+  "page": 268,
+  "y": 1296,
+  "x": 617,
+  "word": "outline",
+  "red": 0.1522
+ },
+ {
+  "page": 268,
+  "y": 1432,
+  "x": 118,
+  "word": "undertake",
+  "red": 0.163
+ },
+ {
+  "page": 269,
+  "y": 238,
+  "x": 79,
+  "word": "outbreak",
+  "red": 0.0196
+ },
+ {
+  "page": 269,
+  "y": 275,
+  "x": 571,
+  "word": "outcome",
+  "red": 0.063
+ },
+ {
+  "page": 269,
+  "y": 513,
+  "x": 572,
+  "word": "deadline",
+  "red": 0.1517
+ },
+ {
+  "page": 269,
+  "y": 514,
+  "x": 81,
+  "word": "outset",
+  "red": 0.0957
+ },
+ {
+  "page": 269,
+  "y": 716,
+  "x": 84,
+  "word": "outlet",
+  "red": 0.125
+ },
+ {
+  "page": 269,
+  "y": 848,
+  "x": 571,
+  "word": "headline",
+  "red": 0.0644
+ },
+ {
+  "page": 269,
+  "y": 1013,
+  "x": 84,
+  "word": "outweigh",
+  "red": 0.0711
+ },
+ {
+  "page": 270,
+  "y": 548,
+  "x": 103,
+  "word": "forth",
+  "red": 0.2046
+ },
+ {
+  "page": 270,
+  "y": 808,
+  "x": 605,
+  "word": "forecast",
+  "red": 0.1623
+ },
+ {
+  "page": 270,
+  "y": 848,
+  "x": 107,
+  "word": "foresee",
+  "red": 0.2413
+ },
+ {
+  "page": 270,
+  "y": 1342,
+  "x": 104,
+  "word": "forehead",
+  "red": 0.2238
+ },
+ {
+  "page": 270,
+  "y": 1390,
+  "x": 606,
+  "word": "cast",
+  "red": 0.1651
+ },
+ {
+  "page": 270,
+  "y": 1508,
+  "x": 107,
+  "word": "foremost",
+  "red": 0.2301
+ },
+ {
+  "page": 271,
+  "y": 278,
+  "x": 99,
+  "word": "broadcast",
+  "red": 0.0472
+ },
+ {
+  "page": 271,
+  "y": 689,
+  "x": 100,
+  "word": "import",
+  "red": 0.0872
+ },
+ {
+  "page": 271,
+  "y": 766,
+  "x": 570,
+  "word": "proportion",
+  "red": 0.1575
+ },
+ {
+  "page": 271,
+  "y": 1036,
+  "x": 98,
+  "word": "export",
+  "red": 0.0934
+ },
+ {
+  "page": 271,
+  "y": 1182,
+  "x": 569,
+  "word": "portable",
+  "red": 0.1202
+ },
+ {
+  "page": 271,
+  "y": 1340,
+  "x": 102,
+  "word": "portion",
+  "red": 0.1135
+ },
+ {
+  "page": 271,
+  "y": 1514,
+  "x": 565,
+  "word": "portray",
+  "red": 0.0762
+ },
+ {
+  "page": 272,
+  "y": 514,
+  "x": 119,
+  "word": "depict",
+  "red": 0.2069
+ },
+ {
+  "page": 272,
+  "y": 676,
+  "x": 117,
+  "word": "trait",
+  "red": 0.1831
+ },
+ {
+  "page": 272,
+  "y": 803,
+  "x": 622,
+  "word": "feature",
+  "red": 0.1671
+ },
+ {
+  "page": 272,
+  "y": 972,
+  "x": 117,
+  "word": "character",
+  "red": 0.1705
+ },
+ {
+  "page": 272,
+  "y": 1186,
+  "x": 351,
+  "word": "item",
+  "red": 0.0437
+ },
+ {
+  "page": 272,
+  "y": 1279,
+  "x": 612,
+  "word": "draft",
+  "red": 0.0221
+ },
+ {
+  "page": 272,
+  "y": 1383,
+  "x": 114,
+  "word": "provision",
+  "red": 0.1256
+ },
+ {
+  "page": 273,
+  "y": 541,
+  "x": 584,
+  "word": "draft",
+  "red": 0.0999
+ },
+ {
+  "page": 273,
+  "y": 694,
+  "x": 109,
+  "word": "mandate",
+  "red": 0.076
+ },
+ {
+  "page": 273,
+  "y": 802,
+  "x": 584,
+  "word": "sketch",
+  "red": 0.1467
+ },
+ {
+  "page": 273,
+  "y": 928,
+  "x": 106,
+  "word": "statute",
+  "red": 0.0931
+ },
+ {
+  "page": 273,
+  "y": 963,
+  "x": 582,
+  "word": "drift",
+  "red": 0.072
+ },
+ {
+  "page": 273,
+  "y": 1218,
+  "x": 582,
+  "word": "float",
+  "red": 0.1017
+ },
+ {
+  "page": 273,
+  "y": 1298,
+  "x": 107,
+  "word": "code",
+  "red": 0.0415
+ },
+ {
+  "page": 274,
+  "y": 393,
+  "x": 107,
+  "word": "oblige",
+  "red": 0.1978
+ },
+ {
+  "page": 274,
+  "y": 677,
+  "x": 605,
+  "word": "affiliate",
+  "red": 0.2633
+ },
+ {
+  "page": 274,
+  "y": 831,
+  "x": 111,
+  "word": "constitute",
+  "red": 0.2687
+ },
+ {
+  "page": 274,
+  "y": 930,
+  "x": 781,
+  "word": "affiliates",
+  "red": 0.1357
+ },
+ {
+  "page": 274,
+  "y": 1162,
+  "x": 605,
+  "word": "substitute",
+  "red": 0.236
+ },
+ {
+  "page": 274,
+  "y": 1180,
+  "x": 109,
+  "word": "constitution",
+  "red": 0.2008
+ },
+ {
+  "page": 274,
+  "y": 1420,
+  "x": 603,
+  "word": "replace",
+  "red": 0.2056
+ },
+ {
+  "page": 274,
+  "y": 1512,
+  "x": 108,
+  "word": "institute",
+  "red": 0.0738
+ },
+ {
+  "page": 275,
+  "y": 623,
+  "x": 83,
+  "word": "displace",
+  "red": 0.1301
+ },
+ {
+  "page": 275,
+  "y": 938,
+  "x": 87,
+  "word": "obedient",
+  "red": 0.1572
+ },
+ {
+  "page": 275,
+  "y": 975,
+  "x": 572,
+  "word": "comply",
+  "red": 0.1881
+ },
+ {
+  "page": 275,
+  "y": 1230,
+  "x": 87,
+  "word": "abide",
+  "red": 0.1496
+ },
+ {
+  "page": 276,
+  "y": 594,
+  "x": 125,
+  "word": "valid",
+  "red": 0.1939
+ },
+ {
+  "page": 276,
+  "y": 634,
+  "x": 630,
+  "word": "consolidate",
+  "red": 0.2672
+ },
+ {
+  "page": 276,
+  "y": 1007,
+  "x": 630,
+  "word": "witness",
+  "red": 0.2056
+ },
+ {
+  "page": 276,
+  "y": 1011,
+  "x": 123,
+  "word": "invalid",
+  "red": 0.1929
+ },
+ {
+  "page": 276,
+  "y": 1333,
+  "x": 120,
+  "word": "solid",
+  "red": 0.1562
+ },
+ {
+  "page": 276,
+  "y": 1339,
+  "x": 626,
+  "word": "testify",
+  "red": 0.1945
+ },
+ {
+  "page": 277,
+  "y": 344,
+  "x": 100,
+  "word": "testimony",
+  "red": 0.0554
+ },
+ {
+  "page": 277,
+  "y": 445,
+  "x": 590,
+  "word": "simplify",
+  "red": 0.0651
+ },
+ {
+  "page": 277,
+  "y": 612,
+  "x": 104,
+  "word": "warrant",
+  "red": 0.0182
+ },
+ {
+  "page": 277,
+  "y": 786,
+  "x": 589,
+  "word": "clarify",
+  "red": 0.1109
+ },
+ {
+  "page": 277,
+  "y": 1121,
+  "x": 589,
+  "word": "clarity",
+  "red": 0.0947
+ },
+ {
+  "page": 277,
+  "y": 1242,
+  "x": 104,
+  "word": "verify",
+  "red": 0.0422
+ },
+ {
+  "page": 278,
+  "y": 300,
+  "x": 610,
+  "word": "verdict",
+  "red": 0.1852
+ },
+ {
+  "page": 278,
+  "y": 558,
+  "x": 103,
+  "word": "prosecute",
+  "red": 0.1763
+ },
+ {
+  "page": 278,
+  "y": 599,
+  "x": 609,
+  "word": "sue",
+  "red": 0.2061
+ },
+ {
+  "page": 278,
+  "y": 874,
+  "x": 102,
+  "word": "convict",
+  "red": 0.1617
+ },
+ {
+  "page": 278,
+  "y": 1360,
+  "x": 104,
+  "word": "court",
+  "red": 0.1616
+ },
+ {
+  "page": 278,
+  "y": 1436,
+  "x": 604,
+  "word": "jury",
+  "red": 0.1124
+ },
+ {
+  "page": 279,
+  "y": 253,
+  "x": 563,
+  "word": "penalty",
+  "red": 0.0504
+ },
+ {
+  "page": 279,
+  "y": 666,
+  "x": 94,
+  "word": "justice",
+  "red": 0.0669
+ },
+ {
+  "page": 279,
+  "y": 670,
+  "x": 566,
+  "word": "execute",
+  "red": 0.1645
+ },
+ {
+  "page": 279,
+  "y": 1001,
+  "x": 94,
+  "word": "justify",
+  "red": 0.0665
+ },
+ {
+  "page": 279,
+  "y": 1081,
+  "x": 566,
+  "word": "executive",
+  "red": 0.1626
+ },
+ {
+  "page": 279,
+  "y": 1366,
+  "x": 96,
+  "word": "adjust",
+  "red": 0.0873
+ },
+ {
+  "page": 280,
+  "y": 453,
+  "x": 107,
+  "word": "crime",
+  "red": 0.1506
+ },
+ {
+  "page": 280,
+  "y": 607,
+  "x": 606,
+  "word": "surrender",
+  "red": 0.188
+ },
+ {
+  "page": 280,
+  "y": 770,
+  "x": 608,
+  "word": "victim",
+  "red": 0.2013
+ },
+ {
+  "page": 280,
+  "y": 951,
+  "x": 108,
+  "word": "discriminate",
+  "red": 0.2588
+ },
+ {
+  "page": 280,
+  "y": 1067,
+  "x": 605,
+  "word": "sacrifice",
+  "red": 0.1847
+ },
+ {
+  "page": 280,
+  "y": 1367,
+  "x": 103,
+  "word": "condemn",
+  "red": 0.2146
+ },
+ {
+  "page": 280,
+  "y": 1404,
+  "x": 606,
+  "word": "guilty",
+  "red": 0.2051
+ },
+ {
+  "page": 281,
+  "y": 319,
+  "x": 567,
+  "word": "decent",
+  "red": 0.0607
+ },
+ {
+  "page": 281,
+  "y": 579,
+  "x": 91,
+  "word": "innocent",
+  "red": 0.0767
+ },
+ {
+  "page": 281,
+  "y": 812,
+  "x": 567,
+  "word": "percentage",
+  "red": 0.1489
+ },
+ {
+  "page": 281,
+  "y": 957,
+  "x": 91,
+  "word": "incentive",
+  "red": 0.1264
+ },
+ {
+  "page": 281,
+  "y": 1011,
+  "x": 566,
+  "word": "percent",
+  "red": 0.1201
+ },
+ {
+  "page": 281,
+  "y": 1439,
+  "x": 93,
+  "word": "nevertheless",
+  "red": 0.0789
+ },
+ {
+  "page": 282,
+  "y": 156,
+  "x": 129,
+  "word": "besides",
+  "red": 0.1606
+ },
+ {
+  "page": 282,
+  "y": 161,
+  "x": 632,
+  "word": "lest",
+  "red": 0.1733
+ },
+ {
+  "page": 282,
+  "y": 319,
+  "x": 128,
+  "word": "furthermore",
+  "red": 0.1831
+ },
+ {
+  "page": 282,
+  "y": 360,
+  "x": 633,
+  "word": "otherwise",
+  "red": 0.2284
+ },
+ {
+  "page": 283,
+  "y": 360,
+  "x": 371,
+  "word": "part",
+  "red": 0.3046
+ },
+ {
+  "page": 286,
+  "y": 324,
+  "x": 50,
+  "word": "lessons",
+  "red": 0.1003
+ },
+ {
+  "page": 290,
+  "y": 227,
+  "x": 29,
+  "word": "unit",
+  "red": 0.4936
+ },
+ {
+  "page": 290,
+  "y": 319,
+  "x": 28,
+  "word": "lessons",
+  "red": 0.0823
+ },
+ {
+  "page": 292,
+  "y": 349,
+  "x": 54,
+  "word": "lessons",
+  "red": 0.0632
+ },
+ {
+  "page": 294,
+  "y": 232,
+  "x": 27,
+  "word": "unit",
+  "red": 0.1237
+ },
+ {
+  "page": 296,
+  "y": 367,
+  "x": 51,
+  "word": "lessons",
+  "red": 0.1328
+ },
+ {
+  "page": 304,
+  "y": 280,
+  "x": 38,
+  "word": "nit",
+  "red": 0.2196
+ },
+ {
+  "page": 304,
+  "y": 352,
+  "x": 35,
+  "word": "lessons",
+  "red": 0.0157
+ },
+ {
+  "page": 306,
+  "y": 343,
+  "x": 46,
+  "word": "lessons",
+  "red": 0.0631
+ },
+ {
+  "page": 308,
+  "y": 252,
+  "x": 49,
+  "word": "nit",
+  "red": 0.0592
+ },
+ {
+  "page": 312,
+  "y": 339,
+  "x": 43,
+  "word": "lessons",
+  "red": 0.0291
+ },
+ {
+  "page": 314,
+  "y": 370,
+  "x": 51,
+  "word": "lessons",
+  "red": 0.0209
+ },
+ {
+  "page": 318,
+  "y": 317,
+  "x": 27,
+  "word": "lessons",
+  "red": 0.0174
+ },
+ {
+  "page": 322,
+  "y": 369,
+  "x": 42,
+  "word": "lessons",
+  "red": 0.041
+ },
+ {
+  "page": 324,
+  "y": 369,
+  "x": 441,
+  "word": "part",
+  "red": 0.6546
+ },
+ {
+  "page": 326,
+  "y": 312,
+  "x": 56,
+  "word": "unit",
+  "red": 0.3572
+ },
+ {
+  "page": 328,
+  "y": 289,
+  "x": 53,
+  "word": "unit",
+  "red": 0.6755
+ },
+ {
+  "page": 332,
+  "y": 288,
+  "x": 56,
+  "word": "unit",
+  "red": 0.7222
+ }
+]

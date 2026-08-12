@@ -206,6 +206,11 @@ Page({
     // ★ 刷新会员态（支付后/后台回来）
     this._refreshArticleVip()
     this.setData({ aiBtnHidden: !!wx.getStorageSync('hide_ai_btn') })
+    // ★ 修复：从后台/切页回来时，恢复计时器（onHide 已停止，避免"退出还在计时"）
+    if (this._phase && this._phase !== 'done' && !this.data.showFinish) {
+      if (this._totalRemaining > 0 && !this._totalTimer) this.resumeTotalTimer()
+      if (this._phaseRemaining > 0 && !this._phaseTimer) this.resumePhaseTimer()
+    }
   },
 
   /* ====== AI 造句生成短文按钮：锁定/隐藏/付费 ====== */
@@ -236,7 +241,7 @@ Page({
     this.setData({ showSentencePaywall: false })
   },
 
-  onHide() { this.saveProgress(); this._commitStudiedWords() },
+  onHide() { this.saveProgress(); this._commitStudiedWords(); this.stopAllTimers() },
   onUnload() { this.saveProgress(); this._commitStudiedWords(); this.stopAllTimers() },
 
   loadWords(part) {
@@ -521,8 +526,14 @@ Page({
   /** 跳转到 A-Z 索引指定的单词 */
   _jumpToAZWord: function (targetIndex) {
     if (targetIndex < 0 || targetIndex >= this._allWords.length) return
-    // 更新 _cursor 和 _localIdx
-    this._cursor = targetIndex
+    // ★ 修复：A-Z 跳转只是"查看"，不改变学习进度！
+    //   之前 _cursor = targetIndex 会把"跳到哪"当作"学到哪"，
+    //   导致没学过的词被 _commitStudiedWords(0..cursor) 误标记为已背（用户反馈：背20个变35个）
+    //   这里保存原进度位置，跳转仅展示该词，不推进已学边界
+    this._jumpFromCursor = this._cursor
+    this._jumpFromLocalIdx = this._localIdx
+    this._jumpFromPhase = this._phase
+    // 仅临时更新展示（不改 _cursor 已学语义）
     this._localIdx = 0
     this._displayWords = this._allWords.slice(targetIndex)
     var w = this._allWords[targetIndex]
@@ -616,13 +627,15 @@ Page({
       this._refreshCurrentConfusables()
       this._playCurrentWord()
 
-      // 恢复计时器
+      // 恢复计时器：接着上次剩余时间继续走，不重置
       this._phaseRemaining = saved.phaseRemaining
       this._totalRemaining = saved.totalRemaining
       if (saved.totalRemaining > 0) this.resumeTotalTimer()
       if (saved.phaseRemaining > 0) this.resumePhaseTimer()
 
-      wx.showToast({ title: '已恢复上次学习进度', icon: 'none', duration: 1500 })
+      // ★ 提示语带上剩余时间：避免用户疑惑"标题写 5 分钟学习，倒计时就该从 5 分钟开始"
+      var remainMin = Math.ceil((saved.phaseRemaining || 0) / 60)
+      wx.showToast({ title: '已恢复上次进度，本组剩余 ' + remainMin + ' 分钟', icon: 'none', duration: 2000 })
       return true
     } catch (e) {}
     return false
@@ -876,6 +889,11 @@ Page({
   },
 
   onRemember() {
+    // ★ 修复：如果当前处于 A-Z 跳转查看态，先恢复跳转前的学习位置再继续
+    if (this._jumpFromCursor !== undefined) {
+      this._restoreAfterJump()
+      return
+    }
     this._checkSmartRepeat()
     this._commitHesitation()
     if (this._phase !== 'study' && this._phase !== 'review') return
@@ -1116,8 +1134,41 @@ Page({
     } catch (e) {}
   },
 
+  /** ★ A-Z 跳转查看后，恢复跳转前的学习位置（记得/上一个时调用） */
+  _restoreAfterJump() {
+    this._cursor = this._jumpFromCursor
+    this._localIdx = this._jumpFromLocalIdx || 0
+    this._phase = this._jumpFromPhase || this._phase
+    // 恢复正确的展示列表
+    if (this._phase === 'review') {
+      const end = Math.max(this._cursor, this._studyMax)
+      this._displayWords = this._allWords.slice(this._groupStart, end)
+    } else {
+      this._displayWords = this._allWords.slice(this._cursor)
+    }
+    if (this._localIdx >= this._displayWords.length) this._localIdx = 0
+    this._jumpFromCursor = undefined
+    this._jumpFromLocalIdx = undefined
+    this._jumpFromPhase = undefined
+    this.setData({
+      currentWord: this._displayWords[this._localIdx],
+      wordIndex: this._localIdx,
+      localTotal: this._displayWords.length,
+      showMeaning: this._phase === 'study' && this._isFirstEncounter(this._displayWords[this._localIdx])
+    })
+    this._wordShowTime = Date.now()
+    this._updateCurrentExample()
+    this._refreshCurrentConfusables()
+    this._playCurrentWord()
+  },
+
   /** 回退到上一个单词 */
   onPrevious() {
+    // ★ 修复：A-Z 跳转查看态 → 先恢复学习位置（同 onRemember）
+    if (this._jumpFromCursor !== undefined) {
+      this._restoreAfterJump()
+      return
+    }
     this._commitHesitation()
     if (this._localIdx <= 0) return
     this._localIdx--
@@ -1143,13 +1194,16 @@ Page({
 
   /** 将已学完的单词标记为 stage=2，立即持久化（仅从未学过的词） */
   _commitStudiedWords() {
-    if (this._cursor <= 0) return
+    // ★ 修复：提交范围 = 真正学到的位置 _studyMax（而非 _cursor）
+    //   _cursor 可能被 A-Z 跳转/后退影响，_studyMax 只在"记得"推进时更新（最可靠）
+    var commitEnd = Math.max(this._studyMax, this._cursor)
+    if (commitEnd <= 0) return
     const progress = dataManager.getProgress()
     const now = Date.now()
     let committedNew = 0  // ★ 本次新标记 stage=2 的单词数
     let alreadyDone = 0   // ★ 已经有 stage>=2 的单词数（跳过）
     // 使用当前时间而非 _sessionStart：跨天续学时确保复习时间线从实际学习日算起
-    for (let i = 0; i < this._cursor; i++) {
+    for (let i = 0; i < commitEnd; i++) {
       const w = this._allWords[i]
       const wp = progress[w.id]
       if (!wp) {

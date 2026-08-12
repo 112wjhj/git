@@ -83,7 +83,7 @@ Page({
     paragraphs: [],
     // ★ 全屏阅读器（"去你的岛"风格专属）
     fullscreenReader: false,
-    fsBgImage: '',      // 全屏背景图
+
     fsParagraphs: [],   // 全屏阅读正文（简化版段落）
     fsTitle: '',
     fsGolden: '',
@@ -97,7 +97,9 @@ Page({
     // ★ 长按截图预览弹层
     fsPreviewShow: false,  // 预览弹层是否显示
     fsPreviewPath: '',     // 预览图路径
+    fsPreviewFailed: false,// 截图失败（弹层保留，显示失败提示+退出）
     fsSparkling: false,    // 星光闪烁效果中
+    fsCapturing: false,    // ★ 截图 canvas 是否在绘制中（绘制完立即移除，防止真机 opacity:0 失效全屏显示）
 
     // ===== 历史 =====
     history: [],
@@ -107,6 +109,10 @@ Page({
 
     // ===== 付费弹窗 =====
     showPaywall: false,
+
+    // ===== ★ 去你的岛分享解锁弹窗（每日免费1次 + 严格分享验证） =====
+    showQunidaoShare: false,    // 分享解锁弹窗
+    qunidaoSharing: false,      // 验证中
 
     // ===== 成就系统 =====
     achievementInfo: null,
@@ -127,14 +133,76 @@ Page({
   _allLearnedWords: [],
   _meaningMap: {},
 
-  onLoad() {
+  onLoad(options) {
     var genres = aiArticleService.getAllGenres()
     var todayGenre = aiArticleService.getTodayGenre()
     this.setData({ genres: genres, todayGenre: todayGenre })
 
+    // ★ 去你的岛严格分享验证：从群卡片点回会带 shareTicket
+    //   → getShareInfo 解密 → 云函数 verifyShare → 解锁 1 次
+    if (options && options.shareTicket) {
+      this._verifyQunidaoShare(options.shareTicket)
+    }
+
     // ★ 延迟初始化：让 onLoad 立即返回，不阻塞 Tab 切换
     var self = this
     setTimeout(function () { self._initData() }, 0)
+  },
+
+  /** ★ 严格分享验证：shareTicket → getShareInfo → 云函数解密 → 解锁 */
+  _verifyQunidaoShare(shareTicket) {
+    var self = this
+    wx.showLoading({ title: '验证分享...', mask: true })
+    wx.getShareInfo({
+      shareTicket: shareTicket,
+      success: function (res) {
+        if (!res.encryptedData || !res.iv) {
+          wx.hideLoading()
+          wx.showToast({ title: '验证失败，请重新分享', icon: 'none' })
+          return
+        }
+        wx.cloud.callFunction({
+          name: 'unlockContent',
+          data: { action: 'verifyShare', encryptedData: res.encryptedData, iv: res.iv }
+        }).then(function (r) {
+          wx.hideLoading()
+          var result = r && r.result
+          if (result && result.ok && result.verified) {
+            // 解锁成功：清掉今日已用标记，允许再生成
+            var today = new Date()
+            var todayStr = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate()
+            try {
+              wx.setStorageSync('qb_qunidao_daily_' + todayStr, 0)
+            } catch (e) {}
+            wx.showModal({
+              title: '✅ 分享验证成功',
+              content: '感谢分享！已解锁 1 次"去你的岛"生成额度，现在可以继续生成啦',
+              confirmText: '继续生成',
+              cancelText: '稍后',
+              success: function (m) {
+                if (m.confirm && self.data.selectedGenre === 'qunidao') {
+                  self.onGenerate()
+                }
+              }
+            })
+          } else {
+            var tip = (result && result.error) || '验证失败'
+            wx.showModal({
+              title: '未能解锁',
+              content: tip + '\n请确认：1) 分享到微信群 2) 从群里的卡片点回小程序',
+              showCancel: false
+            })
+          }
+        }).catch(function () {
+          wx.hideLoading()
+          wx.showToast({ title: '验证失败，请重试', icon: 'none' })
+        })
+      },
+      fail: function () {
+        wx.hideLoading()
+        wx.showToast({ title: '获取分享信息失败', icon: 'none' })
+      }
+    })
   },
 
   onShow() {
@@ -184,6 +252,9 @@ Page({
   _openFullscreenReader(prepared) {
     if (!prepared || !prepared.paragraphs) return
     var self = this
+    // ★ 打开全屏阅读器时，关闭可能残留的海报弹层 + 重置预览弹层
+    //   （用户反馈：长按时出现"半屏海报"——那是之前点"炫耀一下"没关，被误当成截图）
+    this.setData({ posterShow: false, fsPreviewShow: false, fsPreviewPath: '', fsSparkling: false })
     // 1. 正文：单词带空格拼接 + 保留中文译文
     var fsParas = prepared.paragraphs.map(function (p) {
       var txt = ''
@@ -238,7 +309,6 @@ Page({
 
     this.setData({
       fullscreenReader: true,
-      fsBgImage: '/images/fs_bg_qunidao.png',   // ★ 先显示本地兜底图，AI 图异步替换
       fsParagraphs: fsParas,
       fsTitle: prepared.title || '',
       fsGolden: prepared.goldenLine || '',
@@ -250,56 +320,7 @@ Page({
       fsCanvasW: winW,   // 截图 canvas 按屏幕尺寸
       fsCanvasH: winH
     })
-    // ★ 异步加载 AI 生成的背景图（缓存到本地，成功后替换）
-    this._loadFsBg()
-  },
-
-  /** ★ AI 生成全屏背景图（懒加载 + 本地缓存） */
-  _loadFsBg() {
-    var self = this
-    // ★ 本地缓存优先（带版本号 v2：旧暗图缓存失效，重新生成亮图）
-    var cacheKey = 'qb_fs_bg'
-    try {
-      var cached = wx.getStorageSync(cacheKey)
-      if (cached && cached.filePath && cached.version === 'v2') {
-        this.setData({ fsBgImage: cached.filePath })
-        return
-      }
-    } catch (e) {}
-    // 无缓存 / 旧版本 → 调用生图云函数（亮色梦幻风）
-    wx.cloud.callFunction({
-      name: 'generateImage-ujRnxk',
-      data: {
-        prompt: '明亮唯美的梦幻海边小岛，浅蓝紫色天空，柔和的暖金色阳光从右上角洒下，白云朵朵，海面波光粼粼，远处小岛上一棵开花的树，几只白色千纸鹤在阳光中飞翔，清新明亮治愈的氛围，吉卜力动画风格，高清壁纸，无文字，画面明亮通透'
-      },
-      config: { timeout: 60000 }
-    }).then(function (res) {
-      var result = res && res.result
-      if (result && result.success && result.imageUrl) {
-        // 下载到本地临时文件
-        wx.downloadFile({
-          url: result.imageUrl,
-          success: function (dl) {
-            if (dl.statusCode === 200 && dl.tempFilePath) {
-              var fs = wx.getFileSystemManager()
-              var savePath = wx.env.USER_DATA_PATH + '/fs_bg_qunidao.png'
-              // ★ 先保存到持久目录（USER_DATA_PATH，重启不丢）
-              try { fs.copyFileSync(dl.tempFilePath, savePath) } catch (e) {}
-              // 展示 + 缓存（优先持久路径）
-              var showPath = savePath
-              try {
-                if (fs.accessSync(savePath)) showPath = savePath
-              } catch (e) { showPath = dl.tempFilePath }
-              self.setData({ fsBgImage: showPath })
-              try {
-                wx.setStorageSync(cacheKey, { filePath: showPath, ts: Date.now(), version: 'v2' })
-              } catch (e3) {}
-            }
-          },
-          fail: function () {}
-        })
-      }
-    }).catch(function () {})
+    // ★ 背景为纯 CSS 渐变（见 wxss .fs-bg），不再依赖任何图片
   },
 
   onCloseFullscreenReader() {
@@ -316,105 +337,156 @@ Page({
     }
   },
 
-  /** ★ 估算截图内容高度（基准字号下的总高度，用于决定 canvas 高度） */
+  /** ★ 当前是否暗色主题（canvas 配色跟随主题） */
+  _fsIsDark() {
+    try {
+      var theme = require('../../utils/theme')
+      return theme.resolveClass(theme.getMode()) === 'theme-dark'
+    } catch (e) { return false }
+  },
+
+  /** ★ 学习数据一行（分享卡片底部左侧） */
+  _fsStatsText() {
+    var learned = this.data.totalLearned || 0
+    var days = 0
+    try { days = Object.keys(wx.getStorageSync('qb_checkin_records') || {}).length } catch (e) {}
+    return '我在七遍词已学 ' + learned + ' 词 · 累计打卡 ' + days + ' 天'
+  },
+
+  /** ★ 估算内容高度（基准字号 14px 时），用于 canvas 高度自适应（短文=一屏，长文加高） */
   _fsEstimateHeight(W, baseH) {
     var d = this.data
-    var basePara = 13, baseLineH = 22, basePad = 20, baseGap = 14
-    var contentW = W - 44 - basePad  // 与 _drawFsScreen 的段落内容宽一致（W-44-20）
-    var estH = 32 + 38 + 26 + 8 + 10 + 32
+    var basePara = 14, lineH = 22
+    var contentW = W - 44
+    var estH = 28 + 30 + 18 + 24  // 顶部 + 品牌 + 标题 + 副标题
     for (var i = 0; i < d.fsParagraphs.length; i++) {
-      var lines = this._wrapText(d.fsParagraphs[i].en, contentW - basePad, basePara)
-      estH += lines.length * baseLineH + basePad + baseGap
+      var lines = this._wrapText(d.fsParagraphs[i].en, contentW - 24, basePara)
+      estH += lines.length * lineH + 16 + 12
     }
     if (d.fsGolden) {
-      estH += 8 + 14 + 22
-      estH += this._wrapText(d.fsGolden, contentW - 30, 14).length * 19
-      if (d.fsGoldenZh) {
-        estH += this._wrapText(d.fsGoldenZh, contentW - 30, 11).length * 17
-      }
+      estH += 24 + this._wrapText(d.fsGolden, contentW - 30, 13).length * 20
+      if (d.fsGoldenZh) estH += this._wrapText(d.fsGoldenZh, contentW - 30, 10).length * 15
     }
-    estH += 16  // 底部留白
+    estH += 76  // footer 学习数据 + 小程序码区
     return estH
   },
 
   /** ★ 长按截图：生成整篇文章卡片图 → 星光效果 → 预览 → 保存/分享 */
   onFsLongPress() {
     var self = this
-    // ★ 星光闪烁效果（生成期间）
-    this.setData({ fsSparkling: true, fsPreviewShow: true, fsPreviewPath: '' })
+    // ★ 静默生成：不弹任何卡片/动画（避免"卡片一闪而过"），生成完成直接出图
+    this.setData({ fsPreviewShow: false, fsPreviewPath: '', fsPreviewFailed: false, fsCapturing: true })
     var query = wx.createSelectorQuery().in(this)
     query.select('#fsCaptureCanvas').fields({ node: true, size: true }).exec(function (res) {
       if (!res || !res[0] || !res[0].node) {
-        self.setData({ fsSparkling: false })
-        wx.showToast({ title: '截图失败，请重试', icon: 'none' })
+        // ★ 兜底：首次获取失败，延迟重试一次（真机上节点可能未就绪）
+        setTimeout(function () {
+          var q2 = wx.createSelectorQuery().in(self)
+          q2.select('#fsCaptureCanvas').fields({ node: true, size: true }).exec(function (res2) {
+            if (!res2 || !res2[0] || !res2[0].node) {
+              self.setData({ fsSparkling: false, fsCapturing: false })
+              wx.showToast({ title: '截图失败，请重试', icon: 'none' })
+              return
+            }
+            self._fsDrawToCanvas(res2[0].node)
+          })
+        }, 300)
         return
       }
-      var canvas = res[0].node
-      self._fsCanvasNode = canvas
-      var ctx = canvas.getContext('2d')
-      var dpr = wx.getSystemInfoSync().pixelRatio || 2
-      var sys = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
-      var W = sys.windowWidth || 375
-      var baseH = sys.windowHeight || 667
-      // ★ 高度自适应：先按基准字号算内容高度，短文=屏幕高（正常比例），超长文章拉长（上限 2.2 倍）
-      var estContentH = self._fsEstimateHeight(W, baseH)
-      var H = Math.min(baseH * 2.2, Math.max(baseH, estContentH))
-
-      canvas.width = W * dpr
-      canvas.height = H * dpr
-      ctx.scale(dpr, dpr)
-
-      // 背景图（aspectFill 铺满）
-      var bgImg = canvas.createImage()
-      bgImg.onload = function () {
-        try {
-          var imgW = bgImg.width, imgH = bgImg.height
-          var scale = Math.max(W / imgW, H / imgH)
-          var dw = imgW * scale, dh = imgH * scale
-          ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh)
-        } catch (e) {
-          self._fsDrawFallbackBg(ctx, W, H)
-        }
-        self._drawFsScreen(ctx, W, H)
-        self._fsFinishCapture()
-      }
-      bgImg.onerror = function () {
-        self._fsDrawFallbackBg(ctx, W, H)
-        self._drawFsScreen(ctx, W, H)
-        self._fsFinishCapture()
-      }
-      bgImg.src = self.data.fsBgImage
+      self._fsDrawToCanvas(res[0].node)
     })
   },
 
-  /** ★ 生成完成：关闭星光 → 显示预览图 */
-  _fsFinishCapture() {
+  /** ★ 执行 canvas 绘制：短文=正好一屏；长文适度加高（上限 1.5 倍）保证所有段落都显示 */
+  _fsDrawToCanvas(canvas) {
     var self = this
-    wx.canvasToTempFilePath({
-      canvas: self._fsCanvasNode,
-      success: function (res) {
-        self._fsPreviewPath = res.tempFilePath
-        self.setData({ fsSparkling: false, fsPreviewPath: res.tempFilePath })
-      },
-      fail: function () {
-        self.setData({ fsSparkling: false })
-        wx.showToast({ title: '截图失败，请重试', icon: 'none' })
-      }
-    }, self)
+    self._fsCanvasNode = canvas
+    var ctx = canvas.getContext('2d')
+    var sys = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
+    var W = sys.windowWidth || 375
+    var baseH = sys.windowHeight || 667
+    // ★ 内容多 → 高度适度加高（上限 1.5 倍），保证阅读器里几段、图里就几段（不截断不合并）
+    var estH = self._fsEstimateHeight(W, baseH)
+    var H = Math.min(Math.round(baseH * 1.5), Math.max(baseH, Math.round(estH * 0.9)))
+    var dpr = sys.pixelRatio || 2
+    var maxPx = 4096
+    if (H * dpr > maxPx) dpr = Math.max(1, Math.floor(maxPx / H))
+
+    canvas.width = W * dpr
+    canvas.height = H * dpr
+    ctx.scale(dpr, dpr)
+
+    var dark = self._fsIsDark()
+    self._fsDrawBg(ctx, W, H, dark)        // 渐变背景
+    self._drawFsScreen(ctx, W, H, dark)    // 标题/正文/金句/学习数据
+    // 小程序码（右下角）加载完成后导出
+    self._fsDrawQr(ctx, W, H, function () { self._fsFinishCapture() })
   },
 
-  /** ★ 兜底背景（深色渐变） */
-  _fsDrawFallbackBg(ctx, W, H) {
-    var grad = ctx.createLinearGradient(0, 0, 0, H)
-    grad.addColorStop(0, '#1E2A5A')
-    grad.addColorStop(1, '#6B3F7A')
+  /** ★ 渐变背景（与阅读器一致：暖米→浅粉；暗色为深紫褐）+ 极简装饰圆 */
+  _fsDrawBg(ctx, W, H, dark) {
+    var grad = ctx.createLinearGradient(0, 0, W * 0.3, H)
+    if (dark) {
+      grad.addColorStop(0, '#241B2E')
+      grad.addColorStop(0.5, '#2B1F30')
+      grad.addColorStop(1, '#3A2536')
+    } else {
+      grad.addColorStop(0, '#FDF6EC')
+      grad.addColorStop(0.5, '#FBEAE0')
+      grad.addColorStop(1, '#F9E0E6')
+    }
     ctx.fillStyle = grad
     ctx.fillRect(0, 0, W, H)
+    ctx.fillStyle = dark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.5)'
+    ctx.beginPath(); ctx.arc(W * 0.88, H * 0.1, W * 0.26, 0, Math.PI * 2); ctx.fill()
+    ctx.fillStyle = dark ? 'rgba(255,180,180,0.05)' : 'rgba(244,180,170,0.22)'
+    ctx.beginPath(); ctx.arc(W * 0.08, H * 0.88, W * 0.3, 0, Math.PI * 2); ctx.fill()
   },
 
-  /** ★ 关闭预览弹层 */
+  /** ★ 小程序码：右下角 88rpx（≈44px），包内图 base64 加载（真机可靠）；失败不阻塞导出 */
+  _fsDrawQr(ctx, W, H, done) {
+    var canvas = this._fsCanvasNode
+    var size = 44, margin = 16
+    var dataUrl = ''
+    try {
+      var bin = wx.getFileSystemManager().readFileSync('/images/qr_code.jpg')
+      dataUrl = 'data:image/jpeg;base64,' + (typeof bin === 'string' ? bin : wx.arrayBufferToBase64(bin))
+    } catch (e) { done(); return }
+    var img = canvas.createImage()
+    img.onload = function () {
+      try { ctx.drawImage(img, W - size - margin, H - size - margin, size, size) } catch (e) {}
+      done()
+    }
+    img.onerror = function () { done() }
+    img.src = dataUrl
+  },
+
+  /** ★ 生成完成：关闭星光 → 移除截图 canvas → 显示预览图 */
+  _fsFinishCapture() {
+    var self = this
+    // ★ 等待 canvas 渲染完成（真机需要确保绘制已提交）
+    setTimeout(function () {
+      wx.canvasToTempFilePath({
+        canvas: self._fsCanvasNode,
+        success: function (res) {
+          self._fsPreviewPath = res.tempFilePath
+          // ★ 生成完成：直接显示全屏大图（图片=文章内容+背景，无卡片闪现过程）
+          self.setData({ fsSparkling: false, fsPreviewPath: res.tempFilePath, fsPreviewShow: true, fsCapturing: false })
+        },
+        fail: function (err) {
+          console.error('[ai-reader] canvasToTempFilePath 失败:', err)
+          // ★ 失败也移除 canvas + 保留弹层（有退出入口），显示失败提示
+          self.setData({ fsSparkling: false, fsPreviewFailed: true, fsCapturing: false })
+        }
+      }, self)
+    }, 100)
+  },
+
+
+
+  /** ★ 关闭预览弹层（同时移除截图 canvas） */
   onFsPreviewClose() {
-    this.setData({ fsPreviewShow: false, fsPreviewPath: '', fsSparkling: false })
+    this.setData({ fsPreviewShow: false, fsPreviewPath: '', fsSparkling: false, fsPreviewFailed: false, fsCapturing: false })
   },
 
   /** ★ 保存截图到相册 */
@@ -444,161 +516,187 @@ Page({
     })
   },
 
-  /** ★ 分享给好友（图片文件） */
+  /** ★ 分享给好友：预览图片（长按图片可系统分享/保存，全版本兼容） */
   onFsShare() {
     var self = this
     if (!this._fsPreviewPath) return
-    wx.shareFileMessage({
-      filePath: this._fsPreviewPath,
-      fileName: '去你的岛-短文卡片.png',
-      success: function () {
+    // ★ 修复：wx.shareFileMessage 兼容性差（基础库 2.16.1+ 才支持，部分机型报错）
+    //   改用 wx.previewImage 预览 → 用户长按图片 → 系统级"分享给朋友/保存"
+    //   全微信版本通用，不会报错
+    wx.previewImage({
+      urls: [this._fsPreviewPath],
+      current: this._fsPreviewPath,
+      complete: function () {
         self.onFsPreviewClose()
-      },
-      fail: function () {
-        wx.showToast({ title: '分享已取消', icon: 'none' })
       }
     })
   },
 
   noop() {},
 
-  /** ★ 绘制卡片：固定高度 + 内容自适应字号（内容少放大铺满，内容多缩小适配） */
-  _drawFsScreen(ctx, W, H) {
+  /** ★ 绘制一屏分享卡片：标题 + 正文 + 金句 + 学习数据（底部左） + 小程序码（底部右）
+   *  字号策略：短文正常 28rpx；长文自动缩小（最小 22rpx、行高最小 1.2）；仍超长 → 截取前 200 字 + "..." */
+  _drawFsScreen(ctx, W, H, dark) {
     var self = this
     var d = self.data
     var padL = 22, padR = 22
     var contentW = W - padL - padR
-    var x = padL
-    var availH = H - 16  // 底部留 8px
+    var footerH = 76                       // 底部：学习数据 + 小程序码 区域
+    var availH = H - footerH - 10
 
-    // ★★ 第一遍：计算布局（不绘制），确定字号缩放 + 剩余空间分配
-    // 基准字号（px）
-    var baseTop = 11, baseTitle = 26, baseSub = 10, basePara = 13, baseGolden = 14, baseZh = 11
-    var baseLineH = 22, basePad = 20, baseGap = 14
-    // 估算内容总高度（基准字号）
-    var estH = 32 + 38 + 26 + 8 + 10 + 32  // 顶部边距+去你的岛+标题+紧挨+副标题+副标题下距
-    var paraInfos = []
-    for (var i = 0; i < d.fsParagraphs.length; i++) {
-      var lines = self._wrapText(d.fsParagraphs[i].en, contentW - basePad, basePara)
-      var cardH = lines.length * baseLineH + basePad
-      paraInfos.push({ lines: lines, cardH: cardH })
-      estH += cardH + baseGap
+    // ★ 配色（与阅读器渐变背景协调，保证对比度）
+    var C = dark ? {
+      brand: 'rgba(255,255,255,0.65)', title: '#FFFFFF', sub: 'rgba(255,255,255,0.6)',
+      cardBg: 'rgba(10,15,30,0.45)', cardBd: 'rgba(255,255,255,0.12)', para: 'rgba(255,255,255,0.95)',
+      golden: '#FFE0B2', goldenZh: 'rgba(255,255,255,0.8)', stats: 'rgba(255,255,255,0.6)', line: 'rgba(255,255,255,0.2)'
+    } : {
+      brand: 'rgba(122,72,66,0.65)', title: '#4A2E2B', sub: 'rgba(122,72,66,0.55)',
+      cardBg: 'rgba(255,255,255,0.55)', cardBd: 'rgba(190,130,120,0.28)', para: '#453130',
+      golden: '#C05A3F', goldenZh: 'rgba(122,72,66,0.75)', stats: 'rgba(122,72,66,0.65)', line: 'rgba(190,130,120,0.35)'
     }
-    var goldenH = 0
-    if (d.fsGolden) {
-      goldenH = 8 + 14 + 22
-      var gLines = self._wrapText(d.fsGolden, contentW - 30, baseGolden)
-      goldenH += gLines.length * 19
-      if (d.fsGoldenZh) {
-        var zhLines = self._wrapText(d.fsGoldenZh, contentW - 30, baseZh)
-        goldenH += zhLines.length * 17
+
+    // 基准字号（px）：正文 14 ≈ 28rpx；最小 11 ≈ 22rpx
+    var basePara = 14, minScale = 11 / 14
+    var baseTop = 11, baseTitle = 24, baseSub = 10, baseGolden = 13, baseZh = 10
+
+    // 文本准备：实在太长 → 截取前 200 字 + ...
+    var paras = []
+    for (var i = 0; i < d.fsParagraphs.length; i++) paras.push(d.fsParagraphs[i].en)
+
+    function measure(paraFont, lineFactor, list) {
+      var lh = paraFont * lineFactor
+      var h = 28 + 30 + 18 + 24            // 顶部 + 品牌 + 标题 + 副标题
+      for (var k = 0; k < list.length; k++) {
+        h += self._wrapText(list[k], contentW - 24, paraFont).length * lh + 16 + 12
+      }
+      if (d.fsGolden) {
+        var gf = baseGolden * (paraFont / basePara)
+        h += 24 + self._wrapText(d.fsGolden, contentW - 30, gf).length * gf * 1.5
+        if (d.fsGoldenZh) h += self._wrapText(d.fsGoldenZh, contentW - 30, baseZh).length * 15
+      }
+      return h
+    }
+
+    // ① 正常字号能放下 → scale=1；② 否则缩小字号/行高（★ 每段都保留，绝不合并成一段截 200 字）
+    var scale = 1
+    var lineFactor = 1.7
+    if (measure(basePara, 1.7, paras) > availH) {
+      scale = Math.max(minScale, Math.min(1, availH / measure(basePara, 1.7, paras)))
+      lineFactor = Math.max(1.15, 1.7 * scale)
+      // ★ 修复：不再合并段落截 200 字——继续缩小字号直到所有段都放下
+      //   用户要求：阅读器里几段，分享图里就几段
+      if (measure(basePara * scale, lineFactor, paras) > availH) {
+        // 极端长文：字号下限再放宽（最小 7px），行高压缩到 1.1
+        var minFont = Math.max(7 / basePara, minScale)
+        scale = Math.max(minFont, Math.min(1, availH / measure(basePara, 1.7, paras)))
+        lineFactor = Math.max(1.1, 1.7 * scale)
       }
     }
-    estH += goldenH
 
-    // ★ 缩放因子：内容多 → 缩小（最小 0.6）；内容少 → 放大铺满（上限 1.6）
-    var scale = Math.min(1.6, Math.max(0.6, availH / estH))
-
-    // 各实际值 × scale
-    var fsTop = baseTop * scale
-    var fsTitle = baseTitle * scale
-    var fsSub = baseSub * scale
     var fsPara = basePara * scale
-    var fsGolden = baseGolden * scale
-    var fsZh = baseZh * scale
-    var lineH = baseLineH * scale
-    var paraPad = basePad * scale
-    var gap = baseGap * scale
+    var lineH = fsPara * lineFactor
+    var y = 28
 
-    // ★ 第二遍：计算实际总高度 → 剩余空间均分到所有间隙（保证精确铺满）
-    // 间隙槽位：顶部边距 + 去你的岛后 + 副标题后 + 每段之间 + 金句前 = (段落数 + 3) 个
-    var totalH = 32 + 38 + 26 + 8 + 10 + 32  // 固定结构（缩放前）
-    for (var p = 0; p < paraInfos.length; p++) {
-      totalH += paraInfos[p].cardH + baseGap
+    // ★ 铺满：计算内容实际总高（scale 后），剩余空间均分到"顶部+标题后+段间+金句前"槽位
+    //   让内容垂直分布到接近底部（footer 之上），不再下半部分空白
+    function measureScaled(paraFont, lf, list) {
+      var lh = paraFont * lf
+      var h = 28 + 30 * scale + 18 * scale + 24 * scale   // 顶部+品牌+标题+副标题
+      for (var k = 0; k < list.length; k++) {
+        h += self._wrapText(list[k], contentW - 24, paraFont).length * lh + 16 + 12
+      }
+      if (d.fsGolden) {
+        var gf = baseGolden * (paraFont / basePara)
+        h += 24 + self._wrapText(d.fsGolden, contentW - 30, gf).length * gf * 1.5
+        if (d.fsGoldenZh) h += self._wrapText(d.fsGoldenZh, contentW - 30, baseZh * scale).length * 15
+      }
+      return h
     }
-    totalH += goldenH
-    // 缩放后的总高度
-    var scaledH = totalH * scale
-    // ★ 剩余空间 → 均分到所有间隙槽位，保证结束位置 = availH
+    var contentTotal = measureScaled(fsPara, lineFactor, paras)
+    var usableH = H - footerH - 10
     var extraGap = 0
-    var slots = paraInfos.length + 3  // 顶部 + 去你的岛后 + 副标题后 + 每段间 + 金句前
-    if (scaledH < availH && slots > 0) {
-      extraGap = Math.floor((availH - scaledH) / slots)
+    if (contentTotal < usableH) {
+      // 槽位：顶部 + 品牌后 + 副标题后 + 每段间 + 金句前 ≈ 段落数+3
+      var slots = Math.max(1, paras.length + 3)
+      extraGap = Math.floor((usableH - contentTotal) / slots)
     }
 
-    // ===== 开始绘制 =====
-    var y = 32 + extraGap  // 顶部边距 + 第一个间隙
-
-    // "去你的岛"标识（★ 顶部，与标题保持距离）
-    ctx.fillStyle = 'rgba(255,255,255,0.7)'
-    ctx.font = '600 ' + fsTop + 'px sans-serif'
+    // 品牌标识（★ 顶部 + extraGap 第一份）
     ctx.textAlign = 'center'
-    ctx.letterSpacing = '3px'
-    ctx.fillText('去 你 的 岛', W / 2, y)
-    y += 38 * scale + extraGap  // 与标题保持距离 + 间隙
+    ctx.fillStyle = C.brand
+    ctx.font = '600 ' + Math.round(baseTop * scale) + 'px sans-serif'
+    ctx.fillText('去 你 的 岛', W / 2, y + extraGap)
+    y += 30 * scale + extraGap
 
-    // 文章标题
-    ctx.fillStyle = '#FFFFFF'
-    ctx.font = '800 ' + fsTitle + 'px sans-serif'
-    ctx.letterSpacing = '1px'
+    // 标题
+    ctx.fillStyle = C.title
+    ctx.font = '800 ' + Math.round(baseTitle * scale) + 'px sans-serif'
     ctx.fillText(self._truncate(d.fsTitle, 20), W / 2, y)
-    y += 8 * scale  // 标题与副标题紧挨
+    y += 18 * scale + extraGap
 
     // 副标题
-    ctx.fillStyle = 'rgba(255,255,255,0.6)'
-    ctx.font = fsSub + 'px sans-serif'
+    ctx.fillStyle = C.sub
+    ctx.font = Math.round(baseSub * scale) + 'px sans-serif'
     ctx.fillText('—— 关于"说不出口的爱" ——', W / 2, y)
-    y += 32 * scale + extraGap
+    y += 24 * scale + extraGap
 
-    // 正文段落（逐段绘制，间距已铺满分配）
+    // 正文段落卡片
     ctx.textAlign = 'left'
-    for (var pi = 0; pi < paraInfos.length; pi++) {
-      var info = paraInfos[pi]
-      ctx.fillStyle = 'rgba(10,15,30,0.45)'
-      self._roundRect(ctx, x, y, contentW, info.cardH * scale, 10 * scale)
+    for (var pi = 0; pi < paras.length; pi++) {
+      var lines = self._wrapText(paras[pi], contentW - 24, fsPara)
+      var cardH = lines.length * lineH + 16
+      if (y + cardH > H - footerH) break     // 兜底：不画进底部区域
+      ctx.fillStyle = C.cardBg
+      self._roundRect(ctx, padL, y, contentW, cardH, 8)
       ctx.fill()
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)'
+      ctx.strokeStyle = C.cardBd
       ctx.lineWidth = 0.5
       ctx.stroke()
-      ctx.fillStyle = 'rgba(255,255,255,0.95)'
-      ctx.font = fsPara + 'px sans-serif'
-      var ty = y + paraPad * 0.8
-      for (var j = 0; j < info.lines.length; j++) {
-        ctx.fillText(info.lines[j], x + paraPad * 0.5, ty)
+      ctx.fillStyle = C.para
+      ctx.font = Math.round(fsPara) + 'px sans-serif'
+      var ty = y + 8 + lineH * 0.72
+      for (var j = 0; j < lines.length; j++) {
+        ctx.fillText(lines[j], padL + 12, ty)
         ty += lineH
       }
-      y += info.cardH * scale + gap + extraGap
+      y += cardH + 12 + extraGap
     }
 
-    // 金句区（铺满后自然有空间；若画布放不下则跳过防止被裁）
-    if (d.fsGolden && y < H - 30) {
-      y += (8 + extraGap) * 1
-      ctx.strokeStyle = 'rgba(255,255,255,0.2)'
+    // 金句
+    if (d.fsGolden && y < H - footerH - 30) {
+      y += 8 + extraGap
+      ctx.strokeStyle = C.line
       ctx.lineWidth = 1
       ctx.beginPath()
-      ctx.moveTo(x, y)
+      ctx.moveTo(padL, y)
       ctx.lineTo(W - padR, y)
       ctx.stroke()
       y += 14 * scale
-      ctx.fillStyle = '#FFE0B2'
-      ctx.font = 'italic 700 ' + fsGolden + 'px sans-serif'
       ctx.textAlign = 'center'
-      var gl = self._wrapText(d.fsGolden, contentW - 30, fsGolden)
-      for (var g = 0; g < gl.length; g++) {
+      ctx.fillStyle = C.golden
+      ctx.font = 'italic 700 ' + Math.round(baseGolden * scale) + 'px sans-serif'
+      var gl = self._wrapText(d.fsGolden, contentW - 30, baseGolden * scale)
+      for (var g = 0; g < gl.length && y < H - footerH - 14; g++) {
         ctx.fillText(gl[g], W / 2, y)
-        y += 19 * scale
+        y += baseGolden * scale * 1.5
       }
       if (d.fsGoldenZh) {
-        ctx.fillStyle = 'rgba(255,255,255,0.8)'
-        ctx.font = fsZh + 'px sans-serif'
-        var zl = self._wrapText(d.fsGoldenZh, contentW - 30, fsZh)
-        for (var z = 0; z < zl.length; z++) {
+        ctx.fillStyle = C.goldenZh
+        ctx.font = Math.round(baseZh * scale) + 'px sans-serif'
+        var zl = self._wrapText(d.fsGoldenZh, contentW - 30, baseZh * scale)
+        for (var z = 0; z < zl.length && y < H - footerH - 6; z++) {
           ctx.fillText(zl[z], W / 2, y)
-          y += 17 * scale
+          y += baseZh * scale * 1.5
         }
       }
     }
-    // ★ 绘制完成 → 交给 _fsFinishCapture 处理预览（不自动保存！）
+
+    // 底部左侧：学习数据 + 品牌（右侧小程序码由 _fsDrawQr 绘制）
+    ctx.textAlign = 'left'
+    ctx.fillStyle = C.stats
+    ctx.font = '10px sans-serif'
+    ctx.fillText(self._fsStatsText(), padL, H - 34)
+    ctx.fillText('七遍词 · 每天遇见更坚持的自己', padL, H - 18)
   },
 
   /** ★ 圆角矩形 */
@@ -996,11 +1094,16 @@ Page({
     // ★ 免费用户每日 AI 短文限额：每天 1 次（会员/词库解锁用户不限）
     //   判断依据：reason 为 share（分享试用）或 free 时受限；monthly/lifetime/bank 不限
     if (check.reason === 'share' || check.reason === 'free') {
-      if (!this._checkDailyArticleLimit()) return
+      // ★ 去你的岛：独立额度（每天免费 1 次，第 2 次起分享解锁）——不占用全局每日 1 次
+      if (this.data.selectedGenre === 'qunidao' || (this.data.selectedGenre === 'biling' && this._pendingGenreHint === 'qunidao')) {
+        if (!this._checkQunidaoQuota()) return
+      } else {
+        if (!this._checkDailyArticleLimit()) return
+      }
     }
     // ====== 调用云函数生成 ======
     this.setData({ generating: true })
-    wx.showLoading({ title: 'AI 正在为你创作，预计 10-15 秒', mask: true })
+    wx.showLoading({ title: 'AI 正在为你创作，通常 1-2 分钟', mask: true })
 
     try {
       // ★ 「笔灵」智能风格匹配
@@ -1033,14 +1136,23 @@ Page({
       // ★ 用完后重置标记（避免影响下次调用）
       this._useGatewayAndRetry = false
       var res = await aiArticleService.generateArticle(words, opts, function (poll, max) {
-        var elapsed = poll * 2
-        wx.showLoading({ title: '正在创作... 已等待 ' + elapsed + ' 秒', mask: true })
+        // ★ 分阶段进度提示：不报具体秒数（避免与预期形成落差），阶段文案让等待有感知进度
+        var stage
+        if (poll <= 3) stage = '正在构思情节...'
+        else if (poll <= 12) stage = '正在逐句打磨...'
+        else if (poll <= 25) stage = '正在润色语言...'
+        else stage = '即将完成，最后检查...'
+        wx.showLoading({ title: stage, mask: true })
       })
       wx.hideLoading()
 
       if (res.ok) {
         // ★ 生成成功：确认当日额度 +1（免费用户每日 1 次限制）
         this._confirmDailyArticle()
+        // ★ 去你的岛：确认独立额度（每日免费 1 次，第 2 次起分享解锁）
+        if (res.data && res.data.genre && res.data.genre.key === 'qunidao') {
+          this._confirmQunidaoDaily()
+        }
         var prepared = aiArticleService.prepareForReader(res.data)
         this._meaningMap = prepared.meaningMap || {}
 
@@ -1142,6 +1254,46 @@ Page({
       this._dailyLimitPreClaimed = { key: key, used: used }
     } catch (e) {}
     return true
+  },
+
+  /** ★ 去你的岛额度：每天免费 1 次，第 2 次起弹分享解锁弹窗（严格验证） */
+  _checkQunidaoQuota() {
+    var today = new Date()
+    var todayStr = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate()
+    var key = 'qb_qunidao_daily_' + todayStr
+    try {
+      var used = wx.getStorageSync(key) || 0
+      if (used >= 1) {
+        // 今天已用过免费额度 → 弹分享解锁弹窗
+        this.setData({ showQunidaoShare: true })
+        return false
+      }
+      this._qunidaoDailyPreClaimed = { key: key, used: used }
+    } catch (e) {}
+    return true
+  },
+
+  /** ★ 去你的岛生成成功后记录当日使用（第 2 次起要分享） */
+  _confirmQunidaoDaily() {
+    try {
+      if (this._qunidaoDailyPreClaimed) {
+        var key = this._qunidaoDailyPreClaimed.key
+        wx.setStorageSync(key, (wx.getStorageSync(key) || 0) + 1)
+        this._qunidaoDailyPreClaimed = null
+      }
+    } catch (e) {}
+  },
+
+  /** ★ 分享解锁弹窗：关闭 */
+  onQunidaoShareClose() {
+    this.setData({ showQunidaoShare: false })
+  },
+
+  /** ★ 分享解锁弹窗：分享按钮（open-type=share 触发 onShareAppMessage） */
+  onQunidaoShareTap() {
+    // 提示用户分享到群（只有群分享才能验证）
+    this.setData({ showQunidaoShare: false })
+    wx.showToast({ title: '请分享到微信群，再从群卡片点回解锁', icon: 'none', duration: 3000 })
   },
 
   /** ★ 生成成功后确认当日额度 +1 */
@@ -1700,9 +1852,17 @@ Page({
   onShareAppMessage() {
     var img = shareImageManager.getShareImage('ai-reader')
     var a = this.data.article
+    // ★ 去你的岛解锁分享：带 from=qunidaoShare 标记，分享路径回 AI 短文页
+    //   （分享到群后，好友/自己从群卡片点回 → onLoad 收到 shareTicket → 验证解锁）
+    var isQunidaoUnlock = this.data.showQunidaoShare || this._qunidaoShareMode
+    this._qunidaoShareMode = false
     return {
-      title: a ? '我用七遍词读了 AI 专属短文：' + a.title : '七遍词 · AI 语境短文',
-      path: '/pages/index/index',
+      title: isQunidaoUnlock
+        ? '我用七遍词写了一篇"去你的岛"风格短文，分享解锁继续生成'
+        : (a ? '我用七遍词读了 AI 专属短文：' + a.title : '七遍词 · AI 语境短文'),
+      path: isQunidaoUnlock
+        ? '/pages/ai-reader/ai-reader?from=qunidaoShare'
+        : '/pages/index/index',
       imageUrl: img
     }
   }

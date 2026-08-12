@@ -1990,15 +1990,29 @@
   right: 0;
   bottom: 0;
   z-index: 10000;   /* ★ 盖过 tab 栏（9999） */
-  background: #0F172A;
+  background: #FDF6EC;
 }
+/* ★ 背景：暖米→浅粉柔和渐变 + 极简装饰圆（无图片依赖，不喧宾夺主） */
 .fs-bg {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
+  background: linear-gradient(160deg, #FDF6EC 0%, #FBEAE0 50%, #F9E0E6 100%);
+  overflow: hidden;
 }
+.fs-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+}
+.fs-bg-c1 { width: 420rpx; height: 420rpx; right: -130rpx; top: -90rpx; background: rgba(255, 255, 255, 0.5); }
+.fs-bg-c2 { width: 540rpx; height: 540rpx; left: -170rpx; bottom: -140rpx; background: rgba(244, 180, 170, 0.22); }
+/* 暗色模式：深紫褐渐变，文字配色见下方 .theme-dark 覆盖 */
+.theme-dark .fs-reader { background: #241B2E; }
+.theme-dark .fs-bg { background: linear-gradient(160deg, #241B2E 0%, #2B1F30 50%, #3A2536 100%); }
+.theme-dark .fs-bg-c1 { background: rgba(255, 255, 255, 0.05); }
+.theme-dark .fs-bg-c2 { background: rgba(255, 180, 180, 0.06); }
 
 /* 顶部栏（状态栏下方） */
 .fs-topbar {
@@ -2016,21 +2030,24 @@
   width: 60rpx;
   height: 60rpx;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.fs-close-x { font-size: 30rpx; color: #FFF; }
+.fs-close-x { font-size: 30rpx; color: #4A2E2B; }
+.theme-dark .fs-close { background: rgba(255, 255, 255, 0.15); }
+.theme-dark .fs-close-x { color: #FFF; }
 .fs-top-title {
   font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(122, 72, 66, 0.6);
   font-weight: 600;
   letter-spacing: 6rpx;
   text-align: center;
   margin-bottom: 16rpx;
   text-transform: uppercase;
 }
+.theme-dark .fs-top-title { color: rgba(255, 255, 255, 0.7); }
 .fs-close-placeholder { width: 60rpx; height: 60rpx; }
 
 /* ★ 全文滚动区：背景固定，内容滚动 */
@@ -2050,71 +2067,80 @@
 .fs-title {
   font-size: 52rpx;
   font-weight: 800;
-  color: #FFF;
+  color: #4A2E2B;
   text-align: center;
   letter-spacing: 2rpx;
   line-height: 1.25;
 }
+.theme-dark .fs-title { color: #FFF; }
 .fs-subtitle {
   font-size: 20rpx;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(122, 72, 66, 0.55);
   text-align: center;
   margin: 12rpx 0 30rpx;
   letter-spacing: 2rpx;
 }
+.theme-dark .fs-subtitle { color: rgba(255, 255, 255, 0.6); }
 .fs-paragraph {
   margin-bottom: 22rpx;
   padding: 18rpx 24rpx;
-  background: rgba(10, 15, 30, 0.45);
+  background: rgba(255, 255, 255, 0.55);
   border-radius: 16rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(190, 130, 120, 0.28);
 }
+.theme-dark .fs-paragraph { background: rgba(10, 15, 30, 0.45); border-color: rgba(255, 255, 255, 0.12); }
 .fs-para-line {
   font-size: inherit;
   line-height: inherit;
-  color: rgba(255, 255, 255, 0.95);
+  color: #453130;
   text-align: justify;
   letter-spacing: 0.5rpx;
   display: block;
   word-break: break-word;
 }
+.theme-dark .fs-para-line { color: rgba(255, 255, 255, 0.95); }
 .fs-para-zh {
   font-size: 22rpx;
-  color: rgba(255, 224, 178, 0.85);
+  color: rgba(160, 82, 69, 0.9);
   line-height: 1.6;
   margin-top: 10rpx;
   display: block;
 }
+.theme-dark .fs-para-zh { color: rgba(255, 224, 178, 0.85); }
 
 /* 金句区 */
 .fs-golden {
   margin-top: 20rpx;
   padding-top: 22rpx;
-  border-top: 2rpx solid rgba(255, 255, 255, 0.2);
+  border-top: 2rpx solid rgba(190, 130, 120, 0.35);
   text-align: center;
 }
+.theme-dark .fs-golden { border-top-color: rgba(255, 255, 255, 0.2); }
 .fs-golden-line {
   width: 56rpx;
   height: 4rpx;
-  background: rgba(255, 224, 178, 0.8);
+  background: rgba(192, 90, 63, 0.6);
   margin: 0 auto 16rpx;
   border-radius: 2rpx;
 }
+.theme-dark .fs-golden-line { background: rgba(255, 224, 178, 0.8); }
 .fs-golden-text {
   font-size: 28rpx;
   font-weight: 700;
-  color: #FFE0B2;
+  color: #C05A3F;
   font-style: italic;
   line-height: 1.6;
   display: block;
 }
+.theme-dark .fs-golden-text { color: #FFE0B2; }
 .fs-golden-zh {
   font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(122, 72, 66, 0.75);
   margin-top: 10rpx;
   line-height: 1.5;
   display: block;
 }
+.theme-dark .fs-golden-zh { color: rgba(255, 255, 255, 0.75); }
 
 /* 底部提示 */
 .fs-footer {
@@ -2128,9 +2154,10 @@
 }
 .fs-footer-text {
   font-size: 20rpx;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(122, 72, 66, 0.5);
   letter-spacing: 2rpx;
 }
+.theme-dark .fs-footer-text { color: rgba(255, 255, 255, 0.5); }
 
 /* 全屏阅读按钮（"去你的岛"风格，普通视图内） */
 .fs-reader-btn {
@@ -2146,39 +2173,89 @@
 
 /* 隐藏截图 canvas（绘制用，移出视口；尺寸由 JS 按屏幕设置） */
 .fs-capture-canvas {
+  /* ★ 修复：真机上离屏 canvas（left:-9999px）拿不到渲染节点导致导出失败
+     改为屏幕内正常渲染 + opacity:0（视觉隐藏但节点可获取）
+     注意：不能 z-index:-1（部分机型仍视为隐藏），用 0 且被上层内容覆盖 */
   position: fixed;
-  left: -9999px;
+  left: 0;
   top: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* ============================================================
    ★ 长按截图预览弹层（星光效果 → 预览 → 保存/分享）
    ============================================================ */
-.fs-preview-mask {
+/* ★ 分享卡片浮层：半透明遮罩（文章保持可见）+ 居中卡片 + 滑入动画 */
+.fs-share-mask {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   z-index: 10001;
-  background: rgba(0, 0, 0, 0.7);
+  /* ★ 无深色背景！卡片直接浮在文章上（背景透明，点外部仍可关闭） */
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.fs-preview-wrap {
-  width: 82%;
-  max-height: 85%;
-  background: #1E1B4B;
-  border-radius: 24rpx;
-  padding: 30rpx;
+.fs-share-card {
+  position: relative;
+  width: 84%;
+  max-width: 660rpx;
+  max-height: 92vh;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 44rpx 28rpx 28rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 12rpx 48rpx rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16rpx 60rpx rgba(60, 30, 35, 0.25);
 }
-.fs-preview-img {
+.fs-share-close {
+  position: absolute;
+  top: 18rpx;
+  right: 18rpx;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  z-index: 2;
+}
+.fs-share-close:active { opacity: 0.7; }
+/* ★ 分享图：整篇文章内容（等比完整显示） */
+.fs-share-thumb {
   width: 100%;
-  max-height: 70%;
+  max-height: 65vh;
   border-radius: 16rpx;
-  background: #0F172A;
+  background: #F5EDE6;
+  overflow: hidden;
+}
+/* ★ 卡片内按钮（图下方，不固定在屏幕底部） */
+.fs-share-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 20rpx;
+  width: 100%;
+  justify-content: center;
+}
+@keyframes fsFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fsSlideUp { from { transform: translateY(60rpx); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+/* ★ 生成中小字（不占 1/4 屏） */
+.fs-preview-wait {
+  padding: 160rpx 0;
+  font-size: 28rpx;
+  color: #94A3B8;
+}
+.fs-preview-title {
+  margin: 8rpx 0 24rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1E293B;
 }
 
 /* 星光闪烁 */
@@ -2233,8 +2310,100 @@
   color: #FFF;
 }
 .fs-share {
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFF;
-  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  background: #F1F5F9;
+  color: #334155;
+  border: 2rpx solid #CBD5E1;
 }
 .fs-preview-btn:active { opacity: 0.8; }
+
+/* ============================================================
+   ★ 去你的岛分享解锁弹窗（每日免费1次 + 严格分享验证）
+   ============================================================ */
+.qd-share-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 10002;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qd-share-wrap {
+  width: 84%;
+  background: #FFF;
+  border-radius: 28rpx;
+  padding: 44rpx 36rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 16rpx 60rpx rgba(0, 0, 0, 0.3);
+}
+.qd-share-icon { font-size: 72rpx; margin-bottom: 16rpx; }
+.qd-share-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1E1B4B;
+  margin-bottom: 12rpx;
+}
+.qd-share-desc {
+  font-size: 24rpx;
+  color: #64748B;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+.qd-share-steps {
+  width: 100%;
+  background: #F8FAFC;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 28rpx;
+}
+.qd-step {
+  font-size: 24rpx;
+  color: #475569;
+  line-height: 1.8;
+}
+.qd-share-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #FB7185, #F43F5E);
+  color: #FFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  padding: 20rpx 0;
+  border: none;
+}
+.qd-share-btn::after { border: none; }
+.qd-share-cancel {
+  font-size: 24rpx;
+  color: #94A3B8;
+  margin-top: 20rpx;
+  padding: 8rpx 24rpx;
+}
+
+/* ★ 预览弹层关闭按钮（始终显示） */
+.fs-preview-close {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #64748B;
+  background: #F1F5F9;
+  border-radius: 50%;
+  z-index: 10;
+}
+.fs-preview-close:active { opacity: 0.7; }
+
+/* ★ 生成失败提示 */
+.fs-preview-fail {
+  padding: 80rpx 40rpx;
+  text-align: center;
+  color: #FFF;
+  font-size: 28rpx;
+}

@@ -83,6 +83,9 @@
       <text class="pa-link" catchtap="onOpenAgreement">《退款说明》</text>
     </view>
 
+    <!-- ★ 明确关闭按钮：防止用户找不到关闭入口（右上角 ✕ 太小容易忽略） -->
+    <view class="paywall-later" catchtap="onClose">暂不开通</view>
+
   </view>
 
   <!-- ===== 词库选择弹层（无 bankId 时点词库卡弹出）===== -->

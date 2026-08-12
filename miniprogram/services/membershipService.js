@@ -170,8 +170,8 @@ async function init() {
 function checkExpiry() {
   var m = getCache()
   if (!m) return
-  // 异常数据处理：非法 level 重置为 free
-  if (m.level && !['free', 'monthly', 'lifetime'].includes(m.level)) {
+  // 异常数据处理：非法 level 重置为 free（★ bonus=打卡赠送会员，合法）
+  if (m.level && !['free', 'monthly', 'lifetime', 'bonus'].includes(m.level)) {
     m.level = 'free'
     m.expireAt = 0
     setCache(m)
@@ -183,7 +183,8 @@ function checkExpiry() {
     setCache(m)
     return
   }
-  if (m.level === 'monthly' && m.expireAt <= Date.now()) {
+  // ★ bonus/monthly 过期 → 降级 free
+  if ((m.level === 'monthly' || m.level === 'bonus') && m.expireAt <= Date.now()) {
     m.level = 'free'
     m.expireAt = 0
     setCache(m)
@@ -192,7 +193,8 @@ function checkExpiry() {
 
 function isMonthlyActive() {
   var m = getCache()
-  return !!m && m.level === 'monthly' && m.expireAt > Date.now()
+  // ★ bonus：连续打卡赠送的额外天数会员（免费用户也可获得），等同月卡权限
+  return !!m && (m.level === 'monthly' || m.level === 'bonus') && m.expireAt > Date.now()
 }
 
 /** 全局会员（月卡/永久），不含纯词库解锁 */
@@ -302,6 +304,16 @@ async function shareUnlock() {
 /** 支付日志静默上报（fail/cancel），仅供开发者在云端查看，不影响用户流程 */
 function _reportPayLog(type, productId, bankId, envVersion, errCode, errMsg) {
   try {
+    // ★ 补记系统信息：platform / SDKVersion / 微信版本 / 机型，精确定位失败原因
+    //   （例：-15001 "版本过低" 需确认用户真实微信版本和系统，才能判断是真低版本还是 iOS 能力限制）
+    var sysInfo = {}
+    try { sysInfo = wx.getSystemInfoSync() } catch (e) {}
+    var sys = {
+      platform: sysInfo.platform || '',
+      system: sysInfo.system || '',          // 如 "iOS 17.2.1" / "Android 14"
+      SDKVersion: sysInfo.SDKVersion || '',  // 基础库版本
+      model: sysInfo.model || ''             // 机型
+    }
     wx.cloud.database().collection('pay_fail_logs').add({
       data: {
         type: type,
@@ -310,6 +322,10 @@ function _reportPayLog(type, productId, bankId, envVersion, errCode, errMsg) {
         envVersion: envVersion || '',
         errCode: errCode != null ? String(errCode) : '',
         errMsg: errMsg || '',
+        platform: sys.platform,        // ★ 新增
+        system: sys.system,            // ★ 新增
+        SDKVersion: sys.SDKVersion,    // ★ 新增
+        model: sys.model,              // ★ 新增
         time: Date.now()
       }
     }).catch(function () {})
@@ -375,6 +391,8 @@ async function payOrder(productId, bankId) {
         mode: 'short_series_goods',
         success: function () {
           // ★ 不发货！发货由 payCallback 云函数回调完成，这里仅标记支付成功
+          // ★ 记录成功日志（带系统信息，与失败日志对比定位问题）
+          _reportPayLog('success', productId, bankId, envInfo.envVersion, '', '')
           resolve({ ok: true, pending: true, outTradeNo: res.result.outTradeNo })
         },
         fail: function (err) {

@@ -1,0 +1,20 @@
+正文词条: 3695
+附录一刷: 2788 → 去重 2772 → 清洗后 2771 → 新增 858
+最终词库: 4553
+缺音标: 22
+有词根: 901
+有例句: 1020
+
+===== 附录新增样例 12 条 =====
+{"word": "Daloud", "phonetic": "/a'laud/", "meaning": "adv.出声地；大声地", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3696"}
+{"word": "although", "phonetic": "/s:l'?au/", "meaning": "conj.尽管，虽然", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3697"}
+{"word": "altogether", "phonetic": "/olta'geda(r)/", "meaning": "adv.完全;全部地；总 共；总之；总而言之", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3698"}
+{"word": "ambassador", "phonetic": "/em'basada(r)/", "meaning": "n.大使；代表", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3699"}
+{"word": "amend", "phonetic": "/a'mend/", "meaning": "v.修改；修订", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3700"}
+{"word": "ample", "phonetic": "/empl/", "meaning": "adj.足够的；富裕的", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3701"}
+{"word": "amplify", "phonetic": "/cemplifa1/", "meaning": "v.放大;增强", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3702"}
+{"word": "anger", "phonetic": "/aenga(r)/", "meaning": "n.愤怒,气愤 v.(使)发怒，激怒", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3703"}
+{"word": "angry", "phonetic": "/aengri/", "meaning": "adj.生气的；愤怒的；(天气)风 雨交加的", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3704"}
+{"word": "animal", "phonetic": "/eniml/", "meaning": "n，动物;野兽;牲畜", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3705"}
+{"word": "anything", "phonetic": "/eni0urn/", "meaning": "pron，任何东西（事物）", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3706"}
+{"word": "anywhere", "phonetic": "/eniwea(r)/", "meaning": "adv.无论哪里；任何地方 apologise * (美", "etymology": "", "example": "", "exampleZh": "", "id": "lxy_3707"}

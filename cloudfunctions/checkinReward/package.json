@@ -1,0 +1,9 @@
+{
+  "name": "checkinReward",
+  "version": "1.0.0",
+  "description": "连续打卡奖励：每满7天送2天会员",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
