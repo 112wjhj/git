@@ -232,6 +232,7 @@ Page({
     this.setData({ aiBtnHidden: false })
     try { wx.setStorageSync('hide_ai_btn', false) } catch (e) {}
   },
+  /** 付费成功 → 关闭弹窗，刷新按钮为解锁态 */
   onSentencePaywallPaid() {
     this.setData({ showSentencePaywall: false })
     this._refreshArticleVip()
@@ -381,7 +382,7 @@ Page({
         }
       }
     }
-  
+
 },
 
   /** ★ 三层补充词根词缀（静态库→AI缓存→规则引擎） */
@@ -526,9 +527,13 @@ Page({
   _jumpToAZWord: function (targetIndex) {
     if (targetIndex < 0 || targetIndex >= this._allWords.length) return
     // ★ 修复：A-Z 跳转只是"查看"，不改变学习进度！
+    //   之前 _cursor = targetIndex 会把"跳到哪"当作"学到哪"，
+    //   导致没学过的词被 _commitStudiedWords(0..cursor) 误标记为已背（用户反馈：背20个变35个）
+    //   这里保存原进度位置，跳转仅展示该词，不推进已学边界
     this._jumpFromCursor = this._cursor
     this._jumpFromLocalIdx = this._localIdx
     this._jumpFromPhase = this._phase
+    // 仅临时更新展示（不改 _cursor 已学语义）
     this._localIdx = 0
     this._displayWords = this._allWords.slice(targetIndex)
     var w = this._allWords[targetIndex]
@@ -830,7 +835,8 @@ Page({
     this._wordShowTime = Date.now()
   },
 
-  /** ★ 智能加练：检查停留时间，超过8秒则追加到队列末尾（仅第5遍及之后复习生效） */
+  /** ★ 智能加练：检查停留时间，超过8秒则追加到队列末尾（仅第5遍及之后复习生效）
+   *  ★ 自动生成详解：停留 8 秒 → 所有阶段（学习1-2遍/复习3遍+）都后台预加载 AI 单词详解 */
   _checkSmartRepeat() {
     try {
       var enabled = wx.getStorageSync('smart_repeat_enabled')
@@ -840,17 +846,24 @@ Page({
     var w = this.data.currentWord
     if (!w || !w.id) return
 
-    // ★ 仅复习阶段触发
-    if (this._phase !== 'review') return
+    var hesitateMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
+    if (hesitateMs < 5000) return
 
-    // ★ 仅第5遍及之后复习触发：单词 stage >= 4（已完成4遍，当前复习第5遍）
-    //   study 页是第1-2遍，词 stage 0-2，此处直接 return，永不触发
+    // ★ 自动生成 AI 单词详解：停留超过 8 秒（已确认卡壳）→ 静默在后台预加载详解
+    //   用户下次点词卡/学完后查看时直接命中缓存，秒开（不重复调用，markWord 内部去重）
+    //   ★ 所有阶段生效（学习 1-2 遍 / 复习 3 遍+ 都会触发）
+    if (hesitateMs >= 8000 && w.word) {
+      try {
+        var wordDetailManager = require('../../../utils/wordDetailManager')
+        wordDetailManager.markWord(w.word, w.meaning || '')
+      } catch (e) {}
+    }
+
+    // ★ 加练（追加队列）仅复习阶段 + 第5遍及之后触发
+    if (this._phase !== 'review') return
     var progress = dataManager.getProgress()
     var wp = progress[w.id]
     if (!wp || (wp.stage || 0) < 4) return
-
-    var hesitateMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
-    if (hesitateMs < 5000) return
 
     // 检查重复次数（最多3次）
     var count = this._smartRepeatCount[w.id] || 0
@@ -926,6 +939,8 @@ Page({
     // 当前阶段单词过完
     if (this._phase === 'study') {
       this._cursor = Math.min(this._groupStart + this._displayWords.length, this._allWords.length)
+      // ★ 紧急修复：阶段结束时也立即保存
+      this._commitStudiedWords()
     }
     this.setData({ globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100) })
 
@@ -1127,6 +1142,34 @@ Page({
     } catch (e) {}
   },
 
+  /** ★ A-Z 跳转查看后，恢复跳转前的学习位置（记得/上一个时调用） */
+  _restoreAfterJump() {
+    this._cursor = this._jumpFromCursor
+    this._localIdx = this._jumpFromLocalIdx || 0
+    this._phase = this._jumpFromPhase || this._phase
+    // 恢复正确的展示列表
+    if (this._phase === 'review') {
+      const end = Math.max(this._cursor, this._studyMax)
+      this._displayWords = this._allWords.slice(this._groupStart, end)
+    } else {
+      this._displayWords = this._allWords.slice(this._cursor)
+    }
+    if (this._localIdx >= this._displayWords.length) this._localIdx = 0
+    this._jumpFromCursor = undefined
+    this._jumpFromLocalIdx = undefined
+    this._jumpFromPhase = undefined
+    this.setData({
+      currentWord: this._displayWords[this._localIdx],
+      wordIndex: this._localIdx,
+      localTotal: this._displayWords.length,
+      showMeaning: this._phase === 'study' && this._isFirstEncounter(this._displayWords[this._localIdx])
+    })
+    this._wordShowTime = Date.now()
+    this._updateCurrentExample()
+    this._refreshCurrentConfusables()
+    this._playCurrentWord()
+  },
+
   /** 回退到上一个单词 */
   onPrevious() {
     // ★ 修复：A-Z 跳转查看态 → 先恢复学习位置（同 onRemember）
@@ -1160,6 +1203,7 @@ Page({
   /** 将已学完的单词标记为 stage=2，立即持久化（仅从未学过的词） */
   _commitStudiedWords() {
     // ★ 修复：提交范围 = 真正学到的位置 _studyMax（而非 _cursor）
+    //   _cursor 可能被 A-Z 跳转/后退影响，_studyMax 只在"记得"推进时更新（最可靠）
     var commitEnd = Math.max(this._studyMax, this._cursor)
     if (commitEnd <= 0) return
     const progress = dataManager.getProgress()
@@ -1338,14 +1382,23 @@ Page({
       }
     }
 
+    // ★ 完成文案精简：标题 + 一行小字（进度信息合一，不再堆砌）
+    var finishTitle = `🎉 本份 ${partDone} 词学完！`
+    var finishDesc = left > 0
+      ? `累计 ${done} 个，剩余 ${left} 个待背 · 这份单词很快就是你的了`
+      : `全部 ${done} 个单词已学完 · 这份单词从此是你的了`
+
+    // ★ 提示三选一（难词 > 标记词 > 背词方法），只显示最高优先级一条，不再堆砌
+    var topHint = hardWordsHint || markedHint || studyTip
+
     this.setData({
       showFinish: true,
-      finishTitle: `学完 ${partDone} 个单词`,
-      finishDesc: desc + '\n' + getMotivationalText('PROGRESS', { progressType: 'PART_DONE' }),
+      finishTitle: finishTitle,
+      finishDesc: finishDesc,
       upcomingReviews,
-      markedHint,
-      hardWordsHint,
-      studyTip,
+      markedHint: topHint,
+      hardWordsHint: '',
+      studyTip: '',
       finishReminder,
       aiEntryWords,
       posterData: {
@@ -1399,7 +1452,17 @@ Page({
     this.setData({ exampleZhShown: !this.data.exampleZhShown })
   },
 
-  onBackHome() { wx.navigateBack() },
+  /** ★ 返回首页：优先回上一页；页面栈太浅（直接进学习）就切回首页 tab */
+  onBackHome() {
+    try {
+      var pages = getCurrentPages()
+      if (pages && pages.length > 1) {
+        wx.navigateBack()
+        return
+      }
+    } catch (e) {}
+    wx.switchTab({ url: '/pages/index/index' })
+  },
 
   /** ★ 跳转攻坚遍（从难词本取词） */
   onStartHardReview() {
@@ -1412,7 +1475,7 @@ Page({
   onShareAppMessage() {
     return {
       title: '七遍词 · 第' + this.data.part + '份学习',
-      path: '/subpkg_bank4/pages/study/study?part=' + this.data.part,
+      path: '/subpkg_bank1/pages/study/study?part=' + this.data.part,
           }
   },
 

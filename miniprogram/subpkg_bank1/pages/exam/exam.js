@@ -591,7 +591,8 @@ Page({
   onPartConfirm(e) {
     var partCount = parseInt(e.detail.count) || 10
     var freqMode = e.detail.freqMode || 'concentrate'
-    console.log('[exam] onPartConfirm, count:', partCount, 'freqMode:', freqMode)
+    var noShuffle = !!(e.detail && e.detail.noShuffle)   // ★ 不打乱单词顺序
+    console.log('[exam] onPartConfirm, count:', partCount, 'freqMode:', freqMode, 'noShuffle:', noShuffle)
     this.setData({ showPartPicker: false })
 
     try {
@@ -608,7 +609,7 @@ Page({
       }
 
       // 第二步：分份 + 保存学习计划到 Storage
-      var parts = dataManager.splitIntoParts(unknownWords, partCount, bankId, freqMode)
+      var parts = dataManager.splitIntoParts(unknownWords, partCount, bankId, freqMode, noShuffle)
       var wordsWithPart = []
       parts.forEach(function (partWords, partIdx) {
         partWords.forEach(function (w) {

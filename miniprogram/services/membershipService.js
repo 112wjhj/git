@@ -96,7 +96,7 @@ function getCache() {
 
 /** 派生 isVip（写缓存时一并维护，保证显示与权限一致） */
 function _deriveIsVip(m) {
-  if (!isRelease()) return true          // dev/体验版全解锁
+  if (!isRelease() && !_isForcedFreeUser()) return true          // dev/体验版全解锁（强制免费用户除外）
   if (_devUnlock.get()) return true
   if (!m) return false
   if (m.level === 'lifetime') return true
@@ -163,6 +163,15 @@ async function refreshFromCloud(force) {
 
 /** app.onLaunch 调用：预热会员态 */
 async function init() {
+  // ★ 预热 openid 缓存（强制免费用户判断依赖它；提前获取，避免权限判断时异步滞后）
+  try {
+    if (!wx.getStorageSync(DEV_OPENID_CACHE_KEY)) {
+      wx.cloud.callFunction({ name: 'getOpenid' }).then(function (res) {
+        var oid = (res && res.result && res.result.openid) || ''
+        if (oid) { try { wx.setStorageSync(DEV_OPENID_CACHE_KEY, oid) } catch (e) {} }
+      }).catch(function () {})
+    }
+  } catch (e) {}
   return refreshFromCloud(false)
 }
 
@@ -199,7 +208,7 @@ function isMonthlyActive() {
 
 /** 全局会员（月卡/永久），不含纯词库解锁 */
 function isPro() {
-  if (!isRelease()) return true
+  if (!isRelease() && !_isForcedFreeUser()) return true
   if (_devUnlock.get()) return true
   var m = getCache()
   if (!m) return false
@@ -209,7 +218,7 @@ function isPro() {
 
 /** 词库永久解锁 */
 function hasBankUnlock(bankId) {
-  if (!isRelease()) return true
+  if (!isRelease() && !_isForcedFreeUser()) return true
   if (_devUnlock.get()) return true
   if (!bankId) return false
   var m = getCache()
@@ -223,7 +232,7 @@ function hasBankUnlock(bankId) {
  * @returns {{ ok: boolean, reason: 'free'|'monthly'|'bank'|'lifetime'|'share'|'dev'|'paywall' }}
  */
 function canAccess(feature, bankId) {
-  if (!isRelease()) return { ok: true, reason: 'dev' }
+  if (!isRelease() && !_isForcedFreeUser()) return { ok: true, reason: 'dev' }
   if (_devUnlock.get()) return { ok: true, reason: 'dev' }
   if (feature === 'smartRepeat' || feature === 'wordDetailBasic') {
     return { ok: true, reason: 'free' }
@@ -447,6 +456,20 @@ var DEV_PAY_OPENIDS = [
 ]
 var DEV_OPENID_CACHE_KEY = 'qb_dev_openid'
 
+// ====== ★ 强制免费用户（体验版也按免费用户处理，不享受全解锁）======
+// 用于测试：该 openid 在开发/体验版也不解锁 AI 功能，走真实免费用户路径（每日限额等）
+var FORCED_FREE_OPENID = 'od9RJ3R-87J1WJFZMap4HzvB6EFo'
+
+/** 判断当前用户是否为"强制免费"账号（同步读本地缓存 openid，不额外云调用） */
+function _isForcedFreeUser() {
+  try {
+    var openid = wx.getStorageSync(DEV_OPENID_CACHE_KEY) || ''
+    return !!openid && openid === FORCED_FREE_OPENID
+  } catch (e) {
+    return false
+  }
+}
+
 /** 判断当前用户是否为开发者白名单（openid 云函数获取，本地缓存） */
 async function _isDevPayUser() {
   try {
@@ -490,12 +513,18 @@ function _localPayUpdate(productId, bankId) {
 
 /** 供 app 读取当前状态（只读镜像） */
 function getVipStatus() {
-  return getCache() || ensureLocalDefault()
+  var m = getCache() || ensureLocalDefault()
+  // ★ 强制免费用户：即使缓存里有旧的 isVip=true（体验版全解锁时写入），也强制显示免费
+  if (_isForcedFreeUser()) {
+    m.isVip = false
+    m.level = 'free'
+  }
+  return m
 }
 
 /** 获取当前会员等级（用于 UI 展示） */
 function getLevel() {
-  if (!isRelease()) return 'lifetime'
+  if (!isRelease() && !_isForcedFreeUser()) return 'lifetime'
   if (_devUnlock.get()) return 'lifetime'
   var m = getCache()
   return m ? m.level : 'free'

@@ -162,17 +162,20 @@ Page({
     wx.showLoading({ title: '正在导出…' })
     try {
       const fs = wx.getFileSystemManager()
-      const filePath = wx.env.USER_DATA_PATH + '/七遍词_全部进度.json'
+      // ★ 安卓修复：文件名含中文时 shareFileMessage 在安卓微信高频报"发送中断"，统一纯 ASCII
+      const filePath = wx.env.USER_DATA_PATH + '/qbc_progress_all.json'
       // 写前清理：删除同名旧文件 + 强制清理腾空间（Storage与本地文件系统共享10MB限额）
       try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
       try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
+      self._cleanOldExports(fs)
       fs.writeFileSync(filePath, jsonStr, 'utf-8')
       wx.hideLoading()
       wx.shareFileMessage({
         filePath,
+        // ★ 安卓修复：显式传纯 ASCII fileName（USER_DATA_PATH 的 wxfile:// 路径直接分享会被中断）
+        fileName: 'qbc_progress_all_' + Date.now() + '.json',
         success() {
-          // 用后即删：防止临时导出文件累积占满本地存储
-          try { fs.unlinkSync(filePath) } catch (e) {}
+          // ★ 不删文件！微信后台异步上传要用它（下次导出统一清理 1 小时前的旧文件）
           self.setData({ showExportPanel: false })
         },
         fail() {
@@ -231,17 +234,20 @@ Page({
     try {
       const fs = wx.getFileSystemManager()
       const safeName = bankId.replace(/[\\/:*?"<>|]/g, '_')
-      const filePath = wx.env.USER_DATA_PATH + '/七遍词_不认识_' + safeName + '.json'
+      // ★ 安卓修复：文件名含中文时 shareFileMessage 在安卓微信高频报"发送中断"，统一纯 ASCII
+      const filePath = wx.env.USER_DATA_PATH + '/qbc_unknown_' + safeName + '.json'
       // 写前清理：删除同名旧文件 + 强制清理腾空间（Storage与本地文件系统共享10MB限额）
       try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
       try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
+      self._cleanOldExports(fs)
       fs.writeFileSync(filePath, jsonStr, 'utf-8')
       wx.hideLoading()
       wx.shareFileMessage({
         filePath,
+        // ★ 安卓修复：显式传纯 ASCII fileName（USER_DATA_PATH 的 wxfile:// 路径直接分享会被中断）
+        fileName: 'qbc_unknown_' + safeName + '.json',
         success() {
-          // 用后即删：防止临时导出文件累积占满本地存储
-          try { fs.unlinkSync(filePath) } catch (e) {}
+          // ★ 不删文件！微信后台异步上传要用它（下次导出统一清理 1 小时前的旧文件）
           self.setData({ showExportPanel: false })
         },
         fail() {
@@ -391,19 +397,33 @@ Page({
       return
     }
 
-    // 单词数不足 10 个，不弹分份选项，直接导出
+    // 单词数不足 10 个，不弹分份选项，直接导出（保持原序）
     if (unknownList.length < 10) {
-      const content = self._buildTxtContent(unknownList, 'merge')
+      const content = self._buildTxtContent(unknownList, 'merge', false)
       self._writeAndShareTxt(content, bankId)
       return
     }
 
+    // ★ 特殊词库提示：已精心排版（如陶然）→ 建议不打乱
+    //   与 dataManager 的 NO_SHUFFLE_BANKS 保持一致（导出也尊重排版）
+    const curatedBanks = []
+    try { curatedBanks.push(...(dataManager.getNoShuffleBanks ? dataManager.getNoShuffleBanks() : [])) } catch (e) {}
+    if (curatedBanks.length === 0) curatedBanks.push('taoran')  // 兜底
+    const isCurated = curatedBanks.indexOf(bankId) !== -1
+    const itemList = isCurated
+      ? ['合并为一份（保持顺序）', '合并为一份（打乱）', '分成 10 份（保持顺序）', '分成 10 份（打乱）']
+      : ['合并为一份（打乱）', '合并为一份（保持顺序）', '分成 10 份（打乱）', '分成 10 份（保持顺序）']
+
     // 弹分份选项
     wx.showActionSheet({
-      itemList: ['合并为一份', '分成 10 份'],
+      itemList: itemList,
       success(res) {
-        const mode = res.tapIndex === 0 ? 'merge' : 'split'
-        const content = self._buildTxtContent(unknownList, mode)
+        const idx = res.tapIndex
+        // 归一化：无论词库类型，tapIndex → (mode, shuffle)
+        const mode = (idx % 2 === 0) ? 'merge' : 'split'
+        // ★ 陶然词库：不打乱选项在前（idx 0/2）；普通词库：打乱在前（idx 0/2 是打乱）
+        const shuffle = isCurated ? (idx === 1 || idx === 3) : (idx === 0 || idx === 2)
+        const content = self._buildTxtContent(unknownList, mode, shuffle)
         self._writeAndShareTxt(content, bankId)
       }
     })
@@ -433,9 +453,10 @@ Page({
    * 组装 txt 内容
    * @param {Array} wordList - [{word, phonetic, meaning}, ...]
    * @param {string} mode - 'merge' 合并为一份 | 'split' 分成 10 份
+   * @param {boolean} shuffle - true 打乱顺序 | false 保持词库原序（★ 精心排版词库用）
    */
-  _buildTxtContent(wordList, mode) {
-    const shuffled = this._shuffle(wordList)
+  _buildTxtContent(wordList, mode, shuffle) {
+    const shuffled = shuffle ? this._shuffle(wordList) : [...wordList]
     const lines = []
 
     if (mode === 'merge' || shuffled.length < 10) {
@@ -474,22 +495,43 @@ Page({
     return lines.join('\n')
   },
 
+  /** ★ 清理 1 小时前的旧导出文件
+   *  ★ 绝不能在 shareFileMessage 成功后立刻删文件：微信在后台异步上传，
+   *    删掉会导致对方一直"对方上传中"、本机报"发送中断"（安卓尤为明显） */
+  _cleanOldExports(fs) {
+    try {
+      const dir = wx.env.USER_DATA_PATH
+      const files = fs.readdirSync(dir)
+      const now = Date.now()
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i]
+        if (f.indexOf('qbc_') !== 0) continue
+        try {
+          const st = fs.statSync(dir + '/' + f)
+          const mt = st && st.lastModifiedTime ? st.lastModifiedTime * 1000 : 0
+          if (mt && now - mt > 3600 * 1000) fs.unlinkSync(dir + '/' + f)
+        } catch (e) {}
+      }
+    } catch (e) {}
+  },
+
   _writeAndShareTxt(content, bankId) {
     wx.showLoading({ title: '正在导出…' })
     try {
       const fs = wx.getFileSystemManager()
       const safeName = bankId.replace(/[\\/:*?"<>|]/g, '_')
-      const filePath = wx.env.USER_DATA_PATH + '/七遍词_不认识_' + safeName + '.txt'
+      // ★ 安卓修复：文件名含中文时 shareFileMessage 在安卓微信高频报"发送中断"，统一纯 ASCII
+      const filePath = wx.env.USER_DATA_PATH + '/qbc_unknown_' + safeName + '.txt'
       // 写前清理：删除同名旧文件 + 强制清理腾空间（Storage与本地文件系统共享10MB限额）
       try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
       try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
+      this._cleanOldExports(fs)
       fs.writeFileSync(filePath, content, 'utf-8')
       wx.hideLoading()
       wx.shareFileMessage({
         filePath,
         success() {
-          // 用后即删：防止临时导出文件累积占满本地存储
-          try { fs.unlinkSync(filePath) } catch (e) {}
+          // ★ 不删文件！微信后台异步上传要用它（下次导出统一清理 1 小时前的旧文件）
         },
         fail() {
           // 用后即删（剪贴板降级路径不再需要文件存在）

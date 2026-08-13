@@ -152,5 +152,6 @@
 
   <!-- ★ 份数选择器组件（独立组件，catch:tap 防冒泡） -->
   <part-picker show="{{showPartPicker}}" word-count="{{unknownCount}}"
+               bank-id="{{bankId}}"
                bind:confirm="onPartConfirm" bind:close="onPartPickerClose" />
 </view>

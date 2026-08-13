@@ -177,6 +177,7 @@
   <part-picker
     show="{{showAdjustParts}}"
     word-count="{{adjustUnlearnedCount}}"
+    bank-id="{{_currentBankId}}"
     title="调整学习份数"
     desc="剩余 {{adjustUnlearnedCount}} 个未学单词，重新分为若干份"
     confirm-text="确认调整"

@@ -561,6 +561,17 @@
   margin-bottom: 20rpx;
 }
 
+/* ★ 收起/展开按钮（左对齐，换文章方便） */
+.collapse-btn {
+  margin-right: auto;
+  padding: 8rpx 20rpx;
+  font-size: 26rpx;
+  color: var(--color-primary);
+  background: var(--color-fill);
+  border-radius: 20rpx;
+  font-weight: 600;
+}
+
 .favorite-btn {
   padding: 8rpx 20rpx;
   font-size: 28rpx;
@@ -829,6 +840,14 @@
 .genre-emoji {
   width: 44rpx;
   height: 44rpx;
+  /* ★ 锁死文字 emoji 的行高：text 是行内元素，不定行高会被内容撑高，
+     导致用 emoji 的卡片和用图片图标的卡片（如蜘蛛侠）高度不一致 */
+  font-size: 40rpx;
+  line-height: 44rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .genre-label {
@@ -1371,6 +1390,11 @@
 .genre-collected-emoji {
   font-size: 36rpx;
 }
+/* ★ 图鉴里的图片图标（如蜘蛛侠红蜘蛛）与 emoji 字号对齐 */
+.genre-collected-img {
+  width: 36rpx;
+  height: 36rpx;
+}
 
 .genre-collected-label {
   font-size: var(--font-xs);
@@ -1467,20 +1491,41 @@
   display: block;
 }
 
+/* ★ 领取礼包引导文案 */
+.gift-guide {
+  display: block;
+  font-size: var(--font-xs);
+  color: var(--color-text-hint);
+  line-height: 1.6;
+  margin-top: var(--space-sm);
+}
+
+/* ★ 双按钮：去练习场 + 立即领取 */
+.gift-btn-row {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
 .gift-btn {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 88rpx;
-  background: linear-gradient(135deg, #F59E0B 0%, var(--color-danger) 100%);
-  color: var(--color-card);
+  border-radius: var(--radius-round);
   font-size: var(--font-md);
   font-weight: 700;
-  border-radius: var(--radius-round);
-  margin-bottom: var(--space-sm);
+}
+.gift-btn-practice {
+  background: var(--color-card);
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+}
+.gift-btn-claim {
+  background: linear-gradient(135deg, #F59E0B 0%, var(--color-danger) 100%);
+  color: var(--color-card);
   box-shadow: 0 4rpx 12rpx rgba(245, 158, 11, 0.4);
 }
-
 .gift-btn:active {
   transform: scale(0.97);
 }
@@ -2008,6 +2053,73 @@
 }
 .fs-bg-c1 { width: 420rpx; height: 420rpx; right: -130rpx; top: -90rpx; background: rgba(255, 255, 255, 0.5); }
 .fs-bg-c2 { width: 540rpx; height: 540rpx; left: -170rpx; bottom: -140rpx; background: rgba(244, 180, 170, 0.22); }
+
+/* ★ 蜘蛛侠主题背景：红蓝渐变（漫威英雄色，原创氛围不侵权） */
+.fs-bg-spider {
+  background: linear-gradient(180deg, #0B1E4B 0%, #1E40AF 30%, #DC2626 72%, #7F1D1D 100%);
+}
+.fs-bg-spider .fs-bg-c1 { background: rgba(255, 255, 255, 0.10); }
+.fs-bg-spider .fs-bg-c2 { background: rgba(255, 255, 255, 0.08); }
+/* ★ 高楼剪影：底部深色楼群（蜘蛛侠标志性城市天际线，CSS 原创） */
+.fs-city {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 260rpx;
+  opacity: 0.55;
+  background:
+    linear-gradient(90deg, transparent 0 40rpx, rgba(5,10,30,0.75) 40rpx 70rpx, transparent 70rpx 110rpx),
+    linear-gradient(90deg, transparent 0 90rpx, rgba(5,10,30,0.8) 90rpx 130rpx, transparent 130rpx 170rpx),
+    linear-gradient(90deg, transparent 0 160rpx, rgba(5,10,30,0.7) 160rpx 215rpx, transparent 215rpx 260rpx),
+    linear-gradient(90deg, transparent 0 250rpx, rgba(5,10,30,0.78) 250rpx 300rpx, transparent 300rpx 360rpx),
+    linear-gradient(90deg, transparent 0 340rpx, rgba(5,10,30,0.72) 340rpx 410rpx, transparent 410rpx 470rpx),
+    linear-gradient(90deg, transparent 0 440rpx, rgba(5,10,30,0.8) 440rpx 520rpx, transparent 520rpx 600rpx),
+    linear-gradient(90deg, transparent 0 560rpx, rgba(5,10,30,0.75) 560rpx 640rpx, transparent 640rpx 720rpx),
+    linear-gradient(90deg, transparent 0 660rpx, rgba(5,10,30,0.8) 660rpx 750rpx, transparent 750rpx 0);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 40%, #000 100%);
+}
+/* ★ 大蛛网：覆盖全屏的放射网格（更强的蜘蛛感） */
+.fs-web {
+  position: absolute;
+  width: 1200rpx;
+  height: 1200rpx;
+  left: 50%;
+  top: 40%;
+  margin-left: -600rpx;
+  margin-top: -600rpx;
+  opacity: 0.12;
+  border: 3rpx solid #FF4757;
+  border-radius: 50%;
+}
+.fs-web::before,
+.fs-web::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1697rpx;
+  height: 3rpx;
+  background: #FF4757;
+  transform: translate(-50%, -50%);
+}
+.fs-web::after { transform: translate(-50%, -50%) rotate(60deg); }
+.fs-web2 {
+  width: 900rpx;
+  height: 900rpx;
+  left: 50%;
+  top: 40%;
+  margin-left: -450rpx;
+  margin-top: -450rpx;
+  opacity: 0.09;
+}
+.fs-web2::before { width: 1273rpx; }
+.fs-web2::after { transform: translate(-50%, -50%) rotate(-60deg); }
+/* 暗色模式下蜘蛛侠背景保持鲜艳 */
+.theme-dark .fs-bg-spider {
+  background: linear-gradient(180deg, #081536 0%, #17328F 35%, #B91C1C 78%, #5F1414 100%);
+}
 /* 暗色模式：深紫褐渐变，文字配色见下方 .theme-dark 覆盖 */
 .theme-dark .fs-reader { background: #241B2E; }
 .theme-dark .fs-bg { background: linear-gradient(160deg, #241B2E 0%, #2B1F30 50%, #3A2536 100%); }
@@ -2081,6 +2193,25 @@
   letter-spacing: 2rpx;
 }
 .theme-dark .fs-subtitle { color: rgba(255, 255, 255, 0.6); }
+
+/* ★ 蜘蛛侠主题：红蓝背景上的文字/卡片全部用浅色（日间模式也生效）
+   ★ 注意：WXSS 不支持 * 通配符和 ~ 兄弟选择器，主题类挂在 .fs-reader 根节点上用后代选择器 */
+.fs-spider .fs-top-title,
+.fs-spider .fs-close-x { color: rgba(255, 255, 255, 0.85); }
+.fs-spider .fs-title { color: #FFF; }
+.fs-spider .fs-subtitle { color: rgba(255, 255, 255, 0.75); }
+.fs-spider .fs-paragraph {
+  background: rgba(10, 15, 30, 0.35);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.fs-spider .fs-para-line { color: rgba(255, 255, 255, 0.96); }
+.fs-spider .fs-close { background: rgba(255, 255, 255, 0.18); }
+.fs-spider .fs-para-zh { color: rgba(255, 224, 178, 0.9); }
+.fs-spider .fs-golden { border-top-color: rgba(255, 255, 255, 0.3); }
+.fs-spider .fs-golden-line { background: rgba(255, 224, 178, 0.8); }
+.fs-spider .fs-golden-text { color: #FFE0B2; }
+.fs-spider .fs-golden-zh { color: rgba(255, 255, 255, 0.8); }
+.fs-spider .fs-footer-text { color: rgba(255, 255, 255, 0.55); }
 .fs-paragraph {
   margin-bottom: 22rpx;
   padding: 18rpx 24rpx;
@@ -2351,6 +2482,19 @@
   text-align: center;
   line-height: 1.6;
   margin-bottom: 20rpx;
+}
+/* ★ 分享解锁提示（醒目强调） */
+.qd-share-tip {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #F59E0B;
+  text-align: center;
+  background: #FFFBEB;
+  border: 2rpx dashed #FCD34D;
+  border-radius: 12rpx;
+  padding: 14rpx 20rpx;
+  margin-bottom: 20rpx;
+  line-height: 1.5;
 }
 .qd-share-steps {
   width: 100%;

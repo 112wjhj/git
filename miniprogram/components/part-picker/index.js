@@ -20,8 +20,18 @@ Component({
         this._syncTheme()
         // show 变 true 时，同步内部 _visible
         if (newVal) {
-          this.setData({ _visible: true, selectedParts: 10, freqMode: 'concentrate' })
+          this.setData({ _visible: true, selectedParts: 10, freqMode: 'concentrate', noShuffle: false })
           this._updatePreview()
+          // ★ 精心排版词库识别（与 dataManager.NO_SHUFFLE_BANKS 一致）
+          try {
+            var dataManager = require('../../services/dataManager')
+            var curated = []
+            if (dataManager.getNoShuffleBanks) curated = dataManager.getNoShuffleBanks()
+            var bankId = this.data.bankId
+            var isCurated = curated.indexOf(bankId) !== -1
+            // ★ 所有词库开关默认状态一致（不自动开启），精心编排词库只在点击开关时提示建议
+            this.setData({ isCurated: isCurated })
+          } catch (e) {}
         }
       }
     },
@@ -36,7 +46,9 @@ Component({
     // ★ 自定义标题/描述/确认按钮文案（首页"调整份数"复用本组件）
     title: { type: String, value: '选择学习份数' },
     desc: { type: String, value: '' },
-    confirmText: { type: String, value: '建立' }
+    confirmText: { type: String, value: '建立' },
+    // ★ 词库 ID：用于识别精心排版词库（如陶然）→ 显示"建议不打乱"提示
+    bankId: { type: String, value: '' }
   },
 
   data: {
@@ -46,6 +58,8 @@ Component({
     partOptions: [10, 15, 20],
     wordsPerPart: 0,
     freqMode: 'concentrate',
+    noShuffle: false,      // ★ 不打乱单词顺序开关
+    isCurated: false,      // ★ 精心排版词库（建议不打乱）
     themeClass: ''
   },
 
@@ -96,14 +110,24 @@ Component({
     onConfirm: function () {
       var count = parseInt(this.data.selectedParts) || 10
       var freqMode = this.data.freqMode
-      console.log('[part-picker] confirm, count:', count, 'freqMode:', freqMode)
+      var noShuffle = this.data.noShuffle
+      console.log('[part-picker] confirm, count:', count, 'freqMode:', freqMode, 'noShuffle:', noShuffle)
       this.setData({ _visible: false })
-      this.triggerEvent('confirm', { count: count, freqMode: freqMode })
+      this.triggerEvent('confirm', { count: count, freqMode: freqMode, noShuffle: noShuffle })
     },
 
     /** ★ 选择考频分配方式 */
     onSelectFreqMode: function (e) {
       this.setData({ freqMode: e.currentTarget.dataset.mode })
+    },
+
+    /** ★ 切换"不打乱单词顺序"开关 */
+    onToggleNoShuffle: function () {
+      this.setData({ noShuffle: !this.data.noShuffle })
+      // ★ 精心编排词库（陶然/刘晓艳等）：点开关时提示建议，但选择权交给用户
+      if (this.data.isCurated) {
+        wx.showToast({ title: '该词库顺序为作者精心编排，建议保持原顺序', icon: 'none', duration: 2000 })
+      }
     },
 
     /** 关闭弹窗 */

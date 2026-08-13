@@ -13,6 +13,8 @@
 var GENRES = [
   // ★ 《去你的岛》热门主题（蹭热度，置顶，所有用户可用）
   { key: 'qunidao', label: '去你的岛', emoji: '🕊️', desc: '千纸鹤带你回到那个岛，把没说完的话说完', hot: true },
+  // ★ 蜘蛛侠主题（蹭热度，置顶，所有用户可用）——悲情英雄内核 + 第二人称代入
+  { key: 'spiderman', label: '蜘蛛侠', emoji: '🕷️', iconImg: '/images/icons/spider_red.png', desc: '"如果你是蜘蛛侠"：得到超能力，也背负责任与牺牲', hot: true },
   { key: 'scifi', label: '科幻设定', emoji: '🚀', desc: '未来世界与星际冒险' },
   { key: 'mystery', label: '悬疑推理', emoji: '🔍', desc: '充满悬念与反转的侦探推理' },
   { key: 'travel', label: '旅行见闻', emoji: '✈️', desc: '异国他乡的奇遇与发现' },

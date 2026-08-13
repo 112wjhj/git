@@ -184,46 +184,36 @@
     </view>
   </view>
 
-  <!-- 完成面板 -->
+  <!-- 完成面板（★ 精简版：标题+盲盒主角+一条提示+时间一行+分享+返回） -->
   <view class="finish-area" wx:if="{{showFinish}}">
     <view class="finish-icon">🎉</view>
     <view class="finish-title">{{finishTitle}}</view>
     <view class="finish-desc">{{finishDesc}}</view>
 
-    <!-- ★ AI 语境短文入口（每日盲盒，学完自动出现）-->
+    <!-- ★ AI 语境短文入口（每日盲盒，学完自动出现，本页主角） -->
     <ai-article-entry words="{{aiEntryWords}}" wx:if="{{aiEntryWords.length >= 3}}"></ai-article-entry>
 
-    <!-- 标记词提示 -->
-    <view class="marked-hint" wx:if="{{markedHint}}">
+    <!-- ★ 提示三选一（难词/标记词/背词方法，最高优先级一条） -->
+    <view class="marked-hint marked-hint-clickable" wx:if="{{markedHint}}" bindtap="onStartHardReview">
       <text>{{markedHint}}</text>
     </view>
 
-    <!-- ★ 难词/犹豫提示 -->
-    <view class="marked-hint marked-hint-clickable" wx:if="{{hardWordsHint}}" bindtap="onStartHardReview">
-      <text>{{hardWordsHint}}</text>
-    </view>
-
-    <!-- 背词方法提示 -->
-    <view class="study-tip-card" wx:if="{{studyTip}}">
-      <text class="study-tip-icon">💡</text>
-      <text class="study-tip-text">{{studyTip}}</text>
-    </view>
-
-    <!-- 今日待复习列表 -->
-    <view class="upcoming-list" wx:if="{{upcomingReviews.length > 0}}">
-      <view class="upcoming-title">今日待复习</view>
+    <!-- ★ 今日待复习（一行时间胶囊，不再占大块） -->
+    <view class="upcoming-row" wx:if="{{upcomingReviews.length > 0}}">
       <view class="upcoming-item" wx:for="{{upcomingReviews}}" wx:key="label">
-        <view class="upcoming-time">🕐 {{item.time}}</view>
-        <view class="upcoming-info">{{item.label}} · {{item.count}} 个单词</view>
+        <text class="upcoming-time">🕐 {{item.time}}</text>
+        <text class="upcoming-info">{{item.label}} · {{item.count}}词</text>
       </view>
     </view>
 
-    <view class="btn btn-primary btn-lg" bindtap="onBackHome">返回首页</view>
-    <!-- ★ 学习完成：未订阅时引导开启复习提醒 -->
+    <!-- ★ 主操作：分享打卡海报 -->
+    <view class="btn btn-share" bindtap="onSharePoster" wx:if="{{posterData}}">🎉 分享打卡海报</view>
+    <!-- ★ 复习提醒引导（未订阅时轻量提示） -->
     <view class="btn btn-reminder" wx:if="{{finishReminder}}" bindtap="onEnableReminderInFinish">
       🔔 开启复习提醒（每天 {{finishReminder.time}}）
     </view>
-    <view class="btn btn-share" bindtap="onSharePoster" wx:if="{{posterData}}">📮 分享打卡海报</view>
+    <!-- ★ 返回首页（小字链接，不抢视觉） -->
+    <view class="finish-back" bindtap="onBackHome">← 返回首页</view>
   </view>
 
   <!-- ★ 单词详解弹窗 -->

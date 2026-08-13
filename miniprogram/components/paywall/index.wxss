@@ -48,6 +48,14 @@
   color: #64748B;
   border-radius: 50%;
   background: #F5F5F5;
+  z-index: 5;
+}
+
+/* ★ 可滚动内容区：高度上限 = 屏高 - 底部按钮区，超出滚动（不再被屏幕底部截断） */
+.paywall-scroll {
+  max-height: calc(100vh - 480rpx);
+  overflow-y: auto;
+  padding-right: 4rpx;
 }
 
 /* 标题 */
@@ -361,31 +369,54 @@
   flex: 1;
 }
 
-/* ===== 权益列表 ===== */
+/* ===== 权益列表（★ 功能网格：emoji 图标 + 标题 + 描述）===== */
 .benefits-box {
-  background: #F9FAFB;
-  border-radius: 16rpx;
-  padding: 20rpx 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
   margin-bottom: 28rpx;
 }
 
 .benefit-item {
+  width: calc(50% - 8rpx);
+  box-sizing: border-box;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12rpx;
-  padding: 8rpx 0;
+  padding: 16rpx 18rpx;
+  background: #F9FAFB;
+  border: 2rpx solid var(--color-fill-hover);
+  border-radius: 16rpx;
 }
 
-.benefit-check {
-  color: var(--color-success);
-  font-size: 28rpx;
+.benefit-icon {
+  font-size: 32rpx;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.benefit-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+  min-width: 0;
+}
+
+.benefit-title {
+  font-size: 26rpx;
   font-weight: 700;
+  color: #1F2937;
 }
 
 .benefit-text {
-  font-size: 26rpx;
-  color: #4B5563;
+  font-size: 20rpx;
+  color: #6B7280;
+  line-height: 1.4;
 }
+
+.theme-dark .benefit-item { background: var(--color-fill); }
+.theme-dark .benefit-title { color: var(--color-text-primary); }
+.theme-dark .benefit-text { color: var(--color-text-secondary); }
 
 /* ===== 平板适配 ===== */
 @media (min-width: 768px) {

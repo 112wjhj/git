@@ -450,6 +450,26 @@ onExportBank() {
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
   },
 
+  /** ★ 清理 1 小时前的旧导出文件
+   *  ★ 绝不能在 shareFileMessage 成功后立刻删文件：微信在后台异步上传，
+   *    删掉会导致对方一直"对方上传中"、本机报"发送中断"（安卓尤为明显） */
+  _cleanOldExports(fs) {
+    try {
+      var dir = wx.env.USER_DATA_PATH
+      var files = fs.readdirSync(dir)
+      var now = Date.now()
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i]
+        if (f.indexOf('qbc_') !== 0) continue
+        try {
+          var st = fs.statSync(dir + '/' + f)
+          var mt = st && st.lastModifiedTime ? st.lastModifiedTime * 1000 : 0
+          if (mt && now - mt > 3600 * 1000) fs.unlinkSync(dir + '/' + f)
+        } catch (e) {}
+      }
+    } catch (e) {}
+  },
+
   _writeAndShareTxt(content, bankId, bankName, type) {
     wx.showLoading({ title: '正在导出…' })
     try {
@@ -459,10 +479,13 @@ onExportBank() {
       function pad(n) { return n < 10 ? '0' + n : '' + n }
       var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
       var typeStr = type || '标记词'
-      var filePath = wx.env.USER_DATA_PATH + '/' + safeName + '_' + typeStr + '_' + dateStr + '.txt'
+      // ★ 安卓修复：文件名含中文时 shareFileMessage 在安卓微信高频报"发送中断"（iOS 正常）
+      //   分享用文件名一律纯 ASCII（内容不受影响，仍是完整中文）
+      var filePath = wx.env.USER_DATA_PATH + '/qbc_export_' + bankId + '_' + Date.now() + '.txt'
       // 写前清理：删除同名旧文件（文件名含日期，防同日重复导出残留）
       try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
       try { require('../../utils/backupService').freeUpSpace() } catch (e) {}
+      this._cleanOldExports(fs)
       fs.writeFileSync(filePath, content, 'utf-8')
       wx.hideLoading()
       // ★ 修复：shareFileMessage 需基础库 2.16.1+；旧版本直接调用会报错
@@ -472,20 +495,29 @@ onExportBank() {
       var verNum = parseInt(String(baseLib).split('.')[1] || '0', 10)
       var canShareFile = verNum >= 16 || (String(baseLib).split('.')[0] === '3')
       if (canShareFile) {
+        // ★ 安卓修复：必须显式传 fileName（纯 ASCII 无路径）——USER_DATA_PATH 的 wxfile:// 路径
+        //   直接作为分享文件名会被安卓微信拒绝/中断（报"发送中断"、对方一直"正在上传中"）
+        var shareName = 'qbc_export_' + bankId + '_' + Date.now() + '.txt'
         wx.shareFileMessage({
           filePath: filePath,
+          fileName: shareName,
           success: function () {
-            // 用后即删：防止临时导出文件累积占满本地存储（10MB限额）
-            try { fs.unlinkSync(filePath) } catch (e) {}
+            // ★ 不删文件！微信后台异步上传要用它（下次导出时统一清理 1 小时前的旧文件）
             wx.showToast({ title: '导出成功', icon: 'success' })
           },
           fail: function (err) {
             try { fs.unlinkSync(filePath) } catch (e) {}
-            var msg = (err && err.errMsg) ? err.errMsg : '分享失败'
+            // ★ 安卓"发送中断"兜底：提供复制全文到剪贴板（粘贴到聊天/备忘录即可保存）
             wx.showModal({
-              title: '导出完成',
-              content: '文件已保存到小程序本地。\n发送失败：' + msg + '。建议升级微信后重试。',
-              showCancel: false
+              title: '发送失败',
+              content: '文件发送被中断（部分安卓机型的限制）。可以把全部内容复制到剪贴板，再粘贴到聊天或备忘录保存。',
+              confirmText: '复制内容',
+              cancelText: '不了',
+              success: function (m) {
+                if (m.confirm) {
+                  wx.setClipboardData({ data: content, success: function () { wx.showToast({ title: '已复制，去粘贴吧', icon: 'none' }) } })
+                }
+              }
             })
           }
         })
@@ -980,41 +1012,97 @@ onExportBank() {
 
   /* ======== 补签：做任务补签（速刷 50 词 / 自测 30 题，二选一，不依赖广告） ======== */
   onMakeupEntry() {
-    const { canMakeup, makeupCountThisMonth, missedDays } = this.data.makeupInfo
-    if (!canMakeup) {
-      if (makeupCountThisMonth >= 3) {
+    // ★ 统一走 _jumpMakeupTask（校验 + 弹选择 + 跳转），补最近断签日
+    this._jumpMakeupTask()
+  },
+
+  /** 跳转补签任务页：带当前词库 + 任务标记 + 固定任务量（速刷 50 / 自测 30）
+   *  @param {string} [type] - 'quickbrush' | 'quicktest'，缺省时弹选择
+   *  @param {string} [targetDate] - 指定补签日期（日历点选），缺省补最近断签日 */
+  _jumpMakeupTask(type, targetDate) {
+    // ★ 指定日期优先校验（日历点选）：只校验"那一天"是否缺卡 + 本月次数
+    if (targetDate) {
+      const info = dataManager.getMakeupInfo()
+      if (info.makeupCountThisMonth >= 3) {
         wx.showToast({ title: '本月补签次数已用完', icon: 'none' })
-      } else if (!missedDays || missedDays.length === 0) {
+        return
+      }
+      const studyDates = dataManager.getMonthStudyDates()
+      const makeupDays = (() => { try { return wx.getStorageSync('qb_makeup_days') || [] } catch (e) { return [] } })()
+      if (studyDates.has(targetDate) || (Array.isArray(makeupDays) && makeupDays.indexOf(targetDate) !== -1)) {
+        wx.showToast({ title: '这一天已打卡', icon: 'none' })
+        return
+      }
+      // ★ 未来日期拦截
+      const todayS = (() => {
+        const t = new Date()
+        return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0')
+      })()
+      if (targetDate > todayS) {
+        wx.showToast({ title: '未来日期不能补签', icon: 'none' })
+        return
+      }
+      const bankId = dataManager.getCurrentBankId()
+      if (!bankId) {
+        wx.showToast({ title: '暂无可用的词库，请先学习', icon: 'none' })
+        return
+      }
+      const dateParam = '&targetDate=' + targetDate
+      if (!type) {
+        wx.showActionSheet({
+          itemList: ['速刷 50 词补签', '自测 30 题补签'],
+          success: (res) => {
+            if (res.tapIndex === 0) {
+              wx.navigateTo({ url: '/pages/quickbrush/quickbrush?bankId=' + bankId + '&limit=50&makeupTask=1' + dateParam })
+            } else if (res.tapIndex === 1) {
+              wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + bankId + '&limit=30&makeupTask=1' + dateParam })
+            }
+          }
+        })
+      } else if (type === 'quickbrush') {
+        wx.navigateTo({ url: '/pages/quickbrush/quickbrush?bankId=' + bankId + '&limit=50&makeupTask=1' + dateParam })
+      } else {
+        wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + bankId + '&limit=30&makeupTask=1' + dateParam })
+      }
+      return
+    }
+
+    // 补签按钮（无指定日期）：全局校验 + 补最近断签日
+    const info = dataManager.getMakeupInfo()
+    const can = info.canMakeup
+    if (!can) {
+      if (info.makeupCountThisMonth >= 3) {
+        wx.showToast({ title: '本月补签次数已用完', icon: 'none' })
+      } else if (!info.allMissedDays || info.allMissedDays.length === 0) {
         wx.showToast({ title: '连续打卡未中断，暂时无需补签', icon: 'none' })
       } else {
         wx.showToast({ title: '当前无需补签', icon: 'none' })
       }
       return
     }
-    // 弹三选项（wx.showActionSheet 自带底部"取消"按钮，故只需两项任务）
-    wx.showActionSheet({
-      itemList: ['速刷 50 词补签', '自测 30 题补签'],
-      success: (res) => {
-        if (res.tapIndex === 0) {
-          this._jumpMakeupTask('quickbrush')
-        } else if (res.tapIndex === 1) {
-          this._jumpMakeupTask('quicktest')
-        }
-      }
-    })
-  },
-
-  /** 跳转补签任务页：带当前词库 + 任务标记 + 固定任务量（速刷 50 / 自测 30） */
-  _jumpMakeupTask(type) {
     const bankId = dataManager.getCurrentBankId()
     if (!bankId) {
       wx.showToast({ title: '暂无可用的词库，请先学习', icon: 'none' })
       return
     }
+    const dateParam = ''
+    if (!type) {
+      wx.showActionSheet({
+        itemList: ['速刷 50 词补签', '自测 30 题补签'],
+        success: (res) => {
+          if (res.tapIndex === 0) {
+            wx.navigateTo({ url: '/pages/quickbrush/quickbrush?bankId=' + bankId + '&limit=50&makeupTask=1' + dateParam })
+          } else if (res.tapIndex === 1) {
+            wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + bankId + '&limit=30&makeupTask=1' + dateParam })
+          }
+        }
+      })
+      return
+    }
     if (type === 'quickbrush') {
-      wx.navigateTo({ url: '/pages/quickbrush/quickbrush?bankId=' + bankId + '&limit=50&makeupTask=1' })
+      wx.navigateTo({ url: '/pages/quickbrush/quickbrush?bankId=' + bankId + '&limit=50&makeupTask=1' + dateParam })
     } else {
-      wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + bankId + '&limit=30&makeupTask=1' })
+      wx.navigateTo({ url: '/pages/quicktest/quicktest?bankId=' + bankId + '&limit=30&makeupTask=1' + dateParam })
     }
   },
 
@@ -1060,8 +1148,8 @@ onExportBank() {
       return
     }
 
-    // 未打卡 → 走补签入口（做任务补签，与打卡卡片底部入口一致）
-    this.onMakeupEntry()
+    // ★ 未打卡 → 补指定日期（点哪一天补哪一天）
+    this._jumpMakeupTask(undefined, dateStr)
   },
 
   /** ★ 复习提醒订阅开关 — 必须在点击事件中同步调用 wx.requestSubscribeMessage */

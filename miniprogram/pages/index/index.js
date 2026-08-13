@@ -268,6 +268,7 @@ Page({
   onPartConfirm(e) {
     var newParts = e.detail.count
     var freqMode = e.detail.freqMode
+    var noShuffle = !!(e.detail && e.detail.noShuffle)   // ★ 不打乱单词顺序
     var plan = dataManager.getStudyPlan(this.data._currentBankId)
     var currentPart = plan ? plan.currentPart : 1
 
@@ -285,7 +286,7 @@ Page({
       cancelText: '再想想',
       success: function (res) {
         if (res.confirm) {
-          var result = dataManager.adjustPartCount(self.data._currentBankId, newParts, freqMode)
+          var result = dataManager.adjustPartCount(self.data._currentBankId, newParts, freqMode, noShuffle)
           if (result.success) {
             self.setData({ showAdjustParts: false })
             wx.showToast({ title: '已调整为 ' + newParts + ' 份', icon: 'success' })

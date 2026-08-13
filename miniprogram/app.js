@@ -70,6 +70,27 @@ App({
     themeMode: theme.getMode(),
   },
 
+  /** ★ 版本更新管理：监听新版本下载完成 → 提示并立即应用
+   *  不加这段，微信默认"静默更新"：用户可能连续几天停在老版本 */
+  _checkAppUpdate() {
+    if (!wx.getUpdateManager) return
+    var updateManager = wx.getUpdateManager()
+    updateManager.onUpdateReady(function () {
+      wx.showModal({
+        title: '更新提示',
+        content: '新版本已准备好，立即重启应用体验最新功能？',
+        confirmText: '立即更新',
+        cancelText: '下次再说',
+        success: function (res) {
+          if (res.confirm) updateManager.applyUpdate()
+        }
+      })
+    })
+    updateManager.onUpdateFailed(function () {
+      // 下载失败静默处理，下次冷启动微信会自动重试
+    })
+  },
+
   onLaunch() {
     // ★ 启动性能优化：onLaunch 只做绝对必要的操作，其余延迟到首屏渲染后
     // 必须同步：云开发初始化 + 分享菜单
@@ -78,6 +99,10 @@ App({
       traceUser: true
     })
     wx.showShareMenu({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] })
+
+    // ★ 版本更新管理：新版本下载完成后提示并立即应用
+    //   不加这段的话，微信默认"静默更新"——用户可能连续好几天都停留在老版本
+    this._checkAppUpdate()
 
     // ★ 云调用计数器：自动记录每次 callFunction 和 database 调用
     //   仅调试模式（DEBUG_MODE=true）时插桩；上线改 false 后零开销，不影响正常云调用
@@ -309,16 +334,27 @@ App({
       // ★ 领取：直接在现有会员上累加天数（云端无记录，走本地 grantVipDays）
       var membershipService = require('./services/membershipService')
       var r = membershipService.grantVipDays(days)
+      // ★ 双按钮：立即领取 / 去语境练习场（引导第一次单词蜕变）
       wx.showModal({
         title: '🎉 连续打卡奖励',
-        content: pending.title + '\n' + (pending.desc || '') + (r.expireAt ? '\n当前会员有效期至 ' + self._fmtExpire(r.expireAt) : ''),
-        showCancel: false,
-        confirmText: '领取',
-        success: function () {
-          // 刷新会员态
+        content: pending.title + '\n' + (pending.desc || '') + '\n\n用 AI 把你的单词变成文章，完形填空、情景对话完整走一遍，才能真正记住。点击下方开始你的第一次单词蜕变。',
+        confirmText: '立即领取',
+        cancelText: '去练习场',
+        cancelColor: '#6366F1',
+        success: function (res) {
+          // 刷新会员态（无论走哪个按钮都已发放）
           if (self.globalData) self.globalData.vipStatus = membershipService.getVipStatus()
-          // 领取完自动检查下一个档位
-          setTimeout(function () { self._promptStreakGift() }, 300)
+          if (res.confirm) {
+            // 领取完自动检查下一个档位
+            setTimeout(function () { self._promptStreakGift() }, 300)
+          } else if (res.cancel) {
+            // ★ 去语境练习场（学习流入口）
+            try {
+              wx.navigateTo({ url: '/pages/practice/practice' })
+            } catch (e) {
+              try { wx.switchTab({ url: '/pages/practice/practice' }) } catch (e2) {}
+            }
+          }
         }
       })
     } catch (e) { console.warn('[app] prompt streak gift failed:', e.message) }

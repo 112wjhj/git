@@ -75,6 +75,7 @@ Page({
 
     // ===== 文章展示 =====
     article: null,
+    articleCollapsed: false,   // ★ 文章收起/展开（换文章时不用下拉很远）
     articleGenre: null,
     showArticle: false,
     usedWordCount: 0,
@@ -86,6 +87,9 @@ Page({
 
     fsParagraphs: [],   // 全屏阅读正文（简化版段落）
     fsTitle: '',
+    fsTheme: 'qunidao',   // ★ 全屏阅读主题：qunidao | spiderman
+    fsTopTitle: '去你的岛',
+    fsSubTitle: '',
     fsGolden: '',
     fsGoldenZh: '',
     fsStatusBarH: 0,    // 状态栏高度（刘海屏适配）
@@ -110,9 +114,14 @@ Page({
     // ===== 付费弹窗 =====
     showPaywall: false,
 
-    // ===== ★ 去你的岛分享解锁弹窗（每日免费1次 + 严格分享验证） =====
+    // ===== ★ 热点主题分享解锁弹窗（去你的岛/蜘蛛侠 每日免费1次 + 严格分享验证） =====
     showQunidaoShare: false,    // 分享解锁弹窗
     qunidaoSharing: false,      // 验证中
+    qdShareIcon: '🕊️',
+    qdShareTitle: '去你的岛',
+    qdShareDesc: '',
+    // ★ 长按分享提示（截图分享到群 → 解锁额度）
+    showShareHint: false,
 
     // ===== 成就系统 =====
     achievementInfo: null,
@@ -168,19 +177,20 @@ Page({
           wx.hideLoading()
           var result = r && r.result
           if (result && result.ok && result.verified) {
-            // 解锁成功：清掉今日已用标记，允许再生成
+            // 解锁成功：清掉今日热点主题已用标记（去你的岛/蜘蛛侠 共用），允许再生成
             var today = new Date()
             var todayStr = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate()
             try {
-              wx.setStorageSync('qb_qunidao_daily_' + todayStr, 0)
+              wx.setStorageSync('qb_hot_daily_' + todayStr, 0)
+              wx.setStorageSync('qb_qunidao_daily_' + todayStr, 0)  // 兼容旧 key
             } catch (e) {}
             wx.showModal({
               title: '✅ 分享验证成功',
-              content: '感谢分享！已解锁 1 次"去你的岛"生成额度，现在可以继续生成啦',
+              content: '感谢分享！已解锁 1 次热点主题生成额度，现在可以继续生成啦',
               confirmText: '继续生成',
               cancelText: '稍后',
               success: function (m) {
-                if (m.confirm && self.data.selectedGenre === 'qunidao') {
+                if (m.confirm) {
                   self.onGenerate()
                 }
               }
@@ -252,6 +262,10 @@ Page({
   _openFullscreenReader(prepared) {
     if (!prepared || !prepared.paragraphs) return
     var self = this
+    // ★ 主题判断：qunidao（去你的岛）/ spiderman（蜘蛛侠）→ 不同标题/副标题/背景色
+    var genreKey = (prepared.genre && prepared.genre.key) || this.data.selectedGenre || ''
+    var isSpider = genreKey === 'spiderman'
+    var fsTheme = isSpider ? 'spiderman' : 'qunidao'
     // ★ 打开全屏阅读器时，关闭可能残留的海报弹层 + 重置预览弹层
     //   （用户反馈：长按时出现"半屏海报"——那是之前点"炫耀一下"没关，被误当成截图）
     this.setData({ posterShow: false, fsPreviewShow: false, fsPreviewPath: '', fsSparkling: false })
@@ -309,6 +323,10 @@ Page({
 
     this.setData({
       fullscreenReader: true,
+      fsTheme: fsTheme,
+      // ★ 主题标题/副标题：去你的岛 / 蜘蛛侠
+      fsTopTitle: isSpider ? '蜘蛛侠' : '去你的岛',
+      fsSubTitle: isSpider ? '—— 如果你是蜘蛛侠 ——' : '—— 关于"说不出口的爱" ——',
       fsParagraphs: fsParas,
       fsTitle: prepared.title || '',
       fsGolden: prepared.goldenLine || '',
@@ -417,16 +435,30 @@ Page({
     ctx.scale(dpr, dpr)
 
     var dark = self._fsIsDark()
-    self._fsDrawBg(ctx, W, H, dark)        // 渐变背景
+    self._fsDrawBg(ctx, W, H, dark, self.data.fsTheme)   // 渐变背景（去你的岛/蜘蛛侠主题色）
     self._drawFsScreen(ctx, W, H, dark)    // 标题/正文/金句/学习数据
     // 小程序码（右下角）加载完成后导出
     self._fsDrawQr(ctx, W, H, function () { self._fsFinishCapture() })
   },
 
-  /** ★ 渐变背景（与阅读器一致：暖米→浅粉；暗色为深紫褐）+ 极简装饰圆 */
-  _fsDrawBg(ctx, W, H, dark) {
+  /** ★ 渐变背景（去你的岛：暖米→浅粉 / 蜘蛛侠：红蓝；暗色为深色版）+ 极简装饰圆 */
+  _fsDrawBg(ctx, W, H, dark, theme) {
+    var isSpider = theme === 'spiderman'
     var grad = ctx.createLinearGradient(0, 0, W * 0.3, H)
-    if (dark) {
+    if (isSpider) {
+      // ★ 蜘蛛侠：红蓝渐变（漫威英雄色）
+      if (dark) {
+        grad.addColorStop(0, '#0F2A66')
+        grad.addColorStop(0.4, '#1D4ED8')
+        grad.addColorStop(0.8, '#B91C1C')
+        grad.addColorStop(1, '#7F1D1D')
+      } else {
+        grad.addColorStop(0, '#1E3A8A')
+        grad.addColorStop(0.35, '#2563EB')
+        grad.addColorStop(0.75, '#DC2626')
+        grad.addColorStop(1, '#991B1B')
+      }
+    } else if (dark) {
       grad.addColorStop(0, '#241B2E')
       grad.addColorStop(0.5, '#2B1F30')
       grad.addColorStop(1, '#3A2536')
@@ -437,6 +469,30 @@ Page({
     }
     ctx.fillStyle = grad
     ctx.fillRect(0, 0, W, H)
+    // ★ 蜘蛛侠：红色蛛网装饰圆 + 底部城市剪影（原创几何，非版权形象）
+    if (isSpider) {
+      ctx.strokeStyle = 'rgba(255,71,87,0.30)'   // ★ 红色蛛网
+      ctx.lineWidth = 1.5
+      ctx.beginPath(); ctx.arc(W * 0.88, H * 0.12, W * 0.28, 0, Math.PI * 2); ctx.stroke()
+      ctx.beginPath(); ctx.arc(W * 0.12, H * 0.9, W * 0.24, 0, Math.PI * 2); ctx.stroke()
+      ctx.beginPath(); ctx.moveTo(W * 0.6, 0); ctx.lineTo(W * 0.6, H); ctx.stroke()
+      ctx.beginPath(); ctx.moveTo(0, H * 0.12); ctx.lineTo(W, H * 0.12); ctx.stroke()
+      ctx.beginPath(); ctx.moveTo(0, H * 0.12); ctx.lineTo(W * 0.6, H); ctx.stroke()
+      ctx.beginPath(); ctx.moveTo(W, H * 0.12); ctx.lineTo(W * 0.6, H); ctx.stroke()
+      // ★ 底部城市剪影（深色楼群，蜘蛛侠天际线氛围）
+      ctx.fillStyle = 'rgba(5,10,30,0.45)'
+      var cityH = Math.round(H * 0.16)
+      var cityY = H - cityH
+      ctx.fillRect(0, cityY, W, cityH)
+      ctx.fillStyle = 'rgba(5,10,30,0.35)'
+      var bw = W / 12
+      for (var bi = 0; bi < 12; bi++) {
+        var bh = cityH * (0.4 + ((bi * 7) % 6) * 0.12)
+        var bx = bi * bw + bw * 0.15
+        ctx.fillRect(bx, H - bh, bw * 0.7, bh)
+      }
+      return
+    }
     ctx.fillStyle = dark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.5)'
     ctx.beginPath(); ctx.arc(W * 0.88, H * 0.1, W * 0.26, 0, Math.PI * 2); ctx.fill()
     ctx.fillStyle = dark ? 'rgba(255,180,180,0.05)' : 'rgba(244,180,170,0.22)'
@@ -520,6 +576,26 @@ Page({
   onFsShare() {
     var self = this
     if (!this._fsPreviewPath) return
+    // ★ 热点主题免费额度已用完时：先提示"分享到群可解锁"，再进预览（用户长按系统分享）
+    var today = new Date()
+    var todayStr = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate()
+    var used = 0
+    try { used = wx.getStorageSync('qb_hot_daily_' + todayStr) || 0 } catch (e) {}
+    if (used >= 1) {
+      wx.showModal({
+        title: '📣 解锁更多生成机会',
+        content: '今日热点主题免费额度已用完（去你的岛 / 蜘蛛侠二选一）。\n\n点「去解锁」→ 用小程序自带的分享卡片发到微信群，再从群卡片点回，即可解锁再生成 1 篇。',
+        confirmText: '去解锁',
+        cancelText: '知道了',
+        success: function (m) {
+          if (m.confirm) {
+            // ★ 打开分享解锁弹窗（open-type=share 卡片分享 → 群卡片点回 → 验证解锁）
+            self.setData({ showQunidaoShare: true })
+          }
+        }
+      })
+      return
+    }
     // ★ 修复：wx.shareFileMessage 兼容性差（基础库 2.16.1+ 才支持，部分机型报错）
     //   改用 wx.previewImage 预览 → 用户长按图片 → 系统级"分享给朋友/保存"
     //   全微信版本通用，不会报错
@@ -545,10 +621,12 @@ Page({
     var availH = H - footerH - 10
 
     // ★ 配色（与阅读器渐变背景协调，保证对比度）
-    var C = dark ? {
-      brand: 'rgba(255,255,255,0.65)', title: '#FFFFFF', sub: 'rgba(255,255,255,0.6)',
-      cardBg: 'rgba(10,15,30,0.45)', cardBd: 'rgba(255,255,255,0.12)', para: 'rgba(255,255,255,0.95)',
-      golden: '#FFE0B2', goldenZh: 'rgba(255,255,255,0.8)', stats: 'rgba(255,255,255,0.6)', line: 'rgba(255,255,255,0.2)'
+    //   ★ 蜘蛛侠主题：背景是深红蓝 → 强制用浅色文字（即使日间模式）
+    var isSpider = d.fsTheme === 'spiderman'
+    var C = (dark || isSpider) ? {
+      brand: 'rgba(255,255,255,0.70)', title: '#FFFFFF', sub: 'rgba(255,255,255,0.65)',
+      cardBg: 'rgba(10,15,30,0.40)', cardBd: 'rgba(255,255,255,0.15)', para: 'rgba(255,255,255,0.96)',
+      golden: '#FFE082', goldenZh: 'rgba(255,255,255,0.85)', stats: 'rgba(255,255,255,0.65)', line: 'rgba(255,255,255,0.22)'
     } : {
       brand: 'rgba(122,72,66,0.65)', title: '#4A2E2B', sub: 'rgba(122,72,66,0.55)',
       cardBg: 'rgba(255,255,255,0.55)', cardBd: 'rgba(190,130,120,0.28)', para: '#453130',
@@ -621,11 +699,11 @@ Page({
       extraGap = Math.floor((usableH - contentTotal) / slots)
     }
 
-    // 品牌标识（★ 顶部 + extraGap 第一份）
+    // 品牌标识（★ 顶部 + extraGap 第一份）★ 按主题显示（去你的岛/蜘蛛侠）
     ctx.textAlign = 'center'
     ctx.fillStyle = C.brand
     ctx.font = '600 ' + Math.round(baseTop * scale) + 'px sans-serif'
-    ctx.fillText('去 你 的 岛', W / 2, y + extraGap)
+    ctx.fillText(d.fsTopTitle || '去你的岛', W / 2, y + extraGap)
     y += 30 * scale + extraGap
 
     // 标题
@@ -634,10 +712,10 @@ Page({
     ctx.fillText(self._truncate(d.fsTitle, 20), W / 2, y)
     y += 18 * scale + extraGap
 
-    // 副标题
+    // 副标题（★ 按主题）
     ctx.fillStyle = C.sub
     ctx.font = Math.round(baseSub * scale) + 'px sans-serif'
-    ctx.fillText('—— 关于"说不出口的爱" ——', W / 2, y)
+    ctx.fillText(d.fsSubTitle || '', W / 2, y)
     y += 24 * scale + extraGap
 
     // 正文段落卡片
@@ -1094,9 +1172,11 @@ Page({
     // ★ 免费用户每日 AI 短文限额：每天 1 次（会员/词库解锁用户不限）
     //   判断依据：reason 为 share（分享试用）或 free 时受限；monthly/lifetime/bank 不限
     if (check.reason === 'share' || check.reason === 'free') {
-      // ★ 去你的岛：独立额度（每天免费 1 次，第 2 次起分享解锁）——不占用全局每日 1 次
-      if (this.data.selectedGenre === 'qunidao' || (this.data.selectedGenre === 'biling' && this._pendingGenreHint === 'qunidao')) {
-        if (!this._checkQunidaoQuota()) return
+      // ★ 热点主题（去你的岛/蜘蛛侠）：共用一个每日免费额度（二选一），第 2 次起分享解锁
+      var isHotTheme = this.data.selectedGenre === 'qunidao' || this.data.selectedGenre === 'spiderman' ||
+        (this.data.selectedGenre === 'biling' && (this._pendingGenreHint === 'qunidao' || this._pendingGenreHint === 'spiderman'))
+      if (isHotTheme) {
+        if (!this._checkHotQuota()) return
       } else {
         if (!this._checkDailyArticleLimit()) return
       }
@@ -1149,9 +1229,10 @@ Page({
       if (res.ok) {
         // ★ 生成成功：确认当日额度 +1（免费用户每日 1 次限制）
         this._confirmDailyArticle()
-        // ★ 去你的岛：确认独立额度（每日免费 1 次，第 2 次起分享解锁）
-        if (res.data && res.data.genre && res.data.genre.key === 'qunidao') {
-          this._confirmQunidaoDaily()
+        // ★ 热点主题（去你的岛/蜘蛛侠）：确认共用额度（每日免费 1 次，第 2 次起分享解锁）
+        var genGenre = res.data && res.data.genre && res.data.genre.key
+        if (genGenre === 'qunidao' || genGenre === 'spiderman') {
+          this._confirmHotDaily()
         }
         var prepared = aiArticleService.prepareForReader(res.data)
         this._meaningMap = prepared.meaningMap || {}
@@ -1178,9 +1259,9 @@ Page({
           wx.pageScrollTo({ selector: '#article-section', duration: 300 })
         }, 100)
 
-        // ★ "去你的岛"风格：自动进入全屏阅读器（背景图 + 沉浸阅读，方便截图分享）
+        // ★ "去你的岛"/"蜘蛛侠"风格：自动进入全屏阅读器（背景图 + 沉浸阅读，方便截图分享）
         var genreKey2 = res.data.genre ? res.data.genre.key : ''
-        if (genreKey2 === 'qunidao') {
+        if (genreKey2 === 'qunidao' || genreKey2 === 'spiderman') {
           this._openFullscreenReader(prepared)
         }
       } else {
@@ -1256,30 +1337,46 @@ Page({
     return true
   },
 
-  /** ★ 去你的岛额度：每天免费 1 次，第 2 次起弹分享解锁弹窗（严格验证） */
-  _checkQunidaoQuota() {
+  /** ★ 热点主题额度（去你的岛/蜘蛛侠 共用）：每天免费 1 次，第 2 次起弹分享解锁弹窗（严格验证） */
+  _checkHotQuota() {
     var today = new Date()
     var todayStr = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate()
-    var key = 'qb_qunidao_daily_' + todayStr
+    var key = 'qb_hot_daily_' + todayStr
     try {
+      // ★ 兼容旧 key：迁移 qb_qunidao_daily_ 的当日用量到新 key（合并计算，防止旧版本已用额度丢失）
+      var oldKey = 'qb_qunidao_daily_' + todayStr
+      var oldUsed = wx.getStorageSync(oldKey) || 0
       var used = wx.getStorageSync(key) || 0
+      if (oldUsed > 0 && used === 0) {
+        used = oldUsed
+        wx.setStorageSync(key, oldUsed)
+        wx.setStorageSync(oldKey, 0)
+      }
       if (used >= 1) {
-        // 今天已用过免费额度 → 弹分享解锁弹窗
-        this.setData({ showQunidaoShare: true })
+        // 今天已用过免费额度 → 弹分享解锁弹窗（★ 按当前主题显示）
+        var isSpider = this.data.selectedGenre === 'spiderman' || this._pendingGenreHint === 'spiderman'
+        this.setData({
+          showQunidaoShare: true,
+          qdShareIcon: isSpider ? '🕷️' : '🕊️',
+          qdShareTitle: isSpider ? '蜘蛛侠' : '去你的岛',
+          qdShareDesc: isSpider
+            ? '今天热点主题已免费生成 1 篇啦（去你的岛 / 蜘蛛侠二选一）。分享到微信群，从群卡片点回小程序即可解锁再生成 1 篇'
+            : '今天热点主题已免费生成 1 篇啦（去你的岛 / 蜘蛛侠二选一）。分享到微信群，从群卡片点回小程序即可解锁再生成 1 篇'
+        })
         return false
       }
-      this._qunidaoDailyPreClaimed = { key: key, used: used }
+      this._hotDailyPreClaimed = { key: key, used: used }
     } catch (e) {}
     return true
   },
 
-  /** ★ 去你的岛生成成功后记录当日使用（第 2 次起要分享） */
-  _confirmQunidaoDaily() {
+  /** ★ 热点主题生成成功后记录当日使用（第 2 次起要分享） */
+  _confirmHotDaily() {
     try {
-      if (this._qunidaoDailyPreClaimed) {
-        var key = this._qunidaoDailyPreClaimed.key
+      if (this._hotDailyPreClaimed) {
+        var key = this._hotDailyPreClaimed.key
         wx.setStorageSync(key, (wx.getStorageSync(key) || 0) + 1)
-        this._qunidaoDailyPreClaimed = null
+        this._hotDailyPreClaimed = null
       }
     } catch (e) {}
   },
@@ -1458,6 +1555,15 @@ Page({
   /** ★ 切换「笔灵」匹配依据展开/收起 */
   onToggleBiling() {
     this.setData({ showBilingDetail: !this.data.showBilingDetail })
+  },
+
+  /** ★ 收起/展开文章正文（换文章时不用下拉很远） */
+  onToggleArticleCollapse() {
+    this.setData({ articleCollapsed: !this.data.articleCollapsed })
+    // 收起后滚回文章顶部（方便点"换一篇"）
+    if (this.data.articleCollapsed) {
+      try { wx.pageScrollTo({ scrollTop: 0, duration: 200 }) } catch (e) {}
+    }
   },
 
   /** ★ 收藏/取消收藏当前短文 */
@@ -1788,6 +1894,14 @@ Page({
   /** 关闭打卡礼包 */
   onStreakGiftClose() {
     this.setData({ showStreakGift: false })
+  },
+
+  /** ★ 领取礼包弹窗：去语境练习场（学习流入口） */
+  onGiftGoPractice() {
+    this.setData({ showStreakGift: false })
+    try {
+      wx.navigateTo({ url: '/pages/practice/practice' })
+    } catch (e) {}
   },
 
   /** 计算总学习天数（供海报用） */

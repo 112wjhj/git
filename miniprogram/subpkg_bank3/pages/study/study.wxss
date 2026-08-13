@@ -219,7 +219,7 @@
   line-height: 1.8;
 }
 
-/* ===== 待复习列表 ===== */
+/* ===== 待复习列表（★ 精简：一行时间胶囊）===== */
 .upcoming-list { width:100%; background:var(--color-card); border-radius:var(--radius-lg); padding:var(--space-lg); margin-bottom:var(--space-lg); box-shadow:var(--shadow-sm); border:1rpx solid var(--color-divider); }
 .upcoming-title { font-size:var(--font-sm); font-weight:700; color:var(--color-text-secondary); margin-bottom:var(--space-md); display:flex; align-items:center; gap:var(--space-xs); }
 .upcoming-title::before { content:'⏰'; font-size:var(--font-sm); }
@@ -227,6 +227,33 @@
 .upcoming-item:last-child { border-bottom:none; }
 .upcoming-time { font-size:var(--font-md); font-weight:700; color:var(--color-primary); }
 .upcoming-info { font-size:var(--font-sm); color:var(--color-text-secondary); }
+
+/* ★ 待复习一行横排（完成面板精简版） */
+.upcoming-row {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+.upcoming-row .upcoming-item {
+  border: none;
+  padding: 8rpx 20rpx;
+  background: var(--color-fill);
+  border-radius: 999rpx;
+  gap: 8rpx;
+}
+.upcoming-row .upcoming-time { font-size: var(--font-sm); }
+.upcoming-row .upcoming-info { font-size: var(--font-xs); }
+
+/* ★ 返回首页（小字链接，不抢视觉） */
+.finish-back {
+  text-align: center;
+  font-size: var(--font-sm);
+  color: var(--color-text-hint);
+  padding: 24rpx 0 8rpx;
+}
+.finish-back:active { opacity: 0.6; }
 
 .finish-area .btn { width:100%; height:104rpx; font-size:var(--font-lg); font-weight:700; letter-spacing:4rpx; flex-shrink:0; }
 

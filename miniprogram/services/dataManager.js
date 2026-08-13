@@ -628,7 +628,7 @@ function getStats(bankId) {
 }
 
 // ★ 按考频/特殊顺序设计的词库，不乱序
-var NO_SHUFFLE_BANKS = ['taoran']
+var NO_SHUFFLE_BANKS = ['taoran', 'liuxiaoyan']   // ★ 精心编排词库名单：仅用于分份弹窗的"建议保序"提示，是否打乱由用户决定
 
 /** Fisher-Yates 洗牌（原地修改） */
 function _shuffleArr(arr) {
@@ -639,10 +639,20 @@ function _shuffleArr(arr) {
   return arr
 }
 
-function splitIntoParts(words, n = 10, bankId, freqMode) {
+function splitIntoParts(words, n = 10, bankId, freqMode, noShuffle) {
   // 兼容旧 boolean 参数：true→concentrate, false/undefined→even
   if (freqMode === true) freqMode = 'concentrate'
   else if (freqMode === false || freqMode === undefined) freqMode = 'even'
+
+  // ★ 不打乱单词顺序：用户显式选择 noShuffle → 完全按当前顺序轮流均分到各份
+  //   （精心排版词库 NO_SHUFFLE_BANKS 也走这里，保持原序）
+  if (noShuffle) {
+    var nsParts = Array.from({ length: n }, () => [])
+    for (var nsi = 0; nsi < words.length; nsi++) {
+      nsParts[nsi % n].push(words[nsi])
+    }
+    return nsParts
+  }
 
   // ★ 按 id 去重（防止输入数据包含重复单词导致同一份出现双倍）
   var seenIds = {}
@@ -662,12 +672,8 @@ function splitIntoParts(words, n = 10, bankId, freqMode) {
   var arr = [...deduped]
   console.log('[splitIntoParts] words:', arr.length, 'n:', n, 'bankId:', bankId, 'freqMode:', freqMode)
 
-  // ★ 精心编排的词库保持原序，不排序不乱序
-  if (NO_SHUFFLE_BANKS.indexOf(bankId) !== -1) {
-    var keepParts = Array.from({ length: n }, () => [])
-    arr.forEach((w, i) => keepParts[i % n].push(w))
-    return keepParts
-  }
+  // ★ 注意：NO_SHUFFLE_BANKS 不再强制保序——是否打乱完全由用户通过 noShuffle 开关决定
+  //   （名单仅用于 part-picker 在用户点开关时提示"建议保持原顺序"）
 
   // ★ 随机乱序模式：不按考频，纯随机
   if (freqMode === 'random') {
@@ -863,7 +869,7 @@ function countUnlearnedWords(bankId) {
  * @param {number} newPartCount  新份数（必须 >= currentPart）
  * @returns {{ success: boolean, unlearnedCount?: number, newPartCount?: number, perPart?: number, error?: string }}
  */
-function adjustPartCount(bankId, newPartCount, freqMode) {
+function adjustPartCount(bankId, newPartCount, freqMode, noShuffle) {
   // 兼容旧 boolean 参数
   if (freqMode === true) freqMode = 'concentrate'
   else if (freqMode === false || freqMode === undefined) freqMode = 'even'
@@ -896,9 +902,9 @@ function adjustPartCount(bankId, newPartCount, freqMode) {
       return { success: false, error: '没有未学的单词需要调整' }
     }
 
-    // ★ 复用 splitIntoParts 的分组+洗牌逻辑
+    // ★ 复用 splitIntoParts 的分组+洗牌逻辑（★ 透传 noShuffle：精心排版词库/用户选择不打乱时保持原序）
     var remainingParts = newPartCount - currentPart + 1
-    var parts = splitIntoParts(unlearned, remainingParts, bankId, freqMode || 'even')
+    var parts = splitIntoParts(unlearned, remainingParts, bankId, freqMode || 'even', noShuffle)
 
     // 给每个词分配 part 号
     for (var p = 0; p < parts.length; p++) {
@@ -1822,6 +1828,15 @@ function getMakeupInfo() {
       }
     }
   }
+  // ★ 合并显式打卡记录（口径与 getStreakInfo/getMonthStudyDates 一致）
+  //   修复：用户"打卡了但没学新词"（纯复习达标）时 firstStudyAt 无记录，
+  //   若不加 checkin_records 会被误判为缺卡 → 补签补到已打卡日（绿变橙）
+  try {
+    const checkinRecords = wx.getStorageSync(CHECKIN_RECORDS_KEY) || {}
+    for (const dateStr in checkinRecords) {
+      studyDates.add(dateStr)
+    }
+  } catch (e) {}
   // 注入补签日期
   for (const d of makeupDaysArr) studyDates.add(d)
 
@@ -1848,30 +1863,105 @@ function getMakeupInfo() {
     }
   }
 
-  // 计算断签日期（最近连续缺失的日期）
+  // 计算可补签日期（★ 修复：不依赖 streakBroken——今天打卡了但中间断一天时，
+  //   streakBroken 为 false 导致 missedDays 空、无法补签。改为找"连续链紧邻的第一个缺口"）
   const missedDays = []
-  if (streakBroken && dates.length > 0) {
+  if (dates.length > 0) {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
-    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+    const todayStr2 = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 
-    const lastDateStr = dates[0]
-    const lastDate = new Date(lastDateStr)
-    const checkDate = new Date(lastDate)
-    checkDate.setDate(checkDate.getDate() + 1)
-
-    while (checkDate <= today) {
-      const ds = `${checkDate.getFullYear()}-${String(checkDate.getMonth() + 1).padStart(2, '0')}-${String(checkDate.getDate()).padStart(2, '0')}`
-      if (!studyDates.has(ds)) {
-        missedDays.push(ds)
+    // ★ 从最新日期往后找"连续链断开的紧邻缺口"：
+    //   如果 dates[0] 是今天/昨天 → 链从它开始，往前数连续天数，缺口=链尾前一天的缺失日
+    //   如果 dates[0] 更早（断了好几天）→ 缺口 = dates[0] 的次日（第一个缺失日）
+    let gapDate = null
+    if (dates[0] === todayStr2 || dates[0] === yesterdayStr) {
+      // 当前链连续到哪天：从 dates[0] 往前找连续
+      let chainStartIdx = 0
+      for (let i = 1; i < dates.length; i++) {
+        const prev = new Date(dates[i - 1]), curr = new Date(dates[i])
+        const diff = (prev.getTime() - curr.getTime()) / (24 * 3600 * 1000)
+        if (Math.abs(diff - 1) < 0.1) chainStartIdx = i
+        else break
       }
-      checkDate.setDate(checkDate.getDate() + 1)
+      // 链的最早一天的前一天 = 紧邻缺口（★ 且缺口之后（更早）还必须有学习记录，才是真断签）
+      const chainStart = new Date(dates[chainStartIdx])
+      chainStart.setDate(chainStart.getDate() - 1)
+      if (chainStart < today) {
+        const ds = `${chainStart.getFullYear()}-${String(chainStart.getMonth() + 1).padStart(2, '0')}-${String(chainStart.getDate()).padStart(2, '0')}`
+        if (!studyDates.has(ds)) {
+          // 检查缺口之前（更早）是否还有学习日 → 有才算断签（否则是刚开始打卡，无需补）
+          var hasEarlier = false
+          for (var ei = chainStartIdx + 1; ei < dates.length; ei++) {
+            if (new Date(dates[ei]) < chainStart) { hasEarlier = true; break }
+          }
+          if (hasEarlier) gapDate = ds
+        }
+      }
+    } else {
+      // 最近一次学习很早就断了：缺口 = 最近学习日的次日（第一个缺失日）
+      const lastD = new Date(dates[0])
+      lastD.setDate(lastD.getDate() + 1)
+      if (lastD <= today) {
+        const ds = `${lastD.getFullYear()}-${String(lastD.getMonth() + 1).padStart(2, '0')}-${String(lastD.getDate()).padStart(2, '0')}`
+        if (!studyDates.has(ds)) gapDate = ds
+      }
     }
+    if (gapDate) missedDays.push(gapDate)
   }
 
-  const canMakeup = makeupCountThisMonth < 3 && streakBroken && missedDays.length > 0
+  // ★ 所有缺卡日（供日历点选补签）：过去、非今天、非未来、无任何记录（学习/打卡/已补签）的日期
+  //   用户点哪一天就补哪一天
+  const allMissedDays = []
+  try {
+    const nowD = new Date()
+    const firstD = dates.length > 0 ? new Date(dates[dates.length - 1]) : new Date(nowD.getTime() - 90 * 24 * 3600 * 1000)
+    // 从最早学习日（或 90 天前）扫到今天
+    let scan = new Date(firstD)
+    scan.setHours(0, 0, 0, 0)
+    while (scan <= nowD) {
+      const ds = `${scan.getFullYear()}-${String(scan.getMonth() + 1).padStart(2, '0')}-${String(scan.getDate()).padStart(2, '0')}`
+      if (!studyDates.has(ds)) {
+        allMissedDays.push(ds)
+      }
+      scan.setDate(scan.getDate() + 1)
+    }
+    // 倒序（离今天近的在前）
+    allMissedDays.reverse()
+  } catch (e) {}
 
-  return { canMakeup, makeupCountThisMonth, missedDays }
+  // ★ 修复：canMakeup 不再依赖 streakBroken（今天打卡但中间断一天时 streakBroken=false，
+  //   会误判"无需补签"）——只要有紧邻缺口就允许补签（补签一次恢复一天连续）
+  const canMakeup = makeupCountThisMonth < 3 && allMissedDays.length > 0
+
+  // ★ 自动清理误补签：旧版本可能把"已打卡日"误写进 makeup_days（绿变橙 bug），
+  //   清理非缺卡日（有真实学习/打卡记录却标了补签的），恢复绿色
+  try {
+    // 真实记录 = firstStudyAt/checkin（不含补签注入）
+    const realDates = new Set()
+    if (progress) {
+      for (const wordId of Object.keys(progress)) {
+        const wp = progress[wordId]
+        if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
+          const d = new Date(wp.firstStudyAt)
+          realDates.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)
+        }
+      }
+    }
+    try {
+      const cr = wx.getStorageSync(CHECKIN_RECORDS_KEY) || {}
+      for (const dateStr in cr) realDates.add(dateStr)
+    } catch (e) {}
+    const finalMakeup = makeupDaysArr.filter(function (d) {
+      // 保留补签：该日期没有真实学习/打卡记录（是真缺卡日的补签）
+      return !realDates.has(d)
+    })
+    if (finalMakeup.length !== makeupDaysArr.length) {
+      wx.setStorageSync(KEYS.MAKEUP_DAYS, finalMakeup)
+    }
+  } catch (e) {}
+
+  return { canMakeup, makeupCountThisMonth, missedDays, allMissedDays }
 }
 
 /**
@@ -1882,8 +1972,22 @@ function getMakeupInfo() {
 function doMakeup(dateStr) {
   try {
     const info = getMakeupInfo()
-    if (!info.canMakeup) {
+    // ★ 次数校验始终有效；"无需补签"判断仅用于无指定日期场景
+    //   （日历点选明确补某天时，只要次数够 + 那天缺卡即可）
+    if (info.makeupCountThisMonth >= 3) {
+      return { success: false, message: '本月补签次数已达上限' }
+    }
+    if (!dateStr && !info.canMakeup) {
       return { success: false, message: '本月补签次数已达上限或无需补签' }
+    }
+
+    // ★ 安全校验：只能补"真缺卡日"（未打卡/未学习/未补签），防止误补已打卡日
+    if (dateStr) {
+      const studyDates = getMonthStudyDates()
+      const makeupDays = (() => { try { return wx.getStorageSync(KEYS.MAKEUP_DAYS) || [] } catch (e) { return [] } })()
+      if (studyDates.has(dateStr) || (Array.isArray(makeupDays) && makeupDays.indexOf(dateStr) !== -1)) {
+        return { success: false, message: '这一天已打卡，无需补签' }
+      }
     }
 
     let makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
@@ -2098,6 +2202,8 @@ module.exports = {
   getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates,
   getDailyGoal, setDailyGoal, getTodayLearnCount, getDailyStats, tryDailyCheckin, recordDailyActivity,
   getBank, saveBank,
+  // ★ 精心排版词库列表（学习/导出时保持原序不 shuffle）
+  getNoShuffleBanks: function () { return NO_SHUFFLE_BANKS.slice() },
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
   calcNextReview, getStats, splitIntoParts,
   reshuffleFromPart, resetCurrentPart,

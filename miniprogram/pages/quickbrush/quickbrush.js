@@ -47,6 +47,7 @@ Page({
     this._markedMode = options.markedMode === '1'
     this._hardMode = options.hardMode === '1'  // ★ 攻坚遍模式
     this._makeupTask = options.makeupTask === '1'  // ★ 补签任务模式（刷完即补签）
+    this._targetDate = options.targetDate || ''    // ★ 指定补签日期（日历点选），空则补最近断签日
     this._limit = options.limit ? parseInt(options.limit) : 0
     this._load()
   },
@@ -132,10 +133,14 @@ Page({
     this._play()
   },
 
-  /** ★ 补签任务完成：补最近断签日期，成功弹窗后返回（中途退出不触发，不会补签） */
+  /** ★ 补签任务完成：补指定日期（日历点选）或最近断签日期，成功弹窗后返回（中途退出不触发，不会补签） */
   _finishMakeupTask() {
     const info = dataManager.getMakeupInfo()
-    const dateStr = info.missedDays && info.missedDays[0]
+    // ★ 指定日期优先（日历点选补哪一天）；没有则补最近断签日（missedDays[0]）
+    let dateStr = this._targetDate
+    if (!dateStr) {
+      dateStr = info.missedDays && info.missedDays[0]
+    }
     if (!dateStr) {
       wx.showToast({ title: '暂无需补签', icon: 'none' })
       return

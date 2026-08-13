@@ -835,7 +835,8 @@ Page({
     this._wordShowTime = Date.now()
   },
 
-  /** ★ 智能加练：检查停留时间，超过8秒则追加到队列末尾（仅第5遍及之后复习生效） */
+  /** ★ 智能加练：检查停留时间，超过8秒则追加到队列末尾（仅第5遍及之后复习生效）
+   *  ★ 自动生成详解：停留 8 秒 → 所有阶段（学习1-2遍/复习3遍+）都后台预加载 AI 单词详解 */
   _checkSmartRepeat() {
     try {
       var enabled = wx.getStorageSync('smart_repeat_enabled')
@@ -845,17 +846,24 @@ Page({
     var w = this.data.currentWord
     if (!w || !w.id) return
 
-    // ★ 仅复习阶段触发
-    if (this._phase !== 'review') return
+    var hesitateMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
+    if (hesitateMs < 5000) return
 
-    // ★ 仅第5遍及之后复习触发：单词 stage >= 4（已完成4遍，当前复习第5遍）
-    //   study 页是第1-2遍，词 stage 0-2，此处直接 return，永不触发
+    // ★ 自动生成 AI 单词详解：停留超过 8 秒（已确认卡壳）→ 静默在后台预加载详解
+    //   用户下次点词卡/学完后查看时直接命中缓存，秒开（不重复调用，markWord 内部去重）
+    //   ★ 所有阶段生效（学习 1-2 遍 / 复习 3 遍+ 都会触发）
+    if (hesitateMs >= 8000 && w.word) {
+      try {
+        var wordDetailManager = require('../../../utils/wordDetailManager')
+        wordDetailManager.markWord(w.word, w.meaning || '')
+      } catch (e) {}
+    }
+
+    // ★ 加练（追加队列）仅复习阶段 + 第5遍及之后触发
+    if (this._phase !== 'review') return
     var progress = dataManager.getProgress()
     var wp = progress[w.id]
     if (!wp || (wp.stage || 0) < 4) return
-
-    var hesitateMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
-    if (hesitateMs < 5000) return
 
     // 检查重复次数（最多3次）
     var count = this._smartRepeatCount[w.id] || 0
@@ -1374,14 +1382,23 @@ Page({
       }
     }
 
+    // ★ 完成文案精简：标题 + 一行小字（进度信息合一，不再堆砌）
+    var finishTitle = `🎉 本份 ${partDone} 词学完！`
+    var finishDesc = left > 0
+      ? `累计 ${done} 个，剩余 ${left} 个待背 · 这份单词很快就是你的了`
+      : `全部 ${done} 个单词已学完 · 这份单词从此是你的了`
+
+    // ★ 提示三选一（难词 > 标记词 > 背词方法），只显示最高优先级一条，不再堆砌
+    var topHint = hardWordsHint || markedHint || studyTip
+
     this.setData({
       showFinish: true,
-      finishTitle: `学完 ${partDone} 个单词`,
-      finishDesc: desc + '\n' + getMotivationalText('PROGRESS', { progressType: 'PART_DONE' }),
+      finishTitle: finishTitle,
+      finishDesc: finishDesc,
       upcomingReviews,
-      markedHint,
-      hardWordsHint,
-      studyTip,
+      markedHint: topHint,
+      hardWordsHint: '',
+      studyTip: '',
       finishReminder,
       aiEntryWords,
       posterData: {
@@ -1435,7 +1452,17 @@ Page({
     this.setData({ exampleZhShown: !this.data.exampleZhShown })
   },
 
-  onBackHome() { wx.navigateBack() },
+  /** ★ 返回首页：优先回上一页；页面栈太浅（直接进学习）就切回首页 tab */
+  onBackHome() {
+    try {
+      var pages = getCurrentPages()
+      if (pages && pages.length > 1) {
+        wx.navigateBack()
+        return
+      }
+    } catch (e) {}
+    wx.switchTab({ url: '/pages/index/index' })
+  },
 
   /** ★ 跳转攻坚遍（从难词本取词） */
   onStartHardReview() {

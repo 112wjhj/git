@@ -42,6 +42,17 @@
       </view>
     </view>
 
+    <!-- ★ 不打乱单词顺序开关 -->
+    <view class="pp-noshuffle" catch:tap="onToggleNoShuffle">
+      <view class="pp-noshuffle-left">
+        <text class="pp-noshuffle-title">不打乱单词顺序</text>
+        <text class="pp-noshuffle-desc">按当前顺序依次分到各份</text>
+      </view>
+      <view class="pp-switch {{noShuffle ? 'on' : ''}}">
+        <view class="pp-switch-dot"></view>
+      </view>
+    </view>
+
     <!-- ★ catch:tap="onConfirm" → 确认按钮，阻断一切冒泡 -->
     <view class="pp-confirm" catch:tap="onConfirm">{{confirmText}}</view>
   </view>

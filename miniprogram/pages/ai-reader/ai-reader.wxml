@@ -112,7 +112,9 @@
         <!-- 手动选择风格（会员专属风格 kaoyan/ielts 置顶 + 金色 VIP 徽章，其他风格所有用户可用；热门主题带🔥标记） -->
         <view class="genre-card {{selectedGenre === item.key ? 'active' : ''}} {{item.vipOnly ? 'genre-vip' : ''}} {{item.vipOnly && !isGenreVip ? 'locked' : ''}} {{item.hot ? 'genre-hot' : ''}}"
               wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
-          <text class="genre-emoji">{{item.emoji}}</text>
+          <!-- ★ 有自定义图标的风格用图片（如蜘蛛侠红蜘蛛，emoji 只有黑色），否则用 emoji -->
+          <image class="genre-emoji" wx:if="{{item.iconImg}}" src="{{item.iconImg}}" mode="aspectFit" />
+          <text class="genre-emoji" wx:else>{{item.emoji}}</text>
           <text class="genre-label">{{item.label}}</text>
           <text class="genre-vip-tag" wx:if="{{item.vipOnly}}">VIP</text>
           <text class="genre-hot-tag" wx:if="{{item.hot}}">🔥热门</text>
@@ -189,11 +191,15 @@
       <view class="article-container">
         <!-- 顶部操作栏 -->
         <view class="article-actions">
+          <!-- ★ 收起/展开文章（换文章时不用下拉很远） -->
+          <view class="collapse-btn" catch:tap="onToggleArticleCollapse">
+            <text>{{articleCollapsed ? '▼ 展开' : '▲ 收起'}}</text>
+          </view>
           <view class="favorite-btn" catch:tap="onFavorite">
             <text>{{isFavorited ? '❤️ 已收藏' : '♡ 收藏'}}</text>
           </view>
-          <!-- ★ "去你的岛"风格：全屏阅读入口 -->
-          <view class="fs-reader-btn" catch:tap="onOpenReaderFromView" wx:if="{{articleGenre && articleGenre.key === 'qunidao'}}">
+          <!-- ★ "去你的岛"/"蜘蛛侠"风格：全屏阅读入口 -->
+          <view class="fs-reader-btn" catch:tap="onOpenReaderFromView" wx:if="{{articleGenre && (articleGenre.key === 'qunidao' || articleGenre.key === 'spiderman')}}">
             <text>📖 全屏阅读</text>
           </view>
           <view class="highlight-btn {{highlightMode ? 'active' : ''}}" catch:tap="onToggleHighlightMode">
@@ -201,9 +207,9 @@
           </view>
         </view>
 
-        <view class="sentence-hint">{{highlightMode ? '点击单词标亮/取消 · 再点「标亮」退出' : '点击单词查看释义 · 点击「译」查看翻译'}}</view>
+        <view class="sentence-hint" wx:if="{{!articleCollapsed}}">{{highlightMode ? '点击单词标亮/取消 · 再点「标亮」退出' : '点击单词查看释义 · 点击「译」查看翻译'}}</view>
 
-        <block wx:for="{{article.paragraphs}}" wx:key="index">
+        <block wx:for="{{article.paragraphs}}" wx:key="index" wx:if="{{!articleCollapsed}}">
           <view class="paragraph">
             <view class="sentence-row">
               <view class="sentence-text" catch:tap="onWordTap">
@@ -299,7 +305,8 @@
       <view class="genre-collection">
         <view class="genre-collected {{achievementInfo.genreCollection[item.key] ? 'got' : ''}}"
               wx:for="{{genres}}" wx:key="key">
-          <text class="genre-collected-emoji">{{item.emoji}}</text>
+          <image class="genre-collected-emoji genre-collected-img" wx:if="{{item.iconImg}}" src="{{item.iconImg}}" mode="aspectFit" />
+          <text class="genre-collected-emoji" wx:else>{{item.emoji}}</text>
           <text class="genre-collected-label">{{item.label}}</text>
         </view>
       </view>
@@ -344,8 +351,12 @@
           <text class="gift-coupon-desc">全功能会员免费体验 {{streakGiftCoupon.days}} 天：AI 单词详解 / 语境练习场 / AI 短文 全部解锁</text>
           <text class="gift-coupon-time">⏰ 30 天内可领取</text>
         </view>
+        <text class="gift-guide">用 AI 把你的单词变成文章，完形填空、情景对话完整走一遍，才能真正记住。点击下方开始你的第一次单词蜕变。</text>
       </view>
-      <view class="gift-btn" catchtap="onStreakGiftClaim">立即领取</view>
+      <view class="gift-btn-row">
+        <view class="gift-btn gift-btn-practice" catchtap="onGiftGoPractice">去练习场</view>
+        <view class="gift-btn gift-btn-claim" catchtap="onStreakGiftClaim">立即领取</view>
+      </view>
       <view class="gift-close" catchtap="onStreakGiftClose">稍后再说</view>
     </view>
   </view>
@@ -372,14 +383,17 @@
   <!-- ★ 海报半屏弹层（下滑关闭，不跳转页面） -->
   <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
 
-  <!-- ★ 全屏阅读器（"去你的岛"风格专属，覆盖全屏含 tab 栏） -->
-  <view class="fs-reader" wx:if="{{fullscreenReader}}" bindlongpress="onFsLongPress">
-    <!-- ★ 背景：纯 CSS 渐变（暖米→浅粉，暗色自动切换）+ 极简装饰圆，无图片依赖 -->
-    <view class="fs-bg">
+  <!-- ★ 全屏阅读器（"去你的岛"/"蜘蛛侠"风格专属，覆盖全屏含 tab 栏） -->
+  <view class="fs-reader {{fsTheme === 'spiderman' ? 'fs-spider' : ''}}" wx:if="{{fullscreenReader}}" bindlongpress="onFsLongPress">
+    <!-- ★ 背景：纯 CSS 渐变（去你的岛=暖米浅粉 / 蜘蛛侠=红蓝）+ 极简装饰圆，无图片依赖 -->
+    <view class="fs-bg {{fsTheme === 'spiderman' ? 'fs-bg-spider' : ''}}">
       <view class="fs-bg-circle fs-bg-c1"></view>
       <view class="fs-bg-circle fs-bg-c2"></view>
+      <view class="fs-web" wx:if="{{fsTheme === 'spiderman'}}"></view>
+      <view class="fs-web fs-web2" wx:if="{{fsTheme === 'spiderman'}}"></view>
+      <view class="fs-city" wx:if="{{fsTheme === 'spiderman'}}"></view>
     </view>
-    <!-- 顶部：仅保留关闭按钮（"去你的岛"标题随内容滚动）★ 分享弹层打开时文章内容保持可见 -->
+    <!-- 顶部：仅保留关闭按钮（主题标题随内容滚动）★ 分享弹层打开时文章内容保持可见 -->
     <view class="fs-topbar" style="padding-top: {{fsStatusBarH + 12}}px;">
       <view class="fs-close" bindtap="onCloseFullscreenReader">
         <text class="fs-close-x">✕</text>
@@ -390,9 +404,9 @@
     <!-- 全文阅读：背景固定，内容上下滚动 -->
     <scroll-view scroll-y class="fs-scroll" enhanced show-scrollbar="{{false}}">
       <view class="fs-card" style="padding-top: {{fsTopPadding}}px;">
-        <view class="fs-top-title">去你的岛</view>
+        <view class="fs-top-title">{{fsTopTitle}}</view>
         <view class="fs-title">{{fsTitle}}</view>
-        <view class="fs-subtitle">—— 关于"说不出口的爱" ——</view>
+        <view class="fs-subtitle">{{fsSubTitle}}</view>
 
         <view class="fs-paragraph" wx:for="{{fsParagraphs}}" wx:key="index" data-idx="{{index}}" bindtap="onFsToggleZh" style="font-size: {{fsFontSize}}px; line-height: {{fsLineH}}px;">
           <!-- ★ 逐行渲染：标点跟词走，不单独成行 -->
@@ -438,11 +452,12 @@
   <!-- ★ 去你的岛分享解锁弹窗（每日免费1次后，分享到群验证解锁） -->
   <view class="qd-share-mask" wx:if="{{showQunidaoShare}}" catchtap="onQunidaoShareClose">
     <view class="qd-share-wrap" catchtap="noop">
-      <view class="qd-share-icon">🕊️</view>
-      <view class="qd-share-title">去你的岛 · 免费额度已用完</view>
+      <view class="qd-share-icon">{{qdShareIcon}}</view>
+      <view class="qd-share-title">{{qdShareTitle}} · 免费额度已用完</view>
       <view class="qd-share-desc">
-        今天已免费生成 1 篇啦\n分享到微信群，从群卡片点回小程序即可解锁再生成 1 篇
+        {{qdShareDesc}}
       </view>
+      <view class="qd-share-tip">📣 分享到群里，再获得一次生成短文的机会</view>
       <view class="qd-share-steps">
         <view class="qd-step">1. 点击下方按钮分享到微信群</view>
         <view class="qd-step">2. 在群里点开分享的卡片</view>

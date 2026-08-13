@@ -424,6 +424,26 @@ Page({
     return null
   },
 
+  /** ★ 清理 1 小时前的旧导出文件
+   *  ★ 绝不能在 shareFileMessage 成功后立刻删文件：微信在后台异步上传，
+   *    删掉会导致对方一直"对方上传中"、本机报"发送中断"（安卓尤为明显） */
+  _cleanOldExports(fs) {
+    try {
+      var dir = wx.env.USER_DATA_PATH
+      var files = fs.readdirSync(dir)
+      var now = Date.now()
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i]
+        if (f.indexOf('qbc_') !== 0) continue
+        try {
+          var st = fs.statSync(dir + '/' + f)
+          var mt = st && st.lastModifiedTime ? st.lastModifiedTime * 1000 : 0
+          if (mt && now - mt > 3600 * 1000) fs.unlinkSync(dir + '/' + f)
+        } catch (e) {}
+      }
+    } catch (e) {}
+  },
+
   _writeAndShareTxt(content, bankId, bankName, type) {
     wx.showLoading({ title: '正在导出…' })
     try {
@@ -433,10 +453,13 @@ Page({
       function pad(n) { return n < 10 ? '0' + n : '' + n }
       var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
       var typeStr = type || '标记词'
-      var filePath = wx.env.USER_DATA_PATH + '/' + safeName + '_' + typeStr + '_' + dateStr + '.txt'
+      // ★ 安卓修复：文件名含中文时 shareFileMessage 在安卓微信高频报"发送中断"（iOS 正常）
+      //   分享用文件名一律纯 ASCII（内容不受影响，仍是完整中文）
+      var filePath = wx.env.USER_DATA_PATH + '/qbc_export_' + bankId + '_' + Date.now() + '.txt'
       // 写前清理：删除同名旧文件（文件名含日期，防同日重复导出残留）
       try { fs.unlinkSync(filePath) } catch (e) { /* 旧文件不存在则忽略 */ }
       try { require('../../utils/backupService').freeUpSpace() } catch (e) { console.warn('[settings] 释放空间异常:', e && e.message || e) }
+      this._cleanOldExports(fs)
       fs.writeFileSync(filePath, content, 'utf-8')
       wx.hideLoading()
       // ★ 修复：shareFileMessage 需基础库 2.16.1+；旧版本直接调用会报错（用户反馈导出没用）
@@ -446,20 +469,29 @@ Page({
       var verNum = parseInt(String(baseLib).split('.')[1] || '0', 10)
       var canShareFile = verNum >= 16 || (String(baseLib).split('.')[0] === '3')
       if (canShareFile) {
+        // ★ 安卓修复：必须显式传 fileName（纯 ASCII 无路径）——USER_DATA_PATH 的 wxfile:// 路径
+        //   直接作为分享文件名会被安卓微信拒绝/中断（报"发送中断"、对方一直"正在上传中"）
+        var shareName = 'qbc_export_' + bankId + '_' + Date.now() + '.txt'
         wx.shareFileMessage({
           filePath: filePath,
+          fileName: shareName,
           success: function () {
-            // 用后即删：防止临时导出文件累积占满本地存储（10MB限额）
-            try { fs.unlinkSync(filePath) } catch (e) {}
+            // ★ 不删文件！微信后台异步上传要用它（下次导出时统一清理 1 小时前的旧文件）
             wx.showToast({ title: '导出成功', icon: 'success' })
           },
           fail: function (err) {
             try { fs.unlinkSync(filePath) } catch (e) {}
-            // ★ 降级：shareFileMessage 失败 → 保存文件并提示复制路径/引导
+            // ★ 安卓"发送中断"兜底：提供复制全文到剪贴板（粘贴到聊天/备忘录即可保存）
             wx.showModal({
-              title: '导出完成',
-              content: '文件已保存到小程序本地（' + filePath + '）。\n当前微信版本不支持直接发送文件，建议升级微信后重试。',
-              showCancel: false
+              title: '发送失败',
+              content: '文件发送被中断（部分安卓机型的限制）。可以把全部内容复制到剪贴板，再粘贴到聊天或备忘录保存。',
+              confirmText: '复制内容',
+              cancelText: '不了',
+              success: function (m) {
+                if (m.confirm) {
+                  wx.setClipboardData({ data: content, success: function () { wx.showToast({ title: '已复制，去粘贴吧', icon: 'none' }) } })
+                }
+              }
             })
           }
         })
