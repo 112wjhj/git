@@ -335,7 +335,7 @@ async function generateArticle(words, opts, onProgress) {
     var res = await wx.cloud.callFunction({
       name: 'aiGenerateArticle',
       data: { taskId: taskId, words: words, genreKey: genreKey, count: o.count, grammar: o.grammar, useGateway: !!o.useGateway },
-      config: { timeout: 10000 }
+      config: { timeout: 60000 }  // ★ 60秒同步等待（云函数 37-60s 生成，10s 太短必然超时进轮询）
     })
 
     if (res && res.result && res.result.ok && res.result.status === 'done') {
@@ -368,7 +368,7 @@ async function generateArticle(words, opts, onProgress) {
   // ====== DB 轮询（直接查数据库，不走云函数，无 3 秒限制）======
   var db = wx.cloud.database()
   var taskCollection = db.collection('ai_article_tasks')
-  var maxPolls = 40  // 40 × 3s = 120s 上限（匹配云函数 120s 超时；生成+审核+重试可能超过 60s）
+  var maxPolls = 90  // 90 × 3s = 270s 上限（匹配云函数 300s 超时；生成+审核+重试可能超过 120s）
   var delay = 3000
 
   for (var i = 0; i < maxPolls; i++) {
@@ -407,9 +407,9 @@ async function generateArticle(words, opts, onProgress) {
     }
   }
 
-  console.log('[aiArticleService] ❌ 60秒超时')
+  console.log('[aiArticleService] ❌ 270秒超时')
   _generating = false
-  return { ok: false, error: '生成超时（60秒），请稍后重试' }
+  return { ok: false, error: '生成超时，请稍后重试' }
 }
 
 /**

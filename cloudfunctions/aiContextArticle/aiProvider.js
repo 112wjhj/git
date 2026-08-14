@@ -14,7 +14,8 @@ const GATEWAY_API_KEY = process.env.HUNYUAN_API_KEY || process.env.AI_API_KEY ||
 async function callAI(opts) {
   const o = opts || {}
   const messages = o.messages || []
-  const maxRetries = o.maxRetries == null ? 2 : o.maxRetries
+  // ★ 不重试（云函数超时 60s 硬限制：重试会耗尽时间被截断，不如一次到位）
+  const maxRetries = 0
 
   console.log('[aiProvider] 资源点调用 | messages:', messages.length)
 
@@ -24,9 +25,10 @@ async function callAI(opts) {
     try {
       var startTime = Date.now()
       const response = await got.post(GATEWAY_URL, {
-        json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: 4000, stream: false },
+        json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: 2200, stream: false },
         headers: { 'Authorization': 'Bearer ' + GATEWAY_API_KEY },
-        timeout: { request: 60000 },
+        // ★ 50 秒内必须返回（微信云开发云函数默认超时上限 60s：留 10s 写 DB/返回）
+        timeout: { request: 50000 },
         responseType: 'json'
       })
       var elapsed = Date.now() - startTime

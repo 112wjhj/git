@@ -99,22 +99,68 @@ Page({
     })
   },
 
-  /** ★ 手动刷新所有学习中词库（获取最新释义） */
+  /** ★ 手动刷新词库（获取最新释义）
+   *  ★ 修复：原来只刷新"学习中"词库——用户没在学 gaokao 时点刷新无效，
+   *    改为刷新【所有】内置词库 + 学习中词库；失败时明确提示原因 */
   async onRefreshBanks() {
+    var allIds = []
+    // 内置词库（全部刷新，含未学习的——用户反馈"刷新了还是老词库"往往是因为没在学它）
+    try {
+      var banks = wordBanks.getBankList()
+      for (var i = 0; i < banks.length; i++) {
+        if (banks[i] && banks[i].id && allIds.indexOf(banks[i].id) < 0) allIds.push(banks[i].id)
+      }
+    } catch (e) {}
+    // 学习中词库（兜底，含自定义）
     var plans = dataManager.getAllStudyPlans()
-    if (plans.length === 0) {
-      wx.showToast({ title: '没有学习中的词库', icon: 'none' })
+    for (var j = 0; j < plans.length; j++) {
+      var pid = plans[j].bankId
+      if (pid && allIds.indexOf(pid) < 0) allIds.push(pid)
+    }
+    if (allIds.length === 0) {
+      wx.showToast({ title: '没有可刷新的词库', icon: 'none' })
       return
     }
     wx.showLoading({ title: '刷新词库中...', mask: true })
     var ok = 0
-    for (var i = 0; i < plans.length; i++) {
-      var bankId = plans[i].bankId
-      var bank = await wordBanks.forceRefreshBank(bankId)
+    var failed = 0
+    var refreshed = 0
+    for (var k = 0; k < allIds.length; k++) {
+      var bid = allIds[k]
+      // ★ 只刷新"已下载过"的词库（有缓存/在学习中），未下载的空刷无意义且耗流量
+      var hasCached = false
+      try {
+        var b = wx.getStorageSync('qb_bank_' + bid)
+        if (b && b.words && b.words.length > 0) hasCached = true
+      } catch (e) {}
+      if (!hasCached && allIds.indexOf(bid) >= 0) {
+        // 未缓存但学习中 → 需要下载（学习中必刷）
+        var inPlan = false
+        for (var pj = 0; pj < plans.length; pj++) {
+          if (plans[pj].bankId === bid) { inPlan = true; break }
+        }
+        if (!inPlan) continue
+      }
+      refreshed++
+      var bank = await wordBanks.forceRefreshBank(bid)
       if (bank) ok++
+      else failed++
     }
     wx.hideLoading()
-    wx.showToast({ title: '已更新 ' + ok + ' 个词库', icon: 'success' })
+    if (refreshed === 0) {
+      wx.showToast({ title: '没有需要刷新的词库', icon: 'none' })
+      return
+    }
+    if (failed > 0) {
+      wx.showModal({
+        title: '部分词库刷新失败',
+        content: '已更新 ' + ok + ' 个，' + failed + ' 个失败（可能是网络不稳或手机存储不足）。建议：检查网络后重试。',
+        showCancel: false,
+        confirmText: '知道了'
+      })
+    } else {
+      wx.showToast({ title: '已更新 ' + ok + ' 个词库', icon: 'success' })
+    }
     this.loadBanks()
   },
 

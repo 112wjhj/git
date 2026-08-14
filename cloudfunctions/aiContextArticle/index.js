@@ -15,9 +15,174 @@ function parseJSON(text) {
   var s = (text || '').trim()
   s = s.replace(/^```(?:json)?\s*\n?/i, '').replace(/\n?\s*```\s*$/, '').trim()
   try { return JSON.parse(s) } catch (e) {}
+
+  // ★★ 关键修复：AI 常把真实换行符直接打在字符串值里（JSON 标准要求 \n 转义）
+  //   → 把【字符串内部】的未转义换行/回车替换为 \n，再重试
+  try {
+    var fixedNewline = fixUnescapedNewlines(s)
+    var f1 = JSON.parse(fixedNewline)
+    if (f1 && typeof f1 === 'object') return f1
+  } catch (e0) {}
+
   var m = s.match(/\{[\s\S]*\}/)
-  if (m) { try { return JSON.parse(m[0]) } catch (e2) {} }
+  if (m) {
+    try { return JSON.parse(m[0]) } catch (e2) {}
+    try {
+      var fixedM = fixUnescapedNewlines(m[0])
+      return JSON.parse(fixedM)
+    } catch (e2b) {}
+  }
+
+  // ★ 增强：AI 可能输出多个 JSON 块或前后夹带文字。
+  //   1) 按花括号平衡找到"最后的完整 JSON 块"（AI 常在结尾给完整对象）
+  //   2) 逐块尝试解析（从后往前，完整块优先）
+  var candidates = []
+  var depth = 0, start = -1
+  for (var i = 0; i < s.length; i++) {
+    var ch = s[i]
+    if (ch === '{') {
+      if (depth === 0) start = i
+      depth++
+    } else if (ch === '}') {
+      depth--
+      if (depth === 0 && start >= 0) {
+        candidates.push(s.slice(start, i + 1))
+        start = -1
+      }
+    }
+  }
+  // 从后往前试（完整块通常在最后）
+  for (var ci = candidates.length - 1; ci >= 0; ci--) {
+    try { return JSON.parse(candidates[ci]) } catch (e3) {}
+  }
+
+  // ★★ 宽容修复：AI 输出常见问题修复后重试
+  //   1) 未加引号的 key（如 {title: "x"} → {"title": "x"}）
+  //   2) 单引号字符串（'x' → "x"）——小心转义
+  try {
+    var fixed = s
+      .replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$]*)(\s*:)/g, '$1"$2"$3')  // 补 key 引号
+      .replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, '"$1"')                     // 单引号→双引号
+    var f = JSON.parse(fixed)
+    if (f && typeof f === 'object') return f
+  } catch (e4) {}
+
+  // 3) 宽容修复后再找完整块
+  try {
+    var fixed2 = s.replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$]*)(\s*:)/g, '$1"$2"$3').replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, '"$1"')
+    var depth2 = 0, start2 = -1
+    for (var i2 = 0; i2 < fixed2.length; i2++) {
+      var ch2 = fixed2[i2]
+      if (ch2 === '{') { if (depth2 === 0) start2 = i2; depth2++ }
+      else if (ch2 === '}') { depth2--; if (depth2 === 0 && start2 >= 0) { try { return JSON.parse(fixed2.slice(start2, i2 + 1)) } catch (e5) {}; start2 = -1 } }
+    }
+  } catch (e6) {}
   return null
+}
+
+/**
+ * ★★ 修复 JSON 字符串值内的未转义换行/回车（JSON.parse 的 Bad control character）
+ *   AI 常直接在字符串值里打真实换行 → 遍历字符，跟踪是否在字符串内（含转义），
+ *   字符串内的 \n / 
+ / \t 替换为转义形式。跳过字符串外（结构符）的换行。
+ */
+function fixUnescapedNewlines(s) {
+  var out = ''
+  var inStr = false
+  var escaped = false
+  for (var i = 0; i < s.length; i++) {
+    var ch = s[i]
+    if (inStr) {
+      if (escaped) { out += ch; escaped = false; continue }
+      if (ch === '\\') { out += ch; escaped = true; continue }
+      if (ch === '"') { out += ch; inStr = false; continue }
+      if (ch === '\n') { out += '\\n'; continue }
+      if (ch === '\r') { out += '\\r'; continue }
+      if (ch === '\t') { out += '\\t'; continue }
+      out += ch
+    } else {
+      if (ch === '"') { inStr = true; out += ch; continue }
+      out += ch
+    }
+  }
+  return out
+}
+
+/**
+* ★ 抢救性提取：JSON 整体解析失败时，尝试用正则提取 title / content / goldenLine。
+*  AI 偶发输出"标题有但 JSON 小瑕疵"（如 sentences 数组引号错误），
+*  此时正文仍可用——拼一个最小可用对象，避免整篇生成作废。
+*/
+function trySalvageArticle(text) {
+  try {
+    var s = (text || '').trim()
+    // ★ 抢救时尽量多提取字段：AI 完整 JSON 里偶发小瑕疵（如某个句子引号问题），
+    //   但 title/content/sentences/usedWordsInArticle 都可能完好——逐个提取，最大化保留
+    var t = s.match(/"title"\s*:\s*"((?:[^"\\]|\\.)*)"/)
+    var c = s.match(/"content"\s*:\s*("(?:[^"\\]|\\.)*"|\[[\s\S]*?\])/)
+    if (!c) return null
+    var title = t ? t[1].replace(/\\"/g, '"').replace(/\\n/g, ' ').trim() : 'AI 语境短文'
+
+    // content 可能是字符串或数组
+    var rawContent = null
+    try {
+      rawContent = JSON.parse(c[1])
+    } catch (e) {}
+    var contentArr = []
+    if (Array.isArray(rawContent)) {
+      contentArr = rawContent
+    } else if (typeof rawContent === 'string') {
+      contentArr = rawContent.split('\n').filter(function (x) { return x.trim() })
+    }
+    if (contentArr.length === 0) return null
+
+    // ★ 提取 sentences（若完好）
+    var sentences = []
+    try {
+      var sm = s.match(/"sentences"\s*:\s*\[[\s\S]*?\]/)
+      if (sm) {
+        var parsedS = JSON.parse(sm[0].replace(/^"sentences"\s*:\s*/, ''))
+        if (Array.isArray(parsedS)) {
+          sentences = parsedS.filter(function (x) { return x && x.en })
+        }
+      }
+    } catch (e2) {}
+
+    // ★ 提取 usedWordsInArticle / coreWords（若完好）
+    var usedWords = []
+    try {
+      var um = s.match(/"usedWordsInArticle"\s*:\s*\[[\s\S]*?\]/)
+      if (um) {
+        var parsedU = JSON.parse(um[0].replace(/^"usedWordsInArticle"\s*:\s*/, ''))
+        if (Array.isArray(parsedU)) usedWords = parsedU
+      }
+    } catch (e3) {}
+
+    var coreWords = []
+    try {
+      var cm = s.match(/"coreWords"\s*:\s*\[[\s\S]*?\]/)
+      if (cm) {
+        var parsedC = JSON.parse(cm[0].replace(/^"coreWords"\s*:\s*/, ''))
+        if (Array.isArray(parsedC)) coreWords = parsedC
+      }
+    } catch (e4) {}
+
+    return {
+      title: title,
+      content: contentArr,
+      sentences: sentences,
+      usedWordsInArticle: usedWords,
+      coreWords: coreWords,
+      grammarHighlights: [],
+      tenseHighlights: [],
+      sentencePatterns: [],
+      goldenLine: '',
+      goldenLineZh: '',
+      _salvaged: true
+    }
+  } catch (e) {
+    return null
+  }
 }
 
 /**
@@ -150,6 +315,26 @@ exports.main = async (event) => {
     return { ok: false, error: '缺少未使用单词列表' }
   }
 
+  // ★★ 单词数量上限（修复：coverage 模式单词太多 → 生成超时/网络异常）
+  //   一篇 500-1000 词文章覆盖 80%+ 单词是有物理上限的——单词越多 AI 生成越慢，
+  //   几十上百个词会让 AI 在超时时间内根本写不完。
+  //   → coverage 模式最多 30 个（每 20-30 词出现 1 个目标词，合理且可完成）；
+  //     超出部分保留在 unusedWords 里，下次轮转继续（前端 wordRotation 本来就支持分批）
+  // ★★ 单词数量上限（★ 学习流以背单词为目的：覆盖率优先，尽量多覆盖）
+  //   ⚠️ 微信云开发默认云函数超时上限 = 60 秒（平台硬限制）；AI 网关不稳定（35-70 秒波动），
+  //   实测 80 词候选在慢时段会超 50s → 50 词候选 + 缩短文章后实测稳定 25-35 秒。
+  //   → AI 自主挑选自然融入（可能 20-40 个），生成快且覆盖高。
+  var MAX_COVERAGE_WORDS = 50
+  var effectiveWords = words
+  if (genMode === 'coverage' && words.length > MAX_COVERAGE_WORDS) {
+    effectiveWords = words.slice(0, MAX_COVERAGE_WORDS)
+    console.log('[aiContextArticle] ★ coverage 候选过多', words.length, '→ 截取前', MAX_COVERAGE_WORDS, '个（AI 自主挑选自然融入）')
+  } else if (genMode === 'beauty' && words.length > 40) {
+    // ★ beauty 模式（故事优美优先）：候选少些，保证文笔
+    effectiveWords = words.slice(0, 40)
+    console.log('[aiContextArticle] ★ beauty 候选过多', words.length, '→ 截取前 40 个')
+  }
+
   // ★ 获取当前用户 openid（用于缓存排除）
   var wxCtx = cloud.getWXContext()
   var openid = (wxCtx && wxCtx.OPENID) || ''
@@ -163,7 +348,7 @@ exports.main = async (event) => {
   }
 
   // 2. 缓存未命中 → 调 AI 生成
-  var unusedStr = words.slice(0, 500).join(', ')
+  var unusedStr = effectiveWords.slice(0, 500).join(', ')
   var usedList = usedWords || []
   var usedStr = usedList.slice(0, 200).join(', ')
 
@@ -199,7 +384,7 @@ exports.main = async (event) => {
   }
   var genreText = genreMap[genre] || genreMap.story
 
-  var systemPrompt = '你是一位专业的英语文学作家和英语教育专家。你擅长用生动、地道的英语创作各类体裁的文章，同时深谙英语学习者的认知规律。你的文章读起来像正式发表的专业文章，流畅自然，绝不会有生硬堆砌词汇的痕迹。你还擅长分析单词的常用度，能在文章中巧妙地让高频词构建骨架、低频词自然客串。当创作凄美爱情主题时，你同时是一位深谙"遗憾与和解"情绪的写作高手：你懂得如何用平凡的细节制造情感张力，懂得在故事结尾给读者温柔的释然而非二次伤害，你写的告别场景克制而动人，能让读者在合上文章后感到被理解、被安慰。'
+  var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写的文章简洁、自然、一次成型，不做多余思考。你深知用户需要尽快看到结果：请直接动笔，用平实准确的英语快速完成 350-600 词文章，避免华丽辞藻和反复推敲。你擅长分析单词常用度，让高频词构建骨架、目标词自然出现。当创作凄美爱情主题时，你同时懂得用平凡细节制造情感张力，结局温柔释然。'
 
   var userPrompt = [
     '基于以下"未使用"单词列表，创作一篇高质量的英语' + genreText + '。',
@@ -207,13 +392,13 @@ exports.main = async (event) => {
     '【核心原则】',
     (genMode === 'beauty'
       ? '1. 故事完整性和文笔优美是第一优先级。从单词列表中自主挑选 8-15 个最能自然融入故事的单词使用，绝不为了塞词破坏剧情'
-      : '1. 单词覆盖是第一优先级（语境背词场景）：在保证故事基本通顺的前提下，尽量多地融入词库单词（目标覆盖率 80% 以上），让用户能在语境中反复遇到要背的单词'),
+      : '1. 单词覆盖是目标（语境背词场景）：在自己最大能力限度内，尽量多地把词库单词自然融入文章，能用多少就用多少，不必求全；【★ 绝不为了凑覆盖率牺牲流畅度或拖慢生成】——每个词都必须自然融入句子，塞不进去的果断放弃，宁可少用也要保证文章通顺、生成快速'),
     '2. 只能从以下"未使用"单词列表中选择词库单词融入文章',
     '3. 你需要自己分析单词常用度：高频词多用，低频词少用或不用',
     (genMode === 'beauty'
       ? '4. 巧妙融入，绝不生硬堆砌，流畅度和自然度第一；未使用的单词不必全部列出'
-      : '4. 融入时尽量自然，但覆盖优先——个别词生硬一点可以接受，用户自己选的词能理解'),
-    '5. 文章长度 500-1000 词，结构完整',
+      : '4. 融入时自然优先，能融入多少就融入多少——生硬堆砌是绝对禁止的，宁缺毋滥；目标是在快速完成的前提下最大化覆盖'),
+    '5. 文章长度 350-600 词，结构完整',
     '6. 为后续完形填空和造句提供素材，选择核心单词作为出题重点',
     (specialGrammar
       ? (isTenseMode
@@ -243,6 +428,9 @@ exports.main = async (event) => {
     userPrompt.push('')
   }
 
+  // ★ 时间要求（60s 云函数限制）：要求 AI 快速完成，不追求完美但必须完整返回
+  userPrompt.push('【速度要求（★ 重要）】请高效完成创作，一次成型、不要反复斟酌修改。文章在保证基本质量的前提下尽快输出，不要追求字字珠玑——宁可朴实也要在规定时间内完成。')
+
   userPrompt.push('【输出要求】严格返回 JSON（不要 markdown 包裹）：')
   userPrompt.push('{')
   userPrompt.push('  "title": "文章标题（英文）",')
@@ -268,8 +456,9 @@ exports.main = async (event) => {
 
   console.log('[aiContextArticle] 请求 | genre:', genre, '| 未使用:', words.length, '| 已使用:', usedList.length)
 
-  // ★ 带重试的请求（429 限流时自动等待重试）
-  var maxRetries = 2
+  // ★ 不重试（云函数 60s 超时硬限制：外层循环重试会耗尽时间被截断，一次到位；
+  //   429 限流时前端会提示重试，比云函数内傻等更合理）
+  var maxRetries = 0
   var lastErr = null
   var res = null
 
@@ -308,21 +497,48 @@ exports.main = async (event) => {
   try {
     var content = res
     var result = parseJSON(content)
-    if (!result) throw new Error('JSON解析失败: ' + (content || '').slice(0, 100))
+    if (!result) {
+      // ★ 容错：AI 可能返回了标题/内容但 JSON 有瑕疵（常见：sentences 某句引号问题）。
+      //   尽力提取 title/content，避免整篇浪费；实在提取不到才报错
+      console.warn('[aiContextArticle] ⚠️ JSON 解析失败 | 原文前300字:', (content || '').slice(0, 300).replace(/\n/g, '\\n'))
+      var salvage = trySalvageArticle(content)
+      if (salvage) {
+        console.warn('[aiContextArticle] ⚠️ JSON 解析失败，但成功抢救出标题/内容')
+        result = salvage
+      } else {
+        throw new Error('JSON解析失败: ' + (content || '').slice(0, 200))
+      }
+    }
 
     var usedInArticle = result.usedWordsInArticle || []
-    var coverage = words.length > 0 ? Math.round((usedInArticle.length / words.length) * 1000) / 10 : 0
+    var coverage = effectiveWords.length > 0 ? Math.round((usedInArticle.length / effectiveWords.length) * 1000) / 10 : 0
     if (!result.wordCount && result.content) {
-      result.wordCount = result.content.split(/\s+/).length
+      // ★ 修复：content 可能是字符串（\n 分隔）或数组（段落列表），都要能算词数
+      if (typeof result.content === 'string') {
+        result.wordCount = result.content.split(/\s+/).length
+      } else if (Array.isArray(result.content)) {
+        result.wordCount = result.content.join(' ').split(/\s+/).length
+      }
     }
 
     console.log('[aiContextArticle] ✅ 成功 | 标题:', result.title,
       '| 用词:', usedInArticle.length, '| 覆盖率:', coverage + '%',
       '| 核心词:', (result.coreWords || []).length)
 
+    // ★ content 规范化：AI 可能返回字符串（\n 分隔）或数组（段落列表）→ 统一为数组
+    var rawContent = result.content
+    var contentArr
+    if (Array.isArray(rawContent)) {
+      contentArr = rawContent
+    } else if (typeof rawContent === 'string') {
+      contentArr = rawContent.split('\n').filter(function (x) { return x.trim() })
+    } else {
+      contentArr = []
+    }
+
     var articleData = {
       title: result.title || 'AI 语境短文',
-      content: result.content || '',
+      content: contentArr,
       sentences: Array.isArray(result.sentences) ? result.sentences.filter(function (s) { return s && s.en && s.zh }) : [],
       coreWords: Array.isArray(result.coreWords) ? result.coreWords.filter(function (c) { return c && c.word }) : [],
       usedWordsInArticle: usedInArticle,

@@ -181,7 +181,7 @@ Page({
       var res = await wx.cloud.callFunction({
         name: 'aiContextArticle',
         data: { bankId: this.data.bankId, genre: this.data.selectedGenre, unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId, useGateway: useGateway, mode: this.data.genMode || 'coverage', grammar: this.data.specialGrammar || '' },
-        config: { timeout: 60000 }  // ★ 60秒超时（AI 生成文章需要较长时间）
+        config: { timeout: 65000 }  // ★ 65秒超时（云函数60s上限 + 余量）
       })
       var r = res.result || {}
       wx.hideLoading()
@@ -280,6 +280,17 @@ Page({
     this._allWords.forEach(function (w) { bankWordSet[w.toLowerCase()] = true })
     var wordMeaningMap = this._wordMeaningMap
     var self = this
+
+    // ★★ 兜底：AI 返回没有 sentences 时，用 content 段落生成（保证正文不空白）
+    //   （AI 格式不稳定：可能返回 sentences 空数组/缺失 → 页面只剩按钮和统计）
+    if (!article.sentences || article.sentences.length === 0) {
+      var paras = article.content || []
+      if (typeof paras === 'string') paras = paras.split('\n')
+      article.sentences = paras.filter(function (p) { return p && p.trim() }).map(function (p) {
+        return { en: p.trim(), zh: '', tokens: [], labelGroups: { grammar: [], tense: [], pattern: [] }, analysis: '' }
+      })
+      console.log('[article] ★ sentences 为空，已用 content 兜底生成:', article.sentences.length, '句')
+    }
 
     var grammarMap = {}, tenseMapRaw = {}, patternMap = {}
     ;(article.grammarHighlights || []).forEach(function (g) {

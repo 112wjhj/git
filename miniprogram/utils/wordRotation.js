@@ -30,8 +30,19 @@ function getRotationData(bankId, allWords) {
     saveRotationData(bankId, data)
   }
 
-  // 不足 50 个 → 重置
-  if (data.unusedWords.length < 50 && data.usedWords.length > 0) {
+  // ★★ 存量处理：未用词超过 80 个时，只保留前 40 个待生成，其余移到已用池（轮转机制自动回池重学）
+  //   （60s 云函数上限下每篇覆盖 35-40 词，未用词池保持 40-80 规模，不积累成山）
+  if (data.unusedWords.length > 80) {
+    var keep = data.unusedWords.slice(0, 40)
+    var rest = data.unusedWords.slice(40)
+    data.unusedWords = keep
+    data.usedWords = (data.usedWords || []).concat(rest)
+    saveRotationData(bankId, data)
+    console.log('[wordRotation] ★ 存量截流：', data.unusedWords.length + rest.length, '→ 保留', keep.length, '个待生成，其余回池轮转')
+  }
+
+  // ★ 不足 40 个 → 重置（云函数 60s 上限下每篇覆盖 35-40 词，未用词不足自动回池高频轮转）
+  if (data.unusedWords.length < 40 && data.usedWords.length > 0) {
     data.unusedWords = data.unusedWords.concat(data.usedWords)
     data.usedWords = []
     data.round++
@@ -68,8 +79,8 @@ function markWordsAsUsed(bankId, words) {
     }
   })
 
-  // 不足 50 个 → 重置
-  if (data.unusedWords.length < 50 && data.usedWords.length > 0) {
+  // ★ 不足 40 个 → 重置（与 getRotationData 一致，60s 上限下每篇 35-40 词）
+  if (data.unusedWords.length < 40 && data.usedWords.length > 0) {
     data.unusedWords = data.unusedWords.concat(data.usedWords)
     data.usedWords = []
     data.round++

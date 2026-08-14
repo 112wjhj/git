@@ -5,7 +5,7 @@
   "functions": [
     {
       "name": "aiContextArticle",
-      "timeout": 60,
+      "timeout": 120,
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
@@ -37,7 +37,7 @@
     },
     {
       "name": "aiGenerateArticle",
-      "timeout": 120,
+      "timeout": 300,
       "memorySize": 1024,
       "runtime": "Nodejs18.15",
       "installDependency": true,
@@ -158,6 +158,14 @@
       "name": "checkMembership",
       "timeout": 30,
       "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "initBanks",
+      "timeout": 300,
+      "memorySize": 1024,
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main"

@@ -70,24 +70,18 @@ App({
     themeMode: theme.getMode(),
   },
 
-  /** ★ 版本更新管理：监听新版本下载完成 → 提示并立即应用
-   *  不加这段，微信默认"静默更新"：用户可能连续几天停在老版本 */
+  /** ★ 版本更新：静默处理，不打扰用户
+   *  微信默认在下载完成后于下次冷启动自动应用新版本；
+   *  是否已更新由「更新日志」体现——出现更新日志=已更新，未出现=未更新。
+   *  无需弹窗让用户点"立即更新"。 */
   _checkAppUpdate() {
     if (!wx.getUpdateManager) return
     var updateManager = wx.getUpdateManager()
     updateManager.onUpdateReady(function () {
-      wx.showModal({
-        title: '更新提示',
-        content: '新版本已准备好，立即重启应用体验最新功能？',
-        confirmText: '立即更新',
-        cancelText: '下次再说',
-        success: function (res) {
-          if (res.confirm) updateManager.applyUpdate()
-        }
-      })
+      // 静默：新版本已下载，微信会在下次冷启动自动应用
     })
     updateManager.onUpdateFailed(function () {
-      // 下载失败静默处理，下次冷启动微信会自动重试
+      // 静默：下载失败，下次冷启动微信会自动重试
     })
   },
 

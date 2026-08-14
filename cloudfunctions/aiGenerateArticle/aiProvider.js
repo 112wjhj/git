@@ -15,8 +15,10 @@ async function callAI(opts) {
   const o = opts || {}
   const messages = o.messages || []
   const maxRetries = o.maxRetries == null ? 2 : o.maxRetries
+  // ★ 支持调用方传入 timeout（默认 110s；index.js 可覆盖）
+  const reqTimeout = (typeof o.timeout === 'number' && o.timeout > 0) ? o.timeout : 110000
 
-  console.log('[aiProvider] 资源点调用 | messages:', messages.length)
+  console.log('[aiProvider] 资源点调用 | messages:', messages.length, '| timeout:', reqTimeout)
 
   var attempt = 0
   var lastErr
@@ -26,7 +28,7 @@ async function callAI(opts) {
       const response = await got.post(GATEWAY_URL, {
         json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: 4000, stream: false },
         headers: { 'Authorization': 'Bearer ' + GATEWAY_API_KEY },
-        timeout: { request: 30000 },
+        timeout: { request: reqTimeout },
         responseType: 'json'
       })
       var elapsed = Date.now() - startTime

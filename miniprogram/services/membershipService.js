@@ -250,6 +250,11 @@ function canAccess(feature, bankId) {
       for (var k in m.bankUnlocks) { if (m.bankUnlocks[k]) return { ok: true, reason: 'bank' } }
     }
   }
+  // ★ AI 短文：免费用户每天免费 1 篇（reason='free' → 前端 _checkDailyArticleLimit 限额）
+  //   热点主题（去你的岛/蜘蛛侠）走 _checkHotQuota（每天1次 + 分享解锁）
+  if (feature === 'article') {
+    return { ok: true, reason: 'free' }
+  }
   return { ok: false, reason: 'paywall' }
 }
 
