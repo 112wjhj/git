@@ -174,7 +174,20 @@ Page({
           cloudBackupTime: res.time,
           syncStatus: 'synced'
         })
-        wx.showToast({ title: '备份成功', icon: 'success' })
+        // ★ v2.2：附带内容（AI短文历史/语境练习场学习流）上传失败时明确提示
+        var extras = res.extras || {}
+        var failNames = []
+        if (extras.articles && !extras.articles.ok && !extras.articles.skipped) failNames.push('AI短文历史')
+        if (extras.sessions && !extras.sessions.ok && !extras.sessions.skipped) failNames.push('语境练习场记录')
+        if (failNames.length > 0) {
+          wx.showModal({
+            title: '备份完成（部分内容未上传）',
+            content: '核心学习数据已备份成功，但' + failNames.join('、') + '上传失败，恢复后这部分可能为空。请检查网络后重新备份。',
+            showCancel: false
+          })
+        } else {
+          wx.showToast({ title: '备份成功', icon: 'success' })
+        }
       } else {
         wx.showModal({ title: '备份失败', content: res.error || '请稍后重试', showCancel: false })
       }
@@ -593,6 +606,28 @@ onExportBank() {
   },
 
   computeStats() {
+    // ★ 诊断：输出成长足迹数据源真实状态（定位"没有学习记录"问题，打开页面即可在控制台查看）
+    try {
+      const diagPlans = dataManager.getAllStudyPlans()
+      const diag = { plans: diagPlans.length, banks: {} }
+      for (const { bankId } of diagPlans) {
+        const prog = dataManager.getProgress(bankId)
+        let studied = 0, firstStudy = 0, maxStage = 0
+        for (const id in prog) {
+          const wp = prog[id]
+          if (wp && (wp.stage > 0 || wp.firstStudyAt > 0)) studied++
+          if (wp && wp.firstStudyAt > 0) firstStudy++
+          if (wp && wp.stage > maxStage) maxStage = wp.stage
+        }
+        diag.banks[bankId] = { progressKeys: Object.keys(prog).length, studied, firstStudy, maxStage }
+      }
+      diag.checkin = (function () { try { const r = wx.getStorageSync('qb_checkin_records'); return r ? (typeof r === 'string' ? 'str:' + r.slice(0, 40) : 'obj:' + Object.keys(r).length + '天') : 'MISSING' } catch (e) { return 'ERR:' + e.message } })()
+      diag.makeup = (function () { try { const r = wx.getStorageSync('qb_makeup_days'); return r ? (Array.isArray(r) ? r.length + '天' : 'bad:' + typeof r) : 'MISSING' } catch (e) { return 'ERR' } })()
+      diag.daily = (function () { try { const r = wx.getStorageSync('qb_daily_activity'); return r ? Object.keys(r).length + '天' : 'MISSING' } catch (e) { return 'ERR' } })()
+      console.log('[profile诊断] 成长足迹数据源:', JSON.stringify(diag))
+    } catch (e) { console.warn('[profile诊断] 输出异常:', e) }
+
+    try {
     const allPlans = dataManager.getAllStudyPlans()
     const nowMs = Date.now()
 
@@ -715,6 +750,13 @@ onExportBank() {
       calendarData, calendarYear: calYear, calendarMonth: calMonth,
       greetingText: checkedInToday ? '今日已打卡，继续保持' : '今日还未打卡，去学一组吧'
     })
+    } catch (e) {
+      // ★ 防御：computeStats 异常不再静默——控制台打印堆栈 + 页面提示，避免"成长足迹空白但不知道原因"
+      console.error('[profile] computeStats 异常:', e && (e.stack || e.message || e))
+      try {
+        wx.showToast({ title: '统计计算异常：' + ((e && e.message) || e), icon: 'none', duration: 3000 })
+      } catch (e2) {}
+    }
   },
 
   /* ======== 打卡日历 ======== */

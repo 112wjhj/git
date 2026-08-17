@@ -832,12 +832,40 @@ let _localDownloadActive = 0
 const _localDownloadQueue = []
 const _localDownloading = new Set()  // 正在下载/已入队的 word，防止重复入队
 
+// ★ 本地下载进度统计（供"预载发音"展示真实下载进度；播放/预取触发的落盘也计入）
+let _dlStats = { total: 0, done: 0, failed: 0 }
+let _dlListener = null
+
+/** 重置下载统计（每次预载前调用） */
+function resetLocalDownloadStats() {
+  _dlStats = { total: 0, done: 0, failed: 0 }
+}
+
+/** 注册/注销本地下载进度监听（fn 收到 {total, done, failed} 副本） */
+function setLocalDownloadListener(fn) {
+  _dlListener = fn
+}
+
+/** 读取当前下载统计（副本） */
+function getLocalDownloadStats() {
+  return { ..._dlStats }
+}
+
+function _notifyLocalDownload(word, ok) {
+  if (ok) _dlStats.done++
+  else _dlStats.failed++
+  if (_dlListener) {
+    try { _dlListener({ ..._dlStats }) } catch (e) {}
+  }
+}
+
 /** 入队一个本地音频下载任务（fire-and-forget，不阻塞调用方） */
 function _enqueueLocalDownload(word, tempURL) {
   if (!word || !tempURL || typeof tempURL !== 'string' || !tempURL.startsWith('http')) return
   if (_localDownloading.has(word)) return  // 已在下载队列中
   if (_localExists(word)) return  // 已有本地文件则跳过
   _localDownloading.add(word)
+  _dlStats.total++
   _localDownloadQueue.push({ word, tempURL })
   _drainLocalDownloadQueue()
 }
@@ -848,10 +876,10 @@ function _drainLocalDownloadQueue() {
     const job = _localDownloadQueue.shift()
     _localDownloadActive++
     _saveLocalAudio(job.word, job.tempURL).then(
-      () => { _localDownloadActive--; _localDownloading.delete(job.word); _drainLocalDownloadQueue() },
-      () => { _localDownloadActive--; _localDownloading.delete(job.word); _drainLocalDownloadQueue() }
+      () => { _localDownloadActive--; _localDownloading.delete(job.word); _notifyLocalDownload(job.word, true); _drainLocalDownloadQueue() },
+      () => { _localDownloadActive--; _localDownloading.delete(job.word); _notifyLocalDownload(job.word, false); _drainLocalDownloadQueue() }
     )
   }
 }
 
-module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls, preloadAndPrefetch, checkAndRebuild, getAudioCtx }
+module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls, preloadAndPrefetch, checkAndRebuild, getAudioCtx, resetLocalDownloadStats, setLocalDownloadListener, getLocalDownloadStats }

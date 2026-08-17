@@ -22,6 +22,15 @@ var INTRO_STEPS = [
   { step: 5, icon: '/images/icons/chat.png', name: '情景对话', desc: '和 AI 角色对话，把单词说出口，告别哑巴英语' }
 ]
 
+// ★ 真题风词库映射（与 practice-article 的 GENRE_BANK_MAP 一致，用于"真题风格短文"入口）
+var EXAM_GENRE_MAP = {
+  cet4:    { key: 'cet4exam',   label: '四级真题' },
+  cet6:    { key: 'cet6exam',   label: '六级真题' },
+  gaokao:  { key: 'gaokaoexam', label: '高考真题' },
+  quanya:  { key: 'ielts',      label: '雅思真题' },
+  ky:      { key: 'kaoyan',     label: '考研真题' }
+}
+
 Page({
   data: {
     bankId: '',
@@ -43,19 +52,26 @@ Page({
     isMember: false,          // ★ 是否会员（决定展示介绍页还是正常页面）
     introSteps: INTRO_STEPS,  // ★ 介绍页 5 步数据
     sessionExpanded: false,   // ★ 学习流卡片默认收起（点击展开）
-    sessionSummary: ''        // ★ 收起时显示的摘要（如"精读进行中"）
+    sessionSummary: '',       // ★ 收起时显示的摘要（如"精读进行中"）
+    // ★ 真题风格短文入口（考试词库专属）
+    hasExamGenre: false,
+    examGenreName: ''
   },
 
   _words: [],
 
   onLoad(options) {
+    var bankId = options.bankId || ''
+    // ★ 真题风格入口：按词库匹配真题风（四级/六级/高考/雅思/考研）
+    var exam = EXAM_GENRE_MAP[bankId] || null
     this.setData({
-      bankId: options.bankId || '',
-      bankName: decodeURIComponent(options.bankName || '词库')
+      bankId: bankId,
+      bankName: decodeURIComponent(options.bankName || '词库'),
+      hasExamGenre: !!exam,
+      examGenreName: exam ? exam.label : ''
     })
     // ★ 入口拦截：未解锁词库（或非月卡/永久会员）→ 展示"5 步学习流"介绍页（不再直接退出）
     //   非 release（开发版/体验版）canAccess 已返回 ok:true reason:'dev'，不拦截
-    var bankId = options.bankId || ''
     if (bankId && !getApp().vipCheck('context', bankId).ok) {
       this.setData({ showIntro: true, isMember: false })
       return  // 不加载数据，展示介绍页
@@ -301,6 +317,22 @@ Page({
       return
     }
     wx.navigateTo({ url: '/pages/practice-special/practice-special?bankId=' + this.data.bankId + '&bankName=' + encodeURIComponent(this.data.bankName) })
+  },
+
+  /** ★ 真题风格短文入口（考试词库专属：直接进入短文生成并默认真题风） */
+  onOpenExamStyle() {
+    var exam = EXAM_GENRE_MAP[this.data.bankId]
+    if (!exam) { wx.showToast({ title: '当前词库暂无真题风格', icon: 'none' }); return }
+    // 付费判断
+    if (!getApp().vipCheck('context', this.data.bankId).ok) {
+      this.setData({ showPaywall: true })
+      return
+    }
+    wx.navigateTo({
+      url: '/pages/practice-article/practice-article?bankId=' + this.data.bankId +
+        '&bankName=' + encodeURIComponent(this.data.bankName) +
+        '&genre=' + exam.key + '&genreLabel=' + encodeURIComponent(exam.label)
+    })
   },
 
   /** 查看历史学习流（展示 5 步流程，可自由跳转/重复进入） */

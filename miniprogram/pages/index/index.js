@@ -102,13 +102,12 @@ Page({
       },
       {
         icon: '🔧',
-        title: '⑦ 首页工具按钮',
-        desc: '首页底部有一排小字按钮，是学习管理工具，用好了能解决很多问题：',
+        title: '⑦ 学习管理工具',
+        desc: '「设置 → 高级/维护」里有一组学习管理工具，用好了能解决很多问题：',
         tips: [
           '预载发音：提前下载当前词库所有单词的发音，下载后飞行模式也能正常发音',
           '重置当前及之后份：把当前份和后面未学的份的进度清零并重新打乱，已学完的份不受影响',
           '重分剩余份：把未学单词重新随机打乱分配到剩余份数中，已学的不变，适合觉得当前分配不均匀时用',
-          '修复复习时间线：如果复习时间计算异常（比如跨天学习导致复习时间错乱），点这个可以自动修复',
           '重置今日新词：把今天新学的单词退回待学习状态，其他天的不受影响，适合今天状态不好想重来',
           '清空当前词库进度：彻底删除当前词库的所有学习记录，慎用！清空后需要重新筛选和选择份数'
         ]
@@ -824,146 +823,6 @@ Page({
   },
   onOpenMastered() {
     wx.navigateTo({ url: '/pages/wordlist/wordlist?bankId=' + (this.data._currentBankId || '') + '&mode=mastered' })
-  },
-
-  /* =============================================
-     学习工具
-     ============================================= */
-  /** 预下载当前词库发音缓存 */
-  async onPreloadAudio() {
-    const bankId = this.data._currentBankId
-    const words = dataManager.getUnknownWords(bankId)
-    if (!words || words.length === 0) {
-      wx.showToast({ title: '暂无单词数据', icon: 'none' })
-      return
-    }
-    const allWords = words.map(w => w.word)
-    const tts = require('../../services/ttsService')
-
-    wx.showModal({
-      title: '预载发音',
-      content: `将为 ${allWords.length} 个单词预先下载发音缓存。下载后可在飞行模式下正常发音。需要约 2-5 分钟，确认？`,
-      confirmText: '开始下载',
-      success: async res => {
-        if (!res.confirm) return
-        wx.showLoading({ title: '0/' + allWords.length, mask: true })
-        const result = await tts.preloadAudio(allWords, (loaded, total) => {
-          wx.showLoading({ title: loaded + '/' + total, mask: true })
-        })
-        wx.hideLoading()
-        wx.showToast({
-          title: `缓存 ${result.cached} 个，失败 ${result.failed} 个`,
-          icon: 'none', duration: 3000
-        })
-      }
-    })
-  },
-
-  /** 重置当前及之后份 */
-  onResetPart() {
-    const bankId = this.data._currentBankId
-    const plan = dataManager.getStudyPlan(bankId)
-    if (!plan) return
-    wx.showModal({
-      title: '重置当前及之后份',
-      content: `将第 ${plan.currentPart}～${plan.partCount} 份的进度清零、重新随机均分、清除学习保存点。确认？`,
-      confirmText: '确认重置',
-      success: res => {
-        if (res.confirm) {
-          const r = dataManager.resetCurrentPart(bankId)
-          let msg = `重置 ${r.count} 词`
-          if (r.stale > 0) msg += `；⚠ 残留 ${r.stale} 条活跃进度` + (r.staleParts ? `（${r.staleParts}份）` : '')
-          else msg += `；✓ 零残留`
-          wx.showToast({ title: msg, icon: 'none', duration: 3000 })
-          this.loadData()
-        }
-      }
-    })
-  },
-
-  /** 重分剩余份数 */
-  onReshuffleParts() {
-    const bankId = this.data._currentBankId
-    const plan = dataManager.getStudyPlan(bankId)
-    if (!plan) return
-    const fromPart = plan.currentPart || 1
-    if (fromPart >= plan.partCount) {
-      wx.showToast({ title: '已到最后一份，无需重分', icon: 'none' })
-      return
-    }
-    wx.showModal({
-      title: `从第 ${fromPart} 份开始重分`,
-      content: `将第 ${fromPart}～${plan.partCount} 份的未学单词打乱重新均分，已学的单词不受影响。确认？`,
-      confirmText: '确认重分',
-      success: res => {
-        if (res.confirm) {
-          const count = dataManager.reshuffleFromPart(bankId, fromPart, plan.partCount)
-          wx.showToast({ title: `已重分 ${count} 个单词`, icon: 'success', duration: 2000 })
-          this.loadData()
-        }
-      }
-    })
-  },
-
-  /** 重置今日新学单词 */
-  onResetToday() {
-    const bankId = this.data._currentBankId
-    if (!bankId) return
-    const progress = dataManager.getProgress(bankId)
-    const today = new Date(); today.setHours(0, 0, 0, 0)
-    const todayStart = today.getTime()
-    let count = 0
-    for (const id of Object.keys(progress)) {
-      const wp = progress[id]
-      if (!wp || wp.stage === 0) continue
-      if (!wp.firstStudyAt || wp.firstStudyAt < todayStart) continue
-      wp.stage = 0; wp.nextReviewAt = 0; wp.firstStudyAt = 0
-      count++
-    }
-    if (count === 0) { wx.showToast({ title: '今日暂无新学单词', icon: 'none' }); return }
-    wx.showModal({
-      title: '重置今日新词',
-      content: '将 ' + count + ' 个今日新学单词退回待学习状态，其他进度不变。确认？',
-      confirmText: '确认重置',
-      success: res => {
-        if (res.confirm) {
-          dataManager.saveProgress(progress, bankId)
-          wx.showToast({ title: '已重置 ' + count + ' 个单词', icon: 'none' })
-          this.loadData()
-        }
-      }
-    })
-  },
-
-  /** 修复跨天学习导致的陈旧复习时间线 */
-  onFixTimeline() {
-    const bankId = this.data._currentBankId
-    if (!bankId) return
-    wx.showModal({
-      title: '修复复习时间线',
-      content: '将检测 firstStudyAt 超过 24 小时且复习已过期的单词，重置其复习时钟从当前时间开始。确认？',
-      confirmText: '开始修复',
-      success: res => {
-        if (res.confirm) {
-          const result = dataManager.fixStaleTimestamps(bankId)
-          wx.showToast({ title: result.details, icon: 'none', duration: 2500 })
-          this.loadData()
-        }
-      }
-    })
-  },
-
-  /** 清空当前词库进度 */
-  onReset() {
-    wx.showModal({
-      title: '重新开始', content: '确定放弃当前词库的进度？其他词库不受影响。', confirmText: '确认',
-      success: res => {
-        if (res.confirm) {
-          dataManager.removeStudyPlan(this.data._currentBankId)
-          this.loadData()
-        }
-      }
-    })
   },
 
   /* =============================================

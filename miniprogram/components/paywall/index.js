@@ -38,13 +38,13 @@ var FEATURE_META = {
     title: '语境练习场 · 会员专属',
     subtitle: '学 1 个词顶 5 遍，5 步吃透不遗忘',
     freeText: '基础背词（无 AI 语境练习）',
-    paidText: 'AI 短文 → 精读 → 完形填空 → 造句 → 对话 全四模式'
+    paidText: 'AI 短文 → 精读 → 完形 → 造句 → 对话\n+ 真题风格短文 · 语法专项训练'
   },
   article: {
     title: 'AI 短文 · 会员专属',
     subtitle: '你学的词，AI 帮你写成专属英文故事',
     freeText: '基础背词（无 AI 短文）',
-    paidText: '无限生成 · 选词自由 · 语法/时态/风格自选'
+    paidText: '无限生成 · 选词自由 · 真题风格 / 语法专项自选'
   },
   default: {
     title: '会员专属功能',
@@ -52,6 +52,27 @@ var FEATURE_META = {
     freeText: '部分基础功能',
     paidText: '全部 AI 功能'
   }
+}
+
+// ★ 简单模式的精简亮点（按场景区分，只保留最主要的功能卖点）
+var SIMPLE_BENEFITS_MAP = {
+  context: [
+    '5 步学习流：短文 → 精读 → 完形 → 造句 → 对话',
+    '真题风格短文：四级 / 六级 / 高考 / 雅思 / 考研',
+    '语法专项训练：指定句型定向生成短文',
+    '无限生成 · 选词自由'
+  ],
+  article: [
+    '你学的词，AI 帮你写成专属英文故事',
+    '无限生成 · 选词自由 · 语法/时态/风格自选',
+    '真题风格 / 语法专项定向训练',
+    'AI 单词详解 + 例句联动'
+  ],
+  default: [
+    '解锁全部 AI 功能',
+    '无限生成 · 选词自由',
+    '持续更新，会员优先体验'
+  ]
 }
 
 Component({
@@ -64,7 +85,9 @@ Component({
     /** feature: wordDetail | context | article */
     feature: { type: String, value: 'default' },
     /** 词库ID（词库解锁用，context 必传） */
-    bankId: { type: String, value: '' }
+    bankId: { type: String, value: '' },
+    /** ★ 简单模式（语境练习场用）：只显示季卡 + 「立即解锁」，隐藏月卡/词库卡/对比/权益列表 */
+    simple: { type: Boolean, value: false }
   },
 
   data: {
@@ -84,10 +107,17 @@ Component({
     benefits: [
       { icon: '📖', title: 'AI 短文', desc: '你学的词写成专属英文故事，无限生成' },
       { icon: '🎯', title: '语境练习场', desc: '短文→精读→完形→造句→对话，5 步吃透' },
-      { icon: '⚡', title: '专项训练', desc: '28 种语法句型专练，时态/句式/高级篇' },
+      { icon: '🎓', title: '真题风格短文', desc: '四级/六级/高考/雅思/考研真题风，备考更对路', tag: 'new' },
+      { icon: '⚙️', title: '语法专项训练', desc: '指定句型定向生成，定语从句/被动/虚拟语气…', tag: 'new' },
       { icon: '🔍', title: 'AI 单词详解', desc: '联想记忆 + 近义辨析 + 例句联动' },
       { icon: '📚', title: '词库永久解锁', desc: '一次付费终身使用，新词库优先体验' },
       { icon: '🌙', title: '更多新功能', desc: '持续更新中，会员优先体验' }
+    ],
+    // ★ 简单模式：只列主要功能亮点（按场景区分，紧凑不啰嗦）
+    simpleBenefits: [
+      '解锁全部 AI 功能',
+      '无限生成 · 选词自由',
+      '持续更新，会员优先体验'
     ]
   },
 
@@ -99,7 +129,7 @@ Component({
   },
 
   observers: {
-    'show, feature, bankId': function (show, feature, bankId) {
+    'show, feature, bankId, simple': function (show, feature, bankId, simple) {
       if (show) {
         this._refresh(feature, bankId)
         this.setData({ tapCount: 0, showBankPicker: false })
@@ -146,9 +176,12 @@ Component({
       }
       // 档位默认：context 且已有词库 → 词库档（更划算）；其余默认季卡（推荐）；
       // 用户已通过词库选择器明确选词库档且有词库 → 保留选择
+      // ★ 简单模式：固定季卡（语境练习场只卖季卡，界面最简）
       var prevSelected = this.data.selectedId
       var selectedId
-      if (prevSelected === 'bank_lifetime' && bId) {
+      if (this.data.simple) {
+        selectedId = 'quarterly'
+      } else if (prevSelected === 'bank_lifetime' && bId) {
         selectedId = 'bank_lifetime'
       } else {
         selectedId = (bId && f === 'context') ? 'bank_lifetime' : 'quarterly'
@@ -160,7 +193,9 @@ Component({
         quarterlyFee: quarterlyFee,
         bankFee: bankFee,
         bankName: bankName,
-        selectedId: selectedId
+        selectedId: selectedId,
+        // ★ 简单模式亮点按场景切换（语境练习场 / AI短文 各有侧重）
+        simpleBenefits: SIMPLE_BENEFITS_MAP[f] || SIMPLE_BENEFITS_MAP.default
       })
     },
 

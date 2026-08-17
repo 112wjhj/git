@@ -20,20 +20,48 @@
         </view>
       </view>
 
+      <!-- ★ 更多练习方式（语法专项训练 / 真题风格短文，会员专属） -->
+      <view class="intro-extra">
+        <view class="intro-extra-head">
+          <text class="intro-extra-title">✨ 更多练习方式</text>
+          <text class="intro-extra-tag">会员专属</text>
+        </view>
+        <view class="intro-extra-card" bindtap="onIntroUnlock">
+          <view class="iec-icon"><image class="icon-repl" src="/images/icons/target.png" mode="aspectFit" /></view>
+          <view class="iec-info">
+            <text class="iec-name">语法专项训练</text>
+            <text class="iec-desc">时态/句式/高级篇，指定句型定向生成短文</text>
+          </view>
+          <text class="iec-tag">会员</text>
+          <text class="iec-arrow">›</text>
+        </view>
+        <view class="intro-extra-card" bindtap="onIntroUnlock">
+          <view class="iec-icon"><image class="icon-repl" src="/images/icons/book.png" mode="aspectFit" /></view>
+          <view class="iec-info">
+            <text class="iec-name">真题风格短文</text>
+            <text class="iec-desc">四级/六级/高考/雅思/考研真题风，备考更对路</text>
+          </view>
+          <text class="iec-tag">会员</text>
+          <text class="iec-arrow">›</text>
+        </view>
+      </view>
+
       <!-- 会员价值点 -->
       <view class="intro-benefits">
         <view class="intro-benefit"><text class="ib-icon">✅</text><text class="ib-text">AI 生成专属短文，单词活起来</text></view>
         <view class="intro-benefit"><text class="ib-icon">✅</text><text class="ib-text">精读 + 完形，阅读理解能力提升</text></view>
         <view class="intro-benefit"><text class="ib-icon">✅</text><text class="ib-text">造句 + 对话，开口就能用</text></view>
       </view>
+    </scroll-view>
 
-      <!-- 开通按钮 -->
+    <!-- ★ 开通会员按钮：固定在底部常驻显示（内容滚动也不消失） -->
+    <view class="intro-unlock-fixed">
       <view class="intro-unlock" bindtap="onIntroUnlock">
         <text class="iu-title">开通会员，立即体验 5 步学习流</text>
         <text class="iu-sub">月卡 ¥9.9 / 词库解锁 ¥18</text>
       </view>
       <view class="intro-hint">开通后解锁全部 AI 功能：短文 / 详解 / 练习场</view>
-    </scroll-view>
+    </view>
   </block>
 
   <!-- ★ 会员：正常练习场页面 -->
@@ -107,10 +135,20 @@
   <view class="special-train-btn" bindtap="onOpenSpecialTrain">
     <view class="st-icon-wrap"><image class="icon-repl st-icon" src="/images/icons/target.png" mode="aspectFit" /></view>
     <view class="st-info">
-      <text class="st-title">专项训练</text>
-      <text class="st-desc">针对特殊句型/语法，沉浸式强化练习</text>
+      <text class="st-title">语法专项训练</text>
+      <text class="st-desc">时态/句式/高级篇，针对语法定向强化练习</text>
     </view>
     <text class="st-arrow">›</text>
+  </view>
+
+  <!-- ★ 真题风格短文入口（考试词库专属：四级/六级/高考/雅思/考研） -->
+  <view class="exam-style-btn" wx:if="{{hasExamGenre}}" bindtap="onOpenExamStyle">
+    <view class="es-icon-wrap"><image class="icon-repl es-icon" src="/images/icons/book.png" mode="aspectFit" /></view>
+    <view class="es-info">
+      <text class="es-title">真题风格短文</text>
+      <text class="es-desc">{{examGenreName}}风格，考前针对性练习</text>
+    </view>
+    <text class="es-arrow">›</text>
   </view>
 
   <!-- 开始新学习流 -->
@@ -162,7 +200,7 @@
   </view>
   </block>
 
-  <!-- 付费弹窗（介绍页/正常页共用） -->
+  <!-- 付费弹窗（介绍页/正常页共用）★ 统一完整模式 -->
   <paywall show="{{showPaywall}}" feature="context" bankId="{{bankId}}"
            bind:paid="onPaywallPaid" bind:close="onPaywallClose" />
 </view>

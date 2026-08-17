@@ -938,10 +938,13 @@ Page({
 
     if (wp) {
       if (wp.stage === expectedStage) {
-        const newStage = wp.stage + 1
+        const oldStage = wp.stage
+        const newStage = oldStage + 1
         wp.stage = Math.min(newStage, 7)
         wp.modifiedAt = now
-        wp.nextReviewAt = dataManager.calcNextReview(newStage, wp.firstStudyAt || now)
+        // ★ 滚动式推算下一遍：按实际完成时间给足完整间隔，
+        //   拖延复习后不再因 nextReviewAt 已过期而"无缝衔接"连环赶进度
+        wp.nextReviewAt = dataManager.calcNextReviewRolling(oldStage, wp.firstStudyAt || now, now)
         if (!wp.firstStudyAt) wp.firstStudyAt = now
         wp.lastReviewedAt = now
         // ★ 连续通过计数 +1

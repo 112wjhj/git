@@ -585,6 +585,10 @@ const PASS_INTERVALS = {
   6: 168 * 3600 * 1000
 }
 
+// ★ 每遍复习的"初次学习后累进时间"（绝对时间轴：第N遍到期 = firstStudyAt + PASS_OFFSETS[N]）
+//   第2遍（立刻复习）的 30min 原在 study.js 内联，这里统一收口；第3~6遍与 PASS_INTERVALS 一致
+const PASS_OFFSETS = { 2: 30 * 60 * 1000, ...PASS_INTERVALS }
+
 const REVIEW_TYPE_MAP = { 2: '30min', 3: '12h', 4: '36h', 5: '84h', 6: '168h' }
 const REVIEW_LABELS = { '30min': '30分钟', '12h': '12小时', '36h': '36小时', '84h': '84小时', '168h': '168小时' }
 
@@ -592,6 +596,27 @@ function calcNextReview(stage, firstStudyAt) {
   const interval = PASS_INTERVALS[stage]
   if (!interval || !firstStudyAt) return 0
   return firstStudyAt + interval
+}
+
+/**
+ * ★ 滚动式推算下一遍复习时间（修复"拖延后连环衔接"问题，用户反馈：背完这遍立刻无缝开始下一遍）
+ * 完成第 curStage 遍（推进到 curStage+1）时调用：
+ *   下一遍到期 = max(首次学习时间 + 下一遍累进时间,  实际完成时间 + 两遍间隔差)
+ * - 按时复习：与原有"从首次学习算起"的绝对时间轴完全一致，教学法时间表不变
+ * - 拖延复习：按实际完成时间给足完整间隔，不再连环赶进度
+ * - 提前复习（skipTimeCheck）：取 max 后仍回到绝对时间轴，不会压缩后续遍
+ * @param {number} curStage 刚完成的那一遍（如完成第3遍 → curStage=3）
+ * @param {number} firstStudyAt 首次学习时间（绝对时间轴基准）
+ * @param {number} completedAt 本遍实际完成时间
+ */
+function calcNextReviewRolling(curStage, firstStudyAt, completedAt) {
+  const now = completedAt || Date.now()
+  const t0 = firstStudyAt || now
+  const nextOffset = PASS_OFFSETS[curStage + 1]
+  if (!nextOffset) return 0  // 第7遍为终态，无下一遍
+  const curOffset = PASS_OFFSETS[curStage] || 0
+  const gap = nextOffset - curOffset
+  return Math.max(t0 + nextOffset, now + gap)
 }
 
 // ===== 统计（支持指定 bankId）=====
@@ -1870,12 +1895,16 @@ function getMakeupInfo() {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
     const todayStr2 = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+    // ★ 修复：yesterdayStr 是上方另一 if 块内的 const（块级作用域），此处直接访问会抛 ReferenceError
+    //   （导致 computeStats → getMakeupInfo 中断，成长足迹页永远空白）→ 在本块内重新计算
+    const yesterday2 = new Date(today.getTime() - 24 * 3600 * 1000)
+    const yesterdayStr2 = `${yesterday2.getFullYear()}-${String(yesterday2.getMonth() + 1).padStart(2, '0')}-${String(yesterday2.getDate()).padStart(2, '0')}`
 
     // ★ 从最新日期往后找"连续链断开的紧邻缺口"：
     //   如果 dates[0] 是今天/昨天 → 链从它开始，往前数连续天数，缺口=链尾前一天的缺失日
     //   如果 dates[0] 更早（断了好几天）→ 缺口 = dates[0] 的次日（第一个缺失日）
     let gapDate = null
-    if (dates[0] === todayStr2 || dates[0] === yesterdayStr) {
+    if (dates[0] === todayStr2 || dates[0] === yesterdayStr2) {
       // 当前链连续到哪天：从 dates[0] 往前找连续
       let chainStartIdx = 0
       for (let i = 1; i < dates.length; i++) {
@@ -2205,7 +2234,7 @@ module.exports = {
   // ★ 精心排版词库列表（学习/导出时保持原序不 shuffle）
   getNoShuffleBanks: function () { return NO_SHUFFLE_BANKS.slice() },
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
-  calcNextReview, getStats, splitIntoParts,
+  calcNextReview, calcNextReviewRolling, getStats, splitIntoParts,
   reshuffleFromPart, resetCurrentPart,
   countUnlearnedWords, adjustPartCount,
   fixStaleTimestamps,

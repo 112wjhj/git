@@ -1,24 +1,32 @@
 /**
  * 数据备份恢复服务（手动跨设备迁移）
  * ─────────────────────────────
+ * ★ v2.2 多文件备份：
+ *   核心 backup.json（<1MB，云函数直传/上传安全）+ articles.json（AI 短文历史/收藏）
+ *   + sessions.json（语境练习场学习流）。大内容单独文件，避免撑爆核心 payload 的
+ *   1MB 直传上限；备份时等待附带文件上传完成，恢复时逐个下载合并。
+ *
  * 备份：收集本地学习数据 → 上传云存储 backup/{openid}/backup.json
- *       文章类内容（AI 短文历史/收藏）单独 best-effort 上传 backup/{openid}/articles.json
+ *       文章类内容（AI 短文历史/收藏）→ backup/{openid}/articles.json
+ *       语境练习场学习流 → backup/{openid}/sessions.json
  * 恢复：检测云端备份 → 下载 → 校验 → 覆盖写入本地 Storage → 重启
  *
  * ★ 调试：所有步骤 console.log('[backup]')，可在开发者工具控制台查看完整链路
- * ★ 依赖：需部署 getOpenid 云函数（返回 cloud.getWXContext().OPENID）
+ * ★ 依赖：需部署 getOpenid 云函数（返回 cloud.getWXContext().OPENID）；
+ *         uploadBackupString 云函数需支持 filename 参数（v2.2 起，用于 devtools 大内容直传）
  * ★ 权限：云存储需允许用户读写自己的 backup/ 目录（默认"仅创建者可读写"即可）
  *
  * ★★ 备份范围策略（只备份"无法从云端恢复的核心学习数据"）：
- *   ✅ 备份：qb_progress_* / qb_study_plan_* / qb_unknown_words_* / qb_checkin_records /
- *           qb_makeup_days / qb_current_bank / user_notes_* / qb_pending_streak_gift 等
+ *   ✅ backup.json：qb_progress_* / qb_study_plan_* / qb_unknown_words_* / qb_checkin_records /
+ *           qb_makeup_days / qb_current_bank / user_notes_* / qb_pending_streak_gift /
+ *           qb_daily_activity / ai_articles_index_*（文章索引）等小数据（控制 <1MB）
+ *   ✅ articles.json：qb_ai_article_history / favorite_articles（体积大，单独文件）
+ *   ✅ sessions.json：learning_sessions_{bankId}（语境练习场学习流，体积大，单独文件）
  *   ❌ 排除：qb_bank_*（词库可从云端 getBank 重新下载）
- *           learning_sessions_*（completed 已云端归档，in_progress 可丢弃）
  *           context_articles_* / qb_ai_article_latest（已云端归档/可重新生成）
- *           文章内容（qb_ai_article_history / favorite_articles）→ 单独 articles.json 附带上传（非核心）
  *           qb_syncq_*（同步队列临时数据）
  *           tts_addr_*（发音缓存可重新获取）
- *           qb_study_save_* / qb_review_progress_*（学习保存点临时数据）
+ *           qb_study_save_* / qb_review_progress_* / qb_exam_save_*（学习/复习/考试保存点临时数据）
  */
 
 // ★ 排除前缀：这些前缀的 key 不备份（可从云端恢复或临时数据）
@@ -28,8 +36,6 @@ var EXCLUDE_PREFIXES = [
   'qb_review_progress_',    // 复习保存点（临时）
   'qb_exam_save_',           // ★ 考试模式保存点（临时，每5秒存，考试结束即删；最终生词已写入正式生词本）
   'qb_bank_',               // ★ 词库数据（可从云端 getBank 重新下载，是大头）
-  'learning_sessions_',     // ★ 学习流旧格式完整数据（已云端归档）
-                             //   注意：learning_sessions_index_ 在 shouldBackup 中优先包含
   'temp_session_',           // ★ 学习流 in_progress 临时缓存（可从云端重新下载）
   'context_articles_',      // ★ AI 文章历史（已云端归档）
   'qb_syncq_',               // 同步队列（临时）
@@ -37,6 +43,9 @@ var EXCLUDE_PREFIXES = [
                              //   ★ 必须前缀匹配：分块 key（qb_common_examples__0 等）也要排除
   'qb_static_',              // ★ 静态数据缓存（基础词表/音节/词根，可从云端 staticDataLoader 重新下载）
   'qb_examples_'             // ★ 分词库例句缓存（可从云端重新下载，单库数百 KB，排除防备份膨胀）
+  // ★ 注意：learning_sessions_ 不再排除！
+  //   当前版本学习流完整数据存 learning_sessions_{bankId}（本地最多保留 20 个，超出才归档云端），
+  //   属用户核心数据，必须备份；旧格式索引 learning_sessions_index_* 在 shouldBackup 中优先包含（保留兼容）
 ]
 // ★ 排除单 key
 var EXCLUDE_KEYS = [
@@ -49,14 +58,20 @@ var EXCLUDE_KEYS = [
   // ★ 注意：qb_ai_article_history 不排除（含本地保留的文章；体积大，走 articles.json 单独上传）
 ]
 var EXTRA_KEYS = ['lastGrammarSettings', 'favorite_articles']
-// ★ 文章类内容 key：体积大，不进核心备份；单独 best-effort 上传 articles.json
-//   （核心备份必须小而快；文章失败/过大只跳过，不影响学习数据安全）
+// ★ 文章类内容 key（体积大，单 key 可能接近 1MB 存储上限，且会让核心备份 payload 超 1MB 云函数直传上限）：
+//   不进核心备份，单独 best-effort 上传 articles.json（v2.2 起等待其完成，devtools 也直传，
+//   不再 fire-and-forget 导致"备份成功但文章丢失"）
 var CONTENT_KEYS = ['qb_ai_article_history', 'favorite_articles']
 var ARTICLES_FILENAME = 'articles.json'
+// ★ 语境练习场学习流（learning_sessions_{bankId}，本地最多 20 个完整数据）：
+//   不进核心备份（体积大），单独上传 sessions.json，避免撑爆核心 payload
+var SESSIONS_FILENAME = 'sessions.json'
 
 function shouldBackup(key) {
-  // ★ 索引列表必须备份（核心数据，极小）
+  // ★ 学习流旧索引：极小，保留备份（新格式 learning_sessions_{bankId} 走 sessions.json 单独上传，
+  //   不进核心备份——体积大，会撑爆 backup.json 的 1MB 直传上限）
   if (key.indexOf('learning_sessions_index_') === 0) return true
+  // ★ 索引列表必须备份（核心数据，极小）
   if (key.indexOf('ai_articles_index_') === 0) return true
 
   // ★ 自定义词库必须备份：用户本地导入，云端无法重新下载，丢失即永久丢失
@@ -282,8 +297,13 @@ function _isValidCoreValue(key, value) {
     var obj = typeof value === 'string' ? _safeParse(value) : value
     return !!obj && typeof obj === 'object' && !!obj.bankId
   }
-  // qb_checkin_records / qb_makeup_days：日期数组
-  if (key === 'qb_checkin_records' || key === 'qb_makeup_days') {
+  // qb_checkin_records：打卡记录是"日期字符串 → {count,time}" 的对象
+  //   （旧实现误判为数组，虽然不影响"至少一个核心 key 有效"的主校验，但会误报）
+  if (key === 'qb_checkin_records') {
+    return typeof value === 'object' && value !== null && !Array.isArray(value)
+  }
+  // qb_makeup_days：补签日期数组
+  if (key === 'qb_makeup_days') {
     return Array.isArray(value)
   }
   return true
@@ -499,8 +519,9 @@ async function backup(opts) {
         console.log('[backup] ✅ 字符串直传成功:', directRes.result.fileID)
         storageCleaner.safeSet('lastBackupTime', backupTime, { silent: true })
         storageCleaner.safeSet('lastBackupFileID', directRes.result.fileID, { silent: true })
-        _uploadArticlesIfAny(contentData, openid, backupTime)
-        return { ok: true, time: backupTime, mode: 'direct_upload' }
+        // ★ v2.2：等待附带内容（文章/学习流）上传完成，不再 fire-and-forget
+        var extrasD = await _uploadExtras(contentData, openid, backupTime)
+        return { ok: true, time: backupTime, mode: 'direct_upload', extras: extrasD }
       } else {
         console.error('[backup] ❌ 字符串直传返回失败:', directRes.result && directRes.result.error)
         return {
@@ -557,8 +578,9 @@ async function backup(opts) {
             console.log('[backup] ✅ 降级字符串直传成功:', fallbackRes.result.fileID)
             storageCleaner.safeSet('lastBackupTime', backupTime, { silent: true })
             storageCleaner.safeSet('lastBackupFileID', fallbackRes.result.fileID, { silent: true })
-            _uploadArticlesIfAny(contentData, openid, backupTime)
-            return { ok: true, time: backupTime, mode: 'direct_upload_fallback' }
+            // ★ v2.2：等待附带内容（文章/学习流）上传完成，不再 fire-and-forget
+            var extrasFb = await _uploadExtras(contentData, openid, backupTime)
+            return { ok: true, time: backupTime, mode: 'direct_upload_fallback', extras: extrasFb }
           }
           return { ok: false, error: '上传失败（已重试 + 降级均失败）：' + (e.errMsg || e.message || '网络错误') }
         } catch (e2) {
@@ -581,9 +603,10 @@ async function backup(opts) {
   storageCleaner.safeSet('lastBackupTime', backupTime, { silent: true })
   storageCleaner.safeSet('lastBackupFileID', upRes.fileID, { silent: true })
   try { fs.unlinkSync(tmpPath) } catch (e) {}
-  _uploadArticlesIfAny(contentData, openid, backupTime)
+  // ★ v2.2：等待附带内容（文章/学习流）上传完成，不再 fire-and-forget
+  var extras = await _uploadExtras(contentData, openid, backupTime)
   console.log('[backup] 5/5 ✅ 备份成功! fileID:', upRes.fileID)
-  return { ok: true, time: backupTime, mode: 'file_upload' }
+  return { ok: true, time: backupTime, mode: 'file_upload', extras: extras }
 }
 
 /** ★ 恢复补全：用本地词库缓存（qb_bank_{bankId}）给生词本补回 meaning/phonetic（备份时已瘦身） */
@@ -614,47 +637,149 @@ function _enrichUnknownWords(words, bankId) {
   }
 }
 
-/** ★ 文章内容 best-effort 附带上传（失败/过大只跳过，绝不影响核心备份结果） */
-function _uploadArticlesIfAny(contentData, openid, backupTime) {
-  try {
-    var keys = Object.keys(contentData)
-    if (keys.length === 0) return
-    // ★ 方案B：devtools 不支持 uploadFile，跳过文章附带上传（真机正常）
-    if ((wx.env.USER_DATA_PATH || '').indexOf('http://') === 0) {
-      console.log('[backup] 开发者工具模式，跳过文章内容附带上传')
-      return
-    }
-    var contentPayload = JSON.stringify({ version: 1, backupTime: backupTime, data: contentData })
-    if (contentPayload.length > 3 * 1024 * 1024) {
-      console.warn('[backup] 文章内容过大(' + Math.round(contentPayload.length / 1024) + 'KB)，本次跳过（不影响核心备份）')
-      return
-    }
-    console.log('[backup] 附带上传文章内容:', contentPayload.length, '字节')
-    var cloudPath = 'backup/' + openid + '/' + ARTICLES_FILENAME
-    var rawPath = wx.env.USER_DATA_PATH + '/' + ARTICLES_FILENAME
-    var fsM = wx.getFileSystemManager()
-    // 写文件用原始路径（devtools 下 http://usr 可写），上传用归一化路径（wxfile://usr 可传）
-    fsM.writeFileSync(rawPath, contentPayload, 'utf-8')
-    wx.cloud.uploadFile({
-      cloudPath: cloudPath,
-      filePath: _normalizeUploadPath(rawPath),
-      config: { timeout: 120000 },
-      success: function (res) {
-        console.log('[backup] ✅ 文章内容已上传:', res.fileID)
-        try { fsM.unlinkSync(rawPath) } catch (e) {}
-      },
-      fail: function (e) {
-        console.warn('[backup] ⚠️ 文章内容上传失败（忽略）:', e.errMsg || e.message)
-        try { fsM.unlinkSync(rawPath) } catch (e2) {}
+/**
+ * ★ 大内容文件上传（articles.json / sessions.json）— v2.2 加固
+ *  - 返回 Promise，backup() 等待其完成（不再 fire-and-forget 导致"备份成功但内容丢失"）
+ *  - devtools（USER_DATA_PATH=http://usr）下 uploadFile 路径异常 → 走 uploadBackupString 云函数直传（已支持 filename）
+ *  - 超 1MB（云函数直传上限 / storage 单 key 1MB 上限的保守阈值）→ 截断为最近条目，保证至少传上最近内容
+ *  - 上传失败不阻塞核心备份结果，但通过返回结果告知调用方
+ * @param {string} filename 目标文件名（articles.json / sessions.json）
+ * @param {Object} contentData 内容数据（key → 值）
+ * @param {string} openid
+ * @param {number} backupTime
+ * @returns {Promise<{ok: boolean, skipped?: boolean, uploaded?: number, error?: string}>}
+ */
+function _uploadContentFile(filename, contentData, openid, backupTime) {
+  return new Promise(function (resolve) {
+    try {
+      var keys = Object.keys(contentData)
+      if (keys.length === 0) { resolve({ ok: true, skipped: true }); return }
+      var MAX_BYTES = 1024 * 1024  // ★ 1MB：devtools 云函数直传 + storage 单 key 上限的保守阈值
+      var contentPayload = JSON.stringify({ version: 1, backupTime: backupTime, data: contentData })
+      if (contentPayload.length > MAX_BYTES) {
+        // ★ 截断：每个数组 key 只保留最近 MAX_ITEMS 条（按 createdAt/date 排序取最新），保证至少传上最近内容
+        var MAX_ITEMS = 10
+        console.warn('[backup] ' + filename + ' 过大(' + Math.round(contentPayload.length / 1024) + 'KB)，截断为每个 key 最近 ' + MAX_ITEMS + ' 条')
+        for (var k in contentData) {
+          if (Array.isArray(contentData[k])) {
+            var arr = contentData[k].slice()
+            arr.sort(function (a, b) { return ((b.createdAt || b.date || 0)) - ((a.createdAt || a.date || 0)) })
+            contentData[k] = arr.slice(0, MAX_ITEMS)
+          }
+        }
+        contentPayload = JSON.stringify({ version: 1, backupTime: backupTime, data: contentData })
       }
-    }).catch(function (e) {
-      // ★ 防 unhandled rejection（真机失败时 promise 也会 reject）
-      console.warn('[backup] ⚠️ 文章内容上传 promise 异常（忽略）:', e && (e.errMsg || e.message))
-      try { fsM.unlinkSync(rawPath) } catch (e2) {}
-    })
+      var isDevtools = (wx.env.USER_DATA_PATH || '').indexOf('http://') === 0
+      var finish = function (ok, extra) {
+        var r = { ok: ok, skipped: false, uploaded: ok ? contentPayload.length : 0 }
+        if (extra && extra.error) r.error = extra.error
+        resolve(r)
+      }
+      if (isDevtools) {
+        // ★ devtools：uploadFile 路径异常 → 云函数直传（uploadBackupString 已支持 filename）
+        console.log('[backup] 开发者工具模式，云函数直传', filename, contentPayload.length, '字节')
+        wx.cloud.callFunction({
+          name: 'uploadBackupString',
+          data: { filename: filename, content: contentPayload },
+          config: { timeout: 120000 }
+        }).then(function (res) {
+          if (res.result && res.result.ok) { console.log('[backup] ✅', filename, '已上传'); finish(true) }
+          else { console.warn('[backup] ⚠️', filename, '直传失败:', res.result && res.result.error); finish(false, { error: res.result && res.result.error }) }
+        }).catch(function (e) {
+          console.warn('[backup] ⚠️', filename, '直传异常:', e && (e.errMsg || e.message))
+          finish(false, { error: (e && e.errMsg) || String(e) })
+        })
+        return
+      }
+      // ★ 真机：uploadFile 到云存储
+      var cloudPath = 'backup/' + openid + '/' + filename
+      var rawPath = wx.env.USER_DATA_PATH + '/' + filename
+      var fsM = wx.getFileSystemManager()
+      try { fsM.writeFileSync(rawPath, contentPayload, 'utf-8') } catch (e) { finish(false, { error: 'write temp failed' }); return }
+      wx.cloud.uploadFile({
+        cloudPath: cloudPath,
+        filePath: _normalizeUploadPath(rawPath),
+        config: { timeout: 120000 },
+        success: function (res) {
+          try { fsM.unlinkSync(rawPath) } catch (e) {}
+          console.log('[backup] ✅', filename, '已上传:', res.fileID)
+          finish(true)
+        },
+        fail: function (e) {
+          try { fsM.unlinkSync(rawPath) } catch (e2) {}
+          console.warn('[backup] ⚠️', filename, '上传失败:', e.errMsg || e.message)
+          finish(false, { error: (e && e.errMsg) || 'upload failed' })
+        }
+      }).catch(function (e) {
+        try { fsM.unlinkSync(rawPath) } catch (e2) {}
+        console.warn('[backup] ⚠️', filename, '上传 promise 异常:', e && (e.errMsg || e.message))
+        finish(false, { error: 'upload promise error' })
+      })
+    } catch (e) {
+      console.warn('[backup] ⚠️', filename, '附带上传异常（忽略）:', e.message)
+      resolve({ ok: false, error: e.message || 'error' })
+    }
+  })
+}
+
+/** ★ 上传文章历史（articles.json）：qb_ai_article_history / favorite_articles */
+function _uploadArticlesIfAny(contentData, openid, backupTime) {
+  return _uploadContentFile(ARTICLES_FILENAME, contentData, openid, backupTime)
+}
+
+/** ★ 上传语境练习场学习流（sessions.json）：收集 learning_sessions_{bankId} 全量数据 */
+function _uploadSessionsIfAny(openid, backupTime) {
+  try {
+    var sessions = {}
+    var info = wx.getStorageInfoSync()
+    var keys = info.keys || []
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf('learning_sessions_') === 0) {
+        try { sessions[keys[i]] = wx.getStorageSync(keys[i]) } catch (e) {}
+      }
+    }
+    return _uploadContentFile(SESSIONS_FILENAME, sessions, openid, backupTime)
   } catch (e) {
-    console.warn('[backup] ⚠️ 文章内容附带上传异常（忽略）:', e.message)
+    return Promise.resolve({ ok: false, error: e.message || 'collect sessions failed' })
   }
+}
+
+/** ★ 等待所有附带内容上传完成（articles + sessions），返回各自结果 */
+async function _uploadExtras(contentData, openid, backupTime) {
+  var extras = {}
+  try { extras.articles = await _uploadArticlesIfAny(contentData, openid, backupTime) } catch (e) { extras.articles = { ok: false, error: e.message } }
+  try { extras.sessions = await _uploadSessionsIfAny(openid, backupTime) } catch (e) { extras.sessions = { ok: false, error: e.message } }
+  return extras
+}
+
+/**
+ * ★ 下载并合并一个附带备份文件（articles.json / sessions.json）到 parsed.data
+ * 文件不存在/下载失败/解析失败均静默跳过，绝不影响核心恢复
+ * @returns {Promise<number>} 合并了多少个 key
+ */
+async function _downloadAndMergeCloudFile(openid, filename, parsed) {
+  try {
+    var fileID = getCloudFileID(openid, filename)
+    var urlRes = await wx.cloud.getTempFileURL({ fileList: [fileID] })
+    var item = urlRes.fileList && urlRes.fileList[0]
+    if (item && item.status === 0 && item.tempFileURL) {
+      var dl = await wx.cloud.downloadFile({ fileID: fileID })
+      if (dl && dl.tempFilePath) {
+        var content = await _readDownloadedContent(dl.tempFilePath)
+        var p = JSON.parse(content)
+        if (p && p.data && typeof p.data === 'object') {
+          for (var ak in p.data) {
+            parsed.data[ak] = p.data[ak]
+          }
+          console.log('[backup] 附加恢复', filename, ':', Object.keys(p.data).length, '项')
+          return Object.keys(p.data).length
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('[backup] 附加恢复', filename, '失败（忽略）:', e.message || e)
+  }
+  return 0
 }
 
 /**
@@ -736,27 +861,9 @@ async function restore() {
     console.error('[backup] ❌ 备份校验失败，取消恢复')
     return { ok: false, error: '备份文件校验失败：核心数据缺失或结构损坏，已取消恢复。请重新备份' }
   }
-  // 6.5 ★ 附加恢复文章内容（articles.json 存在则合并；失败不影响核心恢复）
-  try {
-    var artFileID = getCloudFileID(openid, ARTICLES_FILENAME)
-    var artUrlRes = await wx.cloud.getTempFileURL({ fileList: [artFileID] })
-    var artItem = artUrlRes.fileList && artUrlRes.fileList[0]
-    if (artItem && artItem.status === 0 && artItem.tempFileURL) {
-      var artDl = await wx.cloud.downloadFile({ fileID: artFileID })
-      if (artDl && artDl.tempFilePath) {
-        var artContent = await _readDownloadedContent(artDl.tempFilePath)
-        var artParsed = JSON.parse(artContent)
-        if (artParsed && artParsed.data && typeof artParsed.data === 'object') {
-          for (var ak in artParsed.data) {
-            parsed.data[ak] = artParsed.data[ak]
-          }
-          console.log('[backup] 附加恢复文章内容:', Object.keys(artParsed.data).length, '项')
-        }
-      }
-    }
-  } catch (e) {
-    console.warn('[backup] 文章内容附加恢复失败（忽略）:', e.message || e)
-  }
+  // 6.5 ★ 附加恢复内容（articles.json 文章历史 / sessions.json 学习流，存在则合并；失败不影响核心恢复）
+  await _downloadAndMergeCloudFile(openid, ARTICLES_FILENAME, parsed)
+  await _downloadAndMergeCloudFile(openid, SESSIONS_FILENAME, parsed)
   // 7. 写入本地 Storage（覆盖现有）
   // ★ 备份内记录的 JSON 字符串 key（新备份）＋ dataManager 核心 key 白名单（兼容旧备份）→ 写回 JSON 字符串
   var jsonKeys = (parsed._meta && parsed._meta.jsonKeys) || []

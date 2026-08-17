@@ -74,6 +74,16 @@
   margin-bottom: 32rpx;
 }
 
+/* ★ 简单模式：标题/副标题缩小，排版紧凑（首屏装下价格+按钮） */
+.pw-title-sm {
+  font-size: 32rpx;
+  margin-bottom: 4rpx;
+}
+.pw-sub-sm {
+  font-size: 22rpx;
+  margin-bottom: 20rpx;
+}
+
 /* 优惠券横幅 */
 .coupon-banner {
   display: flex;
@@ -296,6 +306,22 @@
   pointer-events: none;
 }
 
+/* ★ 完整模式：开通会员（大）+ 暂不开通（小）固定在卡片底部，始终可见 */
+.pw-bottom-fixed {
+  padding: 24rpx 0 0;
+}
+/* 暂不开通：小字链接，比开通按钮小 */
+.pw-later-btn {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  padding: 14rpx 0 4rpx;
+}
+.pw-later-btn:active {
+  opacity: 0.7;
+}
+.theme-dark .pw-later-btn { color: var(--color-text-hint); }
+
 /* ===== 协议小字 ===== */
 .paywall-agreement {
   margin-top: 20rpx;
@@ -317,6 +343,45 @@
 
 .pa-link:active {
   color: var(--color-primary);
+}
+
+/* ===== 简单模式（语境练习场）：精简功能亮点 ===== */
+.simple-benefits {
+  background: linear-gradient(135deg, #EEF2FF 0%, #EDE9FE 100%);
+  border: 2rpx solid #E0E7FF;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+.sb-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 6rpx 0;
+}
+.sb-check {
+  color: #10B981;
+  font-weight: 700;
+  font-size: 24rpx;
+  line-height: 1.6;
+  flex-shrink: 0;
+}
+.sb-text {
+  font-size: 24rpx;
+  color: #374151;
+  line-height: 1.6;
+  flex: 1;
+}
+.theme-dark .simple-benefits {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+.theme-dark .sb-text { color: var(--color-text-primary); }
+
+/* ★ 简单模式：立即开通按钮紧跟价格（放上边，首屏可见，不用下滑） */
+.pw-btn-top {
+  margin-top: 4rpx;
+  margin-bottom: 20rpx;
 }
 
 /* ===== 免费/付费对比 ===== */
@@ -369,16 +434,20 @@
   flex: 1;
 }
 
-/* ===== 权益列表（★ 功能网格：emoji 图标 + 标题 + 描述）===== */
+/* ===== 权益列表（★ 功能网格：emoji 图标 + 标题 + 描述）=====
+   ★ 两列布局：不用 calc/gap（部分基础库不生效导致塌成一列靠左），
+     改用确定百分比宽度 + margin 间距，任何环境都整齐两列 */
 .benefits-box {
   display: flex;
   flex-wrap: wrap;
-  gap: 16rpx;
   margin-bottom: 28rpx;
 }
 
 .benefit-item {
-  width: calc(50% - 8rpx);
+  position: relative;   /* ★ 支持 NEW 角标绝对定位 */
+  width: 48.5%;         /* ★ 两列：48.5% + 3% 间距 + 48.5% = 100% */
+  margin-right: 3%;
+  margin-bottom: 16rpx;
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;
@@ -387,12 +456,48 @@
   background: #F9FAFB;
   border: 2rpx solid var(--color-fill-hover);
   border-radius: 16rpx;
+  overflow: visible;    /* ★ 角标可溢出卡片 */
+}
+
+/* ★ 每行第二个（偶数）项：去掉右边距，正好贴右对齐 */
+.benefit-item:nth-child(2n) {
+  margin-right: 0;
+}
+
+/* ★ 奇数个 item 时，最后一行单个卡片占满整行（避免左侧孤零零一个） */
+.benefit-item:last-child:nth-child(odd) {
+  width: 100%;
+  margin-right: 0;
+}
+
+/* ★ 新功能卡片：红色边框 + 浅暖渐变，视觉上更突出 */
+.benefit-new {
+  border-color: rgba(244, 63, 94, 0.45);
+  background: linear-gradient(135deg, #FFF1F2 0%, #FFF7ED 100%);
+}
+
+/* ★ NEW 角标 */
+.benefit-badge {
+  position: absolute;
+  top: -12rpx;
+  right: 14rpx;
+  background: linear-gradient(135deg, #F43F5E 0%, #F97316 100%);
+  color: #FFFFFF;
+  font-size: 17rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 100rpx;
+  line-height: 1.7;
+  box-shadow: 0 4rpx 10rpx rgba(244, 63, 94, 0.35);
+  z-index: 1;
 }
 
 .benefit-icon {
-  font-size: 32rpx;
+  font-size: 34rpx;
   line-height: 1.4;
   flex-shrink: 0;
+  margin-top: 2rpx;
 }
 
 .benefit-right {
@@ -415,6 +520,10 @@
 }
 
 .theme-dark .benefit-item { background: var(--color-fill); }
+.theme-dark .benefit-new {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.16) 0%, rgba(249, 115, 22, 0.10) 100%);
+  border-color: rgba(244, 63, 94, 0.45);
+}
 .theme-dark .benefit-title { color: var(--color-text-primary); }
 .theme-dark .benefit-text { color: var(--color-text-secondary); }
 

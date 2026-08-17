@@ -49,6 +49,8 @@ Page({
     feedbackSubmitting: false,
     // 高级/维护折叠
     maintOpen: false,
+    // ★ 预载发音下载进度（空串=未在下载）
+    preloadProgress: '',
     // 使用说明弹窗
     showManual: false,
     // 更新日志弹窗
@@ -104,6 +106,14 @@ Page({
     this._loadStorageInfo()
     this._loadStorageStatus()
     this._loadVipStatus()
+  },
+
+  /** ★ 离开页面时清理预载发音的下载进度监听，避免页面销毁后回调 setData 报错 */
+  onUnload() {
+    try {
+      const tts = require('../../services/ttsService')
+      tts.setLocalDownloadListener(null)
+    } catch (e) {}
   },
 
   /* ====== 会员中心 ====== */
@@ -185,7 +195,20 @@ Page({
           cloudBackupTime: res.time,
           syncStatus: 'synced'
         })
-        wx.showToast({ title: '备份成功', icon: 'success' })
+        // ★ v2.2：附带内容（AI短文历史/语境练习场学习流）上传失败时明确提示
+        var extras = res.extras || {}
+        var failNames = []
+        if (extras.articles && !extras.articles.ok && !extras.articles.skipped) failNames.push('AI短文历史')
+        if (extras.sessions && !extras.sessions.ok && !extras.sessions.skipped) failNames.push('语境练习场记录')
+        if (failNames.length > 0) {
+          wx.showModal({
+            title: '备份完成（部分内容未上传）',
+            content: '核心学习数据已备份成功，但' + failNames.join('、') + '上传失败，恢复后这部分可能为空。请检查网络后重新备份。',
+            showCancel: false
+          })
+        } else {
+          wx.showToast({ title: '备份成功', icon: 'success' })
+        }
       } else {
         wx.showModal({ title: '备份失败', content: res.error || '请稍后重试', showCancel: false })
       }
@@ -772,16 +795,45 @@ Page({
       const tts = require('../../services/ttsService')
       wx.showModal({
         title: '预载发音 - ' + bankName,
-        content: `将为 ${allWords.length} 个单词预先下载发音缓存。下载后可在飞行模式下正常发音。需要约 2-5 分钟，确认？`,
+        content: `将为 ${allWords.length} 个单词下载发音缓存到本地。下载完成后飞行模式下也能正常发音。需要几分钟，确认？`,
         confirmText: '开始下载',
         success: async res => {
           if (!res.confirm) return
-          wx.showLoading({ title: '0/' + allWords.length, mask: true })
-          const result = await tts.preloadAudio(allWords, (loaded, total) => {
-            wx.showLoading({ title: loaded + '/' + total, mask: true })
+          // ★ 真下载：preloadAndPrefetch = 查库记录 fileID + 批量换取链接 + 后台队列落盘本地文件
+          this.setData({ preloadProgress: '正在查询发音记录...' })
+          tts.resetLocalDownloadStats()
+          tts.setLocalDownloadListener(stats => {
+            const total = stats.total || 0
+            if (total === 0) { this.setData({ preloadProgress: '等待下载队列...' }); return }
+            const done = stats.done + stats.failed
+            if (done >= total) {
+              // 全部下载完成：收尾
+              this.setData({ preloadProgress: '' })
+              tts.setLocalDownloadListener(null)
+              wx.showToast({
+                title: '预载完成 ' + stats.done + ' 个' + (stats.failed > 0 ? '，失败 ' + stats.failed + ' 个' : '') + '，可离线发音',
+                icon: 'none', duration: 3000
+              })
+            } else {
+              this.setData({ preloadProgress: `下载中 ${done}/${total}` })
+            }
           })
-          wx.hideLoading()
-          wx.showToast({ title: `缓存 ${result.cached} 个，跳过 ${result.skipped} 个`, icon: 'none', duration: 3000 })
+          try {
+            await tts.preloadAndPrefetch(allWords, (loaded, total) => {
+              this.setData({ preloadProgress: `已记录 ${loaded}/${total}，准备下载...` })
+            })
+            // 阶段1（查库+换链接）完成：若没有任何需要下载的词（全部已缓存或无记录），立即收尾
+            const stats = tts.getLocalDownloadStats()
+            if (!stats.total) {
+              tts.setLocalDownloadListener(null)
+              this.setData({ preloadProgress: '' })
+              wx.showToast({ title: '已就绪，无需下载（已缓存或无发音记录）', icon: 'none', duration: 2500 })
+            }
+          } catch (e) {
+            tts.setLocalDownloadListener(null)
+            this.setData({ preloadProgress: '' })
+            wx.showToast({ title: '预载失败，请检查网络', icon: 'none' })
+          }
         }
       })
     })

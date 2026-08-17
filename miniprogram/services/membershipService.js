@@ -251,7 +251,7 @@ function canAccess(feature, bankId) {
     }
   }
   // ★ AI 短文：免费用户每天免费 1 篇（reason='free' → 前端 _checkDailyArticleLimit 限额）
-  //   热点主题（去你的岛/蜘蛛侠）走 _checkHotQuota（每天1次 + 分享解锁）
+  //   热点主题（蜘蛛侠）走 _checkHotQuota（每天1次 + 分享解锁）
   if (feature === 'article') {
     return { ok: true, reason: 'free' }
   }
@@ -463,7 +463,7 @@ var DEV_OPENID_CACHE_KEY = 'qb_dev_openid'
 
 // ====== ★ 强制免费用户（体验版也按免费用户处理，不享受全解锁）======
 // 用于测试：该 openid 在开发/体验版也不解锁 AI 功能，走真实免费用户路径（每日限额等）
-var FORCED_FREE_OPENID = 'od9RJ3R-87J1WJFZMap4HzvB6EFo'
+var FORCED_FREE_OPENID = 'od9RJ3Qfp4E-5OgTcAfKP8w3E90Q'
 
 /** 判断当前用户是否为"强制免费"账号（同步读本地缓存 openid，不额外云调用） */
 function _isForcedFreeUser() {

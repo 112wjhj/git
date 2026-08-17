@@ -517,10 +517,11 @@ App({
     return membershipService.resetToMonthly()
   },
 
-  /** ★ 读取会员状态（只读；过期降级由启动 checkExpiry + canAccess 实时判断负责） */
+  /** ★ 读取会员状态（只读；过期降级由启动 checkExpiry + canAccess 实时判断负责）
+   *  ★ 走服务层读取：带"强制免费用户"覆盖，直接读 vip_status 会绕过测试机制 */
   getVipStatus() {
     try {
-      var s = wx.getStorageSync('vip_status')
+      var s = membershipService.getVipStatus()
       if (s) {
         this.globalData.vipStatus = s
         return s

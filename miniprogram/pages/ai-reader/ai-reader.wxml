@@ -198,8 +198,8 @@
           <view class="favorite-btn" catch:tap="onFavorite">
             <text>{{isFavorited ? '❤️ 已收藏' : '♡ 收藏'}}</text>
           </view>
-          <!-- ★ "去你的岛"/"蜘蛛侠"风格：全屏阅读入口 -->
-          <view class="fs-reader-btn" catch:tap="onOpenReaderFromView" wx:if="{{articleGenre && (articleGenre.key === 'qunidao' || articleGenre.key === 'spiderman')}}">
+          <!-- ★ "蜘蛛侠"风格：全屏阅读入口 -->
+          <view class="fs-reader-btn" catch:tap="onOpenReaderFromView" wx:if="{{articleGenre && articleGenre.key === 'spiderman'}}">
             <text>📖 全屏阅读</text>
           </view>
           <view class="highlight-btn {{highlightMode ? 'active' : ''}}" catch:tap="onToggleHighlightMode">
@@ -361,7 +361,7 @@
     </view>
   </view>
 
-  <!-- ===== 付费弹窗 ===== -->
+  <!-- ===== 付费弹窗（★ 统一完整模式）===== -->
   <paywall show="{{showPaywall}}" feature="article" bankId="{{currentBankId}}" bind:paid="onPaywallPaid" bind:close="onPaywallClose" />
 
   <!-- ===== ★ 单词释义浮动弹窗 ===== -->
@@ -383,9 +383,9 @@
   <!-- ★ 海报半屏弹层（下滑关闭，不跳转页面） -->
   <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
 
-  <!-- ★ 全屏阅读器（"去你的岛"/"蜘蛛侠"风格专属，覆盖全屏含 tab 栏） -->
+  <!-- ★ 全屏阅读器（"蜘蛛侠"风格专属，覆盖全屏含 tab 栏） -->
   <view class="fs-reader {{fsTheme === 'spiderman' ? 'fs-spider' : ''}}" wx:if="{{fullscreenReader}}" bindlongpress="onFsLongPress">
-    <!-- ★ 背景：纯 CSS 渐变（去你的岛=暖米浅粉 / 蜘蛛侠=红蓝）+ 极简装饰圆，无图片依赖 -->
+    <!-- ★ 背景：纯 CSS 渐变（蜘蛛侠=红蓝）+ 极简装饰圆，无图片依赖 -->
     <view class="fs-bg {{fsTheme === 'spiderman' ? 'fs-bg-spider' : ''}}">
       <view class="fs-bg-circle fs-bg-c1"></view>
       <view class="fs-bg-circle fs-bg-c2"></view>
@@ -449,7 +449,7 @@
     <canvas type="2d" id="fsCaptureCanvas" class="fs-capture-canvas" wx:if="{{fsCapturing}}" style="width:{{fsCanvasW}}px;height:{{fsCanvasH}}px;"></canvas>
   </view>
 
-  <!-- ★ 去你的岛分享解锁弹窗（每日免费1次后，分享到群验证解锁） -->
+  <!-- ★ 分享解锁弹窗（额度用完时：分享到群 → 从群卡片点回 → 云端验证通过才解锁；点分享按钮本身不会解锁） -->
   <view class="qd-share-mask" wx:if="{{showQunidaoShare}}" catchtap="onQunidaoShareClose">
     <view class="qd-share-wrap" catchtap="noop">
       <view class="qd-share-icon">{{qdShareIcon}}</view>

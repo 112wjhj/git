@@ -4,9 +4,20 @@
  * version 递增，lastSeenVersion 存于 wx storage key: qb_changelog_seen
  */
 
-const CURRENT_VERSION = '2.0.6'
+const CURRENT_VERSION = '2.0.7'
 
 const CHANGELOG = [
+  {
+    version: '2.0.7',
+    date: '2026-08-14',
+    title: '复习节奏优化 + 体验修复',
+    items: [
+      '⏰ 复习节奏优化：拖延之后下一遍按实际完成时间给足完整间隔，不再连环追赶',
+      '🔊 预载发音现在显示真实下载进度',
+      '🐛 修复成长足迹页偶发空白的问题',
+      '🐛 修复其他若干已知问题'
+    ]
+  },
   {
     version: '2.0.6',
     date: '2026-08-12',

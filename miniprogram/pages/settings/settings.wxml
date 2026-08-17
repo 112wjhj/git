@@ -223,6 +223,7 @@
     </view>
     <view hidden="{{!maintOpen}}" class="maint-body">
       <view class="maint-row" bindtap="onPreloadAudio"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />预载发音</view>
+      <view class="maint-row" wx:if="{{preloadProgress}}"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />{{preloadProgress}}</view>
       <view class="maint-row" bindtap="onResetPart"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />重置当前及之后份</view>
       <view class="maint-row" bindtap="onReshuffleParts"><image class="btn-icon" src="/images/icons/swap.png" mode="aspectFit" />重分剩余份</view>
       <view class="maint-row" bindtap="onFixTimeline"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />修复复习时间线</view>

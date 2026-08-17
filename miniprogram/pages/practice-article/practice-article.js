@@ -92,7 +92,17 @@ Page({
     })
     // ★ 按词库组装风格（考试词库 → 真题风置顶）
     var genres = this._buildGenres()
-    this.setData({ genres: genres, selectedGenre: genres[0].key, genreLabel: genres[0].label })
+    // ★ 支持外部指定默认风格（如"真题风格短文"入口传入 genre=真题 key）
+    var presetGenre = options.genre || ''
+    var defaultGenre = (genres[0] && genres[0].key) || 'story'
+    var defaultLabel = ''
+    for (var gi = 0; gi < genres.length; gi++) {
+      if (genres[gi].key === presetGenre) { defaultGenre = presetGenre; defaultLabel = genres[gi].label; break }
+    }
+    if (!defaultLabel) {
+      defaultLabel = options.genreLabel ? decodeURIComponent(options.genreLabel) : defaultGenre
+    }
+    this.setData({ genres: genres, selectedGenre: defaultGenre, genreLabel: defaultLabel })
     // 步骤2/回顾模式：从学习流加载已有文章
     if ((this.data.isStep2 || this.data.isReview) && this.data.sessionId) {
       var sessions = learningSession.getSessions(this.data.bankId)
@@ -112,15 +122,13 @@ Page({
     this._loadWordList()
   },
 
-  /** ★ 按当前词库组装风格列表：热门主题"去你的岛"置顶 + 真题风次之 */
+  /** ★ 按当前词库组装风格列表：真题风优先（热点主题已下线，蜘蛛侠仅限 AI短文页） */
   _buildGenres() {
     var bankId = this.data.bankId || ''
     var exam = GENRE_BANK_MAP[bankId]
-    // ★ 热门主题：所有词库都可选，放最前
-    var hot = { key: 'qunidao', icon: '🕊️', label: '去你的岛', hot: true }
-    if (!exam) return [hot].concat(GENRES)
+    if (!exam) return GENRES
     // 真题风次之（去重）
-    return [hot].concat([exam].concat(GENRES.filter(function (g) { return g.key !== exam.key })))
+    return [exam].concat(GENRES.filter(function (g) { return g.key !== exam.key }))
   },
 
   _loadWordList() {

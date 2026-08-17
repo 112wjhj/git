@@ -26,6 +26,19 @@
 .theme-dark .special-train-btn { background: linear-gradient(135deg, #2E1B3A 0%, #26203A 100%); border-color: #4C3A5E; }
 .theme-dark .st-title { color: #C4B5FD; }
 .theme-dark .st-desc { color: #8B7BB5; }
+
+/* ★ 真题风格短文入口（考试词库专属，蓝色系区分于紫色专项训练） */
+.exam-style-btn { display: flex; align-items: center; background: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%); border: 2rpx solid #BFDBFE; border-radius: 20rpx; padding: 24rpx; margin-bottom: 20rpx; }
+.exam-style-btn:active { transform: scale(0.98); }
+.es-icon-wrap { width: 64rpx; height: 64rpx; border-radius: 50%; background: rgba(59, 130, 246, 0.12); display: flex; align-items: center; justify-content: center; margin-right: 20rpx; flex-shrink: 0; }
+.es-icon { width: 34rpx; height: 34rpx; }
+.es-info { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.es-title { font-size: 30rpx; font-weight: 700; color: #1E40AF; }
+.es-desc { font-size: 22rpx; color: #6B8BB8; }
+.es-arrow { font-size: 32rpx; color: #93C5FD; flex-shrink: 0; }
+.theme-dark .exam-style-btn { background: linear-gradient(135deg, #1E2A45 0%, #17223A 100%); border-color: #2E4A7A; }
+.theme-dark .es-title { color: #93C5FD; }
+.theme-dark .es-desc { color: #7B9CC4; }
 .cs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; padding-bottom: 16rpx; border-bottom: 2rpx solid #F3F4F6; }
 .cs-header-left { display: flex; flex-direction: column; align-items: flex-start; gap: 6rpx; min-width: 0; flex: 1; }
 .cs-header-right { display: flex; align-items: center; }
@@ -159,7 +172,22 @@
   margin-top: 8rpx;
 }
 .intro-scroll {
-  height: calc(100vh - 240rpx);
+  height: calc(100vh - 240rpx - 190rpx);  /* ★ 底部预留固定开通按钮区 */
+}
+
+/* ★ 开通会员按钮：固定在底部常驻显示（内容滚动也不消失） */
+.intro-unlock-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: var(--color-card);
+  box-shadow: 0 -6rpx 24rpx rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+.intro-unlock-fixed .intro-unlock {
+  margin: 0;  /* 去掉原页面边距（fixed 容器自带 padding） */
 }
 .intro-flow {
   padding: 16rpx 32rpx;
@@ -209,6 +237,35 @@
   font-weight: 700;
   flex-shrink: 0;
 }
+/* ★ 介绍页：更多练习方式（真题风格短文 / 语法专项训练，暖色系突出"进阶"） */
+.intro-extra { padding: 8rpx 32rpx 0; }
+.intro-extra-head { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 4rpx 16rpx; }
+.intro-extra-title { font-size: 26rpx; font-weight: 700; color: var(--color-text); }
+.intro-extra-tag { font-size: 18rpx; color: #D97706; background: rgba(249, 115, 22, 0.12); padding: 2rpx 14rpx; border-radius: 100rpx; font-weight: 600; }
+.intro-extra-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: linear-gradient(135deg, #FFF7ED 0%, #FEF2F2 100%);
+  border: 2rpx solid #FED7AA;
+  border-radius: 20rpx;
+  padding: 22rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(249, 115, 22, 0.08);
+}
+.intro-extra-card:active { transform: scale(0.98); }
+.iec-icon { width: 64rpx; height: 64rpx; border-radius: 50%; background: rgba(249, 115, 22, 0.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.iec-icon image { width: 32rpx; height: 32rpx; }
+.iec-info { flex: 1; display: flex; flex-direction: column; gap: 4rpx; min-width: 0; }
+.iec-name { font-size: 27rpx; font-weight: 700; color: #7C2D12; }
+.iec-desc { font-size: 21rpx; color: #A0714F; line-height: 1.5; }
+.iec-tag { font-size: 18rpx; color: #FFFFFF; background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%); padding: 2rpx 14rpx; border-radius: 100rpx; font-weight: 700; flex-shrink: 0; }
+.iec-arrow { font-size: 30rpx; color: #FB923C; flex-shrink: 0; }
+.theme-dark .intro-extra-card { background: linear-gradient(135deg, rgba(249, 115, 22, 0.15) 0%, rgba(244, 63, 94, 0.12) 100%); border-color: rgba(249, 115, 22, 0.4); }
+.theme-dark .iec-name { color: #FDBA74; }
+.theme-dark .iec-desc { color: #C79A7F; }
+.theme-dark .iec-tag { background: linear-gradient(135deg, #D97706 0%, #EA580C 100%); }
+
 .intro-benefits {
   padding: 8rpx 32rpx 16rpx;
 }
@@ -273,6 +330,7 @@
   .intro-step-desc { font-size: 12px; }
   .iu-title { font-size: 16px; }
   .iu-sub { font-size: 12px; }
-  .current-session, .new-session-btn, .intro-step { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .current-session, .new-session-btn, .intro-step, .intro-extra-card, .special-train-btn, .exam-style-btn { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .intro-unlock-fixed { padding-left: calc(50% - 360px); padding-right: calc(50% - 360px); }
   .history-list { max-width: 720px; margin-left: auto; margin-right: auto; }
 }
