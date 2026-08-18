@@ -1,0 +1,10 @@
+最终词条: 4545
+词名清洗修正: 0
+音标替换为ECDICT: 4485
+丢弃垃圾词: 59
+缺音标: 0
+有词根: 0
+有例句: 1020
+
+丢弃样例: innovational, unrepresentative, strikingly, annoyed, privately, ralonally, well-noted, stressful, cerified, certifhcation, deeoralive, harmfu, bad-tempered, rnover, accompanying, ill-informed, biodiversity, freshman, disproportionately, innocently
+

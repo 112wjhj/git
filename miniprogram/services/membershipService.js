@@ -38,7 +38,10 @@ var VPAY_ERROR_MAP = {
   '-15010': '商品未上架，请稍后再试',
   '-15014': '商品未上架，请稍后再试',
   '-15002': '订单已存在，请重试',
-  '-15011': '当前环境不支持支付'
+  '-15011': '当前环境不支持支付',
+  // ★ -15001：老设备/旧微信的虚拟支付能力受限（尤其 iPhone 7 等老机型最高只能升到 iOS 15）
+  //   提示要明确：不是用户操作问题，是设备/微信版本限制，别让用户反复重试
+  '-15001': '当前设备或微信版本暂不支持虚拟支付，请升级微信或更换设备后重试'
 }
 
 /**
@@ -222,7 +225,23 @@ function hasBankUnlock(bankId) {
   if (_devUnlock.get()) return true
   if (!bankId) return false
   var m = getCache()
-  return !!(m && m.bankUnlocks && m.bankUnlocks[bankId])
+  if (!m || !m.bankUnlocks) return false
+  // ★ 标记词组成词本（marked_<源词库>）继承源词库的解锁权益：
+  //   用户解锁了 cet4 → 在「标记词·cet4」词本中同样享受 AI 单词详解 / 语境练习 / AI 短文
+  var effectiveId = bankId
+  if (effectiveId.indexOf('marked_') === 0) {
+    effectiveId = effectiveId.substring(7)
+  }
+  // ★ 容错：去除首尾空白 + 小写归一化，防止购买时与学习时 bankId 大小写不一致导致误判
+  //   （曾现「解锁了 liuxiaoyan 却在学习 Liuxiaoyan 时看不到 AI 功能」的边缘问题）
+  var keys = Object.keys(m.bankUnlocks)
+  if (m.bankUnlocks[effectiveId]) return true
+  var target = String(effectiveId || '').trim().toLowerCase()
+  if (!target) return false
+  for (var i = 0; i < keys.length; i++) {
+    if (String(keys[i]).trim().toLowerCase() === target) return true
+  }
+  return false
 }
 
 /**
@@ -398,6 +417,21 @@ async function payOrder(productId, bankId) {
 
     // 3. 拉起微信虚拟支付
     var payResult = await new Promise(function (resolve) {
+      var settled = false
+      // ★ 超时保护（60秒）：iOS 老客户端虚拟支付可能既不 success 也不 fail（永久挂起），
+      //   没有超时会一直"支付中"。超时强制失败，解除卡死状态让用户重试/升级微信
+      var timer = setTimeout(function () {
+        if (settled) return
+        settled = true
+        _reportPayLog('timeout', productId, bankId, envInfo.envVersion, '-15000', '支付窗口无响应超时')
+        resolve({ ok: false, error: '支付超时，请升级微信后重试' })
+      }, 60000)
+      function done(result) {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        resolve(result)
+      }
       wx.requestVirtualPayment({
         signData: res.result.signData,
         paySig: res.result.paySig,
@@ -407,7 +441,7 @@ async function payOrder(productId, bankId) {
           // ★ 不发货！发货由 payCallback 云函数回调完成，这里仅标记支付成功
           // ★ 记录成功日志（带系统信息，与失败日志对比定位问题）
           _reportPayLog('success', productId, bankId, envInfo.envVersion, '', '')
-          resolve({ ok: true, pending: true, outTradeNo: res.result.outTradeNo })
+          done({ ok: true, pending: true, outTradeNo: res.result.outTradeNo })
         },
         fail: function (err) {
           var errCode = err && err.errCode
@@ -415,12 +449,12 @@ async function payOrder(productId, bankId) {
           if (errCode === -2) {
             // 用户主动取消支付：仅统计，不进失败日志
             _reportPayLog('cancel', productId, bankId, envInfo.envVersion, errCode, errMsg)
-            resolve({ ok: false, cancel: true })
+            done({ ok: false, cancel: true })
           } else {
             _reportPayLog('fail', productId, bankId, envInfo.envVersion, errCode, errMsg)
             var isIOS = false
             try { isIOS = wx.getSystemInfoSync().platform === 'ios' } catch (e) {}
-            resolve({ ok: false, error: (isIOS ? '当前系统支付暂不可用，请联系客服' : (VPAY_ERROR_MAP[String(errCode)] || '支付失败，请重试')) })
+            done({ ok: false, error: (isIOS ? '当前系统支付暂不可用，请联系客服' : (VPAY_ERROR_MAP[String(errCode)] || '支付失败，请重试')) })
           }
         }
       })

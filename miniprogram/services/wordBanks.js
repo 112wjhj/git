@@ -338,7 +338,7 @@ async function downloadBank(id) {
 // ★ v20: 新增「全雅思词汇」词库（quanya.json, 4467词），触发老用户缓存刷新拉取新词库
 // ★ v19: 高考词库（gaokao.json）释义全面修订（陶然词库替换/补充常考义项，共修改1691词），强制老用户刷新词库缓存拉取新释义
 // ★ v18: 修复 _common_examples.json 编码损坏（GBK→UTF-8），强制清掉用户本地乱码缓存
-const BANK_DATA_VERSION = 21
+const BANK_DATA_VERSION = 23   // v23: 刘晓艳考研词汇（liuxiaoyan）OCR 数据修复——修正 16 个拼写错误词（eleven/himself/tonight 等）+ 截断 400+ 条释义吞并 + 清理 45 条例句混入，强制老用户刷新词库缓存
 const BANK_VERSION_KEY = 'qb_bank_version'
 
 function _getCachedVersion() {

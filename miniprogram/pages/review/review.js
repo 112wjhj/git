@@ -89,7 +89,9 @@ Page({
     aiBtnHidden: false,
     isArticleVip: false,
     showSentencePaywall: false,
+    showDetailPaywall: false,
     currentBankId: '',
+    currentPartHint: '',  // ★ 按份分组复习：当前份提示（如"第1份 · 12词"）
   },
 
   _nextReviewAt: 0,
@@ -107,6 +109,13 @@ Page({
     // ★ 标记词复习模式
     if (options.markedReview === '1') {
       this._markedReviewMode = true
+      // ★ 可选参数：
+      //   parts=1,2,3   只复习这些份的标记词（缺省=全部）
+      //   sort=desc|part desc=按标记时间倒序（最新优先）; part=按份分组（第1份→第2份，份内最新优先）
+      this._markedParts = options.parts
+        ? String(options.parts).split(',').map(s => parseInt(s, 10)).filter(n => n > 0)
+        : []
+      this._markedSort = options.sort === 'part' ? 'part' : 'desc'
       this.setData({ reviewTitle: '标记词复习', studyTip: motivation.getStudyTip() })
       this._loadMarkedWords()
       this._initConfusableIndex()
@@ -205,37 +214,58 @@ Page({
     const reviewedCount = newRC !== undefined ? newRC : this.data.reviewedCount
     if (!reviewType || reviewedCount === 0) return
     const doneIds = words.slice(0, wordIndex).map(w => w.id)
+    // ★ 累积合并已复习词：恢复时会按 doneIds 把已复习词从队列剔除（它们已不在当前 words 里），
+    //   这里把上一份进度里的 doneIds 并进来，保证一次复习周期内多次退出/恢复，已复习词都不会再次出现；
+    //   本批复习完成时 nextWord 会 removeStorageSync 清空，下一轮重新开始。
+    let mergedDoneIds = doneIds
     try {
-      // ★ 关键：initialTotal 必须用当前 words.length（当前列表总数），不用 _initialTotal（可能过期）
-      //   自定义导入词库/词库数据更新后，列表总数可能变化，必须保存当前实际总数
+      const prev = wx.getStorageSync(this._saveKey)
+      if (prev && prev.doneIds && prev.doneIds.length) {
+        const seen = new Set(prev.doneIds)
+        for (let di = 0; di < doneIds.length; di++) seen.add(doneIds[di])
+        mergedDoneIds = Array.from(seen)
+      }
+    } catch (e) {}
+    try {
+      // ★ initialTotal 取 max：既兼容词库更新后列表变长（用当前实际总数），又避免恢复剔除已通过词后总数回落
+      const savedTotal = Math.max(this._initialTotal || words.length, words.length)
       wx.setStorageSync(this._saveKey, {
         reviewType, part,
         reviewedCount, wordIndex,
-        initialTotal: words.length,
-        doneIds
+        initialTotal: savedTotal,
+        doneIds: mergedDoneIds
       })
-      console.log('[review] 保存进度 | 列表总数:', words.length, '| 当前索引:', wordIndex, '| 已复习:', reviewedCount)
+      console.log('[review] 保存进度 | 列表总数:', savedTotal, '| 当前索引:', wordIndex, '| 已复习:', reviewedCount, '| 累计剔除:', mergedDoneIds.length)
     } catch (e) {
       console.error('[review] 保存进度失败:', e.message || e)
       wx.showToast({ title: '数据保存失败，请检查存储空间', icon: 'none', duration: 2000 })
     }
   },
 
-  /** 尝试恢复进度（基于 doneIds 交叉当前 word 列表） */
+  /** 尝试恢复进度：把已复习过的词（doneIds）从当前列表中剔除，剩余未复习词全部保留并从头继续。
+   * ★ 修复"中途退出后顺序错乱"：旧实现用"已复习词命中数 rc"当数组下标继续，前提是已复习词
+   *   恒为新列表的连续前缀。但"不记得"的词 stage 不变、仍留在重新生成的列表里（"记得了"的词
+   *   才会被过滤掉），再叠加智能加练追加/onPrevious/词库更新等，rc 就不再等于"未复习词起点"，
+   *   于是已复习词再次出现、未复习词被跳过。改为直接剔除已复习词、从第 1 个未复习词继续。 */
   _tryRestoreProgress(words) {
     try {
       const saved = wx.getStorageSync(this._saveKey)
-      if (!saved || saved.reviewType !== this.data.reviewType || saved.part !== this.data.part) return false
-      const { initialTotal, doneIds } = saved
-      if (!initialTotal) return false
+      if (!saved || saved.reviewType !== this.data.reviewType || saved.part !== this.data.part) return null
+      const doneIds = saved.doneIds || []
+      if (!doneIds.length) return null
       const doneSet = new Set(doneIds || [])
-      const rc = words.filter(w => doneSet.has(w.id)).length
-      if (rc <= 0) return false
-      return { reviewedCount: rc, initialTotal }
-    } catch (e) { return false }
+      const remaining = words.filter(w => !doneSet.has(w.id))
+      // 一个都没命中（列表已变 / 词库更新 / 全是新词）→ 按全新处理，不恢复
+      if (remaining.length === words.length) return null
+      return {
+        remaining: remaining,
+        reviewedCount: words.length - remaining.length,
+        initialTotal: saved.initialTotal || words.length
+      }
+    } catch (e) { return null }
   },
 
-  /** ★ 标记词复习模式：只从当前词库收集标记词 */
+  /** ★ 标记词复习模式：按份过滤 + 排序，从当前词库收集标记词 */
   _loadMarkedWords() {
     var self = this
     var bankId = dataManager.getCurrentBankId()
@@ -250,10 +280,19 @@ Page({
     var wordMap = {}
     unknownWords.forEach(function (w) { wordMap[w.id] = w })
 
+    // ★ 份过滤集合（缺省=全部）
+    var partSet = null
+    if (this._markedParts && this._markedParts.length > 0) {
+      partSet = {}
+      this._markedParts.forEach(function (p) { partSet[p] = true })
+    }
+
     var words = []
     for (var wordId in progress) {
       var wp = progress[wordId]
       if (!wp || !wp.marked) continue
+      var wpPart = wp.part || 1
+      if (partSet && !partSet[wpPart]) continue
       var w = wordMap[wordId]
       if (!w) continue
       words.push({
@@ -261,7 +300,9 @@ Page({
         word: w.word || '',
         phonetic: w.phonetic || '',
         meaning: w.meaning || '',
-        marked: true
+        marked: true,
+        part: wpPart,
+        markedAt: wp.markedAt || wp.firstStudyAt || 0
       })
     }
 
@@ -271,14 +312,38 @@ Page({
       return
     }
 
-    // 恢复上次进度
+    // ★ 排序：
+    //   desc = 按标记时间倒序（最新标记优先）
+    //   part = 按份分组（第1份→第2份...，份内按标记时间倒序）
+    if (this._markedSort === 'part') {
+      words.sort(function (a, b) {
+        if (a.part !== b.part) return a.part - b.part
+        return (b.markedAt || 0) - (a.markedAt || 0)
+      })
+    } else {
+      words.sort(function (a, b) { return (b.markedAt || 0) - (a.markedAt || 0) })
+    }
+
+    // 恢复上次进度（★ 按筛选参数隔离，不同份/排序组合不互相污染）
     var saved = self._getMarkedReviewProgress()
-    var startIndex = saved.currentIndex || 0
-    if (startIndex >= words.length) startIndex = 0
+    var startIndex = 0
+    if (saved && saved.filterKey === self._getMarkedFilterKey()) {
+      startIndex = saved.currentIndex || 0
+      if (startIndex >= words.length) startIndex = 0
+    }
 
     self._initialTotal = words.length
     self._markedKnown = 0
     self._markedUnknown = 0
+
+    // ★ 按份分组复习时：顶部显示当前份提示（如"第1份"）
+    var curPart = words[startIndex] && words[startIndex].part
+    var partHint = ''
+    if (self._markedSort === 'part' && curPart) {
+      var cnt = 0
+      for (var ii = 0; ii < words.length; ii++) { if (words[ii].part === curPart) cnt++ }
+      partHint = '第' + curPart + '份 · ' + cnt + '词'
+    }
 
     self.setData({
       showWaiting: false,
@@ -287,7 +352,8 @@ Page({
       currentWord: words[startIndex],
       wordIndex: startIndex,
       reviewedCount: startIndex,
-      progressPercent: Math.round(startIndex / words.length * 100)
+      progressPercent: Math.round(startIndex / words.length * 100),
+      currentPartHint: partHint
     })
     self._wordShowTime = Date.now()
     self._playCurrentWord()
@@ -301,13 +367,21 @@ Page({
     }
   },
 
+  /** ★ 标记词筛选参数 key（用于进度隔离） */
+  _getMarkedFilterKey() {
+    return (this._markedParts && this._markedParts.length ? this._markedParts.join(',') : 'all') + '|' + (this._markedSort || 'desc')
+  },
+
   _getMarkedReviewProgress() {
     try { return wx.getStorageSync('marked_words_review_progress') || {} } catch (e) { return {} }
   },
 
   _saveMarkedReviewProgress(idx, total) {
     try {
-      wx.setStorageSync('marked_words_review_progress', { currentIndex: idx, total: total, time: Date.now() })
+      wx.setStorageSync('marked_words_review_progress', {
+        currentIndex: idx, total: total, time: Date.now(),
+        filterKey: this._getMarkedFilterKey()
+      })
     } catch (e) {}
   },
 
@@ -416,25 +490,25 @@ Page({
       return
     }
 
-    // 尝试恢复之前保存的进度（基于当前 word 列表的 doneIds 交叉）
-    // ★ 关键：initialTotal 必须用当前 words.length（当前列表总数），不能用上次保存的
-    //   否则自定义导入词库/词库数据更新后，进度条显示的旧总数跟实际列表不一致
+    // 尝试恢复上次进度：剔除已复习词，剩余未复习词从头继续（杜绝顺序错乱）
     const restored = this._tryRestoreProgress(words)
-    this._initialTotal = words.length
-    if (restored && restored.reviewedCount > 0 && restored.reviewedCount < words.length) {
-      // ★ 恢复位置：doneIds 是 words 的前缀切片，必须从第 rc 个词继续
-      //   （曾错误地从 words[0] 重学：已复习词重复出现、进度可超 100%、
-      //     恢复后立即退出会用空 doneIds 覆盖掉已保存的进度）
-      const rc = Math.min(restored.reviewedCount, this._initialTotal)
-      console.log('[review] 恢复进度 | 当前列表:', words.length, '| 从第', rc + 1, '个词继续 | 上次保存总数:', restored.initialTotal)
+    if (restored && restored.remaining.length > 0) {
+      // ★ initialTotal 用上次保存的原始批次总数（不因已通过的词被剔除而回落），进度条连续不倒退；
+      //   新到期词加入时取 max，避免进度条总数小于剩余词数
+      this._initialTotal = Math.max(restored.initialTotal, words.length)
+      const reviewedCount = this._initialTotal - restored.remaining.length
+      console.log('[review] 恢复进度 | 剔除已复习', restored.reviewedCount, '个 | 剩余未复习', restored.remaining.length, '个 | 已复习累计', reviewedCount, '/', this._initialTotal)
       this.setData({
-        showWaiting: false, words,
+        showWaiting: false,
+        words: restored.remaining,
         totalCount: this._initialTotal,
-        currentWord: words[rc], wordIndex: rc,
-        reviewedCount: rc,
-        progressPercent: Math.min(100, Math.round(rc / this._initialTotal * 100))
+        currentWord: restored.remaining[0],
+        wordIndex: 0,
+        reviewedCount: reviewedCount,
+        progressPercent: Math.min(100, Math.round(reviewedCount / this._initialTotal * 100))
       })
     } else {
+      this._initialTotal = words.length
       this.setData({ showWaiting: false, words, totalCount: this._initialTotal, currentWord: words[0], wordIndex: 0, reviewedCount: 0, progressPercent: 0 })
     }
     this._wordShowTime = Date.now()
@@ -986,13 +1060,22 @@ Page({
     this.setData({ showDetailPopup: true, detailData: details })
 
     // ★ 批量加载动态两维度（loadDynamic 内部已做会员判断，非会员自动锁定）
-    var updated = await wordDetailManager.loadDynamic(this.data.bankId)
+    var updated = await wordDetailManager.loadDynamic(this.data.currentBankId)
     this.setData({ detailData: updated })
   },
 
-  /** ★ 点击详解弹窗的"开通会员"→ 打开付费墙 */
+  /** ★ 点击详解弹窗的"开通会员"→ 打开单词详解付费墙 */
   onDetailPaywall() {
-    this.setData({ showSentencePaywall: true })
+    this.setData({ showDetailPaywall: true })
+  },
+  /** ★ 付费/解锁成功 → 关闭付费墙并重新加载动态内容（例句 + AI 联想记忆） */
+  async onDetailPaywallPaid() {
+    this.setData({ showDetailPaywall: false })
+    var updated = await wordDetailManager.loadDynamic(this.data.currentBankId)
+    this.setData({ detailData: updated })
+  },
+  onDetailPaywallClose() {
+    this.setData({ showDetailPaywall: false })
   },
 
   /** ★ 关闭详解弹窗 + 清空缓存 */
@@ -1070,13 +1153,21 @@ Page({
     }
 
     const newRC = reviewedCount + 1
+    // ★ 按份分组复习时同步当前份提示
+    var partHint = this.data.currentPartHint
+    if (this._markedSort === 'part' && words[nextIdx] && words[nextIdx].part) {
+      var cnt = 0
+      for (var ii = 0; ii < words.length; ii++) { if (words[ii].part === words[nextIdx].part) cnt++ }
+      partHint = '第' + words[nextIdx].part + '份 · ' + cnt + '词'
+    }
     this.setData({
       wordIndex: nextIdx, currentWord: words[nextIdx],
       reviewedCount: newRC,
       // ★ 智能加练会往队列追加单词，reviewedCount 可能超过 initialTotal，进度条封顶 100%
       progressPercent: Math.min(100, Math.round(newRC / initialTotal * 100)),
       revealed: false,
-      detailMarked: false
+      detailMarked: false,
+      currentPartHint: partHint
     })
     this._wordShowTime = Date.now()
     this._refreshCurrentConfusables()
@@ -1092,6 +1183,13 @@ Page({
     if (wordIndex <= 0) return
     const prevIdx = wordIndex - 1
     const initialTotal = this._initialTotal || words.length
+    // ★ 按份分组复习时同步当前份提示
+    var partHint = this.data.currentPartHint
+    if (this._markedSort === 'part' && words[prevIdx] && words[prevIdx].part) {
+      var cnt = 0
+      for (var ii = 0; ii < words.length; ii++) { if (words[ii].part === words[prevIdx].part) cnt++ }
+      partHint = '第' + words[prevIdx].part + '份 · ' + cnt + '词'
+    }
     this.setData({
       wordIndex: prevIdx,
       currentWord: words[prevIdx],
@@ -1099,7 +1197,8 @@ Page({
       detailMarked: false,
       // ★ 关键：进度条同步回退（与单词卡片切换在同一个 setData 中完成）
       reviewedCount: prevIdx,
-      progressPercent: Math.round(prevIdx / initialTotal * 100)
+      progressPercent: Math.round(prevIdx / initialTotal * 100),
+      currentPartHint: partHint
     })
     console.log('[review] 上一个 | 索引:', prevIdx, '| 单词:', words[prevIdx] ? words[prevIdx].word : '无', '| 进度:', Math.round(prevIdx / initialTotal * 100) + '%')
     this._wordShowTime = Date.now()

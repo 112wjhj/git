@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "复习",
-  "usingComponents": {}
+  "usingComponents": {
+    "part-picker": "/components/part-picker/index"
+  }
 }

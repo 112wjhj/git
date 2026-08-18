@@ -217,7 +217,11 @@
   </view>
 
   <!-- ★ 单词详解弹窗 -->
-  <word-detail-popup show="{{showDetailPopup}}" detailData="{{detailData}}" bind:close="onCloseDetail" />
+  <word-detail-popup show="{{showDetailPopup}}" detailData="{{detailData}}" bind:close="onCloseDetail" bind:paywall="onDetailPaywall" />
+
+  <!-- ★ 单词详解付费墙（点"开通会员"弹出）-->
+  <paywall show="{{showDetailPaywall}}" feature="wordDetail" bankId="{{currentBankId}}"
+           bind:paid="onDetailPaywallPaid" bind:close="onDetailPaywallClose" />
 
   <!-- ★ 造句生成短文付费墙（非会员点锁定按钮弹出，原地付费不跳转）-->
   <paywall show="{{showSentencePaywall}}" feature="article" bankId="{{currentBankId}}"

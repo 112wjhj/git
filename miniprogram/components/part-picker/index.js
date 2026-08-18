@@ -20,7 +20,10 @@ Component({
         this._syncTheme()
         // show 变 true 时，同步内部 _visible
         if (newVal) {
-          this.setData({ _visible: true, selectedParts: 10, freqMode: 'concentrate', noShuffle: false })
+          // ★ 默认份数按词数收敛：词数 < 10 时避免产生空份（如标记词本 5 词分 10 份）
+          var wc = this.data.wordCount || 0
+          var defaultParts = (wc > 0 && wc < 10) ? wc : 10
+          this.setData({ _visible: true, selectedParts: defaultParts, freqMode: 'concentrate', noShuffle: false })
           this._updatePreview()
           // ★ 精心排版词库识别（与 dataManager.NO_SHUFFLE_BANKS 一致）
           try {

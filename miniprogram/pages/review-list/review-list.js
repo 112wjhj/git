@@ -5,6 +5,7 @@
  * 点卡片 → 跳到 pages/review/review 执行具体复习
  */
 const dataManager = require('../../services/dataManager')
+const wordBanks = require('../../services/wordBanks')
 const { calcUpcomingReviews } = require('../../utils/reviewCalc')
 const { getTabBarPad } = require('../../utils/tabBarPad')
 
@@ -16,6 +17,15 @@ Page({
     isEmpty: false,       // 完全无复习任务
     bankName: '',         // 当前词库名
     markedCount: 0,       // ★ 当前词库标记词数量
+    // ★ 标记词组成词本 · 重新 7 遍
+    showMarkedBankPicker: false,
+    markedBankPartCount: 1,
+    // ★ 标记词复习配置面板（选份 + 排序）
+    showMarkedConfig: false,
+    markedParts: [],       // [{ part, count, checked }]
+    markedAllChecked: true,// 是否全部份已勾选（用于全选/全不选文案）
+    markedSort: 'desc',    // desc=标记时间倒序 | part=按份分组
+    markedTotal: 0,        // 选中份的标记词总数
     tabBarPad: 80
   },
 
@@ -91,9 +101,147 @@ Page({
     this.setData({ markedCount: count })
   },
 
-  /** ★ 复习标记词 → 跳转 review 页标记词模式 */
+  /** ★ 复习标记词 → 弹出配置面板（选份 + 排序方式） */
   onMarkedReview() {
-    wx.navigateTo({ url: '/pages/review/review?markedReview=1' })
+    const bankId = dataManager.getCurrentBankId()
+    if (!bankId) {
+      wx.showToast({ title: '暂无词库', icon: 'none' })
+      return
+    }
+    if (!this.data.markedCount) {
+      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
+      return
+    }
+
+    // ★ 统计标记词按份分布：progress[wordId].marked && .part
+    const progress = dataManager.getProgress(bankId)
+    const partMap = {}
+    for (const wordId in progress) {
+      const wp = progress[wordId]
+      if (wp && wp.marked) {
+        const p = wp.part || 1
+        partMap[p] = (partMap[p] || 0) + 1
+      }
+    }
+    const markedParts = Object.keys(partMap)
+      .map(p => ({ part: parseInt(p, 10), count: partMap[p], checked: true }))
+      .sort((a, b) => a.part - b.part)
+    const markedTotal = markedParts.reduce((s, x) => s + x.count, 0)
+
+    this.setData({ showMarkedConfig: true, markedParts, markedAllChecked: true, markedTotal })
+  },
+
+  /** ★ 面板：份数勾选切换 */
+  onMarkedPartToggle(e) {
+    const part = Number(e.currentTarget.dataset.part)
+    const markedParts = this.data.markedParts.map(x => {
+      if (x.part === part) x.checked = !x.checked
+      return x
+    })
+    const markedAllChecked = markedParts.every(x => x.checked)
+    const markedTotal = markedParts.filter(x => x.checked).reduce((s, x) => s + x.count, 0)
+    this.setData({ markedParts, markedAllChecked, markedTotal })
+  },
+
+  /** ★ 面板：全选 / 全不选 */
+  onMarkedPartToggleAll() {
+    const allChecked = this.data.markedParts.every(x => x.checked)
+    const markedParts = this.data.markedParts.map(x => ({ ...x, checked: !allChecked }))
+    const markedAllChecked = !allChecked
+    const markedTotal = markedParts.filter(x => x.checked).reduce((s, x) => s + x.count, 0)
+    this.setData({ markedParts, markedAllChecked, markedTotal })
+  },
+
+  /** ★ 面板：排序方式切换 */
+  onMarkedSortChange(e) {
+    this.setData({ markedSort: e.currentTarget.dataset.sort })
+  },
+
+  /** ★ 面板关闭 */
+  onMarkedConfigClose() {
+    this.setData({ showMarkedConfig: false })
+  },
+
+  /** ★ 面板确认 → 带参跳转标记词复习 */
+  onMarkedConfigConfirm() {
+    const checked = this.data.markedParts.filter(x => x.checked)
+    if (checked.length === 0) {
+      wx.showToast({ title: '请至少选择一份', icon: 'none' })
+      return
+    }
+    const parts = checked.map(x => x.part).join(',')
+    const sort = this.data.markedSort
+    this.setData({ showMarkedConfig: false })
+    wx.navigateTo({
+      url: '/pages/review/review?markedReview=1&parts=' + parts + '&sort=' + sort
+    })
+  },
+
+  /** ★ 标记词组成词本 → 弹出份数选择 */
+  onMarkedBankStart() {
+    const bankId = dataManager.getCurrentBankId()
+    if (!this.data.markedCount) {
+      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
+      return
+    }
+    // ★ 若该标记词词本已存在且有学习进度 → 提示覆盖（重新生成 = 从第 1 遍重新开始）
+    const markedBankId = 'marked_' + bankId
+    const existPlan = dataManager.getStudyPlan(markedBankId)
+    if (existPlan) {
+      const progress = dataManager.getProgress(markedBankId)
+      let learned = 0
+      if (progress) {
+        for (const k in progress) {
+          if (progress[k] && progress[k].stage > 0) { learned++; break }
+        }
+      }
+      if (learned > 0) {
+        wx.showModal({
+          title: '已有标记词词本',
+          content: `「${existPlan.bankName}」已有学习进度，重新生成将从头开始完整 7 遍复习。是否继续？`,
+          confirmText: '重新生成',
+          confirmColor: '#3B82F6',
+          success: (res) => {
+            if (res.confirm) this.setData({ showMarkedBankPicker: true })
+          }
+        })
+        return
+      }
+    }
+    this.setData({ showMarkedBankPicker: true })
+  },
+
+  /** 份数选择器关闭 */
+  onMarkedBankPickerClose() {
+    this.setData({ showMarkedBankPicker: false })
+  },
+
+  /** ★ 确认组成词本 → 创建新词本 → 跳转学习页（重新走 7 遍） */
+  async onMarkedBankConfirm(e) {
+    const detail = (e && e.detail) || {}
+    const partCount = detail.count ? parseInt(detail.count) : 1
+    this.setData({ showMarkedBankPicker: false })
+    const bankId = dataManager.getCurrentBankId()
+    if (!bankId) {
+      wx.showToast({ title: '暂无词库', icon: 'none' })
+      return
+    }
+    const res = dataManager.createMarkedWordsBank(bankId, partCount, {
+      freqMode: detail.freqMode || 'concentrate',
+      noShuffle: !!detail.noShuffle
+    })
+    if (!res.success) {
+      wx.showToast({ title: res.error || '创建失败', icon: 'none' })
+      return
+    }
+    wx.showToast({ title: `已生成词本：${res.bankName}`, icon: 'none', duration: 1500 })
+    // 切换当前词库到标记词本后，重新加载本页数据
+    this.loadData()
+    // 稍作延迟跳转学习页第 1 份
+    const pkg = wordBanks.getBankPkg(res.bankId) || 'subpkg_bank1'
+    setTimeout(() => {
+      wx.redirectTo({ url: `/${pkg}/pages/study/study?part=1` })
+    }, 900)
   },
 
   /** 点击卡片 → 跳转执行页 */

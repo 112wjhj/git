@@ -69,6 +69,13 @@
 .marked-entry:active {
   transform: scale(0.97);
 }
+/* ★ 标记词组成词本入口：蓝色色条区分 */
+.marked-bank-entry {
+  border-left-color: #3B82F6;
+}
+.marked-bank-entry .me-count {
+  color: #3B82F6;
+}
 .me-icon {
   width: 28rpx; height: 28rpx;
 }
@@ -344,12 +351,150 @@
   }
 }
 
+/* ===== 标记词复习配置面板（选份 + 排序） ===== */
+.mc-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+.mc-sheet {
+  background: #FFF;
+  border-radius: 24rpx;
+  padding: 40rpx 36rpx;
+  max-width: 640rpx;
+  width: 100%;
+  box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.15);
+}
+.mc-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  text-align: center;
+  color: #1F2937;
+}
+.mc-desc {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  text-align: center;
+  margin: 8rpx 0 24rpx;
+}
+.mc-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 16rpx;
+}
+.mc-toggle-all {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #6366F1;
+  padding: 6rpx 16rpx;
+  background: #EEF2FF;
+  border-radius: 24rpx;
+}
+.mc-toggle-all:active { opacity: 0.7; }
+.mc-part-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-bottom: 28rpx;
+}
+.mc-part {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #E5E7EB;
+  background: #FAFAFC;
+}
+.mc-part.active {
+  border-color: #6366F1;
+  background: #EEF2FF;
+}
+.mc-part-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.mc-part.active .mc-part-name { color: #6366F1; }
+.mc-part-count {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+.mc-sort-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 28rpx;
+}
+.mc-sort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 12rpx;
+  background: #FAFAFC;
+}
+.mc-sort.active {
+  border-color: #6366F1;
+  background: #EEF2FF;
+}
+.mc-sort-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.mc-sort-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.mc-sort.active .mc-sort-title { color: #6366F1; }
+.mc-sort-desc {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+.mc-sort-check {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #6366F1;
+}
+.mc-confirm {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFF;
+  text-align: center;
+  padding: 22rpx 0;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+.mc-confirm:active { transform: scale(0.97); }
+
 /* ===== 夜间模式覆盖 ===== */
 .theme-dark .ov-title, .theme-dark .r-card-title, .theme-dark .me-text, .theme-dark .empty-title { color: var(--color-text); }
 .theme-dark .ov-sub, .theme-dark .r-card-stage, .theme-dark .r-progress-time, .theme-dark .hint-done, .theme-dark .empty-desc, .theme-dark .me-arrow, .theme-dark .r-progress-sep, .theme-dark .r-foot-arrow { color: var(--color-text-hint); }
 .theme-dark .ov-bank { color: var(--color-text-hint); background: rgba(33,33,44,0.8); }
 .theme-dark .marked-entry { border-left-color: var(--color-warning); }
 .theme-dark .me-count { color: var(--color-warning); }
+.theme-dark .marked-bank-entry { border-left-color: var(--color-primary); }
+.theme-dark .marked-bank-entry .me-count { color: var(--color-primary); }
 .theme-dark .r-progress-text { color: var(--color-text-secondary); }
 .theme-dark .r-card-foot { border-top-color: var(--color-border); }
 .theme-dark .hint-due { color: var(--color-danger); }
+.theme-dark .mc-sheet { background: var(--color-card); }
+.theme-dark .mc-title, .theme-dark .mc-sort-title, .theme-dark .mc-section-title { color: var(--color-text); }
+.theme-dark .mc-desc, .theme-dark .mc-sort-desc, .theme-dark .mc-part-count { color: var(--color-text-hint); }
+.theme-dark .mc-part, .theme-dark .mc-sort { border-color: var(--color-border); background: var(--color-fill); }
+.theme-dark .mc-part.active, .theme-dark .mc-sort.active { border-color: var(--color-primary); background: var(--color-primary-light); }
+.theme-dark .mc-part.active .mc-part-name, .theme-dark .mc-sort.active .mc-sort-title { color: var(--color-primary); }
+.theme-dark .mc-toggle-all { color: var(--color-primary); background: var(--color-primary-light); }

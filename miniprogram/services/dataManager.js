@@ -2191,6 +2191,109 @@ function _rebuildUnknownWordsFromLocalBank(bankId, progress) {
   }
 }
 
+// ===== 标记词组成词本（重新走 7 遍） =====
+
+/**
+ * ★ 把当前词库所有标记词收集为独立词本，重建学习计划（从第 1 遍重新开始 7 遍流程）
+ *
+ * 设计：
+ * - 新词库 ID = 'marked_' + sourceBankId（固定，重复生成 = 覆盖旧词本进度）
+ * - 词本数据独立存储（qb_bank_marked_* / qb_progress_marked_* / qb_unknown_words_marked_*），
+ *   不污染原词库的进度与生词本
+ * - 新计划从 currentPart=1 开始，所有词 stage=0，走完整 7 遍（学习→30min→12h→36h→84h→168h）
+ *
+ * @param {string} sourceBankId 原词库 ID
+ * @param {number} [partCount] 份数（默认 1，全部标记词一份；超出标记词数时自动收敛）
+ * @param {object} [options] 分份选项 { freqMode: 'concentrate'|'even'|'random', noShuffle: boolean }
+ * @returns {{ success: boolean, bankId?: string, bankName?: string, count?: number, error?: string }}
+ */
+function createMarkedWordsBank(sourceBankId, partCount, options) {
+  if (!sourceBankId) return { success: false, error: '缺少词库' }
+
+  // 1. 收集标记词 wordId
+  const progress = getProgress(sourceBankId) || {}
+  const markedIds = []
+  for (const wordId in progress) {
+    if (progress[wordId] && progress[wordId].marked) markedIds.push(wordId)
+  }
+  if (markedIds.length === 0) {
+    return { success: false, error: '当前词库暂无标记词' }
+  }
+
+  // 2. 从本地词库缓存 + 生词本获取完整单词信息（id/word/phonetic/meaning/frq）
+  const wordMap = {}
+  try {
+    const bank = bankStorage.readBank(sourceBankId)
+    if (bank && bank.words) {
+      bank.words.forEach(w => { if (w && w.id) wordMap[w.id] = w })
+    }
+  } catch (e) {}
+  const unknownWords = getUnknownWords(sourceBankId) || []
+  unknownWords.forEach(w => { if (w && w.id && !wordMap[w.id]) wordMap[w.id] = w })
+  // ★ 兜底：极少数标记词不在本地缓存也不在生词本时，用 wordId 本身创建最小记录，
+  //   保证功能可用（study 页会再异步从词库补全释义）
+  const markedWords = markedIds.map(id => wordMap[id] || { id: id, word: id, phonetic: '', meaning: '', frq: 0 })
+  if (markedWords.length === 0) {
+    return { success: false, error: '未找到标记词的完整信息' }
+  }
+
+  // 3. 新词库 ID（标记词本再次生成时覆盖同一个词本）
+  const isMarkedSource = sourceBankId.indexOf('marked_') === 0
+  const newBankId = isMarkedSource ? sourceBankId : 'marked_' + sourceBankId
+  const srcPlan = getStudyPlan(sourceBankId)
+  // ★ 在标记词本内再次生成时避免「标记词·标记词·」叠加
+  const newBankName = isMarkedSource
+    ? ((srcPlan && srcPlan.bankName) || sourceBankId)
+    : ('标记词·' + ((srcPlan && srcPlan.bankName) || sourceBankId))
+
+  // 4. 份数收敛：至少 1 份，且不超过标记词数（避免空份）
+  const total = markedWords.length
+  const parts = Math.max(1, Math.min(parseInt(partCount) || 1, total))
+
+  // 5. 分份 + 组装带 part 的词表
+  // ★ 标记词本默认均匀分配 + 不打乱标记顺序；用户可在选择器里切换
+  const opt = options || {}
+  const freqMode = opt.freqMode === 'even' ? 'even' : (opt.freqMode === 'random' ? 'random' : 'concentrate')
+  const noShuffle = opt.noShuffle === true
+  const split = splitIntoParts(markedWords, parts, newBankId, freqMode, noShuffle)
+  const wordsWithPart = []
+  split.forEach((partWords, partIdx) => {
+    partWords.forEach(w => {
+      wordsWithPart.push({
+        id: w.id, word: w.word, phonetic: w.phonetic || '',
+        meaning: w.meaning || '', frq: w.frq || 0, part: partIdx + 1
+      })
+    })
+  })
+
+  // 6. 保存词库数据（study 页异步补 frq 等字段用；本地词库缓存）
+  saveBank(newBankId, {
+    id: newBankId, name: newBankName, count: total, words: markedWords
+  })
+
+  // 7. 保存学习计划（重新从第 1 份开始）
+  saveStudyPlan({
+    bankId: newBankId, bankName: newBankName, totalWords: total,
+    partCount: parts, currentPart: 1, createdAt: Date.now(),
+    sourceBankId: sourceBankId, isMarkedBank: true, bankVersion: 1
+  })
+
+  // 8. 初始化进度（全部 stage=0，重新走 7 遍）
+  const newProgress = {}
+  wordsWithPart.forEach(w => {
+    newProgress[w.id] = {
+      wordId: w.id, part: w.part, stage: 0,
+      nextReviewAt: 0, forgottenCount: 0, marked: false,
+      modifiedAt: Date.now()
+    }
+  })
+  saveProgress(newProgress, newBankId)
+  saveUnknownWords(wordsWithPart, newBankId)
+
+  // 9. 当前词库已由 saveStudyPlan 内部切换到标记词词本
+  return { success: true, bankId: newBankId, bankName: newBankName, count: total }
+}
+
 /** ★ 清除全部数据（重置打卡 / 重新开始）
  *  删除所有本地学习、打卡、补签、目标、偏好、缓存等数据，
  *  但【保留会员缓存 vip_status】（云端 membership 为权威源，避免误清导致付费权益显示异常）。
@@ -2241,6 +2344,7 @@ module.exports = {
   dedupeUnknownWords,
   exportAllProgress, exportUnknownWords,
   clearAllData,
+  createMarkedWordsBank,
   importProgress, importCustomBank, renameCustomBank,
   debugStorageState,
   emergencyCleanup: _emergencyCleanup

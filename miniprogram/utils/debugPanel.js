@@ -242,7 +242,13 @@ async function e2eTestWordDetail(pageInstance, excludeWords) {
   }
 
   // ② 付费判断（统一 canAccess，wordDetailAi 不消耗 share 额度）
-  var check = membershipService.canAccess('wordDetailAi')
+  // ★ 传当前词库 bankId：否则词库解锁会员也会被误判为未付费（词库解锁仅对该词库生效）
+  var debugBankId = ''
+  try {
+    var dataManager2 = require('../services/dataManager')
+    debugBankId = dataManager2.getCurrentBankId() || ''
+  } catch (e) {}
+  var check = membershipService.canAccess('wordDetailAi', debugBankId)
   if (!check.ok) {
     // 未付费 → 动态区锁定
     baseData.forEach(function (d) { d.dynamicLocked = true })

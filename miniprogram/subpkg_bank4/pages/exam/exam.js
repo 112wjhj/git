@@ -85,19 +85,44 @@ Page({
     }
   },
 
-  /** 保存进度到 storage */
+  /** ★ 精简词对象：丢弃 example/exampleZh/etymText/syllables 等大字段，只保留学习必需字段
+   *   （微信单 key 上限 1MB，完整词对象在 3000+ 词时会把 SAVE_KEY 撑爆） */
+  _slimWord(w) {
+    return w ? {
+      id: w.id, word: w.word, phonetic: w.phonetic,
+      meaning: w.meaning, frq: w.frq || 0
+    } : w
+  },
+
+  /** 保存进度到 storage（★ 精简字段 + 单 key 1MB 上限保护） */
   saveProgress() {
     if (this.data.showResult) return
     if (this.data.wordIndex === 0) return
     try {
-      wx.setStorageSync(this.SAVE_KEY, {
+      var slimUnknown = (this._unknownWords || []).map(w => this._slimWord(w))
+      var slimHistory = (this._history || []).map(h => {
+        if (!h) return h
+        var o = { action: h.action }
+        if (h.word) o.word = (typeof h.word === 'string') ? h.word : (h.word.word || '')
+        if (h.id) o.id = h.id
+        return o
+      })
+      var payload = {
         wordIndex: this.data.wordIndex,
         rememberedCount: this.data.rememberedCount,
         forgottenCount: this.data.forgottenCount,
-        unknownWords: this._unknownWords || [],
-        history: this._history || [],
+        unknownWords: slimUnknown,
+        history: slimHistory,
         bankId: this.data.bankId
-      })
+      }
+      var str = JSON.stringify(payload)
+      // ★ 单 key 1MB 上限保护：接近上限时降级只保留进度与生词 id（历史记录可重建，丢了不影响学习）
+      if (str.length > 900 * 1024) {
+        payload.history = []
+        payload.unknownWords = slimUnknown.map(w => ({ id: w.id }))
+        str = JSON.stringify(payload)
+      }
+      wx.setStorageSync(this.SAVE_KEY, payload)
     } catch (e) {
       console.error('[exam] 保存进度失败:', e.message || e)
       wx.showToast({ title: '数据保存失败，请检查存储空间', icon: 'none', duration: 2000 })
@@ -311,7 +336,8 @@ Page({
     const words = this._words
     const word = words[wordIndex]
     this._history = this._history || []
-    this._history.push({ word, action: 'remember' })
+    // ★ 只存动作：全量单词对象随点击数平方增长，是每次点击卡顿的元凶
+    this._history.push({ action: 'remember' })
 
     const nextIdx = wordIndex + 1
     if (nextIdx >= totalWords) {
@@ -329,7 +355,8 @@ Page({
     })
     this._playWord()
     this._updateCurrentExample()
-    this.saveProgress()
+    // ★ 不再每次点击都同步写盘：5 秒自动存档 + onHide/onUnload 兜底
+    //   （setStorageSync 阻塞主线程，是"点了 2-3 秒才跳下一词"的元凶）
   },
 
   onForgot() {
@@ -337,10 +364,11 @@ Page({
     const words = this._words
     this._unknownWords = this._unknownWords || []
     const word = words[wordIndex]
-    this._unknownWords.push(word)
+    // ★ 只存精简字段：完整词对象（含 example/etymText/syllables）随筛选进度平方增长，是 SAVE_KEY 超 1MB 的元凶
+    this._unknownWords.push(this._slimWord(word))
 
     this._history = this._history || []
-    this._history.push({ word, action: 'forgot' })
+    this._history.push({ action: 'forgot' })
 
     const nextIdx = wordIndex + 1
     if (nextIdx >= totalWords) {
@@ -358,7 +386,7 @@ Page({
     })
     this._playWord()
     this._updateCurrentExample()
-    this.saveProgress()
+    // ★ 存档由 5 秒自动存档 + onHide/onUnload 兜底，点击路径不写盘
   },
 
   /** 返回上一个单词 */
@@ -389,7 +417,7 @@ Page({
     }
     this._playWord()
     this._updateCurrentExample()
-    this.saveProgress()
+    // ★ 存档由 5 秒自动存档 + onHide/onUnload 兜底，点击路径不写盘
   },
 
   // ===== 词表 =====
@@ -466,15 +494,11 @@ Page({
     wordListData.forEach(w => {
       const fullWord = words[w.index]
       if (this.data._marks[w.index]) {
-        this._history.push({ word: fullWord, action: 'remember' })
+        this._history.push({ word: fullWord.word, action: 'remember' })
         rememberedCount++
       } else {
-        this._unknownWords.push({
-          id: fullWord.id, word: fullWord.word,
-          phonetic: fullWord.phonetic, meaning: fullWord.meaning,
-          frq: fullWord.frq || 0
-        })
-        this._history.push({ word: fullWord, action: 'forgot' })
+        this._unknownWords.push(this._slimWord(fullWord))
+        this._history.push({ word: fullWord.word, action: 'forgot' })
         forgottenCount++
       }
     })

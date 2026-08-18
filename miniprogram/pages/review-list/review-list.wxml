@@ -13,11 +13,19 @@
   <!-- 卡片列表 -->
   <view class="card-list" wx:if="{{!isEmpty}}">
 
-    <!-- ★ 复习标记词按钮（紧凑卡片，固定在列表最上方） -->
+    <!-- ★ 复习标记词按钮（紧凑卡片，固定在列表最上方，点击弹出选份/排序配置） -->
     <view class="marked-entry" wx:if="{{markedCount > 0}}" bindtap="onMarkedReview">
       <image class="icon-repl me-icon" src="/images/icons/pin.png" mode="aspectFit" />
       <text class="me-text">复习标记词</text>
       <text class="me-count">共{{markedCount}}个</text>
+      <text class="me-arrow">›</text>
+    </view>
+
+    <!-- ★ 标记词组成词本：重新走完整 7 遍复习 -->
+    <view class="marked-entry marked-bank-entry" wx:if="{{markedCount > 0}}" bindtap="onMarkedBankStart">
+      <image class="icon-repl me-icon" src="/images/icons/refresh.png" mode="aspectFit" />
+      <text class="me-text">标记词组成词本 · 重新 7 遍</text>
+      <text class="me-count">第1遍重新开始</text>
       <text class="me-arrow">›</text>
     </view>
 
@@ -79,6 +87,57 @@
     <text class="empty-title">全部复习完成！</text>
     <text class="empty-desc">继续保持，记忆正在巩固中</text>
     <view class="empty-btn" bindtap="onGoBack">返回首页</view>
+  </view>
+
+  <!-- ★ 标记词组成词本：份数选择 -->
+  <part-picker show="{{showMarkedBankPicker}}" wordCount="{{markedCount}}" title="标记词组成词本"
+               desc="将标记词组成独立词本，从第 1 遍重新开始完整 7 遍复习" confirmText="生成词本"
+               bind:confirm="onMarkedBankConfirm" bind:close="onMarkedBankPickerClose" />
+
+  <!-- ★ 标记词复习配置面板：选份 + 排序方式 -->
+  <view class="mc-overlay {{themeClass}}" wx:if="{{showMarkedConfig}}" catch:tap="onMarkedConfigClose">
+    <view class="mc-sheet" catch:tap="noop">
+      <view class="mc-title">复习标记词</view>
+      <view class="mc-desc">共 {{markedTotal}} 个标记词，按下面配置开始复习</view>
+
+      <!-- 份数选择 -->
+      <view class="mc-section-title">
+        <text>份数</text>
+        <text class="mc-toggle-all" catch:tap="onMarkedPartToggleAll">{{markedAllChecked ? '全不选' : '全选'}}</text>
+      </view>
+      <view class="mc-part-list">
+        <view class="mc-part {{item.checked ? 'active' : ''}}"
+              wx:for="{{markedParts}}" wx:key="part"
+              catch:tap="onMarkedPartToggle" data-part="{{item.part}}">
+          <text class="mc-part-name">第 {{item.part}} 份</text>
+          <text class="mc-part-count">{{item.count}} 词</text>
+        </view>
+      </view>
+
+      <!-- 排序方式 -->
+      <view class="mc-section-title">排列顺序</view>
+      <view class="mc-sort-group">
+        <view class="mc-sort {{markedSort === 'desc' ? 'active' : ''}}"
+              catch:tap="onMarkedSortChange" data-sort="desc">
+          <view class="mc-sort-txt">
+            <text class="mc-sort-title">标记时间倒序</text>
+            <text class="mc-sort-desc">最新标记的优先复习</text>
+          </view>
+          <text class="mc-sort-check">{{markedSort === 'desc' ? '✓' : ''}}</text>
+        </view>
+        <view class="mc-sort {{markedSort === 'part' ? 'active' : ''}}"
+              catch:tap="onMarkedSortChange" data-sort="part">
+          <view class="mc-sort-txt">
+            <text class="mc-sort-title">按份分开复习</text>
+            <text class="mc-sort-desc">第1份 → 第2份，份内最新优先</text>
+          </view>
+          <text class="mc-sort-check">{{markedSort === 'part' ? '✓' : ''}}</text>
+        </view>
+      </view>
+
+      <!-- 确认 -->
+      <view class="mc-confirm" catch:tap="onMarkedConfigConfirm">开始复习（{{markedTotal}} 词）</view>
+    </view>
   </view>
 
 </view>

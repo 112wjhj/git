@@ -78,6 +78,8 @@ function shouldBackup(key) {
   //   （优先级高于下面的 qb_bank_ 排除规则；分块 key __N 单独排除——恢复主 key 后缺块会触发重新导入提示）
   if (key.indexOf('qb_bank_custom_') === 0 && !/__\d+$/.test(key)) return true
   if (key === 'qb_custom_banks') return true
+  // ★ 标记词组成词本（marked_*）同样本地生成：云端无文件可下载，必须备份
+  if (key.indexOf('qb_bank_marked_') === 0 && !/__\d+$/.test(key)) return true
 
   if (EXCLUDE_KEYS.indexOf(key) >= 0) return false
   for (var i = 0; i < EXCLUDE_PREFIXES.length; i++) {
@@ -102,10 +104,10 @@ function collectData() {
     var key = keys[i]
     if (!shouldBackup(key)) continue
     var raw
-    // ★ 自定义词库分块处理：主 key 只是 {__chunks:N} 清单，
-    //   直接备份清单会导致恢复后缺块丢失（云端无法重新下载自定义词库）
+    // ★ 自定义词库 / 标记词词本分块处理：主 key 只是 {__chunks:N} 清单，
+    //   直接备份清单会导致恢复后缺块丢失（云端无法重新下载自定义词库 / 标记词本）
     //   → 用 readBank 读拼装后的全量数据入备份
-    if (key.indexOf('qb_bank_custom_') === 0 && !/__\d+$/.test(key)) {
+    if ((key.indexOf('qb_bank_custom_') === 0 || key.indexOf('qb_bank_marked_') === 0) && !/__\d+$/.test(key)) {
       try {
         var bankStorage = require('./bankStorage')
         var fullBank = bankStorage.readBank(key.substring('qb_bank_'.length))
@@ -879,8 +881,8 @@ async function restore() {
     if (bk.indexOf('qb_unknown_words_') === 0 && Array.isArray(writeVal)) {
       _enrichUnknownWords(writeVal, bk.substring('qb_unknown_words_'.length))
     }
-    // ★ 自定义词库：走 writeBank（超 950KB 自动分块），直接 setStorageSync 大单 key 会写失败
-    if (bk.indexOf('qb_bank_custom_') === 0 && !/__\d+$/.test(bk) && writeVal && typeof writeVal === 'object') {
+    // ★ 自定义词库 / 标记词词本：走 writeBank（超 950KB 自动分块），直接 setStorageSync 大单 key 会写失败
+    if ((bk.indexOf('qb_bank_custom_') === 0 || bk.indexOf('qb_bank_marked_') === 0) && !/__\d+$/.test(bk) && writeVal && typeof writeVal === 'object') {
       try {
         require('./bankStorage').writeBank(bk.substring('qb_bank_'.length), writeVal)
         continue

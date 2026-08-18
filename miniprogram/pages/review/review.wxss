@@ -216,6 +216,17 @@
   text-align: right;
 }
 
+/* ★ 按份分组复习：当前份提示 */
+.current-part-hint {
+  font-size: 22rpx;
+  color: #6366F1;
+  text-align: center;
+  padding: 4rpx 24rpx 8rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+.theme-dark .current-part-hint { color: var(--color-primary); }
+
 /* ============================================
    3️⃣ 单词卡片 — 沉浸式黄金视觉焦点
    ============================================ */

@@ -151,6 +151,7 @@ Page({
     aiBtnHidden: false,
     isArticleVip: false,
     showSentencePaywall: false,
+    showDetailPaywall: false,
     currentBankId: '',
   },
 
@@ -1424,8 +1425,22 @@ Page({
     this.setData({ showDetailPopup: true, detailData: details })
 
     // ★ 批量加载动态两维度（loadDynamic 内部已做会员判断，非会员自动锁定，无需消耗额度）
-    var updated = await wordDetailManager.loadDynamic(this.data.bankId)
+    var updated = await wordDetailManager.loadDynamic(this.data.currentBankId)
     this.setData({ detailData: updated })
+  },
+
+  /** ★ 点击详解弹窗的"开通会员"→ 打开单词详解付费墙 */
+  onDetailPaywall() {
+    this.setData({ showDetailPaywall: true })
+  },
+  /** ★ 付费/解锁成功 → 关闭付费墙并重新加载动态内容（例句 + AI 联想记忆） */
+  async onDetailPaywallPaid() {
+    this.setData({ showDetailPaywall: false })
+    var updated = await wordDetailManager.loadDynamic(this.data.currentBankId)
+    this.setData({ detailData: updated })
+  },
+  onDetailPaywallClose() {
+    this.setData({ showDetailPaywall: false })
   },
 
   /** ★ 关闭详解弹窗 + 清空缓存 */
