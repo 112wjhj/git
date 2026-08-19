@@ -1,4 +1,15 @@
 <view class="page {{themeClass}}" style="padding-bottom: {{tabBarPad}}px;">
+  <!-- ★ 分类标签条：横向滚动，一键直达目标分类（高中/四六级/考研…） -->
+  <scroll-view class="cat-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      class="cat-tab {{activeCat === item.key ? 'active' : ''}}"
+      wx:for="{{catTabs}}"
+      wx:key="key"
+      bindtap="onSelectCat"
+      data-cat="{{item.key}}"
+    >{{item.label}}</view>
+  </scroll-view>
+
   <!-- 学习中词库 -->
   <view class="section" wx:if="{{studyingBanks.length > 0}}">
     <view class="section-header">
@@ -44,36 +55,45 @@
     </view>
   </view>
 
-  <!-- 可选词库 -->
+  <!-- 可选词库（★ 按分类分组展示，顶部分类标签可快速筛选） -->
   <view class="section">
     <view class="section-header">
-      <view class="section-title"><image class="section-icon" src="/images/icons/target.png" mode="aspectFit" />全部词库</view>
+      <view class="section-title"><image class="section-icon" src="/images/icons/target.png" mode="aspectFit" />{{activeCat === 'all' ? '全部词库' : '词库'}}</view>
       <text class="section-count">{{banks.length}} 个</text>
     </view>
-    <view class="bank-grid">
-      <view
-        class="bank-card"
-        wx:for="{{banks}}"
-        wx:key="bankId"
-        data-bankid="{{item.bankId}}"
-        bindtap="onSelectBank"
-      >
-        <view class="bc-top">
-          <text class="bc-icon">{{item.icon}}</text>
-          <view class="bc-info">
-            <view class="bc-name-row">
-              <text class="bc-name">{{item.bankName}}</text>
-              <text class="bc-version-tag" wx:if="{{item.versionTag}}">{{item.versionTag}}</text>
-            </view>
-            <text class="bc-desc">{{item.desc}}</text>
-          </view>
-          <text class="bc-count">{{item.displayCount}}</text>
+
+    <block wx:for="{{displayGroups}}" wx:key="cat" wx:for-item="group">
+      <view class="bank-group">
+        <view class="bank-group-title">
+          <text class="bgt-text">{{group.label}}</text>
+          <text class="bgt-count">{{group.banks.length}} 个</text>
         </view>
-        <view class="bc-bottom">
-          <text class="bc-tag" style="color:{{item.color}}; background:{{item.bg}}">开始学习</text>
+        <view class="bank-grid">
+          <view
+            class="bank-card"
+            wx:for="{{group.banks}}"
+            wx:key="bankId"
+            data-bankid="{{item.bankId}}"
+            bindtap="onSelectBank"
+          >
+            <view class="bc-top">
+              <text class="bc-icon">{{item.icon}}</text>
+              <view class="bc-info">
+                <view class="bc-name-row">
+                  <text class="bc-name">{{item.bankName}}</text>
+                  <text class="bc-version-tag" wx:if="{{item.versionTag}}">{{item.versionTag}}</text>
+                </view>
+                <text class="bc-desc">{{item.desc}}</text>
+              </view>
+              <text class="bc-count">{{item.displayCount}}</text>
+            </view>
+            <view class="bc-bottom">
+              <text class="bc-tag" style="color:{{item.color}}; background:{{item.bg}}">开始学习</text>
+            </view>
+          </view>
         </view>
       </view>
-    </view>
+    </block>
 
     <view class="empty-hint" wx:if="{{banks.length === 0 && studyingBanks.length > 0}}">
       <text class="empty-icon">🎉</text>

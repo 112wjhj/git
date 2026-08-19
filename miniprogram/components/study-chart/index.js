@@ -31,6 +31,7 @@ Component({
       this._points = []        // 折线数据点坐标 [{x, y, data, index}]
       this._animProgress = 0
       this._firstShow = true
+      this._lastDataFingerprint = ''  // ★ 数据指纹，用于切换页面时判断是否需要重绘
       this._tooltipTimer = null
       // 触摸交互状态
       this._touchMode = 'none'  // 'none' | 'tap' | 'drag'
@@ -54,7 +55,18 @@ Component({
         this._firstShow = false
         return
       }
-      if (this._ctx) this.loadData()
+      if (!this._ctx) return
+      // ★ 数据指纹对比：切换页面回来时，若数据未变化则只静默重绘当前帧（不重启动画），
+      //   避免每次切页都看到折线从左到右重新画一遍（视觉卡顿/残留）
+      var range = this.data.range
+      var chartData = dataManager.getDailyStats(range)
+      var fp = chartData.map(function (d) { return d.date + ':' + d.count }).join('|')
+      if (fp === this._lastDataFingerprint) {
+        this._chartData = chartData
+        this.drawChart()  // 静态重绘，无动画
+        return
+      }
+      this.loadData()
     }
   },
 
@@ -89,6 +101,8 @@ Component({
       const chartData = dataManager.getDailyStats(range)
       const hasData = chartData.some(d => d.count > 0)
       this._chartData = chartData
+      // ★ 记录数据指纹（日期+计数序列），切换页面回来时对比，未变化则不重绘
+      this._lastDataFingerprint = chartData.map(function (d) { return d.date + ':' + d.count }).join('|')
       this._animProgress = 0
       this.setData({ isEmpty: !hasData })
       if (hasData) {

@@ -10,25 +10,27 @@
     <text class="ov-bank" wx:if="{{bankName}}">{{bankName}}</text>
   </view>
 
-  <!-- 卡片列表 -->
-  <view class="card-list" wx:if="{{!isEmpty}}">
-
-    <!-- ★ 复习标记词按钮（紧凑卡片，固定在列表最上方，点击弹出选份/排序配置） -->
-    <view class="marked-entry" wx:if="{{markedCount > 0}}" bindtap="onMarkedReview">
+  <!-- ★ 标记词入口：独立于复习任务（词库已学完、无复习任务也能用） -->
+  <view class="marked-entries" wx:if="{{markedCount > 0}}">
+    <!-- 复习标记词（点击弹出选份/排序配置） -->
+    <view class="marked-entry" bindtap="onMarkedReview">
       <image class="icon-repl me-icon" src="/images/icons/pin.png" mode="aspectFit" />
       <text class="me-text">复习标记词</text>
       <text class="me-count">共{{markedCount}}个</text>
       <text class="me-arrow">›</text>
     </view>
 
-    <!-- ★ 标记词组成词本：重新走完整 7 遍复习 -->
-    <view class="marked-entry marked-bank-entry" wx:if="{{markedCount > 0}}" bindtap="onMarkedBankStart">
+    <!-- 标记词组成词本：重新走完整 7 遍复习 -->
+    <view class="marked-entry marked-bank-entry" bindtap="onMarkedBankStart">
       <image class="icon-repl me-icon" src="/images/icons/refresh.png" mode="aspectFit" />
       <text class="me-text">标记词组成词本 · 重新 7 遍</text>
       <text class="me-count">第1遍重新开始</text>
       <text class="me-arrow">›</text>
     </view>
+  </view>
 
+  <!-- 卡片列表 -->
+  <view class="card-list" wx:if="{{!isEmpty}}">
     <view
       class="r-card {{item.passed ? 'due' : 'reviewed'}}"
       wx:for="{{cards}}"

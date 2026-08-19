@@ -9,6 +9,7 @@ const dataManager = require('../../services/dataManager')
 const wordRotation = require('../../utils/wordRotation')
 const tenseMap = require('../../utils/tenseMap')
 const learningSession = require('../../utils/learningSession')
+const aiArticleService = require('../../services/aiArticleService')  // ★ 漫威角色列表
 
 // ★ 语法中英文映射（内联，避免外部文件缓存问题）
 var GRAMMAR_MAP = {
@@ -33,7 +34,8 @@ var GENRES = [
   { key: 'science', icon: '🔬', label: '科普' },
   { key: 'essay', icon: '✒️', label: '散文' },
   { key: 'argument', icon: '⚖️', label: '议论文' },
-  { key: 'daily', icon: '🏠', label: '日常叙事' }
+  { key: 'daily', icon: '🏠', label: '日常叙事' },
+  { key: 'marvel', icon: '🦸', label: '漫威英雄', vipOnly: true, hasRoles: true }
 ]
 
 // ★ 按词库匹配的「真题风」专属风格（有明确考试场景的词库才配，置顶展示）
@@ -51,6 +53,10 @@ Page({
     bankName: '',
     genres: GENRES,
     selectedGenre: 'story',
+    isGenreVip: false,          // ★ 漫威风格会员态
+    marvelRoles: [],            // ★ 漫威角色列表
+    selectedMarvelRole: 'auto', // ★ 漫威选中角色
+    showMarvelRoles: false,     // ★ 漫威角色选择器展开
     genreLabel: '故事',
     genMode: 'coverage',   // ★ 生成模式：coverage（单词覆盖优先，默认）/ beauty（故事优美优先）
     specialGrammar: '',    // ★ 专项训练：指定句型（如 relative）
@@ -102,7 +108,9 @@ Page({
     if (!defaultLabel) {
       defaultLabel = options.genreLabel ? decodeURIComponent(options.genreLabel) : defaultGenre
     }
-    this.setData({ genres: genres, selectedGenre: defaultGenre, genreLabel: defaultLabel })
+    var isGenreVip = false
+    try { isGenreVip = getApp().vipCheck('context', this.data.bankId || '').ok } catch (e) {}
+    this.setData({ genres: genres, selectedGenre: defaultGenre, genreLabel: defaultLabel, isGenreVip: isGenreVip, marvelRoles: aiArticleService.MARVEL_ROLES || [] })
     // 步骤2/回顾模式：从学习流加载已有文章
     if ((this.data.isStep2 || this.data.isReview) && this.data.sessionId) {
       var sessions = learningSession.getSessions(this.data.bankId)
@@ -166,7 +174,27 @@ Page({
     //   （真题风不在 GENRES 里，之前选中后 genreLabel 被置空）
     var list = this.data.genres || GENRES
     var genre = list.find(function (g) { return g.key === key })
-    this.setData({ selectedGenre: key, genreLabel: genre ? genre.label : '' })
+    // ★ 漫威英雄是会员专属风格，非会员提示开通
+    if (key === 'marvel' && !this.data.isGenreVip) {
+      wx.showModal({
+        title: '漫威英雄 · 会员专属',
+        content: '让 AI 以钢铁侠、蜘蛛侠、美国队长等英雄为主角生成原创冒险故事。开通会员即可使用。',
+        confirmText: '去开通', cancelText: '知道了',
+        success: function (res) { if (res.confirm) wx.switchTab({ url: '/pages/profile/profile' }) }
+      })
+      return
+    }
+    this.setData({
+      selectedGenre: key,
+      genreLabel: genre ? genre.label : '',
+      showMarvelRoles: key === 'marvel',
+      selectedMarvelRole: key === 'marvel' ? (this.data.selectedMarvelRole || 'auto') : 'auto'
+    })
+  },
+
+  // ★ 漫威英雄角色选择
+  onMarvelRoleSelect(e) {
+    this.setData({ selectedMarvelRole: e.currentTarget.dataset.key })
   },
 
   /** ★ 生成模式切换：coverage（单词覆盖优先）/ beauty（故事优美优先） */
@@ -188,7 +216,7 @@ Page({
     try {
       var res = await wx.cloud.callFunction({
         name: 'aiContextArticle',
-        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId, useGateway: useGateway, mode: this.data.genMode || 'coverage', grammar: this.data.specialGrammar || '' },
+        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, role: this.data.selectedGenre === 'marvel' ? this.data.selectedMarvelRole : '', unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId, useGateway: useGateway, mode: this.data.genMode || 'coverage', grammar: this.data.specialGrammar || '' },
         config: { timeout: 65000 }  // ★ 65秒超时（云函数60s上限 + 余量）
       })
       var r = res.result || {}
@@ -320,9 +348,16 @@ Page({
     article.sentences = article.sentences.map(function (s) {
       var key = (s.en || '').trim().toLowerCase()
       var grammar = [], tense = [], pattern = []
+      var phrases = []   // ★ 本句语法搭配短语（词组级高亮用）
 
       ;(grammarMap[key] || []).forEach(function (g) {
-        grammar.push({ name: grammarToChinese(g.grammar), explanation: g.explanation || '', example: g.example || '' })
+        grammar.push({
+          name: grammarToChinese(g.grammar),
+          phrase: g.phrase || '',   // ★ 具体搭配（如 "must have studied"），前端词组高亮 + 知识卡片展示
+          explanation: g.explanation || '',
+          example: g.example || ''
+        })
+        if (g.phrase) phrases.push(g.phrase)
       })
       // ★ 时态名称转中文
       ;(tenseMapRaw[key] || []).forEach(function (t) {
@@ -347,12 +382,36 @@ Page({
 
       return {
         en: s.en, zh: s.zh,
-        tokens: self._tokenizeSentence(s.en, bankWordSet),
+        tokens: self._markPhrases(self._tokenizeSentence(s.en, bankWordSet), phrases),
         labelGroups: labelGroups,
         analysis: self._generateAnalysis(labelGroups)
       }
     })
     return article
+  },
+
+  /** ★ 词组级高亮：把语法搭配短语（如 "must have studied" / "With the exam approaching"）在句子的 tokens 中标记出来 */
+  _markPhrases(tokens, phrases) {
+    if (!phrases || phrases.length === 0) return tokens
+    var full = ''
+    var idxMap = []
+    tokens.forEach(function (t, i) {
+      idxMap.push({ start: full.length, len: (t.text || '').length, idx: i })
+      full += (t.text || '')
+    })
+    var lowerFull = full.toLowerCase()
+    phrases.forEach(function (ph) {
+      if (!ph) return
+      var needle = String(ph).trim().toLowerCase()
+      if (!needle) return
+      var pos = lowerFull.indexOf(needle)
+      if (pos < 0) return
+      var end = pos + needle.length
+      idxMap.forEach(function (m) {
+        if (m.start < end && m.start + m.len > pos) tokens[m.idx].isPhrase = true
+      })
+    })
+    return tokens
   },
 
   /** ★ 句型名称→中文解释映射 */

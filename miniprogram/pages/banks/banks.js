@@ -10,6 +10,10 @@ const shareImageManager = require('../../utils/shareImageManager')
 Page({
   data: {
     banks: [],
+    bankGroups: [],       // ★ 按分类分组的可选词库
+    displayGroups: [],    // ★ 按当前选中分类过滤后的分组（'all' 时 = bankGroups）
+    activeCat: 'all',     // ★ 当前选中的分类 key（'all'=全部）
+    catTabs: [],          // ★ 顶部分类标签（全部 + 各分类）
     studyingBanks: [],
     // 导入导出
     showExportPanel: false,
@@ -83,12 +87,43 @@ Page({
           color: s.color || '#6366F1',
           bg: s.bg || '#EEF2FF',
           desc: s.desc || '',
+          cat: b.cat || 'tongyong',   // ★ 分类（词库广场按此分组）
           displayCount: count >= 1000 ? (count / 1000).toFixed(1) + 'k' : String(count),
           studying: false
         }
       })
 
-    this.setData({ banks: availableBanks, studyingBanks })
+    // ★ 按分类分组（BANK_CATEGORIES 定义的顺序），空分类跳过
+    const bankGroups = []
+    const cats = (wordBanks.BANK_CATEGORIES || [])
+    for (let ci = 0; ci < cats.length; ci++) {
+      const c = cats[ci]
+      const banks = availableBanks.filter(x => x.cat === c.key)
+      if (banks.length > 0) {
+        bankGroups.push({ cat: c.key, label: c.label, banks })
+      }
+    }
+
+    // ★ 分类标签：全部 + 各分类（热门前置）
+    const catTabs = [{ key: 'all', label: '全部' }].concat(cats.map(c => ({ key: c.key, label: c.label })))
+
+    // 当前选中分类：若已选分类不存在（如词库被移除），回退到"全部"
+    const curCat = this.data.activeCat === 'all' || bankGroups.some(g => g.cat === this.data.activeCat)
+      ? this.data.activeCat : 'all'
+    const displayGroups = curCat === 'all'
+      ? bankGroups
+      : bankGroups.filter(g => g.cat === curCat)
+
+    this.setData({ banks: availableBanks, bankGroups, displayGroups, catTabs, activeCat: curCat, studyingBanks })
+  },
+
+  /** ★ 点击顶部分类标签：只看该分类的词库 */
+  onSelectCat(e) {
+    const cat = e.currentTarget.dataset.cat || 'all'
+    const displayGroups = cat === 'all'
+      ? this.data.bankGroups
+      : this.data.bankGroups.filter(g => g.cat === cat)
+    this.setData({ activeCat: cat, displayGroups })
   },
 
   onSelectBank(e) {

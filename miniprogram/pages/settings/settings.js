@@ -687,6 +687,16 @@ Page({
   },
 
   /* ====== 使用说明 ====== */
+  // ★ 侵权投诉处理（第三方版权内容预留入口，便于收到投诉后快速下架）
+  onShowCopyrightComplaint() {
+    wx.showModal({
+      title: '侵权投诉处理',
+      content: '若本小程序的 AI 生成内容（含"漫威英雄"等主题涉及的第三方角色/形象）侵犯了您的合法权益，请通过以下方式投诉：\n\n1. 点击右上角「···」→「反馈」提交侵权说明（请注明：权利主体、侵权内容定位、权属证明）；\n2. 或添加微信 Ww057854 联系我们。\n\n我们收到有效投诉后，将在 48 小时内核实并下架相关内容。',
+      showCancel: false,
+      confirmText: '知道了'
+    })
+  },
+
   onShowManual() { this.setData({ showManual: true }) },
   onHideManual() { this.setData({ showManual: false }) },
 

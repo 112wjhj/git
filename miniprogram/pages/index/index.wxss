@@ -1254,6 +1254,31 @@
 .hero-more text { padding: 8rpx 16rpx; }
 .hero-more text:active { color: var(--color-primary); }
 
+/* ★ 标记词快捷入口（复习标记词 + 组成词本） */
+.marked-quick {
+  margin: 0 32rpx 32rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: var(--color-card);
+  border: 2rpx solid var(--color-fill-hover);
+  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.06);
+}
+.mq-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+}
+.mq-row:active { background: var(--color-fill); }
+.mq-row .btn-icon-sm { width: 30rpx; height: 30rpx; flex-shrink: 0; }
+.mq-text { flex: 1; font-size: 26rpx; font-weight: 600; color: var(--color-text); }
+.mq-count { font-size: 20rpx; color: var(--color-text-hint); }
+.mq-arrow { font-size: 28rpx; color: #C7C9D9; }
+/* 组成词本行：蓝色系区分 */
+.mq-row.mq-bank { border-top: 2rpx solid var(--color-fill-hover); }
+.mq-row.mq-bank .mq-text { color: #1D4ED8; }
+.theme-dark .mq-row.mq-bank .mq-text { color: #93C5FD; }
+
 /* ★ 复习列表单行 */
 .r-body { flex: 1; }
 .r-line {

@@ -2,29 +2,47 @@
 const dataManager = require('./dataManager')
 
 const BANK_META = [
-  { id: 'gaokao',  name: '高考核心词', count: 3668, pkg: 'subpkg_bank2' },
-  { id: 'cet4',    name: '四级核心词', count: 3739, pkg: 'subpkg_bank2' },
-  { id: 'cet6',    name: '六级核心词', count: 2078, pkg: 'subpkg_bank1' },
-  { id: 'ky',      name: '考研核心词', count: 6716, pkg: 'subpkg_bank3' },
-  { id: 'zhuanba', name: '专八核心词', count: 12197, pkg: 'subpkg_bank1' },
-  { id: 'zhuansi', name: '专四核心词', count: 4025, pkg: 'subpkg_bank3' },
-  { id: 'ielts',   name: '雅思核心词', count: 3427, pkg: 'subpkg_bank3' },
-  { id: 'toefl',   name: '托福核心词', count: 9213, pkg: 'subpkg_bank2' },
-  { id: 'b1',      name: 'B1核心词',    count: 1267, pkg: 'subpkg_bank4' },
-  { id: 'b2',      name: 'B2核心词',    count: 3740, pkg: 'subpkg_bank4' },
-  { id: 'c1',      name: 'C1核心词',    count: 2905, pkg: 'subpkg_bank4' },
-  { id: 'c2',       name: 'C2核心词',     count: 7213, pkg: 'subpkg_bank4' },
-  { id: 'zhongkao', name: '中考核心词',  count: 2016, pkg: 'subpkg_bank4' },
-  { id: 'gaozhikao',name: '高职考核心词',count: 2200, pkg: 'subpkg_bank4' },
-  { id: 'zhuanshengben', name: '专升本核心词', count: 4985, pkg: 'subpkg_bank4' },
-  { id: 'xiaoxue',       name: '小学核心词',   count: 2577, pkg: 'subpkg_bank4' },
-  { id: 'xuewei',       name: '学位英语核心词', count: 3831, pkg: 'subpkg_bank1' },
-  { id: 'pets3',       name: '公共英语三级',   count: 3590,  pkg: 'subpkg_bank4' },
-  { id: 'taoran',      name: '陶然高考核心词', count: 2049,  pkg: 'subpkg_bank4' },
-  { id: 'pte',         name: 'PTE核心词汇',    count: 3156,  pkg: 'subpkg_bank4' },
-  { id: 'yilin',       name: '译林牛津版初中英语', count: 2048, pkg: 'subpkg_bank4' },
-  { id: 'quanya',      name: '全雅思词汇', count: 4467, pkg: 'subpkg_bank3' },
-  { id: 'liuxiaoyan',  name: '刘晓艳考研词汇', count: 4550, pkg: 'subpkg_bank3' },
+  { id: 'xiaoxue',       name: '小学核心词',   count: 2577, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
+  { id: 'yilin',         name: '译林牛津版初中英语', count: 2048, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
+  { id: 'zhongkao',      name: '中考核心词',  count: 2016, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
+  { id: 'gaokao',  name: '高考核心词', count: 3668, pkg: 'subpkg_bank2', cat: 'gaozhong' },
+  { id: 'taoran',      name: '陶然高考核心词', count: 2049,  pkg: 'subpkg_bank4', cat: 'gaozhong' },
+  { id: 'gaozhikao',    name: '高职考核心词',count: 2200, pkg: 'subpkg_bank4', cat: 'gaozhong' },
+  { id: 'cet4',    name: '四级核心词', count: 3739, pkg: 'subpkg_bank2', cat: 'siliuji' },
+  { id: 'cet6',    name: '六级核心词', count: 2078, pkg: 'subpkg_bank1', cat: 'siliuji' },
+  { id: 'ky',      name: '考研核心词', count: 6815, pkg: 'subpkg_bank3', cat: 'kaoyan' },
+  { id: 'liuxiaoyan',  name: '刘晓艳考研词汇', count: 4550, pkg: 'subpkg_bank3', cat: 'kaoyan' },
+  { id: 'kydg',       name: '考研大纲词表',    count: 5697, pkg: 'subpkg_bank3', cat: 'kaoyan' },
+  { id: 'zhuansi', name: '专四核心词', count: 4025, pkg: 'subpkg_bank3', cat: 'zhuansi_zhuangba' },
+  { id: 'zhuanba', name: '专八核心词', count: 12197, pkg: 'subpkg_bank1', cat: 'zhuansi_zhuangba' },
+  { id: 'ielts',   name: '雅思核心词', count: 3427, pkg: 'subpkg_bank3', cat: 'chuguo' },
+  { id: 'quanya',      name: '全雅思词汇', count: 4467, pkg: 'subpkg_bank3', cat: 'chuguo' },
+  { id: 'toefl',   name: '托福核心词', count: 9213, pkg: 'subpkg_bank2', cat: 'chuguo' },
+  { id: 'pte',         name: 'PTE核心词汇',    count: 3156,  pkg: 'subpkg_bank4', cat: 'chuguo' },
+  { id: 'b1',      name: 'B1核心词',    count: 1267, pkg: 'subpkg_bank4', cat: 'cefr' },
+  { id: 'b2',      name: 'B2核心词',    count: 3740, pkg: 'subpkg_bank4', cat: 'cefr' },
+  { id: 'c1',      name: 'C1核心词',    count: 2905, pkg: 'subpkg_bank4', cat: 'cefr' },
+  { id: 'c2',       name: 'C2核心词',     count: 7213, pkg: 'subpkg_bank4', cat: 'cefr' },
+  { id: 'zhuanshengben', name: '专升本核心词', count: 4985, pkg: 'subpkg_bank4', cat: 'xueli' },
+  { id: 'xuewei',       name: '学位英语核心词', count: 3831, pkg: 'subpkg_bank1', cat: 'xueli' },
+  { id: 'pets3',       name: '公共英语三级',   count: 3590,  pkg: 'subpkg_bank4', cat: 'xueli' },
+  { id: 'awl',        name: 'AWL 学术核心词',  count: 2242, pkg: 'subpkg_bank3', cat: 'tongyong' },
+  { id: 'bnc3000',    name: '高频核心词（语料库排行）', count: 2919, pkg: 'subpkg_bank3', cat: 'tongyong' },
+]
+
+// ★ 词库分类（词库广场按此分组展示，找词库更方便）
+//   ★ 热门分类（高中/四六级/考研）排最前——目标用户以高中生、四六级、考研人群为主
+const BANK_CATEGORIES = [
+  { key: 'gaozhong',       label: '高中' },
+  { key: 'siliuji',        label: '四六级' },
+  { key: 'kaoyan',         label: '考研' },
+  { key: 'xiaochuzhong',   label: '小学初中' },
+  { key: 'zhuansi_zhuangba', label: '专四专八' },
+  { key: 'chuguo',         label: '出国留学' },
+  { key: 'cefr',           label: '英语水平（CEFR）' },
+  { key: 'xueli',          label: '学历学位' },
+  { key: 'tongyong',       label: '通用词汇' },
+  { key: 'custom',         label: '自定义词库' }
 ]
 
 const PKG_MAP = {}
@@ -65,7 +83,7 @@ const FILE_MAP_KEY = 'qb_cloud_file_map'
 const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
 const ENV_ID = 'cloud1-d8gj73kil262dd09a'
 
-const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan']
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan', 'awl', 'bnc3000', 'kydg']
 const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
 // 公共例句文件 key（单独存储，多词库共享）
 const COMMON_EXAMPLES_KEY = '_common_examples'
@@ -87,15 +105,17 @@ function buildDefaultFileMap() {
 function getBankList() {
   var list = BANK_META.map(b => ({
     id: b.id, name: b.name, count: b.count,
-    subpkgName: PKG_MAP[b.id]
+    subpkgName: PKG_MAP[b.id],
+    cat: b.cat || 'tongyong'
   }))
-  // ★ 合并自定义词库（从 localStorage 读取）
+  // ★ 合并自定义词库（从 localStorage 读取，归入"自定义词库"分类）
   try {
     var customBanks = wx.getStorageSync('qb_custom_banks') || []
     customBanks.forEach(b => {
       list.push({
         id: b.id, name: b.name, count: b.count,
-        subpkgName: 'subpkg_bank1'
+        subpkgName: 'subpkg_bank1',
+        cat: 'custom'
       })
     })
   } catch (e) {}
@@ -338,7 +358,7 @@ async function downloadBank(id) {
 // ★ v20: 新增「全雅思词汇」词库（quanya.json, 4467词），触发老用户缓存刷新拉取新词库
 // ★ v19: 高考词库（gaokao.json）释义全面修订（陶然词库替换/补充常考义项，共修改1691词），强制老用户刷新词库缓存拉取新释义
 // ★ v18: 修复 _common_examples.json 编码损坏（GBK→UTF-8），强制清掉用户本地乱码缓存
-const BANK_DATA_VERSION = 23   // v23: 刘晓艳考研词汇（liuxiaoyan）OCR 数据修复——修正 16 个拼写错误词（eleven/himself/tonight 等）+ 截断 400+ 条释义吞并 + 清理 45 条例句混入，强制老用户刷新词库缓存
+const BANK_DATA_VERSION = 24   // v24: 新增考研大纲词表(kydg)；ky 词库 4801 词释义替换为大纲应试版 + 双前缀修复，强制刷新缓存   // v23: 刘晓艳考研词汇（liuxiaoyan）OCR 数据修复——修正 16 个拼写错误词（eleven/himself/tonight 等）+ 截断 400+ 条释义吞并 + 清理 45 条例句混入，强制老用户刷新词库缓存
 const BANK_VERSION_KEY = 'qb_bank_version'
 
 function _getCachedVersion() {
@@ -427,5 +447,6 @@ module.exports = {
   getFileMap, getExampleFileID,
   downloadExamples, downloadCommonExamples,
   getBankVersion, getNewWordsCount,
-  forceRefreshBank
+  forceRefreshBank,
+  BANK_CATEGORIES
 }

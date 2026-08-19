@@ -11,8 +11,6 @@
 
 // ====== 每日盲盒文体（与云函数 GENRES 保持一致）======
 var GENRES = [
-  // ★ 蜘蛛侠主题（蹭热度，置顶，所有用户可用）——悲情英雄内核 + 第二人称代入
-  { key: 'spiderman', label: '蜘蛛侠', emoji: '🕷️', iconImg: '/images/icons/spider_red.png', desc: '"如果你是蜘蛛侠"：得到超能力，也背负责任与牺牲', hot: true },
   { key: 'scifi', label: '科幻设定', emoji: '🚀', desc: '未来世界与星际冒险' },
   { key: 'mystery', label: '悬疑推理', emoji: '🔍', desc: '充满悬念与反转的侦探推理' },
   { key: 'travel', label: '旅行见闻', emoji: '✈️', desc: '异国他乡的奇遇与发现' },
@@ -26,7 +24,10 @@ var GENRES = [
   { key: 'academic', label: '学术议论', emoji: '📚', desc: '严谨的学术论述与思辨' },
   { key: 'lyrical', label: '抒情散文', emoji: '🌙', desc: '细腻深情的散文诗篇' },
   { key: 'business', label: '商业报道', emoji: '📊', desc: '商业分析与财经报道' },
-  // ★ 会员专属风格（vipOnly: true 前端锁定，会员可选）
+  // ★ 热点主题（漫威英雄）：所有用户可用，免费每日 1 次 + 分享解锁；kaoyan/ielts 会员专属
+  { key: 'marvel', label: '漫威英雄', emoji: '🦸', desc: '以漫威英雄为主角的原创冒险（钢铁侠/蜘蛛侠/美队/雷神等）·支持选角色', hot: true, hasRoles: true },
+  // ★ 人生体验：随机体验一段别人的人生（本地身边人 / 国外历史人物，内置身份剧本库）
+  { key: 'life', label: '人生体验', emoji: '🎭', desc: '随机体验一段别人的人生，代入感拉满', life: true },
   { key: 'kaoyan', label: '考研真题风', emoji: '🎓', desc: '贴近考研英语真题的学术长难句风格', vipOnly: true },
   { key: 'ielts', label: '雅思考试风', emoji: '🛫', desc: '贴近雅思阅读/写作的学术语篇风格', vipOnly: true }
 ]
@@ -70,6 +71,53 @@ var GENRE_KEYWORDS = {
   'business': ['investment', 'revenue', 'market', 'strategy', 'profit', 'business', 'finance',
     'economy', 'trade', 'corporation', 'consumer', 'growth', 'venture', 'dividend',
     'shareholder', 'merger', 'budget', 'forecast']
+}
+
+// ====== ★ 漫威英雄角色列表（marvel 风格专属，免费热点）======
+// ★ IP 提示：角色名属迪士尼/漫威版权，用于商业付费存在侵权风险，
+//   仅生成原创故事、禁止复述电影台词/漫画原文；收到投诉可在后台一键下架该风格。
+// ★ 视觉字段：theme = 全屏阅读器渐变主题（bgTop/bgBottom）；iconBg = 面板卡片底色
+var MARVEL_ROLES = [
+  { key: 'auto', en: 'Auto', label: '智能匹配', emoji: '✨', desc: '根据单词自动挑选最合适的英雄', theme: { bgTop: '#1a1a2e', bgBottom: '#16213e' }, iconBg: '#1a1a2e' },
+  { key: 'ironman', en: 'Iron Man', label: '钢铁侠', emoji: '🤖', desc: '科技天才·战甲·发明家', theme: { bgTop: '#7f1d1d', bgBottom: '#dc2626' }, iconBg: '#b91c1c' },
+  { key: 'spider', en: 'Spider-Man', label: '蜘蛛侠', emoji: '🕷️', desc: '攀爬荡跃·青年·责任与牺牲', theme: { bgTop: '#991b1b', bgBottom: '#1d4ed8' }, iconBg: '#dc2626' },
+  { key: 'captain', en: 'Captain America', label: '美国队长', emoji: '🛡️', desc: '领袖·盾牌·守护与正义', theme: { bgTop: '#1e3a8a', bgBottom: '#2563eb' }, iconBg: '#1d4ed8' },
+  { key: 'thor', en: 'Thor', label: '雷神', emoji: '⚡', desc: '雷霆战锤·神话勇士·力量', theme: { bgTop: '#1e1b4b', bgBottom: '#4f46e5' }, iconBg: '#4338ca' },
+  { key: 'strange', en: 'Doctor Strange', label: '奇异博士', emoji: '🔮', desc: '魔法·维度·时间与秘术', theme: { bgTop: '#3b0764', bgBottom: '#9333ea' }, iconBg: '#7e22ce' },
+  { key: 'panther', en: 'Black Panther', label: '黑豹', emoji: '🐆', desc: '国王·部落·科技与丛林', theme: { bgTop: '#0f172a', bgBottom: '#334155' }, iconBg: '#1f2937' },
+  { key: 'guardians', en: 'Guardians of the Galaxy', label: '银河护卫队', emoji: '🚀', desc: '宇宙·星际冒险·团队', theme: { bgTop: '#0c4a6e', bgBottom: '#0ea5e9' }, iconBg: '#0369a1' }
+]
+
+// ★ 角色↔单词关键词：命中越多越适合该角色（与 GENRE_KEYWORDS 同思路）
+var MARVEL_ROLE_KEYWORDS = {
+  'ironman': ['technology','innovation','machine','iron','suit','armor','engineer','robot','weapon','genius','invent','design','circuit','system','laboratory','create','device','chip'],
+  'spider': ['climb','swing','leap','web','jump','agile','youth','young','responsibility','balance','sense','rescue','quick','rooftop','street'],
+  'captain': ['strength','power','protect','shield','leader','justice','freedom','brave','soldier','command','loyal','duty','honor','defend','stand'],
+  'thor': ['thunder','hammer','lightning','warrior','realm','glory','battle','mighty','storm','honor','god','legend','strike','powerful'],
+  'strange': ['mystic','dimension','magic','spell','time','portal','ancient','ritual','sorcery','reality','mystery','universe','clock','symbol'],
+  'panther': ['king','tribe','jungle','claw','stealth','kingdom','wisdom','tradition','warrior','forest','royal','nation','ancestor','masked'],
+  'guardians': ['galaxy','cosmic','universe','space','star','planet','adventure','crew','alien','voyage','orbit','nebula','frontier','team']
+}
+
+/** ★ 漫威角色智能匹配：根据单词命中数挑最合适的英雄；无命中返回 auto */
+function matchMarvelRole(words) {
+  if (!words || !words.length) return MARVEL_ROLES[0]
+  var lc = words.map(function (w) { return (w.word || w || '').toLowerCase() })
+  var best = null, bestScore = 0
+  for (var rk in MARVEL_ROLE_KEYWORDS) {
+    var kws = MARVEL_ROLE_KEYWORDS[rk], sc = 0
+    for (var ki = 0; ki < kws.length; ki++) {
+      for (var wi = 0; wi < lc.length; wi++) {
+        if (lc[wi] && lc[wi].indexOf(kws[ki]) >= 0) { sc++; break }
+      }
+    }
+    if (sc > bestScore) { bestScore = sc; best = rk }
+  }
+  if (!best || bestScore < 1) return MARVEL_ROLES[0]
+  for (var ri = 0; ri < MARVEL_ROLES.length; ri++) {
+    if (MARVEL_ROLES[ri].key === best) return MARVEL_ROLES[ri]
+  }
+  return MARVEL_ROLES[0]
 }
 
 var CACHE_KEY = 'qb_ai_article_latest'   // 最新一篇文章
@@ -193,14 +241,19 @@ function getTodayGenre() {
 }
 
 function getAllGenres() {
-  // ★ 会员专属风格排最前（紧跟"推荐"之后），确保用户能看到；非会员显示金色 VIP 徽章
-  var normal = []
+  // ★ 排序：人生体验（主推，固定最前）→ 热门主题（hot，如漫威英雄）→ 会员专属（VIP 徽章）→ 普通风格
+  var first = []
+  var hot = []
   var vip = []
+  var normal = []
   for (var i = 0; i < GENRES.length; i++) {
-    if (GENRES[i].vipOnly) vip.push(GENRES[i])
-    else normal.push(GENRES[i])
+    var g = GENRES[i]
+    if (g.key === 'life') first.push(g)
+    else if (g.vipOnly) vip.push(g)
+    else if (g.hot) hot.push(g)
+    else normal.push(g)
   }
-  return vip.concat(normal)
+  return first.concat(hot).concat(vip).concat(normal)
 }
 
 /**
@@ -324,6 +377,7 @@ async function generateArticle(words, opts, onProgress) {
 
   var o = opts || {}
   var genreKey = o.genreKey || getTodayGenre().key
+  var role = o.role || ''  // ★ 漫威风格的角色（其余风格忽略）
   var taskId = 'ai_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8)
 
   console.log('[aiArticleService] 开始生成 | words:', words.length, '| taskId:', taskId)
@@ -332,7 +386,7 @@ async function generateArticle(words, opts, onProgress) {
   try {
     var res = await wx.cloud.callFunction({
       name: 'aiGenerateArticle',
-      data: { taskId: taskId, words: words, genreKey: genreKey, count: o.count, grammar: o.grammar, useGateway: !!o.useGateway },
+      data: { taskId: taskId, words: words, genreKey: genreKey, role: role, count: o.count, grammar: o.grammar, useGateway: !!o.useGateway },
       config: { timeout: 60000 }  // ★ 60秒同步等待（云函数 37-60s 生成，10s 太短必然超时进轮询）
     })
 
@@ -1120,6 +1174,8 @@ module.exports = {
   getTodayGenre: getTodayGenre,
   getAllGenres: getAllGenres,
   matchGenre: matchGenre,
+  MARVEL_ROLES: MARVEL_ROLES,
+  matchMarvelRole: matchMarvelRole,
   generateArticle: generateArticle,
   cacheArticle: cacheArticle,
   getCachedArticle: getCachedArticle,

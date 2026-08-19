@@ -8,13 +8,8 @@
     </view>
   </view>
 
-  <!-- ★ 顶部通知区（互斥显示，优先级：召回 > AI短文复习） -->
-  <view class="comeback-banner" wx:if="{{comebackTip}}">
-    <text class="comeback-icon">🌱</text>
-    <text class="comeback-text">{{comebackTip}}</text>
-    <text class="comeback-close" catchtap="onDismissComeback">✕</text>
-  </view>
-  <view class="review-card" wx:elif="{{reviewReminder}}" bindtap="onGoReview">
+  <!-- ★ 顶部通知区（AI短文复习提醒） -->
+  <view class="review-card" wx:if="{{reviewReminder}}" bindtap="onGoReview">
     <image class="icon-repl rc-icon" src="/images/icons/book.png" mode="aspectFit" />
     <view class="rc-info">
       <text class="rc-title">你有一篇文章需要复习</text>
@@ -134,6 +129,22 @@
       <view catchtap="onShowAdjustParts" style="padding:8rpx 16rpx;"><image class="btn-icon-sm" src="/images/icons/gear.png" mode="aspectFit" />调整份数</view>
     </view>
 
+    <!-- ★ 标记词快捷入口（当前词库有标记词时显示；词库已学完、无复习任务也能用） -->
+    <view class="marked-quick" wx:if="{{hasPlan && currentMarkedCount > 0}}">
+      <view class="mq-row" bindtap="onMarkedReview">
+        <image class="btn-icon-sm" src="/images/icons/pin.png" mode="aspectFit" />
+        <text class="mq-text">复习标记词</text>
+        <text class="mq-count">{{currentMarkedCount}} 个</text>
+        <text class="mq-arrow">›</text>
+      </view>
+      <view class="mq-row mq-bank" bindtap="onMarkedBankStart">
+        <image class="btn-icon-sm" src="/images/icons/refresh.png" mode="aspectFit" />
+        <text class="mq-text">标记词组成词本 · 重新 7 遍</text>
+        <text class="mq-count">从头开始</text>
+        <text class="mq-arrow">›</text>
+      </view>
+    </view>
+
     <!-- ★ 底部进度小字（一行） -->
     <view class="progress-foot" bindtap="onOpenWordList">
       <text class="pf-text">进度 {{percent}}% · 已掌握 {{mastered}}/{{total}} · 第 {{currentPart}}/{{partCount}} 份</text>
@@ -183,6 +194,17 @@
     confirm-text="确认调整"
     bind:confirm="onPartConfirm"
     bind:close="onAdjustClose" />
+
+  <!-- ★ 标记词组成词本：份数选择弹窗（复用 part-picker） -->
+  <part-picker
+    show="{{showMarkedBankPicker}}"
+    word-count="{{currentMarkedCount}}"
+    bank-id="{{_currentBankId}}"
+    title="标记词组成词本"
+    desc="将标记词组成独立词本，从第 1 遍重新开始完整 7 遍复习"
+    confirm-text="生成词本"
+    bind:confirm="onMarkedBankConfirm"
+    bind:close="onMarkedBankPickerClose" />
 
   <!-- ★ 词库完成庆祝弹窗 + 学习报告 -->
   <view class="complete-mask" wx:if="{{showComplete}}" bindtap="onCloseComplete">

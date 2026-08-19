@@ -54,6 +54,15 @@
   gap: 24rpx;
 }
 
+/* ★ 标记词入口容器（独立于复习任务，学完词库无任务也能用） */
+.marked-entries {
+  padding: 8rpx 24rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
 /* ===== 复习标记词紧凑按钮（高度约为正常卡片的 60%） ===== */
 .marked-entry {
   display: flex;

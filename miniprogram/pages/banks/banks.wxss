@@ -3,6 +3,32 @@
   background: var(--color-bg);
 }
 
+/* ★ 顶部分类标签条：横向滚动，一键直达目标分类 */
+.cat-tabs {
+  white-space: nowrap;
+  padding: 20rpx 28rpx 8rpx;
+  box-sizing: border-box;
+}
+.cat-tab {
+  display: inline-block;
+  font-size: 26rpx;
+  color: #6B7280;
+  background: var(--color-fill);
+  padding: 10rpx 28rpx;
+  border-radius: 100rpx;
+  margin-right: 16rpx;
+  transition: all 0.2s;
+}
+.cat-tab:active { opacity: 0.8; }
+.cat-tab.active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  font-weight: 700;
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.3);
+}
+.theme-dark .cat-tab { color: var(--color-text-secondary); background: var(--color-fill); }
+.theme-dark .cat-tab.active { color: #FFFFFF; }
+
 /* ★ 版本标签 */
 .bc-name-row {
   display: flex;
@@ -48,6 +74,28 @@
   border: 1rpx solid #C7D2FE;
 }
 .refresh-btn:active { background: var(--color-primary-lighter); }
+
+/* ===== 词库分类分组 ===== */
+.bank-group {
+  margin-bottom: 28rpx;
+}
+.bank-group-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+  padding: 0 4rpx;
+}
+.bgt-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.bgt-count {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+.theme-dark .bgt-text { color: var(--color-primary); }
 
 /* ===== 词库网格 ===== */
 .bank-grid {

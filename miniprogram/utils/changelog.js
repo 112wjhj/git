@@ -4,9 +4,19 @@
  * version 递增，lastSeenVersion 存于 wx storage key: qb_changelog_seen
  */
 
-const CURRENT_VERSION = '2.0.8'
+const CURRENT_VERSION = '2.0.9'
 
 const CHANGELOG = [
+  {
+    version: '2.0.9',
+    date: '2026-08-18',
+    title: '新增两个权威词库',
+    items: [
+      '📚 新增「AWL 学术核心词」词库：学术英语标准词表全词族 2242 词，雅思/托福/考研阅读核心词汇',
+      '📚 新增「高频核心词」词库：按语料库真实使用频率排行 2919 词，先背最常用的，适合零基础起步',
+      '🐛 修复其他若干已知问题'
+    ]
+  },
   {
     version: '2.0.8',
     date: '2026-08-17',

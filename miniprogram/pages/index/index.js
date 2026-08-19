@@ -12,7 +12,6 @@ const BANK_STYLE = require('../../utils/bankStyles')
 const { calcUpcomingReviews, countDueReviews, checkPartLearned, getLastStudyTime } = require('../../utils/reviewCalc')
 const { getTabBarPad } = require('../../utils/tabBarPad')
 const shareImageManager = require('../../utils/shareImageManager')
-const studyTips = require('../../utils/studyTips')
 
 Page({
   data: {
@@ -23,6 +22,7 @@ Page({
     partLearned: false, nextPartAvailable: false,
     reviewTasks: [],
     totalMarkedCount: 0,
+    currentMarkedCount: 0,    // ★ 当前词库标记词数（标记词入口用）
     partArray: [],
     // 多词库横滑
     allPlans: [],
@@ -134,10 +134,9 @@ Page({
         ]
       }
     ],
-    // ★ 场景3：3天未学习时的暖心召回提示
-    comebackTip: '',
     // ★ 份数动态调整弹窗（复用 part-picker 组件）
     showAdjustParts: false,
+    showMarkedBankPicker: false,   // ★ 标记词组成词本：份数选择弹窗
     adjustUnlearnedCount: 0,
     // ★ 底部 TabBar 动态留白（px）
     // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
@@ -179,7 +178,6 @@ Page({
       self.loadData()
       self.startReminder()
       self.setData({ tabBarPad: getTabBarPad() })
-      self._checkComeback()
       self._checkReviewReminder()
     }, 0)
   },
@@ -210,33 +208,6 @@ Page({
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 0 })
     }
-  },
-
-  /** ★ 场景3：3天未学习，展示暖心召回提示 */
-  _checkComeback() {
-    try {
-      var records = wx.getStorageSync('qb_checkin_records') || {}
-      var dates = Object.keys(records).sort().reverse()
-      if (dates.length === 0) {
-        this.setData({ comebackTip: '' })
-        return
-      }
-      var lastDate = new Date(dates[0] + 'T00:00:00')
-      var today = new Date()
-      today.setHours(0, 0, 0, 0)
-      var daysDiff = Math.floor((today.getTime() - lastDate.getTime()) / (24 * 3600 * 1000))
-      if (daysDiff >= 3) {
-        this.setData({ comebackTip: studyTips.getComebackTip() })
-      } else {
-        this.setData({ comebackTip: '' })
-      }
-    } catch (e) {
-      this.setData({ comebackTip: '' })
-    }
-  },
-
-  onDismissComeback() {
-    this.setData({ comebackTip: '' })
   },
 
   /* =============================================
@@ -395,6 +366,14 @@ Page({
           if (prog[wordId] && prog[wordId].marked) totalMarkedCount++
         }
       })
+      // ★ 当前词库的标记词数（标记词组成词本 / 复习标记词入口用）
+      var currentMarkedCount = 0
+      var curProg = dataManager.getProgress(currentBankId)
+      if (curProg) {
+        for (var mw in curProg) {
+          if (curProg[mw] && curProg[mw].marked) currentMarkedCount++
+        }
+      }
 
       this.setData({
         hasPlan: true,
@@ -412,6 +391,7 @@ Page({
         bankCompleted: plan && plan.plan.currentPart > (stats.partCount || 10),
         totalDueCount,
         totalMarkedCount,
+        currentMarkedCount,
         currentBankIcon,
         partWordCount,
         hasDueReview,
@@ -621,23 +601,85 @@ Page({
     this.loadData()
   },
 
-  /** ★ 待复习按钮：跳转到卡片式复习列表页 */
+  /** ★ 待复习按钮：跳转到卡片式复习列表页（无复习任务也放行——词库已学完的用户仍可用标记词功能） */
   onReviewMenu() {
-    const tasks = this.data.reviewTasks || []
-    if (tasks.length === 0) {
-      wx.showToast({ title: '暂无复习任务', icon: 'none' })
-      return
-    }
     wx.navigateTo({ url: '/pages/review-list/review-list' })
   },
 
   /** ★ 标记词复习：跳转 review 页面，标记词模式 */
   onMarkedReview() {
-    if (!this.data.totalMarkedCount) {
-      wx.showToast({ title: '暂无标记词', icon: 'none' })
+    if (!this.data.currentMarkedCount) {
+      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
       return
     }
     wx.navigateTo({ url: '/pages/review/review?markedReview=1' })
+  },
+
+  /** ★ 标记词组成词本 → 弹出份数选择（词库已学完也能用，不用进复习页） */
+  onMarkedBankStart() {
+    const bankId = dataManager.getCurrentBankId()
+    if (!this.data.currentMarkedCount) {
+      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
+      return
+    }
+    // ★ 若该标记词词本已存在且有学习进度 → 提示覆盖（重新生成 = 从第 1 遍重新开始）
+    const markedBankId = 'marked_' + bankId
+    const existPlan = dataManager.getStudyPlan(markedBankId)
+    if (existPlan) {
+      const progress = dataManager.getProgress(markedBankId)
+      let learned = 0
+      if (progress) {
+        for (const k in progress) {
+          if (progress[k] && progress[k].stage > 0) { learned++; break }
+        }
+      }
+      if (learned > 0) {
+        wx.showModal({
+          title: '已有标记词词本',
+          content: `「${existPlan.bankName}」已有学习进度，重新生成将从头开始完整 7 遍复习。是否继续？`,
+          confirmText: '重新生成',
+          confirmColor: '#3B82F6',
+          success: (res) => {
+            if (res.confirm) this.setData({ showMarkedBankPicker: true })
+          }
+        })
+        return
+      }
+    }
+    this.setData({ showMarkedBankPicker: true })
+  },
+
+  /** 份数选择器关闭 */
+  onMarkedBankPickerClose() {
+    this.setData({ showMarkedBankPicker: false })
+  },
+
+  /** ★ 确认组成词本 → 创建新词本 → 跳转学习页（重新走 7 遍） */
+  async onMarkedBankConfirm(e) {
+    const detail = (e && e.detail) || {}
+    const partCount = detail.count ? parseInt(detail.count) : 1
+    this.setData({ showMarkedBankPicker: false })
+    const bankId = dataManager.getCurrentBankId()
+    if (!bankId) {
+      wx.showToast({ title: '暂无词库', icon: 'none' })
+      return
+    }
+    const res = dataManager.createMarkedWordsBank(bankId, partCount, {
+      freqMode: detail.freqMode || 'concentrate',
+      noShuffle: !!detail.noShuffle
+    })
+    if (!res.success) {
+      wx.showToast({ title: res.error || '创建失败', icon: 'none' })
+      return
+    }
+    wx.showToast({ title: `已生成词本：${res.bankName}`, icon: 'none', duration: 1500 })
+    this.loadData()
+    // 稍作延迟跳转学习页第 1 份
+    const wordBanks = require('../../services/wordBanks')
+    const pkg = wordBanks.getBankPkg(res.bankId) || 'subpkg_bank1'
+    setTimeout(() => {
+      wx.redirectTo({ url: `/${pkg}/pages/study/study?part=1` })
+    }, 900)
   },
 
   /** 切换到指定词库（多词库横滑） */
@@ -997,16 +1039,9 @@ Page({
     }
   },
 
-  /** ③ 模拟长时间未登录（4天） */
+  /** ③ 模拟长时间未登录（4天）— 召回横幅已下线，保留按钮入口避免调试面板报错 */
   onDebugSimulateInactive() {
-    var fourDaysAgo = Date.now() - 4 * 24 * 3600 * 1000
-    wx.setStorageSync('lastStudyTime', fourDaysAgo)
-    console.log('[debug] 上次学习时间已修改为 4 天前，请返回首页查看是否有复习提醒卡片。')
-    wx.showToast({ title: '已模拟4天未学习，刷新中', icon: 'none' })
-    var self = this
-    setTimeout(function () {
-      self._checkComeback()
-    }, 800)
+    wx.showToast({ title: '召回横幅已下线', icon: 'none' })
   },
 
   /** ④ 重置订阅状态 */

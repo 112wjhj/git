@@ -16,6 +16,7 @@ var aiArticleService = require('../../services/aiArticleService')
 var { getTabBarPad } = require('../../utils/tabBarPad')
 var shareImageManager = require('../../utils/shareImageManager')
 var ttsService = require('../../services/ttsService')
+var lifeStories = require('../../utils/lifeStories')
 
 Page({
   data: {
@@ -25,6 +26,9 @@ Page({
     isPro: false,
     canGenerate: false,
     isGenreVip: false,
+    selectedMarvelRole: 'auto',   // ★ 漫威风格选中角色（auto=智能匹配）
+    showMarvelRoles: false,        // ★ 漫威风格时展开角色选择器
+    marvelRoles: [],                // ★ 漫威角色列表（onLoad 从 service 注入）
     todayGenre: null,
     // ===== 选词（今日所学单词展示 + 跳转独立页面） =====
     selectedMap: {},               // { word: true }
@@ -40,6 +44,7 @@ Page({
     showBilingDetail: false,
     showGrammarList: false,     // 句型列表折叠
     showTenseList: false,       // 时态列表折叠
+    lifeStory: null,            // ★ 人生体验：当前推荐的身份（选 life 风格时随机生成）
 
     // ===== 语法句型选择（付费） =====
     grammarOptions: [
@@ -82,14 +87,15 @@ Page({
     showStats: false,
     isFavorited: false,
     paragraphs: [],
-    // ★ 全屏阅读器（"蜘蛛侠"风格专属）
+    // ★ 全屏阅读器（漫威英雄风格专属，按角色主题化）
     fullscreenReader: false,
 
     fsParagraphs: [],   // 全屏阅读正文（简化版段落）
     fsTitle: '',
-    fsTheme: 'spiderman',   // ★ 全屏阅读主题（仅剩蜘蛛侠）
-    fsTopTitle: '蜘蛛侠',
+    fsTheme: 'marvel',   // ★ 全屏阅读主题（漫威英雄）
+    fsTopTitle: '漫威英雄',
     fsSubTitle: '',
+    fsRoleTheme: null,   // ★ 角色主题色 {bgTop,bgBottom}（canvas 背景用）
     fsGolden: '',
     fsGoldenZh: '',
     fsStatusBarH: 0,    // 状态栏高度（刘海屏适配）
@@ -147,7 +153,8 @@ Page({
   onLoad(options) {
     var genres = aiArticleService.getAllGenres()
     var todayGenre = aiArticleService.getTodayGenre()
-    this.setData({ genres: genres, todayGenre: todayGenre })
+    var marvelRoles = aiArticleService.MARVEL_ROLES || []
+    this.setData({ genres: genres, todayGenre: todayGenre, marvelRoles: marvelRoles })
 
     // ★ 严格分享验证：从群卡片点回（冷启动）会带 shareTicket
     //   → getShareInfo 解密 → 云函数 verifyShare 验证通过才解锁（点分享按钮本身不会解锁）
@@ -273,11 +280,35 @@ Page({
   // ===== 数据初始化 =====
 
   // ===== ★ 全屏阅读器（"蜘蛛侠"风格专属） =====
-  _openFullscreenReader(prepared) {
+  _openFullscreenReader(prepared, genre, roleKey) {
     if (!prepared || !prepared.paragraphs) return
     var self = this
-    // ★ 仅剩蜘蛛侠热点主题（去你的岛已下线）
-    var fsTheme = 'spiderman'
+    // ★ 主题化：漫威英雄 → 按所选角色换主题（背景渐变 + 标题）；其他 → 默认深色
+    //   角色主题色定义在前端 aiArticleService.MARVEL_ROLES（theme.bgTop/bgBottom）
+    var fsTheme = 'marvel'
+    var fsTopTitle = '漫威英雄'
+    var fsSubTitle = '—— 超级英雄的原创故事 ——'
+    var roleTheme = null
+    var roleLabel = ''
+    if (genre && genre.key === 'marvel') {
+      try {
+        var roles = aiArticleService.MARVEL_ROLES || []
+        var rk = roleKey || ''
+        for (var ri = 0; ri < roles.length; ri++) {
+          if (roles[ri].key === rk || (rk === 'auto' && roles[ri].key === 'auto')) {
+            if (roles[ri].key !== 'auto') {
+              roleTheme = roles[ri].theme || null
+              roleLabel = roles[ri].label || ''
+            }
+            break
+          }
+        }
+      } catch (e) {}
+      if (roleLabel) {
+        fsTopTitle = roleLabel
+        fsSubTitle = '—— 你成为 ' + roleLabel + ' 的原创故事 ——'
+      }
+    }
     // ★ 打开全屏阅读器时，关闭可能残留的海报弹层 + 重置预览弹层
     //   （用户反馈：长按时出现"半屏海报"——那是之前点"炫耀一下"没关，被误当成截图）
     this.setData({ posterShow: false, fsPreviewShow: false, fsPreviewPath: '', fsSparkling: false })
@@ -336,9 +367,10 @@ Page({
     this.setData({
       fullscreenReader: true,
       fsTheme: fsTheme,
-      // ★ 主题标题/副标题：蜘蛛侠
-      fsTopTitle: '蜘蛛侠',
-      fsSubTitle: '—— 如果你是蜘蛛侠 ——',
+      // ★ 主题标题/副标题：按角色
+      fsTopTitle: fsTopTitle,
+      fsSubTitle: fsSubTitle,
+      fsRoleTheme: roleTheme,   // 角色主题色（canvas 背景用）
       fsParagraphs: fsParas,
       fsTitle: prepared.title || '',
       fsGolden: prepared.goldenLine || '',
@@ -455,10 +487,17 @@ Page({
 
   /** ★ 渐变背景（蜘蛛侠：红蓝；暗色为深色版）+ 极简装饰圆 */
   _fsDrawBg(ctx, W, H, dark, theme) {
-    var isSpider = theme === 'spiderman'
+    var isSpider = theme === 'spiderman'   // 兼容旧版（已不触发）
+    var isMarvel = theme === 'marvel'
+    // ★ 漫威英雄：用所选角色的主题色（fsRoleTheme），无角色信息时退回蜘蛛侠红蓝
+    var roleTheme = (isMarvel && this.data.fsRoleTheme) || null
     var grad = ctx.createLinearGradient(0, 0, W * 0.3, H)
-    if (isSpider) {
-      // ★ 蜘蛛侠：红蓝渐变（漫威英雄色）
+    if (roleTheme) {
+      grad.addColorStop(0, roleTheme.bgTop || '#1a1a2e')
+      grad.addColorStop(0.5, roleTheme.bgBottom || roleTheme.bgTop || '#16213e')
+      grad.addColorStop(1, roleTheme.bgTop || '#1a1a2e')
+    } else if (isSpider || (isMarvel && !roleTheme)) {
+      // ★ 蜘蛛侠/漫威默认：红蓝渐变（漫威英雄色）
       if (dark) {
         grad.addColorStop(0, '#0F2A66')
         grad.addColorStop(0.4, '#1D4ED8')
@@ -481,8 +520,8 @@ Page({
     }
     ctx.fillStyle = grad
     ctx.fillRect(0, 0, W, H)
-    // ★ 蜘蛛侠：红色蛛网装饰圆 + 底部城市剪影（原创几何，非版权形象）
-    if (isSpider) {
+    // ★ 蜘蛛侠/漫威：红色蛛网装饰圆 + 底部城市剪影（原创几何，非版权形象）
+    if (isSpider || isMarvel) {
       ctx.strokeStyle = 'rgba(255,71,87,0.30)'   // ★ 红色蛛网
       ctx.lineWidth = 1.5
       ctx.beginPath(); ctx.arc(W * 0.88, H * 0.12, W * 0.28, 0, Math.PI * 2); ctx.stroke()
@@ -633,8 +672,8 @@ Page({
     var availH = H - footerH - 10
 
     // ★ 配色（与阅读器渐变背景协调，保证对比度）
-    //   ★ 蜘蛛侠主题：背景是深红蓝 → 强制用浅色文字（即使日间模式）
-    var isSpider = d.fsTheme === 'spiderman'
+    //   ★ 漫威英雄主题：背景是深色角色色 → 强制用浅色文字（即使日间模式）
+    var isSpider = d.fsTheme === 'spiderman' || d.fsTheme === 'marvel'
     var C = (dark || isSpider) ? {
       brand: 'rgba(255,255,255,0.70)', title: '#FFFFFF', sub: 'rgba(255,255,255,0.65)',
       cardBg: 'rgba(10,15,30,0.40)', cardBd: 'rgba(255,255,255,0.15)', para: 'rgba(255,255,255,0.96)',
@@ -852,7 +891,8 @@ Page({
 
   /** ★ 从普通视图进入全屏阅读器（仅蜘蛛侠风格） */
   onOpenReaderFromView() {
-    this._openFullscreenReader(this.data.article)
+    var genre = this.data.articleGenre || null
+    this._openFullscreenReader(this.data.article, genre, this.data.selectedMarvelRole)
   },
 
   _initData() {
@@ -1061,7 +1101,8 @@ Page({
 
   onGenreSelect(e) {
     var key = e.currentTarget.dataset.key
-    // ★ 推荐(biling) 所有用户可用；会员专属风格(kaoyan/ielts) 仅会员；其他普通风格所有用户可用
+    // ★ 会员专属风格(kaoyan/ielts) 仅会员；漫威英雄(mavel)是热点主题：所有用户可用，
+    //   免费用户每天 1 次 + 分享解锁（额度限制在 onGenerate 里走 _checkHotQuota）
     if (key === 'kaoyan' || key === 'ielts') {
       if (!this.data.isGenreVip) {
         this.setData({ showPaywall: true })
@@ -1070,11 +1111,31 @@ Page({
     }
     this.setData({
       selectedGenre: key,
+      showMarvelRoles: key === 'marvel',
+      selectedMarvelRole: key === 'marvel' ? (this.data.selectedMarvelRole || 'auto') : 'auto',
+      // ★ 人生体验：选该风格时随机推荐一个身份
+      lifeStory: key === 'life' ? (this.data.lifeStory || lifeStories.getRandomLifeStory()) : this.data.lifeStory,
       showGenreMatch: false
     })
   },
 
+  /** ★ 人生体验：换一个身份 */
+  onShuffleLifeStory() {
+    var next = lifeStories.getRandomLifeStory()
+    // 避免和当前重复
+    if (this.data.lifeStory && next.key === this.data.lifeStory.key) {
+      next = lifeStories.getRandomLifeStory()
+    }
+    this.setData({ lifeStory: next })
+  },
+
   // ===== ★ 语法句型选择（付费） =====
+
+  // ★ 漫威英雄角色选择（仅漫威风格下展示）
+  onMarvelRoleSelect(e) {
+    var roleKey = e.currentTarget.dataset.key
+    this.setData({ selectedMarvelRole: roleKey })
+  },
 
   onToggleGrammarPanel() {
     this.setData({ showGrammarPanel: !this.data.showGrammarPanel })
@@ -1188,9 +1249,9 @@ Page({
     // ★ 免费用户每日 AI 短文限额：每天 1 次（会员/词库解锁用户不限）
     //   判断依据：reason 为 share（分享试用）或 free 时受限；monthly/lifetime/bank 不限
     if (check.reason === 'share' || check.reason === 'free') {
-      // ★ 热点主题（蜘蛛侠）：每日免费 1 次，第 2 次起分享解锁
-      var isHotTheme = this.data.selectedGenre === 'spiderman' ||
-        (this.data.selectedGenre === 'biling' && this._pendingGenreHint === 'spiderman')
+      // ★ 热点主题（漫威英雄）：每日免费 1 次，第 2 次起分享解锁
+      var isHotTheme = this.data.selectedGenre === 'marvel' ||
+        (this.data.selectedGenre === 'biling' && this._pendingGenreHint === 'marvel')
       if (isHotTheme) {
         if (!this._checkHotQuota()) return
       } else {
@@ -1225,6 +1286,9 @@ Page({
 
       var opts = {
         genreKey: genreKey,
+        role: this.data.selectedGenre === 'marvel' ? this.data.selectedMarvelRole : '',
+        // ★ 人生体验：把随机推荐的身份传给云函数写剧本
+        lifeStory: genreKey === 'life' ? this.data.lifeStory : undefined,
         count: this.data.selectedCount,
         grammar: grammarKeys.length > 0 ? grammarKeys : undefined,
         useGateway: !!this._useGatewayAndRetry  // ★ 用户确认后走资源点
@@ -1245,9 +1309,9 @@ Page({
       if (res.ok) {
         // ★ 生成成功：确认当日额度 +1（免费用户每日 1 次限制）
         this._confirmDailyArticle()
-        // ★ 热点主题（蜘蛛侠）：确认额度（每日免费 1 次，第 2 次起分享解锁）
+        // ★ 热点主题（漫威英雄）：确认额度（每日免费 1 次，第 2 次起分享解锁）
         var genGenre = res.data && res.data.genre && res.data.genre.key
-        if (genGenre === 'spiderman') {
+        if (genGenre === 'marvel') {
           this._confirmHotDaily()
         }
         var prepared = aiArticleService.prepareForReader(res.data)
@@ -1275,10 +1339,11 @@ Page({
           wx.pageScrollTo({ selector: '#article-section', duration: 300 })
         }, 100)
 
-        // ★ "蜘蛛侠"风格：自动进入全屏阅读器（背景图 + 沉浸阅读，方便截图分享）
+        // ★ "漫威英雄"风格：自动进入全屏阅读器（角色主题背景 + 沉浸阅读，方便截图分享）
         var genreKey2 = res.data.genre ? res.data.genre.key : ''
-        if (genreKey2 === 'spiderman') {
-          this._openFullscreenReader(prepared)
+        if (genreKey2 === 'marvel') {
+          // ★ 用云函数返回的实际角色（用户指定或 auto 自动匹配的），保证主题色/标题正确
+          this._openFullscreenReader(prepared, res.data.genre, res.data.role || this.data.selectedMarvelRole)
         }
       } else {
         this.setData({ generating: false })
@@ -1376,21 +1441,22 @@ Page({
     try {
       // ★ 兼容旧 key：迁移 qb_qunidao_daily_ 的当日用量到新 key（合并计算，防止旧版本已用额度丢失）
       var oldKey = 'qb_qunidao_daily_' + todayStr
-      var oldUsed = wx.getStorageSync(oldKey) || 0
       var used = wx.getStorageSync(key) || 0
+      var oldUsed = wx.getStorageSync(oldKey) || 0
+      // ★ 旧蜘蛛侠独立额度 qb_hot_daily_ 本身就是这个 key（蜘蛛侠并入漫威后共用），无需迁移
       if (oldUsed > 0 && used === 0) {
         used = oldUsed
         wx.setStorageSync(key, oldUsed)
         wx.setStorageSync(oldKey, 0)
       }
       if (used >= 1) {
-        // 今天已用过免费额度 → 弹分享解锁弹窗（蜘蛛侠；严格验证：分享到群 + 从群卡片点回才解锁）
+        // 今天已用过免费额度 → 弹分享解锁弹窗（漫威英雄；严格验证：分享到群 + 从群卡片点回才解锁）
         this._shareUnlockMode = 'hot'
         this.setData({
           showQunidaoShare: true,
-          qdShareIcon: '🕷️',
-          qdShareTitle: '蜘蛛侠',
-          qdShareDesc: '今天热点主题（蜘蛛侠）已免费生成 1 篇啦。分享到微信群，从群卡片点回小程序即可解锁再生成 1 篇'
+          qdShareIcon: '🦸',
+          qdShareTitle: '漫威英雄',
+          qdShareDesc: '今天热点主题（漫威英雄）已免费生成 1 篇啦。分享到微信群，从群卡片点回小程序即可解锁再生成 1 篇'
         })
         return false
       }

@@ -271,6 +271,7 @@ async function cleanExpiredCache() {
 
 exports.main = async (event) => {
   var { bankId, genre, unusedWords, usedWords, sessionId, useGateway, mode, grammar } = event
+  var role = event.role || ''  // ★ 漫威风格的角色 key（auto 或具体英雄）
 
   // ★ 用户确认后走资源点
   if (useGateway) {
@@ -280,8 +281,11 @@ exports.main = async (event) => {
   // ★ 生成模式：coverage（单词覆盖优先，默认）/ beauty（故事优美优先）
   var genMode = (mode === 'beauty') ? 'beauty' : 'coverage'
 
-  // ★ 专项训练：指定句型/时态（如 relative → 定语从句；present_simple → 一般现在时）
+  // ★ 专项训练：指定句型/时态（v2.3 支持多选，逗号分隔，如 "modal_perfect,absolute,mixed_conditional"）
   var specialGrammar = grammar || ''
+  var grammarKeys = specialGrammar
+    ? String(specialGrammar).split(',').map(function (k) { return k.trim() }).filter(Boolean)
+    : []
   var GRAMMAR_LABEL_MAP = {
     'relative': '定语从句', 'adverbial': '状语从句', 'passive': '被动语态',
     'subjunctive': '虚拟语气', 'inversion': '倒装句', 'emphatic': '强调句',
@@ -303,12 +307,14 @@ exports.main = async (event) => {
   var TENSE_KEYS = ['present_simple', 'past_simple', 'present_perfect', 'past_perfect',
     'present_continuous', 'past_continuous', 'present_perfect_continuous', 'future_simple',
     'active_voice', 'passive_voice']
-  var specialGrammarLabel = GRAMMAR_LABEL_MAP[specialGrammar] || specialGrammar
-  var isTenseMode = TENSE_KEYS.indexOf(specialGrammar) >= 0
   // ★ 高级篇：语法点较复杂，需要"刻意突出 + 上下文解释"而非单纯堆砌
   var ADVANCED_KEYS = ['modal_perfect', 'absolute', 'mixed_conditional', 'prep_relative',
     'as_relative', 'appositive', 'ellipsis', 'parenthesis', 'not_until', 'perfect_participle']
-  var isAdvancedMode = ADVANCED_KEYS.indexOf(specialGrammar) >= 0
+  var specialGrammarLabels = grammarKeys.map(function (k) { return GRAMMAR_LABEL_MAP[k] || k })
+  var specialGrammarLabel = specialGrammarLabels.join('、')
+  // 时态模式：仅当单选且为时态时成立（多选时态无意义）
+  var isTenseMode = grammarKeys.length === 1 && TENSE_KEYS.indexOf(grammarKeys[0]) >= 0
+  var isAdvancedMode = grammarKeys.length > 0 && grammarKeys.every(function (k) { return ADVANCED_KEYS.indexOf(k) >= 0 })
 
   var words = unusedWords || event.wordList || []
   if (!words || !Array.isArray(words) || words.length === 0) {
@@ -382,9 +388,59 @@ exports.main = async (event) => {
     // ★ 《去你的岛》主题（蹭热度活动）：内核是"两种性格的错位" + 独特叙事结构
     qunidao: '关于"说不出口的爱"的凄美爱情故事（【内核】两个人明明相爱，却因性格错位走向遗憾：一方热烈直白、渴望回应和明确承诺，付出情绪价值也渴望情绪价值；另一方把爱藏在行动里、从不把喜欢说出口，给得出物质付出却给不出情绪回应。一个要"一句笃定的我爱你"，一个以为"做了就是爱"。【人物命名】女方用明确的女性英文名（如 Mia、Lily、Emma、Sophie、Nora），男方用明确的男性英文名（如 Jack、Noah、Ethan、Owen、Adam），禁止两个同性名或性别模糊的名字。【★ 叙事结构（必须遵守，防止流水账）】1. 悬念开场：第一段用具体场景/细节钩住读者（如"她走后的第182天，他还在楼下等她"），制造悬念，禁止抽象抒情开头；2. 记忆锚点：全文反复出现一个具象物件（未寄出的信、备用钥匙、凉掉的咖啡、翻旧的书）至少3次且含义递进；3. 转折揭示：中间至少一次反转（读者以为他冷漠，其实他在默默做某件事；或她从未真正怪过他），让前文细节突然有意义；4. 独特升华：不要复述电影桥段，结局要有自己的视角（遗憾是教会人珍惜当下的起点；爱不是不说，是说得太晚，但晚说总比不说好）；5. 细节质感：用感官细节写场景，对话有停顿和潜台词；6. 情绪曲线：情绪起伏转折，结尾温柔释然，让读者从中看到自己——那些没说出口的话，趁还来得及，去说吧【★ 金句原创约束】goldenLine 必须是本文原创、贴合本故事语境的一句话，严禁引用或复述网络流传语录、影视/视频台词、名人名言（如"世上并没有希望"这类流传句子），禁止任何网络能搜到原文的句子）'
   }
-  var genreText = genreMap[genre] || genreMap.story
+// ====== ★ 漫威英雄角色（marvel 风格专属）======
+// ★ IP 红线：角色名属迪士尼/漫威版权，仅生成原创剧情，严禁复述电影台词/漫画原文。
+var MARVEL_ROLE_GUIDES = {
+  'ironman': '主角是钢铁侠 Tony Stark：天才发明家、战甲飞行与掌心炮。第二人称"You are Tony Stark"，展现科技天才与责任担当。★原创剧情，禁复述电影台词。',
+  'spider': '主角是蜘蛛侠 Peter Parker：攀爬、射蛛丝、感知危险，信奉"能力越大责任越大"。第二人称，青年气息与牺牲精神。★原创剧情，禁复述电影台词。',
+  'captain': '主角是美国队长 Steve Rogers：超级战士、领袖、振金盾牌、正义与自由。第二人称，领袖气质与守护。★原创剧情，禁复述电影台词。',
+  'thor': '主角是雷神 Thor：雷神之锤、召唤雷霆、神话勇士、守护王国。第二人称，史诗基调与成长。★原创剧情，禁复述电影台词。',
+  'strange': '主角是奇异博士 Doctor Strange：魔法、维度、时间循环、传送门。第二人称，奇幻秘术与智慧牺牲。★原创剧情，禁复述电影台词。',
+  'panther': '主角是黑豹 T\'Challa：瓦坎达国王、振金战衣、部落守护者。第二人称，王者与丛林。★原创剧情，禁复述电影台词。',
+  'guardians': '主角是银河护卫队：星际小队、宇宙冒险、吵闹却讲义气。第二人称，星际冒险与团队羁绊。★原创剧情，禁复述电影台词。'
+}
 
-  var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写的文章简洁、自然、一次成型，不做多余思考。你深知用户需要尽快看到结果：请直接动笔，用平实准确的英语快速完成 350-600 词文章，避免华丽辞藻和反复推敲。你擅长分析单词常用度，让高频词构建骨架、目标词自然出现。当创作凄美爱情主题时，你同时懂得用平凡细节制造情感张力，结局温柔释然。'
+var MARVEL_ROLE_KEYWORDS = {
+  'ironman': ['technology','innovation','machine','iron','suit','armor','engineer','robot','weapon','genius','invent','design','circuit','system','laboratory','create','device','chip'],
+  'spider': ['climb','swing','leap','web','jump','agile','youth','young','responsibility','balance','sense','rescue','quick','rooftop','street'],
+  'captain': ['strength','power','protect','shield','leader','justice','freedom','brave','soldier','command','loyal','duty','honor','defend','stand'],
+  'thor': ['thunder','hammer','lightning','warrior','realm','glory','battle','mighty','storm','honor','god','legend','strike','powerful'],
+  'strange': ['mystic','dimension','magic','spell','time','portal','ancient','ritual','sorcery','reality','mystery','universe','clock','symbol'],
+  'panther': ['king','tribe','jungle','claw','stealth','kingdom','wisdom','tradition','warrior','forest','royal','nation','ancestor','masked'],
+  'guardians': ['galaxy','cosmic','universe','space','star','planet','adventure','crew','alien','voyage','orbit','nebula','frontier','team']
+}
+
+/** ★ 漫威角色服务端匹配（与前端 matchMarvelRole 同逻辑）*/
+function matchMarvelRoleServer(words) {
+  if (!words || !words.length) return ''
+  var lc = words.map(function (w) { return (w.word || w || '').toLowerCase() })
+  var best = null, bestScore = 0
+  for (var rk in MARVEL_ROLE_KEYWORDS) {
+    var kws = MARVEL_ROLE_KEYWORDS[rk], sc = 0
+    for (var ki = 0; ki < kws.length; ki++) {
+      for (var wi = 0; wi < lc.length; wi++) {
+        if (lc[wi] && lc[wi].indexOf(kws[ki]) >= 0) { sc++; break }
+      }
+    }
+    if (sc > bestScore) { bestScore = sc; best = rk }
+  }
+  return (best && bestScore >= 1) ? best : ''
+}
+
+
+    genreMap.marvel = '漫威英雄冒险故事（以漫威英雄为主角的原创冒险；★版权红线：严禁复述电影台词/漫画原文，剧情必须原创，角色性格与原著一致）'
+  var genreText = genreMap[genre] || genreMap.story
+  // ★ 漫威风格：把所选角色的设定 guide 拼进 genreText
+  if (genre === 'marvel') {
+    var mRoleKey = ''
+    if (role && role !== 'auto' && MARVEL_ROLE_GUIDES[role]) mRoleKey = role
+    if (!mRoleKey) mRoleKey = matchMarvelRoleServer(unusedWords || [])
+    if (mRoleKey && MARVEL_ROLE_GUIDES[mRoleKey]) {
+      genreText = genreText + ' 【角色设定】' + MARVEL_ROLE_GUIDES[mRoleKey]
+      console.log('[aiContextArticle] 漫威角色:', mRoleKey)
+    }
+  }
+var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写的文章简洁、自然、一次成型，不做多余思考。你深知用户需要尽快看到结果：请直接动笔，用平实准确的英语快速完成 350-600 词文章，避免华丽辞藻和反复推敲。你擅长分析单词常用度，让高频词构建骨架、目标词自然出现。当创作凄美爱情主题时，你同时懂得用平凡细节制造情感张力，结局温柔释然。'
 
   var userPrompt = [
     '基于以下"未使用"单词列表，创作一篇高质量的英语' + genreText + '。',
@@ -403,9 +459,11 @@ exports.main = async (event) => {
     (specialGrammar
       ? (isTenseMode
         ? '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料。全文必须统一使用该时态（贯穿始终，包括叙述、描写、对话），让读者在语境中反复接触该时态的动词形式和用法；tenseHighlights 里要重点标注这些时态；核心单词优先选择用在该时态句子中的单词'
-        : (isAdvancedMode
-          ? '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料（考试高频高阶语法）。全文使用该语法点 5 次以上，且每次出现都要自然融入故事、便于读者在语境中体会结构；grammarHighlights 里重点标注并解释该语法点的构成和含义；核心单词优先选择用在该语法点句子中的单词'
-          : '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料。文章必须大量使用该句型/语法（每段至少 2-3 处，全文 8 处以上），让读者在语境中反复接触；grammarHighlights 里要重点标注这些句型；核心单词优先选择用在该句型中的单词'))
+        : (grammarKeys.length > 1
+          ? '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的多语法点专项训练材料（考试高频语法）。请在这些语法点之间【自然穿插使用】，每个语法点至少出现 3 次且清晰可辨；grammarHighlights 里【逐一标注】每个语法点出现的句子（grammar 字段填对应的语法名称），并解释其构成和含义；核心单词优先选择用在这些语法点句子中的单词'
+          : (isAdvancedMode
+            ? '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料（考试高频高阶语法）。全文使用该语法点 5 次以上，且每次出现都要自然融入故事、便于读者在语境中体会结构；grammarHighlights 里重点标注并解释该语法点的构成和含义；核心单词优先选择用在该语法点句子中的单词'
+            : '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料。文章必须大量使用该句型/语法（每段至少 2-3 处，全文 8 处以上），让读者在语境中反复接触；grammarHighlights 里要重点标注这些句型；核心单词优先选择用在该句型中的单词')))
       : ''),
     '',
     '【核心单词选择规则（重要）】',
@@ -440,7 +498,7 @@ exports.main = async (event) => {
   userPrompt.push('    {"word": "单词", "frequency": "high/medium/low", "reason": "语法解释：该词在句中的语法作用/时态意义/语境重要性（如：过去式，因为描述过去的事；名词，因为前面有冠词an）", "pos": "noun/verb/adjective/adverb等"}')
   userPrompt.push('  ],')
   userPrompt.push('  "usedWordsInArticle": ["文章中实际使用的词库单词（小写）"],')
-  userPrompt.push('  "grammarHighlights": [{"sentence": "英文句子", "grammar": "语法名称", "explanation": "用法说明", "example": "一个例句"}],')
+  userPrompt.push('  "grammarHighlights": [{"sentence": "英文句子", "grammar": "语法名称", "phrase": "句中该语法的具体搭配短语（必须原样摘抄自句子，如 must have studied / With the exam approaching），用于前端词组级高亮", "explanation": "用法说明", "example": "一个例句"}],')
   userPrompt.push('  "tenseHighlights": [{"sentence": "英文句子", "tense": "时态名称", "explanation": "使用场景", "example": "一个例句"}],')
   userPrompt.push('  "sentencePatterns": [{"sentence": "英文句子", "pattern": "句型名称", "structure": "结构公式", "analysis": "本句分析", "example": "一个例句"}],')
   userPrompt.push('  "goldenLine": "结尾金句（一句直击情绪的英文，可分享可收藏）",')

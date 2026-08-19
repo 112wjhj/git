@@ -8,11 +8,13 @@
 const app = getApp()
 
 // ★ 专项训练分组（key 与云函数 GRAMMAR_LABEL_MAP 一致）
+//   multi: false = 单选（时态篇，全文统一时态，多选无意义）；true = 支持多选（句式/高级篇，可在一篇短文穿插使用）
 var TRAIN_GROUPS = [
   {
     name: '时态篇',
     desc: '全文统一使用该时态，读着读着就形成语感',
     icon: '/images/icons/clock.png',
+    multi: false,
     items: [
       { key: 'present_simple',   name: '一般现在时', desc: '习惯/事实/真理（do/does）' },
       { key: 'past_simple',      name: '一般过去时', desc: '过去发生的事（did）' },
@@ -26,8 +28,9 @@ var TRAIN_GROUPS = [
   },
   {
     name: '句式篇',
-    desc: '大量使用该句型，掌握结构举一反三',
+    desc: '大量使用该句型，可多选在同一篇短文穿插',
     icon: '/images/icons/book.png',
+    multi: true,
     items: [
       { key: 'relative',     name: '定语从句',   desc: 'which / who / that 修饰名词' },
       { key: 'adverbial',    name: '状语从句',   desc: 'when / because / although 表时间原因让步' },
@@ -43,8 +46,9 @@ var TRAIN_GROUPS = [
   },
   {
     name: '高级篇',
-    desc: '四六级/考研/雅思高频高阶语法，考试爱考',
+    desc: '四六级/考研/雅思高频高阶语法，可多选穿插',
     icon: '/images/icons/sparkle.png',
+    multi: true,
     items: [
       { key: 'modal_perfect',      name: '情态动词+完成式', desc: 'must/could/should have done 表推断与懊悔' },
       { key: 'absolute',           name: '独立主格',       desc: 'With the exam approaching... 长难句核心' },
@@ -60,12 +64,17 @@ var TRAIN_GROUPS = [
   }
 ]
 
+var MAX_SELECT = 3   // ★ 多选上限（避免 AI 负担过重）
+
 Page({
   data: {
     bankId: '',
     bankName: '',
     trainGroups: TRAIN_GROUPS,
-    expandedGroups: {}   // ★ 分组折叠状态：{ '时态篇': true/false }
+    expandedGroups: {},   // ★ 分组折叠状态：{ '时态篇': true/false }
+    selectedKeys: [],     // ★ 多选（句式篇/高级篇）已选语法 key
+    maxSelect: MAX_SELECT,
+    selectedNames: []     // ★ 已选中文名（底部按钮展示用）
   },
 
   onLoad(options) {
@@ -87,7 +96,7 @@ Page({
     this.setData({ expandedGroups: expanded })
   },
 
-  /** ★ 选择时态/句型 → 跳转短文生成（专项训练模式） */
+  /** ★ 时态篇：单选，点击直接跳转生成（全文统一时态） */
   onSelectGrammar(e) {
     var key = e.currentTarget.dataset.key
     var name = e.currentTarget.dataset.name || ''
@@ -97,6 +106,50 @@ Page({
         '&bankName=' + encodeURIComponent(this.data.bankName) +
         '&grammar=' + key +
         '&grammarLabel=' + encodeURIComponent(name)
+    })
+  },
+
+  /** ★ 句式篇/高级篇：多选（最多 MAX_SELECT 个），可在一篇短文穿插使用 */
+  onToggleGrammar(e) {
+    var key = e.currentTarget.dataset.key
+    var name = e.currentTarget.dataset.name || ''
+    if (!key) return
+    var selected = this.data.selectedKeys.slice()
+    var idx = selected.indexOf(key)
+    if (idx >= 0) {
+      selected.splice(idx, 1)
+    } else {
+      if (selected.length >= this.data.maxSelect) {
+        wx.showToast({ title: '最多选 ' + this.data.maxSelect + ' 个语法点', icon: 'none' })
+        return
+      }
+      selected.push(key)
+    }
+    // 计算已选中文名（按选择顺序）
+    var names = []
+    for (var i = 0; i < selected.length; i++) {
+      var found = ''
+      TRAIN_GROUPS.forEach(function (g) {
+        if (found) return
+        g.items.forEach(function (it) { if (it.key === selected[i]) found = it.name })
+      })
+      names.push(found)
+    }
+    this.setData({ selectedKeys: selected, selectedNames: names })
+  },
+
+  /** ★ 多选开始生成：跳转短文生成（grammar 逗号分隔传多个语法点） */
+  onStartGenerate() {
+    var selected = this.data.selectedKeys
+    if (selected.length === 0) {
+      wx.showToast({ title: '请先选择语法点', icon: 'none' })
+      return
+    }
+    wx.navigateTo({
+      url: '/pages/practice-article/practice-article?bankId=' + this.data.bankId +
+        '&bankName=' + encodeURIComponent(this.data.bankName) +
+        '&grammar=' + selected.join(',') +
+        '&grammarLabel=' + encodeURIComponent(this.data.selectedNames.join('、'))
     })
   },
 

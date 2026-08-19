@@ -120,6 +120,37 @@
           <text class="genre-hot-tag" wx:if="{{item.hot}}">🔥热门</text>
         </view>
       </scroll-view>
+
+      <!-- ★ 漫威英雄角色选择（仅漫威风格下展开；版权IP，原创剧情） -->
+      <view class="marvel-roles" wx:if="{{showMarvelRoles && selectedGenre === 'marvel'}}">
+        <view class="marvel-roles-title"><text class="marvel-roles-icon">🦸</text>选择英雄角色（默认智能匹配）</view>
+        <view class="marvel-roles-grid">
+          <view class="marvel-role {{selectedMarvelRole === item.key ? 'active' : ''}}"
+                wx:for="{{marvelRoles}}" wx:key="key" bindtap="onMarvelRoleSelect" data-key="{{item.key}}">
+            <view class="marvel-role-iconwrap" style="{{item.iconBg ? 'background:' + item.iconBg : ''}}">
+              <text class="marvel-role-emoji">{{item.emoji}}</text>
+            </view>
+            <text class="marvel-role-label">{{item.label}}</text>
+            <text class="marvel-role-en">{{item.en}}</text>
+          </view>
+        </view>
+        <text class="marvel-roles-tip">不选具体角色时，AI 会根据你的单词自动挑选最合适的英雄</text>
+      </view>
+
+      <!-- ★ 人生体验：身份推荐卡（仅"人生体验"风格下展示；可换一个） -->
+      <view class="life-story-card" wx:if="{{selectedGenre === 'life' && lifeStory}}">
+        <view class="ls-top">
+          <text class="ls-emoji">{{lifeStory.emoji}}</text>
+          <view class="ls-info">
+            <text class="ls-title">本期人生 · {{lifeStory.label}}</text>
+            <text class="ls-desc">{{lifeStory.desc}}</text>
+          </view>
+        </view>
+        <view class="ls-bottom">
+          <text class="ls-tag">{{lifeStory.type === 'history' ? '🌍 国外历史剧本' : '🏘 身边真实人生'}} · {{lifeStory.mood === 'cool' ? '⚡ 一路爽' : '💭 感悟向'}}</text>
+          <view class="ls-shuffle" bindtap="onShuffleLifeStory">🔄 换一个</view>
+        </view>
+      </view>
     </view>
 
     <!-- ===== ★ 语法句型选择（付费专属） ===== -->
@@ -198,8 +229,8 @@
           <view class="favorite-btn" catch:tap="onFavorite">
             <text>{{isFavorited ? '❤️ 已收藏' : '♡ 收藏'}}</text>
           </view>
-          <!-- ★ "蜘蛛侠"风格：全屏阅读入口 -->
-          <view class="fs-reader-btn" catch:tap="onOpenReaderFromView" wx:if="{{articleGenre && articleGenre.key === 'spiderman'}}">
+          <!-- ★ "漫威英雄"风格：全屏阅读入口 -->
+          <view class="fs-reader-btn" catch:tap="onOpenReaderFromView" wx:if="{{articleGenre && (articleGenre.key === 'marvel' || articleGenre.key === 'spiderman')}}">
             <text>📖 全屏阅读</text>
           </view>
           <view class="highlight-btn {{highlightMode ? 'active' : ''}}" catch:tap="onToggleHighlightMode">
@@ -383,15 +414,13 @@
   <!-- ★ 海报半屏弹层（下滑关闭，不跳转页面） -->
   <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
 
-  <!-- ★ 全屏阅读器（"蜘蛛侠"风格专属，覆盖全屏含 tab 栏） -->
-  <view class="fs-reader {{fsTheme === 'spiderman' ? 'fs-spider' : ''}}" wx:if="{{fullscreenReader}}" bindlongpress="onFsLongPress">
-    <!-- ★ 背景：纯 CSS 渐变（蜘蛛侠=红蓝）+ 极简装饰圆，无图片依赖 -->
-    <view class="fs-bg {{fsTheme === 'spiderman' ? 'fs-bg-spider' : ''}}">
+  <view class="fs-reader {{(fsTheme === 'spiderman' || fsTheme === 'marvel') ? 'fs-spider' : ''}}" wx:if="{{fullscreenReader}}" bindlongpress="onFsLongPress">
+    <view class="fs-bg {{(fsTheme === 'spiderman' || fsTheme === 'marvel') ? 'fs-bg-spider' : ''}}">
       <view class="fs-bg-circle fs-bg-c1"></view>
       <view class="fs-bg-circle fs-bg-c2"></view>
-      <view class="fs-web" wx:if="{{fsTheme === 'spiderman'}}"></view>
-      <view class="fs-web fs-web2" wx:if="{{fsTheme === 'spiderman'}}"></view>
-      <view class="fs-city" wx:if="{{fsTheme === 'spiderman'}}"></view>
+      <view class="fs-web" wx:if="{{fsTheme === 'spiderman' || fsTheme === 'marvel'}}"></view>
+      <view class="fs-web fs-web2" wx:if="{{fsTheme === 'spiderman' || fsTheme === 'marvel'}}"></view>
+      <view class="fs-city" wx:if="{{fsTheme === 'spiderman' || fsTheme === 'marvel'}}"></view>
     </view>
     <!-- 顶部：仅保留关闭按钮（主题标题随内容滚动）★ 分享弹层打开时文章内容保持可见 -->
     <view class="fs-topbar" style="padding-top: {{fsStatusBarH + 12}}px;">

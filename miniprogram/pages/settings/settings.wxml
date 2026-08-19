@@ -179,6 +179,18 @@
     </view>
   </view>
 
+  <!-- ★ 侵权投诉处理（漫威IP等第三方版权预留入口，便于快速下架） -->
+  <view class="section">
+    <view class="section-title"><image class="section-icon" src="/images/icons/lock.png" mode="aspectFit" />侵权投诉处理</view>
+    <view class="notify-card" bindtap="onShowCopyrightComplaint">
+      <view class="nc-info">
+        <view class="nc-title">第三方内容/版权侵权投诉</view>
+        <text class="nc-desc">若认为小程序的 AI 生成内容（如"漫威英雄"主题涉及的第三方角色/形象）侵犯您的版权，请点击查看投诉处理流程，我们收到有效通知后将尽快核实并下架相关内容。</text>
+      </view>
+      <text class="nc-arrow">›</text>
+    </view>
+  </view>
+
   <!-- 使用说明 -->
   <view class="section">
     <view class="notify-card" bindtap="onShowManual">

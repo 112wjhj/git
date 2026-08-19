@@ -60,6 +60,16 @@
 .sentence-en-words > text { font-size: 28rpx; color: #374151; }
 .word-bank { background: var(--color-primary-light); border-radius: 4rpx; padding: 0 4rpx; font-weight: 700; color: #1565C0; border-bottom: 2rpx solid var(--color-primary); }
 .word-bank:active { background: #BBDEFB; }
+/* ★ 语法搭配词组高亮：暖黄底 + 橙色，一眼看出核心句型 */
+.word-phrase {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border-radius: 6rpx;
+  padding: 0 6rpx;
+  font-weight: 800;
+  color: #B45309;
+  border-bottom: 3rpx solid #F59E0B;
+}
+.word-phrase:active { opacity: 0.8; }
 .word-clickable { color: #374151; }
 .word-clickable:active { background: var(--color-fill); border-radius: 4rpx; }
 /* 小圆点 */
@@ -80,6 +90,17 @@
 .kc-name { font-size: 24rpx; font-weight: 700; color: #1A1A2E; }
 .kc-structure { font-size: 22rpx; color: var(--color-primary); display: block; margin-top: 4rpx; }
 .kc-explanation { font-size: 22rpx; color: #6B7280; line-height: 1.5; display: block; margin-top: 4rpx; }
+/* ★ 知识卡片：语法搭配短语 */
+.kc-phrase {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #B45309;
+  background: #FEF3C7;
+  border-radius: 8rpx;
+  padding: 6rpx 12rpx;
+  display: inline-block;
+  margin-top: 8rpx;
+}
 .kc-example { font-size: 22rpx; color: #9CA3AF; font-style: italic; display: block; margin-top: 4rpx; }
 /* ★ 句子精讲 */
 .kc-analysis { font-size: 24rpx; color: #374151; line-height: 1.7; display: block; }
@@ -156,6 +177,8 @@
 .theme-dark .kc-explanation, .theme-dark .coverage-title, .theme-dark .kc-note-text, .theme-dark .cw-reason { color: var(--color-text-secondary); }
 .theme-dark .word-bank { color: var(--color-primary); }
 .theme-dark .word-bank:active { background: var(--color-primary-lighter); }
+.theme-dark .word-phrase { color: #FBBF24; background: rgba(245, 158, 11, 0.22); border-bottom-color: #F59E0B; }
+.theme-dark .kc-phrase { color: #FDE68A; background: rgba(245, 158, 11, 0.18); }
 .theme-dark .sentence-dot { background: var(--color-fill-hover); }
 .theme-dark .word-picker-entry, .theme-dark .rotation-progress { border-color: rgba(52,211,153,0.35); }
 .theme-dark .cw-item { border-color: var(--color-primary-lighter); }
@@ -192,3 +215,36 @@
   .wp-word { font-size: 22px; }
   .wp-meaning { font-size: 15px; }
 }
+
+/* ===== ★ 漫威英雄：锁定样式 + 角色选择器 ===== */
+.genre-item-locked { opacity: 0.55; position: relative; }
+.genre-item-locked::after {
+  content: "🔒"; position: absolute; top: 6rpx; right: 10rpx; font-size: 22rpx;
+}
+.genre-item-vip-tag {
+  position: absolute; top: 6rpx; right: 10rpx;
+  font-size: 18rpx; color: #fff; background: linear-gradient(135deg, #F59E0B, #D97706);
+  padding: 2rpx 8rpx; border-radius: 8rpx;
+}
+.genre-item-locked .genre-item-vip-tag { right: 34rpx; }
+
+.marvel-roles {
+  margin: 18rpx 0 8rpx; padding: 20rpx;
+  background: rgba(230, 36, 41, 0.06);
+  border: 1rpx solid rgba(230, 36, 41, 0.18); border-radius: 20rpx;
+}
+.marvel-roles-title { font-size: 26rpx; font-weight: 600; color: #E62429; margin-bottom: 16rpx; }
+.marvel-roles-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.marvel-role {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: calc((100% - 32rpx) / 3); padding: 18rpx 0;
+  background: #fff; border: 2rpx solid #eee; border-radius: 16rpx; transition: all 0.18s;
+}
+.marvel-role.active {
+  border-color: #E62429; background: rgba(230, 36, 41, 0.10);
+  box-shadow: 0 4rpx 16rpx rgba(230, 36, 41, 0.18);
+}
+.marvel-role-emoji { font-size: 44rpx; line-height: 1; }
+.marvel-role-label { font-size: 22rpx; color: #333; margin-top: 8rpx; }
+.marvel-role.active .marvel-role-label { color: #E62429; font-weight: 600; }
+.marvel-roles-tip { display: block; font-size: 22rpx; color: #9CA3AF; margin-top: 14rpx; }
