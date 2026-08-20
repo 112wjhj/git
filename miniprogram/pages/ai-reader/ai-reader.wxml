@@ -244,7 +244,7 @@
           <view class="paragraph">
             <view class="sentence-row">
               <view class="sentence-text" catch:tap="onWordTap">
-                <block wx:for="{{item.words}}" wx:for-item="w" wx:key="wordIndex">
+                <block wx:for="{{item.words}}" wx:for-item="w" wx:key="index">
                   <text
                     class="{{w.grammarType ? 'grammar-highlight' : (w.tenseType ? 'tense-highlight' : '')}} {{w.isInputWord ? 'input-word' : (w.word ? 'word-clickable' : '')}} {{highlightedWords[w.word] ? 'hl-marked' : ''}}"
                     data-word="{{w.word}}"

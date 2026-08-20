@@ -285,7 +285,19 @@ Page({
     // 也加入被纠正的用户消息中的单词
     messages.forEach(function (m) {
       if (m.role === 'user' && m.correction) {
-        // 提取用户消息中的核心单词
+        var text = typeof m.correction === 'string' ? m.correction : (m.content || '')
+        var tokens = text.match(/[A-Za-z']+/g) || []
+        tokens.forEach(function (t) {
+          var key = t.toLowerCase()
+          if (!wordMap[key]) {
+            wordMap[key] = {
+              word: t,
+              source: '你纠正后的',
+              example: text,
+              corrected: true
+            }
+          }
+        })
       }
     })
     var dialogWords = Object.keys(wordMap).map(function (k) { return wordMap[k] })

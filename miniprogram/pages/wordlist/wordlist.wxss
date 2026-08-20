@@ -54,6 +54,52 @@
   border: 1rpx solid var(--color-primary-lighter);
 }
 
+/* ===== 精准搜词 ===== */
+.search-bar {
+  padding: 12rpx 28rpx;
+  background: var(--color-card);
+  border-top: 1rpx solid var(--color-fill);
+  flex-shrink: 0;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: var(--color-fill);
+  border-radius: 18rpx;
+  padding: 10rpx 20rpx;
+}
+.search-icon {
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--color-text);
+  min-height: 40rpx;
+}
+.search-clear {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+  padding: 0 8rpx;
+  flex-shrink: 0;
+}
+.search-clear:active { opacity: 0.6; }
+/* ★ 搜索结果：份数标签 */
+.w-part-tag {
+  font-size: 18rpx;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-radius: 8rpx;
+  padding: 2rpx 10rpx;
+  margin-right: 8rpx;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
 /* ===== 筛选栏 ===== */
 .filter-bar {
   display: flex;

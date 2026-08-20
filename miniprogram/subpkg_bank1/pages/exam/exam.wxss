@@ -528,6 +528,9 @@
   border-bottom: 1rpx solid var(--color-divider);
   background: var(--color-card);
   transition: background 0.15s;
+  /* ★ 固定高度（px），虚拟列表占位计算依赖它 */
+  height: 52px;
+  box-sizing: border-box;
 }
 
 .wordlist-item:active {

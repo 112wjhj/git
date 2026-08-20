@@ -15,12 +15,10 @@
   <!-- 会员中心 -->
   <view class="section">
     <view class="section-title"><image class="section-icon" src="/images/icons/diamond.png" mode="aspectFit" />会员中心</view>
-    <view class="member-card {{vipLevel !== 'free' ? 'member-active' : ''}}">
+    <view class="member-card {{memberActive ? 'member-active' : ''}}">
       <view class="member-status">
         <text class="ms-label">当前状态</text>
-        <text class="ms-value" wx:if="{{vipLevel === 'monthly'}}">月卡会员</text>
-        <text class="ms-value" wx:elif="{{vipLevel === 'lifetime'}}">永久会员</text>
-        <text class="ms-value" wx:else>免费用户</text>
+        <text class="ms-value">{{vipLabel}}</text>
       </view>
       <view class="member-status" wx:if="{{vipLevel === 'monthly'}}">
         <text class="ms-label">到期时间</text>
@@ -31,7 +29,7 @@
         <view class="bank-tag" wx:for="{{bankUnlockList}}" wx:key="bankId">{{item.bankName}}</view>
       </view>
       <view class="member-btn" bindtap="onOpenVip">
-        {{vipLevel === 'free' ? '立即开通会员' : '续费 / 解锁更多词库'}}
+        {{vipBtnText}}
       </view>
     </view>
   </view>

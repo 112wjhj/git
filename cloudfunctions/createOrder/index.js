@@ -34,14 +34,17 @@ const PRICE_TABLE = {
 }
 
 // 小程序凭据（服务端代码，不下发客户端）
-const APPID = 'wxdc49f8391d23d436'
-const APPSECRET = '8ad749723c6f970f46e0f98718230802'
+// ★ 修复：密钥不再硬编码进源码，改为从 config.js / 环境变量读取（config.js 已加入 .gitignore，切勿提交）
+let _secretCfg = {}
+try { _secretCfg = require('./config') } catch (e) { _secretCfg = {} }
+const APPID = _secretCfg.APPID || process.env.APPID || ''
+const APPSECRET = _secretCfg.APPSECRET || process.env.APPSECRET || ''
 
 // 虚拟支付商户配置（服务端代码，不下发客户端）
-const OFFER_ID = '1450605591'
-const APP_KEYS = {
-  0: 'OxsANuRwSVXV817AuZSzs1gg1Ju7fq9V', // 现网
-  1: 'Yfm1TssUePT4p0Sv7Soo6wSEeCX6e8kC'  // 沙箱
+const OFFER_ID = _secretCfg.OFFER_ID || process.env.OFFER_ID || ''
+const APP_KEYS = _secretCfg.APP_KEYS || {
+  0: process.env.APP_KEY_PROD || '', // 现网
+  1: process.env.APP_KEY_SANDBOX || '' // 沙箱
 }
 
 /**

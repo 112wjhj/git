@@ -612,10 +612,11 @@ async function backup(opts) {
 }
 
 /** ★ 恢复补全：用本地词库缓存（qb_bank_{bankId}）给生词本补回 meaning/phonetic（备份时已瘦身） */
-function _enrichUnknownWords(words, bankId) {
+function _enrichUnknownWords(words, bankId, restoredBank) {
   try {
     if (!words || words.length === 0) return
-    var bankObj = require('./bankStorage').readBank(bankId)
+    // 优先使用传入的（本次备份恢复的）词库对象，否则回退到本地存储读取
+    var bankObj = (restoredBank && restoredBank.words) ? restoredBank : (require('./bankStorage').readBank(bankId) || null)
     if (!bankObj) return
     var list = bankObj.words ? bankObj.words : null
     if (!list) return
@@ -879,7 +880,10 @@ async function restore() {
     var writeVal = parsed.data[bk]
     // ★ 恢复补全：生词本从本地词库缓存补回 meaning/phonetic（备份时已瘦身）
     if (bk.indexOf('qb_unknown_words_') === 0 && Array.isArray(writeVal)) {
-      _enrichUnknownWords(writeVal, bk.substring('qb_unknown_words_'.length))
+      // ★ 修复：优先用本次备份里同词库的数据做补全，避免「先写 unknown_words 后写 bank」时读到旧词库导致缺释义/音标
+      var _bid = bk.substring('qb_unknown_words_'.length)
+      var _restoredBank = parsed.data['qb_bank_' + _bid]
+      _enrichUnknownWords(writeVal, _bid, _restoredBank)
     }
     // ★ 自定义词库 / 标记词词本：走 writeBank（超 950KB 自动分块），直接 setStorageSync 大单 key 会写失败
     if ((bk.indexOf('qb_bank_custom_') === 0 || bk.indexOf('qb_bank_marked_') === 0) && !/__\d+$/.test(bk) && writeVal && typeof writeVal === 'object') {

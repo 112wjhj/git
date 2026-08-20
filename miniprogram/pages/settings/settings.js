@@ -72,6 +72,9 @@ Page({
     exportBankName: '',
     // 会员中心
     vipLevel: 'free',
+    vipLabel: '免费用户',
+    vipBtnText: '立即开通会员',
+    memberActive: false,
     vipExpireText: '',
     bankUnlockList: [],
     showMemberPaywall: false,
@@ -137,8 +140,29 @@ Page({
       }
       bankList.push({ bankId: k, bankName: name })
     }
+    // ★ 会员状态文案：优先按会员等级，其次按词库解锁。
+    // 仅解锁词库的免费用户不应再显示"免费用户"，改为"词库永久会员"，消除"已解锁却显免费"的疑惑。
+    var vipLabel = '免费用户'
+    var vipBtnText = '立即开通会员'
+    var memberActive = false
+    if (vs.level === 'monthly') {
+      vipLabel = '月卡会员'
+      vipBtnText = '续费 / 解锁更多词库'
+      memberActive = true
+    } else if (vs.level === 'lifetime') {
+      vipLabel = '永久会员'
+      vipBtnText = '解锁更多词库'
+      memberActive = true
+    } else if (bankList.length > 0) {
+      vipLabel = '词库永久会员'
+      vipBtnText = '解锁更多词库'
+      memberActive = true
+    }
     this.setData({
       vipLevel: vs.level,
+      vipLabel: vipLabel,
+      vipBtnText: vipBtnText,
+      memberActive: memberActive,
       vipExpireText: expireText,
       bankUnlockList: bankList
     })
@@ -721,6 +745,20 @@ Page({
 
   /* ====== 维护工具（先选词库再操作，单词库时直接执行不弹选择） ====== */
 
+  /** ★ 从学习计划数组中按 bankId 查找计划与显示名（多处复用，消除重复查找） */
+  _findPlanByBankId(plans, bankId) {
+    for (var i = 0; i < plans.length; i++) {
+      if (plans[i].bankId === bankId) {
+        return {
+          bankId: bankId,
+          plan: plans[i].plan,
+          name: (plans[i].plan && plans[i].plan.bankName) || bankId
+        }
+      }
+    }
+    return null
+  },
+
   /** ★ 选择词库后执行（所有维护工具共用） */
   _selectBankAndRun(cb) {
     const plans = dataManager.getAllStudyPlans() || []
@@ -744,28 +782,18 @@ Page({
     // ★ 超过 6 个词库时 ActionSheet 放不下（微信限制最多 6 条），改用当前词库
     if (plans.length > 6) {
       var currentBankId = dataManager.getCurrentBankId()
-      var currentPlan = null
-      var currentName = ''
-      for (var i = 0; i < plans.length; i++) {
-        if (plans[i].bankId === currentBankId) {
-          currentPlan = plans[i].plan
-          currentName = items[i]
-          break
-        }
-      }
-      if (!currentPlan) {
+      var found = this._findPlanByBankId(plans, currentBankId)
+      if (!found) {
         // 当前词库不在学习计划中，取第一个
-        currentPlan = plans[0].plan
-        currentName = items[0]
-        currentBankId = plans[0].bankId
+        found = { bankId: plans[0].bankId, plan: plans[0].plan, name: items[0] }
       }
-      console.log('[settings] 词库数>6，使用当前词库:', currentBankId)
+      console.log('[settings] 词库数>6，使用当前词库:', found.bankId)
       wx.showModal({
         title: '确认操作词库',
-        content: '你正在学习 ' + plans.length + ' 个词库，将对当前词库「' + currentName + '」执行操作。',
+        content: '你正在学习 ' + plans.length + ' 个词库，将对当前词库「' + found.name + '」执行操作。',
         confirmText: '确认',
         success: function (res) {
-          if (res.confirm) cb(currentBankId, currentPlan, currentName)
+          if (res.confirm) cb(found.bankId, found.plan, found.name)
         }
       })
       return
@@ -781,17 +809,9 @@ Page({
         console.warn('[settings] ActionSheet 失败:', err.errMsg || err)
         // ActionSheet 失败（如用户取消或系统异常），降级使用当前词库
         var curBankId = dataManager.getCurrentBankId()
-        var curPlan = null
-        var curName = ''
-        for (var j = 0; j < plans.length; j++) {
-          if (plans[j].bankId === curBankId) {
-            curPlan = plans[j].plan
-            curName = items[j]
-            break
-          }
-        }
-        if (!curPlan) { curPlan = plans[0].plan; curName = items[0]; curBankId = plans[0].bankId }
-        cb(curBankId, curPlan, curName)
+        var cur = this._findPlanByBankId(plans, curBankId)
+        if (!cur) cur = { bankId: plans[0].bankId, plan: plans[0].plan, name: items[0] }
+        cb(cur.bankId, cur.plan, cur.name)
       }
     })
   },

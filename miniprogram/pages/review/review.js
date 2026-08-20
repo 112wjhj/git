@@ -372,13 +372,18 @@ Page({
     return (this._markedParts && this._markedParts.length ? this._markedParts.join(',') : 'all') + '|' + (this._markedSort || 'desc')
   },
 
+  _getMarkedProgressKey() {
+    // ★ 修复：标记词复习进度原本使用全局 key，跨词库会串数据；改为按当前词库隔离
+    return 'marked_words_review_progress_' + (dataManager.getCurrentBankId() || 'default')
+  },
+
   _getMarkedReviewProgress() {
-    try { return wx.getStorageSync('marked_words_review_progress') || {} } catch (e) { return {} }
+    try { return wx.getStorageSync(this._getMarkedProgressKey()) || {} } catch (e) { return {} }
   },
 
   _saveMarkedReviewProgress(idx, total) {
     try {
-      wx.setStorageSync('marked_words_review_progress', {
+      wx.setStorageSync(this._getMarkedProgressKey(), {
         currentIndex: idx, total: total, time: Date.now(),
         filterKey: this._getMarkedFilterKey()
       })
@@ -386,7 +391,7 @@ Page({
   },
 
   _clearMarkedReviewProgress() {
-    try { wx.removeStorageSync('marked_words_review_progress') } catch (e) {}
+    try { wx.removeStorageSync(this._getMarkedProgressKey()) } catch (e) {}
   },
 
   loadWords(type, part, skipTimeCheck) {

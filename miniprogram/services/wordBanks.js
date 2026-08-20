@@ -28,6 +28,8 @@ const BANK_META = [
   { id: 'pets3',       name: '公共英语三级',   count: 3590,  pkg: 'subpkg_bank4', cat: 'xueli' },
   { id: 'awl',        name: 'AWL 学术核心词',  count: 2242, pkg: 'subpkg_bank3', cat: 'tongyong' },
   { id: 'bnc3000',    name: '高频核心词（语料库排行）', count: 2919, pkg: 'subpkg_bank3', cat: 'tongyong' },
+  { id: 'oxford3000', name: '牛津3000核心词（权威）',   count: 3344, pkg: 'subpkg_bank3', cat: 'tongyong' },
+  { id: 'coca20000',  name: 'COCA 美式高频 20000 词',   count: 20000, pkg: 'subpkg_bank3', cat: 'tongyong' },
 ]
 
 // ★ 词库分类（词库广场按此分组展示，找词库更方便）
@@ -83,7 +85,7 @@ const FILE_MAP_KEY = 'qb_cloud_file_map'
 const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
 const ENV_ID = 'cloud1-d8gj73kil262dd09a'
 
-const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan', 'awl', 'bnc3000', 'kydg']
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan', 'awl', 'bnc3000', 'oxford3000', 'coca20000', 'kydg']
 const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
 // 公共例句文件 key（单独存储，多词库共享）
 const COMMON_EXAMPLES_KEY = '_common_examples'

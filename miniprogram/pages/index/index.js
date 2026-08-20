@@ -136,7 +136,6 @@ Page({
     ],
     // ★ 份数动态调整弹窗（复用 part-picker 组件）
     showAdjustParts: false,
-    showMarkedBankPicker: false,   // ★ 标记词组成词本：份数选择弹窗
     adjustUnlearnedCount: 0,
     // ★ 底部 TabBar 动态留白（px）
     // 默认 80px，onShow 时 getTabBarPad() 覆盖为实际值
@@ -604,82 +603,6 @@ Page({
   /** ★ 待复习按钮：跳转到卡片式复习列表页（无复习任务也放行——词库已学完的用户仍可用标记词功能） */
   onReviewMenu() {
     wx.navigateTo({ url: '/pages/review-list/review-list' })
-  },
-
-  /** ★ 标记词复习：跳转 review 页面，标记词模式 */
-  onMarkedReview() {
-    if (!this.data.currentMarkedCount) {
-      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
-      return
-    }
-    wx.navigateTo({ url: '/pages/review/review?markedReview=1' })
-  },
-
-  /** ★ 标记词组成词本 → 弹出份数选择（词库已学完也能用，不用进复习页） */
-  onMarkedBankStart() {
-    const bankId = dataManager.getCurrentBankId()
-    if (!this.data.currentMarkedCount) {
-      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
-      return
-    }
-    // ★ 若该标记词词本已存在且有学习进度 → 提示覆盖（重新生成 = 从第 1 遍重新开始）
-    const markedBankId = 'marked_' + bankId
-    const existPlan = dataManager.getStudyPlan(markedBankId)
-    if (existPlan) {
-      const progress = dataManager.getProgress(markedBankId)
-      let learned = 0
-      if (progress) {
-        for (const k in progress) {
-          if (progress[k] && progress[k].stage > 0) { learned++; break }
-        }
-      }
-      if (learned > 0) {
-        wx.showModal({
-          title: '已有标记词词本',
-          content: `「${existPlan.bankName}」已有学习进度，重新生成将从头开始完整 7 遍复习。是否继续？`,
-          confirmText: '重新生成',
-          confirmColor: '#3B82F6',
-          success: (res) => {
-            if (res.confirm) this.setData({ showMarkedBankPicker: true })
-          }
-        })
-        return
-      }
-    }
-    this.setData({ showMarkedBankPicker: true })
-  },
-
-  /** 份数选择器关闭 */
-  onMarkedBankPickerClose() {
-    this.setData({ showMarkedBankPicker: false })
-  },
-
-  /** ★ 确认组成词本 → 创建新词本 → 跳转学习页（重新走 7 遍） */
-  async onMarkedBankConfirm(e) {
-    const detail = (e && e.detail) || {}
-    const partCount = detail.count ? parseInt(detail.count) : 1
-    this.setData({ showMarkedBankPicker: false })
-    const bankId = dataManager.getCurrentBankId()
-    if (!bankId) {
-      wx.showToast({ title: '暂无词库', icon: 'none' })
-      return
-    }
-    const res = dataManager.createMarkedWordsBank(bankId, partCount, {
-      freqMode: detail.freqMode || 'concentrate',
-      noShuffle: !!detail.noShuffle
-    })
-    if (!res.success) {
-      wx.showToast({ title: res.error || '创建失败', icon: 'none' })
-      return
-    }
-    wx.showToast({ title: `已生成词本：${res.bankName}`, icon: 'none', duration: 1500 })
-    this.loadData()
-    // 稍作延迟跳转学习页第 1 份
-    const wordBanks = require('../../services/wordBanks')
-    const pkg = wordBanks.getBankPkg(res.bankId) || 'subpkg_bank1'
-    setTimeout(() => {
-      wx.redirectTo({ url: `/${pkg}/pages/study/study?part=1` })
-    }, 900)
   },
 
   /** 切换到指定词库（多词库横滑） */

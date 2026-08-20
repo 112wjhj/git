@@ -235,8 +235,10 @@ var _transferCache = {}
 
 /** 每日盲盒：按日期稳定轮换文体（同一天主题不变） */
 function getTodayGenre() {
+  // ★ 优化：用本地年月日整数索引，避免 getTime()/86400000 受时区与毫秒精度影响导致的"提前/滞后跳变"
   var d = new Date()
-  var dayIndex = Math.floor(d.getTime() / (24 * 3600 * 1000)) % GENRES.length
+  var dayKey = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()
+  var dayIndex = dayKey % GENRES.length
   return GENRES[dayIndex]
 }
 
@@ -277,22 +279,25 @@ function matchGenre(words) {
   // 统计每种风格的命中数
   var scores = {}
   var hitWords = {}  // genreKey → [matched words]
+  // ★ 优化：预构建每种风格的关键词集合（Set 查找 O(1)，避免三重嵌套循环）
+  var genreSets = {}
   for (var gk in GENRE_KEYWORDS) {
     scores[gk] = 0
     hitWords[gk] = []
+    var set = Object.create(null)
+    var kws = GENRE_KEYWORDS[gk]
+    for (var ki = 0; ki < kws.length; ki++) set[kws[ki]] = true
+    genreSets[gk] = set
   }
 
   for (var i = 0; i < words.length; i++) {
     var w = (words[i].word || '').toLowerCase().replace(/[^a-z]/g, '')
     if (!w) continue
-    for (var gk2 in GENRE_KEYWORDS) {
-      var keywords = GENRE_KEYWORDS[gk2]
-      for (var k = 0; k < keywords.length; k++) {
-        if (w === keywords[k]) {
-          scores[gk2]++
-          hitWords[gk2].push(w)
-          break  // 一个词在一种风格中只计一次
-        }
+    for (var gk2 in genreSets) {
+      if (genreSets[gk2][w]) {
+        scores[gk2]++
+        hitWords[gk2].push(w)
+        break  // 一个词在一种风格中只计一次
       }
     }
   }
@@ -386,7 +391,7 @@ async function generateArticle(words, opts, onProgress) {
   try {
     var res = await wx.cloud.callFunction({
       name: 'aiGenerateArticle',
-      data: { taskId: taskId, words: words, genreKey: genreKey, role: role, count: o.count, grammar: o.grammar, useGateway: !!o.useGateway },
+      data: { taskId: taskId, words: words, genreKey: genreKey, role: role, lifeStory: o.lifeStory || null, count: o.count, grammar: o.grammar, useGateway: !!o.useGateway },
       config: { timeout: 60000 }  // ★ 60秒同步等待（云函数 37-60s 生成，10s 太短必然超时进轮询）
     })
 

@@ -1312,7 +1312,8 @@ Page({
     } catch (e) {}
 
     // 构建今日待复习列表
-    const done = this._cursor
+    // ★ 修复：进度统计以「本组已学到的最远位置」为准，避免回看上一个词后统计漏算
+    const done = Math.min(this._allWords.length, Math.max(this._cursor, this._studyMax || 0))
     const partStart = this._groupStart || 0
     const partDone = done - partStart  // ★ 当前这一份的单词数
     const baseTime = this._sessionStart || Date.now()

@@ -65,6 +65,10 @@ Page({
     partLimit: 5,     // ★ 份号栏折叠：默认一行显示的份数
     partsExpanded: false, // ★ 份号栏是否展开全部
     showSyllables: false, // ★ 音节划分显示模式
+    // ★ 精准搜词：输入单词/释义即时搜索整个词库
+    searchKeyword: '',
+    searching: false,
+    searchResults: [],
   },
 
   _allWords: [],        // 全量未知词（含 part 字段）或已掌握词
@@ -397,20 +401,20 @@ Page({
     }
   },
 
-  /** 点击释义行：展开/收起 */
+  /** 点击释义行：展开/收起（★ 兼容精准搜词结果——搜索时用 searchResults） */
   onExpand(e) {
     const idx = parseInt(e.currentTarget.dataset.idx || '-1')
     if (idx < 0) { this.onWordTap(e); return }
-    const words = this.data.words
+    const words = this.data.searching ? this.data.searchResults : this.data.words
     const item = words[idx]
     if (!item) return
     if (item.hasMore) {
       // ★ 展开当前，收起其他
       const updates = {}
       for (var i = 0; i < words.length; i++) {
-        if (i !== idx && words[i].open) updates['words[' + i + '].open'] = false
+        if (i !== idx && words[i].open) updates[(this.data.searching ? 'searchResults' : 'words') + '[' + i + '].open'] = false
       }
-      updates['words[' + idx + '].open'] = !item.open
+      updates[(this.data.searching ? 'searchResults' : 'words') + '[' + idx + '].open'] = !item.open
       this.setData(updates)
     } else {
       // 单释义词：朗读
@@ -449,6 +453,47 @@ Page({
       }
     }
     if (changed) this.setData({ words: words })
+  },
+
+  /** ★ 精准搜词：输入即时搜索当前词库全部单词（跨份；可搜英文单词或中文释义） */
+  onSearchInput(e) {
+    const raw = e.detail.value || ''
+    this.setData({ searchKeyword: raw })
+    const kw = raw.trim()
+    if (!kw) {
+      this.setData({ searching: false, searchResults: [] })
+      this._loadPart(this.data.wlPart)
+      return
+    }
+    const lower = kw.toLowerCase()
+    const progress = dataManager.getProgress()
+    const matched = (this._allWords || []).filter(w =>
+      (w.word || '').toLowerCase().indexOf(lower) >= 0 ||
+      (w.meaning || '').toLowerCase().indexOf(lower) >= 0
+    ).slice(0, 100)   // ★ 限制结果数，避免大词库刷屏
+    const results = matched.map((w, i) => {
+      const parsed = parseMeaning(w.meaning || '')
+      return {
+        idx: i + 1,
+        word: w.word || '',
+        part: w.part || 1,
+        phonetic: w.phonetic || '',
+        syllables: w.syllables || '',
+        primary: parsed.primary,
+        rest: parsed.rest,
+        hasMore: parsed.hasMore,
+        pos: parsed.pos,
+        marked: !!(progress[w.id] && progress[w.id].marked),
+        id: w.id
+      }
+    })
+    this.setData({ searching: true, searchResults: results })
+  },
+
+  /** ★ 清空搜索，恢复按份显示 */
+  onSearchClear() {
+    this.setData({ searchKeyword: '', searching: false, searchResults: [] })
+    this._loadPart(this.data.wlPart)
   },
 
   /** 切换筛选：全部 / 标记 */

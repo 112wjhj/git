@@ -7,6 +7,10 @@ const exampleLookup = require('../../../utils/exampleLookup')
 const motivation = require('../../../utils/motivation')
 const shareImageManager = require('../../../utils/shareImageManager')
 
+// ★ 词表虚拟列表：每行固定高度（px，与 wxss .wordlist-item 一致）+ 可视窗口行数
+const WORDLIST_ITEM_H = 52
+const WORDLIST_WINDOW = 12
+
 Page({
   data: {
     bankId: '', bankName: '',
@@ -15,9 +19,11 @@ Page({
     rememberedCount: 0, forgottenCount: 0,
     progressPercent: 0, showResult: false,
     slogan: '',
-    // 词表
+    // 词表（★ 虚拟列表：只渲染可视窗口，超大词库不卡）
     showWordList: false,
-    wordListData: [],
+    wordListRender: [],
+    wordListTopPad: 0,
+    wordListBottomPad: 0,
     // 遮释义模式（与复习页交互一致）
     hideMeaningMode: false,
     revealed: false,
@@ -420,7 +426,8 @@ Page({
     // ★ 存档由 5 秒自动存档 + onHide/onUnload 兜底，点击路径不写盘
   },
 
-  // ===== 词表 =====
+  // ===== 词表（★ 虚拟列表：只渲染可视窗口，超大词库（如专八 1.2万词）也不卡）=====
+  // 每行固定高度（px，与 wxss .wordlist-item 一致）
   onOpenWordList() {
     const words = this._words
     if (!words || !words.length) {
@@ -435,41 +442,60 @@ Page({
         answeredSet.add(typeof h.word === 'string' ? h.word : (h.word.word || ''))
       }
     }
-    // 构建完整列表（不带 marked，拆到 _marks 数组）
+    // ★ 全量列表只放 JS 层（this._fullList），不进 data——避免 setData 传输/渲染 1.2 万条
     const fullList = words.map((w, i) => ({
       index: i,
       word: w.word,
       meaning: w.meaning,
       answered: answeredSet.has(w.word),
+      checked: answeredSet.has(w.word) && !unknownSet.has(w.word),
     }))
+    this._fullList = fullList
     this._fullWordList = fullList
-    const marks = words.map(w => answeredSet.has(w.word) && !unknownSet.has(w.word))
+    this._wordListScrollTop = 0
+    this.setData({ showWordList: true })
+    this._renderWordListWindow()
+  },
 
-    // 分片加载：setData 一次性塞太多会静默失败
-    const CHUNK = 800
-    const firstChunk = fullList.slice(0, CHUNK)
-    this.setData({ showWordList: true, wordListData: firstChunk, _marks: marks })
+  /** ★ 虚拟列表：按滚动位置渲染可视窗口（~30 行），用高度占位撑起滚动条 */
+  _renderWordListWindow() {
+    const list = this._fullList || []
+    if (list.length === 0) return
+    const st = this._wordListScrollTop || 0
+    const buffer = 6
+    const start = Math.max(0, Math.floor(st / WORDLIST_ITEM_H) - buffer)
+    const count = WORDLIST_WINDOW + buffer * 2
+    const renderList = list.slice(start, start + count)
+    const totalH = list.length * WORDLIST_ITEM_H
+    this.setData({
+      wordListRender: renderList,
+      wordListTopPad: start * WORDLIST_ITEM_H,
+      wordListBottomPad: Math.max(0, totalH - (start + count) * WORDLIST_ITEM_H)
+    })
+  },
 
-    if (fullList.length > CHUNK) {
-      let offset = CHUNK
-      const append = () => {
-        const chunk = fullList.slice(offset, offset + CHUNK)
-        if (!chunk.length) return
-        this.setData({ wordListData: this.data.wordListData.concat(chunk) })
-        offset += CHUNK
-        if (offset < fullList.length) setTimeout(append, 80)
-      }
-      setTimeout(append, 200)
-    }
+  /** ★ 滚动节流：超过半行才重算窗口（避免频繁 setData） */
+  onWordListScroll(e) {
+    const st = e.detail.scrollTop
+    if (Math.abs(st - (this._wordListScrollTop || 0)) < WORDLIST_ITEM_H / 2) return
+    this._wordListScrollTop = st
+    this._renderWordListWindow()
   },
 
   onCloseWordList() {
     this.setData({ showWordList: false })
   },
 
+  /** ★ 勾选切换：更新 JS 层全量数据 + 渲染窗口对应行（虚拟列表下只更新可视行） */
   onToggleWord(e) {
     const idx = Number(e.currentTarget.dataset.index)
-    this.setData({ [`_marks[${idx}]`]: !this.data._marks[idx] })
+    const item = this._fullList[idx]
+    if (!item) return
+    item.checked = !item.checked
+    const li = this.data.wordListRender.findIndex(x => x.index === idx)
+    if (li >= 0) {
+      this.setData({ ['wordListRender[' + li + '].checked']: item.checked })
+    }
   },
 
   /** 批量：将勾选的标为认识，其余的标为不认识 */
@@ -485,16 +511,17 @@ Page({
   },
 
   applyBatchMark() {
-    const { wordListData } = this.data
+    const list = this._fullList || []   // ★ 遍历 JS 层全量（不再依赖 data）
     const words = this._words
     this._unknownWords = []
     this._history = []
     let rememberedCount = 0
     let forgottenCount = 0
 
-    wordListData.forEach(w => {
+    for (let wi = 0; wi < list.length; wi++) {
+      const w = list[wi]
       const fullWord = words[w.index]
-      if (this.data._marks[w.index]) {
+      if (w.checked) {
         this._history.push({ word: fullWord.word, action: 'remember' })
         rememberedCount++
       } else {
@@ -502,7 +529,7 @@ Page({
         this._history.push({ word: fullWord.word, action: 'forgot' })
         forgottenCount++
       }
-    })
+    }
 
     this.setData({
       showWordList: false,

@@ -19,6 +19,16 @@
     </view>
   </view>
 
+  <!-- ★ 精准搜词：输入单词或中文释义，即时搜索整个词库（跨份） -->
+  <view class="search-bar" wx:if="{{!quickMode}}">
+    <view class="search-box">
+      <image class="icon-repl search-icon" src="/images/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="输入单词或中文释义，搜整个词库" confirm-type="search"
+             value="{{searchKeyword}}" bindinput="onSearchInput" />
+      <view class="search-clear" wx:if="{{searchKeyword}}" catchtap="onSearchClear">✕</view>
+    </view>
+  </view>
+
   <!-- 筛选标签 -->
   <view class="filter-bar" wx:if="{{!isMastered && !quickMode}}">
     <view class="ft-seg">
@@ -50,13 +60,13 @@
   </view>
 
   <!-- 空态 -->
-  <view class="empty" wx:if="{{!quickMode && words.length === 0}}">
+  <view class="empty" wx:if="{{!quickMode && !searching && words.length === 0}}">
     <text wx:if="{{wlFilter === 'marked' && markedCount === 0}}">当前份数暂无标记词</text>
     <text wx:else>该份暂无单词</text>
   </view>
 
-  <!-- 双列词表 -->
-  <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && words.length > 0}}">
+  <!-- 双列词表（搜索时隐藏，显示搜索结果） -->
+  <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && !searching && words.length > 0}}">
     <view class="w-row" wx:for="{{words}}" wx:for-item="w" wx:for-index="i" wx:key="idx">
       <!-- ★ 标记模式下，标记词和未标记词之间显示分隔线 -->
       <view class="w-separator" wx:if="{{wlFilter === 'marked' && markedCount > 0 && i === markedCount}}"></view>
@@ -90,6 +100,35 @@
       </view>
     </view>
   </scroll-view>
+
+  <!-- ★ 精准搜词结果（跨份，显示份数标签） -->
+  <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && searching && searchResults.length > 0}}">
+    <view class="w-row" wx:for="{{searchResults}}" wx:for-item="w" wx:for-index="i" wx:key="id">
+      <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
+        <view class="w-word-wrap" bindtap="onExpand" data-idx="{{i}}" data-word="{{w.word}}">
+          <text class="w-part-tag" wx:if="{{partCount > 1}}">第{{w.part}}份</text>
+          <view class="w-word w-syl" wx:if="{{showSyllables && w.syllables}}"><block wx:for="{{sy.split(w.syllables)}}" wx:for-item="part" wx:for-index="si" wx:key="si"><text class="syl-{{si % 2 === 0 ? 'a' : 'b'}}">{{part}}</text><text class="syl-dot" wx:if="{{si < sy.split(w.syllables).length - 1}}">·</text></block></view>
+          <text class="w-word" wx:else>{{w.word}}</text>
+          <text class="w-phonetic" wx:if="{{w.phonetic}}">{{w.phonetic}}</text>
+        </view>
+      </view>
+      <view class="w-divider" wx:if="{{showWord && showMeaning}}"></view>
+      <view class="w-mean-col {{showMeaning ? '' : 'hide'}} {{!showWord ? 'full' : ''}}">
+        <view class="w-mean-wrap" wx:if="{{w.hasMore}}" data-idx="{{i}}" catchtap="onExpand">
+          <text class="w-pos" wx:if="{{w.pos}}">{{w.pos}}</text>
+          <text class="w-mean-primary">{{w.primary}}</text>
+          <text class="w-mean-rest" wx:if="{{w.open && w.rest}}">；{{w.rest}}</text>
+          <text class="w-more">{{w.open ? '收起' : '展开'}}</text>
+        </view>
+        <view class="w-mean-wrap" wx:else>
+          <text class="w-pos" wx:if="{{w.pos}}">{{w.pos}}</text>
+          <text class="w-mean-primary">{{w.primary}}</text>
+          <text class="w-mean-rest" wx:if="{{w.rest}}">；{{w.rest}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="empty" wx:if="{{!quickMode && searching && searchResults.length === 0}}">没有找到匹配的单词</view>
 
   <!-- ======== 速刷卡片模式 ======== -->
   <block wx:if="{{quickMode && quickWords.length > 0}}">

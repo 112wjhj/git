@@ -128,18 +128,21 @@
         <text class="wordlist-title">词表（勾选 = 认识）</text>
         <view class="wordlist-close" bindtap="onCloseWordList">✕</view>
       </view>
-      <scroll-view class="wordlist-scroll" scroll-y enhanced show-scrollbar="{{false}}">
-        <view class="wordlist-item {{_marks[item.index] ? 'marked' : ''}}"
-              wx:for="{{wordListData}}" wx:for-item="item" wx:key="index"
+      <scroll-view class="wordlist-scroll" scroll-y enhanced show-scrollbar="{{false}}" bindscroll="onWordListScroll">
+        <!-- ★ 虚拟列表：顶部占位 + 可视窗口渲染 + 底部占位 -->
+        <view style="height: {{wordListTopPad}}px;"></view>
+        <view class="wordlist-item {{item.checked ? 'marked' : ''}}"
+              wx:for="{{wordListRender}}" wx:for-item="item" wx:key="index"
               bindtap="onToggleWord" data-index="{{item.index}}">
-            <view class="wordlist-check {{_marks[item.index] ? 'checked' : ''}}">
-              <text wx:if="{{_marks[item.index]}}">✓</text>
+            <view class="wordlist-check {{item.checked ? 'checked' : ''}}">
+              <text wx:if="{{item.checked}}">✓</text>
             </view>
             <view class="wordlist-word-info">
               <text class="wordlist-word">{{item.word}}</text>
               <text class="wordlist-meaning">{{item.meaning}}</text>
             </view>
         </view>
+        <view style="height: {{wordListBottomPad}}px;"></view>
       </scroll-view>
       <view class="wordlist-footer">
         <text class="wordlist-footer-hint">勾选后点击下方按钮，未勾选的自动标记为不认识</text>

@@ -67,6 +67,14 @@ Component({
         return
       }
       this.loadData()
+    },
+    hide() {
+      // ★ 离开页面（切 tab / 跳转到其它页）时清空画布内容：
+      //   规避 iOS 上原生 canvas 图层穿透——折线图残留在底部 tab 栏之上、或显示在转场空白页上。
+      //   仅清空像素（不销毁节点/上下文），残留的即为透明空图层，看不到折线；回来 show() 时正常重绘。
+      if (this._ctx) {
+        this._ctx.clearRect(0, 0, this._cssWidth, this._cssHeight)
+      }
     }
   },
 

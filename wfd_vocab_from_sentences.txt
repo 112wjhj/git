@@ -1,0 +1,1202 @@
+# WFD 句子词汇表（按在句子中出现的频次降序）
+# 句子数：373，去重单词数：1199
+# 序号	单词	出现句数	音标	释义
+1	students	44		
+2	university	24	/,junɪ'vɝsəti/	n. 大学；综合性大学；大学校舍
+3	research	21	/'risɝtʃ/	n. 研究；调查；v. 研究
+4	library	16	/laɪˌbrɛrɪ/	n. 图书馆，藏书室；文库
+5	new	15	/nu/	adj. 新的，新鲜的；更新的；初见的
+6	course	14	/kɔrs/	n. 科目；课程；过程
+7	next	14	/nɛkst/	adv. 然后；下次；其次
+8	lecture	12	/'lɛktʃɚ/	n. 演讲；讲稿；教训
+9	study	12	/'stʌdi/	n. 学习，研究；课题；书房
+10	academic	11	/,ækə'dɛmɪk/	adj. 学术的；理论的；学院的
+11	essential	11	/ɪ'sɛnʃl/	adj. 基本的；必要的；本质的
+12	week	11	/wik/	n. 周，星期
+13	health	10	/hɛlθ/	n. 健康；卫生；保健
+14	many	10	/'mɛni/	pron. 许多；许多人；adj. 许多的
+15	all	9	/ɔl/	adj. 全部的；adv. 全然地；越发
+16	campus	9		
+17	economic	9	/ˌikəˈnɑmɪk, ˌɛkəˈ-nɑmɪk/	adj. 经济的，经济上的；经济学的
+18	opportunities	9		
+19	student	9	/'studnt/	n. 学生；学者
+20	good	8	/ɡʊd/	adj. 好的；优良的；愉快的
+21	growth	8	/ɡroθ/	n. 增长；发展；生长
+22	learning	8		
+23	people	8	/'pipl/	n. 人；人类；民族
+24	year	8	/yir/	n. 年；年度；历年
+25	access	7	/'æksɛs/	v. 使用；存取；接近
+26	deadline	7		
+27	every	7	/'ɛvri/	adj. 每一的，每个的；每隔…的；n. (Every)人名
+28	government	7	/'ɡʌvɚnmənt/	n. 政府；政体；管辖
+29	key	7	/kiː/	n. （打字机等的）键；关键；钥匙
+30	modern	7	/'mɑdɚn/	adj. 现代的，近代的；时髦的；n. 现代人
+31	more	7	/mɔr/	adv. 更多；此外；更大程度地
+32	one	7	/wʌn/	pron. 一个人；任何人；adj. 一的
+33	part	7	/pɑrt/	n. 部分；角色；零件
+34	public	7	/'pʌblɪk/	adj. 公众的；政府的；公用的
+35	resources	7		
+36	technology	7	/tɛk'nɑlədʒi/	n. 技术；工艺；术语
+37	time	7	/taɪm/	n. 时间；时代；次数
+38	assignment	6	/ə'saɪnmənt/	n. 任务，指定的作业
+39	books	6		
+40	change	6	/tʃendʒ/	v. 改变；交换；n. 变化
+41	changed	6		
+42	exercise	6	/'ɛksɚsaɪz/	n. 运动；练习；运用
+43	global	6	/'ɡlobl/	adj. 全球的；总体的；球形的
+44	often	6	/'ɔf(tə)n; 'ɑf(tə)n/	adv. 常常，时常
+45	provides	6		
+46	published	6		
+47	required	6		
+48	requires	6		
+49	significant	6	/sɪɡ'nɪfɪkənt/	n. 有意义的；重要的
+50	skills	6		
+51	social	6	/'soʃl/	adj. 社会的，社交的；群居的；n. 联谊会
+52	submit	6	/səb'mɪt/	v. 使服从；主张；呈递
+53	understanding	6	/,ʌndɚ'stændɪŋ/	n. 谅解，理解；理解力；协议
+54	assignments	5		
+55	book	5	/bʊk/	n. 书籍；卷；帐簿
+56	class	5	/klæs/	n. 阶级；班级；种类
+57	climate	5	/'klaɪmət/	n. 气候；风气；思潮
+58	each	5	/itʃ/	adj. 每；各自的；adv. 每个
+59	first	5	/fɝst/	adv. 第一；首先；优先
+60	group	5	/ɡrup/	n. 组；团体；adj. 群的
+61	human	5	/'hjumən/	adj. 人的；人类的；n. 人
+62	includes	5		
+63	meeting	5	/'mitɪŋ/	n. 会议；会见；集会
+64	most	5	/most/	adv. 最；非常，极其；最多
+65	online	5		
+66	please	5	/pliz/	v. 使喜欢；使高兴，使满意；int. 请（礼貌用语）
+67	professor	5	prəˈfesə(r)	n.教授
+68	regular	5	/'rɛgjəlɚ/	adj. 定期的；有规律的；合格的
+69	results	5		
+70	scientific	5	/,saɪən'tɪfɪk/	adj. 科学的，系统的
+71	studies	5		
+72	success	5	/sək'sɛs/	n. 成功，成就；胜利；大获成功的人或事物
+73	thorough	5		
+74	today	5	/tə'de/	adv. 今天；现今；n. 今天
+75	university's	5		
+76	website	5	/ˈwebsaɪt/	n. 网站（全球资讯网的主机站）
+77	years	5		
+78	attend	4	/ə'tɛnd/	v. 出席；上（大学等）；照料
+79	available	4	/ə'veləbl/	adj. 可获得的；可购得的；可找到的
+80	bookstore	4		
+81	both	4	/boθ/	adj. 两个的；两者的；adv. 并
+82	career	4	/kə'rɪr/	n. 生涯；职业；事业
+83	clear	4	/klɪr/	adj. 清楚的；清澈的；晴朗的
+84	collection	4	/kə'lɛkʃən/	n. 采集，聚集；[税收] 征收；收藏品
+85	communication	4	/kə,mjunɪ'keʃən/	n. 通讯，[通信] 通信；交流；信函
+86	complete	4	/kəm'plit/	adj. 完整的；完全的；彻底的
+87	cultural	4	/'kʌltʃərəl/	adj. 文化的；教养的
+88	data	4	/'detə/	n. 数据（datum的复数）；资料
+89	depends	4		
+90	develop	4	/dɪ'vɛləp/	v. 开发；进步；使成长
+91	development	4	/dɪ'vɛləpmənt/	n. 发展；开发；发育
+92	education	4	/,ɛdʒu'keʃən/	n. 教育；培养；教育学
+93	encouraged	4		
+94	environmental	4	/ɪn,vaɪrən'mɛntl/	adj. 环境的，周围的；有关环境的
+95	essay	4	/'ɛse/	n. 散文；试图；随笔
+96	examination	4	/ɪg'zæmə'neʃən/	n. 考试；检查，细查
+97	experience	4	/ɪk'spɪrɪəns/	n. 经验；经历；体验
+98	extensive	4	/ɪk'stɛnsɪv/	adj. 广泛的；大量的；广阔的
+99	faculty	4		
+100	field	4	/fild/	n. 领域；牧场；旷野
+101	final	4	/'faɪnl/	adj. 最终的；决定性的；不可更改的
+102	funding	4		
+103	future	4	/'fjʊtʃɚ/	n. 未来；前途；期货
+104	hall	4	/hɔl/	n. 过道，门厅，走廊；会堂；食堂
+105	information	4	/'ɪnfɚ'meʃən/	n. 信息，资料；知识；情报
+106	international	4	/,ɪntɚ'næʃnəl/	n. 国际组织；国际体育比赛；外国居留者
+107	laboratory	4	/'læbrə'tɔri/	n. 实验室，研究室
+108	life	4	/laɪf/	n. 生活，生存；寿命
+109	major	4	/'medʒɚ/	adj. 主要的；重要的；主修的
+110	management	4	/'mænɪdʒmənt/	n. 管理；管理人员；管理部门
+111	mental	4	/'mɛntl/	adj. 精神的；脑力的；疯的
+112	offers	4		
+113	parts	4		
+114	physical	4	/'fɪzɪkl/	adj. [物] 物理的；身体的；物质的
+115	practical	4	/'præktɪkl/	adj. 实际的；实用性的
+116	psychology	4	/saɪ'kɑlədʒi/	n. 心理学
+117	recommended	4		
+118	reduce	4	/rɪ'dʊs/	v. 减少；降低；使处于
+119	renewable	4		
+120	room	4	/rum/	n. 房间；空间；余地
+121	semester	4		
+122	seminar	4		
+123	services	4		
+124	significantly	4	/sɪɡˈnɪfɪkəntli/	adv. 值得注目地；意味深长地
+125	staff	4	/stæf/	n. 职员；参谋；棒
+126	term	4	/tɝm/	n. 术语；学期；期限
+127	than	4	/ðæn/	conj. 比（用于形容词、副词的比较级之后）；除…外（用于other等之后）；与其…（用于 rather等之后）
+128	until	4	/ən'tɪl/	conj. 在…以前；直到…时；prep. 在…以前
+129	way	4	/we/	n. 方法；道路；方向
+130	work	4	/wɝk/	n. 工作；[物] 功；产品
+131	accessible	3		
+132	accommodation	3	/ə,kɑmə'deʃən/	n. 住处，膳宿；调节；和解
+133	always	3	/'ɔlwez/	adv. 永远，一直；总是；常常
+134	beginning	3	/bɪ'ɡɪnɪŋ/	n. 开始；起点；v. 开始
+135	biology	3		
+136	cafeteria	3		
+137	changing	3		
+138	communities	3		
+139	conclusions	3		
+140	database	3	/'detəbes/	n. 数据库，资料库
+141	diet	3	/'daɪət/	n. 饮食；食物；规定饮食
+142	digital	3		
+143	due	3	/du/	adj. 到期的；预期的；应付的
+144	effective	3	/ɪ'fɛktɪv/	adj. 有效的，起作用的；实际的，实在的；给人深刻印象
+145	encourage	3	/ɪn'kɝrɪdʒ/	v. 鼓励，怂恿；激励；支持
+146	end	3	/ɛnd/	n. 结束；目标；尽头
+147	energy	3	/'ɛnɚdʒi/	n. [物] 能量；精力；活力
+148	environment	3	/ɪn'vaɪrənmənt/	n. 环境，外界
+149	expected	3		
+150	experiments	3		
+151	findings	3		
+152	first-year	3		
+153	formal	3	/'fɔrml/	adj. 正式的；拘谨的；有条理的
+154	free	3	/fri/	adj. 免费的；自由的，不受约束的；[化学] 游离的
+155	friday	3		
+156	graduates	3		
+157	held	3		
+158	impact	3	/ɪm'pækt/	n. 影响；效果；碰撞
+159	important	3	/ɪm'pɔrtnt/	adj. 重要的，重大的；有地位的；有权力的
+160	improve	3	/ɪm'pruv/	v. 改善，增进；提高…的价值
+161	improves	3		
+162	increase	3	/'ɪnkris/	n. 增加，增长；提高；v. 增加，增大
+163	increased	3		
+164	integrated	3		
+165	language	3	/'læŋɡwɪdʒ/	n. 语言；语言文字；表达能力
+166	leave	3	/liv/	v. 离开；留下；遗忘
+167	located	3		
+168	made	3		
+169	main	3	/meɪn/	n. 主要部分，要点；体力；总管道
+170	maintaining	3		
+171	makes	3		
+172	media	3	/'miːdɪə/	n. 媒体；媒质（medium的复数）；血管中层
+173	minutes	3		
+174	morning	3	/'mɔrnɪŋ/	n. 早晨；黎明；初期
+175	near	3	/nɪr/	adj. 近的；亲近的；近似的
+176	need	3	/nid/	n. 需要，要求；缺乏；必要之物
+177	needs	3		
+178	office	3	/'ɔfɪs/	n. 办公室；政府机关；官职
+179	orientation	3		
+180	period	3	/'pɪrɪəd/	n. 周期，期间；时期；月经
+181	plays	3		
+182	population	3	/,pɑpju'leʃən/	n. 人口；[生物] 种群，[生物] 群体；全体居民
+183	possible	3	/'pɑsəbl/	adj. 可能的；合理的；合适的
+184	postponed	3		
+185	private	3	/'praɪvət/	adj. 私人的；私有的；私下的
+186	professional	3	/prə'fɛʃənl/	adj. 专业的；职业的；职业性的
+187	project	3	/prəˈdʒɛkt; prɑdʒɛkt/	v. 设计；计划；表达
+188	receive	3	/rɪ'siv/	v. 收到；接待；接纳
+189	recent	3	/'risnt/	adj. 最近的；近代的
+190	reduced	3		
+191	reduces	3		
+192	role	3	/rol/	n. 角色；任务
+193	school	3	/skul/	n. 学校；学院；学派
+194	science	3	/'saɪəns/	n. 科学；技术；学科
+195	serious	3	/'sɪrɪəs/	adj. 严肃的，严重的；认真的；庄重的
+196	several	3	/ˈsevrəl/	adj. 几个的；各自的；pron. 几个
+197	small	3	/smɔl/	adj. 少的，小的；微弱的；几乎没有的
+198	speaker	3	/'spikɚ/	n. 演讲者；扬声器；说话者
+199	summer	3	ˈsʌmə(r)	n.夏天, 夏季
+200	support	3	/sə'pɔrt/	v. 支持，支撑，支援；扶持，帮助；赡养，供养
+201	ten	3		
+202	theatre	3	/ˈθiətər/	n. 电影院，戏院；戏剧；阶梯式讲堂
+203	together	3	/tə'ɡɛðɚ/	adv. 一起；同时；相互
+204	tomorrow	3	/tə'mɔro/	n. 明天；未来；adv. 明天
+205	transport	3	/'trænspɔrt/	n. 运输；运输机；狂喜
+206	twenty	3		
+207	undergraduates	3		
+208	understand	3	/'ʌndɚ'stænd/	v. 理解；懂；获悉
+209	valuable	3	/ˈvæljuəbəl; ˈvæljə-/	adj. 有价值的；贵重的；可估价的
+210	well	3	/wɛl/	adv. 很好地；充分地；满意地
+211	world	3	/wɝld/	n. 世界；领域；世俗
+212	actions	2		
+213	activities	2		
+214	affects	2		
+215	air	2	/ɛr/	n. 空气，大气；天空；样子
+216	analysed	2		
+217	analyze	2		
+218	approachable	2		
+219	army	2	/'ɑrmi/	n. 陆军，军队
+220	around	2	/ə'raʊnd/	adv. 大约；到处；在附近
+221	balanced	2		
+222	because	2	/bɪ'kɔz/	conj. 因为
+223	behave	2	/bɪ'hev/	v. 表现；（机器等）运转；举止端正
+224	behavior	2		
+225	behaviour	2	bi'heivjә	n. 行为, 举止；[计] 特性, 性能, 特点
+226	beneficial	2		
+227	body	2	/'bɑdi/	n. 身体；主体；尸体
+228	borrowing	2		
+229	bring	2	/brɪŋ/	v. 带来；促使；引起
+230	business	2	/ˈbɪznəs/	n. 商业；[贸易] 生意；[贸易] 交易
+231	carefully	2	/'kɛrfəli/	adv. 小心地
+232	cells	2		
+233	certain	2	/'sɝtn/	adj. 某一；必然的；确信
+234	challenge	2	/'tʃælɪndʒ/	n. 挑战；怀疑；v. 向…挑战
+235	challenges	2		
+236	charge	2	/tʃɑrdʒ/	n. 费用；电荷；掌管
+237	chemistry	2	/'kɛmɪstri/	n. 化学；化学过程
+238	choose	2	/tʃuz/	v. 选择，决定
+239	cities	2		
+240	closed	2	/kloʊzd/	adj. 关闭的；封闭的
+241	closer	2		
+242	closes	2		
+243	collected	2		
+244	college	2	/'kɑlɪdʒ/	n. 大学；学院；学会
+245	communicate	2	/kə'mjunɪket/	v. 通讯，传达；相通；交流
+246	company	2	/'kʌmpəni/	n. 公司；陪伴，同伴；连队
+247	computers	2		
+248	concept	2	/'kɑnsɛpt/	n. 观念，概念
+249	concern	2	/kən'sɝn/	v. 涉及，关系到；使担心；n. 关系
+250	concerned	2	/kən'sɝnd/	adj. 有关的；关心的；v. 关心（concern的过去时和过去分词）
+251	concert	2	/'kɑnsɚt/	n. 音乐会；一致；和谐
+252	conducted	2		
+253	conference	2	/'kɑnfərəns/	n. 会议；讨论；协商
+254	confirm	2	/kən'fɝm/	v. 确认；确定；证实
+255	considered	2		
+256	consistently	2		
+257	consumer	2	/kən'sumɚ/	n. 消费者；用户，顾客
+258	contribution	2	/,kɑntrɪ'bjuʃən/	n. 贡献；捐献；投稿
+259	controlled	2		
+260	cost	2	/kɔst/	v. 花费；使付出；使花许多钱
+261	countries	2		
+262	courses	2		
+263	crucial	2	/'krʊʃəl/	adj. 重要的；决定性的；定局的
+264	decade	2	/'dɛked/	n. 十年，十年期；十
+265	decline	2	/dɪ'klaɪn/	n. 下降；衰退；斜面
+266	department	2	/dɪ'pɑrtmənt/	n. 部；部门；系
+267	design	2	/dɪ'zaɪn/	v. 设计；计划；构思
+268	designed	2		
+269	desk	2	desk	n.书桌, 写字台
+270	developing	2		
+271	discussed	2		
+272	diverse	2		
+273	doubled	2		
+274	dramatically	2		
+275	earth's	2		
+276	economics	2	/'ikə'nɑmɪks; 'ɛkə'nɑmɪks/	n. 经济学；国家的经济状况
+277	economy	2	/ɪ'kɑnəmi/	n. 经济；节约；理财
+278	electronic	2	/ɪˌlekˈtrɑːnɪk/	adj. 电子的；n. 电子电路；电子器件
+279	emissions	2		
+280	employment	2	/ɪm'plɔɪmənt/	n. 使用；职业；雇用
+281	enjoy	2	/ɪn'dʒɔɪ/	v. 欣赏，享受；喜爱；使过得快活
+282	established	2		
+283	example	2	/ɪg'zæmpl/	n. 例子；榜样；vt. 作为…的例子
+284	experiment	2	/ɪk'sperɪmənt/	v. 尝试；进行实验；n. 实验，试验
+285	extended	2		
+286	extremely	2	/ɪk'strimli/	adv. 非常，极其；极端地
+287	factors	2		
+288	few	2	/fju/	adj. 很少的；几乎没有的；pron. 很少
+289	financial	2	/faɪ'nænʃl/	adj. 财政的，金融的
+290	find	2	/faɪnd/	v. 查找，找到；发现；认为
+291	fish	2	/fɪʃ/	v. 捕鱼，钓鱼；用钩捞取；n. 鱼，鱼类
+292	five	2		
+293	following	2	/'fɑloɪŋ/	adj. 下面的；其次的，接着的；n. 下列事物
+294	found	2		
+295	funded	2		
+296	further	2	/'fɝðɚ/	adv. 进一步地；而且；更远地
+297	give	2	/ɡɪv/	v. 给；产生；让步
+298	goal	2	/ɡol/	n. 目标；球门，得分数；终点
+299	grants	2		
+300	guest	2	/ɡɛst/	n. 客人，宾客；顾客；v. 款待，招待
+301	hand	2	/hænd/	n. 手，手艺；帮助；指针
+302	healthy	2	/'hɛlθi/	adj. 健康的，健全的；有益于健康的
+303	help	2	/hɛlp/	v. 帮助；促进；治疗
+304	helps	2		
+305	highly	2	/'haɪli/	adv. 高度地，很，非常
+306	housing	2	/'haʊzɪŋ/	n. 房屋；住房供给；[机] 外壳
+307	hypothesis	2		
+308	indicates	2		
+309	industry	2	/'ɪndəstri/	n. 产业；工业；勤勉
+310	inflation	2	/ɪn'fleʃən/	n. 膨胀；通货膨胀；夸张
+311	infrastructure	2		
+312	institution	2	/,ɪnstɪ'tuʃən/	n. 制度；建立；（社会或宗教等）公共机构
+313	instructors	2		
+314	interests	2		
+315	introduced	2		
+316	investment	2	/ɪn'vɛstmənt/	n. 投资，投资额，投入
+317	job	2	/dʒɒb/	n. 工作；职业；v. 承包
+318	journal	2		
+319	journals	2		
+320	knowledge	2	/'nɑlɪdʒ/	n. 知识，学问；知道，认识；学科
+321	lab	2	/læb/	n. 实验室，研究室
+322	last	2	/læst/	n. 末尾，最后；上个；鞋楦（做鞋的模型）
+323	later	2	/'letɚ/	adv. 后来；稍后；随后
+324	least	2	/list/	adj. 最小的；最少的（little的最高级）；adv. 最小
+325	lecturer	2		
+326	lectures	2		
+327	levels	2		
+328	libraries	2		
+329	library's	2		
+330	live	2	/laɪv；lɪv/	adj. 活的；生动的；实况转播的
+331	manufacturing	2	/ˌmænjuˈfæktʃərɪŋ/	n. 制造业；adj. 制造的
+332	marketing	2	/'mɑrkɪtɪŋ/	n. 行销，销售；v. 出售；在市场上进行交易
+333	materials	2		
+334	mathematics	2		
+335	meet	2	/mit/	v. 满足；遇见；对付
+336	members	2		
+337	method	2	/'mɛθəd/	n. 方法；条理；类函数
+338	muscle	2	/'mʌsl/	n. 肌肉；力量；v. 加强
+339	natural	2	/'nætʃrəl/	adj. 自然的；物质的；天生的
+340	notice	2	/'notɪs/	n. 通知，布告；注意；公告
+341	now	2	/naʊ/	adv. 现在；如今；立刻
+342	number	2	/'nʌmbɚ/	n. 数；（杂志等的）期；号码
+343	o'clock	2		
+344	offer	2	/'ɔfɚ/	v. 提供；出价；试图
+345	open	2	/'opən/	adj. 公开的；敞开的；空旷的
+346	original	2	/ə'rɪdʒənl/	adj. 最初的；新颖的
+347	other	2	/'ʌðɚ/	adj. 其他的，另外的；pron. 另外一个
+348	paper	2	/'pepɚ/	n. 纸；论文；文件
+349	participate	2	/pɑr'tɪsə'pet/	v. 参与，参加；分享
+350	particular	2	/pɚ'tɪkjəlɚ/	adj. 特别的；详细的；独有的
+351	performance	2	/pɚ'fɔrməns/	n. 性能；绩效；表演
+352	personal	2	/'pɝsənl/	adj. 个人的；身体的；亲自的
+353	physics	2	/'fɪzɪks/	n. 物理学；物理现象
+354	place	2	/ples/	n. 地方；住所；座位
+355	places	2		
+356	plan	2	/plæn/	n. 计划；平面图；v. 计划
+357	planning	2		
+358	policy	2	/'pɑləsi/	n. 政策，方针；保险单
+359	pollution	2	/pə'luʃən/	n. 污染
+360	postgraduate	2		
+361	practice	2	/'præktɪs/	n. 实践；练习；惯例
+362	presentation	2	/,prizɛn'teʃən/	n. 展示；描述，陈述；介绍
+363	problem	2	/'prɑbləm/	n. 难题；引起麻烦的人；adj. 成问题的
+364	problem-solving	2		
+365	problems	2		
+366	procedures	2		
+367	professionals	2		
+368	programs	2		
+369	protection	2	/prə'tɛkʃən/	n. 保护；防卫；护照
+370	provide	2	/prə'vaɪd/	v. 提供；规定；准备
+371	pursue	2	/pə'sʊ/	v. 继续；从事；追赶
+372	quiet	2	/'kwaɪət/	adj. 安静的；安定的；不动的
+373	range	2	/rendʒ/	n. 范围；幅度；排
+374	rate	2	/ret/	n. 比率，率；速度；价格
+375	read	2	/rid; (read, read) rɛd/	v. 阅读；读懂，理解；n. 阅读
+376	received	2		
+377	reference	2	/'rɛfrəns/	n. 参考，参照；涉及，提及；参考书目
+378	regional	2	/'ridʒənl/	adj. 整个地区的, 地域性地
+379	remains	2	/rɪ'menz/	n. 残余；遗骸
+380	reports	2		
+381	responsible	2	/rɪ'spɑnsəbl/	adj. 负责的，可靠的；有责任的
+382	review	2	/rɪ'vju/	n. 回顾；复习；评论
+383	rigorous	2		
+384	rise	2	/raɪz/	v. 上升；增强；起立
+385	rising	2		
+386	risk	2	/rɪsk/	n. 风险；危险；冒险
+387	safety	2	/'sefti/	n. 安全；保险；安全设备
+388	scholarship	2		
+389	scientists	2		
+390	sector	2	/'sɛktɚ/	n. 部门；扇形，扇区；象限仪
+391	seemed	2		
+392	shown	2		
+393	simplified	2		
+394	skill	2	/skɪl/	n. 技能，技巧；本领，技术
+395	species	2	/'spiʃiz/	n. [生物] 物种；种类；adj. 物种上的
+396	specific	2	/spɪ'sɪfɪk/	adj. 特定的, 具体的
+397	start	2	/stɑrt/	v. 开始；启动；n. 开始
+398	statistics	2		
+399	steadily	2		
+400	steady	2	/'stɛdi/	adj. 稳定的；不变的；沉着的
+401	stress	2	/strɛs/	n. 压力；强调；紧张
+402	structure	2	/'strʌktʃɚ/	n. 结构；构造；建筑物
+403	subject	2	/ˈsʌbdʒekt/	n. 主题；科目；[语] 主语
+404	subjects	2		
+405	submitted	2		
+406	submitting	2		
+407	substantial	2	/səbˈstænʃəl/	adj. 大量的；实质的；内容充实的
+408	survey	2	/ˈsɝˌve; (for v.) sɝˈve/	n. 调查；测量；审视
+409	take	2	/tek/	v. 拿，取；采取；接受（礼物等）
+410	talk	2	/tɔk/	v. 说；谈话；讨论
+411	teaching	2	'ti:tʃiŋ	n. 教学, 学说, 教导
+412	teamwork	2		
+413	technologies	2		
+414	think	2	/θɪŋk/	v. 想；认为；想起
+415	too	2	/tu/	adv. 太；也；很
+416	tropical	2		
+417	tutorial	2		
+418	two	2		
+419	undergraduate	2		
+420	unemployment	2	/,ʌnɪm'plɔɪmənt/	n. 失业；失业率；失业人数
+421	union	2	/'junɪən/	n. 联盟，协会；工会；联合
+422	universe	2	/'junɪvɝs/	n. 宇宙；世界；领域
+423	universities	2		
+424	urbanisation	2		
+425	used	2	/juzd/	adj. 习惯的；二手的，使用过的；v. 用（use的过去式）
+426	using	2		
+427	variety	2	/və'raɪəti/	n. 多样；种类；杂耍
+428	vital	2	/'vaɪtl/	adj. 至关重要的；生死攸关的；有活力的
+429	warming	2		
+430	water	2	/ˈwɔtɚ; ˈwɑtɚ/	n. 水；海水；雨水
+431	weekly	2	/'wikli/	adj. 每周的；周刊的；一周一次的
+432	wide	2	/waɪd/	adj. 广泛的；宽的，广阔的；张大的
+433	writing	2	/'raɪtɪŋ/	n. 书写；作品；著作
+434	abilities	1		
+435	ability	1	/ə'bɪləti/	n. 能力，能耐；才能
+436	able	1	/'ebl/	adj. 能；[经管] 有能力的；能干的
+437	accept	1	/ækˈsɛpt; əkˈsɛpt/	v. 接受；承认；承担
+438	account	1	/ə'kaʊnt/	n. 账户；解释；账目，账单
+439	accuracy	1		
+440	accurate	1	/'ækjərət/	adj. 精确的
+441	acknowledges	1		
+442	acquire	1	/ə'kwaɪr/	v. 获得；取得；学到
+443	actively	1		
+444	adding	1		
+445	additional	1	/ə'dɪʃənl/	adj. 附加的，额外的
+446	address	1	/ə'drɛs/	v. 演说；从事；忙于
+447	adjust	1	/ə'dʒʌst/	v. 调整，使…适合；校准
+448	adulthood	1		
+449	advanced	1	/əd'vænst/	adj. 先进的；高级的；晚期的
+450	advancement	1		
+451	advice	1	/ædˈvaɪs; əd'vaɪs/	n. 建议；忠告；劝告
+452	advised	1		
+453	adviser	1	/əd'vaɪzɚ/	n. 顾问；劝告者；指导教师（等于advisor）
+454	affect	1	/ə'fɛkt/	v. 影响；感染；感动
+455	affecting	1		
+456	afraid	1	/ə'fred/	adj. 害怕的；恐怕；担心的
+457	again	1	/ə'ɡɛn/	adv. 又，此外；再一次；再说
+458	ago	1	/ə'ɡo/	adv. 以前，以往；adj. 以前的；过去的
+459	agricultural	1		
+460	agriculture	1	/'æɡrɪkʌltʃɚ/	n. 农业；农耕；农业生产
+461	aim	1	/em/	v. 目的在于；引导；把…对准
+462	alike	1		
+463	allow	1	/ə'laʊ/	v. 允许；给予；认可
+464	allows	1		
+465	almost	1	/'ɔlmost/	adv. 差不多，几乎
+466	american	1		
+467	amount	1	/ə'maʊnt/	v. 总计，合计；相当于；共计
+468	analysis	1	/ə'næləsɪs/	n. 分析；分解；验定
+469	animals	1		
+470	announced	1		
+471	another	1	/ə'nʌðɚ/	adj. 又一，另一；另外的；不同的
+472	answers	1		
+473	anytime	1		
+474	application	1	/ˌæpləˈkeʃən/	n. 应用；申请；应用程序
+475	applications	1		
+476	approaching	1		
+477	approval	1	/əˈpruvl/	n. 赞成，同意；批准
+478	approved	1		
+479	architect	1	/'ɑrkɪtɛkt/	n. 建筑师
+480	areas	1		
+481	argue	1	/'ɑrgjʊ/	v. 争论，辩论；提出理由；n. (Argue)人名
+482	arrival	1	/ə'raɪvəl/	n. 到来；到达；到达者
+483	arrive	1	/ə'raɪv/	v. 到达；成功；达成
+484	art	1	/ɑrt/	n. 艺术；美术；艺术品
+485	article	1	/'ɑrtɪkl/	n. 文章；物品；条款
+486	articles	1		
+487	artificial	1	/,ɑrtɪ'fɪʃl/	adj. 人造的；仿造的；虚伪的
+488	artistic	1		
+489	ask	1	/æsk/	v. 问，询问；要求；需要
+490	aspects	1		
+491	assembly	1		
+492	assess	1	/ə'sɛs/	v. 评定；估价；对…征税
+493	assist	1	/ə'sɪst/	n. 帮助；助攻；v. 参加
+494	assistance	1	/ə'sɪstəns/	n. 援助，帮助；辅助设备
+495	assistant	1	/ə'sɪstənt/	n. 助手，助理，助教；adj. 辅助的，助理的；有帮助的
+496	astronomers	1		
+497	astronomy	1		
+498	atmosphere	1	/'ætməsfɪr/	n. 气氛；大气；空气
+499	attendance	1		
+500	attention	1	/ə'tɛnʃən/	n. 注意力；关心；立正！（口令）
+501	attracts	1		
+502	attributes	1		
+503	australia	1		
+504	author	1	/'ɔθɚ/	n. 作者；作家；创始人
+505	automation	1		
+506	avoid	1	/ə'vɔɪd/	v. 避免；避开，躲避；消除
+507	avoided	1		
+508	bad	1	/bæd/	adj. 坏的；严重的；劣质的
+509	bags	1		
+510	balancing	1		
+511	based	1		
+512	basic	1	/'besɪk/	adj. 基本的；基础的；n. 基础
+513	basis	1	/'besɪs/	n. 基础；底部；主要成分
+514	become	1	/bɪ'kʌm/	v. 成为；变得；变成
+515	becoming	1		
+516	began	1		
+517	begin	1	/bɪ'ɡɪn/	v. 开始；n. (Begin)人名；(以、德)贝京
+518	begins	1		
+519	benefits	1		
+520	best	1	/bɛst/	n. 最好的人，最好的事物；最佳状态；adj. 最好的
+521	better	1	/'bɛtɚ/	n. 长辈；较好者；打赌的人（等于bettor）
+522	bilingual	1		
+523	biodiversity	1		
+524	biologists	1		
+525	board	1	/bɔrd/	n. 董事会；木板；甲板
+526	boat	1	/bot/	n. 小船；轮船；v. 划船
+527	bodies	1		
+528	boiling	1	/ˈbɔɪlɪŋ/	adj. 沸腾的；极热的
+529	borrowed	1		
+530	brain	1	/bren/	n. 头脑，智力；脑袋；v. 猛击…的头部
+531	british	1		
+532	budget	1	/'bʌdʒɪt/	n. 预算，预算费；v. 安排，预定；把…编入预算
+533	building	1	/'bɪldɪŋ/	n. 建筑；建筑物；v. 建筑
+534	built	1		
+535	bus	1	/bʌs/	n. 公共汽车
+536	campaigns	1		
+537	canceled	1		
+538	cancelled	1		
+539	cannot	1		
+540	carbon	1		
+541	card	1	/kɑrd/	n. 卡片；纸牌；明信片
+542	care	1	/kɛr/	n. 关怀；照料；谨慎
+543	careful	1	/'kɛrfl/	adj. 仔细的，小心的
+544	carries	1		
+545	cart	1		
+546	catalogue	1	/'kætəlɔɡ/	n. 目录；（美）大学情况一览；v. 把…编入目录
+547	central	1	/'sɛntrəl/	adj. 中心的；主要的；中枢的
+548	certificate	1	/sɚˈtɪfɪkɪt; (for v.,) sɚˈtɪfɪˌket/	v. 发给证明书；以证书形式授权给…；用证书批准
+549	changes	1		
+550	characteristics	1		
+551	charts	1		
+552	cheaper	1		
+553	chicken	1	/ˈtʃɪkən/	n. 鸡肉；小鸡；胆小鬼，懦夫
+554	child	1	/tʃaɪld/	n. 儿童，小孩，孩子；产物；子孙
+555	childhood	1	/'tʃaɪldhʊd/	n. 童年时期；幼年时代
+556	children	1		
+557	citations	1		
+558	city	1	/'sɪti/	n. 城市，都市；adj. 城市的；都会的
+559	clearly	1	/'klɪrli/	adv. 清晰地；明显地；无疑地
+560	clinical	1		
+561	close	1	/kloz/	adj. 紧密的；亲密的；亲近的
+562	closing	1		
+563	clothing	1		
+564	clubs	1		
+565	coastal	1		
+566	collaborating	1		
+567	collaboration	1		
+568	collaborative	1		
+569	commitments	1		
+570	comparable	1		
+571	competitive	1	/kəm'pɛtətɪv/	adj. 竞争的；比赛的；求胜心切的
+572	complex	1	/kəm'plɛks; 'kɑm,plɛks/	adj. 复杂的；合成的；n. 复合体
+573	composed	1		
+574	comprehend	1		
+575	comprehending	1		
+576	compulsory	1		
+577	computer	1	/kəm'pjutɚ/	n. 计算机；电脑；电子计算机
+578	computing	1		
+579	concise	1		
+580	conditions	1		
+581	conducive	1		
+582	conferences	1		
+583	confidence	1	/'kɑnfɪdəns/	n. 信任；信赖；信心
+584	congestion	1		
+585	connections	1		
+586	conservation	1		
+587	considerable	1	/kən'sɪdərəbl/	adj. 相当大的；重要的，值得考虑的
+588	consideration	1	/kən,sɪdə'reʃən/	n. 考虑；原因；关心
+589	considering	1		
+590	constantly	1	/'kɑnstəntli/	adv. 不断地；时常地
+591	consult	1	/kən'sʌlt/	v. 查阅；商量；向…请教
+592	contact	1	/'kɑntækt/	v. 使接触；与…联系
+593	contain	1	/kən'ten/	v. 包含；控制；容纳
+594	continues	1		
+595	continuous	1	/kən'tɪnjʊəs/	adj. 连续不断的，持续的
+596	contradict	1		
+597	contribute	1	/kən'trɪbjut/	v. 贡献，出力；投稿；捐献
+598	contributes	1		
+599	convert	1	/kən'vɝt/	v. 使转变；转换…；使…改变信仰
+600	cooperation	1	/ko,ɑpə'reʃən/	n. 合作，协作；[劳经] 协力
+601	cooperative	1		
+602	costs	1		
+603	counsel	1		
+604	counterparts	1		
+605	country	1	/'kʌntri/	n. 国家，国土；国民；乡下，农村
+606	coursework	1		
+607	create	1	/krɪ'et/	v. 创造，创作；造成
+608	created	1		
+609	creative	1	/krɪ'etɪv/	adj. 创造性的，创作的
+610	creativity	1		
+611	critical	1	/'krɪtɪkl/	adj. 决定性的；批评的
+612	currently	1	/'kɝrəntlɪ/	adv. 当前；一般地
+613	cyclone	1		
+614	daily	1	/'delɪ/	adj. 日常的；每日的；n. 日报
+615	date	1	/det/	n. 日期；约会；年代
+616	deadlines	1		
+617	decrease	1		
+618	deforestation	1		
+619	degree	1	dɪˈɡriː	n.程度；学位
+620	deliberate	1		
+621	delicious	1		
+622	demand	1	/dɪ'mænd/	v. 要求；需要；查询
+623	demonstration	1	/,dɛmən'streʃən/	n. 示范；证明；示威游行
+624	dependence	1		
+625	deprivation	1		
+626	designers	1		
+627	destruction	1	/dɪ'strʌkʃən/	n. 破坏，毁灭；摧毁
+628	determining	1		
+629	devastating	1		
+630	developed	1		
+631	developers	1		
+632	devices	1		
+633	devolution	1		
+634	different	1	/'dɪfrənt/	adj. 不同的；个别的，与众不同的
+635	differently	1		
+636	directly	1	/dəˈrektli/	adv. 直接地；立即
+637	discounts	1		
+638	discovered	1		
+639	discoveries	1		
+640	discuss	1	/dɪ'skʌs/	v. 讨论；论述，辩论
+641	discusses	1		
+642	discussion	1	/dɪ'skʌʃən/	n. 讨论，议论
+643	discussions	1		
+644	disease	1	/dɪ'ziz/	n. 病，[医] 疾病；弊病；vt. 传染
+645	diseases	1		
+646	dishes	1		
+647	distance	1	/'dɪstəns/	n. 距离；远方；疏远
+648	diversity	1		
+649	door	1	/dɔr/	n. 门；家，户；门口
+650	double-check	1		
+651	draw	1	/drɔ/	v. 画；拉；吸引
+652	dropped	1		
+653	dynamics	1		
+654	early	1	/'ɝli/	adj. 早期的；早熟的；adv. 提早
+655	easier	1		
+656	easy	1	/'izi/	adj. 容易的；舒适的；adv. 不费力地，从容地
+657	eating	1		
+658	educational	1	/,ɛdʒu'keʃənl/	adj. 教育的；有教育意义的
+659	effectively	1	i'fektivli	adv. 有效地, 有力地, 实际上
+660	efficient	1	/ɪ'fɪʃnt/	adj. 有效率的；有能力的；生效的
+661	electricity	1	/ɪ'lɛk'trɪsəti/	n. 电力；电流；强烈的紧张情绪
+662	elements	1		
+663	emphasis	1	/'ɛmfəsɪs/	n. 重点；强调；加强语气
+664	employers	1		
+665	encountering	1		
+666	end-of-semester	1		
+667	endangered	1		
+668	endeavors	1		
+669	ends	1		
+670	engaged	1		
+671	engineering	1	/'ɛndʒə'nɪrɪŋ/	n. 工程，工程学；v. 设计；管理（engineer的ing形式）
+672	english	1		
+673	enriches	1		
+674	enrol	1		
+675	enrollment	1		
+676	enrolments	1		
+677	ensures	1		
+678	enterprises	1		
+679	entrepreneurship	1		
+680	equipment	1	/ɪ'kwɪpmənt/	n. 设备，装备；器材
+681	era	1	/'ɪrə/	n. 时代；年代；纪元
+682	essays	1		
+683	eurozone	1		
+684	evaluation	1		
+685	evening	1	/'ivnɪŋ/	n. 晚上；傍晚；（联欢性的）晚会
+686	events	1		
+687	everyday	1		
+688	everyone	1	/'ɛvrɪwʌn/	pron. 每个人；人人；n. 每个人
+689	everyone's	1		
+690	examines	1		
+691	exams	1		
+692	exceed	1		
+693	excel	1		
+694	excellence	1		
+695	excellent	1	/'ɛksələnt/	adj. 卓越的；极好的；杰出的
+696	exchange	1	/ɪks'tʃendʒ/	n. 交换；交流；交易所
+697	exempt	1		
+698	exist	1	/ɪɡ'zɪst/	v. 存在；生存；生活
+699	expensive	1	/ɪk'spɛnsɪv/	adj. 昂贵的；花钱的
+700	expert	1	/'ɛkspɝt; (for adj., also) ɛksˈpɝt ; ɪkˈspɝt/	adj. 熟练的；内行的；老练的
+701	explained	1		
+702	explore	1	/ɪk'splɔr/	v. 探索；探测；探险
+703	expressed	1		
+704	expression	1	/ɪk'sprɛʃən/	n. 表现，表示，表达；表情，脸色，态度；式，符号
+705	eye	1	/aɪ/	n. 眼睛；视力；眼光
+706	facilities	1		
+707	facing	1		
+708	factories	1		
+709	factual	1		
+710	fallen	1		
+711	fascinating	1	/'fæsɪnetɪŋ/	adj. 迷人的；吸引人的；使人神魂颠倒的
+712	favor	1		
+713	feature	1	/'fitʃɚ/	n. 特色，特征；容貌；特写或专题节目
+714	features	1		
+715	feeding	1		
+716	feel	1	/fiːl/	v. 感觉；认为；触摸
+717	fees	1		
+718	fields	1		
+719	fifteen	1		
+720	figures	1		
+721	finding	1	/'faɪndɪŋ/	n. 发现；裁决；发现物
+722	finished	1		
+723	fitness	1		
+724	flexible	1		
+725	floor	1	/flɔr/	n. 地板，地面；楼层；基底
+726	follow	1	/'fɑlo/	v. 跟随；遵循；追求
+727	food	1	/fud/	n. 食物；养料
+728	force	1	/fɔrs/	n. 力量；武力；军队
+729	forecasting	1		
+730	former	1	/'fɔrmɚ/	adj. 从前的，前者的；前任的；n. 模型，样板
+731	fossil	1		
+732	frequently	1	/'frikwəntli/	adv. 时常，常常
+733	fridays	1		
+734	friendly	1	/'frɛndli/	adj. 友好的；亲切的；支持的
+735	front	1	/frʌnt/	n. 前面；正面；前线
+736	fuels	1		
+737	fundamentally	1		
+738	games	1		
+739	garden	1	/'ɡɑrdn/	n. 花园；菜园；v. 栽培花木
+740	gases	1		
+741	gather	1	/'ɡæðɚ/	v. 收集；收割；使…聚集
+742	general	1	/'dʒɛnrəl/	adj. 一般的，普通的；综合的；大体的
+743	generations	1		
+744	genetics	1		
+745	given	1		
+746	giving	1		
+747	globalisation	1		
+748	globally	1		
+749	gold	1	/ɡold/	n. 金，黄金；金色；金币
+750	golden	1	/'ɡoldən/	adj. 金色的，黄金般的；珍贵的；金制的
+751	goods	1	/ɡʊdz/	n. 商品；动产；合意的人
+752	governments	1		
+753	grade	1	/ɡred/	n. 年级；等级；成绩
+754	grant	1	/ɡrænt/	v. 授予；允许；承认
+755	graphs	1		
+756	gravity	1		
+757	great	1	/ɡret/	adj. 伟大的，重大的；极好的，好的；主要的
+758	greatest	1		
+759	ground	1	/ɡraʊnd/	n. 地面；土地；范围
+760	growing	1		
+761	grows	1		
+762	guidance	1	/'gaɪdns/	n. 指导，引导；领导
+763	habitat	1		
+764	habits	1		
+765	hailed	1		
+766	handed	1		
+767	handouts	1		
+768	harm	1	/hɑrm/	n. 伤害；损害；v. 伤害
+769	healthier	1		
+770	heart	1	/hɑrt/	n. 心脏；感情；勇气
+771	heavily	1	/'hɛvɪli/	adv. 沉重地；猛烈地；沉闷地
+772	helpful	1	/'hɛlpfl/	adj. 有帮助的；有益的
+773	helping	1		
+774	historical	1	/hɪ'stɔrɪkl/	adj. 历史的，有关历史的
+775	history	1	/ˈhɪstəri; ˈhɪstri/	n. 历史，历史学；历史记录；来历
+776	holds	1		
+777	hospital	1	/'hɑspɪtl/	n. 医院
+778	hours	1		
+779	houses	1		
+780	humanity	1		
+781	id	1		
+782	idea	1	/aɪ'diə/	n. 想法；主意；概念
+783	ideas	1		
+784	identity	1	/aɪ'dɛntəti/	n. 身份；同一性，一致；特性
+785	ignored	1		
+786	illness	1	/'ɪlnəs/	n. 病；疾病
+787	imagination	1	/ɪ,mædʒɪ'neʃən/	n. [心理] 想象力；空想；幻想物
+788	impacts	1		
+789	imperative	1		
+790	imperfections	1		
+791	implementation	1		
+792	imposing	1		
+793	impressed	1		
+794	improved	1		
+795	include	1	/ɪn'klud/	v. 包含，包括
+796	income	1	/'ɪnkʌm/	n. 收入，收益；所得
+797	increases	1		
+798	increasing	1		
+799	individuals	1		
+800	industries	1		
+801	inequality	1		
+802	inevitably	1	/ɪn'ɛvɪtəbli/	adv. 不可避免地；必然地
+803	infectious	1		
+804	influence	1	/'ɪnfluəns/	n. 影响；势力；感化
+805	inherent	1		
+806	initial	1	/ɪ'nɪʃəl/	adj. 最初的；字首的；v. 用姓名的首字母签名
+807	innovation	1	/,ɪnə'veʃən/	n. 创新，革新；新方法
+808	insect	1	/'ɪnsɛkt/	n. 昆虫；卑鄙的人
+809	insightful	1		
+810	instructed	1		
+811	instruction	1	/ɪn'strʌkʃən/	n. 指令，命令；指示；教导
+812	insufficient	1		
+813	intelligence	1	/ɪn'tɛlɪdʒəns/	n. 智力；情报工作；情报机关
+814	interact	1		
+815	interactive	1		
+816	internet	1	/'ɪntɚnɛt/	n. 因特网
+817	interpret	1	/ɪn'tɝprɪt/	v. 解释，说明；口译
+818	intricacies	1		
+819	introduce	1	/ˌɪntrə'dus/	v. 介绍；引进；提出
+820	introduces	1		
+821	invest	1	/ɪn'vɛst/	v. 投资；覆盖；耗费
+822	involves	1		
+823	isn't	1		
+824	issue	1	/'ɪʃu/	n. 问题；流出；期号
+825	it's	1		
+826	items	1		
+827	jobs	1		
+828	jones	1		
+829	just	1	/dʒʌst/	adv. 只是，仅仅；刚才，刚刚；正好，恰好
+830	laboratories	1		
+831	lack	1	/læk/	v. 缺乏；不足；没有
+832	land	1	/lænd/	n. 国土；陆地；地面
+833	landfill	1		
+834	languages	1		
+835	large	1	/lɑrdʒ/	adj. 大的；多数的；广博的
+836	largely	1	/'lɑrdʒli/	adv. 大部分；大量地
+837	larger	1		
+838	late	1	/let/	adj. 晚的；迟的；已故的
+839	laundry	1		
+840	lead	1	/lid/	n. 领导；铅；导线
+841	leadership	1	/'lidɚʃɪp/	n. 领导能力；领导阶层
+842	leading	1	/'lidɪŋ/	adj. 领导的；主要的；n. 领导
+843	learn	1	/lɝn/	v. 学习；得知；认识到
+844	leaving	1		
+845	legal	1	/'ligl/	adj. 法律的；合法的；法定的
+846	lesson	1	/'lɛsn/	n. 教训；课；vt. 教训
+847	lessons	1		
+848	letter	1	/'lɛtɚ/	n. 信；字母，文字；证书
+849	lifestyles	1		
+850	likely	1	/'laɪkli/	adj. 很可能的；合适的；有希望的
+851	limit	1	/'lɪmɪt/	n. 限制；限度；界线
+852	limitations	1		
+853	listening	1		
+854	lists	1		
+855	literature	1	/lɪtərəˌtʃʊr/	n. 文学；文献；文艺
+856	lives	1		
+857	local	1	/ˈloʊkl/	n. [计] 局部；当地居民；本地新闻
+858	locally	1		
+859	london	1		
+860	long-distance	1		
+861	long-established	1		
+862	long-term	1	/ˌlɔːŋ ˈtɜːrm/	adj. a. 长期的；[经] 长期, (通常指一年以上)
+863	lose	1	/luz/	v. 浪费；使沉溺于；使迷路
+864	lowers	1		
+865	magnificent	1		
+866	majors	1		
+867	make	1	/mek/	v. 使得；进行；布置，准备，整理
+868	making	1		
+869	manners	1		
+870	marine	1		
+871	market	1	/'mɑrkɪt/	n. 市场；行情；股票市场
+872	mars	1		
+873	material	1	/mə'tɪrɪəl/	adj. 重要的；物质的，实质性的；肉体的
+874	mathematical	1		
+875	meals	1		
+876	mean	1	/min/	adj. 平均的；卑鄙的；低劣的
+877	measurements	1		
+878	measures	1		
+879	medical	1	/'mɛdɪkl/	adj. 医学的；药的；内科的
+880	medicine	1	/'mɛdsn/	n. 药；医学；内科
+881	medicines	1		
+882	menu	1	/'mɛnju/	n. 菜单
+883	messages	1		
+884	methods	1		
+885	microscope	1		
+886	midnight	1	/'mɪdnaɪt/	n. 午夜，半夜12点钟；adj. 半夜的；漆黑的
+887	migration	1		
+888	millions	1		
+889	minor	1	/'maɪnɚ/	adj. 未成年的；次要的；较小的
+890	mix	1	/mɪks/	v. 配制；混淆；使混和
+891	mobile	1	/ˈmobəl; ˈmoˌbaɪl; ˈmoˌbil/	adj. 可移动的；机动的；易变的
+892	module	1		
+893	modules	1		
+894	month	1	/mʌnθ/	n. 月，一个月的时间
+895	moved	1		
+896	movement	1	/'muvmənt/	n. 运动；活动；运转
+897	much	1	/mʌtʃ/	adv. 非常，很；adj. 大量的；n. 许多，大量
+898	national	1	/'næʃnəl/	adj. 国家的；国民的；民族的
+899	nations	1		
+900	native	1	/'netɪv/	adj. 本国的；土著的；天然的
+901	necessarily	1	/,nɛsə'sɛrəli/	adv. 必然，必定
+902	necessitates	1		
+903	needed	1		
+904	network	1	/'nɛtwɝk/	n. 网络；广播网；网状物
+905	nine	1		
+906	nitrogen	1		
+907	north	1	/nɔrθ/	n. 北，北方；adj. 北方的；朝北的
+908	note	1	/not/	n. 笔记；音符；票据
+909	notes	1		
+910	notification	1		
+911	numerical	1		
+912	numerous	1	/'numərəs/	adj. 许多的，很多的
+913	nutrition	1		
+914	nutritious	1		
+915	observation	1	/,ɑbzɚ'veʃən/	n. 注意；观察；观察力
+916	observed	1		
+917	occurring	1		
+918	ocean	1	ˈəʊʃ(ə)n	n.海洋
+919	offence	1	/ə'fɛns/	n. 犯罪；违反；过错
+920	official	1	əˈfɪʃl	n. a.官方的n.官员
+921	old	1	/old/	adj. 陈旧的，古老的；年老的；n. 古时
+922	oldest	1		
+923	on-campus	1		
+924	once	1	/wʌns/	adv. 一次；曾经；conj. 一旦
+925	opened	1		
+926	opening	1	/'opənɪŋ/	n. 开始；机会；通路
+927	opens	1		
+928	opportunity	1	/ˌɑpɚˈtunɪti, -ˈtju-/	n. 时机，机会
+929	options	1		
+930	organisms	1		
+931	others	1		
+932	outcomes	1		
+933	outdoor	1		
+934	outline	1		
+935	output	1	/'aʊtpʊt/	n. 输出，输出量；产量；出产
+936	own	1	/on/	v. 拥有；承认；adj. 自己的
+937	oxygen	1		
+938	panels	1		
+939	papers	1		
+940	parents	1		
+941	paris	1		
+942	part-time	1		
+943	past	1	/pæst/	n. 过去；往事；adj. 过去的
+944	peer	1		
+945	peers	1		
+946	penalties	1		
+947	people's	1		
+948	percent	1	/pɚ'sɛnt/	n. 百分比，百分率；部分；百分数
+949	perform	1	/pɚ'fɔrm/	v. 执行；完成；演奏
+950	performing	1		
+951	periodicals	1		
+952	permitted	1		
+953	pharmacy	1		
+954	phones	1		
+955	plagiarism	1		
+956	planned	1		
+957	plans	1		
+958	plant	1	/plænt/	n. 工厂，车间；植物；设备
+959	platform	1	/'plæt'fɔrm/	n. 平台；月台，站台；坛
+960	platforms	1		
+961	plight	1		
+962	pm	1		
+963	policies	1		
+964	portal	1		
+965	poses	1		
+966	possessions	1		
+967	power	1	/'paʊɚ/	n. 力量，能力；电力，功率；政权，势力
+968	prepare	1	/prɪ'pɛr/	v. 准备；使适合；装备
+969	presentations	1		
+970	presently	1		
+971	preventive	1		
+972	primarily	1	/praɪ'mɛrəli/	adv. 首先；主要地
+973	principles	1		
+974	printed	1		
+975	process	1	/'prɑsɛs/	v. 处理；加工；n. 过程，进行
+976	production	1	/prə'dʌkʃən/	n. 成果；产品；生产
+977	productive	1		
+978	products	1		
+979	proficiency	1		
+980	profoundly	1		
+981	projects	1		
+982	promotes	1		
+983	pronunciation	1		
+984	proposal	1	/prə'pozl/	n. 提议，建议；求婚
+985	protective	1		
+986	provided	1	/prə'vaɪdɪd/	conj. 假如，如果
+987	publishing	1		
+988	purity	1		
+989	purpose	1	/'pɝpəs/	n. 目的；用途；意志
+990	push	1	/pʊʃ/	v. 推动，增加；对…施加压力，逼迫；按
+991	quad	1		
+992	quantifying	1		
+993	quarter	1	/'kwɔrtɚ/	n. 四分之一；地区；季度
+994	questions	1		
+995	quietly	1	/ˈkwaɪətli/	adv. 安静地；秘密地；平稳地
+996	railway	1	/'relwe/	n. （英）铁路；轨道；铁道部门
+997	rainforest	1		
+998	rapid	1	/'ræpɪd/	adj. 迅速的，急促的；飞快的；险峻的
+999	readers	1		
+1000	reading	1	/'ridɪŋ/	n. 阅读，朗读；读物；读数
+1001	ready	1	/'rɛdi/	adj. 准备好；现成的；迅速的
+1002	reason	1	/ˈrizən/	n. 理由；理性；动机
+1003	receipts	1		
+1004	reception	1	/rɪ'sɛpʃən/	n. 接待；接收；招待会
+1005	recipe	1	/'rɛsəpi/	n. 食谱；[临床] 处方；秘诀
+1006	recommend	1	/'rɛkə'mɛnd/	v. 推荐，介绍；劝告；使受欢迎
+1007	recycling	1		
+1008	references	1		
+1009	regarded	1		
+1010	regarding	1		
+1011	region	1	/'ridʒən/	n. 地区；范围；部位
+1012	register	1	/'rɛdʒɪstɚ/	v. 登记；注册；记录
+1013	registered	1		
+1014	reimbursement	1		
+1015	related	1	ri'leitid	adj. a. 讲述的, 叙述的；有关系的, 有关联的
+1016	relevant	1	/'rɛləvənt/	adj. 相关的；切题的；中肯的
+1017	reliable	1		
+1018	renting	1		
+1019	repeatedly	1		
+1020	replaced	1		
+1021	reported	1		
+1022	request	1	/rɪ'kwɛst/	n. 请求；需要；v. 要求，请求
+1023	rescheduled	1		
+1024	researcher	1		
+1025	researchers	1		
+1026	residence	1		
+1027	responsibility	1	/rɪˌspɑːnsəˈbɪləti/	n. 责任，职责；义务
+1028	rest	1	/rɛst/	v. 使休息，使轻松；把…寄托于；n. 休息，静止
+1029	restricted	1		
+1030	returns	1		
+1031	revenue	1	/'rɛvənu/	n. 税收，国家的收入；收益
+1032	risky	1		
+1033	river	1	/'rɪvɚ/	n. 河，江
+1034	roles	1		
+1035	rooms	1		
+1036	sample	1	/'sæmpl/	v. 取样；尝试；抽样检查
+1037	save	1	/sev/	v. 节省；保存；储蓄
+1038	scarcity	1		
+1039	scenarios	1		
+1040	sceptical	1		
+1041	scholarly	1		
+1042	scholarships	1		
+1043	school's	1		
+1044	schools	1		
+1045	sciences	1		
+1046	scrutinize	1		
+1047	sea	1	/si/	n. 海；海洋；许多
+1048	secondary	1	/'sɛkəndɛri/	adj. 第二的；中等的；次要的
+1049	selection	1	/sɪ'lɛkʃən/	n. 选择，挑选；选集；精选品
+1050	seminars	1		
+1051	sent	1		
+1052	sentence	1	/'sɛntəns/	n. [语][计] 句子，命题；宣判，判决；v. 判决，宣判
+1053	series	1	/'sɪriz/	n. 系列，连续；[电] 串联；级数
+1054	seriously	1	'siәriәsli	adv. 严肃地, 认真地, 严重地
+1055	serve	1	sɜːv	vt.招待(顾客等), 服务
+1056	serves	1		
+1057	session	1	/'sɛʃən/	n. 会议；（法庭的）开庭；（议会等的）开会
+1058	set	1	/sɛt/	n. [数] 集合；一套；布景
+1059	shaped	1		
+1060	sharp	1	/ʃɑrp/	adj. 急剧的；锋利的；强烈的
+1061	shows	1		
+1062	side	1	/saɪd/	n. 方面；侧面；旁边
+1063	simultaneously	1		
+1064	since	1	/sɪns/	conj. 因为；由于；既然
+1065	single	1	/'sɪŋɡl/	adj. 单一的；单身的；单程的
+1066	site	1	/saɪt/	n. 地点；位置；场所
+1067	size	1	/saɪz/	n. 大小；尺寸；adj. 一定尺寸的
+1068	sleep	1	/slip/	v. 睡，睡觉；n. 睡眠
+1069	slides	1		
+1070	societies	1		
+1071	society	1	/sə'saɪəti/	n. 社会；交往；社团
+1072	software	1	/'sɔftwɛr/	n. 软件
+1073	solar	1		
+1074	solve	1	/sɔlv/	v. 解决；解答；溶解
+1075	some	1	/səm/	adj. 一些；某个；大约
+1076	sources	1		
+1077	spaceship	1		
+1078	speakers	1		
+1079	specialist	1	/'spɛʃəlɪst/	n. 专家；专门医师；adj. 专家的
+1080	specified	1		
+1081	spread	1	/sprɛd/	v. 传播；伸展；n. 传播
+1082	statistical	1		
+1083	statues	1		
+1084	step	1	/stɛp/	n. 步，脚步；步骤；步伐
+1085	stocked	1		
+1086	stories	1		
+1087	strangely	1		
+1088	strict	1	/strɪkt/	adj. 严格的；绝对的；精确的
+1089	strongly	1	'strɒŋli	adv. 强有力地, 坚强地, 激烈地
+1090	submission	1		
+1091	submissions	1		
+1092	succeeding	1		
+1093	summary	1		
+1094	sunlight	1		
+1095	supported	1		
+1096	sure	1	/ʃʊər; ʃʊr/	adj. 确信的；可靠的；必定的
+1097	sustainable	1		
+1098	switched	1		
+1099	system	1	/'sɪstəm/	n. 制度，体制；系统；方法
+1100	systems	1		
+1101	talked	1		
+1102	team	1	/tim/	n. 队；组；v. 使合作
+1103	technician	1		
+1104	technique	1	/tɛk'nik/	n. 技巧，技术；手法
+1105	temperature	1	/'tɛmprətʃɚ/	n. 温度；体温；气温
+1106	temperatures	1		
+1107	tend	1	/tɛnd/	v. 趋向，倾向；照料，照顾
+1108	tense	1		
+1109	test	1	/tɛst/	n. 试验；检验；v. 试验
+1110	tested	1		
+1111	testing	1		
+1112	tests	1		
+1113	textbooks	1		
+1114	texts	1		
+1115	thanks	1	/θæŋks/	int. 谢谢
+1116	theater	1		
+1117	theme	1	/θim/	n. 主题；主旋律；题目
+1118	theoretical	1	/,θiə'rɛtɪkəl/	adj. 理论的；理论上的；假设的
+1119	theories	1		
+1120	theory	1	/'θiəri/	n. 理论；原理；学说
+1121	there's	1		
+1122	thesis	1		
+1123	thinking	1		
+1124	thirty	1		
+1125	thought	1	/θɔt/	n. 思想；思考；想法
+1126	threaten	1	/'θrɛtn/	v. 威胁；恐吓；预示
+1127	thrive	1		
+1128	throughout	1	/θrʊ'aʊt/	adv. 自始至终，到处；全部；prep. 贯穿，遍及
+1129	thursday	1		
+1130	times	1		
+1131	timetable	1		
+1132	tomorrow's	1		
+1133	took	1		
+1134	tour	1	tʊə(r)	n.参观, 观光, 旅行
+1135	tourism	1		
+1136	toward	1		
+1137	trade	1	/tred/	n. 贸易，交易；行业；职业
+1138	tradition	1	/trə'dɪʃən/	n. 惯例，传统；传说
+1139	traffic	1	/'træfɪk/	n. 交通；运输；贸易
+1140	training	1	/'trenɪŋ/	n. 训练；培养；瞄准
+1141	transformed	1		
+1142	transforming	1		
+1143	transportation	1	/,trænspɔr'teʃən/	n. 运输；运输系统；运输工具
+1144	transporting	1		
+1145	travel	1	ˈtræv(ə)l	n.&vi.旅行
+1146	travelling	1		
+1147	treated	1		
+1148	trials	1		
+1149	tricky	1	/'triki/	adj. 狡猾的；机警的
+1150	tuesday	1		
+1151	tutorials	1		
+1152	tutors	1		
+1153	twice	1	/twaɪs/	adv. 两次；两倍
+1154	typical	1	/'tɪpɪkl/	adj. 典型的；特有的；象征性的
+1155	unattended	1		
+1156	underpins	1		
+1157	unit	1	/'junɪt/	n. 单位，单元；装置；[军] 部队
+1158	universal	1	/'jʊnə'vɝsl/	adj. 普遍的；通用的；宇宙的
+1159	unpredictable	1		
+1160	upload	1		
+1161	uploaded	1		
+1162	urban	1	/'ɝbən/	adj. 城市的；住在都市的；n. (Urban)人名
+1163	urgently	1		
+1164	use	1	/juz/	n. 使用；用途；发挥
+1165	useful	1	/'jusfl/	adj. 有用的，有益的；有帮助的
+1166	vaccination	1		
+1167	valid	1		
+1168	valued	1		
+1169	vast	1	/væst/	adj. 广阔的；巨大的；大量的
+1170	very	1	/'vɛri/	adj. 恰好是，正是；甚至；十足的
+1171	viewing	1		
+1172	visiting	1		
+1173	visitor	1	/'vɪzɪtɚ/	n. 访问者，参观者；视察者；候鸟
+1174	vocational	1		
+1175	volunteer	1		
+1176	volunteering	1		
+1177	want	1	/wɑnt/	v. 需要；希望；应该
+1178	waste	1	/west/	n. 浪费；废物；荒地
+1179	ways	1		
+1180	wednesday	1		
+1181	week's	1		
+1182	weeks	1		
+1183	welcomes	1		
+1184	well-being	1		
+1185	widely	1	/'waɪdli/	adv. 大大地
+1186	wild	1	/waɪld/	adj. 野生的；野蛮的；狂热的
+1187	wildlife	1		
+1188	wing	1	/wɪŋ/	n. 翼；翅膀；飞翔
+1189	winter	1	/'wɪntɚ/	n. 冬季；年岁；萧条期
+1190	wish	1	/wɪʃ/	n. 希望；祝福；心愿
+1191	won't	1		
+1192	word	1	/wɝd/	n. [语] 单词；话语；消息
+1193	workers	1		
+1194	world-renowned	1		
+1195	worldwide	1		
+1196	worn	1		
+1197	write	1	/raɪt/	v. 写，写字；写作，作曲；写信
+1198	young	1	/jʌŋ/	adj. 年轻的；初期的；没有经验的
+1199	zoo	1		

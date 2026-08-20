@@ -58,55 +58,63 @@ async function handleDeliver(event) {
   if (!openid) return { ErrCode: -1, ErrMsg: '缺少 OpenId' }
   if (!outTradeNo) return { ErrCode: -1, ErrMsg: '缺少 OutTradeNo' }
 
-  // 幂等：订单已发货直接成功（避免微信重试重复发放权益）
-  const orderQuery = await db.collection(ORDER_COL).where({ outTradeNo: outTradeNo }).limit(1).get()
-  let order = orderQuery.data[0]
-  if (order && order.status === 'delivered') {
-    console.log('[payCallback] 订单已发货（幂等返回）:', outTradeNo)
-    return { ErrCode: 0, ErrMsg: 'success' }
-  }
+  // ★ 修复：用事务包裹「读取订单→发放权益→更新订单」，配合事务冲突重试，
+  //    彻底避免微信并发回调导致的重复累加会员时长 / 重复解锁词库
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let tx = null
+    try {
+      tx = await db.startTransaction()
+      const orderQuery = await tx.collection(ORDER_COL).where({ outTradeNo: outTradeNo }).limit(1).get()
+      const order = orderQuery.data[0]
+      if (order && order.status === 'delivered') {
+        await tx.commit()
+        console.log('[payCallback] 订单已发货（幂等返回）:', outTradeNo)
+        return { ErrCode: 0, ErrMsg: 'success' }
+      }
 
-  // 解析 Attach（下单时写入的 JSON 字符串：{ productId, bankId }）
-  const attach = parseAttach(goodsInfo.Attach)
-  const productId = attach.productId || goodsInfo.ProductId || ''
-  const bankId = attach.bankId || ''
+      // 解析 Attach（下单时写入的 JSON 字符串：{ productId, bankId }）
+      const attach = parseAttach(goodsInfo.Attach)
+      const productId = attach.productId || goodsInfo.ProductId || ''
+      const bankId = attach.bankId || ''
 
-  // 发放权益（membership 不存在则先创建免费记录再更新）
-  await grantMembership(openid, productId, bankId)
+      // 事务内发放权益
+      await grantMembership(tx, openid, productId, bankId)
 
-  // 更新订单状态
-  if (order) {
-    await db.collection(ORDER_COL).doc(order._id).update({
-      data: {
+      // 更新订单状态（同一事务）
+      const orderPatch = {
         status: 'delivered',
         wxTransactionId: wxPay.TransactionId || '',
         paidTime: wxPay.PayTime || Date.now(),
         actualPrice: goodsInfo.ActualPrice || 0,
         updatedAt: db.serverDate()
       }
-    })
-  } else {
-    // 订单记录缺失（异常兜底）：补建一条，保证可追溯、可退款
-    console.warn('[payCallback] 订单记录不存在，补建:', outTradeNo)
-    try { await db.createCollection(ORDER_COL) } catch (e) { /* 已存在则忽略 */ }
-    await db.collection(ORDER_COL).add({
-      data: {
-        outTradeNo: outTradeNo,
-        openid: openid,
-        productId: productId,
-        bankId: bankId,
-        status: 'delivered',
-        wxTransactionId: wxPay.TransactionId || '',
-        paidTime: wxPay.PayTime || Date.now(),
-        actualPrice: goodsInfo.ActualPrice || 0,
-        createdAt: db.serverDate(),
-        updatedAt: db.serverDate()
+      if (order) {
+        await tx.collection(ORDER_COL).doc(order._id).update({ data: orderPatch })
+      } else {
+        // 订单记录缺失（异常兜底）：补建一条，保证可追溯、可退款
+        console.warn('[payCallback] 订单记录不存在，补建:', outTradeNo)
+        try { await db.createCollection(ORDER_COL) } catch (e) { /* 已存在则忽略 */ }
+        await tx.collection(ORDER_COL).add({
+          data: Object.assign({
+            outTradeNo: outTradeNo,
+            openid: openid,
+            productId: productId,
+            bankId: bankId,
+            createdAt: db.serverDate()
+          }, orderPatch)
+        })
       }
-    })
-  }
 
-  console.log('[payCallback] ✅ 发货完成 | outTradeNo:', outTradeNo, '| product:', productId)
-  return { ErrCode: 0, ErrMsg: 'success' }
+      await tx.commit()
+      console.log('[payCallback] ✅ 发货完成 | outTradeNo:', outTradeNo, '| product:', productId)
+      return { ErrCode: 0, ErrMsg: 'success' }
+    } catch (e) {
+      console.error('[payCallback] 事务失败（第' + (attempt + 1) + '次）:', e && e.message)
+      if (tx) { try { await tx.rollback() } catch (e2) {} }
+      // 并发冲突等可重试错误 → 重试；其余直接失败
+      if (attempt >= 2) return { ErrCode: -1, ErrMsg: (e && e.message) || '处理失败' }
+    }
+  }
 }
 
 // ─── 退款 ───
@@ -138,10 +146,12 @@ async function handleRefund(event) {
 }
 
 // ─── 会员权益发放 ───
-async function grantMembership(openid, productId, bankId) {
-  let rec = await findMembership(openid)
+// ★ 修复：io 可传入事务对象，使「读取会员→发放→更新订单」在同一事务内完成
+async function grantMembership(io, openid, productId, bankId) {
+  if (!io) io = db
+  let rec = await findMembership(io, openid)
   if (!rec) {
-    rec = await createFreeMembership(openid)
+    rec = await createFreeMembership(io, openid)
   }
   if (!rec) throw new Error('membership 集合不可用')
 
@@ -164,7 +174,7 @@ async function grantMembership(openid, productId, bankId) {
     throw new Error('未知商品: ' + productId)
   }
 
-  await db.collection(MEMBER_COL).doc(rec._id).update({ data: updateData })
+  await io.collection(MEMBER_COL).doc(rec._id).update({ data: updateData })
 }
 
 // ─── 会员权益回收 ───
@@ -173,7 +183,7 @@ async function grantMembership(openid, productId, bankId) {
 // unlock_bank 退款仍正常删除对应词库解锁（不影响 level）。
 async function revokeMembership(openid, productId, bankId) {
   if (!openid) return
-  const rec = await findMembership(openid)
+  const rec = await findMembership(db, openid)
   if (!rec) return // 无记录则无需回收
 
   const updateData = { updatedAt: db.serverDate() }
@@ -210,12 +220,14 @@ function parseAttach(raw) {
   }
 }
 
-async function findMembership(openid) {
-  const res = await db.collection(MEMBER_COL).where({ openid: openid }).limit(1).get()
+async function findMembership(io, openid) {
+  if (!io) io = db
+  const res = await io.collection(MEMBER_COL).where({ openid: openid }).limit(1).get()
   return res.data[0] || null
 }
 
-async function createFreeMembership(openid) {
+async function createFreeMembership(io, openid) {
+  if (!io) io = db
   const data = {
     openid: openid,
     level: 'free',
@@ -227,12 +239,12 @@ async function createFreeMembership(openid) {
     updatedAt: db.serverDate()
   }
   try {
-    await db.collection(MEMBER_COL).add({ data: data })
+    await io.collection(MEMBER_COL).add({ data: data })
   } catch (e) {
     // 并发创建冲突（重复 openid）→ 忽略，随后重读
     if (e.errCode !== -502001 && !(e.message && e.message.indexOf('duplicate') >= 0)) {
       throw e
     }
   }
-  return findMembership(openid)
+  return findMembership(io, openid)
 }

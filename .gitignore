@@ -23,3 +23,6 @@ upload-beta.js
 
 # Build outputs
 dist/
+
+# 云函数密钥（含真实小程序凭据，禁止提交）
+cloudfunctions/*/config.js

@@ -70,6 +70,45 @@ function categorize(key) {
   return 'other'
 }
 
+// ====== AI 缓存通用判定（cleanAiCache / getCleanableSize / manualClean 复用）======
+var AI_CACHE_PREFIXES = ['ai_memory_tips', 'ai_detail_cache']
+var AI_CACHE_SINGLE_KEYS = ['qb_word_detail_cache']
+
+/** 判断 key 是否属于 AI 缓存（可清理）*/
+function _isAiCacheKey(key) {
+  for (var p = 0; p < AI_CACHE_PREFIXES.length; p++) {
+    if (key.indexOf(AI_CACHE_PREFIXES[p]) === 0) return true
+  }
+  for (var s = 0; s < AI_CACHE_SINGLE_KEYS.length; s++) {
+    if (key === AI_CACHE_SINGLE_KEYS[s]) return true
+  }
+  return false
+}
+
+/** 从缓存对象中解析最近访问时间（取最大，兼容数组/items/单对象多种格式）*/
+function _getAiCacheLastAccessed(data) {
+  if (Array.isArray(data)) {
+    var max = 0
+    for (var i = 0; i < data.length; i++) {
+      var t = (data[i] && (data[i].lastAccessed || data[i].createdAt)) || 0
+      if (t > max) max = t
+    }
+    return max
+  }
+  if (data && data.items && Array.isArray(data.items)) {
+    return data.lastAccessed || 0
+  }
+  return (data && (data.lastAccessed || data.createdAt)) || 0
+}
+
+/** 估算原始值的字节大小（避免对大对象反复 JSON.stringify 阻塞）*/
+function _estimateRawSize(raw) {
+  if (!raw) return 0
+  try {
+    return typeof raw === 'string' ? raw.length : JSON.stringify(raw).length
+  } catch (e) { return 1024 }
+}
+
 // ==================== 自动清理 ====================
 
 /**
@@ -161,33 +200,15 @@ function cleanAiCache() {
   var freedKB = 0
   var cleaned = 0
 
-  // ★ 修复：覆盖所有真实存在的 AI 缓存 key
-  //   - qb_word_detail_cache：AI 单词详解（单 key，整包判断）
-  //   - ai_memory_tips_*：联想记忆缓存（按 word 分 key）
-  //   - ai_detail_cache_*：旧版兼容前缀
-  var aiPrefixes = ['ai_memory_tips', 'ai_detail_cache']
-  var aiSingleKeys = ['qb_word_detail_cache']
-
+  // ★ 覆盖所有真实存在的 AI 缓存 key：前缀匹配 + 单 key 匹配
   function tryCleanKey(key) {
     try {
       var raw = wx.getStorageSync(key)
       if (!raw) return
       var data = typeof raw === 'string' ? JSON.parse(raw) : raw
-      // 单 key 缓存（qb_word_detail_cache 是数组）需特殊处理：找最大时间戳
-      var lastAccessed = 0
-      if (Array.isArray(data)) {
-        for (var i = 0; i < data.length; i++) {
-          var t = (data[i] && (data[i].lastAccessed || data[i].createdAt)) || 0
-          if (t > lastAccessed) lastAccessed = t
-        }
-      } else if (data && data.items && Array.isArray(data.items)) {
-        // aiWordDetailService 新格式 { items, lastAccessed }
-        lastAccessed = data.lastAccessed || 0
-      } else {
-        lastAccessed = (data && (data.lastAccessed || data.createdAt)) || 0
-      }
+      var lastAccessed = _getAiCacheLastAccessed(data)
       if (lastAccessed && (now - lastAccessed > AI_CACHE_TTL)) {
-        var size = JSON.stringify(raw).length
+        var size = _estimateRawSize(raw)
         wx.removeStorageSync(key)
         freedKB += Math.round(size / 1024)
         cleaned++
@@ -195,19 +216,8 @@ function cleanAiCache() {
     } catch (e) {}
   }
 
-  // 前缀匹配
   for (var i = 0; i < keys.length; i++) {
-    var key = keys[i]
-    for (var p = 0; p < aiPrefixes.length; p++) {
-      if (key.indexOf(aiPrefixes[p]) === 0) {
-        tryCleanKey(key)
-        break
-      }
-    }
-  }
-  // 单 key 匹配
-  for (var s = 0; s < aiSingleKeys.length; s++) {
-    if (keys.indexOf(aiSingleKeys[s]) >= 0) tryCleanKey(aiSingleKeys[s])
+    if (_isAiCacheKey(keys[i])) tryCleanKey(keys[i])
   }
 
   if (cleaned > 0) console.log('[storageCleaner] AI缓存: 清理', cleaned, '条,', freedKB, 'KB')
@@ -500,34 +510,16 @@ function getCleanableSize() {
   var now = Date.now()
   var detail = { aiCacheKB: 0, audioKB: 0, oldArticlesKB: 0, totalKB: 0 }
 
-  // AI 缓存
-  var aiPrefixes = ['ai_memory_tips', 'ai_detail_cache']
-  var aiSingleKeys = ['qb_word_detail_cache']
+  // AI 缓存（复用通用判定）
   for (var i = 0; i < keys.length; i++) {
-    var key = keys[i]
-    var isAi = false
-    for (var p = 0; p < aiPrefixes.length; p++) {
-      if (key.indexOf(aiPrefixes[p]) === 0) { isAi = true; break }
-    }
-    if (aiSingleKeys.indexOf(key) >= 0) isAi = true
-    if (isAi) {
+    if (_isAiCacheKey(keys[i])) {
       try {
-        var raw = wx.getStorageSync(key)
+        var raw = wx.getStorageSync(keys[i])
         if (raw) {
           var data = typeof raw === 'string' ? JSON.parse(raw) : raw
-          var lastAccessed = 0
-          if (Array.isArray(data)) {
-            for (var d = 0; d < data.length; d++) {
-              var t = (data[d] && (data[d].lastAccessed || data[d].createdAt)) || 0
-              if (t > lastAccessed) lastAccessed = t
-            }
-          } else if (data && data.items) {
-            lastAccessed = data.lastAccessed || 0
-          } else {
-            lastAccessed = (data && (data.lastAccessed || data.createdAt)) || 0
-          }
+          var lastAccessed = _getAiCacheLastAccessed(data)
           if (lastAccessed && (now - lastAccessed > AI_CACHE_TTL)) {
-            detail.aiCacheKB += Math.round(JSON.stringify(raw).length / 1024)
+            detail.aiCacheKB += Math.round(_estimateRawSize(raw) / 1024)
           }
         }
       } catch (e) {}
@@ -633,22 +625,14 @@ function getCleanableSize() {
 function manualClean() {
   var freedKB = 0
 
-  // 清空所有 AI 缓存（不管是否过期）
+  // 清空所有 AI 缓存（不管是否过期，复用通用判定）
   var info = wx.getStorageInfoSync()
   var keys = info.keys || []
-  var aiPrefixes = ['ai_memory_tips', 'ai_detail_cache']
-  var aiSingleKeys = ['qb_word_detail_cache']
   for (var i = 0; i < keys.length; i++) {
-    var key = keys[i]
-    var isAi = false
-    for (var p = 0; p < aiPrefixes.length; p++) {
-      if (key.indexOf(aiPrefixes[p]) === 0) { isAi = true; break }
-    }
-    if (aiSingleKeys.indexOf(key) >= 0) isAi = true
-    if (isAi) {
+    if (_isAiCacheKey(keys[i])) {
       try {
-        var size = JSON.stringify(wx.getStorageSync(key) || '').length
-        wx.removeStorageSync(key)
+        var size = _estimateRawSize(wx.getStorageSync(keys[i]))
+        wx.removeStorageSync(keys[i])
         freedKB += Math.round(size / 1024)
       } catch (e) {}
     }

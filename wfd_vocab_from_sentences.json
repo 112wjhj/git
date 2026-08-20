@@ -1,0 +1,8395 @@
+[
+  {
+    "rank": 1,
+    "word": "students",
+    "in_sentences": 44,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 2,
+    "word": "university",
+    "in_sentences": 24,
+    "phonetic": "/,junɪ'vɝsəti/",
+    "meaning": "n. 大学；综合性大学；大学校舍"
+  },
+  {
+    "rank": 3,
+    "word": "research",
+    "in_sentences": 21,
+    "phonetic": "/'risɝtʃ/",
+    "meaning": "n. 研究；调查；v. 研究"
+  },
+  {
+    "rank": 4,
+    "word": "library",
+    "in_sentences": 16,
+    "phonetic": "/laɪˌbrɛrɪ/",
+    "meaning": "n. 图书馆，藏书室；文库"
+  },
+  {
+    "rank": 5,
+    "word": "new",
+    "in_sentences": 15,
+    "phonetic": "/nu/",
+    "meaning": "adj. 新的，新鲜的；更新的；初见的"
+  },
+  {
+    "rank": 6,
+    "word": "course",
+    "in_sentences": 14,
+    "phonetic": "/kɔrs/",
+    "meaning": "n. 科目；课程；过程"
+  },
+  {
+    "rank": 7,
+    "word": "next",
+    "in_sentences": 14,
+    "phonetic": "/nɛkst/",
+    "meaning": "adv. 然后；下次；其次"
+  },
+  {
+    "rank": 8,
+    "word": "lecture",
+    "in_sentences": 12,
+    "phonetic": "/'lɛktʃɚ/",
+    "meaning": "n. 演讲；讲稿；教训"
+  },
+  {
+    "rank": 9,
+    "word": "study",
+    "in_sentences": 12,
+    "phonetic": "/'stʌdi/",
+    "meaning": "n. 学习，研究；课题；书房"
+  },
+  {
+    "rank": 10,
+    "word": "academic",
+    "in_sentences": 11,
+    "phonetic": "/,ækə'dɛmɪk/",
+    "meaning": "adj. 学术的；理论的；学院的"
+  },
+  {
+    "rank": 11,
+    "word": "essential",
+    "in_sentences": 11,
+    "phonetic": "/ɪ'sɛnʃl/",
+    "meaning": "adj. 基本的；必要的；本质的"
+  },
+  {
+    "rank": 12,
+    "word": "week",
+    "in_sentences": 11,
+    "phonetic": "/wik/",
+    "meaning": "n. 周，星期"
+  },
+  {
+    "rank": 13,
+    "word": "health",
+    "in_sentences": 10,
+    "phonetic": "/hɛlθ/",
+    "meaning": "n. 健康；卫生；保健"
+  },
+  {
+    "rank": 14,
+    "word": "many",
+    "in_sentences": 10,
+    "phonetic": "/'mɛni/",
+    "meaning": "pron. 许多；许多人；adj. 许多的"
+  },
+  {
+    "rank": 15,
+    "word": "all",
+    "in_sentences": 9,
+    "phonetic": "/ɔl/",
+    "meaning": "adj. 全部的；adv. 全然地；越发"
+  },
+  {
+    "rank": 16,
+    "word": "campus",
+    "in_sentences": 9,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 17,
+    "word": "economic",
+    "in_sentences": 9,
+    "phonetic": "/ˌikəˈnɑmɪk, ˌɛkəˈ-nɑmɪk/",
+    "meaning": "adj. 经济的，经济上的；经济学的"
+  },
+  {
+    "rank": 18,
+    "word": "opportunities",
+    "in_sentences": 9,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 19,
+    "word": "student",
+    "in_sentences": 9,
+    "phonetic": "/'studnt/",
+    "meaning": "n. 学生；学者"
+  },
+  {
+    "rank": 20,
+    "word": "good",
+    "in_sentences": 8,
+    "phonetic": "/ɡʊd/",
+    "meaning": "adj. 好的；优良的；愉快的"
+  },
+  {
+    "rank": 21,
+    "word": "growth",
+    "in_sentences": 8,
+    "phonetic": "/ɡroθ/",
+    "meaning": "n. 增长；发展；生长"
+  },
+  {
+    "rank": 22,
+    "word": "learning",
+    "in_sentences": 8,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 23,
+    "word": "people",
+    "in_sentences": 8,
+    "phonetic": "/'pipl/",
+    "meaning": "n. 人；人类；民族"
+  },
+  {
+    "rank": 24,
+    "word": "year",
+    "in_sentences": 8,
+    "phonetic": "/yir/",
+    "meaning": "n. 年；年度；历年"
+  },
+  {
+    "rank": 25,
+    "word": "access",
+    "in_sentences": 7,
+    "phonetic": "/'æksɛs/",
+    "meaning": "v. 使用；存取；接近"
+  },
+  {
+    "rank": 26,
+    "word": "deadline",
+    "in_sentences": 7,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 27,
+    "word": "every",
+    "in_sentences": 7,
+    "phonetic": "/'ɛvri/",
+    "meaning": "adj. 每一的，每个的；每隔…的；n. (Every)人名"
+  },
+  {
+    "rank": 28,
+    "word": "government",
+    "in_sentences": 7,
+    "phonetic": "/'ɡʌvɚnmənt/",
+    "meaning": "n. 政府；政体；管辖"
+  },
+  {
+    "rank": 29,
+    "word": "key",
+    "in_sentences": 7,
+    "phonetic": "/kiː/",
+    "meaning": "n. （打字机等的）键；关键；钥匙"
+  },
+  {
+    "rank": 30,
+    "word": "modern",
+    "in_sentences": 7,
+    "phonetic": "/'mɑdɚn/",
+    "meaning": "adj. 现代的，近代的；时髦的；n. 现代人"
+  },
+  {
+    "rank": 31,
+    "word": "more",
+    "in_sentences": 7,
+    "phonetic": "/mɔr/",
+    "meaning": "adv. 更多；此外；更大程度地"
+  },
+  {
+    "rank": 32,
+    "word": "one",
+    "in_sentences": 7,
+    "phonetic": "/wʌn/",
+    "meaning": "pron. 一个人；任何人；adj. 一的"
+  },
+  {
+    "rank": 33,
+    "word": "part",
+    "in_sentences": 7,
+    "phonetic": "/pɑrt/",
+    "meaning": "n. 部分；角色；零件"
+  },
+  {
+    "rank": 34,
+    "word": "public",
+    "in_sentences": 7,
+    "phonetic": "/'pʌblɪk/",
+    "meaning": "adj. 公众的；政府的；公用的"
+  },
+  {
+    "rank": 35,
+    "word": "resources",
+    "in_sentences": 7,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 36,
+    "word": "technology",
+    "in_sentences": 7,
+    "phonetic": "/tɛk'nɑlədʒi/",
+    "meaning": "n. 技术；工艺；术语"
+  },
+  {
+    "rank": 37,
+    "word": "time",
+    "in_sentences": 7,
+    "phonetic": "/taɪm/",
+    "meaning": "n. 时间；时代；次数"
+  },
+  {
+    "rank": 38,
+    "word": "assignment",
+    "in_sentences": 6,
+    "phonetic": "/ə'saɪnmənt/",
+    "meaning": "n. 任务，指定的作业"
+  },
+  {
+    "rank": 39,
+    "word": "books",
+    "in_sentences": 6,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 40,
+    "word": "change",
+    "in_sentences": 6,
+    "phonetic": "/tʃendʒ/",
+    "meaning": "v. 改变；交换；n. 变化"
+  },
+  {
+    "rank": 41,
+    "word": "changed",
+    "in_sentences": 6,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 42,
+    "word": "exercise",
+    "in_sentences": 6,
+    "phonetic": "/'ɛksɚsaɪz/",
+    "meaning": "n. 运动；练习；运用"
+  },
+  {
+    "rank": 43,
+    "word": "global",
+    "in_sentences": 6,
+    "phonetic": "/'ɡlobl/",
+    "meaning": "adj. 全球的；总体的；球形的"
+  },
+  {
+    "rank": 44,
+    "word": "often",
+    "in_sentences": 6,
+    "phonetic": "/'ɔf(tə)n; 'ɑf(tə)n/",
+    "meaning": "adv. 常常，时常"
+  },
+  {
+    "rank": 45,
+    "word": "provides",
+    "in_sentences": 6,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 46,
+    "word": "published",
+    "in_sentences": 6,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 47,
+    "word": "required",
+    "in_sentences": 6,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 48,
+    "word": "requires",
+    "in_sentences": 6,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 49,
+    "word": "significant",
+    "in_sentences": 6,
+    "phonetic": "/sɪɡ'nɪfɪkənt/",
+    "meaning": "n. 有意义的；重要的"
+  },
+  {
+    "rank": 50,
+    "word": "skills",
+    "in_sentences": 6,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 51,
+    "word": "social",
+    "in_sentences": 6,
+    "phonetic": "/'soʃl/",
+    "meaning": "adj. 社会的，社交的；群居的；n. 联谊会"
+  },
+  {
+    "rank": 52,
+    "word": "submit",
+    "in_sentences": 6,
+    "phonetic": "/səb'mɪt/",
+    "meaning": "v. 使服从；主张；呈递"
+  },
+  {
+    "rank": 53,
+    "word": "understanding",
+    "in_sentences": 6,
+    "phonetic": "/,ʌndɚ'stændɪŋ/",
+    "meaning": "n. 谅解，理解；理解力；协议"
+  },
+  {
+    "rank": 54,
+    "word": "assignments",
+    "in_sentences": 5,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 55,
+    "word": "book",
+    "in_sentences": 5,
+    "phonetic": "/bʊk/",
+    "meaning": "n. 书籍；卷；帐簿"
+  },
+  {
+    "rank": 56,
+    "word": "class",
+    "in_sentences": 5,
+    "phonetic": "/klæs/",
+    "meaning": "n. 阶级；班级；种类"
+  },
+  {
+    "rank": 57,
+    "word": "climate",
+    "in_sentences": 5,
+    "phonetic": "/'klaɪmət/",
+    "meaning": "n. 气候；风气；思潮"
+  },
+  {
+    "rank": 58,
+    "word": "each",
+    "in_sentences": 5,
+    "phonetic": "/itʃ/",
+    "meaning": "adj. 每；各自的；adv. 每个"
+  },
+  {
+    "rank": 59,
+    "word": "first",
+    "in_sentences": 5,
+    "phonetic": "/fɝst/",
+    "meaning": "adv. 第一；首先；优先"
+  },
+  {
+    "rank": 60,
+    "word": "group",
+    "in_sentences": 5,
+    "phonetic": "/ɡrup/",
+    "meaning": "n. 组；团体；adj. 群的"
+  },
+  {
+    "rank": 61,
+    "word": "human",
+    "in_sentences": 5,
+    "phonetic": "/'hjumən/",
+    "meaning": "adj. 人的；人类的；n. 人"
+  },
+  {
+    "rank": 62,
+    "word": "includes",
+    "in_sentences": 5,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 63,
+    "word": "meeting",
+    "in_sentences": 5,
+    "phonetic": "/'mitɪŋ/",
+    "meaning": "n. 会议；会见；集会"
+  },
+  {
+    "rank": 64,
+    "word": "most",
+    "in_sentences": 5,
+    "phonetic": "/most/",
+    "meaning": "adv. 最；非常，极其；最多"
+  },
+  {
+    "rank": 65,
+    "word": "online",
+    "in_sentences": 5,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 66,
+    "word": "please",
+    "in_sentences": 5,
+    "phonetic": "/pliz/",
+    "meaning": "v. 使喜欢；使高兴，使满意；int. 请（礼貌用语）"
+  },
+  {
+    "rank": 67,
+    "word": "professor",
+    "in_sentences": 5,
+    "phonetic": "prəˈfesə(r)",
+    "meaning": "n.教授"
+  },
+  {
+    "rank": 68,
+    "word": "regular",
+    "in_sentences": 5,
+    "phonetic": "/'rɛgjəlɚ/",
+    "meaning": "adj. 定期的；有规律的；合格的"
+  },
+  {
+    "rank": 69,
+    "word": "results",
+    "in_sentences": 5,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 70,
+    "word": "scientific",
+    "in_sentences": 5,
+    "phonetic": "/,saɪən'tɪfɪk/",
+    "meaning": "adj. 科学的，系统的"
+  },
+  {
+    "rank": 71,
+    "word": "studies",
+    "in_sentences": 5,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 72,
+    "word": "success",
+    "in_sentences": 5,
+    "phonetic": "/sək'sɛs/",
+    "meaning": "n. 成功，成就；胜利；大获成功的人或事物"
+  },
+  {
+    "rank": 73,
+    "word": "thorough",
+    "in_sentences": 5,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 74,
+    "word": "today",
+    "in_sentences": 5,
+    "phonetic": "/tə'de/",
+    "meaning": "adv. 今天；现今；n. 今天"
+  },
+  {
+    "rank": 75,
+    "word": "university's",
+    "in_sentences": 5,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 76,
+    "word": "website",
+    "in_sentences": 5,
+    "phonetic": "/ˈwebsaɪt/",
+    "meaning": "n. 网站（全球资讯网的主机站）"
+  },
+  {
+    "rank": 77,
+    "word": "years",
+    "in_sentences": 5,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 78,
+    "word": "attend",
+    "in_sentences": 4,
+    "phonetic": "/ə'tɛnd/",
+    "meaning": "v. 出席；上（大学等）；照料"
+  },
+  {
+    "rank": 79,
+    "word": "available",
+    "in_sentences": 4,
+    "phonetic": "/ə'veləbl/",
+    "meaning": "adj. 可获得的；可购得的；可找到的"
+  },
+  {
+    "rank": 80,
+    "word": "bookstore",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 81,
+    "word": "both",
+    "in_sentences": 4,
+    "phonetic": "/boθ/",
+    "meaning": "adj. 两个的；两者的；adv. 并"
+  },
+  {
+    "rank": 82,
+    "word": "career",
+    "in_sentences": 4,
+    "phonetic": "/kə'rɪr/",
+    "meaning": "n. 生涯；职业；事业"
+  },
+  {
+    "rank": 83,
+    "word": "clear",
+    "in_sentences": 4,
+    "phonetic": "/klɪr/",
+    "meaning": "adj. 清楚的；清澈的；晴朗的"
+  },
+  {
+    "rank": 84,
+    "word": "collection",
+    "in_sentences": 4,
+    "phonetic": "/kə'lɛkʃən/",
+    "meaning": "n. 采集，聚集；[税收] 征收；收藏品"
+  },
+  {
+    "rank": 85,
+    "word": "communication",
+    "in_sentences": 4,
+    "phonetic": "/kə,mjunɪ'keʃən/",
+    "meaning": "n. 通讯，[通信] 通信；交流；信函"
+  },
+  {
+    "rank": 86,
+    "word": "complete",
+    "in_sentences": 4,
+    "phonetic": "/kəm'plit/",
+    "meaning": "adj. 完整的；完全的；彻底的"
+  },
+  {
+    "rank": 87,
+    "word": "cultural",
+    "in_sentences": 4,
+    "phonetic": "/'kʌltʃərəl/",
+    "meaning": "adj. 文化的；教养的"
+  },
+  {
+    "rank": 88,
+    "word": "data",
+    "in_sentences": 4,
+    "phonetic": "/'detə/",
+    "meaning": "n. 数据（datum的复数）；资料"
+  },
+  {
+    "rank": 89,
+    "word": "depends",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 90,
+    "word": "develop",
+    "in_sentences": 4,
+    "phonetic": "/dɪ'vɛləp/",
+    "meaning": "v. 开发；进步；使成长"
+  },
+  {
+    "rank": 91,
+    "word": "development",
+    "in_sentences": 4,
+    "phonetic": "/dɪ'vɛləpmənt/",
+    "meaning": "n. 发展；开发；发育"
+  },
+  {
+    "rank": 92,
+    "word": "education",
+    "in_sentences": 4,
+    "phonetic": "/,ɛdʒu'keʃən/",
+    "meaning": "n. 教育；培养；教育学"
+  },
+  {
+    "rank": 93,
+    "word": "encouraged",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 94,
+    "word": "environmental",
+    "in_sentences": 4,
+    "phonetic": "/ɪn,vaɪrən'mɛntl/",
+    "meaning": "adj. 环境的，周围的；有关环境的"
+  },
+  {
+    "rank": 95,
+    "word": "essay",
+    "in_sentences": 4,
+    "phonetic": "/'ɛse/",
+    "meaning": "n. 散文；试图；随笔"
+  },
+  {
+    "rank": 96,
+    "word": "examination",
+    "in_sentences": 4,
+    "phonetic": "/ɪg'zæmə'neʃən/",
+    "meaning": "n. 考试；检查，细查"
+  },
+  {
+    "rank": 97,
+    "word": "experience",
+    "in_sentences": 4,
+    "phonetic": "/ɪk'spɪrɪəns/",
+    "meaning": "n. 经验；经历；体验"
+  },
+  {
+    "rank": 98,
+    "word": "extensive",
+    "in_sentences": 4,
+    "phonetic": "/ɪk'stɛnsɪv/",
+    "meaning": "adj. 广泛的；大量的；广阔的"
+  },
+  {
+    "rank": 99,
+    "word": "faculty",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 100,
+    "word": "field",
+    "in_sentences": 4,
+    "phonetic": "/fild/",
+    "meaning": "n. 领域；牧场；旷野"
+  },
+  {
+    "rank": 101,
+    "word": "final",
+    "in_sentences": 4,
+    "phonetic": "/'faɪnl/",
+    "meaning": "adj. 最终的；决定性的；不可更改的"
+  },
+  {
+    "rank": 102,
+    "word": "funding",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 103,
+    "word": "future",
+    "in_sentences": 4,
+    "phonetic": "/'fjʊtʃɚ/",
+    "meaning": "n. 未来；前途；期货"
+  },
+  {
+    "rank": 104,
+    "word": "hall",
+    "in_sentences": 4,
+    "phonetic": "/hɔl/",
+    "meaning": "n. 过道，门厅，走廊；会堂；食堂"
+  },
+  {
+    "rank": 105,
+    "word": "information",
+    "in_sentences": 4,
+    "phonetic": "/'ɪnfɚ'meʃən/",
+    "meaning": "n. 信息，资料；知识；情报"
+  },
+  {
+    "rank": 106,
+    "word": "international",
+    "in_sentences": 4,
+    "phonetic": "/,ɪntɚ'næʃnəl/",
+    "meaning": "n. 国际组织；国际体育比赛；外国居留者"
+  },
+  {
+    "rank": 107,
+    "word": "laboratory",
+    "in_sentences": 4,
+    "phonetic": "/'læbrə'tɔri/",
+    "meaning": "n. 实验室，研究室"
+  },
+  {
+    "rank": 108,
+    "word": "life",
+    "in_sentences": 4,
+    "phonetic": "/laɪf/",
+    "meaning": "n. 生活，生存；寿命"
+  },
+  {
+    "rank": 109,
+    "word": "major",
+    "in_sentences": 4,
+    "phonetic": "/'medʒɚ/",
+    "meaning": "adj. 主要的；重要的；主修的"
+  },
+  {
+    "rank": 110,
+    "word": "management",
+    "in_sentences": 4,
+    "phonetic": "/'mænɪdʒmənt/",
+    "meaning": "n. 管理；管理人员；管理部门"
+  },
+  {
+    "rank": 111,
+    "word": "mental",
+    "in_sentences": 4,
+    "phonetic": "/'mɛntl/",
+    "meaning": "adj. 精神的；脑力的；疯的"
+  },
+  {
+    "rank": 112,
+    "word": "offers",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 113,
+    "word": "parts",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 114,
+    "word": "physical",
+    "in_sentences": 4,
+    "phonetic": "/'fɪzɪkl/",
+    "meaning": "adj. [物] 物理的；身体的；物质的"
+  },
+  {
+    "rank": 115,
+    "word": "practical",
+    "in_sentences": 4,
+    "phonetic": "/'præktɪkl/",
+    "meaning": "adj. 实际的；实用性的"
+  },
+  {
+    "rank": 116,
+    "word": "psychology",
+    "in_sentences": 4,
+    "phonetic": "/saɪ'kɑlədʒi/",
+    "meaning": "n. 心理学"
+  },
+  {
+    "rank": 117,
+    "word": "recommended",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 118,
+    "word": "reduce",
+    "in_sentences": 4,
+    "phonetic": "/rɪ'dʊs/",
+    "meaning": "v. 减少；降低；使处于"
+  },
+  {
+    "rank": 119,
+    "word": "renewable",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 120,
+    "word": "room",
+    "in_sentences": 4,
+    "phonetic": "/rum/",
+    "meaning": "n. 房间；空间；余地"
+  },
+  {
+    "rank": 121,
+    "word": "semester",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 122,
+    "word": "seminar",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 123,
+    "word": "services",
+    "in_sentences": 4,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 124,
+    "word": "significantly",
+    "in_sentences": 4,
+    "phonetic": "/sɪɡˈnɪfɪkəntli/",
+    "meaning": "adv. 值得注目地；意味深长地"
+  },
+  {
+    "rank": 125,
+    "word": "staff",
+    "in_sentences": 4,
+    "phonetic": "/stæf/",
+    "meaning": "n. 职员；参谋；棒"
+  },
+  {
+    "rank": 126,
+    "word": "term",
+    "in_sentences": 4,
+    "phonetic": "/tɝm/",
+    "meaning": "n. 术语；学期；期限"
+  },
+  {
+    "rank": 127,
+    "word": "than",
+    "in_sentences": 4,
+    "phonetic": "/ðæn/",
+    "meaning": "conj. 比（用于形容词、副词的比较级之后）；除…外（用于other等之后）；与其…（用于 rather等之后）"
+  },
+  {
+    "rank": 128,
+    "word": "until",
+    "in_sentences": 4,
+    "phonetic": "/ən'tɪl/",
+    "meaning": "conj. 在…以前；直到…时；prep. 在…以前"
+  },
+  {
+    "rank": 129,
+    "word": "way",
+    "in_sentences": 4,
+    "phonetic": "/we/",
+    "meaning": "n. 方法；道路；方向"
+  },
+  {
+    "rank": 130,
+    "word": "work",
+    "in_sentences": 4,
+    "phonetic": "/wɝk/",
+    "meaning": "n. 工作；[物] 功；产品"
+  },
+  {
+    "rank": 131,
+    "word": "accessible",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 132,
+    "word": "accommodation",
+    "in_sentences": 3,
+    "phonetic": "/ə,kɑmə'deʃən/",
+    "meaning": "n. 住处，膳宿；调节；和解"
+  },
+  {
+    "rank": 133,
+    "word": "always",
+    "in_sentences": 3,
+    "phonetic": "/'ɔlwez/",
+    "meaning": "adv. 永远，一直；总是；常常"
+  },
+  {
+    "rank": 134,
+    "word": "beginning",
+    "in_sentences": 3,
+    "phonetic": "/bɪ'ɡɪnɪŋ/",
+    "meaning": "n. 开始；起点；v. 开始"
+  },
+  {
+    "rank": 135,
+    "word": "biology",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 136,
+    "word": "cafeteria",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 137,
+    "word": "changing",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 138,
+    "word": "communities",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 139,
+    "word": "conclusions",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 140,
+    "word": "database",
+    "in_sentences": 3,
+    "phonetic": "/'detəbes/",
+    "meaning": "n. 数据库，资料库"
+  },
+  {
+    "rank": 141,
+    "word": "diet",
+    "in_sentences": 3,
+    "phonetic": "/'daɪət/",
+    "meaning": "n. 饮食；食物；规定饮食"
+  },
+  {
+    "rank": 142,
+    "word": "digital",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 143,
+    "word": "due",
+    "in_sentences": 3,
+    "phonetic": "/du/",
+    "meaning": "adj. 到期的；预期的；应付的"
+  },
+  {
+    "rank": 144,
+    "word": "effective",
+    "in_sentences": 3,
+    "phonetic": "/ɪ'fɛktɪv/",
+    "meaning": "adj. 有效的，起作用的；实际的，实在的；给人深刻印象"
+  },
+  {
+    "rank": 145,
+    "word": "encourage",
+    "in_sentences": 3,
+    "phonetic": "/ɪn'kɝrɪdʒ/",
+    "meaning": "v. 鼓励，怂恿；激励；支持"
+  },
+  {
+    "rank": 146,
+    "word": "end",
+    "in_sentences": 3,
+    "phonetic": "/ɛnd/",
+    "meaning": "n. 结束；目标；尽头"
+  },
+  {
+    "rank": 147,
+    "word": "energy",
+    "in_sentences": 3,
+    "phonetic": "/'ɛnɚdʒi/",
+    "meaning": "n. [物] 能量；精力；活力"
+  },
+  {
+    "rank": 148,
+    "word": "environment",
+    "in_sentences": 3,
+    "phonetic": "/ɪn'vaɪrənmənt/",
+    "meaning": "n. 环境，外界"
+  },
+  {
+    "rank": 149,
+    "word": "expected",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 150,
+    "word": "experiments",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 151,
+    "word": "findings",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 152,
+    "word": "first-year",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 153,
+    "word": "formal",
+    "in_sentences": 3,
+    "phonetic": "/'fɔrml/",
+    "meaning": "adj. 正式的；拘谨的；有条理的"
+  },
+  {
+    "rank": 154,
+    "word": "free",
+    "in_sentences": 3,
+    "phonetic": "/fri/",
+    "meaning": "adj. 免费的；自由的，不受约束的；[化学] 游离的"
+  },
+  {
+    "rank": 155,
+    "word": "friday",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 156,
+    "word": "graduates",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 157,
+    "word": "held",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 158,
+    "word": "impact",
+    "in_sentences": 3,
+    "phonetic": "/ɪm'pækt/",
+    "meaning": "n. 影响；效果；碰撞"
+  },
+  {
+    "rank": 159,
+    "word": "important",
+    "in_sentences": 3,
+    "phonetic": "/ɪm'pɔrtnt/",
+    "meaning": "adj. 重要的，重大的；有地位的；有权力的"
+  },
+  {
+    "rank": 160,
+    "word": "improve",
+    "in_sentences": 3,
+    "phonetic": "/ɪm'pruv/",
+    "meaning": "v. 改善，增进；提高…的价值"
+  },
+  {
+    "rank": 161,
+    "word": "improves",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 162,
+    "word": "increase",
+    "in_sentences": 3,
+    "phonetic": "/'ɪnkris/",
+    "meaning": "n. 增加，增长；提高；v. 增加，增大"
+  },
+  {
+    "rank": 163,
+    "word": "increased",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 164,
+    "word": "integrated",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 165,
+    "word": "language",
+    "in_sentences": 3,
+    "phonetic": "/'læŋɡwɪdʒ/",
+    "meaning": "n. 语言；语言文字；表达能力"
+  },
+  {
+    "rank": 166,
+    "word": "leave",
+    "in_sentences": 3,
+    "phonetic": "/liv/",
+    "meaning": "v. 离开；留下；遗忘"
+  },
+  {
+    "rank": 167,
+    "word": "located",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 168,
+    "word": "made",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 169,
+    "word": "main",
+    "in_sentences": 3,
+    "phonetic": "/meɪn/",
+    "meaning": "n. 主要部分，要点；体力；总管道"
+  },
+  {
+    "rank": 170,
+    "word": "maintaining",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 171,
+    "word": "makes",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 172,
+    "word": "media",
+    "in_sentences": 3,
+    "phonetic": "/'miːdɪə/",
+    "meaning": "n. 媒体；媒质（medium的复数）；血管中层"
+  },
+  {
+    "rank": 173,
+    "word": "minutes",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 174,
+    "word": "morning",
+    "in_sentences": 3,
+    "phonetic": "/'mɔrnɪŋ/",
+    "meaning": "n. 早晨；黎明；初期"
+  },
+  {
+    "rank": 175,
+    "word": "near",
+    "in_sentences": 3,
+    "phonetic": "/nɪr/",
+    "meaning": "adj. 近的；亲近的；近似的"
+  },
+  {
+    "rank": 176,
+    "word": "need",
+    "in_sentences": 3,
+    "phonetic": "/nid/",
+    "meaning": "n. 需要，要求；缺乏；必要之物"
+  },
+  {
+    "rank": 177,
+    "word": "needs",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 178,
+    "word": "office",
+    "in_sentences": 3,
+    "phonetic": "/'ɔfɪs/",
+    "meaning": "n. 办公室；政府机关；官职"
+  },
+  {
+    "rank": 179,
+    "word": "orientation",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 180,
+    "word": "period",
+    "in_sentences": 3,
+    "phonetic": "/'pɪrɪəd/",
+    "meaning": "n. 周期，期间；时期；月经"
+  },
+  {
+    "rank": 181,
+    "word": "plays",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 182,
+    "word": "population",
+    "in_sentences": 3,
+    "phonetic": "/,pɑpju'leʃən/",
+    "meaning": "n. 人口；[生物] 种群，[生物] 群体；全体居民"
+  },
+  {
+    "rank": 183,
+    "word": "possible",
+    "in_sentences": 3,
+    "phonetic": "/'pɑsəbl/",
+    "meaning": "adj. 可能的；合理的；合适的"
+  },
+  {
+    "rank": 184,
+    "word": "postponed",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 185,
+    "word": "private",
+    "in_sentences": 3,
+    "phonetic": "/'praɪvət/",
+    "meaning": "adj. 私人的；私有的；私下的"
+  },
+  {
+    "rank": 186,
+    "word": "professional",
+    "in_sentences": 3,
+    "phonetic": "/prə'fɛʃənl/",
+    "meaning": "adj. 专业的；职业的；职业性的"
+  },
+  {
+    "rank": 187,
+    "word": "project",
+    "in_sentences": 3,
+    "phonetic": "/prəˈdʒɛkt; prɑdʒɛkt/",
+    "meaning": "v. 设计；计划；表达"
+  },
+  {
+    "rank": 188,
+    "word": "receive",
+    "in_sentences": 3,
+    "phonetic": "/rɪ'siv/",
+    "meaning": "v. 收到；接待；接纳"
+  },
+  {
+    "rank": 189,
+    "word": "recent",
+    "in_sentences": 3,
+    "phonetic": "/'risnt/",
+    "meaning": "adj. 最近的；近代的"
+  },
+  {
+    "rank": 190,
+    "word": "reduced",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 191,
+    "word": "reduces",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 192,
+    "word": "role",
+    "in_sentences": 3,
+    "phonetic": "/rol/",
+    "meaning": "n. 角色；任务"
+  },
+  {
+    "rank": 193,
+    "word": "school",
+    "in_sentences": 3,
+    "phonetic": "/skul/",
+    "meaning": "n. 学校；学院；学派"
+  },
+  {
+    "rank": 194,
+    "word": "science",
+    "in_sentences": 3,
+    "phonetic": "/'saɪəns/",
+    "meaning": "n. 科学；技术；学科"
+  },
+  {
+    "rank": 195,
+    "word": "serious",
+    "in_sentences": 3,
+    "phonetic": "/'sɪrɪəs/",
+    "meaning": "adj. 严肃的，严重的；认真的；庄重的"
+  },
+  {
+    "rank": 196,
+    "word": "several",
+    "in_sentences": 3,
+    "phonetic": "/ˈsevrəl/",
+    "meaning": "adj. 几个的；各自的；pron. 几个"
+  },
+  {
+    "rank": 197,
+    "word": "small",
+    "in_sentences": 3,
+    "phonetic": "/smɔl/",
+    "meaning": "adj. 少的，小的；微弱的；几乎没有的"
+  },
+  {
+    "rank": 198,
+    "word": "speaker",
+    "in_sentences": 3,
+    "phonetic": "/'spikɚ/",
+    "meaning": "n. 演讲者；扬声器；说话者"
+  },
+  {
+    "rank": 199,
+    "word": "summer",
+    "in_sentences": 3,
+    "phonetic": "ˈsʌmə(r)",
+    "meaning": "n.夏天, 夏季"
+  },
+  {
+    "rank": 200,
+    "word": "support",
+    "in_sentences": 3,
+    "phonetic": "/sə'pɔrt/",
+    "meaning": "v. 支持，支撑，支援；扶持，帮助；赡养，供养"
+  },
+  {
+    "rank": 201,
+    "word": "ten",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 202,
+    "word": "theatre",
+    "in_sentences": 3,
+    "phonetic": "/ˈθiətər/",
+    "meaning": "n. 电影院，戏院；戏剧；阶梯式讲堂"
+  },
+  {
+    "rank": 203,
+    "word": "together",
+    "in_sentences": 3,
+    "phonetic": "/tə'ɡɛðɚ/",
+    "meaning": "adv. 一起；同时；相互"
+  },
+  {
+    "rank": 204,
+    "word": "tomorrow",
+    "in_sentences": 3,
+    "phonetic": "/tə'mɔro/",
+    "meaning": "n. 明天；未来；adv. 明天"
+  },
+  {
+    "rank": 205,
+    "word": "transport",
+    "in_sentences": 3,
+    "phonetic": "/'trænspɔrt/",
+    "meaning": "n. 运输；运输机；狂喜"
+  },
+  {
+    "rank": 206,
+    "word": "twenty",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 207,
+    "word": "undergraduates",
+    "in_sentences": 3,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 208,
+    "word": "understand",
+    "in_sentences": 3,
+    "phonetic": "/'ʌndɚ'stænd/",
+    "meaning": "v. 理解；懂；获悉"
+  },
+  {
+    "rank": 209,
+    "word": "valuable",
+    "in_sentences": 3,
+    "phonetic": "/ˈvæljuəbəl; ˈvæljə-/",
+    "meaning": "adj. 有价值的；贵重的；可估价的"
+  },
+  {
+    "rank": 210,
+    "word": "well",
+    "in_sentences": 3,
+    "phonetic": "/wɛl/",
+    "meaning": "adv. 很好地；充分地；满意地"
+  },
+  {
+    "rank": 211,
+    "word": "world",
+    "in_sentences": 3,
+    "phonetic": "/wɝld/",
+    "meaning": "n. 世界；领域；世俗"
+  },
+  {
+    "rank": 212,
+    "word": "actions",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 213,
+    "word": "activities",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 214,
+    "word": "affects",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 215,
+    "word": "air",
+    "in_sentences": 2,
+    "phonetic": "/ɛr/",
+    "meaning": "n. 空气，大气；天空；样子"
+  },
+  {
+    "rank": 216,
+    "word": "analysed",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 217,
+    "word": "analyze",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 218,
+    "word": "approachable",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 219,
+    "word": "army",
+    "in_sentences": 2,
+    "phonetic": "/'ɑrmi/",
+    "meaning": "n. 陆军，军队"
+  },
+  {
+    "rank": 220,
+    "word": "around",
+    "in_sentences": 2,
+    "phonetic": "/ə'raʊnd/",
+    "meaning": "adv. 大约；到处；在附近"
+  },
+  {
+    "rank": 221,
+    "word": "balanced",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 222,
+    "word": "because",
+    "in_sentences": 2,
+    "phonetic": "/bɪ'kɔz/",
+    "meaning": "conj. 因为"
+  },
+  {
+    "rank": 223,
+    "word": "behave",
+    "in_sentences": 2,
+    "phonetic": "/bɪ'hev/",
+    "meaning": "v. 表现；（机器等）运转；举止端正"
+  },
+  {
+    "rank": 224,
+    "word": "behavior",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 225,
+    "word": "behaviour",
+    "in_sentences": 2,
+    "phonetic": "bi'heivjә",
+    "meaning": "n. 行为, 举止；[计] 特性, 性能, 特点"
+  },
+  {
+    "rank": 226,
+    "word": "beneficial",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 227,
+    "word": "body",
+    "in_sentences": 2,
+    "phonetic": "/'bɑdi/",
+    "meaning": "n. 身体；主体；尸体"
+  },
+  {
+    "rank": 228,
+    "word": "borrowing",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 229,
+    "word": "bring",
+    "in_sentences": 2,
+    "phonetic": "/brɪŋ/",
+    "meaning": "v. 带来；促使；引起"
+  },
+  {
+    "rank": 230,
+    "word": "business",
+    "in_sentences": 2,
+    "phonetic": "/ˈbɪznəs/",
+    "meaning": "n. 商业；[贸易] 生意；[贸易] 交易"
+  },
+  {
+    "rank": 231,
+    "word": "carefully",
+    "in_sentences": 2,
+    "phonetic": "/'kɛrfəli/",
+    "meaning": "adv. 小心地"
+  },
+  {
+    "rank": 232,
+    "word": "cells",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 233,
+    "word": "certain",
+    "in_sentences": 2,
+    "phonetic": "/'sɝtn/",
+    "meaning": "adj. 某一；必然的；确信"
+  },
+  {
+    "rank": 234,
+    "word": "challenge",
+    "in_sentences": 2,
+    "phonetic": "/'tʃælɪndʒ/",
+    "meaning": "n. 挑战；怀疑；v. 向…挑战"
+  },
+  {
+    "rank": 235,
+    "word": "challenges",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 236,
+    "word": "charge",
+    "in_sentences": 2,
+    "phonetic": "/tʃɑrdʒ/",
+    "meaning": "n. 费用；电荷；掌管"
+  },
+  {
+    "rank": 237,
+    "word": "chemistry",
+    "in_sentences": 2,
+    "phonetic": "/'kɛmɪstri/",
+    "meaning": "n. 化学；化学过程"
+  },
+  {
+    "rank": 238,
+    "word": "choose",
+    "in_sentences": 2,
+    "phonetic": "/tʃuz/",
+    "meaning": "v. 选择，决定"
+  },
+  {
+    "rank": 239,
+    "word": "cities",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 240,
+    "word": "closed",
+    "in_sentences": 2,
+    "phonetic": "/kloʊzd/",
+    "meaning": "adj. 关闭的；封闭的"
+  },
+  {
+    "rank": 241,
+    "word": "closer",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 242,
+    "word": "closes",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 243,
+    "word": "collected",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 244,
+    "word": "college",
+    "in_sentences": 2,
+    "phonetic": "/'kɑlɪdʒ/",
+    "meaning": "n. 大学；学院；学会"
+  },
+  {
+    "rank": 245,
+    "word": "communicate",
+    "in_sentences": 2,
+    "phonetic": "/kə'mjunɪket/",
+    "meaning": "v. 通讯，传达；相通；交流"
+  },
+  {
+    "rank": 246,
+    "word": "company",
+    "in_sentences": 2,
+    "phonetic": "/'kʌmpəni/",
+    "meaning": "n. 公司；陪伴，同伴；连队"
+  },
+  {
+    "rank": 247,
+    "word": "computers",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 248,
+    "word": "concept",
+    "in_sentences": 2,
+    "phonetic": "/'kɑnsɛpt/",
+    "meaning": "n. 观念，概念"
+  },
+  {
+    "rank": 249,
+    "word": "concern",
+    "in_sentences": 2,
+    "phonetic": "/kən'sɝn/",
+    "meaning": "v. 涉及，关系到；使担心；n. 关系"
+  },
+  {
+    "rank": 250,
+    "word": "concerned",
+    "in_sentences": 2,
+    "phonetic": "/kən'sɝnd/",
+    "meaning": "adj. 有关的；关心的；v. 关心（concern的过去时和过去分词）"
+  },
+  {
+    "rank": 251,
+    "word": "concert",
+    "in_sentences": 2,
+    "phonetic": "/'kɑnsɚt/",
+    "meaning": "n. 音乐会；一致；和谐"
+  },
+  {
+    "rank": 252,
+    "word": "conducted",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 253,
+    "word": "conference",
+    "in_sentences": 2,
+    "phonetic": "/'kɑnfərəns/",
+    "meaning": "n. 会议；讨论；协商"
+  },
+  {
+    "rank": 254,
+    "word": "confirm",
+    "in_sentences": 2,
+    "phonetic": "/kən'fɝm/",
+    "meaning": "v. 确认；确定；证实"
+  },
+  {
+    "rank": 255,
+    "word": "considered",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 256,
+    "word": "consistently",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 257,
+    "word": "consumer",
+    "in_sentences": 2,
+    "phonetic": "/kən'sumɚ/",
+    "meaning": "n. 消费者；用户，顾客"
+  },
+  {
+    "rank": 258,
+    "word": "contribution",
+    "in_sentences": 2,
+    "phonetic": "/,kɑntrɪ'bjuʃən/",
+    "meaning": "n. 贡献；捐献；投稿"
+  },
+  {
+    "rank": 259,
+    "word": "controlled",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 260,
+    "word": "cost",
+    "in_sentences": 2,
+    "phonetic": "/kɔst/",
+    "meaning": "v. 花费；使付出；使花许多钱"
+  },
+  {
+    "rank": 261,
+    "word": "countries",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 262,
+    "word": "courses",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 263,
+    "word": "crucial",
+    "in_sentences": 2,
+    "phonetic": "/'krʊʃəl/",
+    "meaning": "adj. 重要的；决定性的；定局的"
+  },
+  {
+    "rank": 264,
+    "word": "decade",
+    "in_sentences": 2,
+    "phonetic": "/'dɛked/",
+    "meaning": "n. 十年，十年期；十"
+  },
+  {
+    "rank": 265,
+    "word": "decline",
+    "in_sentences": 2,
+    "phonetic": "/dɪ'klaɪn/",
+    "meaning": "n. 下降；衰退；斜面"
+  },
+  {
+    "rank": 266,
+    "word": "department",
+    "in_sentences": 2,
+    "phonetic": "/dɪ'pɑrtmənt/",
+    "meaning": "n. 部；部门；系"
+  },
+  {
+    "rank": 267,
+    "word": "design",
+    "in_sentences": 2,
+    "phonetic": "/dɪ'zaɪn/",
+    "meaning": "v. 设计；计划；构思"
+  },
+  {
+    "rank": 268,
+    "word": "designed",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 269,
+    "word": "desk",
+    "in_sentences": 2,
+    "phonetic": "desk",
+    "meaning": "n.书桌, 写字台"
+  },
+  {
+    "rank": 270,
+    "word": "developing",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 271,
+    "word": "discussed",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 272,
+    "word": "diverse",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 273,
+    "word": "doubled",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 274,
+    "word": "dramatically",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 275,
+    "word": "earth's",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 276,
+    "word": "economics",
+    "in_sentences": 2,
+    "phonetic": "/'ikə'nɑmɪks; 'ɛkə'nɑmɪks/",
+    "meaning": "n. 经济学；国家的经济状况"
+  },
+  {
+    "rank": 277,
+    "word": "economy",
+    "in_sentences": 2,
+    "phonetic": "/ɪ'kɑnəmi/",
+    "meaning": "n. 经济；节约；理财"
+  },
+  {
+    "rank": 278,
+    "word": "electronic",
+    "in_sentences": 2,
+    "phonetic": "/ɪˌlekˈtrɑːnɪk/",
+    "meaning": "adj. 电子的；n. 电子电路；电子器件"
+  },
+  {
+    "rank": 279,
+    "word": "emissions",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 280,
+    "word": "employment",
+    "in_sentences": 2,
+    "phonetic": "/ɪm'plɔɪmənt/",
+    "meaning": "n. 使用；职业；雇用"
+  },
+  {
+    "rank": 281,
+    "word": "enjoy",
+    "in_sentences": 2,
+    "phonetic": "/ɪn'dʒɔɪ/",
+    "meaning": "v. 欣赏，享受；喜爱；使过得快活"
+  },
+  {
+    "rank": 282,
+    "word": "established",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 283,
+    "word": "example",
+    "in_sentences": 2,
+    "phonetic": "/ɪg'zæmpl/",
+    "meaning": "n. 例子；榜样；vt. 作为…的例子"
+  },
+  {
+    "rank": 284,
+    "word": "experiment",
+    "in_sentences": 2,
+    "phonetic": "/ɪk'sperɪmənt/",
+    "meaning": "v. 尝试；进行实验；n. 实验，试验"
+  },
+  {
+    "rank": 285,
+    "word": "extended",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 286,
+    "word": "extremely",
+    "in_sentences": 2,
+    "phonetic": "/ɪk'strimli/",
+    "meaning": "adv. 非常，极其；极端地"
+  },
+  {
+    "rank": 287,
+    "word": "factors",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 288,
+    "word": "few",
+    "in_sentences": 2,
+    "phonetic": "/fju/",
+    "meaning": "adj. 很少的；几乎没有的；pron. 很少"
+  },
+  {
+    "rank": 289,
+    "word": "financial",
+    "in_sentences": 2,
+    "phonetic": "/faɪ'nænʃl/",
+    "meaning": "adj. 财政的，金融的"
+  },
+  {
+    "rank": 290,
+    "word": "find",
+    "in_sentences": 2,
+    "phonetic": "/faɪnd/",
+    "meaning": "v. 查找，找到；发现；认为"
+  },
+  {
+    "rank": 291,
+    "word": "fish",
+    "in_sentences": 2,
+    "phonetic": "/fɪʃ/",
+    "meaning": "v. 捕鱼，钓鱼；用钩捞取；n. 鱼，鱼类"
+  },
+  {
+    "rank": 292,
+    "word": "five",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 293,
+    "word": "following",
+    "in_sentences": 2,
+    "phonetic": "/'fɑloɪŋ/",
+    "meaning": "adj. 下面的；其次的，接着的；n. 下列事物"
+  },
+  {
+    "rank": 294,
+    "word": "found",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 295,
+    "word": "funded",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 296,
+    "word": "further",
+    "in_sentences": 2,
+    "phonetic": "/'fɝðɚ/",
+    "meaning": "adv. 进一步地；而且；更远地"
+  },
+  {
+    "rank": 297,
+    "word": "give",
+    "in_sentences": 2,
+    "phonetic": "/ɡɪv/",
+    "meaning": "v. 给；产生；让步"
+  },
+  {
+    "rank": 298,
+    "word": "goal",
+    "in_sentences": 2,
+    "phonetic": "/ɡol/",
+    "meaning": "n. 目标；球门，得分数；终点"
+  },
+  {
+    "rank": 299,
+    "word": "grants",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 300,
+    "word": "guest",
+    "in_sentences": 2,
+    "phonetic": "/ɡɛst/",
+    "meaning": "n. 客人，宾客；顾客；v. 款待，招待"
+  },
+  {
+    "rank": 301,
+    "word": "hand",
+    "in_sentences": 2,
+    "phonetic": "/hænd/",
+    "meaning": "n. 手，手艺；帮助；指针"
+  },
+  {
+    "rank": 302,
+    "word": "healthy",
+    "in_sentences": 2,
+    "phonetic": "/'hɛlθi/",
+    "meaning": "adj. 健康的，健全的；有益于健康的"
+  },
+  {
+    "rank": 303,
+    "word": "help",
+    "in_sentences": 2,
+    "phonetic": "/hɛlp/",
+    "meaning": "v. 帮助；促进；治疗"
+  },
+  {
+    "rank": 304,
+    "word": "helps",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 305,
+    "word": "highly",
+    "in_sentences": 2,
+    "phonetic": "/'haɪli/",
+    "meaning": "adv. 高度地，很，非常"
+  },
+  {
+    "rank": 306,
+    "word": "housing",
+    "in_sentences": 2,
+    "phonetic": "/'haʊzɪŋ/",
+    "meaning": "n. 房屋；住房供给；[机] 外壳"
+  },
+  {
+    "rank": 307,
+    "word": "hypothesis",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 308,
+    "word": "indicates",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 309,
+    "word": "industry",
+    "in_sentences": 2,
+    "phonetic": "/'ɪndəstri/",
+    "meaning": "n. 产业；工业；勤勉"
+  },
+  {
+    "rank": 310,
+    "word": "inflation",
+    "in_sentences": 2,
+    "phonetic": "/ɪn'fleʃən/",
+    "meaning": "n. 膨胀；通货膨胀；夸张"
+  },
+  {
+    "rank": 311,
+    "word": "infrastructure",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 312,
+    "word": "institution",
+    "in_sentences": 2,
+    "phonetic": "/,ɪnstɪ'tuʃən/",
+    "meaning": "n. 制度；建立；（社会或宗教等）公共机构"
+  },
+  {
+    "rank": 313,
+    "word": "instructors",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 314,
+    "word": "interests",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 315,
+    "word": "introduced",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 316,
+    "word": "investment",
+    "in_sentences": 2,
+    "phonetic": "/ɪn'vɛstmənt/",
+    "meaning": "n. 投资，投资额，投入"
+  },
+  {
+    "rank": 317,
+    "word": "job",
+    "in_sentences": 2,
+    "phonetic": "/dʒɒb/",
+    "meaning": "n. 工作；职业；v. 承包"
+  },
+  {
+    "rank": 318,
+    "word": "journal",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 319,
+    "word": "journals",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 320,
+    "word": "knowledge",
+    "in_sentences": 2,
+    "phonetic": "/'nɑlɪdʒ/",
+    "meaning": "n. 知识，学问；知道，认识；学科"
+  },
+  {
+    "rank": 321,
+    "word": "lab",
+    "in_sentences": 2,
+    "phonetic": "/læb/",
+    "meaning": "n. 实验室，研究室"
+  },
+  {
+    "rank": 322,
+    "word": "last",
+    "in_sentences": 2,
+    "phonetic": "/læst/",
+    "meaning": "n. 末尾，最后；上个；鞋楦（做鞋的模型）"
+  },
+  {
+    "rank": 323,
+    "word": "later",
+    "in_sentences": 2,
+    "phonetic": "/'letɚ/",
+    "meaning": "adv. 后来；稍后；随后"
+  },
+  {
+    "rank": 324,
+    "word": "least",
+    "in_sentences": 2,
+    "phonetic": "/list/",
+    "meaning": "adj. 最小的；最少的（little的最高级）；adv. 最小"
+  },
+  {
+    "rank": 325,
+    "word": "lecturer",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 326,
+    "word": "lectures",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 327,
+    "word": "levels",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 328,
+    "word": "libraries",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 329,
+    "word": "library's",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 330,
+    "word": "live",
+    "in_sentences": 2,
+    "phonetic": "/laɪv；lɪv/",
+    "meaning": "adj. 活的；生动的；实况转播的"
+  },
+  {
+    "rank": 331,
+    "word": "manufacturing",
+    "in_sentences": 2,
+    "phonetic": "/ˌmænjuˈfæktʃərɪŋ/",
+    "meaning": "n. 制造业；adj. 制造的"
+  },
+  {
+    "rank": 332,
+    "word": "marketing",
+    "in_sentences": 2,
+    "phonetic": "/'mɑrkɪtɪŋ/",
+    "meaning": "n. 行销，销售；v. 出售；在市场上进行交易"
+  },
+  {
+    "rank": 333,
+    "word": "materials",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 334,
+    "word": "mathematics",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 335,
+    "word": "meet",
+    "in_sentences": 2,
+    "phonetic": "/mit/",
+    "meaning": "v. 满足；遇见；对付"
+  },
+  {
+    "rank": 336,
+    "word": "members",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 337,
+    "word": "method",
+    "in_sentences": 2,
+    "phonetic": "/'mɛθəd/",
+    "meaning": "n. 方法；条理；类函数"
+  },
+  {
+    "rank": 338,
+    "word": "muscle",
+    "in_sentences": 2,
+    "phonetic": "/'mʌsl/",
+    "meaning": "n. 肌肉；力量；v. 加强"
+  },
+  {
+    "rank": 339,
+    "word": "natural",
+    "in_sentences": 2,
+    "phonetic": "/'nætʃrəl/",
+    "meaning": "adj. 自然的；物质的；天生的"
+  },
+  {
+    "rank": 340,
+    "word": "notice",
+    "in_sentences": 2,
+    "phonetic": "/'notɪs/",
+    "meaning": "n. 通知，布告；注意；公告"
+  },
+  {
+    "rank": 341,
+    "word": "now",
+    "in_sentences": 2,
+    "phonetic": "/naʊ/",
+    "meaning": "adv. 现在；如今；立刻"
+  },
+  {
+    "rank": 342,
+    "word": "number",
+    "in_sentences": 2,
+    "phonetic": "/'nʌmbɚ/",
+    "meaning": "n. 数；（杂志等的）期；号码"
+  },
+  {
+    "rank": 343,
+    "word": "o'clock",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 344,
+    "word": "offer",
+    "in_sentences": 2,
+    "phonetic": "/'ɔfɚ/",
+    "meaning": "v. 提供；出价；试图"
+  },
+  {
+    "rank": 345,
+    "word": "open",
+    "in_sentences": 2,
+    "phonetic": "/'opən/",
+    "meaning": "adj. 公开的；敞开的；空旷的"
+  },
+  {
+    "rank": 346,
+    "word": "original",
+    "in_sentences": 2,
+    "phonetic": "/ə'rɪdʒənl/",
+    "meaning": "adj. 最初的；新颖的"
+  },
+  {
+    "rank": 347,
+    "word": "other",
+    "in_sentences": 2,
+    "phonetic": "/'ʌðɚ/",
+    "meaning": "adj. 其他的，另外的；pron. 另外一个"
+  },
+  {
+    "rank": 348,
+    "word": "paper",
+    "in_sentences": 2,
+    "phonetic": "/'pepɚ/",
+    "meaning": "n. 纸；论文；文件"
+  },
+  {
+    "rank": 349,
+    "word": "participate",
+    "in_sentences": 2,
+    "phonetic": "/pɑr'tɪsə'pet/",
+    "meaning": "v. 参与，参加；分享"
+  },
+  {
+    "rank": 350,
+    "word": "particular",
+    "in_sentences": 2,
+    "phonetic": "/pɚ'tɪkjəlɚ/",
+    "meaning": "adj. 特别的；详细的；独有的"
+  },
+  {
+    "rank": 351,
+    "word": "performance",
+    "in_sentences": 2,
+    "phonetic": "/pɚ'fɔrməns/",
+    "meaning": "n. 性能；绩效；表演"
+  },
+  {
+    "rank": 352,
+    "word": "personal",
+    "in_sentences": 2,
+    "phonetic": "/'pɝsənl/",
+    "meaning": "adj. 个人的；身体的；亲自的"
+  },
+  {
+    "rank": 353,
+    "word": "physics",
+    "in_sentences": 2,
+    "phonetic": "/'fɪzɪks/",
+    "meaning": "n. 物理学；物理现象"
+  },
+  {
+    "rank": 354,
+    "word": "place",
+    "in_sentences": 2,
+    "phonetic": "/ples/",
+    "meaning": "n. 地方；住所；座位"
+  },
+  {
+    "rank": 355,
+    "word": "places",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 356,
+    "word": "plan",
+    "in_sentences": 2,
+    "phonetic": "/plæn/",
+    "meaning": "n. 计划；平面图；v. 计划"
+  },
+  {
+    "rank": 357,
+    "word": "planning",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 358,
+    "word": "policy",
+    "in_sentences": 2,
+    "phonetic": "/'pɑləsi/",
+    "meaning": "n. 政策，方针；保险单"
+  },
+  {
+    "rank": 359,
+    "word": "pollution",
+    "in_sentences": 2,
+    "phonetic": "/pə'luʃən/",
+    "meaning": "n. 污染"
+  },
+  {
+    "rank": 360,
+    "word": "postgraduate",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 361,
+    "word": "practice",
+    "in_sentences": 2,
+    "phonetic": "/'præktɪs/",
+    "meaning": "n. 实践；练习；惯例"
+  },
+  {
+    "rank": 362,
+    "word": "presentation",
+    "in_sentences": 2,
+    "phonetic": "/,prizɛn'teʃən/",
+    "meaning": "n. 展示；描述，陈述；介绍"
+  },
+  {
+    "rank": 363,
+    "word": "problem",
+    "in_sentences": 2,
+    "phonetic": "/'prɑbləm/",
+    "meaning": "n. 难题；引起麻烦的人；adj. 成问题的"
+  },
+  {
+    "rank": 364,
+    "word": "problem-solving",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 365,
+    "word": "problems",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 366,
+    "word": "procedures",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 367,
+    "word": "professionals",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 368,
+    "word": "programs",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 369,
+    "word": "protection",
+    "in_sentences": 2,
+    "phonetic": "/prə'tɛkʃən/",
+    "meaning": "n. 保护；防卫；护照"
+  },
+  {
+    "rank": 370,
+    "word": "provide",
+    "in_sentences": 2,
+    "phonetic": "/prə'vaɪd/",
+    "meaning": "v. 提供；规定；准备"
+  },
+  {
+    "rank": 371,
+    "word": "pursue",
+    "in_sentences": 2,
+    "phonetic": "/pə'sʊ/",
+    "meaning": "v. 继续；从事；追赶"
+  },
+  {
+    "rank": 372,
+    "word": "quiet",
+    "in_sentences": 2,
+    "phonetic": "/'kwaɪət/",
+    "meaning": "adj. 安静的；安定的；不动的"
+  },
+  {
+    "rank": 373,
+    "word": "range",
+    "in_sentences": 2,
+    "phonetic": "/rendʒ/",
+    "meaning": "n. 范围；幅度；排"
+  },
+  {
+    "rank": 374,
+    "word": "rate",
+    "in_sentences": 2,
+    "phonetic": "/ret/",
+    "meaning": "n. 比率，率；速度；价格"
+  },
+  {
+    "rank": 375,
+    "word": "read",
+    "in_sentences": 2,
+    "phonetic": "/rid; (read, read) rɛd/",
+    "meaning": "v. 阅读；读懂，理解；n. 阅读"
+  },
+  {
+    "rank": 376,
+    "word": "received",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 377,
+    "word": "reference",
+    "in_sentences": 2,
+    "phonetic": "/'rɛfrəns/",
+    "meaning": "n. 参考，参照；涉及，提及；参考书目"
+  },
+  {
+    "rank": 378,
+    "word": "regional",
+    "in_sentences": 2,
+    "phonetic": "/'ridʒənl/",
+    "meaning": "adj. 整个地区的, 地域性地"
+  },
+  {
+    "rank": 379,
+    "word": "remains",
+    "in_sentences": 2,
+    "phonetic": "/rɪ'menz/",
+    "meaning": "n. 残余；遗骸"
+  },
+  {
+    "rank": 380,
+    "word": "reports",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 381,
+    "word": "responsible",
+    "in_sentences": 2,
+    "phonetic": "/rɪ'spɑnsəbl/",
+    "meaning": "adj. 负责的，可靠的；有责任的"
+  },
+  {
+    "rank": 382,
+    "word": "review",
+    "in_sentences": 2,
+    "phonetic": "/rɪ'vju/",
+    "meaning": "n. 回顾；复习；评论"
+  },
+  {
+    "rank": 383,
+    "word": "rigorous",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 384,
+    "word": "rise",
+    "in_sentences": 2,
+    "phonetic": "/raɪz/",
+    "meaning": "v. 上升；增强；起立"
+  },
+  {
+    "rank": 385,
+    "word": "rising",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 386,
+    "word": "risk",
+    "in_sentences": 2,
+    "phonetic": "/rɪsk/",
+    "meaning": "n. 风险；危险；冒险"
+  },
+  {
+    "rank": 387,
+    "word": "safety",
+    "in_sentences": 2,
+    "phonetic": "/'sefti/",
+    "meaning": "n. 安全；保险；安全设备"
+  },
+  {
+    "rank": 388,
+    "word": "scholarship",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 389,
+    "word": "scientists",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 390,
+    "word": "sector",
+    "in_sentences": 2,
+    "phonetic": "/'sɛktɚ/",
+    "meaning": "n. 部门；扇形，扇区；象限仪"
+  },
+  {
+    "rank": 391,
+    "word": "seemed",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 392,
+    "word": "shown",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 393,
+    "word": "simplified",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 394,
+    "word": "skill",
+    "in_sentences": 2,
+    "phonetic": "/skɪl/",
+    "meaning": "n. 技能，技巧；本领，技术"
+  },
+  {
+    "rank": 395,
+    "word": "species",
+    "in_sentences": 2,
+    "phonetic": "/'spiʃiz/",
+    "meaning": "n. [生物] 物种；种类；adj. 物种上的"
+  },
+  {
+    "rank": 396,
+    "word": "specific",
+    "in_sentences": 2,
+    "phonetic": "/spɪ'sɪfɪk/",
+    "meaning": "adj. 特定的, 具体的"
+  },
+  {
+    "rank": 397,
+    "word": "start",
+    "in_sentences": 2,
+    "phonetic": "/stɑrt/",
+    "meaning": "v. 开始；启动；n. 开始"
+  },
+  {
+    "rank": 398,
+    "word": "statistics",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 399,
+    "word": "steadily",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 400,
+    "word": "steady",
+    "in_sentences": 2,
+    "phonetic": "/'stɛdi/",
+    "meaning": "adj. 稳定的；不变的；沉着的"
+  },
+  {
+    "rank": 401,
+    "word": "stress",
+    "in_sentences": 2,
+    "phonetic": "/strɛs/",
+    "meaning": "n. 压力；强调；紧张"
+  },
+  {
+    "rank": 402,
+    "word": "structure",
+    "in_sentences": 2,
+    "phonetic": "/'strʌktʃɚ/",
+    "meaning": "n. 结构；构造；建筑物"
+  },
+  {
+    "rank": 403,
+    "word": "subject",
+    "in_sentences": 2,
+    "phonetic": "/ˈsʌbdʒekt/",
+    "meaning": "n. 主题；科目；[语] 主语"
+  },
+  {
+    "rank": 404,
+    "word": "subjects",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 405,
+    "word": "submitted",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 406,
+    "word": "submitting",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 407,
+    "word": "substantial",
+    "in_sentences": 2,
+    "phonetic": "/səbˈstænʃəl/",
+    "meaning": "adj. 大量的；实质的；内容充实的"
+  },
+  {
+    "rank": 408,
+    "word": "survey",
+    "in_sentences": 2,
+    "phonetic": "/ˈsɝˌve; (for v.) sɝˈve/",
+    "meaning": "n. 调查；测量；审视"
+  },
+  {
+    "rank": 409,
+    "word": "take",
+    "in_sentences": 2,
+    "phonetic": "/tek/",
+    "meaning": "v. 拿，取；采取；接受（礼物等）"
+  },
+  {
+    "rank": 410,
+    "word": "talk",
+    "in_sentences": 2,
+    "phonetic": "/tɔk/",
+    "meaning": "v. 说；谈话；讨论"
+  },
+  {
+    "rank": 411,
+    "word": "teaching",
+    "in_sentences": 2,
+    "phonetic": "'ti:tʃiŋ",
+    "meaning": "n. 教学, 学说, 教导"
+  },
+  {
+    "rank": 412,
+    "word": "teamwork",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 413,
+    "word": "technologies",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 414,
+    "word": "think",
+    "in_sentences": 2,
+    "phonetic": "/θɪŋk/",
+    "meaning": "v. 想；认为；想起"
+  },
+  {
+    "rank": 415,
+    "word": "too",
+    "in_sentences": 2,
+    "phonetic": "/tu/",
+    "meaning": "adv. 太；也；很"
+  },
+  {
+    "rank": 416,
+    "word": "tropical",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 417,
+    "word": "tutorial",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 418,
+    "word": "two",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 419,
+    "word": "undergraduate",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 420,
+    "word": "unemployment",
+    "in_sentences": 2,
+    "phonetic": "/,ʌnɪm'plɔɪmənt/",
+    "meaning": "n. 失业；失业率；失业人数"
+  },
+  {
+    "rank": 421,
+    "word": "union",
+    "in_sentences": 2,
+    "phonetic": "/'junɪən/",
+    "meaning": "n. 联盟，协会；工会；联合"
+  },
+  {
+    "rank": 422,
+    "word": "universe",
+    "in_sentences": 2,
+    "phonetic": "/'junɪvɝs/",
+    "meaning": "n. 宇宙；世界；领域"
+  },
+  {
+    "rank": 423,
+    "word": "universities",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 424,
+    "word": "urbanisation",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 425,
+    "word": "used",
+    "in_sentences": 2,
+    "phonetic": "/juzd/",
+    "meaning": "adj. 习惯的；二手的，使用过的；v. 用（use的过去式）"
+  },
+  {
+    "rank": 426,
+    "word": "using",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 427,
+    "word": "variety",
+    "in_sentences": 2,
+    "phonetic": "/və'raɪəti/",
+    "meaning": "n. 多样；种类；杂耍"
+  },
+  {
+    "rank": 428,
+    "word": "vital",
+    "in_sentences": 2,
+    "phonetic": "/'vaɪtl/",
+    "meaning": "adj. 至关重要的；生死攸关的；有活力的"
+  },
+  {
+    "rank": 429,
+    "word": "warming",
+    "in_sentences": 2,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 430,
+    "word": "water",
+    "in_sentences": 2,
+    "phonetic": "/ˈwɔtɚ; ˈwɑtɚ/",
+    "meaning": "n. 水；海水；雨水"
+  },
+  {
+    "rank": 431,
+    "word": "weekly",
+    "in_sentences": 2,
+    "phonetic": "/'wikli/",
+    "meaning": "adj. 每周的；周刊的；一周一次的"
+  },
+  {
+    "rank": 432,
+    "word": "wide",
+    "in_sentences": 2,
+    "phonetic": "/waɪd/",
+    "meaning": "adj. 广泛的；宽的，广阔的；张大的"
+  },
+  {
+    "rank": 433,
+    "word": "writing",
+    "in_sentences": 2,
+    "phonetic": "/'raɪtɪŋ/",
+    "meaning": "n. 书写；作品；著作"
+  },
+  {
+    "rank": 434,
+    "word": "abilities",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 435,
+    "word": "ability",
+    "in_sentences": 1,
+    "phonetic": "/ə'bɪləti/",
+    "meaning": "n. 能力，能耐；才能"
+  },
+  {
+    "rank": 436,
+    "word": "able",
+    "in_sentences": 1,
+    "phonetic": "/'ebl/",
+    "meaning": "adj. 能；[经管] 有能力的；能干的"
+  },
+  {
+    "rank": 437,
+    "word": "accept",
+    "in_sentences": 1,
+    "phonetic": "/ækˈsɛpt; əkˈsɛpt/",
+    "meaning": "v. 接受；承认；承担"
+  },
+  {
+    "rank": 438,
+    "word": "account",
+    "in_sentences": 1,
+    "phonetic": "/ə'kaʊnt/",
+    "meaning": "n. 账户；解释；账目，账单"
+  },
+  {
+    "rank": 439,
+    "word": "accuracy",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 440,
+    "word": "accurate",
+    "in_sentences": 1,
+    "phonetic": "/'ækjərət/",
+    "meaning": "adj. 精确的"
+  },
+  {
+    "rank": 441,
+    "word": "acknowledges",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 442,
+    "word": "acquire",
+    "in_sentences": 1,
+    "phonetic": "/ə'kwaɪr/",
+    "meaning": "v. 获得；取得；学到"
+  },
+  {
+    "rank": 443,
+    "word": "actively",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 444,
+    "word": "adding",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 445,
+    "word": "additional",
+    "in_sentences": 1,
+    "phonetic": "/ə'dɪʃənl/",
+    "meaning": "adj. 附加的，额外的"
+  },
+  {
+    "rank": 446,
+    "word": "address",
+    "in_sentences": 1,
+    "phonetic": "/ə'drɛs/",
+    "meaning": "v. 演说；从事；忙于"
+  },
+  {
+    "rank": 447,
+    "word": "adjust",
+    "in_sentences": 1,
+    "phonetic": "/ə'dʒʌst/",
+    "meaning": "v. 调整，使…适合；校准"
+  },
+  {
+    "rank": 448,
+    "word": "adulthood",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 449,
+    "word": "advanced",
+    "in_sentences": 1,
+    "phonetic": "/əd'vænst/",
+    "meaning": "adj. 先进的；高级的；晚期的"
+  },
+  {
+    "rank": 450,
+    "word": "advancement",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 451,
+    "word": "advice",
+    "in_sentences": 1,
+    "phonetic": "/ædˈvaɪs; əd'vaɪs/",
+    "meaning": "n. 建议；忠告；劝告"
+  },
+  {
+    "rank": 452,
+    "word": "advised",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 453,
+    "word": "adviser",
+    "in_sentences": 1,
+    "phonetic": "/əd'vaɪzɚ/",
+    "meaning": "n. 顾问；劝告者；指导教师（等于advisor）"
+  },
+  {
+    "rank": 454,
+    "word": "affect",
+    "in_sentences": 1,
+    "phonetic": "/ə'fɛkt/",
+    "meaning": "v. 影响；感染；感动"
+  },
+  {
+    "rank": 455,
+    "word": "affecting",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 456,
+    "word": "afraid",
+    "in_sentences": 1,
+    "phonetic": "/ə'fred/",
+    "meaning": "adj. 害怕的；恐怕；担心的"
+  },
+  {
+    "rank": 457,
+    "word": "again",
+    "in_sentences": 1,
+    "phonetic": "/ə'ɡɛn/",
+    "meaning": "adv. 又，此外；再一次；再说"
+  },
+  {
+    "rank": 458,
+    "word": "ago",
+    "in_sentences": 1,
+    "phonetic": "/ə'ɡo/",
+    "meaning": "adv. 以前，以往；adj. 以前的；过去的"
+  },
+  {
+    "rank": 459,
+    "word": "agricultural",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 460,
+    "word": "agriculture",
+    "in_sentences": 1,
+    "phonetic": "/'æɡrɪkʌltʃɚ/",
+    "meaning": "n. 农业；农耕；农业生产"
+  },
+  {
+    "rank": 461,
+    "word": "aim",
+    "in_sentences": 1,
+    "phonetic": "/em/",
+    "meaning": "v. 目的在于；引导；把…对准"
+  },
+  {
+    "rank": 462,
+    "word": "alike",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 463,
+    "word": "allow",
+    "in_sentences": 1,
+    "phonetic": "/ə'laʊ/",
+    "meaning": "v. 允许；给予；认可"
+  },
+  {
+    "rank": 464,
+    "word": "allows",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 465,
+    "word": "almost",
+    "in_sentences": 1,
+    "phonetic": "/'ɔlmost/",
+    "meaning": "adv. 差不多，几乎"
+  },
+  {
+    "rank": 466,
+    "word": "american",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 467,
+    "word": "amount",
+    "in_sentences": 1,
+    "phonetic": "/ə'maʊnt/",
+    "meaning": "v. 总计，合计；相当于；共计"
+  },
+  {
+    "rank": 468,
+    "word": "analysis",
+    "in_sentences": 1,
+    "phonetic": "/ə'næləsɪs/",
+    "meaning": "n. 分析；分解；验定"
+  },
+  {
+    "rank": 469,
+    "word": "animals",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 470,
+    "word": "announced",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 471,
+    "word": "another",
+    "in_sentences": 1,
+    "phonetic": "/ə'nʌðɚ/",
+    "meaning": "adj. 又一，另一；另外的；不同的"
+  },
+  {
+    "rank": 472,
+    "word": "answers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 473,
+    "word": "anytime",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 474,
+    "word": "application",
+    "in_sentences": 1,
+    "phonetic": "/ˌæpləˈkeʃən/",
+    "meaning": "n. 应用；申请；应用程序"
+  },
+  {
+    "rank": 475,
+    "word": "applications",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 476,
+    "word": "approaching",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 477,
+    "word": "approval",
+    "in_sentences": 1,
+    "phonetic": "/əˈpruvl/",
+    "meaning": "n. 赞成，同意；批准"
+  },
+  {
+    "rank": 478,
+    "word": "approved",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 479,
+    "word": "architect",
+    "in_sentences": 1,
+    "phonetic": "/'ɑrkɪtɛkt/",
+    "meaning": "n. 建筑师"
+  },
+  {
+    "rank": 480,
+    "word": "areas",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 481,
+    "word": "argue",
+    "in_sentences": 1,
+    "phonetic": "/'ɑrgjʊ/",
+    "meaning": "v. 争论，辩论；提出理由；n. (Argue)人名"
+  },
+  {
+    "rank": 482,
+    "word": "arrival",
+    "in_sentences": 1,
+    "phonetic": "/ə'raɪvəl/",
+    "meaning": "n. 到来；到达；到达者"
+  },
+  {
+    "rank": 483,
+    "word": "arrive",
+    "in_sentences": 1,
+    "phonetic": "/ə'raɪv/",
+    "meaning": "v. 到达；成功；达成"
+  },
+  {
+    "rank": 484,
+    "word": "art",
+    "in_sentences": 1,
+    "phonetic": "/ɑrt/",
+    "meaning": "n. 艺术；美术；艺术品"
+  },
+  {
+    "rank": 485,
+    "word": "article",
+    "in_sentences": 1,
+    "phonetic": "/'ɑrtɪkl/",
+    "meaning": "n. 文章；物品；条款"
+  },
+  {
+    "rank": 486,
+    "word": "articles",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 487,
+    "word": "artificial",
+    "in_sentences": 1,
+    "phonetic": "/,ɑrtɪ'fɪʃl/",
+    "meaning": "adj. 人造的；仿造的；虚伪的"
+  },
+  {
+    "rank": 488,
+    "word": "artistic",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 489,
+    "word": "ask",
+    "in_sentences": 1,
+    "phonetic": "/æsk/",
+    "meaning": "v. 问，询问；要求；需要"
+  },
+  {
+    "rank": 490,
+    "word": "aspects",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 491,
+    "word": "assembly",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 492,
+    "word": "assess",
+    "in_sentences": 1,
+    "phonetic": "/ə'sɛs/",
+    "meaning": "v. 评定；估价；对…征税"
+  },
+  {
+    "rank": 493,
+    "word": "assist",
+    "in_sentences": 1,
+    "phonetic": "/ə'sɪst/",
+    "meaning": "n. 帮助；助攻；v. 参加"
+  },
+  {
+    "rank": 494,
+    "word": "assistance",
+    "in_sentences": 1,
+    "phonetic": "/ə'sɪstəns/",
+    "meaning": "n. 援助，帮助；辅助设备"
+  },
+  {
+    "rank": 495,
+    "word": "assistant",
+    "in_sentences": 1,
+    "phonetic": "/ə'sɪstənt/",
+    "meaning": "n. 助手，助理，助教；adj. 辅助的，助理的；有帮助的"
+  },
+  {
+    "rank": 496,
+    "word": "astronomers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 497,
+    "word": "astronomy",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 498,
+    "word": "atmosphere",
+    "in_sentences": 1,
+    "phonetic": "/'ætməsfɪr/",
+    "meaning": "n. 气氛；大气；空气"
+  },
+  {
+    "rank": 499,
+    "word": "attendance",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 500,
+    "word": "attention",
+    "in_sentences": 1,
+    "phonetic": "/ə'tɛnʃən/",
+    "meaning": "n. 注意力；关心；立正！（口令）"
+  },
+  {
+    "rank": 501,
+    "word": "attracts",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 502,
+    "word": "attributes",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 503,
+    "word": "australia",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 504,
+    "word": "author",
+    "in_sentences": 1,
+    "phonetic": "/'ɔθɚ/",
+    "meaning": "n. 作者；作家；创始人"
+  },
+  {
+    "rank": 505,
+    "word": "automation",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 506,
+    "word": "avoid",
+    "in_sentences": 1,
+    "phonetic": "/ə'vɔɪd/",
+    "meaning": "v. 避免；避开，躲避；消除"
+  },
+  {
+    "rank": 507,
+    "word": "avoided",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 508,
+    "word": "bad",
+    "in_sentences": 1,
+    "phonetic": "/bæd/",
+    "meaning": "adj. 坏的；严重的；劣质的"
+  },
+  {
+    "rank": 509,
+    "word": "bags",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 510,
+    "word": "balancing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 511,
+    "word": "based",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 512,
+    "word": "basic",
+    "in_sentences": 1,
+    "phonetic": "/'besɪk/",
+    "meaning": "adj. 基本的；基础的；n. 基础"
+  },
+  {
+    "rank": 513,
+    "word": "basis",
+    "in_sentences": 1,
+    "phonetic": "/'besɪs/",
+    "meaning": "n. 基础；底部；主要成分"
+  },
+  {
+    "rank": 514,
+    "word": "become",
+    "in_sentences": 1,
+    "phonetic": "/bɪ'kʌm/",
+    "meaning": "v. 成为；变得；变成"
+  },
+  {
+    "rank": 515,
+    "word": "becoming",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 516,
+    "word": "began",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 517,
+    "word": "begin",
+    "in_sentences": 1,
+    "phonetic": "/bɪ'ɡɪn/",
+    "meaning": "v. 开始；n. (Begin)人名；(以、德)贝京"
+  },
+  {
+    "rank": 518,
+    "word": "begins",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 519,
+    "word": "benefits",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 520,
+    "word": "best",
+    "in_sentences": 1,
+    "phonetic": "/bɛst/",
+    "meaning": "n. 最好的人，最好的事物；最佳状态；adj. 最好的"
+  },
+  {
+    "rank": 521,
+    "word": "better",
+    "in_sentences": 1,
+    "phonetic": "/'bɛtɚ/",
+    "meaning": "n. 长辈；较好者；打赌的人（等于bettor）"
+  },
+  {
+    "rank": 522,
+    "word": "bilingual",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 523,
+    "word": "biodiversity",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 524,
+    "word": "biologists",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 525,
+    "word": "board",
+    "in_sentences": 1,
+    "phonetic": "/bɔrd/",
+    "meaning": "n. 董事会；木板；甲板"
+  },
+  {
+    "rank": 526,
+    "word": "boat",
+    "in_sentences": 1,
+    "phonetic": "/bot/",
+    "meaning": "n. 小船；轮船；v. 划船"
+  },
+  {
+    "rank": 527,
+    "word": "bodies",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 528,
+    "word": "boiling",
+    "in_sentences": 1,
+    "phonetic": "/ˈbɔɪlɪŋ/",
+    "meaning": "adj. 沸腾的；极热的"
+  },
+  {
+    "rank": 529,
+    "word": "borrowed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 530,
+    "word": "brain",
+    "in_sentences": 1,
+    "phonetic": "/bren/",
+    "meaning": "n. 头脑，智力；脑袋；v. 猛击…的头部"
+  },
+  {
+    "rank": 531,
+    "word": "british",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 532,
+    "word": "budget",
+    "in_sentences": 1,
+    "phonetic": "/'bʌdʒɪt/",
+    "meaning": "n. 预算，预算费；v. 安排，预定；把…编入预算"
+  },
+  {
+    "rank": 533,
+    "word": "building",
+    "in_sentences": 1,
+    "phonetic": "/'bɪldɪŋ/",
+    "meaning": "n. 建筑；建筑物；v. 建筑"
+  },
+  {
+    "rank": 534,
+    "word": "built",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 535,
+    "word": "bus",
+    "in_sentences": 1,
+    "phonetic": "/bʌs/",
+    "meaning": "n. 公共汽车"
+  },
+  {
+    "rank": 536,
+    "word": "campaigns",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 537,
+    "word": "canceled",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 538,
+    "word": "cancelled",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 539,
+    "word": "cannot",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 540,
+    "word": "carbon",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 541,
+    "word": "card",
+    "in_sentences": 1,
+    "phonetic": "/kɑrd/",
+    "meaning": "n. 卡片；纸牌；明信片"
+  },
+  {
+    "rank": 542,
+    "word": "care",
+    "in_sentences": 1,
+    "phonetic": "/kɛr/",
+    "meaning": "n. 关怀；照料；谨慎"
+  },
+  {
+    "rank": 543,
+    "word": "careful",
+    "in_sentences": 1,
+    "phonetic": "/'kɛrfl/",
+    "meaning": "adj. 仔细的，小心的"
+  },
+  {
+    "rank": 544,
+    "word": "carries",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 545,
+    "word": "cart",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 546,
+    "word": "catalogue",
+    "in_sentences": 1,
+    "phonetic": "/'kætəlɔɡ/",
+    "meaning": "n. 目录；（美）大学情况一览；v. 把…编入目录"
+  },
+  {
+    "rank": 547,
+    "word": "central",
+    "in_sentences": 1,
+    "phonetic": "/'sɛntrəl/",
+    "meaning": "adj. 中心的；主要的；中枢的"
+  },
+  {
+    "rank": 548,
+    "word": "certificate",
+    "in_sentences": 1,
+    "phonetic": "/sɚˈtɪfɪkɪt; (for v.,) sɚˈtɪfɪˌket/",
+    "meaning": "v. 发给证明书；以证书形式授权给…；用证书批准"
+  },
+  {
+    "rank": 549,
+    "word": "changes",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 550,
+    "word": "characteristics",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 551,
+    "word": "charts",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 552,
+    "word": "cheaper",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 553,
+    "word": "chicken",
+    "in_sentences": 1,
+    "phonetic": "/ˈtʃɪkən/",
+    "meaning": "n. 鸡肉；小鸡；胆小鬼，懦夫"
+  },
+  {
+    "rank": 554,
+    "word": "child",
+    "in_sentences": 1,
+    "phonetic": "/tʃaɪld/",
+    "meaning": "n. 儿童，小孩，孩子；产物；子孙"
+  },
+  {
+    "rank": 555,
+    "word": "childhood",
+    "in_sentences": 1,
+    "phonetic": "/'tʃaɪldhʊd/",
+    "meaning": "n. 童年时期；幼年时代"
+  },
+  {
+    "rank": 556,
+    "word": "children",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 557,
+    "word": "citations",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 558,
+    "word": "city",
+    "in_sentences": 1,
+    "phonetic": "/'sɪti/",
+    "meaning": "n. 城市，都市；adj. 城市的；都会的"
+  },
+  {
+    "rank": 559,
+    "word": "clearly",
+    "in_sentences": 1,
+    "phonetic": "/'klɪrli/",
+    "meaning": "adv. 清晰地；明显地；无疑地"
+  },
+  {
+    "rank": 560,
+    "word": "clinical",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 561,
+    "word": "close",
+    "in_sentences": 1,
+    "phonetic": "/kloz/",
+    "meaning": "adj. 紧密的；亲密的；亲近的"
+  },
+  {
+    "rank": 562,
+    "word": "closing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 563,
+    "word": "clothing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 564,
+    "word": "clubs",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 565,
+    "word": "coastal",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 566,
+    "word": "collaborating",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 567,
+    "word": "collaboration",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 568,
+    "word": "collaborative",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 569,
+    "word": "commitments",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 570,
+    "word": "comparable",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 571,
+    "word": "competitive",
+    "in_sentences": 1,
+    "phonetic": "/kəm'pɛtətɪv/",
+    "meaning": "adj. 竞争的；比赛的；求胜心切的"
+  },
+  {
+    "rank": 572,
+    "word": "complex",
+    "in_sentences": 1,
+    "phonetic": "/kəm'plɛks; 'kɑm,plɛks/",
+    "meaning": "adj. 复杂的；合成的；n. 复合体"
+  },
+  {
+    "rank": 573,
+    "word": "composed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 574,
+    "word": "comprehend",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 575,
+    "word": "comprehending",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 576,
+    "word": "compulsory",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 577,
+    "word": "computer",
+    "in_sentences": 1,
+    "phonetic": "/kəm'pjutɚ/",
+    "meaning": "n. 计算机；电脑；电子计算机"
+  },
+  {
+    "rank": 578,
+    "word": "computing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 579,
+    "word": "concise",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 580,
+    "word": "conditions",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 581,
+    "word": "conducive",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 582,
+    "word": "conferences",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 583,
+    "word": "confidence",
+    "in_sentences": 1,
+    "phonetic": "/'kɑnfɪdəns/",
+    "meaning": "n. 信任；信赖；信心"
+  },
+  {
+    "rank": 584,
+    "word": "congestion",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 585,
+    "word": "connections",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 586,
+    "word": "conservation",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 587,
+    "word": "considerable",
+    "in_sentences": 1,
+    "phonetic": "/kən'sɪdərəbl/",
+    "meaning": "adj. 相当大的；重要的，值得考虑的"
+  },
+  {
+    "rank": 588,
+    "word": "consideration",
+    "in_sentences": 1,
+    "phonetic": "/kən,sɪdə'reʃən/",
+    "meaning": "n. 考虑；原因；关心"
+  },
+  {
+    "rank": 589,
+    "word": "considering",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 590,
+    "word": "constantly",
+    "in_sentences": 1,
+    "phonetic": "/'kɑnstəntli/",
+    "meaning": "adv. 不断地；时常地"
+  },
+  {
+    "rank": 591,
+    "word": "consult",
+    "in_sentences": 1,
+    "phonetic": "/kən'sʌlt/",
+    "meaning": "v. 查阅；商量；向…请教"
+  },
+  {
+    "rank": 592,
+    "word": "contact",
+    "in_sentences": 1,
+    "phonetic": "/'kɑntækt/",
+    "meaning": "v. 使接触；与…联系"
+  },
+  {
+    "rank": 593,
+    "word": "contain",
+    "in_sentences": 1,
+    "phonetic": "/kən'ten/",
+    "meaning": "v. 包含；控制；容纳"
+  },
+  {
+    "rank": 594,
+    "word": "continues",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 595,
+    "word": "continuous",
+    "in_sentences": 1,
+    "phonetic": "/kən'tɪnjʊəs/",
+    "meaning": "adj. 连续不断的，持续的"
+  },
+  {
+    "rank": 596,
+    "word": "contradict",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 597,
+    "word": "contribute",
+    "in_sentences": 1,
+    "phonetic": "/kən'trɪbjut/",
+    "meaning": "v. 贡献，出力；投稿；捐献"
+  },
+  {
+    "rank": 598,
+    "word": "contributes",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 599,
+    "word": "convert",
+    "in_sentences": 1,
+    "phonetic": "/kən'vɝt/",
+    "meaning": "v. 使转变；转换…；使…改变信仰"
+  },
+  {
+    "rank": 600,
+    "word": "cooperation",
+    "in_sentences": 1,
+    "phonetic": "/ko,ɑpə'reʃən/",
+    "meaning": "n. 合作，协作；[劳经] 协力"
+  },
+  {
+    "rank": 601,
+    "word": "cooperative",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 602,
+    "word": "costs",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 603,
+    "word": "counsel",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 604,
+    "word": "counterparts",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 605,
+    "word": "country",
+    "in_sentences": 1,
+    "phonetic": "/'kʌntri/",
+    "meaning": "n. 国家，国土；国民；乡下，农村"
+  },
+  {
+    "rank": 606,
+    "word": "coursework",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 607,
+    "word": "create",
+    "in_sentences": 1,
+    "phonetic": "/krɪ'et/",
+    "meaning": "v. 创造，创作；造成"
+  },
+  {
+    "rank": 608,
+    "word": "created",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 609,
+    "word": "creative",
+    "in_sentences": 1,
+    "phonetic": "/krɪ'etɪv/",
+    "meaning": "adj. 创造性的，创作的"
+  },
+  {
+    "rank": 610,
+    "word": "creativity",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 611,
+    "word": "critical",
+    "in_sentences": 1,
+    "phonetic": "/'krɪtɪkl/",
+    "meaning": "adj. 决定性的；批评的"
+  },
+  {
+    "rank": 612,
+    "word": "currently",
+    "in_sentences": 1,
+    "phonetic": "/'kɝrəntlɪ/",
+    "meaning": "adv. 当前；一般地"
+  },
+  {
+    "rank": 613,
+    "word": "cyclone",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 614,
+    "word": "daily",
+    "in_sentences": 1,
+    "phonetic": "/'delɪ/",
+    "meaning": "adj. 日常的；每日的；n. 日报"
+  },
+  {
+    "rank": 615,
+    "word": "date",
+    "in_sentences": 1,
+    "phonetic": "/det/",
+    "meaning": "n. 日期；约会；年代"
+  },
+  {
+    "rank": 616,
+    "word": "deadlines",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 617,
+    "word": "decrease",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 618,
+    "word": "deforestation",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 619,
+    "word": "degree",
+    "in_sentences": 1,
+    "phonetic": "dɪˈɡriː",
+    "meaning": "n.程度；学位"
+  },
+  {
+    "rank": 620,
+    "word": "deliberate",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 621,
+    "word": "delicious",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 622,
+    "word": "demand",
+    "in_sentences": 1,
+    "phonetic": "/dɪ'mænd/",
+    "meaning": "v. 要求；需要；查询"
+  },
+  {
+    "rank": 623,
+    "word": "demonstration",
+    "in_sentences": 1,
+    "phonetic": "/,dɛmən'streʃən/",
+    "meaning": "n. 示范；证明；示威游行"
+  },
+  {
+    "rank": 624,
+    "word": "dependence",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 625,
+    "word": "deprivation",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 626,
+    "word": "designers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 627,
+    "word": "destruction",
+    "in_sentences": 1,
+    "phonetic": "/dɪ'strʌkʃən/",
+    "meaning": "n. 破坏，毁灭；摧毁"
+  },
+  {
+    "rank": 628,
+    "word": "determining",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 629,
+    "word": "devastating",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 630,
+    "word": "developed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 631,
+    "word": "developers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 632,
+    "word": "devices",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 633,
+    "word": "devolution",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 634,
+    "word": "different",
+    "in_sentences": 1,
+    "phonetic": "/'dɪfrənt/",
+    "meaning": "adj. 不同的；个别的，与众不同的"
+  },
+  {
+    "rank": 635,
+    "word": "differently",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 636,
+    "word": "directly",
+    "in_sentences": 1,
+    "phonetic": "/dəˈrektli/",
+    "meaning": "adv. 直接地；立即"
+  },
+  {
+    "rank": 637,
+    "word": "discounts",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 638,
+    "word": "discovered",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 639,
+    "word": "discoveries",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 640,
+    "word": "discuss",
+    "in_sentences": 1,
+    "phonetic": "/dɪ'skʌs/",
+    "meaning": "v. 讨论；论述，辩论"
+  },
+  {
+    "rank": 641,
+    "word": "discusses",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 642,
+    "word": "discussion",
+    "in_sentences": 1,
+    "phonetic": "/dɪ'skʌʃən/",
+    "meaning": "n. 讨论，议论"
+  },
+  {
+    "rank": 643,
+    "word": "discussions",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 644,
+    "word": "disease",
+    "in_sentences": 1,
+    "phonetic": "/dɪ'ziz/",
+    "meaning": "n. 病，[医] 疾病；弊病；vt. 传染"
+  },
+  {
+    "rank": 645,
+    "word": "diseases",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 646,
+    "word": "dishes",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 647,
+    "word": "distance",
+    "in_sentences": 1,
+    "phonetic": "/'dɪstəns/",
+    "meaning": "n. 距离；远方；疏远"
+  },
+  {
+    "rank": 648,
+    "word": "diversity",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 649,
+    "word": "door",
+    "in_sentences": 1,
+    "phonetic": "/dɔr/",
+    "meaning": "n. 门；家，户；门口"
+  },
+  {
+    "rank": 650,
+    "word": "double-check",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 651,
+    "word": "draw",
+    "in_sentences": 1,
+    "phonetic": "/drɔ/",
+    "meaning": "v. 画；拉；吸引"
+  },
+  {
+    "rank": 652,
+    "word": "dropped",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 653,
+    "word": "dynamics",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 654,
+    "word": "early",
+    "in_sentences": 1,
+    "phonetic": "/'ɝli/",
+    "meaning": "adj. 早期的；早熟的；adv. 提早"
+  },
+  {
+    "rank": 655,
+    "word": "easier",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 656,
+    "word": "easy",
+    "in_sentences": 1,
+    "phonetic": "/'izi/",
+    "meaning": "adj. 容易的；舒适的；adv. 不费力地，从容地"
+  },
+  {
+    "rank": 657,
+    "word": "eating",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 658,
+    "word": "educational",
+    "in_sentences": 1,
+    "phonetic": "/,ɛdʒu'keʃənl/",
+    "meaning": "adj. 教育的；有教育意义的"
+  },
+  {
+    "rank": 659,
+    "word": "effectively",
+    "in_sentences": 1,
+    "phonetic": "i'fektivli",
+    "meaning": "adv. 有效地, 有力地, 实际上"
+  },
+  {
+    "rank": 660,
+    "word": "efficient",
+    "in_sentences": 1,
+    "phonetic": "/ɪ'fɪʃnt/",
+    "meaning": "adj. 有效率的；有能力的；生效的"
+  },
+  {
+    "rank": 661,
+    "word": "electricity",
+    "in_sentences": 1,
+    "phonetic": "/ɪ'lɛk'trɪsəti/",
+    "meaning": "n. 电力；电流；强烈的紧张情绪"
+  },
+  {
+    "rank": 662,
+    "word": "elements",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 663,
+    "word": "emphasis",
+    "in_sentences": 1,
+    "phonetic": "/'ɛmfəsɪs/",
+    "meaning": "n. 重点；强调；加强语气"
+  },
+  {
+    "rank": 664,
+    "word": "employers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 665,
+    "word": "encountering",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 666,
+    "word": "end-of-semester",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 667,
+    "word": "endangered",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 668,
+    "word": "endeavors",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 669,
+    "word": "ends",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 670,
+    "word": "engaged",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 671,
+    "word": "engineering",
+    "in_sentences": 1,
+    "phonetic": "/'ɛndʒə'nɪrɪŋ/",
+    "meaning": "n. 工程，工程学；v. 设计；管理（engineer的ing形式）"
+  },
+  {
+    "rank": 672,
+    "word": "english",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 673,
+    "word": "enriches",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 674,
+    "word": "enrol",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 675,
+    "word": "enrollment",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 676,
+    "word": "enrolments",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 677,
+    "word": "ensures",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 678,
+    "word": "enterprises",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 679,
+    "word": "entrepreneurship",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 680,
+    "word": "equipment",
+    "in_sentences": 1,
+    "phonetic": "/ɪ'kwɪpmənt/",
+    "meaning": "n. 设备，装备；器材"
+  },
+  {
+    "rank": 681,
+    "word": "era",
+    "in_sentences": 1,
+    "phonetic": "/'ɪrə/",
+    "meaning": "n. 时代；年代；纪元"
+  },
+  {
+    "rank": 682,
+    "word": "essays",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 683,
+    "word": "eurozone",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 684,
+    "word": "evaluation",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 685,
+    "word": "evening",
+    "in_sentences": 1,
+    "phonetic": "/'ivnɪŋ/",
+    "meaning": "n. 晚上；傍晚；（联欢性的）晚会"
+  },
+  {
+    "rank": 686,
+    "word": "events",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 687,
+    "word": "everyday",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 688,
+    "word": "everyone",
+    "in_sentences": 1,
+    "phonetic": "/'ɛvrɪwʌn/",
+    "meaning": "pron. 每个人；人人；n. 每个人"
+  },
+  {
+    "rank": 689,
+    "word": "everyone's",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 690,
+    "word": "examines",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 691,
+    "word": "exams",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 692,
+    "word": "exceed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 693,
+    "word": "excel",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 694,
+    "word": "excellence",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 695,
+    "word": "excellent",
+    "in_sentences": 1,
+    "phonetic": "/'ɛksələnt/",
+    "meaning": "adj. 卓越的；极好的；杰出的"
+  },
+  {
+    "rank": 696,
+    "word": "exchange",
+    "in_sentences": 1,
+    "phonetic": "/ɪks'tʃendʒ/",
+    "meaning": "n. 交换；交流；交易所"
+  },
+  {
+    "rank": 697,
+    "word": "exempt",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 698,
+    "word": "exist",
+    "in_sentences": 1,
+    "phonetic": "/ɪɡ'zɪst/",
+    "meaning": "v. 存在；生存；生活"
+  },
+  {
+    "rank": 699,
+    "word": "expensive",
+    "in_sentences": 1,
+    "phonetic": "/ɪk'spɛnsɪv/",
+    "meaning": "adj. 昂贵的；花钱的"
+  },
+  {
+    "rank": 700,
+    "word": "expert",
+    "in_sentences": 1,
+    "phonetic": "/'ɛkspɝt; (for adj., also) ɛksˈpɝt ; ɪkˈspɝt/",
+    "meaning": "adj. 熟练的；内行的；老练的"
+  },
+  {
+    "rank": 701,
+    "word": "explained",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 702,
+    "word": "explore",
+    "in_sentences": 1,
+    "phonetic": "/ɪk'splɔr/",
+    "meaning": "v. 探索；探测；探险"
+  },
+  {
+    "rank": 703,
+    "word": "expressed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 704,
+    "word": "expression",
+    "in_sentences": 1,
+    "phonetic": "/ɪk'sprɛʃən/",
+    "meaning": "n. 表现，表示，表达；表情，脸色，态度；式，符号"
+  },
+  {
+    "rank": 705,
+    "word": "eye",
+    "in_sentences": 1,
+    "phonetic": "/aɪ/",
+    "meaning": "n. 眼睛；视力；眼光"
+  },
+  {
+    "rank": 706,
+    "word": "facilities",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 707,
+    "word": "facing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 708,
+    "word": "factories",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 709,
+    "word": "factual",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 710,
+    "word": "fallen",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 711,
+    "word": "fascinating",
+    "in_sentences": 1,
+    "phonetic": "/'fæsɪnetɪŋ/",
+    "meaning": "adj. 迷人的；吸引人的；使人神魂颠倒的"
+  },
+  {
+    "rank": 712,
+    "word": "favor",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 713,
+    "word": "feature",
+    "in_sentences": 1,
+    "phonetic": "/'fitʃɚ/",
+    "meaning": "n. 特色，特征；容貌；特写或专题节目"
+  },
+  {
+    "rank": 714,
+    "word": "features",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 715,
+    "word": "feeding",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 716,
+    "word": "feel",
+    "in_sentences": 1,
+    "phonetic": "/fiːl/",
+    "meaning": "v. 感觉；认为；触摸"
+  },
+  {
+    "rank": 717,
+    "word": "fees",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 718,
+    "word": "fields",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 719,
+    "word": "fifteen",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 720,
+    "word": "figures",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 721,
+    "word": "finding",
+    "in_sentences": 1,
+    "phonetic": "/'faɪndɪŋ/",
+    "meaning": "n. 发现；裁决；发现物"
+  },
+  {
+    "rank": 722,
+    "word": "finished",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 723,
+    "word": "fitness",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 724,
+    "word": "flexible",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 725,
+    "word": "floor",
+    "in_sentences": 1,
+    "phonetic": "/flɔr/",
+    "meaning": "n. 地板，地面；楼层；基底"
+  },
+  {
+    "rank": 726,
+    "word": "follow",
+    "in_sentences": 1,
+    "phonetic": "/'fɑlo/",
+    "meaning": "v. 跟随；遵循；追求"
+  },
+  {
+    "rank": 727,
+    "word": "food",
+    "in_sentences": 1,
+    "phonetic": "/fud/",
+    "meaning": "n. 食物；养料"
+  },
+  {
+    "rank": 728,
+    "word": "force",
+    "in_sentences": 1,
+    "phonetic": "/fɔrs/",
+    "meaning": "n. 力量；武力；军队"
+  },
+  {
+    "rank": 729,
+    "word": "forecasting",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 730,
+    "word": "former",
+    "in_sentences": 1,
+    "phonetic": "/'fɔrmɚ/",
+    "meaning": "adj. 从前的，前者的；前任的；n. 模型，样板"
+  },
+  {
+    "rank": 731,
+    "word": "fossil",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 732,
+    "word": "frequently",
+    "in_sentences": 1,
+    "phonetic": "/'frikwəntli/",
+    "meaning": "adv. 时常，常常"
+  },
+  {
+    "rank": 733,
+    "word": "fridays",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 734,
+    "word": "friendly",
+    "in_sentences": 1,
+    "phonetic": "/'frɛndli/",
+    "meaning": "adj. 友好的；亲切的；支持的"
+  },
+  {
+    "rank": 735,
+    "word": "front",
+    "in_sentences": 1,
+    "phonetic": "/frʌnt/",
+    "meaning": "n. 前面；正面；前线"
+  },
+  {
+    "rank": 736,
+    "word": "fuels",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 737,
+    "word": "fundamentally",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 738,
+    "word": "games",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 739,
+    "word": "garden",
+    "in_sentences": 1,
+    "phonetic": "/'ɡɑrdn/",
+    "meaning": "n. 花园；菜园；v. 栽培花木"
+  },
+  {
+    "rank": 740,
+    "word": "gases",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 741,
+    "word": "gather",
+    "in_sentences": 1,
+    "phonetic": "/'ɡæðɚ/",
+    "meaning": "v. 收集；收割；使…聚集"
+  },
+  {
+    "rank": 742,
+    "word": "general",
+    "in_sentences": 1,
+    "phonetic": "/'dʒɛnrəl/",
+    "meaning": "adj. 一般的，普通的；综合的；大体的"
+  },
+  {
+    "rank": 743,
+    "word": "generations",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 744,
+    "word": "genetics",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 745,
+    "word": "given",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 746,
+    "word": "giving",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 747,
+    "word": "globalisation",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 748,
+    "word": "globally",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 749,
+    "word": "gold",
+    "in_sentences": 1,
+    "phonetic": "/ɡold/",
+    "meaning": "n. 金，黄金；金色；金币"
+  },
+  {
+    "rank": 750,
+    "word": "golden",
+    "in_sentences": 1,
+    "phonetic": "/'ɡoldən/",
+    "meaning": "adj. 金色的，黄金般的；珍贵的；金制的"
+  },
+  {
+    "rank": 751,
+    "word": "goods",
+    "in_sentences": 1,
+    "phonetic": "/ɡʊdz/",
+    "meaning": "n. 商品；动产；合意的人"
+  },
+  {
+    "rank": 752,
+    "word": "governments",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 753,
+    "word": "grade",
+    "in_sentences": 1,
+    "phonetic": "/ɡred/",
+    "meaning": "n. 年级；等级；成绩"
+  },
+  {
+    "rank": 754,
+    "word": "grant",
+    "in_sentences": 1,
+    "phonetic": "/ɡrænt/",
+    "meaning": "v. 授予；允许；承认"
+  },
+  {
+    "rank": 755,
+    "word": "graphs",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 756,
+    "word": "gravity",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 757,
+    "word": "great",
+    "in_sentences": 1,
+    "phonetic": "/ɡret/",
+    "meaning": "adj. 伟大的，重大的；极好的，好的；主要的"
+  },
+  {
+    "rank": 758,
+    "word": "greatest",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 759,
+    "word": "ground",
+    "in_sentences": 1,
+    "phonetic": "/ɡraʊnd/",
+    "meaning": "n. 地面；土地；范围"
+  },
+  {
+    "rank": 760,
+    "word": "growing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 761,
+    "word": "grows",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 762,
+    "word": "guidance",
+    "in_sentences": 1,
+    "phonetic": "/'gaɪdns/",
+    "meaning": "n. 指导，引导；领导"
+  },
+  {
+    "rank": 763,
+    "word": "habitat",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 764,
+    "word": "habits",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 765,
+    "word": "hailed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 766,
+    "word": "handed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 767,
+    "word": "handouts",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 768,
+    "word": "harm",
+    "in_sentences": 1,
+    "phonetic": "/hɑrm/",
+    "meaning": "n. 伤害；损害；v. 伤害"
+  },
+  {
+    "rank": 769,
+    "word": "healthier",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 770,
+    "word": "heart",
+    "in_sentences": 1,
+    "phonetic": "/hɑrt/",
+    "meaning": "n. 心脏；感情；勇气"
+  },
+  {
+    "rank": 771,
+    "word": "heavily",
+    "in_sentences": 1,
+    "phonetic": "/'hɛvɪli/",
+    "meaning": "adv. 沉重地；猛烈地；沉闷地"
+  },
+  {
+    "rank": 772,
+    "word": "helpful",
+    "in_sentences": 1,
+    "phonetic": "/'hɛlpfl/",
+    "meaning": "adj. 有帮助的；有益的"
+  },
+  {
+    "rank": 773,
+    "word": "helping",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 774,
+    "word": "historical",
+    "in_sentences": 1,
+    "phonetic": "/hɪ'stɔrɪkl/",
+    "meaning": "adj. 历史的，有关历史的"
+  },
+  {
+    "rank": 775,
+    "word": "history",
+    "in_sentences": 1,
+    "phonetic": "/ˈhɪstəri; ˈhɪstri/",
+    "meaning": "n. 历史，历史学；历史记录；来历"
+  },
+  {
+    "rank": 776,
+    "word": "holds",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 777,
+    "word": "hospital",
+    "in_sentences": 1,
+    "phonetic": "/'hɑspɪtl/",
+    "meaning": "n. 医院"
+  },
+  {
+    "rank": 778,
+    "word": "hours",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 779,
+    "word": "houses",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 780,
+    "word": "humanity",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 781,
+    "word": "id",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 782,
+    "word": "idea",
+    "in_sentences": 1,
+    "phonetic": "/aɪ'diə/",
+    "meaning": "n. 想法；主意；概念"
+  },
+  {
+    "rank": 783,
+    "word": "ideas",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 784,
+    "word": "identity",
+    "in_sentences": 1,
+    "phonetic": "/aɪ'dɛntəti/",
+    "meaning": "n. 身份；同一性，一致；特性"
+  },
+  {
+    "rank": 785,
+    "word": "ignored",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 786,
+    "word": "illness",
+    "in_sentences": 1,
+    "phonetic": "/'ɪlnəs/",
+    "meaning": "n. 病；疾病"
+  },
+  {
+    "rank": 787,
+    "word": "imagination",
+    "in_sentences": 1,
+    "phonetic": "/ɪ,mædʒɪ'neʃən/",
+    "meaning": "n. [心理] 想象力；空想；幻想物"
+  },
+  {
+    "rank": 788,
+    "word": "impacts",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 789,
+    "word": "imperative",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 790,
+    "word": "imperfections",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 791,
+    "word": "implementation",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 792,
+    "word": "imposing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 793,
+    "word": "impressed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 794,
+    "word": "improved",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 795,
+    "word": "include",
+    "in_sentences": 1,
+    "phonetic": "/ɪn'klud/",
+    "meaning": "v. 包含，包括"
+  },
+  {
+    "rank": 796,
+    "word": "income",
+    "in_sentences": 1,
+    "phonetic": "/'ɪnkʌm/",
+    "meaning": "n. 收入，收益；所得"
+  },
+  {
+    "rank": 797,
+    "word": "increases",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 798,
+    "word": "increasing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 799,
+    "word": "individuals",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 800,
+    "word": "industries",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 801,
+    "word": "inequality",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 802,
+    "word": "inevitably",
+    "in_sentences": 1,
+    "phonetic": "/ɪn'ɛvɪtəbli/",
+    "meaning": "adv. 不可避免地；必然地"
+  },
+  {
+    "rank": 803,
+    "word": "infectious",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 804,
+    "word": "influence",
+    "in_sentences": 1,
+    "phonetic": "/'ɪnfluəns/",
+    "meaning": "n. 影响；势力；感化"
+  },
+  {
+    "rank": 805,
+    "word": "inherent",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 806,
+    "word": "initial",
+    "in_sentences": 1,
+    "phonetic": "/ɪ'nɪʃəl/",
+    "meaning": "adj. 最初的；字首的；v. 用姓名的首字母签名"
+  },
+  {
+    "rank": 807,
+    "word": "innovation",
+    "in_sentences": 1,
+    "phonetic": "/,ɪnə'veʃən/",
+    "meaning": "n. 创新，革新；新方法"
+  },
+  {
+    "rank": 808,
+    "word": "insect",
+    "in_sentences": 1,
+    "phonetic": "/'ɪnsɛkt/",
+    "meaning": "n. 昆虫；卑鄙的人"
+  },
+  {
+    "rank": 809,
+    "word": "insightful",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 810,
+    "word": "instructed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 811,
+    "word": "instruction",
+    "in_sentences": 1,
+    "phonetic": "/ɪn'strʌkʃən/",
+    "meaning": "n. 指令，命令；指示；教导"
+  },
+  {
+    "rank": 812,
+    "word": "insufficient",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 813,
+    "word": "intelligence",
+    "in_sentences": 1,
+    "phonetic": "/ɪn'tɛlɪdʒəns/",
+    "meaning": "n. 智力；情报工作；情报机关"
+  },
+  {
+    "rank": 814,
+    "word": "interact",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 815,
+    "word": "interactive",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 816,
+    "word": "internet",
+    "in_sentences": 1,
+    "phonetic": "/'ɪntɚnɛt/",
+    "meaning": "n. 因特网"
+  },
+  {
+    "rank": 817,
+    "word": "interpret",
+    "in_sentences": 1,
+    "phonetic": "/ɪn'tɝprɪt/",
+    "meaning": "v. 解释，说明；口译"
+  },
+  {
+    "rank": 818,
+    "word": "intricacies",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 819,
+    "word": "introduce",
+    "in_sentences": 1,
+    "phonetic": "/ˌɪntrə'dus/",
+    "meaning": "v. 介绍；引进；提出"
+  },
+  {
+    "rank": 820,
+    "word": "introduces",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 821,
+    "word": "invest",
+    "in_sentences": 1,
+    "phonetic": "/ɪn'vɛst/",
+    "meaning": "v. 投资；覆盖；耗费"
+  },
+  {
+    "rank": 822,
+    "word": "involves",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 823,
+    "word": "isn't",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 824,
+    "word": "issue",
+    "in_sentences": 1,
+    "phonetic": "/'ɪʃu/",
+    "meaning": "n. 问题；流出；期号"
+  },
+  {
+    "rank": 825,
+    "word": "it's",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 826,
+    "word": "items",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 827,
+    "word": "jobs",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 828,
+    "word": "jones",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 829,
+    "word": "just",
+    "in_sentences": 1,
+    "phonetic": "/dʒʌst/",
+    "meaning": "adv. 只是，仅仅；刚才，刚刚；正好，恰好"
+  },
+  {
+    "rank": 830,
+    "word": "laboratories",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 831,
+    "word": "lack",
+    "in_sentences": 1,
+    "phonetic": "/læk/",
+    "meaning": "v. 缺乏；不足；没有"
+  },
+  {
+    "rank": 832,
+    "word": "land",
+    "in_sentences": 1,
+    "phonetic": "/lænd/",
+    "meaning": "n. 国土；陆地；地面"
+  },
+  {
+    "rank": 833,
+    "word": "landfill",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 834,
+    "word": "languages",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 835,
+    "word": "large",
+    "in_sentences": 1,
+    "phonetic": "/lɑrdʒ/",
+    "meaning": "adj. 大的；多数的；广博的"
+  },
+  {
+    "rank": 836,
+    "word": "largely",
+    "in_sentences": 1,
+    "phonetic": "/'lɑrdʒli/",
+    "meaning": "adv. 大部分；大量地"
+  },
+  {
+    "rank": 837,
+    "word": "larger",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 838,
+    "word": "late",
+    "in_sentences": 1,
+    "phonetic": "/let/",
+    "meaning": "adj. 晚的；迟的；已故的"
+  },
+  {
+    "rank": 839,
+    "word": "laundry",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 840,
+    "word": "lead",
+    "in_sentences": 1,
+    "phonetic": "/lid/",
+    "meaning": "n. 领导；铅；导线"
+  },
+  {
+    "rank": 841,
+    "word": "leadership",
+    "in_sentences": 1,
+    "phonetic": "/'lidɚʃɪp/",
+    "meaning": "n. 领导能力；领导阶层"
+  },
+  {
+    "rank": 842,
+    "word": "leading",
+    "in_sentences": 1,
+    "phonetic": "/'lidɪŋ/",
+    "meaning": "adj. 领导的；主要的；n. 领导"
+  },
+  {
+    "rank": 843,
+    "word": "learn",
+    "in_sentences": 1,
+    "phonetic": "/lɝn/",
+    "meaning": "v. 学习；得知；认识到"
+  },
+  {
+    "rank": 844,
+    "word": "leaving",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 845,
+    "word": "legal",
+    "in_sentences": 1,
+    "phonetic": "/'ligl/",
+    "meaning": "adj. 法律的；合法的；法定的"
+  },
+  {
+    "rank": 846,
+    "word": "lesson",
+    "in_sentences": 1,
+    "phonetic": "/'lɛsn/",
+    "meaning": "n. 教训；课；vt. 教训"
+  },
+  {
+    "rank": 847,
+    "word": "lessons",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 848,
+    "word": "letter",
+    "in_sentences": 1,
+    "phonetic": "/'lɛtɚ/",
+    "meaning": "n. 信；字母，文字；证书"
+  },
+  {
+    "rank": 849,
+    "word": "lifestyles",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 850,
+    "word": "likely",
+    "in_sentences": 1,
+    "phonetic": "/'laɪkli/",
+    "meaning": "adj. 很可能的；合适的；有希望的"
+  },
+  {
+    "rank": 851,
+    "word": "limit",
+    "in_sentences": 1,
+    "phonetic": "/'lɪmɪt/",
+    "meaning": "n. 限制；限度；界线"
+  },
+  {
+    "rank": 852,
+    "word": "limitations",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 853,
+    "word": "listening",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 854,
+    "word": "lists",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 855,
+    "word": "literature",
+    "in_sentences": 1,
+    "phonetic": "/lɪtərəˌtʃʊr/",
+    "meaning": "n. 文学；文献；文艺"
+  },
+  {
+    "rank": 856,
+    "word": "lives",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 857,
+    "word": "local",
+    "in_sentences": 1,
+    "phonetic": "/ˈloʊkl/",
+    "meaning": "n. [计] 局部；当地居民；本地新闻"
+  },
+  {
+    "rank": 858,
+    "word": "locally",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 859,
+    "word": "london",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 860,
+    "word": "long-distance",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 861,
+    "word": "long-established",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 862,
+    "word": "long-term",
+    "in_sentences": 1,
+    "phonetic": "/ˌlɔːŋ ˈtɜːrm/",
+    "meaning": "adj. a. 长期的；[经] 长期, (通常指一年以上)"
+  },
+  {
+    "rank": 863,
+    "word": "lose",
+    "in_sentences": 1,
+    "phonetic": "/luz/",
+    "meaning": "v. 浪费；使沉溺于；使迷路"
+  },
+  {
+    "rank": 864,
+    "word": "lowers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 865,
+    "word": "magnificent",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 866,
+    "word": "majors",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 867,
+    "word": "make",
+    "in_sentences": 1,
+    "phonetic": "/mek/",
+    "meaning": "v. 使得；进行；布置，准备，整理"
+  },
+  {
+    "rank": 868,
+    "word": "making",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 869,
+    "word": "manners",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 870,
+    "word": "marine",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 871,
+    "word": "market",
+    "in_sentences": 1,
+    "phonetic": "/'mɑrkɪt/",
+    "meaning": "n. 市场；行情；股票市场"
+  },
+  {
+    "rank": 872,
+    "word": "mars",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 873,
+    "word": "material",
+    "in_sentences": 1,
+    "phonetic": "/mə'tɪrɪəl/",
+    "meaning": "adj. 重要的；物质的，实质性的；肉体的"
+  },
+  {
+    "rank": 874,
+    "word": "mathematical",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 875,
+    "word": "meals",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 876,
+    "word": "mean",
+    "in_sentences": 1,
+    "phonetic": "/min/",
+    "meaning": "adj. 平均的；卑鄙的；低劣的"
+  },
+  {
+    "rank": 877,
+    "word": "measurements",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 878,
+    "word": "measures",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 879,
+    "word": "medical",
+    "in_sentences": 1,
+    "phonetic": "/'mɛdɪkl/",
+    "meaning": "adj. 医学的；药的；内科的"
+  },
+  {
+    "rank": 880,
+    "word": "medicine",
+    "in_sentences": 1,
+    "phonetic": "/'mɛdsn/",
+    "meaning": "n. 药；医学；内科"
+  },
+  {
+    "rank": 881,
+    "word": "medicines",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 882,
+    "word": "menu",
+    "in_sentences": 1,
+    "phonetic": "/'mɛnju/",
+    "meaning": "n. 菜单"
+  },
+  {
+    "rank": 883,
+    "word": "messages",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 884,
+    "word": "methods",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 885,
+    "word": "microscope",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 886,
+    "word": "midnight",
+    "in_sentences": 1,
+    "phonetic": "/'mɪdnaɪt/",
+    "meaning": "n. 午夜，半夜12点钟；adj. 半夜的；漆黑的"
+  },
+  {
+    "rank": 887,
+    "word": "migration",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 888,
+    "word": "millions",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 889,
+    "word": "minor",
+    "in_sentences": 1,
+    "phonetic": "/'maɪnɚ/",
+    "meaning": "adj. 未成年的；次要的；较小的"
+  },
+  {
+    "rank": 890,
+    "word": "mix",
+    "in_sentences": 1,
+    "phonetic": "/mɪks/",
+    "meaning": "v. 配制；混淆；使混和"
+  },
+  {
+    "rank": 891,
+    "word": "mobile",
+    "in_sentences": 1,
+    "phonetic": "/ˈmobəl; ˈmoˌbaɪl; ˈmoˌbil/",
+    "meaning": "adj. 可移动的；机动的；易变的"
+  },
+  {
+    "rank": 892,
+    "word": "module",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 893,
+    "word": "modules",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 894,
+    "word": "month",
+    "in_sentences": 1,
+    "phonetic": "/mʌnθ/",
+    "meaning": "n. 月，一个月的时间"
+  },
+  {
+    "rank": 895,
+    "word": "moved",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 896,
+    "word": "movement",
+    "in_sentences": 1,
+    "phonetic": "/'muvmənt/",
+    "meaning": "n. 运动；活动；运转"
+  },
+  {
+    "rank": 897,
+    "word": "much",
+    "in_sentences": 1,
+    "phonetic": "/mʌtʃ/",
+    "meaning": "adv. 非常，很；adj. 大量的；n. 许多，大量"
+  },
+  {
+    "rank": 898,
+    "word": "national",
+    "in_sentences": 1,
+    "phonetic": "/'næʃnəl/",
+    "meaning": "adj. 国家的；国民的；民族的"
+  },
+  {
+    "rank": 899,
+    "word": "nations",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 900,
+    "word": "native",
+    "in_sentences": 1,
+    "phonetic": "/'netɪv/",
+    "meaning": "adj. 本国的；土著的；天然的"
+  },
+  {
+    "rank": 901,
+    "word": "necessarily",
+    "in_sentences": 1,
+    "phonetic": "/,nɛsə'sɛrəli/",
+    "meaning": "adv. 必然，必定"
+  },
+  {
+    "rank": 902,
+    "word": "necessitates",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 903,
+    "word": "needed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 904,
+    "word": "network",
+    "in_sentences": 1,
+    "phonetic": "/'nɛtwɝk/",
+    "meaning": "n. 网络；广播网；网状物"
+  },
+  {
+    "rank": 905,
+    "word": "nine",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 906,
+    "word": "nitrogen",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 907,
+    "word": "north",
+    "in_sentences": 1,
+    "phonetic": "/nɔrθ/",
+    "meaning": "n. 北，北方；adj. 北方的；朝北的"
+  },
+  {
+    "rank": 908,
+    "word": "note",
+    "in_sentences": 1,
+    "phonetic": "/not/",
+    "meaning": "n. 笔记；音符；票据"
+  },
+  {
+    "rank": 909,
+    "word": "notes",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 910,
+    "word": "notification",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 911,
+    "word": "numerical",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 912,
+    "word": "numerous",
+    "in_sentences": 1,
+    "phonetic": "/'numərəs/",
+    "meaning": "adj. 许多的，很多的"
+  },
+  {
+    "rank": 913,
+    "word": "nutrition",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 914,
+    "word": "nutritious",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 915,
+    "word": "observation",
+    "in_sentences": 1,
+    "phonetic": "/,ɑbzɚ'veʃən/",
+    "meaning": "n. 注意；观察；观察力"
+  },
+  {
+    "rank": 916,
+    "word": "observed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 917,
+    "word": "occurring",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 918,
+    "word": "ocean",
+    "in_sentences": 1,
+    "phonetic": "ˈəʊʃ(ə)n",
+    "meaning": "n.海洋"
+  },
+  {
+    "rank": 919,
+    "word": "offence",
+    "in_sentences": 1,
+    "phonetic": "/ə'fɛns/",
+    "meaning": "n. 犯罪；违反；过错"
+  },
+  {
+    "rank": 920,
+    "word": "official",
+    "in_sentences": 1,
+    "phonetic": "əˈfɪʃl",
+    "meaning": "n. a.官方的n.官员"
+  },
+  {
+    "rank": 921,
+    "word": "old",
+    "in_sentences": 1,
+    "phonetic": "/old/",
+    "meaning": "adj. 陈旧的，古老的；年老的；n. 古时"
+  },
+  {
+    "rank": 922,
+    "word": "oldest",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 923,
+    "word": "on-campus",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 924,
+    "word": "once",
+    "in_sentences": 1,
+    "phonetic": "/wʌns/",
+    "meaning": "adv. 一次；曾经；conj. 一旦"
+  },
+  {
+    "rank": 925,
+    "word": "opened",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 926,
+    "word": "opening",
+    "in_sentences": 1,
+    "phonetic": "/'opənɪŋ/",
+    "meaning": "n. 开始；机会；通路"
+  },
+  {
+    "rank": 927,
+    "word": "opens",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 928,
+    "word": "opportunity",
+    "in_sentences": 1,
+    "phonetic": "/ˌɑpɚˈtunɪti, -ˈtju-/",
+    "meaning": "n. 时机，机会"
+  },
+  {
+    "rank": 929,
+    "word": "options",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 930,
+    "word": "organisms",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 931,
+    "word": "others",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 932,
+    "word": "outcomes",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 933,
+    "word": "outdoor",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 934,
+    "word": "outline",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 935,
+    "word": "output",
+    "in_sentences": 1,
+    "phonetic": "/'aʊtpʊt/",
+    "meaning": "n. 输出，输出量；产量；出产"
+  },
+  {
+    "rank": 936,
+    "word": "own",
+    "in_sentences": 1,
+    "phonetic": "/on/",
+    "meaning": "v. 拥有；承认；adj. 自己的"
+  },
+  {
+    "rank": 937,
+    "word": "oxygen",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 938,
+    "word": "panels",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 939,
+    "word": "papers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 940,
+    "word": "parents",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 941,
+    "word": "paris",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 942,
+    "word": "part-time",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 943,
+    "word": "past",
+    "in_sentences": 1,
+    "phonetic": "/pæst/",
+    "meaning": "n. 过去；往事；adj. 过去的"
+  },
+  {
+    "rank": 944,
+    "word": "peer",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 945,
+    "word": "peers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 946,
+    "word": "penalties",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 947,
+    "word": "people's",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 948,
+    "word": "percent",
+    "in_sentences": 1,
+    "phonetic": "/pɚ'sɛnt/",
+    "meaning": "n. 百分比，百分率；部分；百分数"
+  },
+  {
+    "rank": 949,
+    "word": "perform",
+    "in_sentences": 1,
+    "phonetic": "/pɚ'fɔrm/",
+    "meaning": "v. 执行；完成；演奏"
+  },
+  {
+    "rank": 950,
+    "word": "performing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 951,
+    "word": "periodicals",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 952,
+    "word": "permitted",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 953,
+    "word": "pharmacy",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 954,
+    "word": "phones",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 955,
+    "word": "plagiarism",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 956,
+    "word": "planned",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 957,
+    "word": "plans",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 958,
+    "word": "plant",
+    "in_sentences": 1,
+    "phonetic": "/plænt/",
+    "meaning": "n. 工厂，车间；植物；设备"
+  },
+  {
+    "rank": 959,
+    "word": "platform",
+    "in_sentences": 1,
+    "phonetic": "/'plæt'fɔrm/",
+    "meaning": "n. 平台；月台，站台；坛"
+  },
+  {
+    "rank": 960,
+    "word": "platforms",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 961,
+    "word": "plight",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 962,
+    "word": "pm",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 963,
+    "word": "policies",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 964,
+    "word": "portal",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 965,
+    "word": "poses",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 966,
+    "word": "possessions",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 967,
+    "word": "power",
+    "in_sentences": 1,
+    "phonetic": "/'paʊɚ/",
+    "meaning": "n. 力量，能力；电力，功率；政权，势力"
+  },
+  {
+    "rank": 968,
+    "word": "prepare",
+    "in_sentences": 1,
+    "phonetic": "/prɪ'pɛr/",
+    "meaning": "v. 准备；使适合；装备"
+  },
+  {
+    "rank": 969,
+    "word": "presentations",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 970,
+    "word": "presently",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 971,
+    "word": "preventive",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 972,
+    "word": "primarily",
+    "in_sentences": 1,
+    "phonetic": "/praɪ'mɛrəli/",
+    "meaning": "adv. 首先；主要地"
+  },
+  {
+    "rank": 973,
+    "word": "principles",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 974,
+    "word": "printed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 975,
+    "word": "process",
+    "in_sentences": 1,
+    "phonetic": "/'prɑsɛs/",
+    "meaning": "v. 处理；加工；n. 过程，进行"
+  },
+  {
+    "rank": 976,
+    "word": "production",
+    "in_sentences": 1,
+    "phonetic": "/prə'dʌkʃən/",
+    "meaning": "n. 成果；产品；生产"
+  },
+  {
+    "rank": 977,
+    "word": "productive",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 978,
+    "word": "products",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 979,
+    "word": "proficiency",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 980,
+    "word": "profoundly",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 981,
+    "word": "projects",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 982,
+    "word": "promotes",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 983,
+    "word": "pronunciation",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 984,
+    "word": "proposal",
+    "in_sentences": 1,
+    "phonetic": "/prə'pozl/",
+    "meaning": "n. 提议，建议；求婚"
+  },
+  {
+    "rank": 985,
+    "word": "protective",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 986,
+    "word": "provided",
+    "in_sentences": 1,
+    "phonetic": "/prə'vaɪdɪd/",
+    "meaning": "conj. 假如，如果"
+  },
+  {
+    "rank": 987,
+    "word": "publishing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 988,
+    "word": "purity",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 989,
+    "word": "purpose",
+    "in_sentences": 1,
+    "phonetic": "/'pɝpəs/",
+    "meaning": "n. 目的；用途；意志"
+  },
+  {
+    "rank": 990,
+    "word": "push",
+    "in_sentences": 1,
+    "phonetic": "/pʊʃ/",
+    "meaning": "v. 推动，增加；对…施加压力，逼迫；按"
+  },
+  {
+    "rank": 991,
+    "word": "quad",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 992,
+    "word": "quantifying",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 993,
+    "word": "quarter",
+    "in_sentences": 1,
+    "phonetic": "/'kwɔrtɚ/",
+    "meaning": "n. 四分之一；地区；季度"
+  },
+  {
+    "rank": 994,
+    "word": "questions",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 995,
+    "word": "quietly",
+    "in_sentences": 1,
+    "phonetic": "/ˈkwaɪətli/",
+    "meaning": "adv. 安静地；秘密地；平稳地"
+  },
+  {
+    "rank": 996,
+    "word": "railway",
+    "in_sentences": 1,
+    "phonetic": "/'relwe/",
+    "meaning": "n. （英）铁路；轨道；铁道部门"
+  },
+  {
+    "rank": 997,
+    "word": "rainforest",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 998,
+    "word": "rapid",
+    "in_sentences": 1,
+    "phonetic": "/'ræpɪd/",
+    "meaning": "adj. 迅速的，急促的；飞快的；险峻的"
+  },
+  {
+    "rank": 999,
+    "word": "readers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1000,
+    "word": "reading",
+    "in_sentences": 1,
+    "phonetic": "/'ridɪŋ/",
+    "meaning": "n. 阅读，朗读；读物；读数"
+  },
+  {
+    "rank": 1001,
+    "word": "ready",
+    "in_sentences": 1,
+    "phonetic": "/'rɛdi/",
+    "meaning": "adj. 准备好；现成的；迅速的"
+  },
+  {
+    "rank": 1002,
+    "word": "reason",
+    "in_sentences": 1,
+    "phonetic": "/ˈrizən/",
+    "meaning": "n. 理由；理性；动机"
+  },
+  {
+    "rank": 1003,
+    "word": "receipts",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1004,
+    "word": "reception",
+    "in_sentences": 1,
+    "phonetic": "/rɪ'sɛpʃən/",
+    "meaning": "n. 接待；接收；招待会"
+  },
+  {
+    "rank": 1005,
+    "word": "recipe",
+    "in_sentences": 1,
+    "phonetic": "/'rɛsəpi/",
+    "meaning": "n. 食谱；[临床] 处方；秘诀"
+  },
+  {
+    "rank": 1006,
+    "word": "recommend",
+    "in_sentences": 1,
+    "phonetic": "/'rɛkə'mɛnd/",
+    "meaning": "v. 推荐，介绍；劝告；使受欢迎"
+  },
+  {
+    "rank": 1007,
+    "word": "recycling",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1008,
+    "word": "references",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1009,
+    "word": "regarded",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1010,
+    "word": "regarding",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1011,
+    "word": "region",
+    "in_sentences": 1,
+    "phonetic": "/'ridʒən/",
+    "meaning": "n. 地区；范围；部位"
+  },
+  {
+    "rank": 1012,
+    "word": "register",
+    "in_sentences": 1,
+    "phonetic": "/'rɛdʒɪstɚ/",
+    "meaning": "v. 登记；注册；记录"
+  },
+  {
+    "rank": 1013,
+    "word": "registered",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1014,
+    "word": "reimbursement",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1015,
+    "word": "related",
+    "in_sentences": 1,
+    "phonetic": "ri'leitid",
+    "meaning": "adj. a. 讲述的, 叙述的；有关系的, 有关联的"
+  },
+  {
+    "rank": 1016,
+    "word": "relevant",
+    "in_sentences": 1,
+    "phonetic": "/'rɛləvənt/",
+    "meaning": "adj. 相关的；切题的；中肯的"
+  },
+  {
+    "rank": 1017,
+    "word": "reliable",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1018,
+    "word": "renting",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1019,
+    "word": "repeatedly",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1020,
+    "word": "replaced",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1021,
+    "word": "reported",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1022,
+    "word": "request",
+    "in_sentences": 1,
+    "phonetic": "/rɪ'kwɛst/",
+    "meaning": "n. 请求；需要；v. 要求，请求"
+  },
+  {
+    "rank": 1023,
+    "word": "rescheduled",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1024,
+    "word": "researcher",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1025,
+    "word": "researchers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1026,
+    "word": "residence",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1027,
+    "word": "responsibility",
+    "in_sentences": 1,
+    "phonetic": "/rɪˌspɑːnsəˈbɪləti/",
+    "meaning": "n. 责任，职责；义务"
+  },
+  {
+    "rank": 1028,
+    "word": "rest",
+    "in_sentences": 1,
+    "phonetic": "/rɛst/",
+    "meaning": "v. 使休息，使轻松；把…寄托于；n. 休息，静止"
+  },
+  {
+    "rank": 1029,
+    "word": "restricted",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1030,
+    "word": "returns",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1031,
+    "word": "revenue",
+    "in_sentences": 1,
+    "phonetic": "/'rɛvənu/",
+    "meaning": "n. 税收，国家的收入；收益"
+  },
+  {
+    "rank": 1032,
+    "word": "risky",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1033,
+    "word": "river",
+    "in_sentences": 1,
+    "phonetic": "/'rɪvɚ/",
+    "meaning": "n. 河，江"
+  },
+  {
+    "rank": 1034,
+    "word": "roles",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1035,
+    "word": "rooms",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1036,
+    "word": "sample",
+    "in_sentences": 1,
+    "phonetic": "/'sæmpl/",
+    "meaning": "v. 取样；尝试；抽样检查"
+  },
+  {
+    "rank": 1037,
+    "word": "save",
+    "in_sentences": 1,
+    "phonetic": "/sev/",
+    "meaning": "v. 节省；保存；储蓄"
+  },
+  {
+    "rank": 1038,
+    "word": "scarcity",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1039,
+    "word": "scenarios",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1040,
+    "word": "sceptical",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1041,
+    "word": "scholarly",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1042,
+    "word": "scholarships",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1043,
+    "word": "school's",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1044,
+    "word": "schools",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1045,
+    "word": "sciences",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1046,
+    "word": "scrutinize",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1047,
+    "word": "sea",
+    "in_sentences": 1,
+    "phonetic": "/si/",
+    "meaning": "n. 海；海洋；许多"
+  },
+  {
+    "rank": 1048,
+    "word": "secondary",
+    "in_sentences": 1,
+    "phonetic": "/'sɛkəndɛri/",
+    "meaning": "adj. 第二的；中等的；次要的"
+  },
+  {
+    "rank": 1049,
+    "word": "selection",
+    "in_sentences": 1,
+    "phonetic": "/sɪ'lɛkʃən/",
+    "meaning": "n. 选择，挑选；选集；精选品"
+  },
+  {
+    "rank": 1050,
+    "word": "seminars",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1051,
+    "word": "sent",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1052,
+    "word": "sentence",
+    "in_sentences": 1,
+    "phonetic": "/'sɛntəns/",
+    "meaning": "n. [语][计] 句子，命题；宣判，判决；v. 判决，宣判"
+  },
+  {
+    "rank": 1053,
+    "word": "series",
+    "in_sentences": 1,
+    "phonetic": "/'sɪriz/",
+    "meaning": "n. 系列，连续；[电] 串联；级数"
+  },
+  {
+    "rank": 1054,
+    "word": "seriously",
+    "in_sentences": 1,
+    "phonetic": "'siәriәsli",
+    "meaning": "adv. 严肃地, 认真地, 严重地"
+  },
+  {
+    "rank": 1055,
+    "word": "serve",
+    "in_sentences": 1,
+    "phonetic": "sɜːv",
+    "meaning": "vt.招待(顾客等), 服务"
+  },
+  {
+    "rank": 1056,
+    "word": "serves",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1057,
+    "word": "session",
+    "in_sentences": 1,
+    "phonetic": "/'sɛʃən/",
+    "meaning": "n. 会议；（法庭的）开庭；（议会等的）开会"
+  },
+  {
+    "rank": 1058,
+    "word": "set",
+    "in_sentences": 1,
+    "phonetic": "/sɛt/",
+    "meaning": "n. [数] 集合；一套；布景"
+  },
+  {
+    "rank": 1059,
+    "word": "shaped",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1060,
+    "word": "sharp",
+    "in_sentences": 1,
+    "phonetic": "/ʃɑrp/",
+    "meaning": "adj. 急剧的；锋利的；强烈的"
+  },
+  {
+    "rank": 1061,
+    "word": "shows",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1062,
+    "word": "side",
+    "in_sentences": 1,
+    "phonetic": "/saɪd/",
+    "meaning": "n. 方面；侧面；旁边"
+  },
+  {
+    "rank": 1063,
+    "word": "simultaneously",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1064,
+    "word": "since",
+    "in_sentences": 1,
+    "phonetic": "/sɪns/",
+    "meaning": "conj. 因为；由于；既然"
+  },
+  {
+    "rank": 1065,
+    "word": "single",
+    "in_sentences": 1,
+    "phonetic": "/'sɪŋɡl/",
+    "meaning": "adj. 单一的；单身的；单程的"
+  },
+  {
+    "rank": 1066,
+    "word": "site",
+    "in_sentences": 1,
+    "phonetic": "/saɪt/",
+    "meaning": "n. 地点；位置；场所"
+  },
+  {
+    "rank": 1067,
+    "word": "size",
+    "in_sentences": 1,
+    "phonetic": "/saɪz/",
+    "meaning": "n. 大小；尺寸；adj. 一定尺寸的"
+  },
+  {
+    "rank": 1068,
+    "word": "sleep",
+    "in_sentences": 1,
+    "phonetic": "/slip/",
+    "meaning": "v. 睡，睡觉；n. 睡眠"
+  },
+  {
+    "rank": 1069,
+    "word": "slides",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1070,
+    "word": "societies",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1071,
+    "word": "society",
+    "in_sentences": 1,
+    "phonetic": "/sə'saɪəti/",
+    "meaning": "n. 社会；交往；社团"
+  },
+  {
+    "rank": 1072,
+    "word": "software",
+    "in_sentences": 1,
+    "phonetic": "/'sɔftwɛr/",
+    "meaning": "n. 软件"
+  },
+  {
+    "rank": 1073,
+    "word": "solar",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1074,
+    "word": "solve",
+    "in_sentences": 1,
+    "phonetic": "/sɔlv/",
+    "meaning": "v. 解决；解答；溶解"
+  },
+  {
+    "rank": 1075,
+    "word": "some",
+    "in_sentences": 1,
+    "phonetic": "/səm/",
+    "meaning": "adj. 一些；某个；大约"
+  },
+  {
+    "rank": 1076,
+    "word": "sources",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1077,
+    "word": "spaceship",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1078,
+    "word": "speakers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1079,
+    "word": "specialist",
+    "in_sentences": 1,
+    "phonetic": "/'spɛʃəlɪst/",
+    "meaning": "n. 专家；专门医师；adj. 专家的"
+  },
+  {
+    "rank": 1080,
+    "word": "specified",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1081,
+    "word": "spread",
+    "in_sentences": 1,
+    "phonetic": "/sprɛd/",
+    "meaning": "v. 传播；伸展；n. 传播"
+  },
+  {
+    "rank": 1082,
+    "word": "statistical",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1083,
+    "word": "statues",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1084,
+    "word": "step",
+    "in_sentences": 1,
+    "phonetic": "/stɛp/",
+    "meaning": "n. 步，脚步；步骤；步伐"
+  },
+  {
+    "rank": 1085,
+    "word": "stocked",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1086,
+    "word": "stories",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1087,
+    "word": "strangely",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1088,
+    "word": "strict",
+    "in_sentences": 1,
+    "phonetic": "/strɪkt/",
+    "meaning": "adj. 严格的；绝对的；精确的"
+  },
+  {
+    "rank": 1089,
+    "word": "strongly",
+    "in_sentences": 1,
+    "phonetic": "'strɒŋli",
+    "meaning": "adv. 强有力地, 坚强地, 激烈地"
+  },
+  {
+    "rank": 1090,
+    "word": "submission",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1091,
+    "word": "submissions",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1092,
+    "word": "succeeding",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1093,
+    "word": "summary",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1094,
+    "word": "sunlight",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1095,
+    "word": "supported",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1096,
+    "word": "sure",
+    "in_sentences": 1,
+    "phonetic": "/ʃʊər; ʃʊr/",
+    "meaning": "adj. 确信的；可靠的；必定的"
+  },
+  {
+    "rank": 1097,
+    "word": "sustainable",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1098,
+    "word": "switched",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1099,
+    "word": "system",
+    "in_sentences": 1,
+    "phonetic": "/'sɪstəm/",
+    "meaning": "n. 制度，体制；系统；方法"
+  },
+  {
+    "rank": 1100,
+    "word": "systems",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1101,
+    "word": "talked",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1102,
+    "word": "team",
+    "in_sentences": 1,
+    "phonetic": "/tim/",
+    "meaning": "n. 队；组；v. 使合作"
+  },
+  {
+    "rank": 1103,
+    "word": "technician",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1104,
+    "word": "technique",
+    "in_sentences": 1,
+    "phonetic": "/tɛk'nik/",
+    "meaning": "n. 技巧，技术；手法"
+  },
+  {
+    "rank": 1105,
+    "word": "temperature",
+    "in_sentences": 1,
+    "phonetic": "/'tɛmprətʃɚ/",
+    "meaning": "n. 温度；体温；气温"
+  },
+  {
+    "rank": 1106,
+    "word": "temperatures",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1107,
+    "word": "tend",
+    "in_sentences": 1,
+    "phonetic": "/tɛnd/",
+    "meaning": "v. 趋向，倾向；照料，照顾"
+  },
+  {
+    "rank": 1108,
+    "word": "tense",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1109,
+    "word": "test",
+    "in_sentences": 1,
+    "phonetic": "/tɛst/",
+    "meaning": "n. 试验；检验；v. 试验"
+  },
+  {
+    "rank": 1110,
+    "word": "tested",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1111,
+    "word": "testing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1112,
+    "word": "tests",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1113,
+    "word": "textbooks",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1114,
+    "word": "texts",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1115,
+    "word": "thanks",
+    "in_sentences": 1,
+    "phonetic": "/θæŋks/",
+    "meaning": "int. 谢谢"
+  },
+  {
+    "rank": 1116,
+    "word": "theater",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1117,
+    "word": "theme",
+    "in_sentences": 1,
+    "phonetic": "/θim/",
+    "meaning": "n. 主题；主旋律；题目"
+  },
+  {
+    "rank": 1118,
+    "word": "theoretical",
+    "in_sentences": 1,
+    "phonetic": "/,θiə'rɛtɪkəl/",
+    "meaning": "adj. 理论的；理论上的；假设的"
+  },
+  {
+    "rank": 1119,
+    "word": "theories",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1120,
+    "word": "theory",
+    "in_sentences": 1,
+    "phonetic": "/'θiəri/",
+    "meaning": "n. 理论；原理；学说"
+  },
+  {
+    "rank": 1121,
+    "word": "there's",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1122,
+    "word": "thesis",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1123,
+    "word": "thinking",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1124,
+    "word": "thirty",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1125,
+    "word": "thought",
+    "in_sentences": 1,
+    "phonetic": "/θɔt/",
+    "meaning": "n. 思想；思考；想法"
+  },
+  {
+    "rank": 1126,
+    "word": "threaten",
+    "in_sentences": 1,
+    "phonetic": "/'θrɛtn/",
+    "meaning": "v. 威胁；恐吓；预示"
+  },
+  {
+    "rank": 1127,
+    "word": "thrive",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1128,
+    "word": "throughout",
+    "in_sentences": 1,
+    "phonetic": "/θrʊ'aʊt/",
+    "meaning": "adv. 自始至终，到处；全部；prep. 贯穿，遍及"
+  },
+  {
+    "rank": 1129,
+    "word": "thursday",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1130,
+    "word": "times",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1131,
+    "word": "timetable",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1132,
+    "word": "tomorrow's",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1133,
+    "word": "took",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1134,
+    "word": "tour",
+    "in_sentences": 1,
+    "phonetic": "tʊə(r)",
+    "meaning": "n.参观, 观光, 旅行"
+  },
+  {
+    "rank": 1135,
+    "word": "tourism",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1136,
+    "word": "toward",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1137,
+    "word": "trade",
+    "in_sentences": 1,
+    "phonetic": "/tred/",
+    "meaning": "n. 贸易，交易；行业；职业"
+  },
+  {
+    "rank": 1138,
+    "word": "tradition",
+    "in_sentences": 1,
+    "phonetic": "/trə'dɪʃən/",
+    "meaning": "n. 惯例，传统；传说"
+  },
+  {
+    "rank": 1139,
+    "word": "traffic",
+    "in_sentences": 1,
+    "phonetic": "/'træfɪk/",
+    "meaning": "n. 交通；运输；贸易"
+  },
+  {
+    "rank": 1140,
+    "word": "training",
+    "in_sentences": 1,
+    "phonetic": "/'trenɪŋ/",
+    "meaning": "n. 训练；培养；瞄准"
+  },
+  {
+    "rank": 1141,
+    "word": "transformed",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1142,
+    "word": "transforming",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1143,
+    "word": "transportation",
+    "in_sentences": 1,
+    "phonetic": "/,trænspɔr'teʃən/",
+    "meaning": "n. 运输；运输系统；运输工具"
+  },
+  {
+    "rank": 1144,
+    "word": "transporting",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1145,
+    "word": "travel",
+    "in_sentences": 1,
+    "phonetic": "ˈtræv(ə)l",
+    "meaning": "n.&vi.旅行"
+  },
+  {
+    "rank": 1146,
+    "word": "travelling",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1147,
+    "word": "treated",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1148,
+    "word": "trials",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1149,
+    "word": "tricky",
+    "in_sentences": 1,
+    "phonetic": "/'triki/",
+    "meaning": "adj. 狡猾的；机警的"
+  },
+  {
+    "rank": 1150,
+    "word": "tuesday",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1151,
+    "word": "tutorials",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1152,
+    "word": "tutors",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1153,
+    "word": "twice",
+    "in_sentences": 1,
+    "phonetic": "/twaɪs/",
+    "meaning": "adv. 两次；两倍"
+  },
+  {
+    "rank": 1154,
+    "word": "typical",
+    "in_sentences": 1,
+    "phonetic": "/'tɪpɪkl/",
+    "meaning": "adj. 典型的；特有的；象征性的"
+  },
+  {
+    "rank": 1155,
+    "word": "unattended",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1156,
+    "word": "underpins",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1157,
+    "word": "unit",
+    "in_sentences": 1,
+    "phonetic": "/'junɪt/",
+    "meaning": "n. 单位，单元；装置；[军] 部队"
+  },
+  {
+    "rank": 1158,
+    "word": "universal",
+    "in_sentences": 1,
+    "phonetic": "/'jʊnə'vɝsl/",
+    "meaning": "adj. 普遍的；通用的；宇宙的"
+  },
+  {
+    "rank": 1159,
+    "word": "unpredictable",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1160,
+    "word": "upload",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1161,
+    "word": "uploaded",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1162,
+    "word": "urban",
+    "in_sentences": 1,
+    "phonetic": "/'ɝbən/",
+    "meaning": "adj. 城市的；住在都市的；n. (Urban)人名"
+  },
+  {
+    "rank": 1163,
+    "word": "urgently",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1164,
+    "word": "use",
+    "in_sentences": 1,
+    "phonetic": "/juz/",
+    "meaning": "n. 使用；用途；发挥"
+  },
+  {
+    "rank": 1165,
+    "word": "useful",
+    "in_sentences": 1,
+    "phonetic": "/'jusfl/",
+    "meaning": "adj. 有用的，有益的；有帮助的"
+  },
+  {
+    "rank": 1166,
+    "word": "vaccination",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1167,
+    "word": "valid",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1168,
+    "word": "valued",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1169,
+    "word": "vast",
+    "in_sentences": 1,
+    "phonetic": "/væst/",
+    "meaning": "adj. 广阔的；巨大的；大量的"
+  },
+  {
+    "rank": 1170,
+    "word": "very",
+    "in_sentences": 1,
+    "phonetic": "/'vɛri/",
+    "meaning": "adj. 恰好是，正是；甚至；十足的"
+  },
+  {
+    "rank": 1171,
+    "word": "viewing",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1172,
+    "word": "visiting",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1173,
+    "word": "visitor",
+    "in_sentences": 1,
+    "phonetic": "/'vɪzɪtɚ/",
+    "meaning": "n. 访问者，参观者；视察者；候鸟"
+  },
+  {
+    "rank": 1174,
+    "word": "vocational",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1175,
+    "word": "volunteer",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1176,
+    "word": "volunteering",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1177,
+    "word": "want",
+    "in_sentences": 1,
+    "phonetic": "/wɑnt/",
+    "meaning": "v. 需要；希望；应该"
+  },
+  {
+    "rank": 1178,
+    "word": "waste",
+    "in_sentences": 1,
+    "phonetic": "/west/",
+    "meaning": "n. 浪费；废物；荒地"
+  },
+  {
+    "rank": 1179,
+    "word": "ways",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1180,
+    "word": "wednesday",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1181,
+    "word": "week's",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1182,
+    "word": "weeks",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1183,
+    "word": "welcomes",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1184,
+    "word": "well-being",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1185,
+    "word": "widely",
+    "in_sentences": 1,
+    "phonetic": "/'waɪdli/",
+    "meaning": "adv. 大大地"
+  },
+  {
+    "rank": 1186,
+    "word": "wild",
+    "in_sentences": 1,
+    "phonetic": "/waɪld/",
+    "meaning": "adj. 野生的；野蛮的；狂热的"
+  },
+  {
+    "rank": 1187,
+    "word": "wildlife",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1188,
+    "word": "wing",
+    "in_sentences": 1,
+    "phonetic": "/wɪŋ/",
+    "meaning": "n. 翼；翅膀；飞翔"
+  },
+  {
+    "rank": 1189,
+    "word": "winter",
+    "in_sentences": 1,
+    "phonetic": "/'wɪntɚ/",
+    "meaning": "n. 冬季；年岁；萧条期"
+  },
+  {
+    "rank": 1190,
+    "word": "wish",
+    "in_sentences": 1,
+    "phonetic": "/wɪʃ/",
+    "meaning": "n. 希望；祝福；心愿"
+  },
+  {
+    "rank": 1191,
+    "word": "won't",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1192,
+    "word": "word",
+    "in_sentences": 1,
+    "phonetic": "/wɝd/",
+    "meaning": "n. [语] 单词；话语；消息"
+  },
+  {
+    "rank": 1193,
+    "word": "workers",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1194,
+    "word": "world-renowned",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1195,
+    "word": "worldwide",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1196,
+    "word": "worn",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  },
+  {
+    "rank": 1197,
+    "word": "write",
+    "in_sentences": 1,
+    "phonetic": "/raɪt/",
+    "meaning": "v. 写，写字；写作，作曲；写信"
+  },
+  {
+    "rank": 1198,
+    "word": "young",
+    "in_sentences": 1,
+    "phonetic": "/jʌŋ/",
+    "meaning": "adj. 年轻的；初期的；没有经验的"
+  },
+  {
+    "rank": 1199,
+    "word": "zoo",
+    "in_sentences": 1,
+    "phonetic": "",
+    "meaning": ""
+  }
+]

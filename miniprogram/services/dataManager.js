@@ -320,9 +320,13 @@ function _emergencyCleanup() {
     }
 
     // 3. 大词库的 unknownWords（可从 qb_bank_* 重建）
+    const curCleanBank = getCurrentBankId() || ''
     for (const k of keys) {
       if (k.startsWith('qb_unknown_words_')) {
         const bankId = k.substring('qb_unknown_words_'.length)
+        // ★ 修复：保护当前正在学习的词库——删除其生词本会打断进行中的学习流，
+        //    且重建后可能丢失「标记/筛选」上下文，故跳过当前词库
+        if (bankId === curCleanBank) continue
         // ★ 保留小词库，只清理大词库
         const LARGE_BANKS = ['ielts', 'toefl', 'cet4', 'cet6', 'ky', 'zhuansi', 'gaokao', 'zhuanba', 'zhuanshengben']
         if (LARGE_BANKS.includes(bankId)) {
@@ -419,8 +423,11 @@ function getUnknownWords(bankId) {
   if (!id) return []
   var words = get(KEYS.UNKNOWN_WORDS + id) || []
   if (words.length > 0 && !_enrichChecked[id]) {
-    try { enrichUnknownWords(id) } catch (e) {}
-    words = get(KEYS.UNKNOWN_WORDS + id) || []   // 补全可能已写回，重新读取
+    // ★ 优化：复用 enrichUnknownWords 补全后的数组，省去一次重复 storage 读取
+    try {
+      var r = enrichUnknownWords(id)
+      if (r && r.words) words = r.words
+    } catch (e) {}
   }
   return words
 }
@@ -460,8 +467,9 @@ function enrichUnknownWords(bankId) {
     if (!w || !w.id) continue
     var src = map[w.id]
     if (!src) continue
-    if ((w.meaning === undefined || w.meaning === '') && src.meaning) { w.meaning = src.meaning; fixed++ }
-    if ((w.phonetic === undefined || w.phonetic === '') && src.phonetic) { w.phonetic = src.phonetic; fixed++ }
+    // ★ 优化：用 !w.meaning 同时覆盖 undefined / null / '' 三种空值，确保 null 也能自愈补全
+    if (!w.meaning && src.meaning) { w.meaning = src.meaning; fixed++ }
+    if (!w.phonetic && src.phonetic) { w.phonetic = src.phonetic; fixed++ }
   }
   if (fixed > 0) {
     try {
@@ -471,7 +479,8 @@ function enrichUnknownWords(bankId) {
       console.warn('[dataManager] 生词本释义补全写回失败（忽略）:', e.message || e)
     }
   }
-  return { fixed: fixed }
+  // ★ 优化：返回补全后的 words，供 getUnknownWords 直接复用，避免再读一次 storage
+  return { fixed: fixed, words: words }
 }
 
 // ===== 难词本（与"没印象"标记合并，基于 progress.marked + failCount 判定）=====
