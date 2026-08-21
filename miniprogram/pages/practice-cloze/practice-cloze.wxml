@@ -108,6 +108,9 @@
       <text class="wp-word">{{wordPopup.word}}</text>
       <text class="wp-meaning" wx:if="{{wordPopup.meaning}}">{{wordPopup.meaning}}</text>
       <text class="wp-meaning empty" wx:else>该单词不在你的词库中</text>
+      <view class="wp-actions" wx:if="{{wordPopup.meaning}}">
+        <view class="wp-btn" bindtap="onMarkContextUnmastered">标为语境未掌握</view>
+      </view>
     </view>
   </view>
 

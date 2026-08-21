@@ -51,6 +51,7 @@
           <text class="word-text">{{item.word}}<image wx:if="{{item.marked}}" class="icon-repl word-marked-ico" src="/images/icons/bookmark.png" mode="aspectFit" /></text>
           <text class="word-meaning">{{item.meaning}}</text>
         </view>
+        <view class="word-pool-btn {{item.inPool ? 'active' : ''}}" wx:if="{{poolMode}}" catchtap="onTogglePool" data-vidx="{{item.vIndex}}">{{item.inPool ? '已入池' : '标未掌握'}}</view>
         <view class="word-checkbox {{item.selected ? 'checked' : ''}}">
           <text class="check-mark" wx:if="{{item.selected}}">✓</text>
         </view>

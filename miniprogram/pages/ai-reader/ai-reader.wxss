@@ -864,6 +864,109 @@
 /* ★ .genre-card 设 relative，供锁图标绝对定位 */
 .genre-card { position: relative; }
 
+/* ===== ★ 风格分组卡片（故事星球）：点击弹出下方图标面板 ===== */
+.genre-group-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 22rpx;
+  margin-right: 14rpx;
+  border: 2rpx solid var(--color-fill-hover);
+  border-radius: 18rpx;
+  background: var(--color-bg);
+  min-width: 130rpx;
+  transition: all 0.15s ease;
+}
+.genre-group-card.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-hover);
+}
+.genre-group-emoji {
+  width: 44rpx;
+  height: 44rpx;
+  font-size: 36rpx;
+  line-height: 44rpx;
+  text-align: center;
+}
+.genre-group-label {
+  font-size: var(--font-xs);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  margin-top: 6rpx;
+}
+.genre-group-card.active .genre-group-label { color: var(--color-primary); }
+.genre-group-chevron {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  margin-top: 2rpx;
+  line-height: 1;
+}
+/* ===== ★ 故事星球面板（仿漫威选角色，下方图标网格）===== */
+.story-panel {
+  margin-top: 18rpx;
+  padding: 22rpx;
+  border: 2rpx solid rgba(99, 102, 241, 0.22);
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.07), rgba(168, 85, 247, 0.05));
+}
+.story-panel-title {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: #4338ca;
+  margin-bottom: 16rpx;
+}
+.story-panel-icon { font-size: 30rpx; margin-right: 8rpx; }
+.story-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+.story-sub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 8rpx;
+  border: 2rpx solid var(--color-fill-hover);
+  border-radius: 14rpx;
+  background: var(--color-bg);
+  transition: all 0.15s ease;
+}
+.story-sub.active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.12);
+  transform: translateY(-2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.18);
+}
+.story-sub-emoji { font-size: 40rpx; line-height: 1; }
+.story-sub-label {
+  font-size: 21rpx;
+  color: var(--color-text-secondary);
+  margin-top: 8rpx;
+  text-align: center;
+}
+.story-sub.active .story-sub-label { color: #4338ca; font-weight: 600; }
+.story-panel-tip {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  color: var(--color-text-hint);
+  line-height: 1.5;
+}
+.theme-dark .story-panel {
+  border-color: rgba(129, 140, 248, 0.4);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(168, 85, 247, 0.1));
+}
+.theme-dark .story-panel-title { color: #c7d2fe; }
+.theme-dark .story-sub.active { background: rgba(99, 102, 241, 0.25); }
+.theme-dark .story-sub.active .story-sub-label { color: #c7d2fe; }
+
+
 /* ★ "推荐"卡：渐变边框暗示系统智能推荐 */
 .genre-card.genre-recommend {
   border-color: var(--color-primary);
@@ -2382,52 +2485,7 @@
   font-size: 28rpx;
   color: #94A3B8;
 }
-.fs-preview-title {
-  margin: 8rpx 0 24rpx;
-  font-size: 30rpx;
-  font-weight: 600;
-  color: #1E293B;
-}
-
-/* 星光闪烁 */
-.fs-sparkle {
-  position: relative;
-  width: 100%;
-  height: 400rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.sparkle-star {
-  position: absolute;
-  color: #FFE0B2;
-  font-size: 40rpx;
-  animation: sparkleTwinkle 1.2s ease-in-out infinite;
-}
-.sparkle-star.s1 { top: 20%; left: 15%; animation-delay: 0s; }
-.sparkle-star.s2 { top: 15%; right: 20%; animation-delay: 0.2s; font-size: 28rpx; }
-.sparkle-star.s3 { top: 55%; left: 10%; animation-delay: 0.4s; font-size: 32rpx; }
-.sparkle-star.s4 { top: 60%; right: 12%; animation-delay: 0.1s; font-size: 24rpx; }
-.sparkle-star.s5 { top: 35%; left: 45%; animation-delay: 0.5s; font-size: 52rpx; }
-.sparkle-star.s6 { top: 75%; left: 50%; animation-delay: 0.3s; font-size: 30rpx; }
-@keyframes sparkleTwinkle {
-  0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
-}
-.sparkle-text {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 26rpx;
-  letter-spacing: 2rpx;
-  margin-top: 240rpx;
-}
-
 /* 操作按钮 */
-.fs-preview-actions {
-  display: flex;
-  gap: 20rpx;
-  margin-top: 28rpx;
-  width: 100%;
-}
 .fs-preview-btn {
   flex: 1;
   text-align: center;
@@ -2526,24 +2584,6 @@
   padding: 8rpx 24rpx;
 }
 
-/* ★ 预览弹层关闭按钮（始终显示） */
-.fs-preview-close {
-  position: absolute;
-  top: 16rpx;
-  right: 16rpx;
-  width: 64rpx;
-  height: 64rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 36rpx;
-  color: #64748B;
-  background: #F1F5F9;
-  border-radius: 50%;
-  z-index: 10;
-}
-.fs-preview-close:active { opacity: 0.7; }
-
 /* ★ 生成失败提示 */
 .fs-preview-fail {
   padding: 80rpx 40rpx;
@@ -2608,6 +2648,16 @@
   line-height: 1;
   filter: drop-shadow(0 2rpx 4rpx rgba(0,0,0,0.25));
 }
+/* ★ 角色图片图标（如红蜘蛛）：白底圆形衬底，避免与红色 iconBg 撞色 */
+.marvel-role-img {
+  width: 56rpx;
+  height: 56rpx;
+  background: #FFF;
+  border-radius: 50%;
+  padding: 6rpx;
+  box-sizing: border-box;
+  filter: none;
+}
 .marvel-role-label {
   font-size: 24rpx;
   font-weight: 600;
@@ -2652,6 +2702,73 @@
 .theme-dark .ls-tag { color: #FDE68A; background: rgba(249, 115, 22, 0.16); }
 .theme-dark .ls-shuffle { color: #FB923C; border-color: rgba(249, 115, 22, 0.4); }
 /* 暗色模式适配 */
+/* ===== ★ 人生体验面板（分组展开，图标网格选身份剧本） ===== */
+.life-panel {
+  margin-top: 16rpx;
+  padding: 20rpx;
+  background: rgba(249, 115, 22, 0.06);
+  border: 1rpx solid rgba(249, 115, 22, 0.18);
+  border-radius: 20rpx;
+}
+.life-panel-title {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #EA580C;
+  margin-bottom: 16rpx;
+}
+.life-panel-icon { font-size: 30rpx; margin-right: 8rpx; }
+.life-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14rpx;
+}
+.life-story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx 4rpx;
+  background: #fff;
+  border: 2rpx solid #eee;
+  border-radius: 16rpx;
+  transition: all 0.18s;
+}
+.life-story-item.active {
+  border-color: #EA580C;
+  background: rgba(249, 115, 22, 0.10);
+  box-shadow: 0 6rpx 18rpx rgba(249, 115, 22, 0.18);
+  transform: translateY(-2rpx);
+}
+.life-story-item-emoji { font-size: 38rpx; line-height: 1; }
+.life-story-item-label {
+  font-size: 19rpx;
+  color: #333;
+  margin-top: 6rpx;
+  text-align: center;
+}
+.life-story-item.active .life-story-item-label { color: #EA580C; font-weight: 600; }
+.life-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  gap: 12rpx;
+}
+.life-panel-info {
+  font-size: 20rpx;
+  color: #9A6B4F;
+  line-height: 1.5;
+  flex: 1;
+}
+.theme-dark .life-panel { background: rgba(249, 115, 22, 0.10); border-color: rgba(249, 115, 22, 0.30); }
+.theme-dark .life-story-item { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.10); }
+.theme-dark .life-story-item-label { color: #ddd; }
+.theme-dark .life-story-item.active { border-color: #EA580C; background: rgba(249, 115, 22, 0.16); }
+.theme-dark .life-story-item.active .life-story-item-label { color: #FB923C; }
+.theme-dark .life-panel-info { color: #C79A7F; }
+
 .theme-dark .marvel-roles { background: rgba(230, 36, 41, 0.10); border-color: rgba(230, 36, 41, 0.28); }
 .theme-dark .marvel-role { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.10); }
 .theme-dark .marvel-role-label { color: #ddd; }

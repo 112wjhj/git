@@ -109,26 +109,48 @@
           <image class="genre-emoji" src="/images/icons/sparkle.png" mode="aspectFit" />
           <text class="genre-label">推荐</text>
         </view>
-        <!-- 手动选择风格（会员专属风格 kaoyan/ielts 置顶 + 金色 VIP 徽章，其他风格所有用户可用；热门主题带🔥标记） -->
-        <view class="genre-card {{selectedGenre === item.key ? 'active' : ''}} {{item.vipOnly ? 'genre-vip' : ''}} {{item.vipOnly && !isGenreVip ? 'locked' : ''}} {{item.hot ? 'genre-hot' : ''}}"
-              wx:for="{{genres}}" wx:key="key" bindtap="onGenreSelect" data-key="{{item.key}}">
-          <!-- ★ 有自定义图标的风格用图片（如蜘蛛侠红蜘蛛，emoji 只有黑色），否则用 emoji -->
-          <image class="genre-emoji" wx:if="{{item.iconImg}}" src="{{item.iconImg}}" mode="aspectFit" />
-          <text class="genre-emoji" wx:else>{{item.emoji}}</text>
-          <text class="genre-label">{{item.label}}</text>
-          <text class="genre-vip-tag" wx:if="{{item.vipOnly}}">VIP</text>
-          <text class="genre-hot-tag" wx:if="{{item.hot}}">🔥热门</text>
-        </view>
+        <!-- 手动选择风格：分组卡片(故事星球) + 特殊风格平铺(漫威/人生体验/考研/雅思) -->
+        <block wx:for="{{selectorItems}}" wx:key="key">
+          <view wx:if="{{item.type === 'group'}}" class="genre-group-card {{selectedGroupKey === item.group.key ? 'active' : ''}}"
+                bindtap="onToggleGenreGroup" data-key="{{item.group.key}}">
+            <text class="genre-group-emoji">{{item.group.emoji}}</text>
+            <text class="genre-group-label">{{item.group.label}}</text>
+            <text class="genre-group-chevron">{{expandedGroup === item.group.key ? '▴' : '▾'}}</text>
+          </view>
+          <view wx:else class="genre-card {{selectedGenre === item.genre.key ? 'active' : ''}} {{item.genre.vipOnly ? 'genre-vip' : ''}} {{item.genre.vipOnly && !isGenreVip ? 'locked' : ''}} {{item.genre.hot ? 'genre-hot' : ''}}"
+                bindtap="onGenreSelect" data-key="{{item.genre.key}}">
+            <!-- ★ 有自定义图标的风格用图片（如蜘蛛侠红蜘蛛，emoji 只有黑色），否则用 emoji -->
+            <image class="genre-emoji" wx:if="{{item.genre.iconImg}}" src="{{item.genre.iconImg}}" mode="aspectFit" />
+            <text class="genre-emoji" wx:else>{{item.genre.emoji}}</text>
+            <text class="genre-label">{{item.genre.label}}</text>
+            <text class="genre-vip-tag" wx:if="{{item.genre.vipOnly}}">VIP</text>
+            <text class="genre-hot-tag" wx:if="{{item.genre.hot}}">🔥热门</text>
+          </view>
+        </block>
       </scroll-view>
 
-      <!-- ★ 漫威英雄角色选择（仅漫威风格下展开；版权IP，原创剧情） -->
-      <view class="marvel-roles" wx:if="{{showMarvelRoles && selectedGenre === 'marvel'}}">
+      <!-- ★ 故事星球面板：点「故事星球」后下方弹出，仿漫威选角色，图标网格选具体文体 -->
+      <view class="story-panel" wx:if="{{expandedGroup === 'story'}}">
+        <view class="story-panel-title"><text class="story-panel-icon">{{storySubs.length ? storySubs[0].emoji : '🌟'}}</text>选择文体（故事星球）</view>
+        <view class="story-panel-grid">
+          <view class="story-sub {{selectedGenre === sub.key ? 'active' : ''}}"
+                wx:for="{{storySubs}}" wx:key="key" wx:for-item="sub" bindtap="onGenreSelect" data-key="{{sub.key}}">
+            <text class="story-sub-emoji">{{sub.emoji}}</text>
+            <text class="story-sub-label">{{sub.label}}</text>
+          </view>
+        </view>
+        <text class="story-panel-tip">不选具体文体时，AI 会根据你的单词自动挑最合适的风格</text>
+      </view>
+
+      <!-- ★ 漫威英雄面板：点「漫威英雄」分组后下方弹出，仿选英雄角色，图标网格选具体角色 -->
+      <view class="marvel-roles" wx:if="{{expandedGroup === 'marvel'}}">
         <view class="marvel-roles-title"><text class="marvel-roles-icon">🦸</text>选择英雄角色（默认智能匹配）</view>
         <view class="marvel-roles-grid">
           <view class="marvel-role {{selectedMarvelRole === item.key ? 'active' : ''}}"
-                wx:for="{{marvelRoles}}" wx:key="key" bindtap="onMarvelRoleSelect" data-key="{{item.key}}">
+                wx:for="{{marvelSubs}}" wx:key="key" bindtap="onMarvelRoleSelect" data-key="{{item.key}}">
             <view class="marvel-role-iconwrap" style="{{item.iconBg ? 'background:' + item.iconBg : ''}}">
-              <text class="marvel-role-emoji">{{item.emoji}}</text>
+              <image wx:if="{{item.iconImg}}" class="marvel-role-emoji marvel-role-img" src="{{item.iconImg}}" mode="aspectFit" />
+              <text wx:else class="marvel-role-emoji">{{item.emoji}}</text>
             </view>
             <text class="marvel-role-label">{{item.label}}</text>
             <text class="marvel-role-en">{{item.en}}</text>
@@ -137,17 +159,18 @@
         <text class="marvel-roles-tip">不选具体角色时，AI 会根据你的单词自动挑选最合适的英雄</text>
       </view>
 
-      <!-- ★ 人生体验：身份推荐卡（仅"人生体验"风格下展示；可换一个） -->
-      <view class="life-story-card" wx:if="{{selectedGenre === 'life' && lifeStory}}">
-        <view class="ls-top">
-          <text class="ls-emoji">{{lifeStory.emoji}}</text>
-          <view class="ls-info">
-            <text class="ls-title">本期人生 · {{lifeStory.label}}</text>
-            <text class="ls-desc">{{lifeStory.desc}}</text>
+      <!-- ★ 人生体验面板：点「人生体验」分组后下方弹出，图标网格选身份剧本 -->
+      <view class="life-panel" wx:if="{{expandedGroup === 'life'}}">
+        <view class="life-panel-title"><text class="life-panel-icon">🎭</text>选择人生身份（25 个剧本）</view>
+        <view class="life-stories-grid">
+          <view class="life-story-item {{lifeStory && lifeStory.key === item.key ? 'active' : ''}}"
+                wx:for="{{lifeSubs}}" wx:key="key" bindtap="onLifeStorySelect" data-key="{{item.key}}">
+            <text class="life-story-item-emoji">{{item.emoji}}</text>
+            <text class="life-story-item-label">{{item.label}}</text>
           </view>
         </view>
-        <view class="ls-bottom">
-          <text class="ls-tag">{{lifeStory.type === 'history' ? '🌍 国外历史剧本' : '🏘 身边真实人生'}} · {{lifeStory.mood === 'cool' ? '⚡ 一路爽' : '💭 感悟向'}}</text>
+        <view class="life-panel-footer">
+          <text class="life-panel-info">当前：{{lifeStory ? lifeStory.emoji + ' ' + lifeStory.label : '未选择'}} · {{lifeStory ? (lifeStory.type === 'history' ? '🌍 国外历史' : '🏘 身边真实') : ''}}</text>
           <view class="ls-shuffle" bindtap="onShuffleLifeStory">🔄 换一个</view>
         </view>
       </view>

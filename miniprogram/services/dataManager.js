@@ -236,6 +236,27 @@ function getProgress(bankId) {
   const id = bankId || _currentBankId
   return id ? (get(KEYS.PROGRESS + id) || {}) : {}
 }
+/** ★ 返回某词库所有标记词（progress[wordId].marked===true）的单词面字符串数组。用于语境未掌握词池初始播种（增量同步标记词）。 */
+function getMarkedWords(bankId) {
+  const id = bankId || _currentBankId
+  if (!id) return []
+  const progress = getProgress(id) || {}
+  const wordMap = {}
+  try {
+    const bank = bankStorage.readBank(id)
+    if (bank && bank.words) bank.words.forEach(w => { if (w && w.id) wordMap[w.id] = w })
+  } catch (e) {}
+  const list = []
+  for (const wordId in progress) {
+    const wp = progress[wordId]
+    if (wp && wp.marked) {
+      const wobj = wordMap[wordId]
+      const word = (wobj && wobj.word) ? wobj.word : wordId
+      list.push(word)
+    }
+  }
+  return list
+}
 function saveProgress(p, bankId) {
   const id = bankId || _currentBankId
   if (!id) return
@@ -803,6 +824,97 @@ function splitIntoParts(words, n = 10, bankId, freqMode, noShuffle) {
   groups.low.forEach((w, i) => parts[i % n].push(w))
   groups.none.forEach((w, i) => parts[i % n].push(w))
   return parts
+}
+
+/**
+ * ★ 追加模式：把"重新筛选"新标"不认识"的词合并追加到现有学习计划，绝不覆盖。
+ * 用于一本在学词库补充剩余单词：已学词的 .part / stage / 复习安排全部原样保留。
+ *
+ * @param {string} bankId           词库 ID
+ * @param {Array}  newWords         候选集中新标"不认识"的词（精简结构 {id,word,phonetic,meaning,frq}）
+ * @param {number} newPartCount     新词分几份（用户自选，默认 10）
+ * @param {string} [freqMode]       频率模式，透传给 splitIntoParts
+ * @param {boolean}[noShuffle]      是否保持原序，透传给 splitIntoParts
+ * @returns {{success:boolean, appended:number, newPartCount:number, error?:string}}
+ */
+function appendUnknownWords(bankId, newWords, newPartCount, freqMode, noShuffle) {
+  if (!bankId) return { success: false, error: 'bankId 为空' }
+  if (!newWords || newWords.length === 0) return { success: true, appended: 0, newPartCount: 0 }
+
+  newPartCount = parseInt(newPartCount) || 10
+  if (newPartCount < 1) newPartCount = 1
+
+  var plan = getStudyPlan(bankId)
+  if (!plan) return { success: false, error: '该词库尚无学习计划，请先正常开始学习' }
+
+  var existing = getUnknownWords(bankId) || []
+  var existingProgress = getProgress(bankId) || {}
+  var currentPart = plan.currentPart || 1
+  var oldPartCount = plan.partCount || existing.length || 10
+
+  // 现有词 id 集合（去重 / 排除已在计划中的词，双保险）
+  var existingIds = {}
+  for (var i = 0; i < existing.length; i++) {
+    if (existing[i] && existing[i].id) existingIds[existing[i].id] = true
+  }
+
+  var fresh = []
+  var seenNew = {}
+  for (var j = 0; j < newWords.length; j++) {
+    var nw = newWords[j]
+    if (!nw || !nw.id) continue
+    if (existingIds[nw.id]) continue
+    if (seenNew[nw.id]) continue
+    seenNew[nw.id] = true
+    fresh.push({ id: nw.id, word: nw.word, phonetic: nw.phonetic, meaning: nw.meaning, frq: nw.frq || 0 })
+  }
+  if (fresh.length === 0) return { success: true, appended: 0, newPartCount: 0 }
+
+  // 把新词分到 newPartCount 份（与新建计划同一套分份逻辑）
+  var newParts = splitIntoParts(fresh, newPartCount, bankId, freqMode, noShuffle)
+
+  // 合并：现有词 part<=currentPart 保持不动；part>currentPart 的顺移 newPartCount（给新词腾位置）
+  //        新词插入到 currentPart 之后：part = currentPart+1+份序号
+  var merged = []
+  var progress = existingProgress
+  for (var k = 0; k < existing.length; k++) {
+    var ew = existing[k]
+    if (ew.part > currentPart) {
+      ew.part = ew.part + newPartCount
+      if (progress[ew.id]) progress[ew.id].part = ew.part
+    }
+    merged.push(ew)
+  }
+
+  for (var p = 0; p < newParts.length; p++) {
+    var partNum = currentPart + 1 + p
+    for (var q = 0; q < newParts[p].length; q++) {
+      var nw2 = newParts[p][q]
+      merged.push({
+        id: nw2.id, word: nw2.word, phonetic: nw2.phonetic,
+        meaning: nw2.meaning, frq: nw2.frq || 0, part: partNum
+      })
+      // 新词 = 全新单词：stage=0、nextReviewAt=0，走独立复习计划，与老词复习时间无关联
+      if (!progress[nw2.id] || progress[nw2.id].stage <= 0) {
+        progress[nw2.id] = { wordId: nw2.id, part: partNum, stage: 0, nextReviewAt: 0, forgottenCount: 0 }
+      } else {
+        // 极罕见：计划外词却已有进度，保留其 stage，仅更新 part
+        progress[nw2.id].part = partNum
+      }
+    }
+  }
+
+  // 保存顺序：先词集，再计划（扩 partCount、currentPart 不变），最后进度
+  saveUnknownWords(merged, bankId)
+  plan.partCount = oldPartCount + newPartCount
+  plan.updatedAt = Date.now()
+  saveStudyPlan(plan)
+  saveProgress(progress, bankId)
+
+  // 补全新词释义（exam 传入的词可能缺 meaning/phonetic），走 bank 缓存无网络请求
+  try { enrichUnknownWords(bankId) } catch (e) { /* 不影响主流程 */ }
+
+  return { success: true, appended: fresh.length, newPartCount: newPartCount }
 }
 
 /**
@@ -2336,7 +2448,7 @@ function clearAllData() {
 module.exports = {
   setCurrentBankId, getCurrentBankId,
   getStudyPlan, saveStudyPlan, removeStudyPlan, getAllStudyPlans,
-  getProgress, getProgressLite, saveProgress, getWordProgress, updateWordProgress,
+  getProgress, getProgressLite, saveProgress, getWordProgress, updateWordProgress, getMarkedWords,
   getUnknownWords, saveUnknownWords, enrichUnknownWords,
   getHardWords, getHardWordCount, isHardWord, addHardWord, removeHardWord,
   getTodayReviewedWords,
@@ -2346,7 +2458,7 @@ module.exports = {
   // ★ 精心排版词库列表（学习/导出时保持原序不 shuffle）
   getNoShuffleBanks: function () { return NO_SHUFFLE_BANKS.slice() },
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
-  calcNextReview, calcNextReviewRolling, getStats, splitIntoParts,
+  calcNextReview, calcNextReviewRolling, getStats, splitIntoParts, appendUnknownWords,
   reshuffleFromPart, resetCurrentPart,
   countUnlearnedWords, adjustPartCount,
   fixStaleTimestamps,

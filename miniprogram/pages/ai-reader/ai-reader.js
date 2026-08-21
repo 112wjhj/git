@@ -39,6 +39,10 @@ Page({
     // ===== 风格选择 =====
     genres: [],
     selectedGenre: 'biling',    // 'biling' = 笔灵自动匹配, 或具体 genreKey = 手动选择
+    expandedGroup: '',          // ★ 故事星球分组展开状态：'' = 收起，'story' = 展开
+    selectedGroupKey: '',       // ★ 当前选中的风格若属于某分组，则记录分组 key（用于分组卡片高亮）
+    selectorItems: [],          // ★ 选择器渲染项：分组(group) + 平铺风格(genre)
+    storySubs: [],              // ★ 故事星球面板内的子风格（图标网格）
     autoGenreMatch: null,       // 智能匹配结果
     showGenreMatch: false,
     showBilingDetail: false,
@@ -108,7 +112,7 @@ Page({
     fsPreviewShow: false,  // 预览弹层是否显示
     fsPreviewPath: '',     // 预览图路径
     fsPreviewFailed: false,// 截图失败（弹层保留，显示失败提示+退出）
-    fsSparkling: false,    // 星光闪烁效果中
+
     fsCapturing: false,    // ★ 截图 canvas 是否在绘制中（绘制完立即移除，防止真机 opacity:0 失效全屏显示）
 
     // ===== 历史 =====
@@ -154,7 +158,41 @@ Page({
     var genres = aiArticleService.getAllGenres()
     var todayGenre = aiArticleService.getTodayGenre()
     var marvelRoles = aiArticleService.MARVEL_ROLES || []
-    this.setData({ genres: genres, todayGenre: todayGenre, marvelRoles: marvelRoles })
+    // ★ 构建选择器：故事星球 / 漫威英雄 / 人生体验 三个分组都做成「点击展开图标面板」，
+    //    仅 kaoyan/ielts 会员风格平铺
+    var groupsRaw = aiArticleService.getGenreGroups()
+    var groupedGenres = {}
+    groupsRaw.forEach(function (g) {
+      if (g.type === 'genre') {
+        g.subs.forEach(function (s) { groupedGenres[s.key] = true })
+      } else {
+        // marvel / life：整组即一个 genre，从平铺列表移除
+        groupedGenres[g.key] = true
+      }
+    })
+    var ungrouped = genres.filter(function (g) { return !groupedGenres[g.key] })
+    var selectorItems = []
+    groupsRaw.forEach(function (g) { selectorItems.push({ key: 'group:' + g.key, type: 'group', group: g }) })
+    ungrouped.forEach(function (g) { selectorItems.push({ key: 'genre:' + g.key, type: 'genre', genre: g }) })
+    // 当前已选风格若属于某分组，则高亮对应分组卡片
+    var storyGroup = groupsRaw.filter(function (g) { return g.key === 'story' })[0] || null
+    var marvelGroup = groupsRaw.filter(function (g) { return g.key === 'marvel' })[0] || null
+    var lifeGroup = groupsRaw.filter(function (g) { return g.key === 'life' })[0] || null
+    var sel = this.data.selectedGenre
+    var initGroupKey = ''
+    if (storyGroup && storyGroup.subs.some(function (s) { return s.key === sel })) initGroupKey = 'story'
+    else if (sel === 'marvel') initGroupKey = 'marvel'
+    else if (sel === 'life') initGroupKey = 'life'
+    this.setData({
+      genres: genres,
+      todayGenre: todayGenre,
+      marvelRoles: marvelRoles,
+      selectorItems: selectorItems,
+      storySubs: storyGroup ? storyGroup.subs : [],
+      marvelSubs: marvelGroup ? marvelGroup.subs : [],
+      lifeSubs: lifeGroup ? lifeGroup.subs : [],
+      selectedGroupKey: initGroupKey
+    })
 
     // ★ 严格分享验证：从群卡片点回（冷启动）会带 shareTicket
     //   → getShareInfo 解密 → 云函数 verifyShare 验证通过才解锁（点分享按钮本身不会解锁）
@@ -311,7 +349,7 @@ Page({
     }
     // ★ 打开全屏阅读器时，关闭可能残留的海报弹层 + 重置预览弹层
     //   （用户反馈：长按时出现"半屏海报"——那是之前点"炫耀一下"没关，被误当成截图）
-    this.setData({ posterShow: false, fsPreviewShow: false, fsPreviewPath: '', fsSparkling: false })
+    this.setData({ posterShow: false, fsPreviewShow: false, fsPreviewPath: '' })
     // 1. 正文：单词带空格拼接 + 保留中文译文
     var fsParas = prepared.paragraphs.map(function (p) {
       var txt = ''
@@ -446,7 +484,7 @@ Page({
           var q2 = wx.createSelectorQuery().in(self)
           q2.select('#fsCaptureCanvas').fields({ node: true, size: true }).exec(function (res2) {
             if (!res2 || !res2[0] || !res2[0].node) {
-              self.setData({ fsSparkling: false, fsCapturing: false })
+              self.setData({ fsCapturing: false })
               wx.showToast({ title: '截图失败，请重试', icon: 'none' })
               return
             }
@@ -578,12 +616,12 @@ Page({
         success: function (res) {
           self._fsPreviewPath = res.tempFilePath
           // ★ 生成完成：直接显示全屏大图（图片=文章内容+背景，无卡片闪现过程）
-          self.setData({ fsSparkling: false, fsPreviewPath: res.tempFilePath, fsPreviewShow: true, fsCapturing: false })
+          self.setData({ fsPreviewPath: res.tempFilePath, fsPreviewShow: true, fsCapturing: false })
         },
         fail: function (err) {
           console.error('[ai-reader] canvasToTempFilePath 失败:', err)
           // ★ 失败也移除 canvas + 保留弹层（有退出入口），显示失败提示
-          self.setData({ fsSparkling: false, fsPreviewFailed: true, fsCapturing: false })
+          self.setData({ fsPreviewFailed: true, fsCapturing: false })
         }
       }, self)
     }, 100)
@@ -593,7 +631,7 @@ Page({
 
   /** ★ 关闭预览弹层（同时移除截图 canvas） */
   onFsPreviewClose() {
-    this.setData({ fsPreviewShow: false, fsPreviewPath: '', fsSparkling: false, fsPreviewFailed: false, fsCapturing: false })
+    this.setData({ fsPreviewShow: false, fsPreviewPath: '', fsPreviewFailed: false, fsCapturing: false })
   },
 
   /** ★ 保存截图到相册 */
@@ -1099,9 +1137,33 @@ Page({
 
   // ===== 风格选择 =====
 
+  /** ★ 切换分组展开/收起（故事星球 / 漫威英雄 / 人生体验 通用） */
+  onToggleGenreGroup(e) {
+    var key = e.currentTarget.dataset.key
+    var willExpand = this.data.expandedGroup !== key
+    var patch = { expandedGroup: willExpand ? key : '' }
+    if (willExpand) {
+      if (key === 'marvel' && this.data.selectedGenre !== 'marvel') {
+        patch.selectedGenre = 'marvel'
+        patch.selectedMarvelRole = this.data.selectedMarvelRole || 'auto'
+        patch.selectedGroupKey = 'marvel'
+      } else if (key === 'life' && this.data.selectedGenre !== 'life') {
+        patch.selectedGenre = 'life'
+        patch.lifeStory = this.data.lifeStory || lifeStories.getRandomLifeStory()
+        patch.selectedGroupKey = 'life'
+      } else if (key === 'story') {
+        // 故事星球无「整组选中」概念：若已选其内部文体则高亮，否则不强制
+        var st = this.data.storySubs
+        var cur = this.data.selectedGenre
+        if (st && st.some(function (s) { return s.key === cur })) patch.selectedGroupKey = 'story'
+      }
+    }
+    this.setData(patch)
+  },
+
   onGenreSelect(e) {
     var key = e.currentTarget.dataset.key
-    // ★ 会员专属风格(kaoyan/ielts) 仅会员；漫威英雄(mavel)是热点主题：所有用户可用，
+    // ★ 会员专属风格(kaoyan/ielts) 仅会员；漫威英雄(marvel)是热点主题：所有用户可用，
     //   免费用户每天 1 次 + 分享解锁（额度限制在 onGenerate 里走 _checkHotQuota）
     if (key === 'kaoyan' || key === 'ielts') {
       if (!this.data.isGenreVip) {
@@ -1109,12 +1171,11 @@ Page({
         return
       }
     }
+    // ★ 若选中的是「故事星球」内的风格，则高亮分组卡片
+    var groupKeyForSel = (this.data.storySubs && this.data.storySubs.some(function (s) { return s.key === key })) ? 'story' : ''
     this.setData({
       selectedGenre: key,
-      showMarvelRoles: key === 'marvel',
-      selectedMarvelRole: key === 'marvel' ? (this.data.selectedMarvelRole || 'auto') : 'auto',
-      // ★ 人生体验：选该风格时随机推荐一个身份
-      lifeStory: key === 'life' ? (this.data.lifeStory || lifeStories.getRandomLifeStory()) : this.data.lifeStory,
+      selectedGroupKey: groupKeyForSel,
       showGenreMatch: false
     })
   },
@@ -1131,10 +1192,17 @@ Page({
 
   // ===== ★ 语法句型选择（付费） =====
 
-  // ★ 漫威英雄角色选择（仅漫威风格下展示）
+  // ★ 漫威英雄角色选择（分组展开后点击图标）
   onMarvelRoleSelect(e) {
     var roleKey = e.currentTarget.dataset.key
     this.setData({ selectedMarvelRole: roleKey })
+  },
+
+  // ★ 人生体验：在面板里选择具体身份剧本（展开分组后点图标）
+  onLifeStorySelect(e) {
+    var sKey = e.currentTarget.dataset.key
+    var full = lifeStories.getLifeStoryByKey(sKey)
+    if (full) this.setData({ lifeStory: full, selectedGenre: 'life' })
   },
 
   onToggleGrammarPanel() {

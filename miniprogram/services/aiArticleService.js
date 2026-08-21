@@ -9,6 +9,8 @@
  *   5. 跨页数据传递（模块级缓存，避免 URL 传参超长）
  */
 
+var lifeStories = require('../utils/lifeStories.js')
+
 // ====== 每日盲盒文体（与云函数 GENRES 保持一致）======
 var GENRES = [
   { key: 'scifi', label: '科幻设定', emoji: '🚀', desc: '未来世界与星际冒险' },
@@ -31,6 +33,55 @@ var GENRES = [
   { key: 'kaoyan', label: '考研真题风', emoji: '🎓', desc: '贴近考研英语真题的学术长难句风格', vipOnly: true },
   { key: 'ielts', label: '雅思考试风', emoji: '🛫', desc: '贴近雅思阅读/写作的学术语篇风格', vipOnly: true }
 ]
+
+// ====== ★ 风格分组（仅前端选择器折叠用；选中后仍是底层 genreKey，云函数 GENRES 无需改动）======
+// 把普通故事类风格折叠进「故事星球」；漫威英雄 / 人生体验 也做成分组（点击展开图标网格面板）
+var GENRE_GROUPS = [
+  {
+    key: 'story',
+    label: '故事星球',
+    emoji: '🌟',
+    desc: '科幻/悬疑/旅行/喜剧/校园/职场/友情/家庭/历史/童话/学术/抒情/商业',
+    type: 'genre',
+    subKeys: ['scifi', 'mystery', 'travel', 'comedy', 'campus', 'workplace', 'history', 'fairy', 'friendship', 'family', 'academic', 'lyrical', 'business']
+  },
+  {
+    key: 'marvel',
+    label: '漫威英雄',
+    emoji: '🦸',
+    desc: '钢铁侠/蜘蛛侠/美队/雷神/奇异博士/黑豹/银河护卫队',
+    type: 'marvel'
+  },
+  {
+    key: 'life',
+    label: '人生体验',
+    emoji: '🎭',
+    desc: '换一种人生，体验别人的故事（25 个身份剧本）',
+    type: 'life'
+  }
+]
+
+// 返回分组定义（subs 已从 GENRES / MARVEL_ROLES / LIFE_STORIES 解析），供选择器渲染
+function getGenreGroups() {
+  var map = {}
+  GENRES.forEach(function (g) { map[g.key] = g })
+  var lifeList = (lifeStories.LIFE_STORIES || [])
+  return GENRE_GROUPS.map(function (g) {
+    var subs = []
+    if (g.type === 'marvel') {
+      subs = (MARVEL_ROLES || []).map(function (r) {
+        return { key: r.key, label: r.label, emoji: r.emoji, en: r.en, desc: r.desc, iconImg: r.iconImg, iconBg: r.iconBg }
+      })
+    } else if (g.type === 'life') {
+      subs = lifeList.map(function (s) {
+        return { key: s.key, label: s.label, emoji: s.emoji, desc: s.desc, type: s.type, mood: s.mood }
+      })
+    } else {
+      subs = g.subKeys.map(function (k) { return map[k] }).filter(Boolean)
+    }
+    return { key: g.key, label: g.label, emoji: g.emoji, desc: g.desc, type: g.type, subs: subs }
+  })
+}
 
 // ====== ★ 智能风格匹配关键词配置 ======
 // 每个风格对应一组关键词，用户选词命中越多 → 该风格匹配度越高
@@ -80,7 +131,7 @@ var GENRE_KEYWORDS = {
 var MARVEL_ROLES = [
   { key: 'auto', en: 'Auto', label: '智能匹配', emoji: '✨', desc: '根据单词自动挑选最合适的英雄', theme: { bgTop: '#1a1a2e', bgBottom: '#16213e' }, iconBg: '#1a1a2e' },
   { key: 'ironman', en: 'Iron Man', label: '钢铁侠', emoji: '🤖', desc: '科技天才·战甲·发明家', theme: { bgTop: '#7f1d1d', bgBottom: '#dc2626' }, iconBg: '#b91c1c' },
-  { key: 'spider', en: 'Spider-Man', label: '蜘蛛侠', emoji: '🕷️', desc: '攀爬荡跃·青年·责任与牺牲', theme: { bgTop: '#991b1b', bgBottom: '#1d4ed8' }, iconBg: '#dc2626' },
+  { key: 'spider', en: 'Spider-Man', label: '蜘蛛侠', emoji: '🕷️', iconImg: '/images/icons/spider_red.png', desc: '攀爬荡跃·青年·责任与牺牲', theme: { bgTop: '#991b1b', bgBottom: '#1d4ed8' }, iconBg: '#dc2626' },
   { key: 'captain', en: 'Captain America', label: '美国队长', emoji: '🛡️', desc: '领袖·盾牌·守护与正义', theme: { bgTop: '#1e3a8a', bgBottom: '#2563eb' }, iconBg: '#1d4ed8' },
   { key: 'thor', en: 'Thor', label: '雷神', emoji: '⚡', desc: '雷霆战锤·神话勇士·力量', theme: { bgTop: '#1e1b4b', bgBottom: '#4f46e5' }, iconBg: '#4338ca' },
   { key: 'strange', en: 'Doctor Strange', label: '奇异博士', emoji: '🔮', desc: '魔法·维度·时间与秘术', theme: { bgTop: '#3b0764', bgBottom: '#9333ea' }, iconBg: '#7e22ce' },
@@ -1178,6 +1229,7 @@ function getAchievementInfo() {
 module.exports = {
   getTodayGenre: getTodayGenre,
   getAllGenres: getAllGenres,
+  getGenreGroups: getGenreGroups,
   matchGenre: matchGenre,
   MARVEL_ROLES: MARVEL_ROLES,
   matchMarvelRole: matchMarvelRole,

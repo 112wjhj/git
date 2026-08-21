@@ -65,6 +65,10 @@
 .wp-word { font-size: 40rpx; font-weight: 800; color: #1A1A2E; display: block; margin-bottom: 12rpx; }
 .wp-meaning { font-size: 28rpx; color: #374151; line-height: 1.6; display: block; }
 .wp-meaning.empty { color: #9CA3AF; font-style: italic; }
+.wp-actions { margin-top: 24rpx; display: flex; justify-content: center; }
+.wp-btn { background: var(--color-primary); color: #fff; font-size: 26rpx; padding: 14rpx 36rpx; border-radius: 999rpx; }
+.wp-btn:active { opacity: 0.85; }
+.theme-dark .wp-btn { color: var(--color-card); }
 /* 笔记弹窗 */
 .note-popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 40rpx; }
 .note-popup-card { width: 100%; max-width: 500rpx; background: var(--color-card); border-radius: 20rpx; padding: 32rpx; }

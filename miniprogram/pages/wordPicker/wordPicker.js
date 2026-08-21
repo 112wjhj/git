@@ -12,6 +12,7 @@
 var ITEM_RPX = 120            // 每行固定高度（rpx），与 wxss 一致
 var BUFFER_ROWS = 8           // 上下缓冲行数，猛滑时不露白
 var dataManager = require('../../services/dataManager')
+var contextPool = require('../../utils/contextPool')
 
 Page({
   data: {
@@ -27,6 +28,7 @@ Page({
     itemHeight: 60,           // 每行 px 高度（onLoad 按屏宽换算）
     scrollTop: 0,             // 滚动位置
     selectedCount: 0,
+    poolMode: false,             // ★ 是否显示"标为语境未掌握"按钮（仅 practice 模式）
     safeAreaBottom: 0,
     emptyHint: ''
   },
@@ -36,6 +38,7 @@ Page({
   _viewHeight: 600,           // 列表区可视高度（px）
   _scrollTop: 0,
   _selectedSet: {},
+  _poolSet: {},          // ★ 词池（语境未掌握）词集合，仅 practice 模式使用
   _mode: 'normal',       // 'normal'（AI短文）| 'practice'（语境练习场）
   _bankId: '',           // practice 模式下限定的词库
 
@@ -51,6 +54,16 @@ Page({
     // ★ 语境练习场模式：限定词库
     this._mode = data.mode || 'normal'
     this._bankId = data.bankId || ''
+    // ★ 词池（语境未掌握）：仅 practice 模式（有明确 bankId）才加载
+    this._poolSet = {}
+    if (this._mode === 'practice' && this._bankId) {
+      // ★ 进入选词页时把标记词增量同步进池（只加不删，幂等）
+      contextPool.seedMarkedWords(this._bankId, dataManager.getMarkedWords(this._bankId))
+      var poolWords = contextPool.getPoolWords(this._bankId)
+      var ps = {}
+      poolWords.forEach(function (w) { if (w) ps[(w || '').toLowerCase()] = true })
+      this._poolSet = ps
+    }
 
     var safeBottom = 0
     var itemPx = 60
@@ -65,7 +78,7 @@ Page({
       if (viewH < 200) viewH = sys.windowHeight * 0.6
     } catch (e) {}
     this._viewHeight = viewH
-    this.setData({ safeAreaBottom: safeBottom, itemHeight: itemPx })
+    this.setData({ safeAreaBottom: safeBottom, itemHeight: itemPx, poolMode: (this._mode === 'practice' && !!this._bankId) })
 
     this._buildTabList()
   },
@@ -199,6 +212,7 @@ Page({
           phonetic: w.phonetic || '',
           marked: !!(wp.marked),
           selected: !!self._selectedSet[(w.word || '').toLowerCase()],
+          inPool: !!self._poolSet[(w.word || '').toLowerCase()],
           sortTime: ts
         })
       }
@@ -230,6 +244,7 @@ Page({
         phonetic: w.phonetic || '',
         marked: !!(wp.marked),
         selected: !!self._selectedSet[(w.word || '').toLowerCase()],
+        inPool: !!self._poolSet[(w.word || '').toLowerCase()],
         sortTime: wp.firstStudyAt || 0
       })
     }
@@ -264,6 +279,7 @@ Page({
           phonetic: w.phonetic || '',
           marked: true,
           selected: !!self._selectedSet[(w.word || '').toLowerCase()],
+          inPool: !!self._poolSet[(w.word || '').toLowerCase()],
           sortTime: wp.markedAt || wp.firstStudyAt || 0
         })
       }
@@ -358,6 +374,7 @@ Page({
         phonetic: w.phonetic || '',
         marked: !!(wp.marked),
         selected: !!self._selectedSet[(w.word || '').toLowerCase()],
+        inPool: !!self._poolSet[(w.word || '').toLowerCase()],
         sortTime: wp.firstStudyAt || 0
       })
     }
@@ -417,7 +434,7 @@ Page({
     for (var i = start; i < end; i++) {
       var it = filtered[i]
       // 给可见项打上真实下标 vIndex，勾选时用它映射回 _filteredWords
-      visible.push({ word: it.word, meaning: it.meaning, marked: it.marked, selected: it.selected, vIndex: i })
+      visible.push({ word: it.word, meaning: it.meaning, marked: it.marked, selected: it.selected, inPool: it.inPool, vIndex: i })
     }
     // ★ padding 撑高：顶部 padding = 已滚过高度，底部 padding = 剩余高度。
     //   不用超大 spacer/transform，渲染层只持有可见行，setData 不随词库总量变慢。
@@ -470,6 +487,31 @@ Page({
     }
     this.setData(updateData)
     item.selected = nowSelected  // 同步数据源（拷贝对象，不触发 diff 问题）
+  },
+
+  // ====== 标为语境未掌握（词池）======
+  // ★ 仅 practice 模式（有明确 bankId）可用；点击在词池中加入/移出该词
+  onTogglePool(e) {
+    if (this._mode !== 'practice' || !this._bankId) return
+    var vidx = parseInt(e.currentTarget.dataset.vidx)
+    var item = this._filteredWords && this._filteredWords[vidx]
+    if (!item || isNaN(vidx)) return
+    var word = item.word
+    var wordLower = (word || '').toLowerCase()
+    var nowInPool = !item.inPool
+    if (nowInPool) contextPool.addWord(this._bankId, word)
+    else contextPool.removeWord(this._bankId, word)
+    // 同步内存池集合（保证切 Tab / 滚动重渲染后状态一致）
+    if (nowInPool) this._poolSet[wordLower] = true
+    else delete this._poolSet[wordLower]
+    item.inPool = nowInPool
+    var updateData = {}
+    var visiblePos = vidx - (this.data.startIndex || 0)
+    if (visiblePos >= 0 && visiblePos < (this.data.visibleList || []).length) {
+      updateData['visibleList[' + visiblePos + '].inPool'] = nowInPool
+    }
+    this.setData(updateData)
+    wx.showToast({ title: nowInPool ? '已加入语境未掌握词池' : '已移出词池', icon: 'none' })
   },
 
   // ====== 批量操作 ======

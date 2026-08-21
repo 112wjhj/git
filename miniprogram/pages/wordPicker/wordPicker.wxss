@@ -53,6 +53,13 @@
 .word-checkbox.checked { background: var(--color-primary); border-color: var(--color-primary); }
 .check-mark { color: #fff; font-size: 24rpx; font-weight: 700; }
 
+/* ===== 标为语境未掌握（词池）按钮 ===== */
+.word-pool-btn { flex-shrink: 0; margin-right: 20rpx; padding: 8rpx 22rpx; border-radius: 999rpx; font-size: 22rpx; line-height: 1.4; color: var(--color-primary); border: 2rpx solid var(--color-primary); background: transparent; }
+.word-pool-btn.active { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+.word-pool-btn:active { opacity: 0.7; }
+.theme-dark .word-pool-btn { color: var(--color-primary); }
+.theme-dark .word-pool-btn.active { color: #fff; }
+
 /* 空状态 */
 .empty-state { padding: 120rpx 0; text-align: center; }
 .empty-icon { font-size: 64rpx; display: block; margin-bottom: 16rpx; }

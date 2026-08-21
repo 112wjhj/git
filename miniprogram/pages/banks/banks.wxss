@@ -160,6 +160,7 @@
 
 /* ===== 学习中词库卡片 ===== */
 .bank-card-studying {
+  position: relative;
   padding: 24rpx 28rpx;
   border-radius: 20rpx;
   border: 2rpx solid var(--color-fill-hover);
@@ -169,7 +170,25 @@
   align-items: center;
   gap: 20rpx;
   margin-bottom: 16rpx;
+  padding-right: 56rpx;
 }
+/* 管理入口（高级维护）：右上角齿轮，catchtap 不触发卡片跳转 */
+.bc-manage {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+}
+.bc-manage:active { background: rgba(0, 0, 0, 0.06); }
+.bc-manage-ic { width: 32rpx; height: 32rpx; opacity: 0.6; }
+.theme-dark .bc-manage { background: rgba(255, 255, 255, 0.12); }
+.theme-dark .bc-manage-ic { opacity: 0.8; }
 .bank-card-studying .bc-icon {
   font-size: 48rpx;
 }
@@ -340,8 +359,11 @@
   border-top: 1rpx solid var(--color-fill);
 }
 /* 语境练习入口 */
+.bc-actions{display:flex;gap:14rpx;margin-top:12rpx;}
+.bc-actions .bc-practice{margin-top:0;flex:1;display:flex;align-items:center;justify-content:center;gap:6rpx;}
 .bc-practice{margin-top:12rpx;padding:12rpx 20rpx;background: var(--color-primary-light);border-radius:12rpx;text-align:center;font-size:24rpx;color:var(--color-primary-dark);font-weight:600;border:1rpx solid #C7D2FE;}
 .bc-practice:active{transform:scale(0.97);}
+.bc-practice-ghost{background: transparent;color: var(--color-primary);border-color: var(--color-primary);}
 
 /* ===== 平板适配 ===== */
 @media (min-width: 768px) {

@@ -227,18 +227,13 @@
     <view class="notify-card" bindtap="onToggleMaint">
       <view class="nc-info">
         <view class="nc-title"><image class="section-icon" src="/images/icons/gear.png" mode="aspectFit" />高级 / 维护</view>
-        <text class="nc-desc">份数重置、时间线修复等</text>
+        <text class="nc-desc">发音缓存、数据清除等</text>
       </view>
       <text class="nc-arrow">{{maintOpen ? '▲' : '▼'}}</text>
     </view>
     <view hidden="{{!maintOpen}}" class="maint-body">
       <view class="maint-row" bindtap="onPreloadAudio"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />预载发音</view>
       <view class="maint-row" wx:if="{{preloadProgress}}"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />{{preloadProgress}}</view>
-      <view class="maint-row" bindtap="onResetPart"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />重置当前及之后份</view>
-      <view class="maint-row" bindtap="onReshuffleParts"><image class="btn-icon" src="/images/icons/swap.png" mode="aspectFit" />重分剩余份</view>
-      <view class="maint-row" bindtap="onFixTimeline"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />修复复习时间线</view>
-      <view class="maint-row" bindtap="onResetToday"><image class="btn-icon" src="/images/icons/recycle.png" mode="aspectFit" />重置今日新词</view>
-      <view class="maint-row danger" bindtap="onReset"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清空当前词库进度</view>
       <view class="maint-row danger" bindtap="onClearAll"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清除全部数据（重置打卡）</view>
       <view class="maint-row" bindtap="onDebugTap" data-debugtap="1"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />开发者调试面板</view>
     </view>

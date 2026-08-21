@@ -9,6 +9,7 @@ const dataManager = require('../../services/dataManager')
 const wordRotation = require('../../utils/wordRotation')
 const tenseMap = require('../../utils/tenseMap')
 const learningSession = require('../../utils/learningSession')
+const contextPool = require('../../utils/contextPool')  // ★ 语境未掌握词池
 const aiArticleService = require('../../services/aiArticleService')  // ★ 漫威角色列表
 
 // ★ 语法中英文映射（内联，避免外部文件缓存问题）
@@ -96,6 +97,8 @@ Page({
       specialGrammar: options.grammar || '',   // ★ 专项训练：指定句型（如 relative）
       specialGrammarLabel: decodeURIComponent(options.grammarLabel || '')  // ★ 句型中文名
     })
+    // ★ 语境未掌握词池：进入语境练习场即把标记词增量同步进池（只加不删）
+    this._syncMarkedToPool()
     // ★ 按词库组装风格（考试词库 → 真题风置顶）
     var genres = this._buildGenres()
     // ★ 支持外部指定默认风格（如"真题风格短文"入口传入 genre=真题 key）
@@ -128,6 +131,14 @@ Page({
       }
     }
     this._loadWordList()
+  },
+
+  /** ★ 把当前词库的标记词增量同步进语境未掌握词池（只加不删，幂等；不覆盖已有曝光计数） */
+  _syncMarkedToPool() {
+    var bankId = this.data.bankId
+    if (!bankId) return
+    var marked = dataManager.getMarkedWords(bankId)
+    if (marked && marked.length) contextPool.seedMarkedWords(bankId, marked)
   },
 
   /** ★ 按当前词库组装风格列表：真题风优先（热点主题已下线，蜘蛛侠仅限 AI短文页） */
@@ -216,7 +227,7 @@ Page({
     try {
       var res = await wx.cloud.callFunction({
         name: 'aiContextArticle',
-        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, role: this.data.selectedGenre === 'marvel' ? this.data.selectedMarvelRole : '', unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId, useGateway: useGateway, mode: this.data.genMode || 'coverage', grammar: this.data.specialGrammar || '' },
+        data: { bankId: this.data.bankId, genre: this.data.selectedGenre, role: this.data.selectedGenre === 'marvel' ? this.data.selectedMarvelRole : '', unusedWords: this._unusedWords, usedWords: this._usedWords, sessionId: this.data.sessionId, useGateway: useGateway, mode: this.data.genMode || 'coverage', grammar: this.data.specialGrammar || '', priorityWords: contextPool.getPriorityWords(this.data.bankId) },
         config: { timeout: 65000 }  // ★ 65秒超时（云函数60s上限 + 余量）
       })
       var r = res.result || {}
@@ -233,6 +244,8 @@ Page({
         if (!article.wordCount && article.content) article.wordCount = article.content.split(/\s+/).length
         article = this._processArticle(article)
         var newProgress = wordRotation.markWordsAsUsed(this.data.bankId, article.usedWordsInArticle)
+        // ★ 词池：对实际出现在本文的池内词累加曝光（"连续曝光"计数）
+        contextPool.incrementExposureForUsed(this.data.bankId, article.usedWordsInArticle)
         this._unusedWords = newProgress.unusedWords
         this._usedWords = newProgress.usedWords
         this.setData({ article: article, generating: false, rotationProgress: newProgress, showAllCards: false, individualCardIdx: -1 })

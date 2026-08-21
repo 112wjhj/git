@@ -26,6 +26,11 @@
     </view>
   </view>
 
+  <!-- ★ 重新筛选（追加）模式提示 -->
+  <view wx:if="{{isAppend && !showResult && !showWordList}}" style="margin:8rpx 24rpx 0;padding:14rpx 18rpx;background:var(--color-primary-light);border:1rpx solid #C7D2FE;border-radius:12rpx;font-size:23rpx;color:var(--color-primary-dark);line-height:1.5;">
+    <text style="font-weight:600;">➕ 重新筛选模式：</text>仅显示尚未加入学习计划的单词，可把漏筛的后半段补进来。
+  </view>
+
   <!-- 进度条 -->
   <view class="progress-section">
     <view class="progress-bar">

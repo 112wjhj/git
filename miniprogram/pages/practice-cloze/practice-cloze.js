@@ -11,6 +11,7 @@
  * ★ 学习流：所有套完成后保存到学习流（第3步→第4步）
  */
 var learningSession = require('../../utils/learningSession')
+var contextPool = require('../../utils/contextPool')  // ★ 语境未掌握词池
 
 var COMMON_WORDS = ['the', 'a', 'an', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'can', 'could', 'should', 'may', 'might', 'must', 'shall', 'to', 'of', 'in', 'on', 'at', 'by', 'for', 'with', 'from', 'as', 'into', 'about', 'but', 'or', 'and', 'if', 'so', 'no', 'not', 'too', 'very', 'just', 'also', 'only', 'than', 'then', 'when', 'how', 'what', 'who', 'where', 'why', 'which', 'this', 'that', 'these', 'those', 'it', 'its', 'he', 'she', 'they', 'we', 'you', 'i', 'my', 'your', 'his', 'her', 'our', 'their', 'me', 'him', 'them', 'us', 'some', 'any', 'all', 'each', 'every', 'both', 'few', 'more', 'most', 'other', 'such', 'own', 'same', 'out', 'up', 'down', 'over', 'under', 'again', 'once', 'here', 'there', 'now', 'one', 'two', 'go', 'get', 'got', 'make', 'made', 'take', 'took', 'come', 'came', 'see', 'saw', 'know', 'knew', 'think', 'thought', 'say', 'said', 'tell', 'told', 'give', 'gave', 'let', 'put', 'run', 'set', 'try', 'ask', 'seem', 'feel', 'leave', 'call', 'good', 'new', 'first', 'last', 'long', 'great', 'little', 'own', 'old', 'right', 'big', 'high', 'different', 'small', 'large', 'next', 'early', 'young', 'important', 'few', 'public', 'bad', 'same', 'able']
 
@@ -382,6 +383,13 @@ Page({
       }
     }
 
+    // ★ 语境未掌握词池：回写（填错自动入池 / 填对达曝光阈值毕业 / 填错重置计数）
+    var poolResults = []
+    for (var pi = 0; pi < blankWords.length; pi++) {
+      poolResults.push({ word: blankWords[pi].answer, correct: results[pi].correct })
+    }
+    contextPool.applyClozeResults(this.data.bankId, poolResults)
+
     var total = blankWords.length
     var scoreText = ''
     if (correctCount === total) scoreText = '完美！你已经完全掌握了这些单词。'
@@ -461,6 +469,15 @@ Page({
     this.setData({ wordPopup: { show: true, word: word, meaning: meaning } })
   },
   onClosePopup() { this.setData({ 'wordPopup.show': false }) },
+
+  /** ★ 标为语境未掌握：把当前查词加入词池（生成时优先复用） */
+  onMarkContextUnmastered() {
+    var word = this.data.wordPopup.word
+    if (!word) return
+    contextPool.addWord(this.data.bankId, word)
+    this.setData({ 'wordPopup.show': false })
+    wx.showToast({ title: '已加入语境未掌握词池', icon: 'none' })
+  },
 
   /** 笔记功能 */
   onWriteNote(e) {

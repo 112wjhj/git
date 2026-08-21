@@ -270,7 +270,7 @@ async function cleanExpiredCache() {
 }
 
 exports.main = async (event) => {
-  var { bankId, genre, unusedWords, usedWords, sessionId, useGateway, mode, grammar } = event
+  var { bankId, genre, unusedWords, usedWords, sessionId, useGateway, mode, grammar, priorityWords } = event
   var role = event.role || ''  // ★ 漫威风格的角色 key（auto 或具体英雄）
 
   // ★ 用户确认后走资源点
@@ -316,29 +316,51 @@ exports.main = async (event) => {
   var isTenseMode = grammarKeys.length === 1 && TENSE_KEYS.indexOf(grammarKeys[0]) >= 0
   var isAdvancedMode = grammarKeys.length > 0 && grammarKeys.every(function (k) { return ADVANCED_KEYS.indexOf(k) >= 0 })
 
-  var words = unusedWords || event.wordList || []
-  if (!words || !Array.isArray(words) || words.length === 0) {
+  var rawWords = unusedWords || event.wordList || []
+
+  // ★★ 语境未掌握词池：优先候选词（前端传 priorityWords）
+  //   池内词是用户尚未在语境中掌握的单词，生成时优先编入文章，实现"反复曝光→掌握毕业"。
+  var priorityList = (Array.isArray(priorityWords) ? priorityWords : [])
+    .map(function (w) { return (w || '').toLowerCase().replace(/[^a-z'-]/g, '') })
+    .filter(Boolean)
+  var prioritySet = {}
+  var priorityDedup = []
+  priorityList.forEach(function (w) {
+    if (!prioritySet[w]) { prioritySet[w] = true; priorityDedup.push(w) }
+  })
+
+  if ((!rawWords || !Array.isArray(rawWords) || rawWords.length === 0) && priorityDedup.length === 0) {
     return { ok: false, error: '缺少未使用单词列表' }
   }
+
+  // ★ 候选集：优先词排前（保证入选，截断时也不丢），再补未使用词（去重）
+  var seen = {}
+  priorityDedup.forEach(function (w) { seen[w] = true })
+  var baseWords = (rawWords || []).filter(function (w) {
+    var lw = (w || '').toLowerCase().replace(/[^a-z'-]/g, '')
+    if (seen[lw]) return false
+    seen[lw] = true
+    return true
+  })
+  var effectiveWords = priorityDedup.concat(baseWords)
 
   // ★★ 单词数量上限（修复：coverage 模式单词太多 → 生成超时/网络异常）
   //   一篇 500-1000 词文章覆盖 80%+ 单词是有物理上限的——单词越多 AI 生成越慢，
   //   几十上百个词会让 AI 在超时时间内根本写不完。
-  //   → coverage 模式最多 30 个（每 20-30 词出现 1 个目标词，合理且可完成）；
+  //   → coverage 模式最多 50 个（每 20-30 词出现 1 个目标词，合理且可完成）；
   //     超出部分保留在 unusedWords 里，下次轮转继续（前端 wordRotation 本来就支持分批）
   // ★★ 单词数量上限（★ 学习流以背单词为目的：覆盖率优先，尽量多覆盖）
   //   ⚠️ 微信云开发默认云函数超时上限 = 60 秒（平台硬限制）；AI 网关不稳定（35-70 秒波动），
   //   实测 80 词候选在慢时段会超 50s → 50 词候选 + 缩短文章后实测稳定 25-35 秒。
   //   → AI 自主挑选自然融入（可能 20-40 个），生成快且覆盖高。
   var MAX_COVERAGE_WORDS = 50
-  var effectiveWords = words
-  if (genMode === 'coverage' && words.length > MAX_COVERAGE_WORDS) {
-    effectiveWords = words.slice(0, MAX_COVERAGE_WORDS)
-    console.log('[aiContextArticle] ★ coverage 候选过多', words.length, '→ 截取前', MAX_COVERAGE_WORDS, '个（AI 自主挑选自然融入）')
-  } else if (genMode === 'beauty' && words.length > 40) {
+  if (genMode === 'coverage' && effectiveWords.length > MAX_COVERAGE_WORDS) {
+    effectiveWords = effectiveWords.slice(0, MAX_COVERAGE_WORDS)
+    console.log('[aiContextArticle] ★ coverage 候选过多', effectiveWords.length, '→ 截取前', MAX_COVERAGE_WORDS, '个（优先词已前置保留）')
+  } else if (genMode === 'beauty' && effectiveWords.length > 40) {
     // ★ beauty 模式（故事优美优先）：候选少些，保证文笔
-    effectiveWords = words.slice(0, 40)
-    console.log('[aiContextArticle] ★ beauty 候选过多', words.length, '→ 截取前 40 个')
+    effectiveWords = effectiveWords.slice(0, 40)
+    console.log('[aiContextArticle] ★ beauty 候选过多', effectiveWords.length, '→ 截取前 40 个')
   }
 
   // ★ 获取当前用户 openid（用于缓存排除）
@@ -355,7 +377,8 @@ exports.main = async (event) => {
 
   // 2. 缓存未命中 → 调 AI 生成
   var unusedStr = effectiveWords.slice(0, 500).join(', ')
-  var usedList = usedWords || []
+  // ★ 优先词即使已用过也要复用 → 从"已使用(避开)"列表里剔除，避免 AI 误避
+  var usedList = (usedWords || []).filter(function (w) { return !prioritySet[(w || '').toLowerCase()] })
   var usedStr = usedList.slice(0, 200).join(', ')
 
   var genreMap = {
@@ -475,6 +498,9 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
     '每个核心单词的 reason 字段要写详细的语法解释：说明该词在句中的语法作用、时态意义或语境重要性。例如："过去式went，因为段落描述过去发生的事，go是不规则动词"或"名词analysis，因为前面有冠词an，需要名词而非动词analyze"或"副词quickly修饰动词ran，表示动作方式"',
     '每个核心单词的 pos 字段标注词性（noun/verb/adjective/adverb/preposition/conjunction等）',
     '',
+    (priorityDedup.length > 0
+      ? '【★★ 优先使用单词（用户语境未掌握，必须重点覆盖）】\n' + priorityDedup.join(', ') + '\n这些单词是用户尚未在语境中掌握的单词，请务必尽量全部、自然融入文章——即使它们出现在"已使用"列表也照用不误。其余普通单词从下面的列表补足。'
+      : ''),
     '【未使用单词列表（只能从中选）】',
     unusedStr,
     ''
@@ -512,7 +538,7 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
   userPrompt.push('- goldenLineZh：goldenLine 的中文翻译，同样要戳中情绪')
   userPrompt.push('只返回 JSON。')
 
-  console.log('[aiContextArticle] 请求 | genre:', genre, '| 未使用:', words.length, '| 已使用:', usedList.length)
+  console.log('[aiContextArticle] 请求 | genre:', genre, '| 未使用:', rawWords.length, '| 优先词:', priorityDedup.length, '| 候选:', effectiveWords.length, '| 已使用:', usedList.length)
 
   // ★ 不重试（云函数 60s 超时硬限制：外层循环重试会耗尽时间被截断，一次到位；
   //   429 限流时前端会提示重试，比云函数内傻等更合理）

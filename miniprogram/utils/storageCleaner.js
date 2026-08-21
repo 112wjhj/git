@@ -14,7 +14,7 @@
  *   5. 孤儿词库（无计划/无进度/非当前的 qb_bank_*）
  *   6. 学习流残留归档（completed 的 learning_sessions_*）
  *
- * ★ 核心学习数据（qb_progress_* / qb_study_plan_* / qb_unknown_words_* / qb_hard_words_* / qb_checkin_records）永不清理
+ * ★ 核心学习数据（qb_progress_* / qb_study_plan_* / qb_unknown_words_* / qb_hard_words_* / qb_checkin_records / qb_context_unmastered_*）永不清理
  */
 
 var THRESHOLD_KB = 8 * 1024              // 8MB 触发自动清理
@@ -48,6 +48,7 @@ function categorize(key) {
   if (key.indexOf('qb_study_plan_') === 0) return 'core_plan'
   if (key.indexOf('qb_unknown_words_') === 0) return 'core_words'
   if (key.indexOf('qb_hard_words_') === 0) return 'core_words'  // ★ 难词本（不可清理）
+  if (key.indexOf('qb_context_unmastered_') === 0) return 'core_words'  // ★ 语境未掌握词池（不可清理）
   if (key === 'qb_checkin_records' || key === 'qb_makeup_days') return 'core_checkin'
   // ★ 索引列表（不可清理，必须在 learning_sessions_ 之前检查）
   if (key.indexOf('learning_sessions_index_') === 0) return 'core_index'

@@ -27,6 +27,9 @@
         data-bankname="{{item.bankName}}"
         bindtap="onStudyingBankTap"
       >
+        <view class="bc-manage" catchtap="onManageBank" data-bankid="{{item.bankId}}" data-bankname="{{item.bankName}}">
+          <image class="bc-manage-ic" src="/images/icons/gear.png" mode="aspectFit" />
+        </view>
         <view class="bc-top">
           <text class="bc-icon">{{item.icon}}</text>
           <view class="bc-info">
@@ -47,9 +50,14 @@
           <text class="bc-meta-item">{{item.mastered}}/{{item.total}} 词</text>
           <text class="bc-meta-item">第{{item.currentPart}}/{{item.partCount}} 份</text>
         </view>
-        <!-- 已完成词库：语境练习入口 -->
-        <view class="bc-practice" wx:if="{{item.currentPart > item.partCount}}" catchtap="onGoPractice" data-bankid="{{item.bankId}}" data-bankname="{{item.bankName}}">
-          <image class="icon-repl" src="/images/icons/target.png" mode="aspectFit" />语境练习
+        <!-- 操作中卡片：重新筛选（补充未学单词）+ 语境练习 -->
+        <view class="bc-actions">
+          <view class="bc-practice" catchtap="onRefilterBank" data-bankid="{{item.bankId}}" data-bankname="{{item.bankName}}">
+            <image class="icon-repl" src="/images/icons/refresh.png" mode="aspectFit" />重新筛选
+          </view>
+          <view class="bc-practice bc-practice-ghost" wx:if="{{item.currentPart > item.partCount}}" catchtap="onGoPractice" data-bankid="{{item.bankId}}" data-bankname="{{item.bankName}}">
+            <image class="icon-repl" src="/images/icons/target.png" mode="aspectFit" />语境练习
+          </view>
         </view>
       </view>
     </view>

@@ -211,6 +211,140 @@ Page({
     wx.switchTab({ url: '/pages/index/index' })
   },
 
+  /**
+   * 点击「重新筛选」→ 进入 exam 追加模式，把计划外未学单词再筛一遍
+   * catchtap 已拦截冒泡，不会触发 onStudyingBankTap 的 switchTab
+   */
+  onRefilterBank(e) {
+    const bankId = e.currentTarget.dataset.bankid
+    const bankName = e.currentTarget.dataset.bankname || ''
+    if (!bankId) return
+    // 进入对应分包的 exam 页，带 append=1 标识追加模式
+    wx.navigateTo({
+      url: '/' + wordBanks.getBankPkg(bankId) + '/pages/exam/exam?bankId=' + bankId + '&bankName=' + encodeURIComponent(bankName) + '&append=1'
+    })
+  },
+
+  /**
+   * 点击「管理」→ 弹出该词库的高级维护操作（原设置页的按词库维护工具）
+   * catchtap 已拦截冒泡，不会触发 onStudyingBankTap 的 switchTab
+   */
+  onManageBank(e) {
+    const bankId = e.currentTarget.dataset.bankid
+    const bankName = e.currentTarget.dataset.bankname || ''
+    if (!bankId) return
+    const self = this
+    wx.showActionSheet({
+      itemList: ['重分剩余份', '修复复习时间线', '重置当前及之后份', '重置今日新词', '清空当前词库进度'],
+      itemColor: '#374151',
+      success(res) {
+        const idx = res.tapIndex
+        if (idx === 0) self._maintReshuffle(bankId, bankName)
+        else if (idx === 1) self._maintFixTimeline(bankId, bankName)
+        else if (idx === 2) self._maintResetPart(bankId, bankName)
+        else if (idx === 3) self._maintResetToday(bankId, bankName)
+        else if (idx === 4) self._maintClearBank(bankId, bankName)
+      }
+    })
+  },
+
+  /** 重分剩余份（调整份数）：把当前及以后未学单词打乱重新均分 */
+  _maintReshuffle(bankId, bankName) {
+    const plan = dataManager.getStudyPlan(bankId)
+    if (!plan) { wx.showToast({ title: '词库计划数据异常', icon: 'none' }); return }
+    const fromPart = plan.currentPart || 1
+    if (fromPart >= plan.partCount) { wx.showToast({ title: '已到最后一份，无需重分', icon: 'none' }); return }
+    wx.showModal({
+      title: `从第 ${fromPart} 份开始重分 - ` + bankName,
+      content: `将第 ${fromPart}～${plan.partCount} 份的未学单词打乱重新均分，已学的单词不受影响。确认？`,
+      confirmText: '确认重分',
+      success: res => {
+        if (res.confirm) {
+          const count = dataManager.reshuffleFromPart(bankId, fromPart, plan.partCount)
+          wx.showToast({ title: `已重分 ${count} 个单词`, icon: 'success', duration: 2000 })
+        }
+      }
+    })
+  },
+
+  /** 修复复习时间线：重置久未复习单词的时钟 */
+  _maintFixTimeline(bankId, bankName) {
+    wx.showModal({
+      title: '修复复习时间线 - ' + bankName,
+      content: '将检测 firstStudyAt 超过 24 小时且复习已过期的单词，重置其复习时钟从当前时间开始。确认？',
+      confirmText: '开始修复',
+      success: res => {
+        if (res.confirm) {
+          const result = dataManager.fixStaleTimestamps(bankId)
+          wx.showToast({ title: result.details, icon: 'none', duration: 2500 })
+        }
+      }
+    })
+  },
+
+  /** 重置当前及之后份：清零并重新均分 */
+  _maintResetPart(bankId, bankName) {
+    const plan = dataManager.getStudyPlan(bankId)
+    if (!plan) { wx.showToast({ title: '词库计划数据异常', icon: 'none' }); return }
+    wx.showModal({
+      title: '重置当前及之后份 - ' + bankName,
+      content: `将第 ${plan.currentPart}～${plan.partCount} 份的进度清零、重新随机均分、清除学习保存点。确认？`,
+      confirmText: '确认重置',
+      success: res => {
+        if (res.confirm) {
+          const r = dataManager.resetCurrentPart(bankId)
+          let msg = `重置 ${r.count} 词`
+          if (r.stale > 0) msg += `；⚠ 残留 ${r.stale} 条活跃进度` + (r.staleParts ? `（${r.staleParts}份）` : '')
+          else msg += `；✓ 零残留`
+          wx.showToast({ title: msg, icon: 'none', duration: 3000 })
+          this.loadBanks()
+        }
+      }
+    })
+  },
+
+  /** 重置今日新词：今日新学的单词退回待学习 */
+  _maintResetToday(bankId, bankName) {
+    const progress = dataManager.getProgress(bankId)
+    const today = new Date(); today.setHours(0, 0, 0, 0)
+    const todayStart = today.getTime()
+    let count = 0
+    for (const id of Object.keys(progress)) {
+      const wp = progress[id]
+      if (!wp || wp.stage === 0) continue
+      if (!wp.firstStudyAt || wp.firstStudyAt < todayStart) continue
+      wp.stage = 0; wp.nextReviewAt = 0; wp.firstStudyAt = 0
+      count++
+    }
+    if (count === 0) { wx.showToast({ title: '今日暂无新学单词', icon: 'none' }); return }
+    wx.showModal({
+      title: '重置今日新词 - ' + bankName,
+      content: '将 ' + count + ' 个今日新学单词退回待学习状态，其他进度不变。确认？',
+      confirmText: '确认重置',
+      success: res => {
+        if (res.confirm) {
+          dataManager.saveProgress(progress, bankId)
+          wx.showToast({ title: '已重置 ' + count + ' 个单词', icon: 'none' })
+          this.loadBanks()
+        }
+      }
+    })
+  },
+
+  /** 清空当前词库进度（重新开始） */
+  _maintClearBank(bankId, bankName) {
+    wx.showModal({
+      title: '重新开始 - ' + bankName, content: '确定放弃「' + bankName + '」的进度？其他词库不受影响。', confirmText: '确认',
+      success: res => {
+        if (res.confirm) {
+          dataManager.removeStudyPlan(bankId)
+          wx.showToast({ title: '已清空', icon: 'none' })
+          this.loadBanks()
+        }
+      }
+    })
+  },
+
   /* =============================================
      数据导入导出
      ============================================= */

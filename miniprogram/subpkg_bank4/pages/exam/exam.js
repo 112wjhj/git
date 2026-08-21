@@ -47,7 +47,9 @@ Page({
 
   onLoad(options) {
     const bankId = options.bankId || ''
-    this.setData({ bankId, markText: motivation.getStudyTip(), markType: '' })
+    // ★ 追加模式（重新筛选）：从词库广场"学习中"卡片进入，append=1
+    this._appendMode = (options.append === '1')
+    this.setData({ bankId, bankName: decodeURIComponent(options.bankName || ''), isAppend: this._appendMode, markText: motivation.getStudyTip(), markType: '' })
     this.SAVE_KEY = `qb_exam_save_${bankId}`
     this._unknownWords = []
     this._history = []
@@ -186,6 +188,30 @@ Page({
 
     // ★ 全量词表只放在 JS 层 this._words，不传 setData（避免传输 1MB+ 数据）
     this._words = words
+
+    // ★ 追加模式：候选集 = 整本词库 − 当前计划内单词（即用户漏筛的后半段等）
+    if (this._appendMode) {
+      var appendPlanWords = dataManager.getUnknownWords(bankId) || []
+      var appendPlanIds = {}
+      for (var api = 0; api < appendPlanWords.length; api++) appendPlanIds[appendPlanWords[api].id] = true
+      this._words = words.filter(function (w) { return !appendPlanIds[w.id] })
+      this.data.totalWords = this._words.length
+      if (this._words.length === 0) {
+        wx.showModal({ title: '没有可补充的单词', content: '该词库所有单词都已在学习计划中。', showCancel: false, success: function () { wx.navigateBack() } })
+        return
+      }
+      this.setData({
+        bankName: bank.name,
+        totalWords: this.data.totalWords,
+        currentWord: this._words[0],
+        wordIndex: 0,
+        showResult: false
+      })
+      this._playWord()
+      this._updateCurrentExample()
+      return
+    }
+
     this.data.totalWords = words.length
 
     if (!this.restoreProgress()) {
@@ -654,6 +680,21 @@ Page({
 
       if (unknownWords.length === 0) {
         wx.showModal({ title: '提示', content: '没有需要学习的单词', showCancel: false })
+        return
+      }
+
+      // ★ 追加模式：合并到现有学习计划（不覆盖），完成后从原进度继续
+      if (this._appendMode) {
+        var appendRes = dataManager.appendUnknownWords(bankId, unknownWords, partCount, freqMode, noShuffle)
+        if (!appendRes.success) {
+          wx.showModal({ title: '补充失败', content: (appendRes.error || '未知错误'), showCancel: false })
+          return
+        }
+        console.log('[exam] 追加模式已补充单词:', appendRes.appended, '新增份数:', appendRes.newPartCount)
+        var appendPkg = wordBanks.getBankPkg(bankId) || 'subpkg_bank1'
+        var appendPlan = dataManager.getStudyPlan(bankId)
+        var appendCurPart = (appendPlan && appendPlan.currentPart) || 1
+        wx.redirectTo({ url: '/' + appendPkg + '/pages/study/study?part=' + appendCurPart })
         return
       }
 
