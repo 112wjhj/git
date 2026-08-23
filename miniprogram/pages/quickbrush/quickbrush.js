@@ -68,7 +68,9 @@ Page({
       const progress = dataManager.getProgress(bankId)
       list = unknownWords
         .filter(w => this._makeupTask ? true : w.part === part)  // ★ 补签任务模式：不限份，全份已学词都能刷
-        .filter(w => progress[w.id])
+        // ★ 修复（审计 S2）：只刷已学过的词（stage>0）——exam 建计划会给全部词写 stage:0 条目，
+        //   仅用存在性过滤会把大量未学词混入速刷
+        .filter(w => progress[w.id] && progress[w.id].stage > 0)
       if (this._markedMode) {
         list = list.filter(w => progress[w.id] && progress[w.id].marked)
       }
@@ -169,7 +171,12 @@ Page({
     const w = this.data.quickWords[this.data.quickIdx]
     if (w && w.word) {
       const word = w.word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
-      if (word) setTimeout(() => tts.playWord(word), 100)
+      if (word) {
+        // ★ 修复（审计 复习域 S7）：保存延时播放句柄，onUnload 清理
+        if (this._playTimer) clearTimeout(this._playTimer)
+        var self = this
+        this._playTimer = setTimeout(function () { tts.playWord(word) }, 100)
+      }
     }
   },
 
@@ -179,6 +186,16 @@ Page({
       const word = w.word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
       if (word) tts.playWord(word)
     }
+  },
+
+  /** ★ 修复（审计 复习域 S7）：退出页面停止发音、清理待执行定时器 */
+  onHide() {
+    try { if (this._playTimer) clearTimeout(this._playTimer) } catch (e) {}
+    try { tts.stop() } catch (e) {}
+  },
+  onUnload() {
+    try { if (this._playTimer) clearTimeout(this._playTimer) } catch (e) {}
+    try { tts.stop() } catch (e) {}
   },
 
   onBack() {

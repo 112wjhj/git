@@ -1,0 +1,231 @@
+<!-- 语法结构图组件：顶部 AI 图解卡 + WXML 结构化信息（时间轴/句型/标志词/例句），无匹配则不渲染 -->
+<view wx:if="{{matched}}" class="gd-wrap {{compact ? 'gd-compact' : ''}}">
+  <!-- ★ AI 图解卡：整体可视化（时间轴/结构 + 句型 + 例句 + 标志词），加载失败时降级为下方结构化信息。点击配图可收起，只看下方文字 -->
+  <view class="gd-image-wrap" wx:if="{{imgSrc && !imgError}}" bindtap="onImageTap">
+    <image wx:if="{{!imgLoading}}" class="gd-image {{collapsed ? 'gd-hidden' : ''}}" src="{{imgSrc}}" mode="widthFix" lazy-load="true" bindload="onImageLoad" binderror="onImageError" />
+    <view class="gd-image-loading" wx:if="{{imgLoading}}"><view class="gd-spin"></view>图解加载中…</view>
+    <view wx:if="{{!imgLoading && collapsed}}" class="gd-collapsed">
+      <text class="gd-collapsed-ico">📐</text>
+      <text class="gd-collapsed-text">结构图已收起，点击展开 ▾</text>
+    </view>
+    <view wx:if="{{!imgLoading && !collapsed}}" class="gd-collapse-tip">点击图片收起 ▴</view>
+  </view>
+
+  <view class="gd-head">
+    <text class="gd-name">{{title || name}}</text>
+    <text class="gd-desc">{{desc}}</text>
+  </view>
+
+  <!-- ===== 1. 时态图：时间轴定位 + 句型口诀（主信息）+ 句型构成 + 标志词 + 用法要点 ===== -->
+  <view wx:if="{{type === 'tense'}}" class="gd-body">
+    <view class="gd-tense">
+      <!-- 时间轴：分区间色块，高亮当前时态所在区间，并把时态名打在区间上 -->
+      <view class="gd-axis">
+        <view class="gd-cell {{hlBefore ? 'gd-cell-hl' : ''}}">
+          <text class="gd-cell-label">更早</text>
+          <text class="gd-cell-name" wx:if="{{hlBefore}}">{{tenseName}}</text>
+        </view>
+        <view class="gd-dir">→</view>
+        <view class="gd-cell {{hlPast ? 'gd-cell-hl' : ''}}">
+          <text class="gd-cell-label">过去</text>
+          <text class="gd-cell-name" wx:if="{{hlPast}}">{{tenseName}}</text>
+        </view>
+        <view class="gd-dir">→</view>
+        <view class="gd-cell {{hlPresent ? 'gd-cell-hl' : ''}}">
+          <text class="gd-cell-label">现在</text>
+          <text class="gd-cell-name" wx:if="{{hlPresent}}">{{tenseName}}</text>
+        </view>
+        <view class="gd-dir">→</view>
+        <view class="gd-cell {{hlFuture ? 'gd-cell-hl' : ''}}">
+          <text class="gd-cell-label">将来</text>
+          <text class="gd-cell-name" wx:if="{{hlFuture}}">{{tenseName}}</text>
+        </view>
+      </view>
+      <!-- 区间定位一句话 -->
+      <view class="gd-axis-note" wx:if="{{zoneLabel}}">📍 <text class="gd-axis-hl">{{tenseName}}</text> 落在<text class="gd-axis-hl">{{zoneLabel}}</text>这一段</view>
+
+      <!-- ★ 句型口诀（主信息，一眼看到这个时态长什么样） -->
+      <view class="gd-struc" wx:if="{{struc}}">
+        <text class="gd-struc-label">句型公式</text>
+        <text class="gd-struc-text">{{struc}}</text>
+      </view>
+
+      <!-- 句型构成：主语 + 助动词 + 动词形态（口诀的展开） -->
+      <view class="gd-formula" wx:if="{{formula.length > 0}}">
+        <view class="gd-formula-title">逐块拆解</view>
+        <view class="gd-formula-row">
+          <block wx:for="{{formula}}" wx:for-item="f" wx:for-index="fi" wx:key="fi">
+            <view class="gd-f-item {{f.s === '主语' ? 'gd-f-subj' : ''}}">
+              <text class="gd-f-main">{{f.m}}</text>
+              <text class="gd-f-sub">{{f.s}}</text>
+            </view>
+            <text class="gd-f-plus" wx:if="{{fi < formula.length - 1}}">＋</text>
+          </block>
+        </view>
+      </view>
+
+      <!-- 常见标志词 -->
+      <view class="gd-markers" wx:if="{{markers.length > 0}}">
+        <view class="gd-markers-title">常见标志词</view>
+        <view class="gd-markers-row">
+          <text class="gd-marker" wx:for="{{markers}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 用法要点 -->
+      <view class="gd-points" wx:if="{{points.length > 0}}">
+        <view class="gd-points-title">用法要点</view>
+        <view class="gd-point" wx:for="{{points}}" wx:key="*this">
+          <text class="gd-point-bullet">·</text>
+          <text class="gd-point-text">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 例句 -->
+      <view class="gd-example-block" wx:if="{{example}}">
+        <view class="gd-example-title">例句</view>
+        <text class="gd-example-text">{{example}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 2. 定语从句 ===== -->
+  <view wx:elif="{{type === 'relative'}}" class="gd-body">
+    <view class="gd-flow">
+      <view class="gd-box">
+        <text class="gd-box-tag">先行词</text>
+        <text class="gd-box-main">名词</text>
+        <text class="gd-box-sub">the book</text>
+      </view>
+      <view class="gd-arrow"><text class="gd-arrow-sym">→</text></view>
+      <view class="gd-box gd-box-mid">
+        <text class="gd-box-tag">关系代词</text>
+        <text class="gd-box-main">who / which / that</text>
+        <text class="gd-box-sub">连接 + 指代先行词</text>
+      </view>
+      <view class="gd-arrow"><text class="gd-arrow-sym">→</text></view>
+      <view class="gd-box">
+        <text class="gd-box-tag">从句</text>
+        <text class="gd-box-main">修饰先行词</text>
+        <text class="gd-box-sub">that I bought</text>
+      </view>
+    </view>
+    <view class="gd-caption">关系代词把小句"挂"到名词后，当定语修饰它：the book <text class="gd-hl">that I bought</text> is good</view>
+  </view>
+
+  <!-- ===== 3. 被动语态 ===== -->
+  <view wx:elif="{{type === 'passive'}}" class="gd-body">
+    <view class="gd-passive">
+      <view class="gd-box gd-box-receptor">
+        <text class="gd-box-tag">主语 = 动作受体</text>
+        <text class="gd-box-main">The cake</text>
+        <text class="gd-box-sub">被...的对象</text>
+      </view>
+      <view class="gd-arrow gd-arrow-left"><text class="gd-arrow-sym">← 被</text></view>
+      <view class="gd-box gd-box-mid">
+        <text class="gd-box-tag">谓语 = be + 过去分词</text>
+        <text class="gd-box-main">was eaten</text>
+        <text class="gd-box-sub">动作本身</text>
+      </view>
+      <view class="gd-arrow gd-arrow-left"><text class="gd-arrow-sym">← by</text></view>
+      <view class="gd-box">
+        <text class="gd-box-tag">施事（常省略）</text>
+        <text class="gd-box-main">the cat</text>
+        <text class="gd-box-sub">动作发出者</text>
+      </view>
+    </view>
+    <view class="gd-caption">动作的<text class="gd-hl">受体提到主语位置</text>，动词变成 be + 过去分词：The cake <text class="gd-hl">was eaten</text> (by the cat)</view>
+  </view>
+
+  <!-- ===== 4. 名词性从句 ===== -->
+  <view wx:elif="{{type === 'noun_clause'}}" class="gd-body">
+    <view class="gd-nc">
+      <view class="gd-nc-main">
+        <text class="gd-box-tag">主句</text>
+        <view class="gd-nc-row">
+          <text class="gd-nc-token">I know</text>
+          <view class="gd-box gd-box-clause">
+            <text class="gd-box-tag">从句 = 当宾语（一个名词）</text>
+            <text class="gd-box-main">that she left</text>
+            <text class="gd-box-sub">整句小句充当名词</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="gd-caption">整句小句在句子里<text class="gd-hl">当一个名词用</text>（主语/宾语/表语/同位语）：I know <text class="gd-hl">that she left</text></view>
+  </view>
+
+  <!-- ===== 5. 非谓语动词 ===== -->
+  <view wx:elif="{{type === 'nonfinite'}}" class="gd-body">
+    <view class="gd-nf">
+      <view class="gd-box gd-box-center">
+        <text class="gd-box-tag">动词（不做谓语）</text>
+        <text class="gd-box-main">learn</text>
+      </view>
+      <view class="gd-nf-branches">
+        <view class="gd-nf-branch">
+          <view class="gd-arrow-down"></view>
+          <view class="gd-box">
+            <text class="gd-box-main">to learn</text>
+            <text class="gd-box-sub">表目的 / 将来</text>
+          </view>
+        </view>
+        <view class="gd-nf-branch">
+          <view class="gd-arrow-down"></view>
+          <view class="gd-box">
+            <text class="gd-box-main">learning</text>
+            <text class="gd-box-sub">主动 / 进行</text>
+          </view>
+        </view>
+        <view class="gd-nf-branch">
+          <view class="gd-arrow-down"></view>
+          <view class="gd-box">
+            <text class="gd-box-main">learned</text>
+            <text class="gd-box-sub">被动 / 完成</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="gd-caption">动词不充当谓语，变成 to do / doing / done 修饰名词或作状语：a book <text class="gd-hl">to read</text> / the man <text class="gd-hl">standing there</text></view>
+  </view>
+
+  <!-- ===== 6. 强调句 ===== -->
+  <view wx:elif="{{type === 'emphatic'}}" class="gd-body">
+    <view class="gd-emp">
+      <view class="gd-emp-row">
+        <text class="gd-emp-token">It was</text>
+        <view class="gd-box gd-box-emp">
+          <text class="gd-box-tag">被强调部分</text>
+          <text class="gd-box-main">Tom</text>
+        </view>
+        <text class="gd-emp-token">that broke the window</text>
+      </view>
+    </view>
+    <view class="gd-caption">It is/was + <text class="gd-hl">被强调部分</text> + that + 其余，把想强调的提出来：<text class="gd-hl">It was Tom that</text> broke the window</view>
+  </view>
+
+  <!-- ===== 7. 通用兜底（句式篇/高级篇 无专属模板的语法点：状语从句/虚拟/倒装/并列/修辞/情态完成/独立主格/混合条件/介词关系代词/as/同位语/省略/插入语/not until/分词完成） ===== -->
+  <view wx:else class="gd-body">
+    <view class="gd-struc" wx:if="{{struc}}">
+      <text class="gd-struc-label">句型公式</text>
+      <text class="gd-struc-text">{{struc}}</text>
+    </view>
+    <view class="gd-example-block" wx:if="{{example}}">
+      <view class="gd-example-title">例句</view>
+      <text class="gd-example-text">{{example}}</text>
+    </view>
+    <view class="gd-markers" wx:if="{{markers.length > 0}}">
+      <view class="gd-markers-title">常见标志词</view>
+      <view class="gd-markers-row">
+        <text class="gd-marker" wx:for="{{markers}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+    <view class="gd-points" wx:if="{{points.length > 0}}">
+      <view class="gd-points-title">用法要点</view>
+      <view class="gd-point" wx:for="{{points}}" wx:key="*this">
+        <text class="gd-point-bullet">·</text>
+        <text class="gd-point-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -112,6 +112,15 @@ function setSubscribed(enabled) {
   wx.setStorageSync(KEY_SUBSCRIBED, enabled)
   if (!enabled) wx.setStorageSync(KEY_LAST_REJECT, Date.now())
   else wx.removeStorageSync(KEY_LAST_REJECT)
+  // ★ 修复（审计 复习域 S1/S2）：同步云端订阅状态——
+  //   关闭时必须把云端 review_subscribers.subscribed 置 false（否则定时触发器仍每天推送），
+  //   开启时必须 upsert（否则设置页开启后云端无记录收不到推送）
+  try {
+    wx.cloud.callFunction({
+      name: 'upsertReviewSubscriber',
+      data: { subscribed: !!enabled }
+    }).catch(function (e) { console.warn('[subscribeMessage] 同步订阅状态到云端失败:', e) })
+  } catch (e) {}
 }
 
 /** ★ 获取提醒时间（用户设置 > 自动分析 > 默认） */

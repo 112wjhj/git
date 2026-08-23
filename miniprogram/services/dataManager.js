@@ -201,7 +201,7 @@ function removeStudyPlan(bankId) {
   const id = bankId || _currentBankId
   if (!id) return
   remove(KEYS.STUDY_PLAN + id)
-  remove(KEYS.PROGRESS + id)
+  bankStorage.removeChunked(KEYS.PROGRESS + id)   // ★ P1-5：进度可能分块存储，用 removeChunked 清理主 key + 全部分块
   remove(KEYS.UNKNOWN_WORDS + id)
   remove(KEYS.HARD_WORDS + id)   // ★ 清理难词本
   bankStorage.removeBank(id)     // ★ 删除词库数据（含分块），确保重新下载最新释义
@@ -234,7 +234,15 @@ function getAllStudyPlans() {
 // ===== 单词进度 =====
 function getProgress(bankId) {
   const id = bankId || _currentBankId
-  return id ? (get(KEYS.PROGRESS + id) || {}) : {}
+  if (!id) return {}
+  // ★ P1-5 修复：大词库进度可能超单 key 1MB（专八 12197 词学到 6000+ 后必超限），
+  //   改走 bankStorage 分块读写（readChunked 兼容旧单 key 格式，超 950KB 自动分块）
+  try {
+    const p = bankStorage.readChunked(KEYS.PROGRESS + id)
+    return p || {}
+  } catch (e) {
+    return {}
+  }
 }
 /** ★ 返回某词库所有标记词（progress[wordId].marked===true）的单词面字符串数组。用于语境未掌握词池初始播种（增量同步标记词）。 */
 function getMarkedWords(bankId) {
@@ -278,8 +286,10 @@ function saveProgress(p, bankId) {
   }
 
   // ★ 关键：先保存进度本身（最高优先级）
+  //   P1-5 修复：改走 bankStorage.writeChunked —— 超 950KB 自动分块存储，
+  //   彻底解决大词库（专八/COCA/托福）进度超单 key 1MB 永远写不进的问题。
   try {
-    set(KEYS.PROGRESS + id, p)
+    bankStorage.writeChunked(KEYS.PROGRESS + id, p)
   } catch (e) {
     console.error('[dataManager] ❌ 进度保存失败（Storage 满）:', id, e.message || e)
     // ★ 即使写入失败，也不能丢内存中的进度——尝试清理后重试
@@ -297,7 +307,7 @@ function _tryClearSpaceAndRetry(bankId, progress) {
   console.log('[dataManager] 清理完成，释放:', freed, 'KB')
   if (freed > 100) {
     try {
-      set(KEYS.PROGRESS + bankId, progress)
+      bankStorage.writeChunked(KEYS.PROGRESS + bankId, progress)
       console.log('[dataManager] ✅ 清理后进度保存成功:', bankId)
     } catch (e2) {
       console.error('[dataManager] ❌ 清理后仍无法保存:', bankId)
@@ -382,7 +392,8 @@ function _emergencyCleanup() {
 function getProgressLite(bankId) {
   const id = bankId || _currentBankId
   if (!id) return {}
-  const prog = get(KEYS.PROGRESS + id) || {}
+  // ★ P1-5：进度可能分块存储，统一走 readChunked
+  const prog = bankStorage.readChunked(KEYS.PROGRESS + id) || {}
   const lite = {}
   for (const wid of Object.keys(prog)) {
     const wp = prog[wid]
@@ -623,7 +634,10 @@ const REVIEW_TYPE_MAP = { 2: '30min', 3: '12h', 4: '36h', 5: '84h', 6: '168h' }
 const REVIEW_LABELS = { '30min': '30分钟', '12h': '12小时', '36h': '36小时', '84h': '84小时', '168h': '168小时' }
 
 function calcNextReview(stage, firstStudyAt) {
-  const interval = PASS_INTERVALS[stage]
+  // ★ 修复（审计 复习域 S5）：stage 2（第2遍→第3遍）用 PASS_OFFSETS[2]=30min，
+  //   原来只查 PASS_INTERVALS（从 stage 3 起）会导致 stage-2 词返回 0 → 被 reviewCalc 修成"立即到期"，
+  //   30 分钟复习被提前到当下
+  const interval = PASS_OFFSETS[stage]
   if (!interval || !firstStudyAt) return 0
   return firstStudyAt + interval
 }
@@ -806,6 +820,19 @@ function splitIntoParts(words, n = 10, bankId, freqMode, noShuffle) {
       g.words.forEach(function(w, i) { subParts[i % g.parts].push(w) })
       subParts.forEach(function(p) { allParts.push(p) })
     })
+
+    // ★ 修复（审计 核心问题3）：份数溢出裁剪——当 n < 非空组数时（如填 1 份但有 3 个考频组），
+    //   每组至少 1 份导致 allParts.length > n，越界份（part > partCount）单词永久学不到。
+    //   将多余的尾部空组/份合并到最后一组。
+    while (allParts.length > n) {
+      var last = allParts.pop()
+      if (allParts.length > 0) {
+        allParts[allParts.length - 1] = allParts[allParts.length - 1].concat(last)
+      } else {
+        allParts.push(last)
+        break
+      }
+    }
 
     // 兜底：若因词数不足导致 allParts 少于 n，补足空份保持份号对齐
     while (allParts.length < n) allParts.push([])
@@ -1871,13 +1898,11 @@ function getStreakInfo(bankId) {
   const progress = getProgress(id)
   if (!progress) return { streakDays: 0, checkedInToday: false, todayWords: 0 }
 
-  const now = new Date()
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
-  const todayEnd = todayStart + 24 * 60 * 60 * 1000 - 1
-
   // 收集所有学习日期和今日单词数
   const studyDates = new Set()
-  let todayWords = 0
+  // ★ 修复（审计 数据安全域 S7）：todayWords 跨所有词库统计——原实现只统计当前词库，
+  //   今日在 A 词库学满打卡后切到 B 词库会显示"今日 0 词"，与打卡成功矛盾
+  let todayWords = getTodayLearnCount()
 
   for (const wordId of Object.keys(progress)) {
     const wp = progress[wordId]
@@ -1885,10 +1910,6 @@ function getStreakInfo(bankId) {
       const d = new Date(wp.firstStudyAt)
       const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
       studyDates.add(dateStr)
-
-      if (wp.firstStudyAt >= todayStart && wp.firstStudyAt <= todayEnd) {
-        todayWords++
-      }
     }
   }
 
@@ -2065,11 +2086,13 @@ function getMakeupInfo() {
   const allMissedDays = []
   try {
     const nowD = new Date()
+    nowD.setHours(0, 0, 0, 0)
     const firstD = dates.length > 0 ? new Date(dates[dates.length - 1]) : new Date(nowD.getTime() - 90 * 24 * 3600 * 1000)
-    // 从最早学习日（或 90 天前）扫到今天
+    // 从最早学习日（或 90 天前）扫到今天【不含今天】（★ 修复（审计 打卡域一般2）：今天未结束不应算缺卡，
+    //   否则"补签今天"会消耗月度额度且随后被自动清理回滚）
     let scan = new Date(firstD)
     scan.setHours(0, 0, 0, 0)
-    while (scan <= nowD) {
+    while (scan < nowD) {
       const ds = `${scan.getFullYear()}-${String(scan.getMonth() + 1).padStart(2, '0')}-${String(scan.getDate()).padStart(2, '0')}`
       if (!studyDates.has(ds)) {
         allMissedDays.push(ds)
@@ -2082,7 +2105,9 @@ function getMakeupInfo() {
 
   // ★ 修复：canMakeup 不再依赖 streakBroken（今天打卡但中间断一天时 streakBroken=false，
   //   会误判"无需补签"）——只要有紧邻缺口就允许补签（补签一次恢复一天连续）
-  const canMakeup = makeupCountThisMonth < 3 && allMissedDays.length > 0
+  // ★ 修复（审计 打卡域一般1）：同时要求 missedDays.length > 0 ——否则"只昨天学过"时
+  //   allMissedDays 有今天的记录（已在上方排除）但无紧邻缺口，完成任务后提示"暂无需补签"任务白做
+  const canMakeup = makeupCountThisMonth < 3 && missedDays.length > 0
 
   // ★ 自动清理误补签：旧版本可能把"已打卡日"误写进 makeup_days（绿变橙 bug），
   //   清理非缺卡日（有真实学习/打卡记录却标了补签的），恢复绿色
@@ -2424,7 +2449,8 @@ function createMarkedWordsBank(sourceBankId, partCount, options) {
 function clearAllData() {
   var removed = 0
   var skip = {
-    vip_status: true            // 会员缓存：云端权威，不清避免付费权益显示异常
+    vip_status: true,   // 会员缓存：云端权威，不清避免付费权益显示异常
+    themeMode: true     // ★ 修复（审计 数据管理域 N-5）：保留夜间模式偏好（原实现会误清，文案未说明）
   }
   var keys = []
   try { keys = wx.getStorageInfoSync().keys || [] } catch (e) {}
@@ -2433,9 +2459,11 @@ function clearAllData() {
     if (skip[k]) continue
     var isOur = k.indexOf('qb_') === 0 ||
       k === 'favorite_articles' || k === 'lastStudyTime' || k === 'poster_last_style' ||
-      k === 'themeMode' || k === 'guideShown' || k === 'tutorialShown' || k === 'audio_guide_shown' ||
+      k === 'guideShown' || k === 'tutorialShown' || k === 'audio_guide_shown' ||
       k === 'smart_repeat_enabled' || k === 'last_subscribe_time' || k === 'last_subscribe_reject_time' ||
-      k === 'lastGrammarSettings' || k === 'marked_words_review_progress'
+      k === 'lastGrammarSettings' ||
+      // ★ 修复（审计 复习域 S11）：带词库后缀的标记词复习进度用前缀匹配（原精确匹配永不命中 → 清空后残留）
+      k.indexOf('marked_words_review_progress') === 0
     if (!isOur) continue
     try { wx.removeStorageSync(k); removed++ } catch (e) {}
   }

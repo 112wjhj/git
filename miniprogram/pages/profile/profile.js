@@ -225,6 +225,38 @@ Page({
               showCancel: false,
               success: () => { wx.restartMiniProgram() }
             })
+          } else if (r.needConfirm) {
+            // ★ P1-9：备份早于本地数据 → 二次确认（防止旧备份覆盖新学习进度）
+            var t = '检测到云端备份早于当前设备的数据：\n'
+            if (r.backupTime) t += '· 云端备份时间：' + backupService.formatTime(r.backupTime) + '\n'
+            if (r.localLatest) t += '· 本地最近学习时间：' + backupService.formatTime(r.localLatest) + '\n\n'
+            t += '继续恢复将丢失本地较新的学习数据，确定仍要恢复吗？'
+            wx.showModal({
+              title: '备份早于本地数据',
+              content: t,
+              confirmText: '仍要恢复',
+              cancelText: '取消',
+              success: function (m2) {
+                if (!m2.confirm) return
+                wx.showLoading({ title: '恢复中...', mask: true })
+                backupService.restore(true).then(function (r2) {
+                  wx.hideLoading()
+                  if (r2 && r2.ok) {
+                    wx.showModal({
+                      title: '恢复成功',
+                      content: '数据已恢复，请重新打开小程序',
+                      showCancel: false,
+                      success: () => { wx.restartMiniProgram() }
+                    })
+                  } else {
+                    wx.showModal({ title: '恢复失败', content: (r2 && r2.error) || '请稍后重试', showCancel: false })
+                  }
+                }).catch(function () {
+                  wx.hideLoading()
+                  wx.showModal({ title: '恢复失败', content: '网络错误，请稍后重试', showCancel: false })
+                })
+              }
+            })
           } else {
             wx.showModal({ title: '恢复失败', content: r.error || '请稍后重试', showCancel: false })
           }
@@ -1184,6 +1216,13 @@ onExportBank() {
     // 未来日期 → 不处理
     if (dayObj.isFuture) return
 
+    // ★ 修复（审计 打卡域一般2）：不允许补签今天——今天未结束不算缺卡，
+    //   补签今天会消耗月度额度且随后可能被自动清理回滚
+    if (dayObj.isToday) {
+      wx.showToast({ title: '今天还没结束，先去学习吧', icon: 'none' })
+      return
+    }
+
     // 已打卡 → 提示
     if (dayObj.hasStudy) {
       wx.showToast({ title: '已打卡 ✅', icon: 'none' })
@@ -1220,11 +1259,15 @@ onExportBank() {
           wx.setStorageSync('review_subscribe_status', true)
           wx.setStorageSync('last_subscribe_time', Date.now())
           wx.removeStorageSync('last_subscribe_reject_time')
+          // ★ 修复（审计 复习域 S2）：开启提醒同步云端 upsert（否则云端无记录，收不到推送）
+          subscribeMessage.setSubscribed(true)
           self.setData({ reviewNotifyEnabled: true })
           wx.showToast({ title: '已开启复习提醒', icon: 'success' })
         } else if (res[tmplId] === 'reject') {
           wx.setStorageSync('review_subscribe_status', false)
           wx.setStorageSync('last_subscribe_reject_time', Date.now())
+          // ★ 修复（审计 复习域 S1）：拒绝授权也同步云端取消
+          subscribeMessage.setSubscribed(false)
           self.setData({ reviewNotifyEnabled: false })
           wx.showToast({ title: '已取消订阅', icon: 'none' })
         } else if (res[tmplId] === 'ban') {

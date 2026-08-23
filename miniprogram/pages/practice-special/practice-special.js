@@ -6,6 +6,7 @@
  * ★ 与云函数 GRAMMAR_LABEL_MAP 保持一致
  */
 const app = getApp()
+const grammarDiagrams = require('../../utils/grammarDiagrams')  // ★ 语法结构图库
 
 // ★ 专项训练分组（key 与云函数 GRAMMAR_LABEL_MAP 一致）
 //   multi: false = 单选（时态篇，全文统一时态，多选无意义）；true = 支持多选（句式/高级篇，可在一篇短文穿插使用）
@@ -74,7 +75,8 @@ Page({
     expandedGroups: {},   // ★ 分组折叠状态：{ '时态篇': true/false }
     selectedKeys: [],     // ★ 多选（句式篇/高级篇）已选语法 key
     maxSelect: MAX_SELECT,
-    selectedNames: []     // ★ 已选中文名（底部按钮展示用）
+    selectedNames: [],    // ★ 已选中文名（底部按钮展示用）
+    previewDiagram: null  // ★ 语法结构图预览弹层 {key, name, desc}，null=不显示
   },
 
   onLoad(options) {
@@ -153,5 +155,26 @@ Page({
     })
   },
 
-  onBack() { wx.navigateBack() }
+  onBack() { wx.navigateBack() },
+
+  /** ★ 语法结构图预览：点击"看图"弹出结构图（无图则提示，不影响勾选/跳转） */
+  onPreviewDiagram(e) {
+    var key = e.currentTarget.dataset.key
+    var name = e.currentTarget.dataset.name || ''
+    if (!key) return
+    var m = grammarDiagrams.matchGrammarDiagram(key)
+    if (!m) {
+      wx.showToast({ title: '该语法暂无结构图', icon: 'none' })
+      return
+    }
+    // ★ 用原始 key（如 present_simple）而非归一化后的 'tense'，
+    // 否则 grammar-diagram 二次匹配会丢失 aiImage / 时间轴 / 句型 / 例句
+    this.setData({ previewDiagram: { key: key, name: name || m.name, desc: m.desc } })
+  },
+
+  /** ★ 关闭结构图预览 */
+  onClosePreview() {
+    this.setData({ previewDiagram: null })
+  },
+
 })

@@ -37,6 +37,55 @@
 .gc-name { font-size: 28rpx; font-weight: 700; color: var(--color-text); display: block; }
 .gc-desc { font-size: 22rpx; color: var(--color-text-hint); margin-top: 4rpx; display: block; }
 .gc-arrow { font-size: 32rpx; color: #C7C9D9; flex-shrink: 0; }
+/* ★ 语法结构图：卡片内"看图"按钮 */
+.gc-diagram-btn {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-radius: 999rpx;
+  padding: 6rpx 14rpx;
+  margin-right: 12rpx;
+}
+.gc-diagram-btn:active { background: var(--color-primary-lighter); }
+
+/* ★ 语法结构图预览弹层（gd-popup-* 前缀，避免与页面 intro-* 说明卡冲突） */
+.gd-popup-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 10002;
+  display: flex; align-items: center; justify-content: center;
+  padding: 40rpx;
+}
+.gd-popup-card {
+  width: 100%; max-width: 640rpx;
+  background: var(--color-card);
+  border-radius: 24rpx;
+  padding: 36rpx 32rpx 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.16);
+  max-height: 86vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  position: relative;
+}
+.gd-popup-head { text-align: center; margin-bottom: 8rpx; padding: 0 48rpx; }
+.gd-popup-title { font-size: 32rpx; font-weight: 700; color: var(--color-text, #1A1A2E); }
+.gd-popup-close {
+  position: absolute; top: 20rpx; right: 24rpx;
+  font-size: 32rpx; color: var(--color-text-hint, #9CA3AF);
+  padding: 8rpx 12rpx;
+}
+.gd-popup-sub { display: block; font-size: 24rpx; color: var(--color-text-secondary, #6B7280); margin-bottom: 8rpx; line-height: 1.6; text-align: center; }
+.gd-popup-btn {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 28rpx; font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border-radius: 14rpx;
+  padding: 20rpx 0;
+}
+.gd-popup-btn:active { opacity: 0.85; }
 /* ★ 多选选中态 */
 .grammar-card.selected {
   border-color: var(--color-primary);

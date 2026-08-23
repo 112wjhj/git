@@ -124,3 +124,6 @@
     <view class="action-btn primary" bindtap="onFinish" wx:else>完成挑战</view>
   </view>
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

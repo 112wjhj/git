@@ -236,11 +236,18 @@ Page({
             var today = new Date()
             var todayStr = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate()
             try {
+              // ★ 修复（审计 AI短文域一般8）：冷启动（从群卡片点回，页面实例重建）时
+              //   _shareUnlockMode 为空串会走 else 只清热点 key，导致"解锁无效"。
+              //   稳妥做法：daily 模式清 daily，其余情况（含模式未知）两个 key 都清，保证解锁一定生效
               if (self._shareUnlockMode === 'daily') {
                 wx.setStorageSync('qb_article_daily_' + todayStr, 0)
               } else {
                 wx.setStorageSync('qb_hot_daily_' + todayStr, 0)
                 wx.setStorageSync('qb_qunidao_daily_' + todayStr, 0)  // 兼容旧 key
+                // ★ 模式未知（冷启动）时也清 daily，避免"解锁了热点但文章额度还是 0"的假失败
+                if (!self._shareUnlockMode) {
+                  wx.setStorageSync('qb_article_daily_' + todayStr, 0)
+                }
               }
             } catch (e) {}
             wx.showModal({
@@ -1210,9 +1217,13 @@ Page({
   },
 
   onGrammarToggle(e) {
-    // ★ 语法仅月卡/永久/词库解锁可用，share 试用用户不可
-    var c = getApp().vipCheck('article', dataManager.getCurrentBankId() || '')
-    if (!c.ok) {
+    // ★ 修复（审计 付费域一般6）：语法专项是付费能力——原用 vipCheck('article').ok 判断，
+    //   但 article 对免费用户恒返回 ok:true（reason:'free'）→ 拦截永不生效，免费用户可勾选语法。
+    //   改为与 isGenreVip 同口径：isPro() 或当前词库已解锁
+    var bankId = dataManager.getCurrentBankId() || ''
+    var isPro = membershipService.isPro()
+    var hasBank = bankId ? membershipService.hasBankUnlock(bankId) : false
+    if (!isPro && !hasBank) {
       this.setData({ showPaywall: true })
       return
     }
@@ -1384,6 +1395,7 @@ Page({
         }
         var prepared = aiArticleService.prepareForReader(res.data)
         this._meaningMap = prepared.meaningMap || {}
+        this._rawArticle = res.data   // ★ 修复（审计 AI短文域一般9）：保留原始文章，供收藏时序列化（prepared 无 content/sentences）
 
         this.setData({
           article: prepared,
@@ -1684,6 +1696,7 @@ Page({
     }
     var prepared = aiArticleService.prepareForReader(data)
     this._meaningMap = prepared.meaningMap || {}
+    this._rawArticle = data.article   // ★ 修复（审计 AI短文域一般9）：历史回看也保留原始文章供收藏
     this.setData({
       article: prepared,
       articleGenre: data.genre,
@@ -1747,11 +1760,14 @@ Page({
       wx.showToast({ title: '已取消收藏', icon: 'none' })
     } else {
       // 收藏
+      // ★ 修复（审计 AI短文域一般9）：用原始文章（_rawArticle）序列化——this.data.article 是
+      //   prepareForReader 的输出，不含 content/sentences/grammarHighlights，直接存会存成 undefined
+      var raw = this._rawArticle || article || {}
       list.push({
-        title: article.title,
+        title: raw.title || article.title || '',
         genre: this.data.articleGenre ? this.data.articleGenre.label : '',
         date: Date.now(),
-        article: { content: article.content || '', sentences: article.sentences || [], grammarHighlights: article.grammarHighlights || [], tenseHighlights: article.tenseHighlights || [], usedWords: article.usedWords || [], goldenLine: article.goldenLine || '' },
+        article: { content: raw.content || '', sentences: raw.sentences || [], grammarHighlights: raw.grammarHighlights || [], tenseHighlights: raw.tenseHighlights || [], usedWords: raw.usedWords || raw.usedWordsInArticle || [], goldenLine: raw.goldenLine || '' },
         genreData: this.data.articleGenre
       })
       try { wx.setStorageSync(favKey, list) } catch (e) {}
@@ -2006,14 +2022,14 @@ Page({
         var key = 'qb_pending_streak_gift_' + t
         var coupon = wx.getStorageSync(key)
         if (coupon) {
-          wx.removeStorageSync(key)
+          // ★ 修复（审计 AI短文域严重5）：不再"读取即删除"——用户点"稍后再说"关闭弹窗时
+          //   礼包会永久丢失。改为只读取，领取成功后（onStreakGiftClaim）再删除。
           return coupon
         }
       }
       // 兼容旧单键格式
       var old = wx.getStorageSync('qb_pending_streak_gift')
       if (old) {
-        wx.removeStorageSync('qb_pending_streak_gift')
         return old
       }
     } catch (e) {}
@@ -2027,6 +2043,39 @@ Page({
     var days = coupon.days || 1
     var r = membershipService.grantVipDays(days)
     this.setData({ showStreakGift: false })
+    // ★ 修复（审计 AI短文域严重5）：领取成功后才删除对应档位 key（原"读取即删除"导致
+    //   点"稍后再说"关闭弹窗时礼包永久丢失）。旧单键格式一并清理。
+    try {
+      if (coupon.tier) {
+        wx.removeStorageSync('qb_pending_streak_gift_' + coupon.tier)
+      } else {
+        wx.removeStorageSync('qb_pending_streak_gift')
+      }
+    } catch (e) {}
+    // ★ 云端落账（P0-4）：把本次奖励同步到云端 membership（bonusDays），
+    //   避免本地 grantVipDays 被 refreshFromCloud 的云端 free 态覆盖丢失。
+    //   失败不阻塞本地发放（离线/弱网降级），仅告警，下次启动刷新对齐。
+    try {
+      wx.cloud.callFunction({
+        name: 'checkinReward',
+        data: { streakDays: coupon.tier || 7 }
+      }).then(function (res) {
+        var rr = res && res.result
+        if (!rr || !rr.ok) {
+          console.warn('[ai-reader] 打卡奖励云端落账失败（本地已发放）:', rr && rr.error)
+        } else {
+          console.log('[ai-reader] 打卡奖励云端落账成功 | bonusDays:', rr.bonusDays, '| level:', rr.level)
+          // ★ 云端已写 bonusDays → 强制刷新本地会员态（以云端为准，避免被 free 态覆盖）
+          membershipService.refreshFromCloud(true).catch(function (e) {
+            console.warn('[ai-reader] 刷新云端会员态失败（已落账）:', e.message || e)
+          })
+        }
+      }).catch(function (e) {
+        console.warn('[ai-reader] 打卡奖励云端落账异常（本地已发放）:', e.message || e)
+      })
+    } catch (e) {
+      console.warn('[ai-reader] 打卡奖励云端落账调用异常（本地已发放）:', e.message || e)
+    }
     wx.showModal({
       title: '🎉 会员奖励已到账',
       content: '连续打卡奖励：' + days + ' 天会员已发放！' + (r.expireAt ? '\n当前会员有效期至 ' + self._fmtExpire(r.expireAt) : ''),

@@ -12,6 +12,7 @@
  */
 var learningSession = require('../../utils/learningSession')
 var contextPool = require('../../utils/contextPool')  // ★ 语境未掌握词池
+var coachProfile = require('../../services/coachProfile')  // ★ 判分回灌学习档案
 
 var COMMON_WORDS = ['the', 'a', 'an', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'can', 'could', 'should', 'may', 'might', 'must', 'shall', 'to', 'of', 'in', 'on', 'at', 'by', 'for', 'with', 'from', 'as', 'into', 'about', 'but', 'or', 'and', 'if', 'so', 'no', 'not', 'too', 'very', 'just', 'also', 'only', 'than', 'then', 'when', 'how', 'what', 'who', 'where', 'why', 'which', 'this', 'that', 'these', 'those', 'it', 'its', 'he', 'she', 'they', 'we', 'you', 'i', 'my', 'your', 'his', 'her', 'our', 'their', 'me', 'him', 'them', 'us', 'some', 'any', 'all', 'each', 'every', 'both', 'few', 'more', 'most', 'other', 'such', 'own', 'same', 'out', 'up', 'down', 'over', 'under', 'again', 'once', 'here', 'there', 'now', 'one', 'two', 'go', 'get', 'got', 'make', 'made', 'take', 'took', 'come', 'came', 'see', 'saw', 'know', 'knew', 'think', 'thought', 'say', 'said', 'tell', 'told', 'give', 'gave', 'let', 'put', 'run', 'set', 'try', 'ask', 'seem', 'feel', 'leave', 'call', 'good', 'new', 'first', 'last', 'long', 'great', 'little', 'own', 'old', 'right', 'big', 'high', 'different', 'small', 'large', 'next', 'early', 'young', 'important', 'few', 'public', 'bad', 'same', 'able']
 
@@ -389,6 +390,43 @@ Page({
       poolResults.push({ word: blankWords[pi].answer, correct: results[pi].correct })
     }
     contextPool.applyClozeResults(this.data.bankId, poolResults)
+
+    // ★ 判分回灌学习档案：本次练习成绩写入（供 AI 伙伴客观校准，防重复提交）
+    if (!setData.submitted) {
+      var wrongWords = []
+      for (var wi = 0; wi < blankWords.length; wi++) {
+        if (!results[wi].correct) wrongWords.push(blankWords[wi].answer)
+      }
+      var ad = this._articleData || {}
+      var gKey = ad.grammar || ''
+      var gName = ad.grammarLabel || gKey   // 优先中文名，可读性更好
+      var rate = total ? correctCount / total : 0
+      coachProfile.addRecentResult({
+        grammar: gName,
+        score: correctCount,
+        total: total,
+        rate: rate,
+        wrongWords: wrongWords,
+        usedWords: blankWords.map(function (b) { return b.answer }),
+        time: Date.now()
+      })
+      // ★ 低分语法点同步沉淀为"薄弱点"事实（正确率 <70%），供长期档案分节引用
+      if (gName && rate < 0.7) {
+        coachProfile.addFacts([{
+          kind: 'weakness',
+          theme: gName,
+          text: gName + ' 练习正确率 ' + Math.round(rate * 100) + '%，仍需加强'
+        }])
+      }
+      // ★ 高分语法点同步沉淀为"已掌握项"事实（正确率 ≥85%），补齐掌握分节数据源
+      if (gName && rate >= 0.85) {
+        coachProfile.addFacts([{
+          kind: 'mastered',
+          theme: gName,
+          text: gName + ' 练习正确率 ' + Math.round(rate * 100) + '%，已基本掌握'
+        }])
+      }
+    }
 
     var total = blankWords.length
     var scoreText = ''

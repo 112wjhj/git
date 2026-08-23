@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "选择单词",
-  "usingComponents": {}
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab"
+  }
 }

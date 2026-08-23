@@ -12,8 +12,9 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const https = require('https')
 const { callAI } = require('./aiProvider')
 
-
-
+// ★ 安全修复（审计 数据管理域 S-2）：本函数会触发最多 50 次 AI 调用并覆盖共享例句文件，
+//   必须仅限管理员调用——入口校验 openid 白名单（环境变量 ADMIN_OPENIDS，逗号分隔，勿硬编码真实 openid）
+const ADMIN_OPENIDS = (process.env.ADMIN_OPENIDS || '').split(',').map(function (s) { return s.trim() }).filter(Boolean)
 
 // 复用 aiFixExample 的调用逻辑
 
@@ -21,7 +22,13 @@ const { callAI } = require('./aiProvider')
 // 从 audit_final.py 的排查结果提取：
 // 1. 例句不含该单词的（88个）
 // 2. 例句含义与释义不匹配的（3131个，取核心释义中最常用的场景）
-const FIX_LIST = require('./fix_list.json')
+// ★ 修复（审计 数据管理域 S-3）：fix_list.json 缺失时降级为空清单，避免模块加载即崩溃
+let FIX_LIST = { '需修复列表': [] }
+try {
+  FIX_LIST = require('./fix_list.json')
+} catch (e) {
+  console.warn('[batchFixExamples] fix_list.json 缺失，以空清单运行（仅测试鉴权）:', e.message || e)
+}
 
 /** JSON 容错解析 */
 function parseJSON(text) {
@@ -82,6 +89,12 @@ async function generateExample(word, meaning, pos) {
 }
 
 exports.main = async (event) => {
+  // ★ 安全修复（审计 数据管理域 S-2）：管理员白名单校验（防止任意用户触发 50 次 AI 调用并覆盖共享例句）
+  const callerOpenid = cloud.getWXContext().OPENID || ''
+  if (ADMIN_OPENIDS.indexOf(callerOpenid) < 0) {
+    console.warn('[batchFixExamples] 非管理员调用被拒绝:', callerOpenid)
+    return { ok: false, error: '无权限' }
+  }
   const { mode } = event || {}  // mode: 'test' | 'full' | 'not_contain_only'
   
   var fixItems = FIX_LIST['需修复列表'] || []

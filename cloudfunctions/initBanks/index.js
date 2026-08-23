@@ -98,6 +98,15 @@ exports.main = async (event) => {
 
   console.log('[initBanks] 开始初始化，共', FILES.length, '个文件')
 
+  // ★ 安全修复（审计 数据管理域 G-4）：全量上传是管理操作，仅限管理员（环境变量 ADMIN_OPENIDS）。
+  //   只读 action（getStaticData/getCommonExamples）保持对客户端开放。
+  const callerOpenid = cloud.getWXContext().OPENID || ''
+  const ADMIN_OPENIDS = (process.env.ADMIN_OPENIDS || '').split(',').map(function (s) { return s.trim() }).filter(Boolean)
+  if (ADMIN_OPENIDS.indexOf(callerOpenid) < 0) {
+    console.warn('[initBanks] 非管理员触发全量上传被拒绝:', callerOpenid)
+    return { ok: false, error: '无权限' }
+  }
+
   // 预加载所有 JSON
   const items = []
   for (const id of FILES) {

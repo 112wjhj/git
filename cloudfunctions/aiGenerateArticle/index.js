@@ -398,6 +398,20 @@ exports.main = async function (event, context) {
   var T0 = Date.now()
   console.log('[aiGenerateArticle] ===== 开始 =====')
 
+  // ★ 服务端鉴权（P0-3）：AI 短文每日免费 1 篇、漫威热点每日 1 次，会员/词库解锁不限；额度云端原子计数
+  try {
+    var auth = require('./authService')
+    var bankId = event.bankId || ''
+    var isHot = event.genreKey === 'marvel'   // ★ 漫威热点单独计额（与前端 _checkHotQuota 口径一致）
+    var quota = await auth.consumeQuota(isHot ? 'hot' : 'article', 1, bankId)
+    if (!quota.ok) {
+      return { ok: false, error: quota.error || (isHot ? '今日热点免费次数已用完' : '今日免费次数已用完'), code: quota.code || 'QUOTA' }
+    }
+    console.log('[aiGenerateArticle] 额度校验通过 | openid:', quota.openid, '| hot:', isHot, '| quotaLeft:', quota.quotaLeft)
+  } catch (authErr) {
+    console.warn('[aiGenerateArticle] 鉴权模块异常（放行）:', authErr.message || authErr)
+  }
+
   var taskId = event.taskId || ('ai_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8))
   var words = event.words
   var genreKey = event.genreKey
@@ -405,11 +419,7 @@ exports.main = async function (event, context) {
   var lifeStory = event.lifeStory || null  // ★ 人生体验风格：身份剧本（label/plot/mood/type）
   var count = event.count || 30
   var grammar = event.grammar || []
-  var useGateway = !!event.useGateway  // ★ 用户确认后走资源点
-
-  if (useGateway) {
-    require('./aiProvider').enableGateway()
-  }
+  // ★ 纯网关模式：aiProvider.callAI 已直接走资源点，无需 enableGateway 开关
 
   if (!words || !Array.isArray(words) || words.length === 0) {
     return { ok: false, error: '缺少单词列表' }

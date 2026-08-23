@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "设置",
   "usingComponents": {
-    "paywall": "/components/paywall/index"
+    "paywall": "/components/paywall/index",
+    "coach-fab": "/components/coach-fab/coach-fab"
   }
 }

@@ -163,3 +163,6 @@
                bank-id="{{bankId}}"
                bind:confirm="onPartConfirm" bind:close="onPartPickerClose" />
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

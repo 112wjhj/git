@@ -11,6 +11,7 @@ const tenseMap = require('../../utils/tenseMap')
 const learningSession = require('../../utils/learningSession')
 const contextPool = require('../../utils/contextPool')  // ★ 语境未掌握词池
 const aiArticleService = require('../../services/aiArticleService')  // ★ 漫威角色列表
+const grammarDiagrams = require('../../utils/grammarDiagrams')  // ★ 语法结构图库
 
 // ★ 语法中英文映射（内联，避免外部文件缓存问题）
 var GRAMMAR_MAP = {
@@ -79,7 +80,10 @@ Page({
     notePopup: { show: false, sentenceIdx: -1, text: '' },
     sessionId: '',
     isStep2: false,
-    isReview: false
+    isReview: false,
+    // ★ 语法结构图
+    diagramOpen: {},        // {sentenceIdx_grammarIdx: true} 精讲卡片内折叠状态
+    introDiagram: null      // 专项训练前导图 {key, name, desc}，null=不显示
   },
 
   _allWords: [],
@@ -104,16 +108,35 @@ Page({
     // ★ 支持外部指定默认风格（如"真题风格短文"入口传入 genre=真题 key）
     var presetGenre = options.genre || ''
     var defaultGenre = (genres[0] && genres[0].key) || 'story'
-    var defaultLabel = ''
+    var matchedLabel = ''
     for (var gi = 0; gi < genres.length; gi++) {
-      if (genres[gi].key === presetGenre) { defaultGenre = presetGenre; defaultLabel = genres[gi].label; break }
+      if (genres[gi].key === presetGenre) { defaultGenre = presetGenre; matchedLabel = genres[gi].label; break }
     }
-    if (!defaultLabel) {
-      defaultLabel = options.genreLabel ? decodeURIComponent(options.genreLabel) : defaultGenre
-    }
+    // ★ 入口传入的具体模板名（如"故事星球·旅行"）优先作为展示名，比通用风格名更贴合推荐
+    var defaultLabel = options.genreLabel ? decodeURIComponent(options.genreLabel) : (matchedLabel || defaultGenre)
+    // ★ 漫威为会员专属：从教练/其它入口带进来也需拦截，非会员退回普通风格（与 onGenreSelect 一致）
     var isGenreVip = false
     try { isGenreVip = getApp().vipCheck('context', this.data.bankId || '').ok } catch (e) {}
+    if (defaultGenre === 'marvel' && !isGenreVip) {
+      defaultGenre = (genres[0] && genres[0].key) || 'story'
+      defaultLabel = (genres[0] && genres[0].label) || defaultGenre
+    }
     this.setData({ genres: genres, selectedGenre: defaultGenre, genreLabel: defaultLabel, isGenreVip: isGenreVip, marvelRoles: aiArticleService.MARVEL_ROLES || [] })
+
+    // ★ 专项训练前导图：带 grammar 参数进入（专项训练/教练推荐跳转）且匹配到结构图 → 先弹图作"先行组织者"
+    if (this.data.specialGrammar) {
+      // 支持多选（逗号分隔）：逐个匹配，取第一个命中（多选时弹第一张图引导）
+      var gParts = String(this.data.specialGrammar).split(',').map(function (p) { return p.trim() }).filter(Boolean)
+      var introDm = null
+      for (var gi2 = 0; gi2 < gParts.length; gi2++) {
+        introDm = grammarDiagrams.matchGrammarDiagram(gParts[gi2])
+        if (introDm) break
+      }
+      if (introDm) {
+        var introName = this.data.specialGrammarLabel || introDm.name
+        this.setData({ introDiagram: { key: introDm.key, name: introName, desc: introDm.desc } })
+      }
+    }
     // 步骤2/回顾模式：从学习流加载已有文章
     if ((this.data.isStep2 || this.data.isReview) && this.data.sessionId) {
       var sessions = learningSession.getSessions(this.data.bankId)
@@ -220,6 +243,27 @@ Page({
       wx.showToast({ title: '没有可用的未使用单词', icon: 'none' })
       return
     }
+    // ★ P1-7 修复：语境练习场为付费功能，生成前统一 vipCheck（与 practice 主页拦截同口径），
+    //   堵住"教练推荐/分享链接直跳 practice-article 绕过付费墙"的漏洞
+    try {
+      var vipOk = getApp().vipCheck('context', this.data.bankId || '').ok
+      if (!vipOk) {
+        this.setData({ generating: false })
+        wx.hideLoading()
+        wx.showModal({
+          title: '开通会员',
+          content: '语境练习场是会员功能，开通会员或解锁当前词库后可无限使用',
+          confirmText: '去开通',
+          cancelText: '暂不',
+          success: function (m) {
+            if (m.confirm) {
+              try { wx.navigateTo({ url: '/pages/settings/settings?openVip=1' }) } catch (e) {}
+            }
+          }
+        })
+        return
+      }
+    } catch (e) { /* vipCheck 异常不阻塞生成（服务端还有 authService 兜底） */ }
     this.setData({ generating: true, errorMsg: '', article: null })
     wx.showLoading({ title: 'AI 正在创作...', mask: true })
     var useGateway = !!this._useGatewayAndRetry
@@ -277,6 +321,27 @@ Page({
           })
           this.setData({ generating: false })
         } else {
+          // ★ 服务端鉴权拒绝（P1-7）：提示开通会员 / 额度已用完
+          if (r.code === 'PAYWALL') {
+            this.setData({ generating: false })
+            wx.showModal({
+              title: '开通会员',
+              content: r.error || '语境练习场是会员功能，开通会员或解锁当前词库后可无限使用',
+              confirmText: '去开通',
+              cancelText: '暂不',
+              success: function (m) {
+                if (m.confirm) {
+                  try { wx.navigateTo({ url: '/pages/settings/settings?openVip=1' }) } catch (e) {}
+                }
+              }
+            })
+            return
+          }
+          if (r.code === 'QUOTA') {
+            this.setData({ generating: false })
+            wx.showToast({ title: r.error || '今日免费次数已用完', icon: 'none' })
+            return
+          }
           this.setData({ generating: false, errorMsg: errMsg })
         }
       }
@@ -364,20 +429,24 @@ Page({
       var phrases = []   // ★ 本句语法搭配短语（词组级高亮用）
 
       ;(grammarMap[key] || []).forEach(function (g) {
+        var dm = grammarDiagrams.matchGrammarDiagram(g.grammar)  // ★ 匹配结构图（key/全称/中文名均可）
         grammar.push({
           name: grammarToChinese(g.grammar),
           phrase: g.phrase || '',   // ★ 具体搭配（如 "must have studied"），前端词组高亮 + 知识卡片展示
           explanation: g.explanation || '',
-          example: g.example || ''
+          example: g.example || '',
+          diagramKey: dm ? dm.key : ''   // ★ 结构图 key（空=无图，卡片不显示图入口）
         })
         if (g.phrase) phrases.push(g.phrase)
       })
       // ★ 时态名称转中文
       ;(tenseMapRaw[key] || []).forEach(function (t) {
+        var dmT = grammarDiagrams.matchGrammarDiagram(t.tense)  // ★ 时态也匹配结构图（时间轴）
         tense.push({
           name: tenseMap.toChinese(t.tense),
           explanation: t.explanation || '',
-          example: t.example || ''
+          example: t.example || '',
+          diagramKey: dmT ? dmT.key : ''   // ★ 时态结构图 key（空=无图）
         })
       })
       ;(patternMap[key] || []).forEach(function (p) {
@@ -393,11 +462,17 @@ Page({
 
       var labelGroups = { grammar: grammar, tense: tense, pattern: pattern }
 
+      // ★ 句子精讲配套结构图：优先用本句首个语法点，其次时态；为空则精讲不显示图
+      var analysisDiagramKey = grammar.length && grammar[0].diagramKey
+        ? grammar[0].diagramKey
+        : (tense.length && tense[0].diagramKey ? tense[0].diagramKey : '')
+
       return {
         en: s.en, zh: s.zh,
         tokens: self._markPhrases(self._tokenizeSentence(s.en, bankWordSet), phrases),
         labelGroups: labelGroups,
-        analysis: self._generateAnalysis(labelGroups)
+        analysis: self._generateAnalysis(labelGroups),
+        analysisDiagramKey: analysisDiagramKey
       }
     })
     return article
@@ -497,6 +572,21 @@ Page({
     this.setData({ showAllCards: !this.data.showAllCards, individualCardIdx: -1 })
   },
 
+  /* ★ 语法结构图：精讲卡片内折叠切换（key = 句子idx_语法idx） */
+  onToggleDiagram(e) {
+    var key = e.currentTarget.dataset.key
+    if (!key) return
+    var open = Object.assign({}, this.data.diagramOpen)
+    if (open[key]) delete open[key]
+    else open[key] = true
+    this.setData({ diagramOpen: open })
+  },
+
+  /* ★ 专项训练前导图：关闭 */
+  onCloseIntro() {
+    this.setData({ introDiagram: null })
+  },
+
   /** ★ 核心单词收起/展开 */
   onToggleCoreWords() {
     this.setData({ showAllCoreWords: !this.data.showAllCoreWords })
@@ -540,7 +630,10 @@ Page({
       usedWordsInArticle: this.data.article.usedWordsInArticle,
       usedWords: this.data.article.usedWords,
       bankId: this.data.bankId,
-      bankName: this.data.bankName
+      bankName: this.data.bankName,
+      // ★ 专项语法回灌：从专项训练入口带入的 grammar，供完形提交后写进学习档案
+      grammar: this.data.specialGrammar || '',
+      grammarLabel: this.data.specialGrammarLabel || ''
     }
     wx.navigateTo({ url: '/pages/practice-cloze/practice-cloze?sessionId=' + this.data.sessionId + '&bankId=' + this.data.bankId })
   },

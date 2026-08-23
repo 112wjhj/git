@@ -9,7 +9,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "aiDialogue",
@@ -17,7 +20,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "aiFixExample",
@@ -25,7 +31,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "batchFixExamples",
@@ -33,7 +42,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "aiGenerateArticle",
@@ -41,7 +53,10 @@
       "memorySize": 1024,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "aiGenerateWordDetail",
@@ -49,7 +64,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "aiSentenceChallenge",
@@ -57,7 +75,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "aiWordDetail",
@@ -65,7 +86,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "unlockContent",
@@ -81,7 +105,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     },
     {
       "name": "aiTest",
@@ -169,6 +196,17 @@
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main"
+    },
+    {
+      "name": "aiStudyCoach",
+      "timeout": 60,
+      "memorySize": 1024,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "envVariables": {
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+      }
     }
   ]
 }

@@ -1,0 +1,59 @@
+<view class="coach-page">
+  <view class="coach-head">
+    <image class="coach-avatar" src="/images/icons/chat.png" mode="aspectFit" />
+    <view class="coach-name">学习伙伴</view>
+    <view class="coach-tag">AI 生成 · 仅供参考</view>
+  </view>
+
+  <scroll-view class="coach-body" scroll-y scroll-into-view="{{toView}}" scroll-with-animation>
+    <view wx:if="{{diagnosis}}" class="diag-card">
+      <view class="diag-title">伙伴看你的情况</view>
+      <view class="diag-text">{{diagnosis}}</view>
+      <view wx:if="{{level}}" class="diag-level">当前水平：{{level}}</view>
+    </view>
+
+    <view wx:if="{{recommendations.length}}" class="steps-card">
+      <view class="steps-title">用学过的单词练起来</view>
+      <view wx:for="{{recommendations}}" wx:key="index" class="step-item" bindtap="onRecommendTap" data-index="{{index}}">
+        <view class="step-info">
+          <view class="step-action">{{index + 1}}. {{item.title}}</view>
+          <view wx:if="{{item.howTo}}" class="step-why">{{item.howTo}}</view>
+          <view wx:if="{{item.template}}" class="step-tpl">推荐模版：{{item.template}}</view>
+        </view>
+        <view class="step-go">去试试 →</view>
+      </view>
+    </view>
+
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="bubble {{item.role === 'user' ? 'mine' : 'theirs'}}">{{item.content}}</view>
+    </block>
+
+    <view wx:if="{{practiceHint}}" class="practice-hint" bindtap="onGoPractice">
+      <view class="ph-text">想直接看这种语法在短文里怎么用？去「语境练习场」动手练一练 →</view>
+    </view>
+
+    <view wx:if="{{loading && messages.length === 0 && !diagnosis}}" class="coach-loading">正在了解你的学习情况…</view>
+    <view wx:if="{{loading && messages.length > 0}}" class="bubble theirs typing">伙伴正在输入…</view>
+    <view wx:if="{{errorMsg}}" class="coach-error">{{errorMsg}} <text class="coach-retry" bindtap="onRetry">重试</text></view>
+
+    <view id="coachBottom" class="coach-bottom-anchor"></view>
+  </scroll-view>
+
+  <!-- ★ 免费每日对话额度提示（会员不显示；用完只显示升级条，避免与"已用完"重复） -->
+  <view wx:if="{{quotaLeft > 0}}" class="quota-bar">
+    <text class="quota-text">今日免费对话剩余 {{quotaLeft}} 次</text>
+    <text class="quota-upgrade" bindtap="onOpenPaywall">升级无限 →</text>
+  </view>
+  <view wx:if="{{quotaExhausted}}" class="quota-exhausted" bindtap="onOpenPaywall">
+    <text class="qe-text">🚀 今日免费次数已用完，升级会员解锁无限 AI 对话</text>
+    <text class="qe-go">去升级 →</text>
+  </view>
+
+  <view class="coach-input-bar">
+    <textarea class="coach-input" value="{{inputValue}}" bindinput="onInput" placeholder="聊聊语法，或问我怎么用这个小程序～" auto-height maxlength="500" />
+    <view class="coach-send {{loading ? 'disabled' : ''}}" bindtap="onSend">发送</view>
+  </view>
+
+  <!-- ★ 升级弹窗：AI 无限畅聊 -->
+  <paywall show="{{showPaywall}}" feature="default" bind:paid="onPaywallPaid" bind:close="onPaywallClose" />
+</view>

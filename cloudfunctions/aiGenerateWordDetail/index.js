@@ -36,6 +36,18 @@ function parseJSON(text) {
 
 exports.main = async (event) => {
   const { words, wordGroup } = event
+
+  // ★ 服务端鉴权（P0-3）：联想记忆+地道例句为付费详解（会员/词库解锁）
+  try {
+    const auth = require('./authService')
+    const g = await auth.requireMember(event.bankId)
+    if (!g.ok) {
+      return { success: false, error: g.error || '需开通会员', code: g.code || 'PAYWALL' }
+    }
+  } catch (authErr) {
+    console.warn('[aiGenerateWordDetail] 鉴权模块异常（放行）:', authErr.message || authErr)
+  }
+
   if (!words || !Array.isArray(words) || words.length === 0) {
     return { success: false, error: '缺少 words' }
   }

@@ -803,6 +803,50 @@
 }
 
 /* ============================================
+   6.5️⃣ 空态 — 无到期单词
+   ============================================ */
+.empty-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 32rpx;
+}
+.empty-card {
+  width: 100%;
+  max-width: 480rpx;
+  background: var(--color-card);
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  text-align: center;
+  box-shadow: var(--shadow-elevated);
+}
+.empty-icon-wrap {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: var(--color-primary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20rpx;
+}
+.empty-icon { font-size: 48rpx; }
+.empty-title { display: block; font-size: 32rpx; font-weight: 700; color: var(--color-text); }
+.empty-desc { display: block; font-size: 26rpx; color: var(--color-text-hint); margin-top: 12rpx; line-height: 1.6; }
+.empty-btn {
+  margin-top: 28rpx;
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  padding: 18rpx 56rpx;
+  border-radius: 999rpx;
+}
+.empty-btn:active { opacity: 0.85; }
+
+/* ============================================
    7️⃣ 完成面板 — 庆祝动画
    ============================================ */
 .done-area {

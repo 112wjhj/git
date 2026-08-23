@@ -111,11 +111,12 @@ function clearDebugData() {
   try {
     const info = wx.getStorageInfoSync()
     const keys = info.keys || []
+    const bankStorage = require('./bankStorage')
     for (const k of keys) {
-      if (k.startsWith('qb_progress_')) {
-        const raw = wx.getStorageSync(k)
-        if (raw) {
-          const progress = JSON.parse(raw)
+      if (k.startsWith('qb_progress_') && !/__\d+$/.test(k)) {
+        // ★ P1-5：进度可能分块存储，统一走 readChunked/writeChunked
+        const progress = bankStorage.readChunked(k)
+        if (progress && typeof progress === 'object') {
           let modified = false
           Object.keys(progress).forEach(function (wid) {
             if (progress[wid]._debug) {
@@ -124,7 +125,7 @@ function clearDebugData() {
               cleared++
             }
           })
-          if (modified) wx.setStorageSync(k, JSON.stringify(progress))
+          if (modified) bankStorage.writeChunked(k, progress)
         }
       }
     }

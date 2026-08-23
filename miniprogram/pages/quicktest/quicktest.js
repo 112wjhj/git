@@ -83,6 +83,11 @@ Page({
 
   onUnload() {
     if (this._timer) clearInterval(this._timer)
+    // ★ 修复（审计 UI域 G8）：清理反馈定时器（2.5s 跳题），防止页面卸载后仍对已卸载页面 setData + 播放
+    if (this._feedbackTimer) clearTimeout(this._feedbackTimer)
+    if (this._playTimer) clearTimeout(this._playTimer)
+    // ★ 停止发音（审计 速刷域 G1）
+    try { require('../../services/ttsService').stop() } catch (e) {}
   },
 
   loadQuiz() {
@@ -99,7 +104,8 @@ Page({
       const unknownWords = dataManager.getUnknownWords(bankId) || []
       const learnProgress = dataManager.getProgress(bankId)
       poolWords = unknownWords
-      quizWords = unknownWords.filter(w => learnProgress[w.id])
+      // ★ 修复（审计 S2）：只抽已学过的词（stage>0）
+      quizWords = unknownWords.filter(w => learnProgress[w.id] && learnProgress[w.id].stage > 0)
       emptyTitle = '暂无已学单词'
       emptyMsg = '请先学习单词再来自测'
     } else if (this._markedMode) {
@@ -122,8 +128,8 @@ Page({
       const unknownWords = dataManager.getUnknownWords(bankId) || []
       const learnProgress = dataManager.getProgress(bankId)
       poolWords = unknownWords
-      // ★ 只取已学过的单词（progress 中有记录的）
-      quizWords = unknownWords.filter(w => w.part === this._part && learnProgress[w.id])
+      // ★ 只取已学过的单词（stage>0，审计 S2：仅存在性会把 stage:0 未学词混入）
+      quizWords = unknownWords.filter(w => w.part === this._part && learnProgress[w.id] && learnProgress[w.id].stage > 0)
       emptyTitle = '暂无已学单词'
       emptyMsg = '请先学习这一份的单词再来自测'
     } else {
@@ -229,7 +235,12 @@ Page({
     var q = this.data.currentQ
     if (q && q.word) {
       var word = q.word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
-      if (word) setTimeout(function () { tts.playWord(word) }, 150)
+      if (word) {
+        // ★ 修复（审计 速刷域 G1）：保存延时播放句柄，onUnload 清理（页面卸载后不再播放）
+        if (this._playTimer) clearTimeout(this._playTimer)
+        var self = this
+        this._playTimer = setTimeout(function () { tts.playWord(word) }, 150)
+      }
     }
   },
 

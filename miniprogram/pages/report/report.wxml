@@ -226,3 +226,6 @@
   <paywall show="{{showPaywall}}" feature="article" bind:paid="onPaywallPaid" bind:close="onPaywallClose" />
 
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

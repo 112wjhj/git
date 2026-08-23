@@ -60,6 +60,7 @@
           <view class="kc-section">
             <text class="kc-label">句子精讲</text>
             <text class="kc-analysis">{{item.analysis}}</text>
+            <grammar-diagram wx:if="{{item.analysisDiagramKey}}" grammar-key="{{item.analysisDiagramKey}}" compact="{{true}}" />
           </view>
         </block>
       </view>
@@ -107,6 +108,7 @@
         <text class="grammar-list-type">{{item.type}}</text>
         <text class="grammar-list-sentence">{{item.sentence}}</text>
         <text class="grammar-list-explanation" wx:if="{{item.explanation}}">{{item.explanation}}</text>
+        <grammar-diagram wx:if="{{item.diagramKey}}" grammar-key="{{item.diagramKey}}" compact="{{true}}" />
       </view>
     </view>
   </view>
@@ -122,6 +124,7 @@
         <text class="grammar-list-type tense-type">{{item.type}}</text>
         <text class="grammar-list-sentence">{{item.sentence}}</text>
         <text class="grammar-list-explanation" wx:if="{{item.explanation}}">{{item.explanation}}</text>
+        <grammar-diagram wx:if="{{item.diagramKey}}" grammar-key="{{item.diagramKey}}" compact="{{true}}" />
       </view>
     </view>
   </view>
@@ -157,3 +160,6 @@
     <text class="wp-meaning empty" wx:else>该单词不在你的词库中</text>
   </view>
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

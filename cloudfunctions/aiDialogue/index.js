@@ -29,6 +29,17 @@ var GENRE_ROLES = {
 exports.main = async (event) => {
   var { articleTitle, articleContent, coreWords, genre, dialogueHistory, userMessage } = event
 
+  // ★ 服务端鉴权（P0-3）：情景对话为语境练习场付费功能（会员/词库解锁）
+  try {
+    var auth = require('./authService')
+    var g = await auth.requireMember(event.bankId)
+    if (!g.ok) {
+      return { ok: false, error: g.error || '需开通会员', code: g.code || 'PAYWALL' }
+    }
+  } catch (authErr) {
+    console.warn('[aiDialogue] 鉴权模块异常（放行）:', authErr.message || authErr)
+  }
+
   var words = coreWords || []
   var wordStr = words.join(', ')
   var genreInfo = GENRE_ROLES[genre] || GENRE_ROLES.story

@@ -1,0 +1,290 @@
+/* 语法结构图组件样式：纯 view 布局，暗色模式走 theme 变量 */
+.gd-wrap {
+  padding: 24rpx;
+  background: var(--color-card-warm, #FFFEFF);
+  border: 1rpx solid var(--color-border, #E2E8F0);
+  border-radius: 18rpx;
+  margin: 12rpx 0;
+}
+.gd-compact { padding: 14rpx; margin: 8rpx 0; }
+
+.gd-head { margin-bottom: 18rpx; text-align: center; }
+.gd-name { font-size: 34rpx; font-weight: 800; color: var(--color-primary, #6366F1); }
+.gd-desc { display: block; font-size: 24rpx; color: var(--color-text-hint, #94A3B8); margin-top: 6rpx; line-height: 1.5; }
+.gd-compact .gd-head { margin-bottom: 12rpx; }
+.gd-compact .gd-name { font-size: 28rpx; }
+.gd-compact .gd-desc { font-size: 21rpx; }
+
+.gd-body { padding: 6rpx 0 2rpx; }
+
+/* ===== 通用盒子 ===== */
+.gd-box {
+  background: var(--color-card, #FFFFFF);
+  border: 1.5rpx solid var(--color-primary-light, #EDE9FE);
+  border-radius: 12rpx;
+  padding: 10rpx 14rpx;
+  text-align: center;
+  min-width: 0;
+}
+.gd-box-tag { display: block; font-size: 20rpx; color: var(--color-text-hint, #94A3B8); margin-bottom: 4rpx; }
+.gd-box-main { display: block; font-size: 24rpx; font-weight: 600; color: var(--color-text, #1E293B); word-break: break-all; }
+.gd-box-sub { display: block; font-size: 20rpx; color: var(--color-text-secondary, #64748B); margin-top: 4rpx; }
+.gd-box-mid { border-color: var(--color-primary, #6366F1); }
+.gd-compact .gd-box { padding: 8rpx 10rpx; border-radius: 10rpx; }
+.gd-compact .gd-box-main { font-size: 22rpx; }
+.gd-compact .gd-box-tag, .gd-compact .gd-box-sub { font-size: 18rpx; }
+
+.gd-caption { font-size: 22rpx; color: var(--color-text-secondary, #64748B); margin-top: 14rpx; line-height: 1.6; }
+.gd-hl { color: var(--color-primary, #6366F1); font-weight: 600; }
+.gd-compact .gd-caption { font-size: 20rpx; margin-top: 10rpx; }
+
+/* ===== 横向流程（定语从句/被动） ===== */
+.gd-flow, .gd-passive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gd-flow .gd-box, .gd-passive .gd-box { flex: 1; }
+.gd-arrow { flex-shrink: 0; padding: 0 8rpx; }
+.gd-arrow-sym { font-size: 30rpx; color: var(--color-primary, #6366F1); font-weight: 700; }
+.gd-arrow-left { padding: 0 6rpx; }
+.gd-compact .gd-arrow { padding: 0 4rpx; }
+.gd-compact .gd-arrow-sym { font-size: 24rpx; }
+
+/* ===== 时态图 ===== */
+.gd-tense { padding: 6rpx 2rpx; }
+
+/* 时间轴：分区间色块 */
+.gd-axis {
+  display: flex;
+  align-items: stretch;
+  margin: 0 2rpx;
+}
+.gd-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  background: var(--color-fill, #F3F4F6);
+  border: 2rpx solid var(--color-border, #E2E8F0);
+  border-radius: 14rpx;
+  padding: 16rpx 6rpx;
+  position: relative;
+  transition: all 0.2s;
+}
+.gd-cell-hl {
+  background: var(--color-primary, #6366F1);
+  border-color: var(--color-primary, #6366F1);
+  box-shadow: 0 6rpx 16rpx rgba(99, 102, 241, 0.28);
+}
+.gd-cell-label { font-size: 26rpx; color: var(--color-text-secondary, #64748B); font-weight: 600; }
+.gd-cell-hl .gd-cell-label { color: rgba(255, 255, 255, 0.85); }
+.gd-cell-name { font-size: 20rpx; color: var(--color-primary-dark, #4F46E5); font-weight: 800; line-height: 1.3; text-align: center; }
+.gd-cell-hl .gd-cell-name { color: #FFFFFF; }
+/* 区间之间的方向箭头 */
+.gd-dir {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 4rpx;
+  font-size: 30rpx;
+  color: var(--color-primary, #6366F1);
+  font-weight: 800;
+}
+
+/* 时间轴说明（该时态的位置一句话） */
+.gd-axis-note {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary, #64748B);
+  text-align: center;
+}
+.gd-axis-hl { color: var(--color-primary, #6366F1); font-weight: 800; }
+
+/* ★ 句型口诀（主信息，一眼看到这个时态长什么样） */
+.gd-struc {
+  margin-top: 18rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--color-primary-bg, rgba(99, 102, 241, 0.08));
+  border: 2rpx solid var(--color-primary-light, #EDE9FE);
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+}
+.gd-struc-label {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: var(--color-primary, #6366F1);
+  border-radius: 8rpx;
+  padding: 4rpx 14rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.gd-struc-text {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: var(--color-primary-dark, #4F46E5);
+  line-height: 1.4;
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* ★ 句型构成公式条（该时态长什么样） */
+.gd-formula { margin-top: 18rpx; }
+.gd-formula-title { font-size: 22rpx; color: var(--color-text-hint, #94A3B8); font-weight: 700; margin-bottom: 10rpx; letter-spacing: 2rpx; }
+.gd-formula-row { display: flex; align-items: stretch; flex-wrap: wrap; }
+.gd-f-item {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-primary-light, #EDE9FE);
+  border: 2rpx solid var(--color-primary-lighter, #DDD6FE);
+  border-radius: 12rpx;
+  padding: 14rpx 10rpx;
+  text-align: center;
+}
+.gd-f-item.gd-f-subj { background: var(--color-fill, #F3F4F6); border-color: var(--color-border, #E2E8F0); }
+.gd-f-main { display: block; font-size: 32rpx; font-weight: 800; color: var(--color-primary-dark, #4F46E5); word-break: break-all; line-height: 1.3; }
+.gd-f-item.gd-f-subj .gd-f-main { color: var(--color-text, #1E293B); }
+.gd-f-sub { display: block; font-size: 20rpx; color: var(--color-text-secondary, #64748B); margin-top: 6rpx; line-height: 1.4; }
+.gd-f-plus { display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: var(--color-text-hint, #94A3B8); padding: 0 10rpx; font-weight: 800; flex-shrink: 0; }
+
+/* ★ 常见标志词 */
+.gd-markers { margin-top: 18rpx; }
+.gd-markers-title { font-size: 22rpx; color: var(--color-text-hint, #94A3B8); font-weight: 700; margin-bottom: 10rpx; letter-spacing: 2rpx; }
+.gd-markers-row { display: flex; flex-wrap: wrap; gap: 10rpx; }
+.gd-marker {
+  font-size: 24rpx;
+  color: var(--color-primary-dark, #4F46E5);
+  background: var(--color-primary-bg, rgba(99, 102, 241, 0.06));
+  border: 1rpx solid var(--color-primary-light, #EDE9FE);
+  border-radius: 999rpx;
+  padding: 8rpx 18rpx;
+}
+
+/* ★ 用法要点 */
+.gd-points { margin-top: 18rpx; }
+.gd-points-title { font-size: 22rpx; color: var(--color-text-hint, #94A3B8); font-weight: 700; margin-bottom: 10rpx; letter-spacing: 2rpx; }
+.gd-point { display: flex; align-items: flex-start; margin-bottom: 8rpx; }
+.gd-point-bullet { font-size: 26rpx; color: var(--color-primary, #6366F1); font-weight: 800; margin-right: 10rpx; line-height: 1.6; }
+.gd-point-text { font-size: 26rpx; color: var(--color-text, #1E293B); line-height: 1.6; flex: 1; }
+
+/* ★ 例句 */
+.gd-example-block {
+  margin-top: 18rpx;
+  background: var(--color-primary-bg, rgba(99, 102, 241, 0.06));
+  border-left: 6rpx solid var(--color-primary, #6366F1);
+  border-radius: 10rpx;
+  padding: 14rpx 18rpx;
+}
+.gd-example-title { font-size: 20rpx; color: var(--color-text-hint, #94A3B8); font-weight: 700; letter-spacing: 2rpx; }
+.gd-example-text { display: block; font-size: 28rpx; font-weight: 600; color: var(--color-primary-dark, #4F46E5); margin-top: 6rpx; line-height: 1.5; }
+
+/* compact 模式（句子卡片内嵌）：适度缩小但保持清晰 */
+.gd-compact .gd-tense { padding: 4rpx 0; }
+.gd-compact .gd-cell { padding: 12rpx 4rpx; border-radius: 10rpx; }
+.gd-compact .gd-cell-label { font-size: 22rpx; }
+.gd-compact .gd-cell-name { font-size: 17rpx; }
+.gd-compact .gd-dir { font-size: 22rpx; padding: 0 2rpx; }
+.gd-compact .gd-axis-note { font-size: 22rpx; margin-top: 12rpx; }
+.gd-compact .gd-struc { margin-top: 14rpx; padding: 12rpx 14rpx; border-radius: 10rpx; }
+.gd-compact .gd-struc-label { font-size: 18rpx; padding: 3rpx 10rpx; margin-right: 10rpx; }
+.gd-compact .gd-struc-text { font-size: 24rpx; }
+.gd-compact .gd-formula { margin-top: 14rpx; }
+.gd-compact .gd-f-item { padding: 10rpx 8rpx; }
+.gd-compact .gd-f-main { font-size: 26rpx; }
+.gd-compact .gd-f-sub { font-size: 18rpx; }
+.gd-compact .gd-f-plus { font-size: 22rpx; }
+.gd-compact .gd-marker { font-size: 20rpx; padding: 6rpx 14rpx; }
+.gd-compact .gd-point-text { font-size: 22rpx; }
+.gd-compact .gd-example-text { font-size: 24rpx; }
+
+/* ===== 名词性从句 ===== */
+.gd-nc { padding: 4rpx 0; }
+.gd-nc-main {
+  background: var(--color-primary-bg, rgba(99, 102, 241, 0.06));
+  border: 1.5rpx dashed var(--color-primary-light, #EDE9FE);
+  border-radius: 12rpx;
+  padding: 12rpx;
+}
+.gd-nc-main .gd-box-tag { margin-bottom: 8rpx; }
+.gd-nc-row { display: flex; align-items: center; flex-wrap: wrap; }
+.gd-nc-token { font-size: 24rpx; color: var(--color-text, #1E293B); margin-right: 12rpx; font-weight: 500; }
+.gd-box-clause { flex: 1; min-width: 180rpx; border-color: var(--color-primary, #6366F1); background: var(--color-primary-light, #EDE9FE); }
+.gd-box-clause .gd-box-main { color: var(--color-primary-dark, #4F46E5); }
+.gd-compact .gd-nc-token { font-size: 22rpx; }
+
+/* ===== 非谓语动词 ===== */
+.gd-nf { display: flex; flex-direction: column; align-items: center; }
+.gd-box-center { width: 60%; }
+.gd-nf-branches { display: flex; justify-content: space-between; width: 100%; margin-top: 6rpx; }
+.gd-nf-branch { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 6rpx; }
+.gd-nf-branch .gd-box { width: 100%; }
+.arrow-down { width: 0; height: 16rpx; border-left: 6rpx solid transparent; border-right: 6rpx solid transparent; border-top: 14rpx solid var(--color-primary-light, #EDE9FE); }
+.gd-nf-branch:nth-child(1) .arrow-down { border-top-color: var(--color-primary, #6366F1); }
+.gd-compact .arrow-down { height: 10rpx; border-top-width: 10rpx; }
+
+/* ===== 强调句 ===== */
+.gd-emp { padding: 6rpx 0; }
+.gd-emp-row { display: flex; align-items: center; flex-wrap: wrap; }
+.gd-emp-token { font-size: 24rpx; color: var(--color-text, #1E293B); margin: 0 6rpx; font-weight: 500; }
+.gd-box-emp { border-color: var(--color-warning, #FB923C); background: var(--color-warning-bg, rgba(251, 146, 60, 0.06)); min-width: 140rpx; }
+.gd-box-emp .gd-box-main { color: var(--color-warning-deep, #D97706); }
+.gd-compact .gd-emp-token { font-size: 22rpx; }
+
+/* ===== AI 图解卡（时态整体可视化：时间轴 + 句型 + 例句 + 标志词） ===== */
+.gd-image-wrap {
+  margin: 4rpx 0 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: var(--color-card, #FFFFFF);
+  border: 1.5rpx solid var(--color-primary-light, #EDE9FE);
+  box-shadow: 0 8rpx 24rpx rgba(99,102,241,0.10);
+  position: relative;
+}
+.gd-image { width: 100%; display: block; }
+.gd-image-loading {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; color: var(--color-text-hint, #94A3B8);
+  background: var(--color-card-warm, #FFFEFF);
+}
+.gd-spin {
+  width: 28rpx; height: 28rpx; margin-right: 12rpx;
+  border: 4rpx solid var(--color-primary-light, #EDE9FE);
+  border-top-color: var(--color-primary, #6366F1);
+  border-radius: 50%;
+  animation: gd-spin 0.8s linear infinite;
+}
+@keyframes gd-spin { to { transform: rotate(360deg); } }
+.gd-compact .gd-image-wrap { margin-bottom: 14rpx; }
+
+/* ★ 配图收起/展开交互 */
+.gd-image { transition: opacity 0.15s; }
+.gd-hidden { display: none; }
+.gd-collapse-tip {
+  position: absolute;
+  right: 14rpx;
+  bottom: 14rpx;
+  font-size: 20rpx;
+  color: #FFFFFF;
+  background: rgba(99,102,241,0.72);
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  pointer-events: none;
+}
+.gd-collapsed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 36rpx 0;
+  background: var(--color-primary-bg, rgba(99,102,241,0.08));
+}
+.gd-collapsed-ico { font-size: 34rpx; }
+.gd-collapsed-text { font-size: 24rpx; color: var(--color-primary-dark, #4F46E5); font-weight: 600; }

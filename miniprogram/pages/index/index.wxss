@@ -638,7 +638,7 @@
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(0,0,0,0.5);
-  z-index: 9998;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -968,7 +968,7 @@
   margin-top: 12rpx;
 }
 /* ===== 词库完成庆祝弹窗 ===== */
-.complete-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:40rpx;}
+.complete-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:10000;display:flex;align-items:center;justify-content:center;padding:40rpx;}
 .complete-card{width:100%;max-width:560rpx;background: var(--color-card);border-radius:24rpx;padding:40rpx 32rpx;display:flex;flex-direction:column;align-items:center;animation:completeUp 0.3s ease;}
 @keyframes completeUp{from{transform:translateY(40rpx);opacity:0}to{transform:translateY(0);opacity:1}}
 .complete-emoji{font-size:72rpx;}
@@ -1251,8 +1251,12 @@
   font-size: 24rpx;
   color: var(--color-text-hint);
 }
-.hero-more text { padding: 8rpx 16rpx; }
-.hero-more text:active { color: var(--color-primary); }
+.hero-more-item {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+}
+.hero-more-item:active { color: var(--color-primary); }
 
 /* ★ 复习列表单行 */
 .r-body { flex: 1; }
@@ -1338,9 +1342,9 @@
   .mini-btn { font-size: 11px; padding: 3px 10px; border-radius: 10px; white-space: nowrap; }
   .mini-btn .btn-icon { width: 14px; height: 14px; margin-right: 2px; }
 
-  /* 调整份数入口 */
+  /* 调整份数 / 学习伙伴入口 */
   .hero-more { margin: 0 16px 20px; font-size: 12px; }
-  .hero-more text { padding: 4px 8px; }
+  .hero-more-item { padding: 4px 8px; }
 
   /* ★ 底部进度小字（居中） */
   .progress-foot { margin: 0 16px 16px; padding: 10px 12px; gap: 8px; border-radius: 8px; }
@@ -1382,7 +1386,7 @@
 }
 
 /* ===== ★ 词库切换弹窗 ===== */
-.bank-switch-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: flex-start; justify-content: center; padding-top: 200rpx; }
+.bank-switch-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: flex-start; justify-content: center; padding-top: 200rpx; }
 .bank-switch-sheet { width: 100%; max-width: 600rpx; background: var(--color-card); border-radius: 20rpx; padding: 28rpx 24rpx; animation: bssFadeIn 0.2s ease-out; box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.15); }
 @keyframes bssFadeIn { from { opacity: 0; transform: translateY(-20rpx); } to { opacity: 1; transform: translateY(0); } }
 .bss-title { font-size: 28rpx; font-weight: 600; color: var(--color-text-hint); text-align: center; margin-bottom: 16rpx; }

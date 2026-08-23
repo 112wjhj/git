@@ -2,7 +2,8 @@
   "navigationBarTitleText": "AI 语境短文",
   "usingComponents": {
     "paywall": "/components/paywall/index",
-    "poster-sheet": "/components/poster-sheet/index"
+    "poster-sheet": "/components/poster-sheet/index",
+    "coach-fab": "/components/coach-fab/coach-fab"
   },
   "disableScroll": false
 }

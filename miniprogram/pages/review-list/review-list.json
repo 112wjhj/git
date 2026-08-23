@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "复习",
   "usingComponents": {
-    "part-picker": "/components/part-picker/index"
+    "part-picker": "/components/part-picker/index",
+    "coach-fab": "/components/coach-fab/coach-fab"
   }
 }

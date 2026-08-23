@@ -80,6 +80,8 @@ function shouldBackup(key) {
   if (key === 'qb_custom_banks') return true
   // ★ 标记词组成词本（marked_*）同样本地生成：云端无文件可下载，必须备份
   if (key.indexOf('qb_bank_marked_') === 0 && !/__\d+$/.test(key)) return true
+  // ★ P1-5：大词库进度分块 key（qb_progress_x__0）不单独备份——主 key 收集时用 readChunked 拼全量
+  if (key.indexOf('qb_progress_') === 0 && /__\d+$/.test(key)) return false
 
   if (EXCLUDE_KEYS.indexOf(key) >= 0) return false
   for (var i = 0; i < EXCLUDE_PREFIXES.length; i++) {
@@ -113,6 +115,18 @@ function collectData() {
         var fullBank = bankStorage.readBank(key.substring('qb_bank_'.length))
         if (fullBank) {
           data[key] = fullBank
+          jsonKeys.push(key)
+          continue
+        }
+      } catch (e) {}
+    }
+    // ★ P1-5：大词库进度分块（qb_progress_x + __N 块）→ 用 readChunked 拼装全量入备份
+    if (key.indexOf('qb_progress_') === 0 && !/__\d+$/.test(key)) {
+      try {
+        var progStorage = require('./bankStorage')
+        var fullProg = progStorage.readChunked(key)
+        if (fullProg && typeof fullProg === 'object' && !Array.isArray(fullProg)) {
+          data[key] = fullProg
           jsonKeys.push(key)
           continue
         }
@@ -658,9 +672,13 @@ function _uploadContentFile(filename, contentData, openid, backupTime) {
       var keys = Object.keys(contentData)
       if (keys.length === 0) { resolve({ ok: true, skipped: true }); return }
       var MAX_BYTES = 1024 * 1024  // ★ 1MB：devtools 云函数直传 + storage 单 key 上限的保守阈值
+      var isDevtools = (wx.env.USER_DATA_PATH || '').indexOf('http://') === 0
       var contentPayload = JSON.stringify({ version: 1, backupTime: backupTime, data: contentData })
-      if (contentPayload.length > MAX_BYTES) {
-        // ★ 截断：每个数组 key 只保留最近 MAX_ITEMS 条（按 createdAt/date 排序取最新），保证至少传上最近内容
+      // ★ 修复（审计 数据管理域 G3）：截断仅在 devtools 直传路径需要（云函数 1MB 入参上限）——
+      //   真机走 uploadFile（云存储单文件远超 1MB）无条件截断会把文章历史/学习流丢到只剩 10 条
+      if (isDevtools && contentPayload.length > MAX_BYTES) {
+        // ★ 截断：每个 key 只保留最近 MAX_ITEMS 条（数组按 createdAt/date 排序取最新；
+        //   JSON 字符串 value（learning_sessions_*）解析为数组后同样截断），保证至少传上最近内容
         var MAX_ITEMS = 10
         console.warn('[backup] ' + filename + ' 过大(' + Math.round(contentPayload.length / 1024) + 'KB)，截断为每个 key 最近 ' + MAX_ITEMS + ' 条')
         for (var k in contentData) {
@@ -668,11 +686,19 @@ function _uploadContentFile(filename, contentData, openid, backupTime) {
             var arr = contentData[k].slice()
             arr.sort(function (a, b) { return ((b.createdAt || b.date || 0)) - ((a.createdAt || a.date || 0)) })
             contentData[k] = arr.slice(0, MAX_ITEMS)
+          } else if (typeof contentData[k] === 'string' && contentData[k].charAt(0) === '[') {
+            // ★ 字符串型 JSON 数组（learning_sessions_{bankId} 以 JSON.stringify 存储）→ 解析后按条目截断
+            try {
+              var parsedArr = JSON.parse(contentData[k])
+              if (Array.isArray(parsedArr)) {
+                parsedArr.sort(function (a, b) { return ((b.createdAt || b.date || 0)) - ((a.createdAt || a.date || 0)) })
+                contentData[k] = JSON.stringify(parsedArr.slice(0, MAX_ITEMS))
+              }
+            } catch (e) { /* 解析失败保持原样 */ }
           }
         }
         contentPayload = JSON.stringify({ version: 1, backupTime: backupTime, data: contentData })
       }
-      var isDevtools = (wx.env.USER_DATA_PATH || '').indexOf('http://') === 0
       var finish = function (ok, extra) {
         var r = { ok: ok, skipped: false, uploaded: ok ? contentPayload.length : 0 }
         if (extra && extra.error) r.error = extra.error
@@ -786,9 +812,49 @@ async function _downloadAndMergeCloudFile(openid, filename, parsed) {
 }
 
 /**
- * 恢复：检测云端 → 下载 → 校验 → 写入本地
+ * ★ P1-9：计算本地最近一次学习活动时间（跨所有词库 progress 的 firstStudyAt/lastReviewedAt +
+ *         计划 updatedAt + 最近备份时间）。用于恢复前"备份 vs 本地"新旧校验。
  */
-async function restore() {
+function _getLocalLatestActivityTime() {
+  var latest = 0
+  try {
+    var info = wx.getStorageInfoSync()
+    var keys = info.keys || []
+    var bankStorage = require('./bankStorage')
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i]
+      if (k.indexOf('qb_progress_') === 0 && !/__\d+$/.test(k)) {
+        var p = bankStorage.readChunked(k)
+        if (!p || typeof p !== 'object') continue
+        for (var wid in p) {
+          var wp = p[wid]
+          if (!wp) continue
+          if (wp.lastReviewedAt && wp.lastReviewedAt > latest) latest = wp.lastReviewedAt
+          if (wp.firstStudyAt && wp.firstStudyAt > latest) latest = wp.firstStudyAt
+        }
+      } else if (k.indexOf('qb_study_plan_') === 0) {
+        try {
+          var plan = wx.getStorageSync(k)
+          var planObj = typeof plan === 'string' ? JSON.parse(plan) : plan
+          if (planObj && planObj.updatedAt && planObj.updatedAt > latest) latest = planObj.updatedAt
+          if (planObj && planObj.createdAt && planObj.createdAt > latest) latest = planObj.createdAt
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+  // 兜底：本地最近备份时间
+  try {
+    var lb = wx.getStorageSync('lastBackupTime')
+    if (lb && lb > latest) latest = lb
+  } catch (e) {}
+  return latest
+}
+
+/**
+ * 恢复：检测云端 → 下载 → 校验 → 写入本地
+ * @param {boolean} force 为 true 时跳过"备份早于本地"校验（用户已二次确认）
+ */
+async function restore(force) {
   console.log('[backup] ===== 恢复开始 =====')
   // 1. 获取 openid
   var openid = await getOpenid()
@@ -864,6 +930,20 @@ async function restore() {
     console.error('[backup] ❌ 备份校验失败，取消恢复')
     return { ok: false, error: '备份文件校验失败：核心数据缺失或结构损坏，已取消恢复。请重新备份' }
   }
+  // ★ P1-9 修复：新旧校验——备份时间早于本地最近学习时间时，返回 needConfirm 让页面二次确认，
+  //   防止用旧备份静默覆盖新数据（多设备/误操作场景）。force=true（用户已确认）则跳过。
+  var backupTime = parsed.backupTime || 0
+  var localLatest = _getLocalLatestActivityTime()
+  if (!force && backupTime > 0 && localLatest > 0 && backupTime < localLatest) {
+    console.warn('[backup] 备份早于本地数据 | 备份:', backupTime, '| 本地最新:', localLatest, '→ 需二次确认')
+    return {
+      ok: false,
+      needConfirm: true,
+      error: '云端备份早于当前设备数据',
+      backupTime: backupTime,
+      localLatest: localLatest
+    }
+  }
   // 6.5 ★ 附加恢复内容（articles.json 文章历史 / sessions.json 学习流，存在则合并；失败不影响核心恢复）
   await _downloadAndMergeCloudFile(openid, ARTICLES_FILENAME, parsed)
   await _downloadAndMergeCloudFile(openid, SESSIONS_FILENAME, parsed)
@@ -875,6 +955,31 @@ async function restore() {
   // ★ 修复：不再空 catch 吞异常 — 记录失败 key；核心 key 失败立即中止恢复
   var failedKeys = []
   var coreFailedKeys = []
+  // ★ P1-9 原子性：写前快照所有待写 key 的旧值（含分块），核心 key 失败时回滚已写 key，
+  //   避免"恢复失败"后本地数据半新半旧
+  var _snapshot = {}
+  var _snapshotChunked = {}
+  for (var si = 0; si < keys.length; si++) {
+    var sk = keys[si]
+    if (sk.indexOf('qb_progress_') === 0 || sk.indexOf('qb_bank_custom_') === 0 || sk.indexOf('qb_bank_marked_') === 0) {
+      _snapshotChunked[sk] = true
+    }
+    try { _snapshot[sk] = wx.getStorageSync(sk) } catch (e) { _snapshot[sk] = undefined }
+  }
+  function _rollbackRestore() {
+    var bankStorage = require('./bankStorage')
+    for (var rk in _snapshot) {
+      try {
+        if (_snapshotChunked[rk]) {
+          if (_snapshot[rk]) bankStorage.writeChunked(rk, _snapshot[rk])
+          else bankStorage.removeChunked(rk)
+        } else {
+          if (_snapshot[rk] !== undefined && _snapshot[rk] !== '') wx.setStorageSync(rk, _snapshot[rk])
+          else wx.removeStorageSync(rk)
+        }
+      } catch (e) { console.warn('[backup] 回滚失败（尽力而为）:', rk, e.message || e) }
+    }
+  }
   for (var i = 0; i < keys.length; i++) {
     var bk = keys[i]
     var writeVal = parsed.data[bk]
@@ -889,6 +994,18 @@ async function restore() {
     if ((bk.indexOf('qb_bank_custom_') === 0 || bk.indexOf('qb_bank_marked_') === 0) && !/__\d+$/.test(bk) && writeVal && typeof writeVal === 'object') {
       try {
         require('./bankStorage').writeBank(bk.substring('qb_bank_'.length), writeVal)
+        continue
+      } catch (e) {
+        console.error('[backup] ❌ 写入失败:', bk, '|', e.message || e)
+        failedKeys.push(bk)
+        continue
+      }
+    }
+    // ★ P1-5 修复：大词库进度（qb_progress_*）恢复也走分块写（writeChunked 兼容单 key 格式），
+    //   否则专八/COCA 等大进度恢复时超单 key 1MB 必失败 → 恢复中止
+    if (bk.indexOf('qb_progress_') === 0 && !/__\d+$/.test(bk) && writeVal && typeof writeVal === 'object' && !Array.isArray(writeVal)) {
+      try {
+        require('./bankStorage').writeChunked(bk, writeVal)
         continue
       } catch (e) {
         console.error('[backup] ❌ 写入失败:', bk, '|', e.message || e)
@@ -915,12 +1032,13 @@ async function restore() {
       }
     }
   }
-  // 核心 key 失败：中止并提示
+  // 核心 key 失败：回滚已写 key + 中止并提示
   if (coreFailedKeys.length > 0) {
-    console.error('[backup] ❌ 恢复中止：核心数据写入失败:', coreFailedKeys.join(', '))
+    console.error('[backup] ❌ 恢复中止：核心数据写入失败，回滚已写入数据:', coreFailedKeys.join(', '))
+    _rollbackRestore()
     return {
       ok: false,
-      error: '恢复失败：核心数据（' + coreFailedKeys.join(', ') + '）写入失败，请清理存储空间后重试',
+      error: '恢复失败：核心数据（' + coreFailedKeys.join(', ') + '）写入失败，已回滚恢复操作，本地数据保持原状。请清理存储空间后重试',
       failedKeys: failedKeys
     }
   }

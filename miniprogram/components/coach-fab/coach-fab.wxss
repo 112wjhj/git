@@ -1,0 +1,24 @@
+.fab {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  /* ★ 修复（审计 UI域 S2）：背景用主题变量，夜间模式不再白色死角（原硬编码 #fff） */
+  background: var(--color-card, #fff);
+  border: 2rpx solid rgba(99, 102, 241, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.25);
+  z-index: 999;
+}
+.fab.dragging {
+  opacity: 0.92;
+  transform: scale(1.06);
+}
+.fab-ico {
+  width: 56rpx;
+  height: 56rpx;
+}

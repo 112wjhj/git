@@ -155,9 +155,19 @@ function _debugEnabled() {
 /** 获取最后学习时间（用于 20h 冷却判定） */
 function getLastStudyTime(bankId) {
   const plan = dataManager.getStudyPlan(bankId)
-  if (plan && plan.createdAt) return plan.createdAt
+  // ★ 修复（审计 核心问题2）：优先用"本份学完时间"（study 完成时写入 plan.lastStudyTime），
+  //   而非 plan.createdAt（计划创建时间——第 2 份起学完立即解锁，与"等 20 小时"文案不符）
+  if (plan && plan.lastStudyTime) return plan.lastStudyTime
+  // ★ 兼容旧数据：无 lastStudyTime 时，用本份最大 firstStudyAt 兜底（比 createdAt 更接近真实学完时间）
   const words = dataManager.getUnknownWords(bankId)
   const progress = dataManager.getProgress(bankId)
+  let maxFirst = 0
+  for (const w of (words || [])) {
+    const wp = progress[w.id]
+    if (wp && wp.firstStudyAt && wp.firstStudyAt > maxFirst) maxFirst = wp.firstStudyAt
+  }
+  if (maxFirst > 0) return maxFirst
+  if (plan && plan.createdAt) return plan.createdAt
   let min = Infinity
   for (const w of (words || [])) {
     const wp = progress[w.id]

@@ -103,20 +103,32 @@
           <!-- 语法 -->
           <block wx:if="{{item.labelGroups.grammar.length > 0}}">
             <view class="kc-divider"></view>
-            <view class="kc-section" wx:for="{{item.labelGroups.grammar}}" wx:for-item="g" wx:key="*this">
+            <view class="kc-section" wx:for="{{item.labelGroups.grammar}}" wx:for-item="g" wx:for-index="gi" wx:key="*this">
               <view class="kc-tag-row"><text class="kc-tag grammar">语法</text><text class="kc-name">{{g.name}}</text></view>
               <text class="kc-phrase" wx:if="{{g.phrase}}">搭配：{{g.phrase}}</text>
               <text class="kc-explanation" wx:if="{{g.explanation}}">{{g.explanation}}</text>
               <text class="kc-example" wx:if="{{g.example}}">例：{{g.example}}</text>
+              <!-- ★ 语法结构图：有图则显示"看结构图"折叠入口 -->
+              <view wx:if="{{g.diagramKey}}" class="gd-toggle {{diagramOpen[index + '_' + gi] ? 'active' : ''}}" bindtap="onToggleDiagram" data-key="{{index}}_{{gi}}">
+                <text class="gd-toggle-ico">{{diagramOpen[index + '_' + gi] ? '▼' : '▶'}}</text>
+                <text>{{diagramOpen[index + '_' + gi] ? '收起结构图' : '看语法结构图'}}</text>
+              </view>
+              <grammar-diagram wx:if="{{diagramOpen[index + '_' + gi] && g.diagramKey}}" grammar-key="{{g.diagramKey}}" title="{{g.name}}" compact="{{true}}" />
             </view>
           </block>
           <!-- 时态 -->
           <block wx:if="{{item.labelGroups.tense.length > 0}}">
             <view class="kc-divider"></view>
-            <view class="kc-section" wx:for="{{item.labelGroups.tense}}" wx:for-item="t" wx:key="*this">
+            <view class="kc-section" wx:for="{{item.labelGroups.tense}}" wx:for-item="t" wx:for-index="ti" wx:key="*this">
               <view class="kc-tag-row"><text class="kc-tag tense">时态</text><text class="kc-name">{{t.name}}</text></view>
               <text class="kc-explanation" wx:if="{{t.explanation}}">{{t.explanation}}</text>
               <text class="kc-example" wx:if="{{t.example}}">例：{{t.example}}</text>
+              <!-- ★ 时态结构图：有图则显示"看结构图"折叠入口 -->
+              <view wx:if="{{t.diagramKey}}" class="gd-toggle {{diagramOpen['t' + index + '_' + ti] ? 'active' : ''}}" bindtap="onToggleDiagram" data-key="t{{index}}_{{ti}}">
+                <text class="gd-toggle-ico">{{diagramOpen['t' + index + '_' + ti] ? '▼' : '▶'}}</text>
+                <text>{{diagramOpen['t' + index + '_' + ti] ? '收起结构图' : '看语法结构图'}}</text>
+              </view>
+              <grammar-diagram wx:if="{{diagramOpen['t' + index + '_' + ti] && t.diagramKey}}" grammar-key="{{t.diagramKey}}" title="{{t.name}}" compact="{{true}}" />
             </view>
           </block>
           <!-- 句型 -->
@@ -135,6 +147,7 @@
             <view class="kc-section">
               <text class="kc-label">句子精讲</text>
               <text class="kc-analysis">{{item.analysis}}</text>
+              <grammar-diagram wx:if="{{item.analysisDiagramKey}}" grammar-key="{{item.analysisDiagramKey}}" compact="{{true}}" />
             </view>
           </block>
           <!-- ★ 笔记区域 -->
@@ -243,4 +256,20 @@
       </view>
     </view>
   </view>
+
+  <!-- ★ 语法结构图前导弹层（专项训练/教练推荐带 grammar 进入时显示） -->
+  <view class="gd-popup-mask" wx:if="{{introDiagram}}" bindtap="onCloseIntro">
+    <view class="gd-popup-card" catchtap="noop">
+      <view class="gd-popup-head">
+        <text class="gd-popup-title">先看结构，再开始练</text>
+        <text class="gd-popup-close" bindtap="onCloseIntro">✕</text>
+      </view>
+      <text class="gd-popup-sub">即将专项训练「{{introDiagram.name}}」，先花 10 秒理解它的结构：</text>
+      <grammar-diagram grammar-key="{{introDiagram.key}}" title="{{introDiagram.name}}" />
+      <view class="gd-popup-btn" bindtap="onCloseIntro">开始生成短文 →</view>
+    </view>
+  </view>
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

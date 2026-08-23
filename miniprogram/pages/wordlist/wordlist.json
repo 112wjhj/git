@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab"
+  },
   "navigationBarTitleText": "词表"
 }

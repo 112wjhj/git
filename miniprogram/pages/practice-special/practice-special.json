@@ -1,5 +1,8 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab",
+    "grammar-diagram": "/components/grammar-diagram/index"
+  },
   "navigationStyle": "custom",
   "navigationBarTitleText": "专项训练"
 }

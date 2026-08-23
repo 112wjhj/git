@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "学习伙伴",
+  "usingComponents": {
+    "paywall": "/components/paywall/index"
+  }
+}

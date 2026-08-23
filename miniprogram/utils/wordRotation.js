@@ -41,8 +41,12 @@ function getRotationData(bankId, allWords) {
     console.log('[wordRotation] ★ 存量截流：', data.unusedWords.length + rest.length, '→ 保留', keep.length, '个待生成，其余回池轮转')
   }
 
-  // ★ 不足 40 个 → 重置（云函数 60s 上限下每篇覆盖 35-40 词，未用词不足自动回池高频轮转）
-  if (data.unusedWords.length < 40 && data.usedWords.length > 0) {
+  // ★ 不足阈值 → 重置（云函数 60s 上限下每篇覆盖 35-40 词，未用词不足自动回池高频轮转）
+  //   ★ 修复（审计 核心域问题9）：阈值用 min(40, 总词数)——小词库（<40 词）每次生成后
+  //   unused 必然 <40，原实现每次生成完立即把全部词回池、轮转机制名存实亡
+  var totalWords = (data.unusedWords || []).length + (data.usedWords || []).length
+  var resetThreshold = Math.min(40, Math.max(1, totalWords))
+  if (data.unusedWords.length < resetThreshold && data.usedWords.length > 0) {
     data.unusedWords = data.unusedWords.concat(data.usedWords)
     data.usedWords = []
     data.round++

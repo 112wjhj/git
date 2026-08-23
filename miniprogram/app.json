@@ -19,7 +19,9 @@
     "pages/practice-special/practice-special",
     "pages/review-reminder/review-reminder",
     "pages/wordPicker/wordPicker",
-    "pages/agreement/agreement"
+    "pages/agreement/agreement",
+    "pages/coach-onboarding/coach-onboarding",
+    "pages/coach/coach"
   ],
   "subpackages": [
     {

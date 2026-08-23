@@ -231,3 +231,6 @@
   <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
 
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

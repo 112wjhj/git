@@ -6,6 +6,7 @@
  * ★ 只读：无生成、无笔记、无继续练习
  */
 var tenseMap = require('../../../utils/tenseMap')
+var grammarDiagrams = require('../../../utils/grammarDiagrams')
 
 var GRAMMAR_MAP = {
   'relative clause': '定语从句', 'adverbial clause': '状语从句',
@@ -162,13 +163,21 @@ Page({
       var grammar = [], tense = [], pattern = []
 
       ;(grammarMap[key] || []).forEach(function (g) {
-        grammar.push({ name: grammarToChinese(g.grammar), explanation: g.explanation || '', example: g.example || '' })
+        var dm = grammarDiagrams.matchGrammarDiagram(g.grammar)
+        grammar.push({
+          name: grammarToChinese(g.grammar),
+          explanation: g.explanation || '',
+          example: g.example || '',
+          diagramKey: dm ? dm.key : ''
+        })
       })
       ;(tenseMapRaw[key] || []).forEach(function (t) {
+        var dmT = grammarDiagrams.matchGrammarDiagram(t.tense)
         tense.push({
           name: tenseMap.toChinese(t.tense),
           explanation: t.explanation || '',
-          example: t.example || ''
+          example: t.example || '',
+          diagramKey: dmT ? dmT.key : ''
         })
       })
       ;(patternMap[key] || []).forEach(function (p) {
@@ -181,22 +190,30 @@ Page({
         })
       })
 
+      // ★ 句子精讲配套结构图：优先用本句首个语法点，其次时态
+      var analysisDiagramKey = grammar.length && grammar[0].diagramKey
+        ? grammar[0].diagramKey
+        : (tense.length && tense[0].diagramKey ? tense[0].diagramKey : '')
+
       var labelGroups = { grammar: grammar, tense: tense, pattern: pattern }
 
       return {
         en: s.en, zh: s.zh,
         tokens: self._tokenizeSentence(s.en, bankWordSet),
         labelGroups: labelGroups,
-        analysis: self._generateAnalysis(labelGroups)
+        analysis: self._generateAnalysis(labelGroups),
+        analysisDiagramKey: analysisDiagramKey
       }
     })
 
     // 构建全局列表
     article.grammarList = (article.grammarHighlights || []).map(function (g) {
-      return { type: grammarToChinese(g.grammar), sentence: g.sentence, explanation: g.explanation || '' }
+      var dm = grammarDiagrams.matchGrammarDiagram(g.grammar)
+      return { type: grammarToChinese(g.grammar), sentence: g.sentence, explanation: g.explanation || '', diagramKey: dm ? dm.key : '' }
     })
     article.tenseList = (article.tenseHighlights || []).map(function (t) {
-      return { type: tenseMap.toChinese(t.tense), sentence: t.sentence, explanation: t.explanation || '' }
+      var dmT = grammarDiagrams.matchGrammarDiagram(t.tense)
+      return { type: tenseMap.toChinese(t.tense), sentence: t.sentence, explanation: t.explanation || '', diagramKey: dmT ? dmT.key : '' }
     })
     article.patternList = (article.sentencePatterns || []).map(function (p) {
       return { type: p.pattern, sentence: p.sentence, explanation: p.analysis || p.explanation || '' }

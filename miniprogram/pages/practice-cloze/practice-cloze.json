@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "完形填空",
-  "usingComponents": {}
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab"
+  }
 }

@@ -203,6 +203,16 @@
     </view>
   </view>
 
+  <!-- ===== 空态：无到期单词（修复：不再误显示"今日打卡成功"庆祝面板） ===== -->
+  <view class="empty-area" wx:if="{{showEmpty}}">
+    <view class="empty-card">
+      <view class="empty-icon-wrap"><text class="empty-icon">🌿</text></view>
+      <text class="empty-title">没有需要复习的单词</text>
+      <text class="empty-desc">当前没有到期的复习任务，先去学习新单词或稍后再来～</text>
+      <view class="empty-btn" bindtap="onBackHome">返回首页</view>
+    </view>
+  </view>
+
   <!-- ===== 完成面板 ===== -->
   <view class="done-area" wx:if="{{showDone}}">
     <view class="done-card">
@@ -269,3 +279,6 @@
   <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
 
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

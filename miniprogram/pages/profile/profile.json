@@ -5,6 +5,7 @@
   "usingComponents": {
     "paywall": "/components/paywall/index",
     "poster-sheet": "/components/poster-sheet/index",
-    "team-sheet": "/components/team-sheet/index"
+    "team-sheet": "/components/team-sheet/index",
+    "coach-fab": "/components/coach-fab/coach-fab"
   }
 }

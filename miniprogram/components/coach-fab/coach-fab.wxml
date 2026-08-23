@@ -1,0 +1,3 @@
+<view class="fab {{dragging ? 'dragging' : ''}}" style="left:{{x}}px;top:{{y}}px;" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd">
+  <image class="fab-ico" src="/images/icons/chat.png" mode="aspectFit" />
+</view>

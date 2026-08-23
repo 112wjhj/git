@@ -41,9 +41,24 @@
           <text class="gc-name">{{item.name}}</text>
           <text class="gc-desc">{{item.desc}}</text>
         </view>
+        <!-- ★ 语法结构图：点击弹结构图预览（不影响勾选/跳转） -->
+        <view class="gc-diagram-btn" catchtap="onPreviewDiagram" data-key="{{item.key}}" data-name="{{item.name}}">📐 看图</view>
         <text class="gc-check" wx:if="{{group.multi && selectedKeys.indexOf(item.key) >= 0}}">✓</text>
         <text class="gc-arrow" wx:else>›</text>
       </view>
+    </view>
+  </view>
+
+  <!-- ★ 语法结构图预览弹层 -->
+  <view class="gd-popup-mask" wx:if="{{previewDiagram}}" bindtap="onClosePreview">
+    <view class="gd-popup-card" catchtap="noop">
+      <view class="gd-popup-head">
+        <text class="gd-popup-title">{{previewDiagram.name}} · 结构图</text>
+        <text class="gd-popup-close" bindtap="onClosePreview">✕</text>
+      </view>
+      <text class="gd-popup-sub" wx:if="{{previewDiagram.desc}}">{{previewDiagram.desc}}</text>
+      <grammar-diagram grammar-key="{{previewDiagram.key}}" title="{{previewDiagram.name}}" />
+      <view class="gd-popup-btn" bindtap="onClosePreview">知道了</view>
     </view>
   </view>
 
@@ -55,3 +70,6 @@
     </view>
   </view>
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

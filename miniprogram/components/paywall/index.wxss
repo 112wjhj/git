@@ -376,7 +376,7 @@
   background: rgba(99, 102, 241, 0.12);
   border-color: rgba(99, 102, 241, 0.25);
 }
-.theme-dark .sb-text { color: var(--color-text-primary); }
+.theme-dark .sb-text { color: var(--color-text); }
 
 /* ★ 简单模式：立即开通按钮紧跟价格（放上边，首屏可见，不用下滑） */
 .pw-btn-top {
@@ -524,7 +524,7 @@
   background: linear-gradient(135deg, rgba(244, 63, 94, 0.16) 0%, rgba(249, 115, 22, 0.10) 100%);
   border-color: rgba(244, 63, 94, 0.45);
 }
-.theme-dark .benefit-title { color: var(--color-text-primary); }
+.theme-dark .benefit-title { color: var(--color-text); }
 .theme-dark .benefit-text { color: var(--color-text-secondary); }
 
 /* ===== 平板适配 ===== */

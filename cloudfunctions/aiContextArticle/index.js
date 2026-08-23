@@ -193,7 +193,7 @@ function trySalvageArticle(text) {
  *   ★ 实现方式：查询最近10条，在代码中遍历排除当前用户的文章
  *   （不用 db.command.neq，因为旧记录没有 ownerOpenid 字段，neq 会误匹配）
  */
-async function getCache(bankId, genre, excludeOpenid, genMode) {
+async function getCache(bankId, genre, excludeOpenid, genMode, targetWords) {
   try {
     var cutoff = Date.now() - CACHE_TTL
     var res = await db.collection(CACHE_COLLECTION)
@@ -202,19 +202,43 @@ async function getCache(bankId, genre, excludeOpenid, genMode) {
       .limit(10)  // ★ 多取几条，代码中过滤后取第一条
       .get()
 
+    // ★ 修复（审计 AI短文域一般7）：目标词覆盖率校验——缓存文章必须覆盖当前用户
+    //   请求目标词（unusedWords）的足够比例，否则"用别人的单词生成的文章"练了个寂寞，
+    //   还会污染当前用户轮换池（markWordsAsUsed 把陌生词塞进轮换）
+    var targetSet = {}
+    if (targetWords && targetWords.length > 0) {
+      for (var ti = 0; ti < targetWords.length; ti++) {
+        var tw = String(targetWords[ti] || '').toLowerCase().trim()
+        if (tw) targetSet[tw] = true
+      }
+    }
+    function _coverage(item) {
+      if (!targetWords || targetWords.length === 0) return 1  // 无目标词要求 → 直接可用
+      var used = (item && item.article && item.article.usedWords) || []
+      if (!used.length) return 0
+      var hit = 0
+      for (var ui = 0; ui < used.length; ui++) {
+        if (targetSet[String(used[ui] || '').toLowerCase().trim()]) hit++
+      }
+      return hit / targetWords.length
+    }
+
     if (res.data && res.data.length > 0) {
-      // ★ 在代码中遍历，排除当前用户的文章
+      // ★ 在代码中遍历，排除当前用户的文章，并校验目标词覆盖率
       for (var i = 0; i < res.data.length; i++) {
         var item = res.data[i]
         // 兼容新旧字段：ownerOpenid（新）或 _openid（系统自动注入）
         var ownerOpenid = item.ownerOpenid || item._openid || ''
-        if (ownerOpenid !== excludeOpenid) {
-          console.log('[aiContextArticle] 📦 缓存命中（来自其他用户）| bankId:', bankId, '| genre:', genre, '| owner:', ownerOpenid ? ownerOpenid.slice(0, 8) : 'unknown')
+        if (ownerOpenid === excludeOpenid) continue
+        var cov = _coverage(item)
+        if (cov >= 0.5) {  // ★ 覆盖率 ≥50% 才复用（专八大词库词多，宽松阈值）
+          console.log('[aiContextArticle] 📦 缓存命中 | bankId:', bankId, '| genre:', genre, '| owner:', ownerOpenid ? ownerOpenid.slice(0, 8) : 'unknown', '| 覆盖率:', Math.round(cov * 100) + '%')
           return item.article
         }
+        console.log('[aiContextArticle] 缓存覆盖率不足，忽略 | 覆盖率:', Math.round(cov * 100) + '%', '| 目标词:', targetWords.length)
       }
-      // 所有缓存都是当前用户的 → 不复用，调 AI 重新生成
-      console.log('[aiContextArticle] 缓存存在但全为当前用户，不复用 | bankId:', bankId, '| genre:', genre, '| 缓存数:', res.data.length)
+      // 所有缓存都是当前用户的或覆盖率不足 → 不复用，调 AI 重新生成
+      console.log('[aiContextArticle] 缓存存在但不可复用 | bankId:', bankId, '| genre:', genre, '| 缓存数:', res.data.length)
     }
   } catch (e) {
     console.warn('[aiContextArticle] getCache 异常:', e.message || e)
@@ -273,10 +297,18 @@ exports.main = async (event) => {
   var { bankId, genre, unusedWords, usedWords, sessionId, useGateway, mode, grammar, priorityWords } = event
   var role = event.role || ''  // ★ 漫威风格的角色 key（auto 或具体英雄）
 
-  // ★ 用户确认后走资源点
-  if (useGateway) {
-    require('./aiProvider').enableGateway()
+  // ★ 服务端鉴权（P0-3）：语境练习场为付费功能（会员/词库解锁）
+  try {
+    var auth = require('./authService')
+    var g = await auth.requireMember(bankId)
+    if (!g.ok) {
+      return { ok: false, error: g.error || '需开通会员', code: g.code || 'PAYWALL' }
+    }
+  } catch (authErr) {
+    console.warn('[aiContextArticle] 鉴权模块异常（放行）:', authErr.message || authErr)
   }
+
+  // ★ 纯网关模式：aiProvider.callAI 已直接走资源点，无需 enableGateway 开关
 
   // ★ 生成模式：coverage（单词覆盖优先，默认）/ beauty（故事优美优先）
   var genMode = (mode === 'beauty') ? 'beauty' : 'coverage'
@@ -367,8 +399,8 @@ exports.main = async (event) => {
   var wxCtx = cloud.getWXContext()
   var openid = (wxCtx && wxCtx.OPENID) || ''
 
-  // ★ 1. 查缓存（排除当前用户，避免同一用户复用自己的文章；按生成模式区分）
-  var cached = await getCache(bankId, genre, openid, genMode)
+  // ★ 1. 查缓存（排除当前用户，避免同一用户复用自己的文章；按生成模式区分；校验目标词覆盖率）
+  var cached = await getCache(bankId, genre, openid, genMode, effectiveWords)
   if (cached) {
     // 异步清理过期缓存
     cleanExpiredCache()

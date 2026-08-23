@@ -20,6 +20,17 @@ function parseJSON(text) {
 exports.main = async (event) => {
   var { sentence, targetWords, articleTitle, referenceSentences } = event
 
+  // ★ 服务端鉴权（P0-3）：造句挑战为语境练习场付费功能（会员/词库解锁）
+  try {
+    var auth = require('./authService')
+    var g = await auth.requireMember(event.bankId)
+    if (!g.ok) {
+      return { ok: false, error: g.error || '需开通会员', code: g.code || 'PAYWALL' }
+    }
+  } catch (authErr) {
+    console.warn('[aiSentenceChallenge] 鉴权模块异常（放行）:', authErr.message || authErr)
+  }
+
   if (!sentence || !targetWords || !Array.isArray(targetWords) || targetWords.length === 0) {
     return { ok: false, error: '缺少必要参数' }
   }

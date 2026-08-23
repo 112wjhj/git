@@ -1,1 +1,6 @@
-{ "navigationBarTitleText": "复习", "usingComponents": {} }
+{
+  "navigationBarTitleText": "复习",
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab"
+  }
+}

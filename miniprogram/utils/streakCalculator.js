@@ -45,6 +45,15 @@ function computeStreakDays() {
     }
   } catch (e) {}
 
+  // ★ 修复（审计 打卡域一般3）：注入真实打卡记录（纯复习达标日无 firstStudyAt，
+  //   不注入会低估连续天数、可能少发 7 天打卡奖励）
+  try {
+    var checkinRecords = wx.getStorageSync('qb_checkin_records') || {}
+    for (var cd in checkinRecords) {
+      allStudyDates.add(cd)
+    }
+  } catch (e) {}
+
   var dates = Array.from(allStudyDates).sort().reverse()
   if (dates.length === 0) return 0
 
@@ -99,6 +108,14 @@ function computeMaxStreakDays() {
       for (var j = 0; j < makeupDays.length; j++) {
         allStudyDates.add(makeupDays[j])
       }
+    }
+  } catch (e) {}
+
+  // ★ 修复（审计 打卡域一般3）：注入真实打卡记录（computeMaxStreakDays 同口径）
+  try {
+    var checkinRecords = wx.getStorageSync('qb_checkin_records') || {}
+    for (var cd in checkinRecords) {
+      allStudyDates.add(cd)
     }
   } catch (e) {}
 

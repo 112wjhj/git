@@ -9,9 +9,10 @@ const got = require('got')
 
 const GATEWAY_URL = 'https://cloud1-d8gj73kil262dd09a.api.tcloudbasegateway.com/v1/ai/cloudbase/chat/completions'
 const GATEWAY_MODEL = 'hy3'
-const GATEWAY_API_KEY = process.env.HUNYUAN_API_KEY || process.env.AI_API_KEY || 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjlkMWRjMzFlLWI0ZDAtNDQ4Yi1hNzZmLWIwY2M2M2Q4MTQ5OCJ9.eyJhdWQiOiJjbG91ZDEtZDhnajcza2lsMjYyZGQwOWEiLCJleHAiOjI1MzQwMjMwMDc5OSwiaWF0IjoxNzg1ODQxMzA5LCJhdF9oYXNoIjoidUpQbHRxRzlSenFvSVRaZVpzdXdHdyIsInByb2plY3RfaWQiOiJjbG91ZDEtZDhnajcza2lsMjYyZGQwOWEiLCJtZXRhIjp7InBsYXRmb3JtIjoiQXBpS2V5In0sImFkbWluaXN0cmF0b3JfaWQiOiIyMDYyNzg3MjU3MjcyOTQyNTkzIiwidXNlcl90eXBlIjoiIiwiY2xpZW50X3R5cGUiOiJjbGllbnRfc2VydmVyIiwiaXNfc3lzdGVtX2FkbWluIjp0cnVlfQ.Xd3r7xnAtWWfgCZOolvbqbTMR9265bNE8y57RBxPrrZnca38hafU1Iyc6JHHIVWcxLmSM7bW24eM_SiQpH8s7I48XKN4zYMhIdnMrrXsErATrjl0BQHknCltU3_YJ0z0y91lcimAaHjtsu-lp5BrmSlcO3RX_Nd6X4QiBIMnBydfABzdY7Gh6gnLuWTmm4WA5fZb6K7fn5unAZYeBYwlIIfmx_b1MPADyBldEaKyuI6VndLxiwqswO0NYCVB4MEv3U44IUKUcy-kXwXo3hnGMZ9hNj8YHJCvKDVcj6rFwoxEU7XPU1ShVLqlJ_9ZgeXV17dE5JTP5XoiKKY_ILixlw'
+const GATEWAY_API_KEY = process.env.HUNYUAN_API_KEY || process.env.AI_API_KEY
 
 async function callAI(opts) {
+  if (!GATEWAY_API_KEY) throw new Error('未配置 HUNYUAN_API_KEY 环境变量')
   const o = opts || {}
   const messages = o.messages || []
   const maxRetries = o.maxRetries == null ? 2 : o.maxRetries

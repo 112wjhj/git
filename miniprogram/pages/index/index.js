@@ -8,6 +8,7 @@
  */
 const wordBanks = require('../../services/wordBanks')
 const dataManager = require('../../services/dataManager')
+const coachProfile = require('../../services/coachProfile')
 const BANK_STYLE = require('../../utils/bankStyles')
 const { calcUpcomingReviews, countDueReviews, checkPartLearned, getLastStudyTime } = require('../../utils/reviewCalc')
 const { getTabBarPad } = require('../../utils/tabBarPad')
@@ -605,6 +606,15 @@ Page({
     wx.navigateTo({ url: '/pages/review-list/review-list' })
   },
 
+  /** ★ 学习伙伴入口：未采集画像先去 onboarding，否则进聊天页 */
+  onOpenCoach() {
+    if (!coachProfile.isOnboarded()) {
+      wx.navigateTo({ url: '/pages/coach-onboarding/coach-onboarding' })
+    } else {
+      wx.navigateTo({ url: '/pages/coach/coach' })
+    }
+  },
+
   /** 切换到指定词库（多词库横滑） */
   onSwitchBank(e) {
     const bankId = e.currentTarget.dataset.bankid
@@ -855,6 +865,8 @@ Page({
       wx.showToast({ title: '有复习任务到期，快来复习！', icon: 'none', duration: 3500 })
       setTimeout(() => wx.vibrateShort({ type: 'medium' }), 200)
       this._remindedKeys = this._remindedKeys.concat(newReminded)
+      // ★ 修复（审计 核心域问题11）：写回前截断最近 200 条，防止 qb_reminded_reviews 无限增长
+      if (this._remindedKeys.length > 200) this._remindedKeys = this._remindedKeys.slice(-200)
       wx.setStorageSync('qb_reminded_reviews', this._remindedKeys)
     }
   },

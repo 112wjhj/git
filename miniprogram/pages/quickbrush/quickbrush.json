@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "速刷"
+  "navigationBarTitleText": "速刷",
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab"
+  }
 }

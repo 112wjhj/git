@@ -140,8 +140,21 @@ function saveSentence(bankId, sessionId, sentenceData) {
  * 更新状态 → 检查数量 → 超限归档
  */
 function completeSession(bankId, sessionId) {
+  // ★ 修复（审计 AI短文域一般10）：合并保留已有 dialogue（含 history 对话内容）——
+  //   原来用 {completed:true} 整体替换会把第 5 步对话历史全部清空，回看已完成学习流看不到对话
+  var existing = null
+  try {
+    var list = getSessions(bankId)
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].sessionId === sessionId) { existing = list[i]; break }
+    }
+  } catch (e) {}
+  var dialoguePatch = { completed: true }
+  if (existing && existing.dialogue && typeof existing.dialogue === 'object') {
+    for (var k in existing.dialogue) dialoguePatch[k] = existing.dialogue[k]
+  }
   updateSession(bankId, sessionId, {
-    dialogue: { completed: true },
+    dialogue: dialoguePatch,
     status: 'completed',
     currentStep: 5,
     completedAt: Date.now()

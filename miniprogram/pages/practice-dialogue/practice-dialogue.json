@@ -1,1 +1,6 @@
-{ "navigationBarTitleText": "情景对话", "usingComponents": {} }
+{
+  "navigationBarTitleText": "情景对话",
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab"
+  }
+}

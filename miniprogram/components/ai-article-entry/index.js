@@ -67,6 +67,25 @@ Component({
           var k = aiArticleService.putToTransfer(res.data)
           wx.navigateTo({ url: '/subpkg_ai/pages/reader/reader?k=' + k })
         } else {
+          // ★ P1-8：服务端额度/会员拒绝 → 友好提示
+          if (res.code === 'QUOTA') {
+            wx.showToast({ title: res.error || '今日免费短文已用完，升级会员可无限生成', icon: 'none', duration: 2500 })
+            return
+          }
+          if (res.code === 'PAYWALL') {
+            wx.showModal({
+              title: '开通会员',
+              content: res.error || '开通会员后可无限生成 AI 短文',
+              confirmText: '去开通',
+              cancelText: '暂不',
+              success: function (m) {
+                if (m.confirm) {
+                  try { wx.navigateTo({ url: '/pages/settings/settings?openVip=1' }) } catch (e) {}
+                }
+              }
+            })
+            return
+          }
           wx.showModal({
             title: '生成失败',
             content: res.error || '请稍后重试',

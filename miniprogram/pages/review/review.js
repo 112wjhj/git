@@ -198,7 +198,11 @@ Page({
     this.setData({ showSentencePaywall: false })
   },
 
-  onHide() { this._saveProgress() },
+  onHide() {
+    this._saveProgress()
+    // ★ 修复（审计 UI域 M5）：跳转其他页（页面仍在栈中）时停止发音，避免新页面听到残音
+    try { ttsService.stop() } catch (e) {}
+  },
   onUnload() {
     this._isUnloading = true
     ttsService.stop()
@@ -488,10 +492,10 @@ Page({
           return acc
         }, {}))
       dataManager.debugStorageState()
-      wx.showToast({ title: '无到期单词', icon: 'none' })
-      // 清除旧进度
+      // ★ 修复（审计 复习域 S6）：无到期词时显示独立空态，不进入"🎉 今日打卡成功！"庆祝面板
+      //   （原实现 setData showDone:true 会显示假的庆祝界面）
       try { wx.removeStorageSync(this._saveKey) } catch (e) {}
-      this.setData({ showWaiting: false, showDone: true, nextHint: '没有需要复习的单词', progressPercent: 100 })
+      this.setData({ showWaiting: false, showDone: false, showEmpty: true, nextHint: '没有需要复习的单词', progressPercent: 100 })
       return
     }
 
@@ -823,12 +827,13 @@ Page({
     const mExpStage = TYPE_STAGE[this.data.reviewType] || 0
     let wp = progress[w.id]
     if (!wp) {
-      wp = { stage: mExpStage, part: this.data.part, marked: true, markedAt: Date.now() }
-      progress[w.id] = wp
-    } else {
-      wp.marked = !wp.marked
-      if (wp.marked) { wp.markedAt = Date.now() } else { wp.markedAt = 0 }
+      // ★ 修复（审计 复习域 S16）：loadWords 已保证列表内词必有 wp（stage/firstStudyAt/part 过滤），
+      //   此分支实际不可达；防御性 return 避免用错误 stage 写脏数据
+      console.warn('[review] 列表词缺失进度条目（防御性跳过）:', w.id)
+      return
     }
+    wp.marked = !wp.marked
+    if (wp.marked) { wp.markedAt = Date.now() } else { wp.markedAt = 0 }
 
     if (wp.marked) {
       // ★ 标记为"没印象"= 不记得：failCount++ + consecutivePass=0 + 推进
@@ -971,6 +976,26 @@ Page({
         self.setData({ articleStatus: 'done', articleBannerText: '✅ 短文已生成，点击查看', aiSentenceWords: [] })
         setTimeout(function () { if (self.data.articleStatus === 'done') self.setData({ articleBannerHidden: true }) }, 5000)
       } else {
+        // ★ P1-8：服务端额度/会员拒绝 → 友好提示
+        if (res.code === 'QUOTA') {
+          self.setData({ articleStatus: '', articleBannerText: '', articleBannerHidden: true, aiSentenceWords: [] })
+          wx.showToast({ title: res.error || '今日免费短文已用完，升级会员可无限生成', icon: 'none', duration: 2500 })
+          return
+        }
+        if (res.code === 'PAYWALL') {
+          self.setData({ articleStatus: '', articleBannerText: '', articleBannerHidden: true, aiSentenceWords: [] })
+          wx.showModal({
+            title: '开通会员',
+            content: res.error || '开通会员后可无限生成 AI 短文',
+            confirmText: '去开通',
+            success: function (m) {
+              if (m.confirm) {
+                try { wx.navigateTo({ url: '/pages/settings/settings?openVip=1' }) } catch (e) {}
+              }
+            }
+          })
+          return
+        }
         self.setData({ articleStatus: 'failed', articleBannerText: '⚠️ 短文生成失败，点击重试' })
       }
     }).catch(function () {
@@ -1091,6 +1116,11 @@ Page({
   },
 
   nextWord() {
+    // ★ 修复（审计 UI域 G7）：防连点——快速双击会连续推进两次跳过单词
+    if (this._advancing) return
+    this._advancing = true
+    var self = this
+    setTimeout(function () { if (self._advancing) self._advancing = false }, 250)
     const { wordIndex, words, reviewedCount } = this.data
     const nextIdx = wordIndex + 1
     const initialTotal = this._initialTotal || words.length
@@ -1158,6 +1188,9 @@ Page({
     }
 
     const newRC = reviewedCount + 1
+    // ★ 修复（审计 复习域 S3）：记录"当前词推进后的已答数"，供"上一个"回退时恢复——
+    //   reviewedCount 语义是"恢复基数 + 本次已答数"，直接写数组下标在恢复会话后会把进度条打回 0
+    this._prevReviewedCount = newRC
     // ★ 按份分组复习时同步当前份提示
     var partHint = this.data.currentPartHint
     if (this._markedSort === 'part' && words[nextIdx] && words[nextIdx].part) {
@@ -1183,6 +1216,11 @@ Page({
 
   /** 回退到上一个单词 */
   onPrevious() {
+    // ★ 修复（审计 UI域 G7）：防连点
+    if (this._advancing) return
+    this._advancing = true
+    var self = this
+    setTimeout(function () { if (self._advancing) self._advancing = false }, 250)
     this._commitHesitation()
     const { wordIndex, words } = this.data
     if (wordIndex <= 0) return
@@ -1201,8 +1239,9 @@ Page({
       revealed: false,
       detailMarked: false,
       // ★ 关键：进度条同步回退（与单词卡片切换在同一个 setData 中完成）
-      reviewedCount: prevIdx,
-      progressPercent: Math.round(prevIdx / initialTotal * 100),
+      //   修复（审计 复习域 S3）：用推进前记录的已答数（含恢复基数），而非数组下标
+      reviewedCount: (this._prevReviewedCount !== undefined && this._prevReviewedCount > 0) ? this._prevReviewedCount - 1 : prevIdx,
+      progressPercent: Math.round(((this._prevReviewedCount !== undefined && this._prevReviewedCount > 0) ? this._prevReviewedCount - 1 : prevIdx) / initialTotal * 100),
       currentPartHint: partHint
     })
     console.log('[review] 上一个 | 索引:', prevIdx, '| 单词:', words[prevIdx] ? words[prevIdx].word : '无', '| 进度:', Math.round(prevIdx / initialTotal * 100) + '%')

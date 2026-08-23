@@ -179,10 +179,7 @@ exports.main = async function (event, context) {
     return { ok: false, error: '缺少学习数据 stats' }
   }
 
-  var useGateway = !!input.useGateway  // ★ 用户确认后走资源点
-  if (useGateway) {
-    require('./aiProvider').enableGateway()
-  }
+  // ★ 纯网关模式：aiProvider.callAI 已直接走资源点，无需 enableGateway 开关
 
   var openid = cloud.getWXContext().OPENID
   console.log('[aiStudyReport] openid:', openid, '| monthLabel:', input.monthLabel, '| studyDays:', input.stats.studyDays, '| newWords:', input.stats.newWords)

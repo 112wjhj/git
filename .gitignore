@@ -24,5 +24,8 @@ upload-beta.js
 # Build outputs
 dist/
 
+# 一次性工具脚本 / 临时数据归档（2026-08 清理根目录时归档，保留备用不提交）
+archive/
+
 # 云函数密钥（含真实小程序凭据，禁止提交）
 cloudfunctions/*/config.js

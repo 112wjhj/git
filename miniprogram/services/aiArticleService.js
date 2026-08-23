@@ -463,7 +463,8 @@ async function generateArticle(words, opts, onProgress) {
     if (res && res.result && !res.result.ok && res.result.error) {
       console.log('[aiArticleService] 同步失败:', res.result.error)
       _generating = false
-      return { ok: false, error: res.result.error }
+      // ★ P1-8：透传服务端 code（PAYWALL/QUOTA），供调用方（study/review/ai-article-entry）友好提示
+      return { ok: false, error: res.result.error, code: res.result.code || '' }
     }
 
     // pending → 进入 DB 轮询

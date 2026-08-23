@@ -1,0 +1,34 @@
+<view class="ob-container">
+  <view class="ob-header">
+    <text class="ob-title">你好呀，我是你的学习伙伴</text>
+    <text class="ob-sub">先随便聊两句，我就能更懂你、给的建议也更贴你～（都不勉强，能填多少算多少）</text>
+  </view>
+
+  <view class="ob-card">
+    <view class="ob-label">① 你现在大概在哪种状态学英语？</view>
+    <view class="ob-chips">
+      <view wx:for="{{stages}}" wx:key="key" class="ob-chip {{stage === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="onStageTap">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="ob-card">
+    <view class="ob-label">② 想往哪个方向使使劲？（可多选）</view>
+    <view class="ob-chips">
+      <view wx:for="{{purposes}}" wx:key="key" class="ob-chip {{purposeMap[item.key] ? 'active' : ''}}" data-key="{{item.key}}" bindtap="onTogglePurpose">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="ob-card">
+    <view class="ob-label">③ 哪块语法让你最头疼？（可多选，可跳过）</view>
+    <view class="ob-chips">
+      <view wx:for="{{painPoints}}" wx:key="key" class="ob-chip {{painMap[item.key] ? 'active' : ''}}" data-key="{{item.key}}" bindtap="onTogglePain">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="ob-card">
+    <view class="ob-label">④ 有什么小目标吗？（选填）</view>
+    <textarea class="ob-textarea" placeholder="比如：三个月内能读懂英文新闻" value="{{goal}}" bindinput="onGoalInput" maxlength="200" />
+  </view>
+
+  <button class="ob-submit {{canSubmit ? '' : 'disabled'}}" bindtap="onSave">好了，开始吧</button>
+</view>

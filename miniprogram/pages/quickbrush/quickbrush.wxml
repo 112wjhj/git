@@ -35,3 +35,6 @@
     <view class="empty-btn" bindtap="onBack">返回</view>
   </view>
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

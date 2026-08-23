@@ -364,12 +364,14 @@ Page({
   },
 
   onRemember() {
+    // ★ 防连点：结果页已显示后不再累计（审计 G3）
+    if (this.data.showResult) return
     const { wordIndex, totalWords, rememberedCount } = this.data
     const words = this._words
     const word = words[wordIndex]
     this._history = this._history || []
-    // ★ 只存动作：全量单词对象随点击数平方增长，是每次点击卡顿的元凶
-    this._history.push({ action: 'remember' })
+    // ★ 只存精简字段（word 必须记录：词表批量标记的勾选预填依赖 h.word，审计 S1）
+    this._history.push({ action: 'remember', word: word ? word.word : '' })
 
     const nextIdx = wordIndex + 1
     if (nextIdx >= totalWords) {
@@ -392,6 +394,8 @@ Page({
   },
 
   onForgot() {
+    // ★ 防连点：结果页已显示后不再累计（审计 G3）
+    if (this.data.showResult) return
     const { wordIndex, totalWords, forgottenCount } = this.data
     const words = this._words
     this._unknownWords = this._unknownWords || []
@@ -400,10 +404,13 @@ Page({
     this._unknownWords.push(this._slimWord(word))
 
     this._history = this._history || []
-    this._history.push({ action: 'forgot' })
+    // ★ 记录 word（审计 S1：词表勾选预填依赖 h.word）
+    this._history.push({ action: 'forgot', word: word ? word.word : '' })
 
     const nextIdx = wordIndex + 1
     if (nextIdx >= totalWords) {
+      // ★ 修复（审计 S3）：最后一个"不认识"的 forgottenCount 累加后再显示结果
+      this.setData({ forgottenCount: forgottenCount + 1 })
       this.saveProgress()  // 先保存进度再显示结果
       this.showResult(this.data.rememberedCount)
       return
@@ -562,6 +569,9 @@ Page({
       rememberedCount, forgottenCount,
       progressPercent: 100
     })
+    // ★ 修复（审计 G4）：批量标记结果落盘，防止"结果页退出后重进恢复旧进度"
+    //   注意：saveProgress 内部在 showResult 时早退，必须先保存再 showResult
+    this.saveProgress()
     this.showResult(rememberedCount)
   },
 
@@ -631,6 +641,14 @@ Page({
 
   /** 执行跳过：全部单词设为不认识 → 弹份数选择器 */
   _doSkipToStudy(words) {
+    // ★ 修复（审计 核心问题4）：快照跳过前的筛选状态，取消份数选择器时还原，
+    //   避免"跳过→取消"后 _unknownWords 被全部词污染（继续点认识/不认识计数错乱）
+    this._skipSnapshot = {
+      unknownWords: (this._unknownWords || []).slice(),
+      history: (this._history || []).slice(),
+      rememberedCount: this.data.rememberedCount || 0,
+      forgottenCount: this.data.forgottenCount || 0
+    }
     this._unknownWords = words.map(function (w) {
       return {
         id: w.id, word: w.word, phonetic: w.phonetic,
@@ -672,6 +690,7 @@ Page({
     var noShuffle = !!(e.detail && e.detail.noShuffle)   // ★ 不打乱单词顺序
     console.log('[exam] onPartConfirm, count:', partCount, 'freqMode:', freqMode, 'noShuffle:', noShuffle)
     this.setData({ showPartPicker: false })
+    this._skipSnapshot = null   // ★ 已确认，清除跳过快照
 
     try {
       // 第一步：清除旧保存点
@@ -753,6 +772,18 @@ Page({
 
   /** 组件关闭回调（点蒙层或关闭） */
   onPartPickerClose() {
+    // ★ 修复（审计 核心问题4）：若从"跳过筛选"弹出且未确认，还原快照状态
+    if (this._skipSnapshot) {
+      this._unknownWords = this._skipSnapshot.unknownWords
+      this._history = this._skipSnapshot.history
+      this.setData({
+        rememberedCount: this._skipSnapshot.rememberedCount,
+        forgottenCount: this._skipSnapshot.forgottenCount,
+        unknownCount: this._skipSnapshot.unknownWords.length
+      })
+      this._skipSnapshot = null
+      console.log('[exam] 跳过筛选已取消，还原筛选状态')
+    }
     this.setData({ showPartPicker: false })
   },
 

@@ -66,8 +66,12 @@ exports.main = async (event, context) => {
   // ③ 拉取单篇完整内容
   if (action === 'get' && archivedId) {
     try {
-      const res = await col.doc(archivedId).get()
-      return { ok: true, article: res.data }
+      // ★ P1-10 修复：归属校验（IDOR）——只能读取自己归档的文章
+      const openid = cloud.getWXContext().OPENID
+      const res = await col.where({ _id: archivedId, _openid: openid }).limit(1).get()
+      const item = res.data && res.data[0]
+      if (!item) return { ok: false, error: '文章不存在或无权限' }
+      return { ok: true, article: item }
     } catch (e) {
       console.error('[archiveUserArticle] get 失败:', e.message)
       return { ok: false, error: e.message }
@@ -77,7 +81,12 @@ exports.main = async (event, context) => {
   // ④ 删除单篇（用户主动删除归档文章时）
   if (action === 'delete' && archivedId) {
     try {
-      await col.doc(archivedId).remove()
+      // ★ P1-10 修复：归属校验（IDOR）——只能删除自己归档的文章
+      const openid = cloud.getWXContext().OPENID
+      const delRes = await col.where({ _id: archivedId, _openid: openid }).remove()
+      if (!delRes || !delRes.stats || delRes.stats.removed === 0) {
+        return { ok: false, error: '文章不存在或无权限' }
+      }
       return { ok: true }
     } catch (e) {
       return { ok: false, error: e.message }

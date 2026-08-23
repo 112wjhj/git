@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "会员服务协议"
+  "navigationBarTitleText": "会员服务协议",
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab"
+  }
 }

@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "语境短文",
-  "usingComponents": {}
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab",
+    "grammar-diagram": "/components/grammar-diagram/index"
+  }
 }

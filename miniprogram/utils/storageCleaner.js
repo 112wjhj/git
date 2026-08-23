@@ -465,6 +465,19 @@ function cleanOrphanBanks() {
     }
   } catch (e) {}
 
+  // ★ P1-6 修复：自定义词库列表 qb_custom_banks 里的词库一律保护——
+  //   自定义词库是用户本地导入的，云端无副本（备份服务注释自认"丢失即永久丢失"），
+  //   而导入动作不创建学习计划，若不保护会在"未开始学习"时被孤儿清理误删。
+  try {
+    var customList = wx.getStorageSync('qb_custom_banks')
+    if (customList) {
+      var customArr = typeof customList === 'string' ? JSON.parse(customList) : customList
+      if (Array.isArray(customArr)) {
+        customArr.forEach(function (c) { if (c && c.bankId) protectedBanks[c.bankId] = true })
+      }
+    }
+  } catch (e) {}
+
   for (var i = 0; i < keys.length; i++) {
     var k = keys[i]
     if (k.indexOf('qb_study_plan_') === 0) {
@@ -478,6 +491,9 @@ function cleanOrphanBanks() {
   var removed = []
   for (var j = 0; j < keys.length; j++) {
     var k2 = keys[j]
+    // ★ P1-6 修复：自定义词库（qb_bank_custom_*）与标记词词本（qb_bank_marked_*）永不参与孤儿清理，
+    //   无论是否在学习（云端无副本，误删即永久丢失）
+    if (k2.indexOf('qb_bank_custom_') === 0 || k2.indexOf('qb_bank_marked_') === 0) continue
     if (k2.indexOf('qb_bank_') === 0 && k2.indexOf('_version') === -1) {
       // ★ 大词库分块 key（qb_bank_{id}__N）：归并到主词库 id 判断保护状态
       var bid = k2.replace('qb_bank_', '').replace(/__\d+$/, '')

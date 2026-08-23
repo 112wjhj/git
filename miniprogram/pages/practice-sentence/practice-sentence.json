@@ -1,1 +1,6 @@
-{ "navigationBarTitleText": "造句挑战", "usingComponents": {} }
+{
+  "navigationBarTitleText": "造句挑战",
+  "usingComponents": {
+    "coach-fab": "/components/coach-fab/coach-fab"
+  }
+}

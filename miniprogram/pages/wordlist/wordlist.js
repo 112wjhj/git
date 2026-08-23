@@ -166,7 +166,8 @@ Page({
     if (this._autoQuickMarked) {
       this._autoQuickMarked = false
       var self3 = this
-      setTimeout(function () { self3._startQuickMarked() }, 120)
+      // ★ 修复（审计 UI域 G3）：删除重复的 setTimeout（原两个相同调用导致 _startQuickMarked 双执行、
+      //   TTS 重音、第二次因 _quickLimit 已清零而以"全部"重建列表）
       setTimeout(function () { self3._startQuickMarked() }, 120)
     }
   },
@@ -567,8 +568,8 @@ Page({
           marked: !!(progress[w.id] && progress[w.id].marked)
         }
       })
-      // ★ 只保留已学过的单词（progress 中有记录的）
-      list = list.filter(item => progress[item.id])
+      // ★ 只保留已学过的单词（stage>0，审计 S2：仅存在性会把 stage:0 未学词混入）
+      list = list.filter(item => progress[item.id] && progress[item.id].stage > 0)
     }
 
     if (filter === 'marked') {

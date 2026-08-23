@@ -12,6 +12,9 @@ exports.main = async (event, context) => {
   if (!openid) return { ok: false, error: 'no_openid' }
 
   var reminderTime = event.reminderTime || '20:00'
+  // ★ 修复（审计 复习域 S1/S2）：支持取消订阅——前端 setSubscribed(false) 时传 subscribed:false，
+  //   将云端记录置为未订阅，定时触发器 sendReviewReminder 不再向该用户推送
+  var subscribed = event.subscribed !== false
 
   try {
     // 查询是否已有记录（每用户一条）
@@ -21,17 +24,22 @@ exports.main = async (event, context) => {
       .get()
 
     if (existing.data && existing.data.length > 0) {
-      // 更新：重新订阅，清空 lastSentDate 以便当天可发
-      await db.collection('review_subscribers').doc(existing.data[0]._id).update({
-        data: {
-          reminderTime: reminderTime,
-          subscribed: true,
-          updatedAt: db.serverDate(),
-          lastSentDate: ''
-        }
-      })
+      // 更新：订阅/取消订阅
+      var patch = {
+        subscribed: subscribed,
+        updatedAt: db.serverDate()
+      }
+      if (subscribed) {
+        patch.reminderTime = reminderTime
+        patch.lastSentDate = ''  // 重新订阅，清空 lastSentDate 以便当天可发
+      }
+      await db.collection('review_subscribers').doc(existing.data[0]._id).update({ data: patch })
     } else {
-      // 新建
+      // 新建（仅订阅时创建；取消订阅但无记录则无需创建）
+      if (!subscribed) {
+        console.log('[upsertReviewSubscriber] 取消订阅但无云端记录，跳过:', openid)
+        return { ok: true }
+      }
       await db.collection('review_subscribers').add({
         data: {
           _openid: openid,
@@ -42,7 +50,7 @@ exports.main = async (event, context) => {
         }
       })
     }
-    console.log('[upsertReviewSubscriber] ok | openid:', openid, '| time:', reminderTime)
+    console.log('[upsertReviewSubscriber] ok | openid:', openid, '| time:', reminderTime, '| subscribed:', subscribed)
     return { ok: true }
   } catch (e) {
     console.error('[upsertReviewSubscriber] error:', e)

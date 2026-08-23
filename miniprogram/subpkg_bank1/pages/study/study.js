@@ -860,11 +860,13 @@ Page({
       } catch (e) {}
     }
 
-    // ★ 加练（追加队列）仅复习阶段 + 第5遍及之后触发
+    // ★ 加练（追加队列）：学习页微复习阶段（本组学完后的"记得/不记得"轮）触发。
+    //   修复（审计 核心问题1）：原条件 `stage>=4` 在学习页恒不成立（学习队列只有 stage=2 的词）——
+    //   改为"该词已复习过 ≥1 次仍卡壳"即加练，同时给用户"巩固练习"提示
     if (this._phase !== 'review') return
     var progress = dataManager.getProgress()
     var wp = progress[w.id]
-    if (!wp || (wp.stage || 0) < 4) return
+    if (!wp) return
 
     // 检查重复次数（最多3次）
     var count = this._smartRepeatCount[w.id] || 0
@@ -873,6 +875,7 @@ Page({
     this._smartRepeatCount[w.id] = count + 1
     // 追加到队列末尾
     this._displayWords.push(w)
+    wx.showToast({ title: '巩固练习：再来一次', icon: 'none', duration: 1200 })
     console.log('[study] 智能加练：', w.word, '第' + (count + 1) + '次追加（停留' + Math.round(hesitateMs / 1000) + 's）')
   },
   _playCurrentWord() {
@@ -898,11 +901,16 @@ Page({
   },
 
   onRemember() {
+    // ★ 修复（审计 UI域 G7）：防连点——快速双击会连跳两个词（中间词被跳过）
+    if (this._advancing) return
     // ★ 修复：如果当前处于 A-Z 跳转查看态，先恢复跳转前的学习位置再继续
     if (this._jumpFromCursor !== undefined) {
       this._restoreAfterJump()
       return
     }
+    this._advancing = true
+    var self = this
+    setTimeout(function () { if (self._advancing) self._advancing = false }, 250)
     this._checkSmartRepeat()
     this._commitHesitation()
     if (this._phase !== 'study' && this._phase !== 'review') return
@@ -1117,6 +1125,26 @@ Page({
           aiSentenceWords: []
         })
       } else {
+        // ★ P1-8：服务端额度/会员拒绝（每日 1 篇限额）→ 友好提示，不再显示"失败重试"
+        if (res.code === 'QUOTA') {
+          self.setData({ articleStatus: '', articleBannerText: '', articleBannerHidden: true })
+          wx.showToast({ title: res.error || '今日免费短文已用完，升级会员可无限生成', icon: 'none', duration: 2500 })
+          return
+        }
+        if (res.code === 'PAYWALL') {
+          self.setData({ articleStatus: '', articleBannerText: '', articleBannerHidden: true })
+          wx.showModal({
+            title: '开通会员',
+            content: res.error || '开通会员后可无限生成 AI 短文',
+            confirmText: '去开通',
+            success: function (m) {
+              if (m.confirm) {
+                try { wx.navigateTo({ url: '/pages/settings/settings?openVip=1' }) } catch (e) {}
+              }
+            }
+          })
+          return
+        }
         self.setData({ articleStatus: 'failed', articleBannerText: '❌ 短文生成失败，点击重试' })
       }
     }).catch(function () {
@@ -1173,6 +1201,11 @@ Page({
 
   /** 回退到上一个单词 */
   onPrevious() {
+    // ★ 修复（审计 UI域 G7）：防连点
+    if (this._advancing) return
+    this._advancing = true
+    var self = this
+    setTimeout(function () { if (self._advancing) self._advancing = false }, 250)
     // ★ 修复：A-Z 跳转查看态 → 先恢复学习位置（同 onRemember）
     if (this._jumpFromCursor !== undefined) {
       this._restoreAfterJump()
@@ -1306,6 +1339,12 @@ Page({
 
     const plan = dataManager.getStudyPlan()
     if (!plan) return
+    // ★ 修复（审计 核心问题2）：记录"本份学完时间"供 20h 冷却判定（reviewCalc.getLastStudyTime 优先读取），
+    //   否则冷却锚定 plan.createdAt，第 2 份起学完立即解锁
+    try {
+      plan.lastStudyTime = Date.now()
+      dataManager.saveStudyPlan(plan)
+    } catch (e) {}
     // ★ 数据安全：本份学完自动备份（同一份只备份一次，失败由补偿同步重试）
     try {
       require('../../../utils/backupService').autoBackup('study_' + (plan.bankId || '') + '_' + this.data.part + '_' + (this._sessionStart || 0))

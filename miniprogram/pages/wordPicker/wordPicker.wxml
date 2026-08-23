@@ -65,3 +65,6 @@
     <view class="bottom-confirm" bindtap="onConfirm">确定</view>
   </view>
 </view>
+
+<!-- 学习伙伴悬浮按钮（全局） -->
+<coach-fab />

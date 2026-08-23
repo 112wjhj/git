@@ -58,24 +58,66 @@ async function handleDeliver(event) {
   if (!openid) return { ErrCode: -1, ErrMsg: '缺少 OpenId' }
   if (!outTradeNo) return { ErrCode: -1, ErrMsg: '缺少 OutTradeNo' }
 
-  // ★ 修复：用事务包裹「读取订单→发放权益→更新订单」，配合事务冲突重试，
-  //    彻底避免微信并发回调导致的重复累加会员时长 / 重复解锁词库
+  // ★ 安全加固（P0）：防客户端伪造发货回调
+  //   1) 订单必须真实存在（删除"订单缺失补建并发货"分支——那是伪造入口）
+  //   2) 回调 OpenId 必须与订单 openid 一致
+  //   3) 订单必须处于 pending 待发货态（delivered 幂等返回）
+  //   4) 商品与金额必须与下单时一致（防改包/串单）
+  //   5) 部署注意：本函数应在云开发控制台绑定为「微信支付回调」专用函数，
+  //      并配合 config.json 最小化调用面；客户端无法伪造 pending 订单（createOrder
+  //      服务端定价 + openid 取自上下文），加上以上校验后伪造成本/收益不可行。
   for (let attempt = 0; attempt < 3; attempt++) {
     let tx = null
     try {
       tx = await db.startTransaction()
       const orderQuery = await tx.collection(ORDER_COL).where({ outTradeNo: outTradeNo }).limit(1).get()
       const order = orderQuery.data[0]
-      if (order && order.status === 'delivered') {
+      if (!order) {
+        await tx.rollback()
+        console.warn('[payCallback] 订单不存在，拒绝发货（防伪造）:', outTradeNo)
+        return { ErrCode: -1, ErrMsg: 'order not found' }
+      }
+      if (order.status === 'delivered') {
         await tx.commit()
         console.log('[payCallback] 订单已发货（幂等返回）:', outTradeNo)
         return { ErrCode: 0, ErrMsg: 'success' }
+      }
+      if (order.status !== 'pending') {
+        await tx.rollback()
+        console.warn('[payCallback] 订单状态异常，拒绝发货:', outTradeNo, order.status)
+        return { ErrCode: -1, ErrMsg: 'order status invalid' }
+      }
+      if (order.openid !== openid) {
+        await tx.rollback()
+        console.warn('[payCallback] 回调 OpenId 与订单不一致，拒绝发货（防越权）:', outTradeNo)
+        return { ErrCode: -1, ErrMsg: 'openid mismatch' }
       }
 
       // 解析 Attach（下单时写入的 JSON 字符串：{ productId, bankId }）
       const attach = parseAttach(goodsInfo.Attach)
       const productId = attach.productId || goodsInfo.ProductId || ''
       const bankId = attach.bankId || ''
+
+      // ★ 商品一致性校验：回调声明商品必须与订单一致（unlock_bank 还需 bankId 一致）
+      if (!productId || productId !== order.productId) {
+        await tx.rollback()
+        console.warn('[payCallback] 回调商品与订单不一致，拒绝发货:', outTradeNo, productId, 'vs', order.productId)
+        return { ErrCode: -1, ErrMsg: 'product mismatch' }
+      }
+      if (productId === 'unlock_bank' && bankId !== order.bankId) {
+        await tx.rollback()
+        console.warn('[payCallback] 回调词库与订单不一致，拒绝发货:', outTradeNo, bankId, 'vs', order.bankId)
+        return { ErrCode: -1, ErrMsg: 'bank mismatch' }
+      }
+
+      // ★ 金额一致性校验：实付金额应等于下单金额（微信回调 ActualPrice 单位：分）
+      const actual = Number(goodsInfo.ActualPrice) || 0
+      if (actual !== Number(order.fee)) {
+        // 金额不符 = 伪造成分极高，拒绝发货（记录日志便于排查）
+        await tx.rollback()
+        console.warn('[payCallback] 回调金额与订单不一致，拒绝发货:', outTradeNo, actual, 'vs', order.fee)
+        return { ErrCode: -1, ErrMsg: 'amount mismatch' }
+      }
 
       // 事务内发放权益
       await grantMembership(tx, openid, productId, bankId)
@@ -85,25 +127,10 @@ async function handleDeliver(event) {
         status: 'delivered',
         wxTransactionId: wxPay.TransactionId || '',
         paidTime: wxPay.PayTime || Date.now(),
-        actualPrice: goodsInfo.ActualPrice || 0,
+        actualPrice: actual,
         updatedAt: db.serverDate()
       }
-      if (order) {
-        await tx.collection(ORDER_COL).doc(order._id).update({ data: orderPatch })
-      } else {
-        // 订单记录缺失（异常兜底）：补建一条，保证可追溯、可退款
-        console.warn('[payCallback] 订单记录不存在，补建:', outTradeNo)
-        try { await db.createCollection(ORDER_COL) } catch (e) { /* 已存在则忽略 */ }
-        await tx.collection(ORDER_COL).add({
-          data: Object.assign({
-            outTradeNo: outTradeNo,
-            openid: openid,
-            productId: productId,
-            bankId: bankId,
-            createdAt: db.serverDate()
-          }, orderPatch)
-        })
-      }
+      await tx.collection(ORDER_COL).doc(order._id).update({ data: orderPatch })
 
       await tx.commit()
       console.log('[payCallback] ✅ 发货完成 | outTradeNo:', outTradeNo, '| product:', productId)
@@ -133,9 +160,15 @@ async function handleRefund(event) {
     console.log('[payCallback] 订单已退款（幂等返回）:', outTradeNo)
     return { ErrCode: 0, ErrMsg: 'success' }
   }
+  // ★ 安全加固（P0）：退款 OpenId 必须与订单一致（防伪造退款回收他人权益）
+  const refundOpenid = event.OpenId || ''
+  if (refundOpenid && refundOpenid !== order.openid) {
+    console.warn('[payCallback] 退款 OpenId 与订单不一致，拒绝:', outTradeNo, refundOpenid, 'vs', order.openid)
+    return { ErrCode: -1, ErrMsg: 'openid mismatch' }
+  }
 
-  // 按原商品回收权益（openid 兜底取订单中的记录）
-  await revokeMembership(event.OpenId || order.openid, order.productId, order.bankId)
+  // 按原商品回收权益（openid 以订单中的记录为准，不信任前端传入）
+  await revokeMembership(order.openid, order.productId, order.bankId)
 
   await db.collection(ORDER_COL).doc(order._id).update({
     data: { status: 'refunded', updatedAt: db.serverDate() }
