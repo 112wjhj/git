@@ -1337,7 +1337,9 @@ Page({
     // 兜底：确保所有已学单词已提交
     this._commitStudiedWords()
 
-    const plan = dataManager.getStudyPlan()
+    // ★ 用显式 bankId 读取，避免无参 getStudyPlan() 依赖 _currentBankId 同步问题导致返回 null、
+    //   进而漏写 lastStudyTime（冷却锚缺失 → getLastStudyTime 兜底返回 now-20h → 永远差一点、永久卡死）
+    const plan = dataManager.getStudyPlan(this.data.currentBankId) || dataManager.getStudyPlan()
     if (!plan) return
     // ★ 修复（审计 核心问题2）：记录"本份学完时间"供 20h 冷却判定（reviewCalc.getLastStudyTime 优先读取），
     //   否则冷却锚定 plan.createdAt，第 2 份起学完立即解锁

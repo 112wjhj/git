@@ -318,7 +318,7 @@ Page({
       const partLearned = checkPartLearned(currentBankId)
       const lastTime = getLastStudyTime(currentBankId)
       const nextPartAvailable = plan && partLearned && plan.plan.currentPart < plan.plan.partCount
-        && Date.now() - lastTime > 20 * 3600 * 1000
+        && Date.now() - lastTime >= 20 * 3600 * 1000
 
       // ★ 诊断日志：输出当前份的完成状态计算详情
       console.log('[index.loadData] bankId=', currentBankId,

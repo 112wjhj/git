@@ -39,6 +39,7 @@ Page({
     bankId: '',
     bankName: '词库',
     practiceHint: false,
+    practiceHintText: '',  // ★ 聊完语法后智能推荐的动态文案
     isPro: false,          // ★ 会员态：true 表示会员，AI 对话不限次
     quotaLeft: -1,         // ★ 免费剩余次数（-1 表示会员/不限）
     quotaExhausted: false, // ★ 今日免费次数已用完
@@ -53,6 +54,29 @@ Page({
       if (text.indexOf(this._GRAMMAR_KEYWORDS[i]) >= 0) return true
     }
     return false
+  },
+
+  // ★ 判断是否"练谓语动词"类：仅此类才允许进入练习场（语音练习场）
+  _isVerbPractice: function (rec) {
+    if (!rec) return false
+    var s = ((rec.title || '') + ' ' + (rec.grammarKey || '') + ' ' + (rec.template || '')).toLowerCase()
+    return s.indexOf('谓语动词') >= 0 || s.indexOf('非谓语动词') >= 0 || s.indexOf('nonfinite') >= 0
+  },
+
+  // ★ 聊完语法后，智能推荐去语境练习场生成短文
+  //   命中具体语法主题 → 文案带上该主题；命中通用练习信号 → 通用文案；都不命中 → 不显示
+  _buildPracticeHint: function (text) {
+    if (!text) return { show: false, text: '' }
+    var topic = ''
+    for (var i = 0; i < this._GRAMMAR_KEYWORDS.length; i++) {
+      if (text.indexOf(this._GRAMMAR_KEYWORDS[i]) >= 0) { topic = this._GRAMMAR_KEYWORDS[i]; break }
+    }
+    var signal = /练习|练一练|练练|短文|运用|巩固|写作|造句|口语|表达|语境/.test(text)
+    if (!topic && !signal) return { show: false, text: '' }
+    var tpl = topic
+      ? ('你刚聊到「' + topic + '」，去「语境练习场」生成一篇短文，在真实语境里把这种用法练熟吧 →')
+      : '去「语境练习场」生成一篇短文，把刚聊的内容在真实语境里练练手吧 →'
+    return { show: true, text: tpl }
   },
 
   onLoad: function () {
@@ -180,12 +204,14 @@ Page({
         // ★ 档案进化：对话中抽取的事实写回长期档案
         if (r.extractedFacts && r.extractedFacts.length) coachProfile.addFacts(r.extractedFacts)
         // ★ 免费用户：消耗一次每日额度
+        var ph = self._buildPracticeHint(r.reply)
         var patch = {
           messages: self.data.messages.concat([{ role: 'assistant', content: r.reply }]),
           loading: false,
           errorMsg: '',
           toView: 'coachBottom',
-          practiceHint: self._hasGrammarPoint(r.reply)
+          practiceHint: ph.show,
+          practiceHintText: ph.text
         }
         if (!self.data.isPro) {
           var u = _incUsed()
@@ -206,29 +232,31 @@ Page({
     var rec = (idx !== undefined && this.data.recommendations) ? this.data.recommendations[idx] : null
     if (!rec) return
     var bankId = this.data.bankId || ''
-    var base = '/pages/practice-article/practice-article?bankId=' + encodeURIComponent(bankId) +
-      '&fromCoach=1'
 
-    // ★ B类【语法专项】：带 grammarKey → 精准跳转对应语法专项
-    if (rec.grammarKey) {
-      // 兜底清洗：AI 可能把中文注释一起塞进 key，只保留 ASCII 部分
-      var gk = String(rec.grammarKey).replace(/[^\x00-\x7F]/g, '').trim()
-      if (gk) {
-        wx.navigateTo({
-          url: base + '&grammar=' + encodeURIComponent(gk) +
-            '&grammarLabel=' + encodeURIComponent(rec.title || '')
-        })
+    // ★ 只有"练谓语动词"类才进入练习场（语音练习场）
+    if (this._isVerbPractice(rec)) {
+      // ★ 付费拦截：免费用户不进练习场、不弹付费墙，直接提示"这是会员项目"
+      if (!this.data.isPro) {
+        wx.showToast({ title: '这是会员项目', icon: 'none' })
         return
       }
+      var base = '/pages/practice-article/practice-article?bankId=' + encodeURIComponent(bankId) + '&fromCoach=1'
+      var gk = String(rec.grammarKey || '').replace(/[^\x00-\x7F]/g, '').trim()
+      var url = base
+      if (gk) {
+        url += '&grammar=' + encodeURIComponent(gk) + '&grammarLabel=' + encodeURIComponent(rec.title || '')
+      } else {
+        var genre = this._mapTemplateToGenre(rec.template, bankId)
+        url += '&genre=' + encodeURIComponent(genre)
+        if (rec.template) url += '&genreLabel=' + encodeURIComponent(rec.template)
+      }
+      wx.navigateTo({ url: url })
+      return
     }
 
-    // ★ A类【短文生成】：打开语境练习场（用学过的单词练起来），按模板预选风格
-    var genre = this._mapTemplateToGenre(rec.template, bankId)
-    var url = base + '&genre=' + encodeURIComponent(genre)
-    if (rec.template) {
-      url += '&genreLabel=' + encodeURIComponent(rec.template)
-    }
-    wx.navigateTo({ url: url })
+    // ★ 其余（生成短文 / 其他语法专项）：优先跳「AI短文」页（免费直接生成），不再跳练习场
+    //   注意：ai-reader 是 tabBar 页，必须用 switchTab，且不能带 query（页面自行读当前词库）
+    wx.switchTab({ url: '/pages/ai-reader/ai-reader' })
   },
 
   // 把 AI 给的模板名映射到语境练习场的风格 key（映射不到则用该词库真题风，再退 story）
@@ -262,6 +290,11 @@ Page({
   },
 
   onGoPractice: function () {
+    // ★ 付费拦截：免费用户不跳进练习场、不弹付费墙，直接提示"这是会员项目"
+    if (!this.data.isPro) {
+      wx.showToast({ title: '这是会员项目', icon: 'none' })
+      return
+    }
     wx.navigateTo({ url: '/pages/practice/practice' })
   },
 

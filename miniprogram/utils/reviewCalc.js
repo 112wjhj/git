@@ -157,7 +157,11 @@ function getLastStudyTime(bankId) {
   const plan = dataManager.getStudyPlan(bankId)
   // ★ 修复（审计 核心问题2）：优先用"本份学完时间"（study 完成时写入 plan.lastStudyTime），
   //   而非 plan.createdAt（计划创建时间——第 2 份起学完立即解锁，与"等 20 小时"文案不符）
-  if (plan && plan.lastStudyTime) return plan.lastStudyTime
+  // ★ 防御：lastStudyTime 必须落在过去（<= now）且为正值；未来值/0 视为无效，走兜底，
+  //   避免错误未来值导致"now - lastTime < 0"永远不解锁
+  if (plan && plan.lastStudyTime && plan.lastStudyTime > 0 && plan.lastStudyTime <= Date.now()) {
+    return plan.lastStudyTime
+  }
   // ★ 兼容旧数据：无 lastStudyTime 时，用本份最大 firstStudyAt 兜底（比 createdAt 更接近真实学完时间）
   const words = dataManager.getUnknownWords(bankId)
   const progress = dataManager.getProgress(bankId)
@@ -173,7 +177,13 @@ function getLastStudyTime(bankId) {
     const wp = progress[w.id]
     if (wp && wp.nextReviewAt > 0 && wp.nextReviewAt < min) min = wp.nextReviewAt
   }
-  return min < Infinity ? min - 12 * 3600 * 1000 : Date.now() - 20 * 3600 * 1000
+  // ★ 兜底（lastStudyTime 缺失/无效时）：返回"足够早"的时间，确保不会卡死在 20h 边缘。
+  //   原写法 return Date.now() - 20*3600*1000 配合判定 "now - lastTime > 20h"（严格大于），
+  //   会导致 lastStudyTime 一旦缺失就永远等于 20h、永远差一点、永远不解锁。
+  //   这里返回 21h 前（且 min 分支用 Math.min 防未来时间），保证缺失时立即可解锁。
+  return min < Infinity
+    ? Math.min(min - 12 * 3600 * 1000, Date.now())
+    : Date.now() - 21 * 3600 * 1000
 }
 
 module.exports = { countDueReviews, calcUpcomingReviews, formatReviewTime, checkPartLearned, getLastStudyTime }

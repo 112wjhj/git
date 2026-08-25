@@ -28,8 +28,8 @@
       <view class="bubble {{item.role === 'user' ? 'mine' : 'theirs'}}">{{item.content}}</view>
     </block>
 
-    <view wx:if="{{practiceHint}}" class="practice-hint" bindtap="onGoPractice">
-      <view class="ph-text">想直接看这种语法在短文里怎么用？去「语境练习场」动手练一练 →</view>
+    <view wx:if="{{practiceHintText}}" class="practice-hint" bindtap="onGoPractice">
+      <view class="ph-text">{{practiceHintText}}</view>
     </view>
 
     <view wx:if="{{loading && messages.length === 0 && !diagnosis}}" class="coach-loading">正在了解你的学习情况…</view>
