@@ -1063,6 +1063,19 @@ async function restore(force) {
     try { wx.setStorageSync('lastBackupFileID', fileID) } catch (e) {}
   }
   console.log('[backup] ✅ 恢复成功, 备份时间:', formatTime(parsed.backupTime))
+  // ★ 改进：恢复后主动触发当前词库下载——生词本恢复只存 id/word（瘦身），
+  //   释义/音标依赖词库缓存补全；新设备恢复后词库未下载会"有词无释义"
+  try {
+    var curBank = wx.getStorageSync('qb_current_bank')
+    var curBankId = (curBank && (typeof curBank === 'string' ? JSON.parse(curBank).bankId : curBank.bankId)) || ''
+    if (curBankId) {
+      var wordBanks = require('../services/wordBanks')
+      wordBanks.getBank(curBankId).then(function () {
+        // 词库就绪后补全生词本释义
+        try { require('../services/dataManager').enrichUnknownWords(curBankId) } catch (e2) {}
+      }).catch(function (e) { console.warn('[backup] 恢复后词库下载失败（生词本释义待手动补全）:', e && e.message) })
+    }
+  } catch (e) {}
   return { ok: true, time: parsed.backupTime }
 }
 

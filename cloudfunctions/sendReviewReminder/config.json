@@ -1,5 +1,8 @@
 {
   "timeout": 60,
+  "envVariables": {
+    "TZ": "Asia/Shanghai"
+  },
   "triggers": [
     {
       "name": "reviewReminderLoop",

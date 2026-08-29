@@ -66,13 +66,13 @@
   </view>
 
   <!-- 双列词表（搜索时隐藏，显示搜索结果） -->
-  <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && !searching && words.length > 0}}">
+  <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && !searching && words.length > 0}}" bindscrolltolower="onMasteredScrollLower">
     <view class="w-row" wx:for="{{words}}" wx:for-item="w" wx:for-index="i" wx:key="idx">
       <!-- ★ 标记模式下，标记词和未标记词之间显示分隔线 -->
       <view class="w-separator" wx:if="{{wlFilter === 'marked' && markedCount > 0 && i === markedCount}}"></view>
         <text class="w-idx">{{w.idx}}</text>
       <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
-        <view class="w-word-wrap" bindtap="onExpand" data-idx="{{i}}" data-word="{{w.word}}">
+        <view class="w-word-wrap" bindtap="onExpand" data-idx="{{i}}" data-real-idx="{{w._realIdx}}" data-word="{{w.word}}">
       <image class="icon-repl w-mark" src="/images/icons/pin.png" mode="aspectFit" wx:if="{{w.marked}}" />
       <text class="w-frq frq-{{w.frq}}" wx:if="{{w.frq}}">●</text>
       <view class="w-word-info">
@@ -86,7 +86,7 @@
       </view>
       <view class="w-divider" wx:if="{{showWord && showMeaning}}"></view>
       <view class="w-mean-col {{showMeaning ? '' : 'hide'}} {{!showWord ? 'full' : ''}}">
-        <view class="w-mean-wrap" wx:if="{{w.hasMore}}" data-idx="{{i}}" catchtap="onExpand">
+        <view class="w-mean-wrap" wx:if="{{w.hasMore}}" data-idx="{{i}}" data-real-idx="{{w._realIdx}}" catchtap="onExpand">
           <text class="w-pos" wx:if="{{w.pos}}">{{w.pos}}</text>
           <text class="w-mean-primary">{{w.primary}}</text>
           <text class="w-mean-rest" wx:if="{{w.open && w.rest}}">；{{w.rest}}</text>
@@ -114,7 +114,7 @@
       </view>
       <view class="w-divider" wx:if="{{showWord && showMeaning}}"></view>
       <view class="w-mean-col {{showMeaning ? '' : 'hide'}} {{!showWord ? 'full' : ''}}">
-        <view class="w-mean-wrap" wx:if="{{w.hasMore}}" data-idx="{{i}}" catchtap="onExpand">
+        <view class="w-mean-wrap" wx:if="{{w.hasMore}}" data-idx="{{i}}" data-real-idx="{{w._realIdx}}" catchtap="onExpand">
           <text class="w-pos" wx:if="{{w.pos}}">{{w.pos}}</text>
           <text class="w-mean-primary">{{w.primary}}</text>
           <text class="w-mean-rest" wx:if="{{w.open && w.rest}}">；{{w.rest}}</text>

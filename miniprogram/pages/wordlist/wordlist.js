@@ -1,6 +1,9 @@
 const dataManager = require('../../services/dataManager')
 const tts = require('../../services/ttsService')
 
+// ★ v2：已掌握模式分页渲染（双列可变行高不适合固定行高虚拟列表，用增量渲染）
+const _MASTERED_PAGE = 100
+
 /** 缺音节表时的兜底分词（简单规则，与学习页一致）；无法拆分时返回原单词，保证永远显示单词本身 */
 function guessSyllables(word) {
   if (!word || word.length < 2) return word
@@ -172,7 +175,7 @@ Page({
     }
   },
 
-  /** 已掌握模式 */
+  /** 已掌握模式（★ v2 修复：分页渲染，3000+ 词不再一次性 setData 卡顿） */
   async _initMastered(bankId) {
     const wordBanks = require('../../services/wordBanks')
     wx.showLoading({ title: '加载中...' })
@@ -192,16 +195,14 @@ Page({
         return wp && wp.stage >= 7
       })
 
-      this._allWords = masteredWords
-
-      const words = masteredWords.map((w, i) => {
+      this._allWords = masteredWords.map((w, i) => {
         const parsed = parseMeaning(w.meaning || '')
-      return {
-        idx: i + 1,
-        word: w.word || '',
-        phonetic: w.phonetic || '',
-        frq: w.frq || 0,
-        primary: parsed.primary,
+        return {
+          idx: i + 1,
+          word: w.word || '',
+          phonetic: w.phonetic || '',
+          frq: w.frq || 0,
+          primary: parsed.primary,
           rest: parsed.rest,
           hasMore: parsed.hasMore,
           pos: parsed.pos,
@@ -212,12 +213,20 @@ Page({
         }
       })
 
+      // ★ v2：只渲染首页（前 _MASTERED_PAGE 条），滚动到底加载更多（双列可变行高不适合固定行高虚拟列表）
+      this._masteredPage = 0
+      this._masteredLoadingMore = false
+      const rendered = this._allWords.slice(0, _MASTERED_PAGE).map((w, ri) => Object.assign({}, w, { _realIdx: ri }))
+
       this.setData({
         bankName: ((plan && plan.bankName) || bank.name) + ' · 已掌握',
-        partCount: 0, wlPart: 0, isMastered: true, words
+        partCount: 0, wlPart: 0, isMastered: true,
+        words: rendered,
+        masteredTotal: this._allWords.length,
+        masteredRendered: rendered.length
       })
       // 后台预加载已掌握单词的 tempURL
-      const masteredWordTexts = words.map(w => w.word).filter(Boolean)
+      const masteredWordTexts = this._allWords.slice(0, 200).map(w => w.word).filter(Boolean)
       if (masteredWordTexts.length > 0) {
         const tts = require('../../services/ttsService')
         tts.prefetchTempUrls(masteredWordTexts).catch(() => {})
@@ -228,6 +237,26 @@ Page({
     } finally {
       wx.hideLoading()
     }
+  },
+
+  /** ★ v2：已掌握模式滚动到底 → 追加下一页 */
+  onMasteredScrollLower() {
+    if (!this.data.isMastered) return
+    if (this._masteredLoadingMore) return
+    var all = this._allWords || []
+    var rendered = this.data.words || []
+    if (rendered.length >= all.length) return
+    this._masteredLoadingMore = true
+    var next = all.slice(rendered.length, rendered.length + _MASTERED_PAGE).map(function (w, ri) {
+      return Object.assign({}, w, { _realIdx: rendered.length + ri })
+    })
+    // 保留已展开状态（open 字段在 _allWords 上）
+    next.forEach(function (nw) {
+      var src = all[nw._realIdx]
+      if (src && src.open) nw.open = true
+    })
+    this.setData({ words: rendered.concat(next), masteredRendered: rendered.length + next.length })
+    this._masteredLoadingMore = false
   },
 
 
@@ -402,10 +431,38 @@ Page({
     }
   },
 
-  /** 点击释义行：展开/收起（★ 兼容精准搜词结果——搜索时用 searchResults） */
+  /** 点击释义行：展开/收起（★ 兼容精准搜词结果——搜索时用 searchResults；已掌握模式用 _realIdx 定位 _allWords） */
   onExpand(e) {
     const idx = parseInt(e.currentTarget.dataset.idx || '-1')
     if (idx < 0) { this.onWordTap(e); return }
+    // ★ v2：已掌握模式分页渲染——data.words 只是部分，用 _realIdx 定位全量 _allWords
+    const realIdx = e.currentTarget.dataset.realIdx
+    const masteredMode = this.data.isMastered && !this.data.searching
+    if (masteredMode && realIdx !== undefined && realIdx !== '') {
+      const all = this._allWords || []
+      const ri = parseInt(realIdx)
+      const item = all[ri]
+      if (!item) return
+      if (item.hasMore) {
+        item.open = !item.open
+        // 收起其他已展开项
+        for (var ai = 0; ai < all.length; ai++) { if (ai !== ri && all[ai].open) all[ai].open = false }
+        // 增量更新渲染列表中的对应行（_realIdx 匹配）
+        var pathIdx = -1
+        var rendered = this.data.words || []
+        for (var ri2 = 0; ri2 < rendered.length; ri2++) {
+          if (rendered[ri2]._realIdx === ri) { pathIdx = ri2; break }
+        }
+        if (pathIdx >= 0) {
+          this.setData({ ['words[' + pathIdx + '].open']: item.open })
+        } else {
+          this.setData({ words: this.data.words.slice() })
+        }
+      } else {
+        this.onWordTap(e)
+      }
+      return
+    }
     const words = this.data.searching ? this.data.searchResults : this.data.words
     const item = words[idx]
     if (!item) return

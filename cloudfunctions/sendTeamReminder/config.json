@@ -1,5 +1,8 @@
 {
   "timeout": 30,
+  "envVariables": {
+    "TZ": "Asia/Shanghai"
+  },
   "permissions": {
     "openapi": [
       "subscribeMessage.send"
