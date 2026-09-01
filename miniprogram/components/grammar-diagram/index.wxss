@@ -288,3 +288,11 @@
 }
 .gd-collapsed-ico { font-size: 34rpx; }
 .gd-collapsed-text { font-size: 24rpx; color: var(--color-primary-dark, #4F46E5); font-weight: 600; }
+
+/* ★ 平板适配（审计 UI域 M1）：弹层卡片已限宽（gd-popup-card），组件内字号略降避免过大 */
+@media (min-width: 768px) {
+  .gd-name { font-size: 30rpx; }
+  .gd-f-main { font-size: 28rpx; }
+  .gd-node-label { font-size: 24rpx; }
+  .gd-tense-tip, .gd-point-text, .gd-example-text { font-size: 24rpx; }
+}

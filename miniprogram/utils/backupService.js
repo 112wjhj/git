@@ -486,9 +486,12 @@ async function backup(opts) {
   console.log('[backup] 2/5 打包完成(核心), 大小:', payload.length, '字节')
   _logTopSizes(coreData, '核心')
 
-  // 4. ★ 强制清理腾空间（统一调用 storageCleaner）
+  // 4. ★ 清理腾空间（统一调用 storageCleaner）
+  //    ★ 修复（审计 S12）：autoBackup 传 forceClean:false 时原逻辑 `!(false===false)` 恒为 true，
+  //      每次自动备份都强制全量清理（含孤儿词库扫描）。改为：显式传 false 时温和清理
+  //      （不强制；仅当空间确实紧张时由 safeSet 内部节流清理兜底）
   try {
-    var cleanRes = storageCleaner.autoClean({ force: !(opts && opts.forceClean === false) })
+    var cleanRes = storageCleaner.autoClean({ force: (opts && opts.forceClean === true) })
     console.log('[backup] 清理腾空间:', cleanRes.freedKB, 'KB | 仍不足:', cleanRes.stillFull)
   } catch (e) { console.warn('[backup] 清理异常:', e.message) }
 

@@ -10,7 +10,8 @@
 <view class="tab-bar {{themeClass}} {{isTablet ? 'tab-bar--tablet' : ''}}" wx:if="{{visible}}">
   <block wx:for="{{list}}" wx:key="index">
     <view
-      class="tab-bar-item {{selected === index ? 'tab-bar-item--active' : ''}}"
+      class="tab-bar-item pressable {{selected === index ? 'tab-bar-item--active' : ''}}"
+      hover-class="hv-press"
       data-index="{{index}}"
       data-path="{{item.pagePath}}"
       bindtap="switchTab"

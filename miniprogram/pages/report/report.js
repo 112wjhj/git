@@ -61,10 +61,17 @@ Page({
 
     // ★ 收集本地数据
     var collected = this._collectMonthStats()
+    // ★ 升级（审计改进8）：stage 分布条宽归一化最大值（不含未学的 index 0）
+    var stageDist = collected.stats.stageDist || []
+    var stageDistMax = 1
+    for (var si = 1; si < stageDist.length; si++) {
+      if (stageDist[si] > stageDistMax) stageDistMax = stageDist[si]
+    }
     this.setData({
       stats: collected.stats,
       dailyStats: collected.dailyStats,
-      maxDailyCount: collected.maxDailyCount
+      maxDailyCount: collected.maxDailyCount,
+      stageDistMax: stageDistMax
     })
 
     // ★ 0 词 0 天 → 空状态
@@ -222,6 +229,15 @@ Page({
     // ===== 日均学习词数 =====
     var avgPerDay = studyDays > 0 ? Math.round((newWords / studyDays) * 10) / 10 : 0
 
+    // ★ 升级（审计改进8）：7 遍阶段分布（记忆曲线可视化数据源）——
+    //   按 stage 1~7 统计各阶段词数，展示"单词在记忆曲线上走到哪一步"
+    var stageDist = [0, 0, 0, 0, 0, 0, 0, 0]  // index = stage（0 位保留）
+    for (var sk in seenWords) {
+      var sItem = seenWords[sk]
+      var st = sItem.stage || 0
+      if (st >= 1 && st <= 7) stageDist[st] = (stageDist[st] || 0) + 1
+    }
+
     var stats = {
       studyDays: studyDays,
       newWords: newWords,
@@ -233,7 +249,8 @@ Page({
       peakDay: peakDay,
       totalLearned: totalLearned,
       totalMastered: totalMastered,
-      genreDistribution: genreDistribution
+      genreDistribution: genreDistribution,
+      stageDist: stageDist  // ★ [stage1..stage7] 词数
     }
 
     console.log('[report] 本月统计:', stats)

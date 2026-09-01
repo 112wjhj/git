@@ -25,7 +25,7 @@ async function callAI(opts) {
     try {
       var startTime = Date.now()
       const response = await got.post(GATEWAY_URL, {
-        json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: 4000, stream: false },
+        json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: o.maxTokens || 4000, stream: false },
         headers: { 'Authorization': 'Bearer ' + GATEWAY_API_KEY },
         timeout: { request: 30000 },
         responseType: 'json'

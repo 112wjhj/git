@@ -21,7 +21,9 @@
     "pages/wordPicker/wordPicker",
     "pages/agreement/agreement",
     "pages/coach-onboarding/coach-onboarding",
-    "pages/coach/coach"
+    "pages/coach/coach",
+    "pages/favorites/favorites",
+    "pages/ai-center/ai-center"
   ],
   "subpackages": [
     {
@@ -64,7 +66,12 @@
       ]
     }
   ],
-  "preloadRule": {},
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "wifi",
+      "packages": ["bank1", "bank2", "bank3", "bank4", "ai"]
+    }
+  },
   "lazyCodeLoading": "requiredComponents",
   "resizable": true,
   "tabBar": {

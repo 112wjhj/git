@@ -695,6 +695,11 @@ function manualClean() {
 
 // ==================== 安全写入包装器 ====================
 
+// ★ 修复（审计 S11）：空间不足时每次写入都触发全量清理（含 cleanOrphanBanks 孤儿词库扫描），
+//   低端机在存储紧张时每次 setData 都卡。加 60s 节流：窗口内只清一次。
+var _lastAutoCleanAt = 0
+var _AUTO_CLEAN_THROTTLE = 60 * 1000
+
 /**
  * ★★ 安全写入 Storage — 写入前自动检查空间，不足时触发清理 ★★
  *
@@ -727,10 +732,17 @@ function safeSet(key, value, opts) {
   var freeKB = limitKB - (info.currentSize || 0)
   var freeBytes = freeKB * 1024
 
-  // 3. 剩余不足（写完后剩余 < 256KB）→ 触发自动清理
+  // 3. 剩余不足（写完后剩余 < 256KB）→ 触发自动清理（60s 节流）
   //    ★ 原 1MB reserve 太大，导致剩余 1MB 时任何写入都失败
   if (freeBytes - valueBytes < 256 * 1024) {
-    var cleanRes = autoClean({ force: true })
+    var now = Date.now()
+    var cleanRes = null
+    if (now - _lastAutoCleanAt > _AUTO_CLEAN_THROTTLE) {
+      _lastAutoCleanAt = now
+      cleanRes = autoClean({ force: true })
+    } else {
+      console.log('[storageCleaner] 空间不足但 60s 内已清理过，跳过重复清理 | key:', key)
+    }
 
     // 清理后重新检查
     var info2 = wx.getStorageInfoSync()
@@ -746,7 +758,7 @@ function safeSet(key, value, opts) {
         })
       }
       console.error('[storageCleaner] safeSet 失败: 空间不足 | key:', key, '| 需:', valueBytes, 'B | 剩余:', freeBytes2, 'B')
-      return { ok: false, error: 'storage_full', cleaned: cleanRes.detail }
+      return { ok: false, error: 'storage_full', cleaned: cleanRes ? cleanRes.detail : null }
     }
   }
 

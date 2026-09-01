@@ -1364,3 +1364,25 @@
   margin-top: var(--space-sm);
   width: 100%;
 }
+
+/* ============================================================
+   ★★ P1 核心动效：翻词过渡 + 释义揭晓
+   卡片用 wx:for+wx:key 键控重建：换词时节点重建，入场动画自动重放。
+   方向由页面 data.swapDir 控制（记得了=next / 上一个=prev）。
+   ============================================================ */
+.word-swap { animation: wordSwapNext 0.2s ease-out both; }
+.word-swap-prev { animation-name: wordSwapPrev; }
+@keyframes wordSwapNext {
+  from { opacity: 0; transform: translateX(48rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes wordSwapPrev {
+  from { opacity: 0; transform: translateX(-48rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+/* 释义揭晓：淡入下滑（wx:if 创建节点时触发） */
+.meaning-swap-in { animation: meaningIn 0.25s ease-out; }
+@keyframes meaningIn {
+  from { opacity: 0; transform: translateY(12rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}

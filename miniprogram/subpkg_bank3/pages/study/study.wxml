@@ -43,13 +43,13 @@
 
   <!-- 单词卡片 -->
   <scroll-view class="card-area" scroll-y wx:if="{{!showFinish}}">
-    <view class="card-area-inner">
-    <view class="word-card" wx:if="{{currentWord}}">
+    <view class="card-area-inner" wx:if="{{currentWord}}">
+    <view class="word-card word-swap {{swapDir === 'prev' ? 'word-swap-prev' : 'word-swap-next'}}" wx:for="{{[currentWord]}}" wx:key="id">
       <!-- ★ 频度徽章（右上角） -->
       <view class="word-frq-badge frq-{{currentWord.frq}}" wx:if="{{currentWord.frq}}">
         {{currentWord.frq === 1 ? '高频' : currentWord.frq === 2 ? '中频' : '低频'}}
       </view>
-      <view class="word-main" bindtap="onPlaySound">
+      <view class="word-main pressable" hover-class="hv-press" bindtap="onPlaySound">
         <text class="word-text">{{currentWord.word}}</text>
         <image class="icon-repl word-sound-icon" src="/images/icons/speaker.png" mode="aspectFit" />
       </view>
@@ -64,7 +64,7 @@
         </view>
       </view>
       <!-- 释义隐藏开关 -->
-      <view wx:if="{{showMeaning}}" class="meaning-section">
+      <view wx:if="{{showMeaning}}" class="meaning-section meaning-swap-in">
         <view class="word-meaning">{{currentWord.meaning}}</view>
         <!-- ★ 词根：灰色小字一行（弱化，不抢释义） -->
         <view class="etymology-row" wx:if="{{currentWord.etymology}}">
@@ -87,20 +87,20 @@
           </block>
         </view>
       </view>
-      <view wx:else class="meaning-hidden" bindtap="onShowMeaning">
+      <view wx:else class="meaning-hidden pressable" hover-class="hv-press" bindtap="onShowMeaning">
         <text class="meaning-hint-text">点击显示释义</text>
         <!-- ★ 已删除"释义虚化预览"：mask-image 在部分机型失效导致释义直接泄露，用户反馈"遮住了还露一行字" -->
       </view>
 
       <!-- 标记按钮 + 造句按钮 -->
-      <view class="mark-bar {{currentWord.marked ? 'on' : ''}}" bindtap="onToggleMark">
+      <view class="mark-bar {{currentWord.marked ? 'on' : ''}} pressable" hover-class="hv-press-deep" hover-stay-time="80" bindtap="onToggleMark">
         <image class="icon-repl mark-icon" src="/images/icons/tag.png" mode="aspectFit" />
         <text class="mark-text">{{currentWord.marked ? '已标记·没印象' : '标记为没印象'}}</text>
       </view>
       <!-- 非会员：灰色锁定按钮 或 小标志 -->
       <block wx:if="{{!isArticleVip}}">
         <view class="sentence-row" wx:if="{{!aiBtnHidden}}">
-          <view class="sentence-bar locked" bindtap="onLockedAiBtnTap">
+          <view class="sentence-bar locked pressable" hover-class="hv-press" bindtap="onLockedAiBtnTap">
             <image class="icon-repl sentence-icon" src="/images/icons/lock.png" mode="aspectFit" />
             <text class="sentence-text">AI 造句生成短文</text>
           </view>
@@ -112,7 +112,7 @@
       </block>
       <!-- 会员：正常态 -->
       <view class="sentence-row" wx:else>
-        <view class="sentence-bar" bindtap="onMarkForSentence">
+        <view class="sentence-bar pressable" hover-class="hv-press" bindtap="onMarkForSentence">
           <image class="icon-repl sentence-icon" src="/images/icons/pen.png" mode="aspectFit" />
           <text class="sentence-text">加入造句{{aiSentenceWords.length > 0 ? ' (' + aiSentenceWords.length + ')' : ''}}</text>
         </view>
@@ -122,7 +122,7 @@
       </view>
       <!-- ★ 单词详解按钮 -->
       <view class="sentence-row">
-        <view class="sentence-bar" bindtap="onMarkForDetail">
+        <view class="sentence-bar pressable" hover-class="hv-press" bindtap="onMarkForDetail">
           <image class="icon-repl sentence-icon" src="/images/icons/book.png" mode="aspectFit" />
           <text class="sentence-text">单词详解{{detailMarkedCount > 0 ? ' (' + detailMarkedCount + ')' : ''}}</text>
         </view>
@@ -137,10 +137,10 @@
   <!-- 底部操作按钮（固定悬浮，不被内容遮挡） -->
   <view class="bottom-bar" wx:if="{{!showFinish}}">
     <view class="study-actions">
-      <view class="btn btn-outline btn-prev" bindtap="onPrevious">
+      <view class="btn btn-outline btn-prev pressable" hover-class="hv-press" bindtap="onPrevious">
         <image class="icon-repl btn-prev-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />上一个
       </view>
-      <view class="btn btn-primary btn-remember" bindtap="onRemember">
+      <view class="btn btn-primary btn-remember pressable" hover-class="hv-press-deep" hover-stay-time="80" bindtap="onRemember">
         记得了 <image class="icon-repl btn-check-icon" src="/images/icons/check.png" mode="aspectFit" />
       </view>
     </view>
@@ -194,7 +194,7 @@
     <ai-article-entry words="{{aiEntryWords}}" wx:if="{{aiEntryWords.length >= 3}}"></ai-article-entry>
 
     <!-- ★ 提示三选一（难词/标记词/背词方法，最高优先级一条） -->
-    <view class="marked-hint marked-hint-clickable" wx:if="{{markedHint}}" bindtap="onStartHardReview">
+    <view class="marked-hint marked-hint-clickable pressable" hover-class="hv-press" wx:if="{{markedHint}}" bindtap="onStartHardReview">
       <text>{{markedHint}}</text>
     </view>
 
@@ -207,13 +207,13 @@
     </view>
 
     <!-- ★ 主操作：分享打卡海报 -->
-    <view class="btn btn-share" bindtap="onSharePoster" wx:if="{{posterData}}">🎉 分享打卡海报</view>
+    <view class="btn btn-share pressable" hover-class="hv-press" bindtap="onSharePoster" wx:if="{{posterData}}">🎉 分享打卡海报</view>
     <!-- ★ 复习提醒引导（未订阅时轻量提示） -->
-    <view class="btn btn-reminder" wx:if="{{finishReminder}}" bindtap="onEnableReminderInFinish">
+    <view class="btn btn-reminder pressable" hover-class="hv-press" wx:if="{{finishReminder}}" bindtap="onEnableReminderInFinish">
       🔔 开启复习提醒（每天 {{finishReminder.time}}）
     </view>
     <!-- ★ 返回首页（小字链接，不抢视觉） -->
-    <view class="finish-back" bindtap="onBackHome">← 返回首页</view>
+    <view class="finish-back pressable" hover-class="hv-press" bindtap="onBackHome">← 返回首页</view>
   </view>
 
   <!-- ★ 单词详解弹窗 -->

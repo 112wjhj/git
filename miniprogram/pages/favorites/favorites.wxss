@@ -1,0 +1,71 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-bg, #F5F6FA);
+  padding: 24rpx 32rpx 60rpx;
+  box-sizing: border-box;
+}
+
+/* 标题 */
+.header { display: flex; align-items: center; gap: 16rpx; margin-bottom: 24rpx; }
+.header-back {
+  width: 56rpx; height: 56rpx; border-radius: 50%;
+  background: var(--color-primary-light);
+  display: flex; align-items: center; justify-content: center;
+}
+.header-back-arrow { font-size: 40rpx; color: var(--color-primary); line-height: 1; }
+.header-info { flex: 1; }
+.header-title { font-size: 34rpx; font-weight: 800; color: var(--color-text); display: block; }
+.header-sub { font-size: 22rpx; color: var(--color-text-hint); margin-top: 4rpx; display: block; }
+
+/* 空态 */
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 120rpx 40rpx; text-align: center;
+}
+.empty-icon { font-size: 72rpx; }
+.empty-title { font-size: 30rpx; font-weight: 700; color: var(--color-text); margin-top: 20rpx; }
+.empty-desc { font-size: 24rpx; color: var(--color-text-hint); margin-top: 10rpx; line-height: 1.6; }
+
+/* 收藏列表 */
+.fav-list { display: flex; flex-direction: column; gap: 20rpx; }
+.fav-card {
+  background: var(--color-card, #fff);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid var(--color-fill-hover, #E5E7EB);
+}
+.fav-main { min-width: 0; }
+.fav-title-row { display: flex; align-items: center; gap: 12rpx; }
+.fav-title {
+  flex: 1; min-width: 0;
+  font-size: 28rpx; font-weight: 700; color: var(--color-text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fav-genre {
+  flex-shrink: 0;
+  font-size: 20rpx; color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-radius: 999rpx; padding: 4rpx 14rpx;
+}
+.fav-date { font-size: 22rpx; color: var(--color-text-hint); margin-top: 8rpx; display: block; }
+.fav-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 24rpx; color: var(--color-text-secondary);
+  line-height: 1.6; margin-top: 12rpx;
+}
+.fav-del { margin-top: 16rpx; }
+.fav-del-text {
+  display: inline-block;
+  font-size: 22rpx; color: var(--color-danger, #EF4444);
+  padding: 8rpx 20rpx;
+}
+.fav-del:active { opacity: 0.7; }
+
+/* 平板适配 */
+@media (min-width: 768px) {
+  .page { max-width: 700px; margin: 0 auto; width: 100%; }
+}

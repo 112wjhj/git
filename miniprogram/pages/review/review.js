@@ -25,6 +25,8 @@ function guessSyllables(word) {
 const aiArticleService = require('../../services/aiArticleService')
 const membershipService = require('../../services/membershipService')
 const wordDetailManager = require('../../utils/wordDetailManager')
+const reviewEventLog = require('../../services/reviewEventLog')
+const haptics = require('../../utils/haptics')
 
 // ★ 造句功能：动态推荐选词工具
 const SENTENCE_MAX = 15
@@ -812,12 +814,20 @@ Page({
   onToggleMark() {
     const w = this.data.currentWord
     if (!w) return
+    // ★ 事件流水：看卡时长须在 _commitHesitation 重置 _wordShowTime 前取
+    const evMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
     this._checkSmartRepeat()
     this._commitHesitation()
 
     // ★ 标记词复习模式：只记录"不认识"，不修改 progress
     if (this._markedReviewMode) {
       this._markedUnknown = (this._markedUnknown || 0) + 1
+      haptics.medium()  // ★ 答错触感
+      reviewEventLog.log({
+        wordId: w.id, word: w.word,
+        bankId: this.data.currentBankId, rating: 0, stage: -1,
+        durationMs: evMs, source: 'marked'
+      })
       this._saveMarkedReviewProgress(this.data.wordIndex + 1, this._initialTotal)
       this.nextWord()
       return
@@ -837,6 +847,13 @@ Page({
 
     if (wp.marked) {
       // ★ 标记为"没印象"= 不记得：failCount++ + consecutivePass=0 + 推进
+      haptics.medium()  // ★ 答错触感
+      reviewEventLog.log({
+        wordId: w.id, word: w.word,
+        bankId: this.data.currentBankId, rating: 0,
+        stage: wp.stage, due: wp.nextReviewAt || 0,
+        durationMs: evMs, source: 'review'
+      })
       wp.failCount = (wp.failCount || 0) + 1
       wp.consecutivePass = 0
       wp.lastFailAt = Date.now()
@@ -1024,12 +1041,20 @@ Page({
   onRemember() {
     const { currentWord, reviewType } = this.data
     if (!currentWord) return
+    // ★ 事件流水：看卡时长须在 _commitHesitation 重置 _wordShowTime 前取
+    const evMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
+    haptics.light()  // ★ 答对触感
     this._checkSmartRepeat()
     this._commitHesitation()
 
     // ★ 标记词复习模式：不计入7遍，不推进 stage
     if (this._markedReviewMode) {
       this._markedKnown = (this._markedKnown || 0) + 1
+      reviewEventLog.log({
+        wordId: currentWord.id, word: currentWord.word,
+        bankId: this.data.currentBankId, rating: 1, stage: -1,
+        durationMs: evMs, source: 'marked'
+      })
       this._saveMarkedReviewProgress(this.data.wordIndex + 1, this._initialTotal)
       this.nextWord()
       return
@@ -1042,6 +1067,13 @@ Page({
 
     if (wp) {
       if (wp.stage === expectedStage) {
+        // ★ 事件流水：计划到期时间/当前 stage 须在改动前取
+        reviewEventLog.log({
+          wordId: currentWord.id, word: currentWord.word,
+          bankId: this.data.currentBankId, rating: 1,
+          stage: wp.stage, due: wp.nextReviewAt || 0,
+          durationMs: evMs, source: 'review'
+        })
         const oldStage = wp.stage
         const newStage = oldStage + 1
         wp.stage = Math.min(newStage, 7)
@@ -1131,6 +1163,7 @@ Page({
         this._clearMarkedReviewProgress()
         // ★ 数据安全：标记词复习完成 → 自动备份
         try { require('../../utils/backupService').autoBackup('review_marked_' + (this.data.bankId || this.data.currentBankId || '') + '_' + Date.now()) } catch (e) {}
+        haptics.heavy()  // ★ 完成触感
         this.setData({
           showDone: true,
           reviewedCount: initialTotal,
@@ -1170,6 +1203,7 @@ Page({
         }
       }
 
+      haptics.heavy()  // ★ 完成触感
       this.setData({
         showDone: true, reviewedCount: initialTotal, totalCount: initialTotal, progressPercent: 100,
         streakDays: streakInfo.streakDays,
@@ -1200,6 +1234,7 @@ Page({
     }
     this.setData({
       wordIndex: nextIdx, currentWord: words[nextIdx],
+      swapDir: 'next',  // ★ 翻词动画方向
       reviewedCount: newRC,
       // ★ 智能加练会往队列追加单词，reviewedCount 可能超过 initialTotal，进度条封顶 100%
       progressPercent: Math.min(100, Math.round(newRC / initialTotal * 100)),
@@ -1236,6 +1271,7 @@ Page({
     this.setData({
       wordIndex: prevIdx,
       currentWord: words[prevIdx],
+      swapDir: 'prev',  // ★ 翻词动画方向
       revealed: false,
       detailMarked: false,
       // ★ 关键：进度条同步回退（与单词卡片切换在同一个 setData 中完成）

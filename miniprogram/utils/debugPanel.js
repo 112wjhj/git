@@ -265,7 +265,8 @@ async function e2eTestWordDetail(pageInstance, excludeWords) {
       name: 'aiGenerateWordDetail',
       data: {
         words: words.map(function (w) { return { word: w.word, meaning: w.meaning } }),
-        wordGroup: wordGroup
+        wordGroup: wordGroup,
+        bankId: debugBankId
       }
     })
     wx.hideLoading()

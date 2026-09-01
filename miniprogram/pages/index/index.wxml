@@ -9,7 +9,7 @@
   </view>
 
   <!-- ★ 顶部通知区（AI短文复习提醒） -->
-  <view class="review-card" wx:if="{{reviewReminder}}" bindtap="onGoReview">
+  <view class="review-card pressable" hover-class="hv-press" wx:if="{{reviewReminder}}" bindtap="onGoReview">
     <image class="icon-repl rc-icon" src="/images/icons/book.png" mode="aspectFit" />
     <view class="rc-info">
       <text class="rc-title">你有一篇文章需要复习</text>
@@ -26,7 +26,7 @@
       </view>
       <text class="empty-title">还没有选择词库</text>
       <text class="empty-desc">挑选一个词库，开始你的七遍学习之旅</text>
-      <view class="empty-btn" bindtap="onGoBanks">
+      <view class="empty-btn pressable" hover-class="hv-press" bindtap="onGoBanks">
         <text>选择词库</text>
       </view>
     </view>
@@ -37,13 +37,13 @@
 
     <!-- ★ 顶部词库切换器（替代横滑 chip 条） -->
     <view class="bank-switcher">
-      <view class="bs-current" bindtap="onSwitchBankMenu">
+      <view class="bs-current pressable" hover-class="hv-press" bindtap="onSwitchBankMenu">
         <text class="bs-icon">{{currentBankIcon}}</text>
         <text class="bs-name">{{bankName}}</text>
         <view class="bs-badge" wx:if="{{totalDueCount > 0}}">{{totalDueCount}}</view>
         <text class="bs-arrow">▾</text>
       </view>
-      <view class="bs-add" bindtap="onGoBanks">+</view>
+      <view class="bs-add pressable" hover-class="hv-press" bindtap="onGoBanks">+</view>
     </view>
 
     <!-- ★ 双按钮并排：开始学习 + 待复习 -->
@@ -57,10 +57,10 @@
           <text class="hero-title">第 {{currentPart}} 份</text>
           <text class="hero-sub">开始学习 · {{partWordCount}} 词</text>
           <view class="hero-mini-actions">
-            <view class="mini-btn" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
-            <view class="mini-btn alt" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
+            <view class="mini-btn pressable" hover-class="hv-press" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
+            <view class="mini-btn alt pressable" hover-class="hv-press" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
           </view>
-          <view class="hero-btn" catchtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">开始学习 →</view>
+          <view class="hero-btn pressable" hover-class="hv-press-deep" catchtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">开始学习 →</view>
         </block>
         <!-- 状态2：已完成可继续 -->
         <block wx:elif="{{partLearned && nextPartAvailable && !bankCompleted}}">
@@ -68,10 +68,10 @@
           <text class="hero-title">第 {{currentPart}} 份已完成</text>
           <text class="hero-sub">可开始第 {{currentPart + 1}} 份</text>
           <view class="hero-mini-actions">
-            <view class="mini-btn" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
-            <view class="mini-btn alt" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
+            <view class="mini-btn pressable" hover-class="hv-press" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
+            <view class="mini-btn alt pressable" hover-class="hv-press" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
           </view>
-          <view class="hero-btn" catchtap="onNextPart">继续学习 →</view>
+          <view class="hero-btn pressable" hover-class="hv-press-deep" catchtap="onNextPart">继续学习 →</view>
         </block>
         <!-- 状态3：冷却中 -->
         <block wx:elif="{{partLearned && !nextPartAvailable && !bankCompleted}}">
@@ -79,16 +79,16 @@
           <text class="hero-title">第 {{currentPart}} 份已完成</text>
           <text class="hero-sub">约 20 小时后解锁下一份</text>
           <view class="hero-mini-actions">
-            <view class="mini-btn alt" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
+            <view class="mini-btn alt pressable" hover-class="hv-press" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
           </view>
-          <view class="hero-btn ghost" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷本份</view>
+          <view class="hero-btn ghost pressable" hover-class="hv-press-deep" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷本份</view>
         </block>
         <!-- 状态4：词库完成 -->
         <block wx:elif="{{bankCompleted}}">
           <text class="hero-emoji">🎉</text>
           <text class="hero-title">{{bankName}} 已学完</text>
           <text class="hero-sub">沉浸式语境练习</text>
-          <view class="hero-btn" catchtap="onGoPractice">进入练习 →</view>
+          <view class="hero-btn pressable" hover-class="hv-press-deep" catchtap="onGoPractice">进入练习 →</view>
         </block>
       </view>
 
@@ -102,7 +102,7 @@
             <text class="hero-title">待复习 {{duePartsCount}}份</text>
             <text class="hero-sub">{{nextReviewTask.partLabel}} · {{nextReviewTask.stageLabel}}</text>
             <text class="hero-meta">{{nextReviewTask.count}}词 · {{nextReviewTask.timeStr}}</text>
-            <view class="hero-btn review" catchtap="onReviewMenu">去复习 →</view>
+            <view class="hero-btn review pressable" hover-class="hv-press-deep" catchtap="onReviewMenu">去复习 →</view>
           </block>
           <!-- 无到期但可提前复习 -->
           <block wx:else>
@@ -110,7 +110,7 @@
             <text class="hero-title">暂无到期</text>
             <text class="hero-sub">最近 · {{nextReviewTask.timeStr}}</text>
             <text class="hero-meta">{{nextReviewTask.partLabel}} · {{nextReviewTask.stageLabel}}</text>
-            <view class="hero-btn ghost" catchtap="onReviewMenu">提前复习 →</view>
+            <view class="hero-btn ghost pressable" hover-class="hv-press-deep" catchtap="onReviewMenu">提前复习 →</view>
           </block>
         </block>
         <!-- 完全无复习 -->
@@ -118,7 +118,7 @@
           <image class="btn-icon hero-emoji-img" src="/images/icons/refresh.png" mode="aspectFit" />
           <text class="hero-title">暂无复习</text>
           <text class="hero-sub">{{currentMarkedCount}} 个标记词待巩固</text>
-          <view class="hero-btn ghost" catchtap="onReviewMenu">复习标记词 →</view>
+          <view class="hero-btn ghost pressable" hover-class="hv-press-deep" catchtap="onReviewMenu">复习标记词 →</view>
         </block>
         <block wx:else>
           <image class="btn-icon hero-emoji-img" src="/images/icons/refresh.png" mode="aspectFit" />
@@ -136,7 +136,7 @@
     </view>
 
     <!-- ★ 底部进度小字（一行） -->
-    <view class="progress-foot" bindtap="onOpenWordList">
+    <view class="progress-foot pressable" hover-class="hv-press" bindtap="onOpenWordList">
       <text class="pf-text">进度 {{percent}}% · 已掌握 {{mastered}}/{{total}} · 第 {{currentPart}}/{{partCount}} 份</text>
       <text class="pf-link">词表</text>
     </view>

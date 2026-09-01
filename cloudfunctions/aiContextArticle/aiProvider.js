@@ -26,7 +26,7 @@ async function callAI(opts) {
     try {
       var startTime = Date.now()
       const response = await got.post(GATEWAY_URL, {
-        json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: 2200, stream: false },
+        json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: o.maxTokens || 2200, stream: false },
         headers: { 'Authorization': 'Bearer ' + GATEWAY_API_KEY },
         // ★ 50 秒内必须返回（微信云开发云函数默认超时上限 60s：留 10s 写 DB/返回）
         timeout: { request: 50000 },

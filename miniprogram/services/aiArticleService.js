@@ -981,7 +981,9 @@ function buildWordTokens(sentence, wordSet) {
 function _splitContentIntoWords(text) {
   if (!text) return []
   var words = []
-  var regex = /([a-zA-Z]+)([^a-zA-Z]*)/g
+  // ★ 修复（审计 AI短文域 轻微16）：单词单元包含撇号与连字符（don't / well-known），
+  //   原来 ([a-zA-Z]+) 会把 don't 拆成 don + t，点击 t 查词查到错误单词
+  var regex = /([a-zA-Z]+(?:['-][a-zA-Z]+)*)([^a-zA-Z]*)/g
   var match
   while ((match = regex.exec(text)) !== null) {
     words.push({

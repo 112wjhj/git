@@ -159,6 +159,13 @@
 .theme-dark .step-item { border-top-color: rgba(255, 255, 255, 0.08); }
 .theme-dark .coach-input { background: rgba(255, 255, 255, 0.06); color: #E5E7EB; }
 
+/* ★ 平板适配（审计 UI域 M1）：内容限宽居中，避免 rpx 等比放大过大 */
+@media (min-width: 768px) {
+  .coach-head { max-width: 700px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+  .coach-body { max-width: 700px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+  .coach-input-bar { max-width: 700px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+}
+
 /* ★ 免费每日对话额度提示 */
 .quota-bar {
   display: flex;

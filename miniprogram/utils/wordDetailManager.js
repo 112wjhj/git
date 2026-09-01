@@ -75,6 +75,14 @@ function _processQueue() {
   }
 }
 
+/** 给所有已缓存词条打标记（dynamicLocked / dynamicFailed 等） */
+function _markAll(key, value) {
+  for (var i = 0; i < _markedWords.length; i++) {
+    var w = _markedWords[i].word
+    if (_detailCache[w]) _detailCache[w][key] = value
+  }
+}
+
 /** 后台加载单个词的基础三维度（免费，不消耗额度） */
 function _loadDetail(word, meaning) {
   wx.cloud.callFunction({
@@ -95,6 +103,7 @@ function _loadDetail(word, meaning) {
           exampleZh: '',
           dynamicLoaded: false,
           dynamicLocked: false,
+          dynamicFailed: false,
           loaded: true
         }
       } else {
@@ -156,7 +165,9 @@ async function loadDynamic(bankId) {
   try {
     var res = await wx.cloud.callFunction({
       name: 'aiGenerateWordDetail',
-      data: { words: words, wordGroup: words.map(function (w) { return w.word }) }
+      // ★ bankId 必传：云函数 requireMember(bankId) 依赖它做词库解锁判定，
+      //   缺失时仅解锁词库（非会员）的用户会被服务端误判 PAYWALL
+      data: { words: words, wordGroup: words.map(function (w) { return w.word }), bankId: bankId || '' }
     })
     if (res.result && res.result.success && res.result.data) {
       var dynMap = {}
@@ -170,11 +181,22 @@ async function loadDynamic(bankId) {
           _detailCache[w].example = dyn.example || ''
           _detailCache[w].exampleZh = dyn.exampleZh || ''
           _detailCache[w].dynamicLoaded = true
+          // ★ 复位锁定/失败标记：付费成功后重新加载的场景，否则残留的
+          //   dynamicLocked 会让已解锁内容继续显示半透明锁定样式
+          _detailCache[w].dynamicLocked = false
+          _detailCache[w].dynamicFailed = false
         }
       }
+    } else if (res.result && res.result.code === 'PAYWALL') {
+      // 服务端鉴权未通过（本地会员缓存与云端不一致等）→ 锁定并引导付费，不能停在"生成中"
+      _markAll('dynamicLocked', true)
+    } else {
+      console.warn('[wordDetailManager] 动态生成失败:', res.result && res.result.error)
+      _markAll('dynamicFailed', true)
     }
   } catch (e) {
     console.warn('[wordDetailManager] 动态加载失败:', e.message)
+    _markAll('dynamicFailed', true)
   }
 
   return getLoadedDetails()

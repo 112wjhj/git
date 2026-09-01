@@ -8,6 +8,7 @@ const motivation = require('../../../utils/motivation')
 const aiArticleService = require('../../../services/aiArticleService')
 const membershipService = require('../../../services/membershipService')
 const wordDetailManager = require('../../../utils/wordDetailManager')
+const haptics = require('../../../utils/haptics')
 const shareImageManager = require('../../../utils/shareImageManager')
 
 // ★ 造句功能：动态推荐选词工具
@@ -914,6 +915,7 @@ Page({
     this._checkSmartRepeat()
     this._commitHesitation()
     if (this._phase !== 'study' && this._phase !== 'review') return
+    haptics.light()  // ★ 推进触感
     const nextLocal = this._localIdx + 1
 
     if (nextLocal < this._displayWords.length) {
@@ -927,6 +929,7 @@ Page({
       this.setData({
         wordIndex: nextLocal,
         currentWord: this._displayWords[nextLocal],
+        swapDir: 'next',  // ★ 翻词动画方向
         showMeaning: this._isFirstEncounter(this._displayWords[nextLocal]),
         detailMarked: false,
         globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
@@ -976,6 +979,7 @@ Page({
       if (wp.marked) { wp.markedAt = Date.now() } else { wp.markedAt = 0 }
     }
     dataManager.saveProgress(progress)
+    if (wp.marked) haptics.medium()  // ★ 标记为没印象（答错）触感
     this.setData({ 'currentWord.marked': wp.marked })
     // 同步内存数组
     const i = this._localIdx
@@ -1222,6 +1226,7 @@ Page({
     this.setData({
       wordIndex: this._localIdx,
       currentWord: w,
+      swapDir: 'prev',  // ★ 翻词动画方向
       showMeaning: this._isFirstEncounter(w),
       detailMarked: false,
       globalProgress: Math.round((this._cursor / Math.max(1, this._allWords.length)) * 100)
@@ -1431,6 +1436,7 @@ Page({
     // ★ 提示三选一（难词 > 标记词 > 背词方法），只显示最高优先级一条，不再堆砌
     var topHint = hardWordsHint || markedHint || studyTip
 
+    haptics.heavy()  // ★ 完成本份触感
     this.setData({
       showFinish: true,
       finishTitle: finishTitle,

@@ -106,6 +106,27 @@
 }
 
 /* ============================================================
+   ★★ 全局按压反馈（P0 触感层）
+   小程序里 :active 伪类不生效，按压反馈必须用 hover-class。
+   用法：可点元素加 class="pressable"，并按层级选 hover-class：
+     主按钮（记得了/开始学习等）  hover-class="hv-press-deep"
+     次级按钮/卡片（发音、释义等） hover-class="hv-press"
+   transition 声明在 pressable 上，按下/松开双向缓动；
+   只动 transform/opacity，走合成层不引起重排。
+   ============================================================ */
+.pressable {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.hv-press {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+.hv-press-deep {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* ============================================================
    ★★ emoji 替换为 PNG 线性图标（蓝紫 #6366F1 风格，96px 透明底）
    用法：行内小图标 .icon-repl / 区块标题 .section-icon /
         按钮图标 .btn-icon（40rpx）/ 小按钮 .btn-icon-sm（32rpx）

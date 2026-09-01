@@ -1,0 +1,36 @@
+<view class="page">
+  <!-- 标题 -->
+  <view class="header">
+    <view class="header-back" bindtap="onBack">
+      <text class="header-back-arrow">‹</text>
+    </view>
+    <view class="header-info">
+      <text class="header-title">我的收藏</text>
+      <text class="header-sub">收藏的 AI 短文都在这里</text>
+    </view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty" wx:if="{{empty && !loading}}">
+    <text class="empty-icon">📌</text>
+    <text class="empty-title">还没有收藏</text>
+    <text class="empty-desc">在 AI 短文阅读页点「☆ 收藏」后，短文会出现在这里</text>
+  </view>
+
+  <!-- 收藏列表 -->
+  <view class="fav-list" wx:if="{{favorites.length > 0}}">
+    <view class="fav-card" wx:for="{{favorites}}" wx:key="title" data-index="{{index}}">
+      <view class="fav-main" bindtap="onTapFavorite" data-index="{{index}}">
+        <view class="fav-title-row">
+          <text class="fav-title">{{item.title}}</text>
+          <text class="fav-genre" wx:if="{{item.genre}}">{{item.genre}}</text>
+        </view>
+        <text class="fav-date">{{item._dateText}}</text>
+        <text class="fav-preview" wx:if="{{item.article.content}}">{{item.article.content}}</text>
+      </view>
+      <view class="fav-del" bindtap="onRemoveFavorite" data-index="{{index}}">
+        <text class="fav-del-text">取消收藏</text>
+      </view>
+    </view>
+  </view>
+</view>

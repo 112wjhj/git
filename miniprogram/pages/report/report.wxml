@@ -186,6 +186,20 @@
               </view>
             </view>
 
+            <!-- ★ 升级（审计改进8）：7 遍记忆进度分布（记忆曲线走到哪一步） -->
+            <view class="stage-dist" wx:if="{{stats.stageDist}}">
+              <view class="stage-dist-title"><image class="icon-repl" src="/images/icons/trend.png" mode="aspectFit" />7 遍记忆进度</view>
+              <view class="stage-row" wx:for="{{stats.stageDist}}" wx:for-item="cnt" wx:for-index="st" wx:key="st">
+                <text class="stage-label" wx:if="{{st > 0}}">第{{st}}遍</text>
+                <text class="stage-label" wx:else>未学</text>
+                <view class="stage-bar-bg">
+                  <view class="stage-bar-fill" style="width: {{stats.stageDistMax > 0 ? (cnt / stats.stageDistMax * 100) : 0}}%;"></view>
+                </view>
+                <text class="stage-count">{{cnt}}</text>
+              </view>
+              <text class="stage-tip">第 7 遍即已掌握；条越长代表停在该阶段的词越多</text>
+            </view>
+
             <!-- AI 段落 -->
             <view class="paragraph" wx:for="{{pages[3].paragraphs}}" wx:key="index">
               <text>{{item}}</text>

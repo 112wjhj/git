@@ -42,6 +42,7 @@ exports.main = async (event) => {
     const auth = require('./authService')
     const g = await auth.requireMember(event.bankId)
     if (!g.ok) {
+      console.warn('[aiGenerateWordDetail] 鉴权未通过:', g.code, '| bankId:', event.bankId || '(未传)')
       return { success: false, error: g.error || '需开通会员', code: g.code || 'PAYWALL' }
     }
   } catch (authErr) {

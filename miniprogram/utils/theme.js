@@ -9,10 +9,10 @@
 const STORAGE_KEY = 'themeMode'
 
 /* 与 theme.wxss 中 --color-bg 保持一致，用于原生页面背景 */
-const BG_LIGHT = '#F5F0FF'
-const BG_DARK = '#1B1A28'
+const BG_LIGHT = '#F3F4F8'
+const BG_DARK = '#1A1B21'
 const BAR_LIGHT = '#FFFFFF'
-const BAR_DARK = '#272540'
+const BAR_DARK = '#26272F'
 
 function getMode() {
   try {

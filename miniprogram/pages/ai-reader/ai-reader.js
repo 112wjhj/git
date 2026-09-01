@@ -120,6 +120,7 @@ Page({
     displayHistory: [],
     historyExpanded: false,
     hiddenHistoryCount: 0,
+    favoriteCount: 0,   // ★ 改进11：收藏数量（历史区显示入口条件）
 
     // ===== 付费弹窗 =====
     showPaywall: false,
@@ -198,6 +199,18 @@ Page({
     //   → getShareInfo 解密 → 云函数 verifyShare 验证通过才解锁（点分享按钮本身不会解锁）
     if (options && options.shareTicket) {
       this._verifyQunidaoShare(options.shareTicket)
+    }
+
+    // ★ 改进11：从「我的收藏」进入 → 加载收藏的短文
+    if (options && options.openFavorite === '1') {
+      var favItem = null
+      try { favItem = (getApp().globalData && getApp().globalData._favoriteToOpen) || null } catch (e) {}
+      if (favItem) {
+        try { delete getApp().globalData._favoriteToOpen } catch (e) {}
+        var selfF = this
+        setTimeout(function () { selfF._openFavoriteArticle(favItem) }, 100)
+        return  // 跳过 _initData（收藏回看不进生成流程）
+      }
     }
 
     // ★ 延迟初始化：让 onLoad 立即返回，不阻塞 Tab 切换
@@ -1605,7 +1618,8 @@ Page({
     this.setData({
       history: hist,
       displayHistory: this.data.historyExpanded ? hist : hist.slice(0, 3),
-      hiddenHistoryCount: Math.max(0, hist.length - 3)
+      hiddenHistoryCount: Math.max(0, hist.length - 3),
+      favoriteCount: favList.length
     })
   },
 
@@ -1663,6 +1677,41 @@ Page({
       }
       this._refreshHistory()
     }
+  },
+
+  /** ★ 改进12：打开「AI 学习中心」 */
+  onOpenAiCenter() {
+    wx.navigateTo({ url: '/pages/ai-center/ai-center' })
+  },
+
+  /** ★ 改进11：打开「我的收藏」列表 */
+  onOpenFavorites() {
+    wx.navigateTo({ url: '/pages/favorites/favorites' })
+  },
+
+  /** ★ 改进11：打开收藏的短文（收藏数据含 title/genre/article） */
+  _openFavoriteArticle(favItem) {
+    if (!favItem || !favItem.article) return
+    var data = {
+      article: favItem.article,
+      genre: favItem.genreData || { key: '', label: favItem.genre || '' },
+      generatedAt: favItem.date,
+      inputWords: (favItem.article.usedWords || []).map(function (w) { return typeof w === 'string' ? w : (w.word || '') })
+    }
+    var prepared = aiArticleService.prepareForReader(data)
+    this._meaningMap = prepared.meaningMap || {}
+    this._rawArticle = data.article
+    this.setData({
+      article: prepared,
+      articleGenre: data.genre,
+      showArticle: true,
+      usedWordCount: prepared.usedWords.length,
+      showStats: false,
+      paragraphs: prepared.paragraphs,
+      isFavorited: true
+    })
+    this._loadHighlights(prepared.title)
+    this._refreshHistory()
   },
 
   async onHistoryTap(e) {
@@ -1924,10 +1973,12 @@ Page({
         // 更新弹窗（如果还开着且是同一个词）
         this._updateWordPopup(word, data.meaning, data.phonetic)
       } else {
-        this._updateWordPopup(word, '暂无释义', '')
+        // ★ 修复（审计 AI短文域 轻微24）：云函数兜底也查不到 → 明确提示该词不在词库/词典中
+        //   （与 practice-article 的"该单词不在你的词库中"口径一致，不再显示含糊的"暂无释义"）
+        this._updateWordPopup(word, '该单词不在你的词库中', '')
       }
     } catch (e) {
-      this._updateWordPopup(word, '查询失败', '')
+      this._updateWordPopup(word, '查询失败，请重试', '')
     }
   },
 

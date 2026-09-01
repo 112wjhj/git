@@ -155,19 +155,19 @@ Component({
     _getPalette() {
       if (this._isDarkTheme()) {
         return {
-          grid: '#2C2A42',                    // 网格线（--color-divider 暗色值）
-          axisText: '#757389',                // 坐标轴文字（--color-text-hint 暗色值）
+          grid: '#2B2C34',                    // 网格线（--color-divider 暗色值）
+          axisText: '#757684',                // 坐标轴文字（--color-text-hint 暗色值）
           line: '#FF8C42',                    // 折线（火焰色，深底上更醒目）
           fillTop: 'rgba(255, 140, 66, 0.35)',
           fillBottom: 'rgba(255, 140, 66, 0)',
           dotFill: '#FF8C42',                 // 有数据实心点
           dotStroke: '#FFE3CC',               // 数据点描边（暗色下用暖白，替代纯白）
-          zeroFill: '#272540',                // 0 值空心点底色（--color-card 暗色值）
-          zeroStroke: '#757389',              // 0 值空心点描边
+          zeroFill: '#26272F',                // 0 值空心点底色（--color-card 暗色值）
+          zeroStroke: '#757684',              // 0 值空心点描边
           today: '#FF8C42',                   // 今日标记/今日标签（提亮）
-          label: '#757389',                   // 普通日期标签
+          label: '#757684',                   // 普通日期标签
           touchDash: 'rgba(255, 140, 66, 0.5)',
-          highlightFill: '#272540',           // 触摸高亮点底色
+          highlightFill: '#26272F',           // 触摸高亮点底色
           highlightStroke: '#FF8C42'
         }
       }

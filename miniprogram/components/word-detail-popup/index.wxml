@@ -44,6 +44,7 @@
               <view class="wdp-preview-text">AI 记忆法：把单词编成画面…</view>
               <view class="wdp-preview-lock" bindtap="onPreviewLockTap"><image class="icon-repl" src="/images/icons/lock.png" mode="aspectFit" />开通会员查看完整内容</view>
             </block>
+            <view class="wdp-loading" wx:elif="{{item.dynamicFailed}}">⚠️ 生成失败，请稍后重试</view>
             <view class="wdp-loading" wx:else>生成中...</view>
           </view>
 
@@ -59,6 +60,7 @@
               <view class="wdp-preview-text">例句：把单词放进真实语境里…</view>
               <view class="wdp-preview-lock" bindtap="onPreviewLockTap"><image class="icon-repl" src="/images/icons/lock.png" mode="aspectFit" />开通会员查看完整内容</view>
             </block>
+            <view class="wdp-loading" wx:elif="{{item.dynamicFailed}}">⚠️ 生成失败，请稍后重试</view>
             <view class="wdp-loading" wx:else>生成中...</view>
           </view>
 

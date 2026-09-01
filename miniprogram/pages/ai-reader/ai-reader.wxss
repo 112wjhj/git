@@ -183,7 +183,24 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+
 }
+
+/* ★ 改进11/12：历史区标题行 + 收藏/AI中心入口 */
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+.section-title-row .section-title { margin-bottom: 0; }
+.section-links { display: flex; align-items: center; gap: 8rpx; }
+.section-link {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  padding: 6rpx 12rpx;
+}
+.section-link:active { opacity: 0.7; }
 
 .count-badge {
   display: inline-flex;
