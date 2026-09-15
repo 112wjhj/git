@@ -10,7 +10,7 @@ const wordBanks = require('../../services/wordBanks')
 const dataManager = require('../../services/dataManager')
 const coachProfile = require('../../services/coachProfile')
 const BANK_STYLE = require('../../utils/bankStyles')
-const { calcUpcomingReviews, countDueReviews, checkPartLearned, getLastStudyTime } = require('../../utils/reviewCalc')
+const { calcUpcomingReviews, countDueReviews, checkPartLearned, getLastStudyTime, formatReviewTime } = require('../../utils/reviewCalc')
 const { getTabBarPad } = require('../../utils/tabBarPad')
 const shareImageManager = require('../../utils/shareImageManager')
 
@@ -21,6 +21,16 @@ Page({
     bankName: '', mastered: 0, total: 0, percent: 0,
     currentPart: 1, partCount: 10,
     partLearned: false, nextPartAvailable: false,
+    // ★ 冷却倒计时文案（真实剩余时间，替代原先写死的"约 20 小时"）
+    unlockCountdownText: '',
+    // ★ 学习轨道（顺序 / 乱序）状态：乱序轨顺序每天刷新，用来破解"只记住位置"
+    trackMode: 'seq',           // 当前生效的轨道
+    trackHasShuffle: false,     // 是否已创建乱序轨
+    trackSeqPercent: 0,         // 顺序轨掌握度
+    trackRndPercent: 0,         // 乱序轨掌握度
+    trackDay: '',               // 今日日期（乱序轨顺序刷新日）
+    // ★ 词库完成后的提示文案（七遍学完仍可继续）
+    bankCompleteHint: '',
     reviewTasks: [],
     totalMarkedCount: 0,
     currentMarkedCount: 0,    // ★ 当前词库标记词数（标记词入口用）
@@ -211,6 +221,71 @@ Page({
   },
 
   /* =============================================
+     ★ 学习轨道（顺序 / 乱序）
+     ============================================= */
+
+  /**
+   * 切换学习轨道
+   * - 顺序轨：词库原顺序，现有行为
+   * - 乱序轨：份划分与顺序轨一致，但每份内部顺序按「当天日期」重新打乱，
+   *           跨天自动换新顺序 → 破解"只记住单词出现在哪个位置"
+   * 两条轨道进度完全独立，可互相对照（顺序轨 40% / 乱序轨 8% 说明之前偏记忆位置）
+   */
+  onSwitchTrack(e) {
+    const mode = e.currentTarget.dataset.mode === 'rnd' ? 'rnd' : 'seq'
+    const bankId = this.data._currentBankId
+    if (!bankId) return
+    if (mode === this.data.trackMode && !(mode === 'rnd' && !this.data.trackHasShuffle)) return
+
+    const self = this
+    const doSwitch = function () {
+      const r = dataManager.switchTrack(bankId, mode)
+      if (!r.success) {
+        wx.showModal({ title: mode === 'rnd' ? '开启失败' : '切换失败', content: (r && r.error) || '未知错误', showCancel: false })
+        return
+      }
+      wx.showToast({ title: mode === 'rnd' ? '已切换到乱序轨' : '已切换到顺序轨', icon: 'none' })
+      self.loadData()
+    }
+
+    // 首次开启乱序轨：说明清楚再建，避免用户误以为要重新下载/重建词库
+    if (mode === 'rnd' && !this.data.trackHasShuffle) {
+      wx.showModal({
+        title: '开启乱序学习',
+        content: '为「' + (this.data.bankName || '本词库') + '」增加一条乱序轨道：\n\n' +
+          '· 份划分、份数和顺序轨完全一致\n' +
+          '· 每份内部顺序每天重新打乱（今天这样、明天那样）\n' +
+          '· 进度独立记录，和顺序轨互不影响，可互相对照\n' +
+          '· 20 小时复习节奏等规则保持一致',
+        confirmText: '开启',
+        cancelText: '再想想',
+        success: function (res) { if (res.confirm) doSwitch() }
+      })
+      return
+    }
+    doSwitch()
+  },
+
+  /** ★ 长按「乱序」：删除乱序轨的所有数据（顺序轨不受影响） */
+  onLongPressTrack() {
+    const bankId = this.data._currentBankId
+    if (!bankId || !this.data.trackHasShuffle) return
+    const self = this
+    wx.showModal({
+      title: '删除乱序轨',
+      content: '将清空「' + (this.data.bankName || '本词库') + '」乱序轨的学习进度，顺序轨进度不受影响。',
+      confirmText: '删除',
+      confirmColor: '#E64340',
+      success: function (res) {
+        if (!res.confirm) return
+        dataManager.removeShuffleTrack(bankId)
+        wx.showToast({ title: '已删除乱序轨', icon: 'none' })
+        self.loadData()
+      }
+    })
+  },
+
+  /* =============================================
      份数动态调整
      ============================================= */
 
@@ -320,12 +395,38 @@ Page({
       const nextPartAvailable = plan && partLearned && plan.plan.currentPart < plan.plan.partCount
         && Date.now() - lastTime >= 20 * 3600 * 1000
 
+      // ★ 修复：区分「未学完最后一份」与「最后一份已学完」。
+      //   旧逻辑 bankCompleted 只看 currentPart > partCount，导致最后一份学完后 currentPart 仍等于 partCount，
+      //   既进不了「已完成可继续」（要求 currentPart < partCount），也进不了「词库完成」→ 永久卡在「冷却中」。
+      const isLastPart = !!(plan && plan.plan.currentPart >= (stats.partCount || 10))
+      const bankCompleted = !!(plan && (plan.plan.currentPart > (stats.partCount || 10) || (partLearned && isLastPart)))
+
+      // ★ 词库完成后的提示：全部七遍学完 → 可随时自主复习；否则提示还剩多少词未满七遍
+      const totalWords = stats.totalWords || 0
+      const masteredWords = stats.masteredWords || 0
+      const allRoundsDone = totalWords > 0 && masteredWords >= totalWords
+      const bankCompleteHint = bankCompleted
+        ? (allRoundsDone
+            ? '七遍已学完 · 可随时自主复习'
+            : '继续复习，还有 ' + Math.max(0, totalWords - masteredWords) + ' 词未满七遍')
+        : ''
+
+      // ★ 冷却倒计时：基于可信完成锚点算出真实剩余时间，替换掉写死的"约 20 小时"
+      const cooldownRemainMs = (partLearned && !nextPartAvailable && !bankCompleted)
+        ? 20 * 3600 * 1000 - (Date.now() - lastTime)
+        : 0
+      const unlockCountdownText = cooldownRemainMs > 0
+        ? formatReviewTime(Date.now() + cooldownRemainMs) + '解锁下一份'
+        : ''
+
       // ★ 诊断日志：输出当前份的完成状态计算详情
       console.log('[index.loadData] bankId=', currentBankId,
         'part=', plan ? plan.plan.currentPart : 'N/A',
         '/', plan ? plan.plan.partCount : 'N/A',
         'partLearned=', partLearned,
         'nextPartAvailable=', nextPartAvailable,
+        'bankCompleted=', bankCompleted,
+        'cooldownRemainMs=', cooldownRemainMs,
         'mastered=', stats.masteredWords, '/', stats.totalWords,
         '(pending:', stats.pendingWords, 'learning:', stats.learningWords, ')')
 
@@ -375,10 +476,30 @@ Page({
         }
       }
 
+      // ★ 学习轨道状态（首页「顺序 / 乱序」切换器）
+      //   百分比用「已学进度(含已学未掌握)」而不是「七遍掌握度」——
+      //   两条轨道对比时，"学到哪了"的差异才看得出来（掌握度早期都是 0%）
+      const track = dataManager.getTrackOverview(currentBankId)
+      const trackMode = track ? track.mode : 'seq'
+      const trackHasShuffle = !!(track && track.hasShuffle)
+      const progressPct = (s) => (s && s.totalWords)
+        ? Math.round(((s.totalWords - (s.pendingWords || 0)) / s.totalWords) * 100)
+        : 0
+      const trackSeqPercent = progressPct(track && track.seq)
+      const trackRndPercent = progressPct(track && track.rnd)
+      const trackDay = track ? track.day : ''
+      console.log('[index.loadData] 轨道:', trackMode, '| 已创建乱序轨:', trackHasShuffle,
+        '| 顺序掌握度:', trackSeqPercent + '%', '| 乱序掌握度:', trackRndPercent + '%')
+
       this.setData({
         hasPlan: true,
         _currentBankId: currentBankId,
         allPlans: planCards,
+        trackMode,
+        trackHasShuffle,
+        trackSeqPercent,
+        trackRndPercent,
+        trackDay,
         bankName: stats.bankName || (plan ? plan.plan.bankName : ''),
         mastered: stats.masteredWords || 0,
         total: stats.totalWords || 0,
@@ -388,7 +509,9 @@ Page({
         partLearned, nextPartAvailable,
         reviewTasks,
         partArray: Array.from({ length: stats.partCount || 10 }, (_, i) => i),
-        bankCompleted: plan && plan.plan.currentPart > (stats.partCount || 10),
+        bankCompleted,
+        unlockCountdownText,
+        bankCompleteHint,
         totalDueCount,
         totalMarkedCount,
         currentMarkedCount,
@@ -413,7 +536,8 @@ Page({
   _checkBankComplete(bankId) {
     var plan = dataManager.getStudyPlan(bankId)
     if (!plan || plan.currentPart <= plan.partCount) return
-    var key = 'qb_celebrated_' + bankId
+    // ★ 学习轨道：庆祝弹窗按「实际轨道」记，两条轨道各自庆祝一次
+    var key = 'qb_celebrated_' + (dataManager.getCurrentTrackId() || bankId)
     try { if (wx.getStorageSync(key)) return } catch (e) {}
     try { wx.setStorageSync(key, Date.now()) } catch (e) {}
     var stats = dataManager.getStats(bankId)
@@ -682,11 +806,11 @@ Page({
     }
     var self = this
     wx.showActionSheet({
-      itemList: ['速刷整份词', '速刷标记词'],
+      itemList: ['速刷整份词', '速刷难词'],
       success: function (res) {
         var mode = res.tapIndex === 0 ? 'all' : 'marked'
         if (mode === 'marked' && !self._hasMarkedInPart(bankId, part)) {
-          wx.showToast({ title: '当前份数暂无标记词', icon: 'none' })
+          wx.showToast({ title: '当前份数暂无难词本单词', icon: 'none' })
           return
         }
         self._showCountPicker(function (limit) {
@@ -710,11 +834,11 @@ Page({
     }
     var self = this
     wx.showActionSheet({
-      itemList: ['自测整份词', '自测标记词'],
+      itemList: ['自测整份词', '自测难词'],
       success: function (res) {
         var mode = res.tapIndex === 0 ? 'all' : 'marked'
         if (mode === 'marked' && !self._hasMarkedInPart(bankId, part)) {
-          wx.showToast({ title: '当前份数暂无标记词', icon: 'none' })
+          wx.showToast({ title: '当前份数暂无难词本单词', icon: 'none' })
           return
         }
         self._showCountPicker(function (limit) {
@@ -836,7 +960,23 @@ Page({
     this._remindedKeys = wx.getStorageSync('qb_reminded_reviews') || []
     this.checkDueTasks()
     this.stopReminder()
-    this._reminderTimer = setInterval(() => this.checkDueTasks(), 60 * 1000)
+    this._reminderTimer = setInterval(() => { this.checkDueTasks(); this._tickCooldown() }, 60 * 1000)
+  },
+
+  /** ★ 冷却倒计时：每分钟刷新真实剩余时间；归零则整体刷新，自动解锁下一份 */
+  _tickCooldown() {
+    const bankId = this.data._currentBankId
+    if (!bankId) return
+    // 非冷却态无需刷新
+    if (!this.data.partLearned || this.data.nextPartAvailable || this.data.bankCompleted) return
+    const lastTime = getLastStudyTime(bankId)
+    const remain = 20 * 3600 * 1000 - (Date.now() - lastTime)
+    if (remain <= 0) {
+      // 倒计时结束 → 重新加载，切换到「已完成可继续」
+      this.loadData()
+    } else {
+      this.setData({ unlockCountdownText: formatReviewTime(Date.now() + remain) + '解锁下一份' })
+    }
   },
 
   stopReminder() {
@@ -847,7 +987,25 @@ Page({
     const bankId = this.data._currentBankId
     if (!bankId) return
     const reviewTasks = calcUpcomingReviews(bankId)
-    this.setData({ reviewTasks })
+    // ★ 同步刷新派生字段：否则首页停在页面上时"暂无到期 → 待复习"不会自动切换
+    const hasDueReview = reviewTasks.some(t => t.passed)
+    const duePartsCount = new Set(reviewTasks.map(t => t.part)).size
+    let nextReviewTask = null
+    if (reviewTasks.length > 0) {
+      const t = reviewTasks[0]
+      nextReviewTask = {
+        part: t.part,
+        stage: t.stage,
+        partLabel: '第' + t.part + '份',
+        stageLabel: t.label,
+        count: t.count,
+        timeStr: t.timeStr,
+        reviewType: t.reviewType,
+        nextReviewAt: t.nextReviewAt,
+        bankId: t.bankId
+      }
+    }
+    this.setData({ reviewTasks, hasDueReview, duePartsCount, nextReviewTask })
   },
 
   checkDueTasks() {

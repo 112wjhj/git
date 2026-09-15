@@ -344,11 +344,18 @@ function getCloudFileID(openid, filename) {
   return CLOUD_PREFIX + 'backup/' + openid + '/' + (filename || BACKUP_FILENAME)
 }
 
-/** 获取 openid（通过云函数，加容错） */
+/** 获取 openid（优先本地缓存，其次云函数）
+ *  ★ 云成本审计：原来每次都调 getOpenid 云函数（备份流程一天要跑好几次）。
+ *    openid 一辈子不变，membershipService 早就把它缓存在 qb_dev_openid，这里直接复用。 */
 async function getOpenid() {
+  try {
+    var cached = wx.getStorageSync('qb_dev_openid') || ''
+    if (cached) return cached
+  } catch (e) {}
   try {
     var res = await wx.cloud.callFunction({ name: 'getOpenid' })
     var openid = (res.result && res.result.openid) || ''
+    if (openid) { try { wx.setStorageSync('qb_dev_openid', openid) } catch (e) {} }
     console.log('[backup] getOpenid:', openid ? '成功(' + openid.slice(0, 8) + '...)' : '失败(返回空)')
     return openid
   } catch (e) {

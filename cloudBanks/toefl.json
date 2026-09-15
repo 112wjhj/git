@@ -2546,7 +2546,7 @@
    "id": "tf_0325",
    "word": "either",
    "phonetic": "/'iðɚ/",
-   "meaning": "adv. [否]也；a&pron. 任一的",
+   "meaning": "adv. 也；a&pron. 任一的",
    "syllables": "ei-ther",
    "frq": 1
   },
@@ -7386,7 +7386,7 @@
    "id": "tf_0942",
    "word": "obsidian",
    "phonetic": "/əb'sɪdɪən/",
-   "meaning": "n. [矿]黑曜石",
+   "meaning": "n. 黑曜石",
    "syllables": "ob-si-dian",
    "frq": 3
   },
@@ -7553,7 +7553,7 @@
    "id": "tf_0963",
    "word": "alder",
    "phonetic": "/'ɔldɚ/",
-   "meaning": "n. [植]桤木",
+   "meaning": "n. 桤木",
    "syllables": "a-lder",
    "frq": 3
   },
@@ -8698,7 +8698,7 @@
    "id": "tf_1108",
    "word": "pleistocene",
    "phonetic": "/'plaistəusi:n/",
-   "meaning": "n. n&a. [地]更新世(的)(一段时期)",
+   "meaning": "n. n&a. 更新世(的)(一段时期)",
    "syllables": "plei-sto-ce-ne",
    "frq": 3
   },
@@ -10466,7 +10466,7 @@
    "id": "tf_1332",
    "word": "modem",
    "phonetic": "/'mo'dɛm/",
-   "meaning": "n. [计]调制解调器",
+   "meaning": "n. 调制解调器",
    "syllables": "mo-dem",
    "frq": 2
   },
@@ -13832,7 +13832,7 @@
    "id": "tf_1759",
    "word": "gene",
    "phonetic": "/dʒin/",
-   "meaning": "n. [遗传]因子, [遗传]基因",
+   "meaning": "n. 因子",
    "syllables": "ge-ne",
    "frq": 1
   },
@@ -14210,7 +14210,7 @@
    "id": "tf_1807",
    "word": "ash",
    "phonetic": "/æʃ/",
-   "meaning": "n. 灰(烬), [植]岑树",
+   "meaning": "n. 灰(烬)",
    "frq": 1
   },
   {
@@ -14352,7 +14352,7 @@
    "id": "tf_1825",
    "word": "lewis",
    "phonetic": "/'lʊɪs/",
-   "meaning": "n. [机] 吊楔, 起重爪",
+   "meaning": "n. 吊楔, 起重爪",
    "syllables": "le-wis",
    "frq": 1
   },
@@ -15093,7 +15093,7 @@
    "id": "tf_1919",
    "word": "indium",
    "phonetic": "/'ɪndiəm/",
-   "meaning": "n. [化]铟",
+   "meaning": "n. 铟",
    "syllables": "i-ndium",
    "frq": 3
   },
@@ -15179,7 +15179,7 @@
    "id": "tf_1930",
    "word": "iridium",
    "phonetic": "/ɪ'rɪdɪəm/",
-   "meaning": "n. [化]铱",
+   "meaning": "n. 铱",
    "syllables": "i-ri-dium",
    "frq": 3
   },
@@ -15335,7 +15335,7 @@
    "id": "tf_1950",
    "word": "enzyme",
    "phonetic": "/'ɛnzaɪm/",
-   "meaning": "n. [生化]酶",
+   "meaning": "n. 酶",
    "syllables": "en-zy-me",
    "frq": 1
   },
@@ -15751,7 +15751,7 @@
    "id": "tf_2003",
    "word": "nitinol",
    "phonetic": "",
-   "meaning": "n. [冶]镍钛诺(镍和钛的非磁性合金)",
+   "meaning": "n. 镍钛诺(镍和钛的非磁性合金)",
    "syllables": "ni-ti-nol",
    "frq": 0
   },
@@ -15789,7 +15789,7 @@
    "id": "tf_2008",
    "word": "client",
    "phonetic": "/'klaɪənt/",
-   "meaning": "n. [计]顾客, 客户, 委托人",
+   "meaning": "n. 顾客, 客户, 委托人",
    "syllables": "cli-ent",
    "frq": 1
   },
@@ -16617,7 +16617,7 @@
    "id": "tf_2113",
    "word": "earthquake",
    "phonetic": "/'ɝθ'kwek/",
-   "meaning": "n. 地震, [喻]在震荡, 在变动",
+   "meaning": "n. 地震, 在震荡, 在变动",
    "syllables": "e-art-hqua-ke",
    "frq": 2
   },
@@ -17446,7 +17446,7 @@
    "id": "tf_2218",
    "word": "hypothalamus",
    "phonetic": "/,haɪpə'θæləməs/",
-   "meaning": "n. [解剖]视丘下部",
+   "meaning": "n. 视丘下部",
    "syllables": "hy-po-tha-la-mus",
    "frq": 3
   },
@@ -17509,7 +17509,7 @@
    "id": "tf_2226",
    "word": "topi",
    "phonetic": "/'topi/",
-   "meaning": "n. 遮阳帽, [动]转角牛羚",
+   "meaning": "n. 遮阳帽",
    "syllables": "to-pi",
    "frq": 0
   },
@@ -17665,7 +17665,7 @@
    "id": "tf_2246",
    "word": "kohoutek",
    "phonetic": "/kə'hu:tek/",
-   "meaning": "n. [天]科胡特克彗星",
+   "meaning": "n. 科胡特克彗星",
    "syllables": "ko-hou-tek",
    "frq": 0
   },
@@ -17776,7 +17776,7 @@
    "id": "tf_2260",
    "word": "angle",
    "phonetic": "/'æŋɡl/",
-   "meaning": "n. [数]角, 角落",
+   "meaning": "n. 角, 角落",
    "syllables": "an-gle",
    "frq": 1
   },
@@ -18305,7 +18305,7 @@
    "id": "tf_2327",
    "word": "sodium",
    "phonetic": "/'sodɪəm/",
-   "meaning": "n. [化] 钠",
+   "meaning": "n. 钠",
    "syllables": "so-dium",
    "frq": 2
   },
@@ -18510,7 +18510,7 @@
    "id": "tf_2353",
    "word": "cadmium",
    "phonetic": "/'kædmɪəm/",
-   "meaning": "n. [化]镉",
+   "meaning": "n. 镉",
    "syllables": "cad-mium",
    "frq": 3
   },
@@ -18753,7 +18753,7 @@
    "id": "tf_2384",
    "word": "selenium",
    "phonetic": "/sə'linɪəm/",
-   "meaning": "n. [化]硒",
+   "meaning": "n. 硒",
    "syllables": "se-le-nium",
    "frq": 3
   },
@@ -18960,7 +18960,7 @@
    "id": "tf_2410",
    "word": "fir",
    "phonetic": "/fɝ/",
-   "meaning": "n. [植]冷杉",
+   "meaning": "n. 冷杉",
    "frq": 2
   },
   {
@@ -18983,7 +18983,7 @@
    "id": "tf_2413",
    "word": "superorganism",
    "phonetic": "/,sju:pə'rɔ:ɡənizəm/",
-   "meaning": "n. [生]超个体(指群居昆虫等的群体)",
+   "meaning": "n. 超个体(指群居昆虫等的群体)",
    "syllables": "su-pe-ror-ga-nism",
    "frq": 3
   },
@@ -19103,7 +19103,7 @@
    "id": "tf_2428",
    "word": "anemone",
    "phonetic": "/ə'nɛməni/",
-   "meaning": "n. [植]银莲花, [动]海葵",
+   "meaning": "n. 银莲花",
    "syllables": "a-ne-mo-ne",
    "frq": 3
   },
@@ -19205,7 +19205,7 @@
    "id": "tf_2441",
    "word": "polygon",
    "phonetic": "/'pɑlɪɡɑn/",
-   "meaning": "n. [数]多角形, 多边形",
+   "meaning": "n. 多角形, 多边形",
    "syllables": "po-ly-gon",
    "frq": 3
   },
@@ -19245,7 +19245,7 @@
    "id": "tf_2446",
    "word": "ammonia",
    "phonetic": "/ə'monɪə/",
-   "meaning": "n. [化]氨, 氨水",
+   "meaning": "n. 氨, 氨水",
    "syllables": "am-mo-nia",
    "frq": 2
   },
@@ -19341,7 +19341,7 @@
    "id": "tf_2458",
    "word": "lizard",
    "phonetic": "/'lɪzɚd/",
-   "meaning": "n. [动]蜥蜴",
+   "meaning": "n. 蜥蜴",
    "syllables": "li-zard",
    "frq": 2
   },
@@ -20740,7 +20740,7 @@
    "id": "tf_2635",
    "word": "argon",
    "phonetic": "/'ɑrgɑn/",
-   "meaning": "n. [化]氩",
+   "meaning": "n. 氩",
    "syllables": "ar-gon",
    "frq": 3
   },
@@ -21832,7 +21832,7 @@
    "id": "tf_2774",
    "word": "cobalt",
    "phonetic": "/'kobɔlt/",
-   "meaning": "n. [化]钴",
+   "meaning": "n. 钴",
    "syllables": "co-balt",
    "frq": 2
   },
@@ -22802,7 +22802,7 @@
    "id": "tf_2896",
    "word": "flora",
    "phonetic": "",
-   "meaning": "n. [罗神]花神",
+   "meaning": "n. 花神",
    "syllables": "flo-ra",
    "frq": 2
   },
@@ -24170,7 +24170,7 @@
    "id": "tf_3069",
    "word": "lithosphere",
    "phonetic": "/'lɪθəsfɪr/",
-   "meaning": "n. [地]岩石圈",
+   "meaning": "n. 岩石圈",
    "syllables": "li-thos-phe-re",
    "frq": 3
   },
@@ -24875,7 +24875,7 @@
    "id": "tf_3158",
    "word": "cottonwood",
    "phonetic": "/'kɑtnwʊd/",
-   "meaning": "n. [植]三叶杨",
+   "meaning": "n. 三叶杨",
    "syllables": "cot-ton-wo-od",
    "frq": 3
   },
@@ -24954,7 +24954,7 @@
    "id": "tf_3168",
    "word": "neon",
    "phonetic": "/'niɑn/",
-   "meaning": "n. [化]氖",
+   "meaning": "n. 氖",
    "frq": 2
   },
   {
@@ -25172,7 +25172,7 @@
    "id": "tf_3196",
    "word": "silica",
    "phonetic": "/'sɪlɪkə/",
-   "meaning": "n. [化]硅石",
+   "meaning": "n. 硅石",
    "syllables": "si-li-ca",
    "frq": 3
   },
@@ -25566,7 +25566,7 @@
    "id": "tf_3246",
    "word": "easter",
    "phonetic": "/istəʳ/",
-   "meaning": "n. [宗](耶稣)复活节",
+   "meaning": "n. (耶稣)复活节",
    "syllables": "ea-ster",
    "frq": 3
   },
@@ -26198,7 +26198,7 @@
    "id": "tf_3326",
    "word": "flagellum",
    "phonetic": "/flə'dʒɛləm/",
-   "meaning": "n. [动]鞭毛",
+   "meaning": "n. 鞭毛",
    "syllables": "fla-gel-lum",
    "frq": 0
   },
@@ -26594,7 +26594,7 @@
    "id": "tf_3376",
    "word": "tannin",
    "phonetic": "/'tænɪn/",
-   "meaning": "n. [化]丹宁酸",
+   "meaning": "n. 丹宁酸",
    "syllables": "tan-nin",
    "frq": 3
   },
@@ -26665,7 +26665,7 @@
    "id": "tf_3385",
    "word": "silicon",
    "phonetic": "/'sɪlɪkən/",
-   "meaning": "n. [化]硅",
+   "meaning": "n. 硅",
    "syllables": "si-li-con",
    "frq": 2
   },
@@ -26869,7 +26869,7 @@
    "id": "tf_3411",
    "word": "dy",
    "phonetic": "",
-   "meaning": "n. [化]镝(=dysprosium)",
+   "meaning": "n. 镝(=dysprosium)",
    "frq": 0
   },
   {
@@ -27348,7 +27348,7 @@
    "id": "tf_3472",
    "word": "radium",
    "phonetic": "/'redɪəm/",
-   "meaning": "n. [化]镭",
+   "meaning": "n. 镭",
    "syllables": "ra-dium",
    "frq": 3
   },
@@ -27671,7 +27671,7 @@
    "id": "tf_3513",
    "word": "arsenic",
    "phonetic": "/'ɑrsnɪk/",
-   "meaning": "n. [化]砷, 砒霜",
+   "meaning": "n. 砷, 砒霜",
    "syllables": "ar-se-nic",
    "frq": 3
   },
@@ -27941,7 +27941,7 @@
    "id": "tf_3547",
    "word": "moose",
    "phonetic": "/mus/",
-   "meaning": "n. [动] 驼鹿",
+   "meaning": "n. 驼鹿",
    "syllables": "moo-se",
    "frq": 3
   },
@@ -28036,7 +28036,7 @@
    "id": "tf_3559",
    "word": "krypton",
    "phonetic": "/'krɪp'tɑn/",
-   "meaning": "n. [化] 氪",
+   "meaning": "n. 氪",
    "syllables": "kryp-ton",
    "frq": 3
   },
@@ -28060,7 +28060,7 @@
    "id": "tf_3562",
    "word": "chlorophyll",
    "phonetic": "/'klɔrəfɪl/",
-   "meaning": "n. [生化]叶绿素",
+   "meaning": "n. 叶绿素",
    "syllables": "chlo-ro-phyll",
    "frq": 3
   },
@@ -28084,7 +28084,7 @@
    "id": "tf_3565",
    "word": "penicillin",
    "phonetic": "/,pɛnɪ'sɪlɪn/",
-   "meaning": "n. [微]青霉素（一种抗菌素，音译名为盘尼西林）",
+   "meaning": "n. 青霉素（一种抗菌素，音译名为盘尼西林）",
    "syllables": "pe-ni-cil-lin",
    "frq": 3
   },
@@ -28385,7 +28385,7 @@
    "id": "tf_3603",
    "word": "anthocyanin",
    "phonetic": "/,ænθə'saɪənɪn/",
-   "meaning": "n. [植]花青素, [化]花色醣苔",
+   "meaning": "n. 花青素",
    "syllables": "an-tho-cya-nin",
    "frq": 3
   },
@@ -28472,7 +28472,7 @@
    "id": "tf_3614",
    "word": "symbiosis",
    "phonetic": "/,sɪmbaɪ'osɪs/",
-   "meaning": "n. [生]共生(现象), 合作关系",
+   "meaning": "n. 共生(现象), 合作关系",
    "syllables": "sy-mbio-sis",
    "frq": 3
   },
@@ -29834,7 +29834,7 @@
    "id": "tf_3787",
    "word": "exocrine",
    "phonetic": "/'ɛksəkrɪn/",
-   "meaning": "adj. [医]外分泌的",
+   "meaning": "adj. 外分泌的",
    "syllables": "e-xo-cri-ne",
    "frq": 0
   },
@@ -30352,7 +30352,7 @@
    "id": "tf_3853",
    "word": "krill",
    "phonetic": "/krɪl/",
-   "meaning": "n. [动]磷虾(单复同)",
+   "meaning": "n. 磷虾(单复同)",
    "frq": 3
   },
   {
@@ -30555,7 +30555,7 @@
    "id": "tf_3879",
    "word": "lys",
    "phonetic": "",
-   "meaning": "n. [化]赖氨酸",
+   "meaning": "n. 赖氨酸",
    "frq": 3
   },
   {
@@ -30626,7 +30626,7 @@
    "id": "tf_3888",
    "word": "rhinoceros",
    "phonetic": "/raɪ'nɑsərəs/",
-   "meaning": "n. [动]犀牛",
+   "meaning": "n. 犀牛",
    "syllables": "rhi-no-ce-ros",
    "frq": 3
   },
@@ -30680,7 +30680,7 @@
    "id": "tf_3895",
    "word": "permian",
    "phonetic": "/'pə:miən/",
-   "meaning": "adj. n&a. [地]二叠纪(的)",
+   "meaning": "adj. n&a. 二叠纪(的)",
    "syllables": "per-mian",
    "frq": 3
   },
@@ -30990,7 +30990,7 @@
    "id": "tf_3934",
    "word": "neptune",
    "phonetic": "/'nɛptjun/",
-   "meaning": "n. [天]海王星",
+   "meaning": "n. 海王星",
    "syllables": "nep-tu-ne",
    "frq": 3
   },
@@ -30998,7 +30998,7 @@
    "id": "tf_3935",
    "word": "cyanide",
    "phonetic": "/'saɪə,naɪd/",
-   "meaning": "n. [化]氰化物",
+   "meaning": "n. 氰化物",
    "syllables": "cya-ni-de",
    "frq": 3
   },
@@ -31225,7 +31225,7 @@
    "id": "tf_3964",
    "word": "baboon",
    "phonetic": "/bæ'buːn/",
-   "meaning": "n. [动]狒狒",
+   "meaning": "n. 狒狒",
    "syllables": "ba-bo-on",
    "frq": 3
   },
@@ -31329,7 +31329,7 @@
    "id": "tf_3977",
    "word": "conifer",
    "phonetic": "/'kɑnəfɚ/",
-   "meaning": "n. [植]松类, 针叶树",
+   "meaning": "n. 松类, 针叶树",
    "syllables": "co-ni-fer",
    "frq": 2
   },
@@ -31914,7 +31914,7 @@
    "id": "tf_4051",
    "word": "Israel",
    "phonetic": "/ˈɪzrɪəl/",
-   "meaning": "n. [地名] 以色列",
+   "meaning": "n. 以色列",
    "syllables": "is-rael",
    "frq": 1
   },
@@ -32183,7 +32183,7 @@
    "id": "tf_4085",
    "word": "chloride",
    "phonetic": "/'klɔraɪd/",
-   "meaning": "n. [化]氯化物",
+   "meaning": "n. 氯化物",
    "syllables": "chlo-ri-de",
    "frq": 2
   },
@@ -32277,7 +32277,7 @@
    "id": "tf_4097",
    "word": "magnesium",
    "phonetic": "/mæg'nizɪrm/",
-   "meaning": "n. [化]镁",
+   "meaning": "n. 镁",
    "syllables": "mag-ne-sium",
    "frq": 3
   },
@@ -32800,7 +32800,7 @@
    "id": "tf_4163",
    "word": "sulfur",
    "phonetic": "/'sʌlfɚ/",
-   "meaning": "n. [化] 硫磺",
+   "meaning": "n. 硫磺",
    "syllables": "sul-fur",
    "frq": 2
   },
@@ -33354,7 +33354,7 @@
    "id": "tf_4233",
    "word": "kilogram",
    "phonetic": "/'kɪləɡræm/",
-   "meaning": "n. [物]千克, 公斤",
+   "meaning": "n. 千克, 公斤",
    "syllables": "ki-lo-gram",
    "frq": 2
   },
@@ -33474,7 +33474,7 @@
    "id": "tf_4248",
    "word": "barn",
    "phonetic": "/bɑrn/",
-   "meaning": "n. [农]谷仓, 畜棚, 畜舍",
+   "meaning": "n. 谷仓, 畜棚, 畜舍",
    "frq": 1
   },
   {
@@ -33726,7 +33726,7 @@
    "id": "tf_4280",
    "word": "aragonite",
    "phonetic": "/ə'rægə,naɪt/",
-   "meaning": "n. [矿]霰石, 文石",
+   "meaning": "n. 霰石, 文石",
    "syllables": "a-ra-go-ni-te",
    "frq": 0
   },
@@ -33917,7 +33917,7 @@
    "id": "tf_4304",
    "word": "nystatin",
    "phonetic": "",
-   "meaning": "n. [微]制霉菌素",
+   "meaning": "n. 制霉菌素",
    "syllables": "ny-sta-tin",
    "frq": 0
   },
@@ -34068,7 +34068,7 @@
    "id": "tf_4323",
    "word": "hypha",
    "phonetic": "/'haɪfə/",
-   "meaning": "n. [植]菌丝",
+   "meaning": "n. 菌丝",
    "syllables": "hy-pha",
    "frq": 0
   },
@@ -34622,7 +34622,7 @@
    "id": "tf_4393",
    "word": "pathogen",
    "phonetic": "/'pæθədʒən/",
-   "meaning": "n. [微生物]病菌, 病原体",
+   "meaning": "n. 病菌, 病原体",
    "syllables": "pa-tho-gen",
    "frq": 3
   },
@@ -34726,7 +34726,7 @@
    "id": "tf_4406",
    "word": "feldspar",
    "phonetic": "/'fɛldspɑr/",
-   "meaning": "n. [矿]长石",
+   "meaning": "n. 长石",
    "syllables": "feld-spar",
    "frq": 3
   },
@@ -35053,7 +35053,7 @@
    "id": "tf_4447",
    "word": "mussel",
    "phonetic": "/'mʌsl/",
-   "meaning": "n. [动]贻贝, 蚌类",
+   "meaning": "n. 贻贝, 蚌类",
    "syllables": "mus-sel",
    "frq": 2
   },
@@ -35716,7 +35716,7 @@
    "id": "tf_4531",
    "word": "lapis",
    "phonetic": "/'lepɪs/",
-   "meaning": "n. [化]天青石(常用于化学中的矿物命名)",
+   "meaning": "n. 天青石(常用于化学中的矿物命名)",
    "syllables": "la-pis",
    "frq": 3
   },
@@ -36113,7 +36113,7 @@
    "id": "tf_4581",
    "word": "porcupine",
    "phonetic": "/'pɔrkjə'paɪn/",
-   "meaning": "n. [动]豪猪",
+   "meaning": "n. 豪猪",
    "syllables": "por-cu-pi-ne",
    "frq": 3
   },
@@ -36223,7 +36223,7 @@
    "id": "tf_4595",
    "word": "trilobite",
    "phonetic": "/'traɪləbaɪt/",
-   "meaning": "n. [古生]三叶虫",
+   "meaning": "n. 三叶虫",
    "syllables": "tri-lo-bi-te",
    "frq": 3
   },
@@ -36262,7 +36262,7 @@
    "id": "tf_4600",
    "word": "sierra",
    "phonetic": "/sɪ'ɛrə/",
-   "meaning": "n. [地]齿状山脊, [鱼]马鲛",
+   "meaning": "n. 齿状山脊",
    "syllables": "si-er-ra",
    "frq": 2
   },
@@ -36348,7 +36348,7 @@
    "id": "tf_4611",
    "word": "cactus",
    "phonetic": "/'kæktəs/",
-   "meaning": "n. [植]仙人掌",
+   "meaning": "n. 仙人掌",
    "syllables": "cac-tus",
    "frq": 3
   },
@@ -36555,7 +36555,7 @@
    "id": "tf_4637",
    "word": "flashbulb",
    "phonetic": "/'flæʃbʌlb/",
-   "meaning": "n. [摄]闪光灯泡",
+   "meaning": "n. 闪光灯泡",
    "syllables": "flas-hbulb",
    "frq": 3
   },
@@ -36905,7 +36905,7 @@
    "id": "tf_4681",
    "word": "thorn",
    "phonetic": "/θɔrn/",
-   "meaning": "n. [植]刺",
+   "meaning": "n. 刺",
    "frq": 2
   },
   {
@@ -37108,7 +37108,7 @@
    "id": "tf_4707",
    "word": "sulfuric",
    "phonetic": "/sʌl'fjʊrɪk/",
-   "meaning": "adj. [化] 硫磺的, 含硫的",
+   "meaning": "adj. 硫磺的, 含硫的",
    "syllables": "sul-fu-ric",
    "frq": 3
   },
@@ -37219,7 +37219,7 @@
    "id": "tf_4721",
    "word": "subspecies",
    "phonetic": "/sʌb'spiʃiz/",
-   "meaning": "n. [生]亚种",
+   "meaning": "n. 亚种",
    "syllables": "sub-spe-ci-es",
    "frq": 3
   },
@@ -37360,7 +37360,7 @@
    "id": "tf_4739",
    "word": "Talbot",
    "phonetic": "",
-   "meaning": "n. [动]塔尔博特提猎狗",
+   "meaning": "n. 塔尔博特提猎狗",
    "syllables": "tal-bot",
    "frq": 2
   },
@@ -37714,7 +37714,7 @@
    "id": "tf_4784",
    "word": "guncotton",
    "phonetic": "/'gʌn,kɑtn/",
-   "meaning": "n. [军]强棉药",
+   "meaning": "n. 强棉药",
    "syllables": "gun-cot-ton",
    "frq": 0
   },
@@ -37968,7 +37968,7 @@
    "id": "tf_4816",
    "word": "sedge",
    "phonetic": "/sɛdʒ/",
-   "meaning": "n. [植]莎草",
+   "meaning": "n. 莎草",
    "syllables": "sed-ge",
    "frq": 3
   },
@@ -38087,7 +38087,7 @@
    "id": "tf_4831",
    "word": "seismic",
    "phonetic": "/'saɪzmɪk/",
-   "meaning": "adj. [地]地震的",
+   "meaning": "adj. 地震的",
    "syllables": "sei-smic",
    "frq": 2
   },
@@ -38127,7 +38127,7 @@
    "id": "tf_4836",
    "word": "sorghum",
    "phonetic": "/'sɔrgəm/",
-   "meaning": "n. [植]高粱属的植物",
+   "meaning": "n. 高粱属的植物",
    "syllables": "sor-ghum",
    "frq": 3
   },
@@ -38421,7 +38421,7 @@
    "id": "tf_4873",
    "word": "sunflower",
    "phonetic": "/'sʌnflaʊɚ/",
-   "meaning": "n. [植]向日葵",
+   "meaning": "n. 向日葵",
    "syllables": "sun-flo-wer",
    "frq": 3
   },
@@ -38540,7 +38540,7 @@
    "id": "tf_4888",
    "word": "orogeny",
    "phonetic": "/ɔ'rɑdʒəni/",
-   "meaning": "n. [地] 山岳之形成",
+   "meaning": "n. 山岳之形成",
    "syllables": "o-ro-ge-ny",
    "frq": 3
   },
@@ -39098,7 +39098,7 @@
    "id": "tf_4959",
    "word": "outwash",
    "phonetic": "/'aʊtwɑʃ/",
-   "meaning": "n. [地质]冰水沉积",
+   "meaning": "n. 冰水沉积",
    "syllables": "ou-twash",
    "frq": 0
   },
@@ -39185,7 +39185,7 @@
    "id": "tf_4970",
    "word": "redwood",
    "phonetic": "/'rɛdwʊd/",
-   "meaning": "n. [植]红杉",
+   "meaning": "n. 红杉",
    "syllables": "red-wo-od",
    "frq": 3
   },
@@ -39548,7 +39548,7 @@
    "id": "tf_5016",
    "word": "ectotherm",
    "phonetic": "/'ɛktə,θɚm/",
-   "meaning": "n. [动] 冷血动物, 变温动物",
+   "meaning": "n. 冷血动物, 变温动物",
    "syllables": "ec-to-therm",
    "frq": 0
   },
@@ -39722,7 +39722,7 @@
    "id": "tf_5038",
    "word": "holocene",
    "phonetic": "/'hɔləsi:n/",
-   "meaning": "adj. n&a. [地]全新世(的)",
+   "meaning": "adj. n&a. 全新世(的)",
    "syllables": "ho-lo-ce-ne",
    "frq": 0
   },
@@ -39730,7 +39730,7 @@
    "id": "tf_5039",
    "word": "titanium",
    "phonetic": "/taɪ'tenɪəm; tɪ-/",
-   "meaning": "n. [化]钛",
+   "meaning": "n. 钛",
    "syllables": "ti-ta-nium",
    "frq": 3
   },
@@ -39968,7 +39968,7 @@
    "id": "tf_5069",
    "word": "platelet",
    "phonetic": "/'pletlət/",
-   "meaning": "n. [解] 血小板",
+   "meaning": "n. 血小板",
    "syllables": "pla-te-let",
    "frq": 2
   },
@@ -40160,7 +40160,7 @@
    "id": "tf_5093",
    "word": "tapeworm",
    "phonetic": "/'tepwɝm/",
-   "meaning": "n. [动]绦虫",
+   "meaning": "n. 绦虫",
    "syllables": "ta-pe-worm",
    "frq": 3
   },
@@ -40336,7 +40336,7 @@
    "id": "tf_5115",
    "word": "neurotransmitter",
    "phonetic": "/'nʊrotrænzmɪtɚ/",
-   "meaning": "n. [生化]神经传递素",
+   "meaning": "n. 神经传递素",
    "syllables": "neu-ro-tran-smit-ter",
    "frq": 3
   },
@@ -40512,7 +40512,7 @@
    "id": "tf_5137",
    "word": "clover",
    "phonetic": "/'klovɚ/",
-   "meaning": "n. [植]三叶草",
+   "meaning": "n. 三叶草",
    "syllables": "clo-ver",
    "frq": 2
   },
@@ -40829,7 +40829,7 @@
    "id": "tf_5177",
    "word": "chemurgy",
    "phonetic": "/'kɛmɝdʒi/",
-   "meaning": "n. [化]农业化工, 实用化学",
+   "meaning": "n. 农业化工, 实用化学",
    "syllables": "che-mur-gy",
    "frq": 0
   },
@@ -41528,7 +41528,7 @@
    "id": "tf_5265",
    "word": "supercontinent",
    "phonetic": "/'supɚkɑntɪnənt/",
-   "meaning": "n. [地]超大陆",
+   "meaning": "n. 超大陆",
    "syllables": "su-per-co-nti-nent",
    "frq": 3
   },
@@ -41687,7 +41687,7 @@
    "id": "tf_5285",
    "word": "DNA",
    "phonetic": "",
-   "meaning": "abbr. [生化]脱氧核糖核酸(=deoxyribonucleic acid)",
+   "meaning": "abbr. 脱氧核糖核酸(=deoxyribonucleic acid)",
    "syllables": "dna",
    "frq": 1
   },
@@ -41695,7 +41695,7 @@
    "id": "tf_5286",
    "word": "alkaloid",
    "phonetic": "/'ælkə'lɔɪd/",
-   "meaning": "n. [化]生物碱",
+   "meaning": "n. 生物碱",
    "syllables": "a-lka-lo-id",
    "frq": 3
   },
@@ -41797,7 +41797,7 @@
    "id": "tf_5299",
    "word": "sequoia",
    "phonetic": "/sɪ'kwɔɪə/",
-   "meaning": "n. [植] 美洲杉",
+   "meaning": "n. 美洲杉",
    "syllables": "se-quo-ia",
    "frq": 3
   },
@@ -41923,7 +41923,7 @@
    "id": "tf_5315",
    "word": "condor",
    "phonetic": "/'kɑndɔr/",
-   "meaning": "n. [动]秃鹰, 秃鹫",
+   "meaning": "n. 秃鹰, 秃鹫",
    "syllables": "co-ndor",
    "frq": 3
   },
@@ -42177,7 +42177,7 @@
    "id": "tf_5347",
    "word": "kiwi",
    "phonetic": "/'kiwi/",
-   "meaning": "n. [鸟]几维(一种新西兰产的无翼鸟)",
+   "meaning": "n. 几维(一种新西兰产的无翼鸟)",
    "syllables": "ki-wi",
    "frq": 2
   },
@@ -42335,7 +42335,7 @@
    "id": "tf_5367",
    "word": "nebular",
    "phonetic": "",
-   "meaning": "adj. [天]星云的",
+   "meaning": "adj. 星云的",
    "syllables": "ne-bu-lar",
    "frq": 3
   },
@@ -42406,7 +42406,7 @@
    "id": "tf_5376",
    "word": "nectar",
    "phonetic": "/'nɛktɚ/",
-   "meaning": "n. [希神] 神酒, 任何美味的饮料, 花蜜",
+   "meaning": "n. 神酒, 任何美味的饮料, 花蜜",
    "syllables": "nec-tar",
    "frq": 3
   },
@@ -42517,7 +42517,7 @@
    "id": "tf_5390",
    "word": "nitric",
    "phonetic": "/'naɪtrɪk/",
-   "meaning": "adj. [化]氮的, 含氮的",
+   "meaning": "adj. 氮的, 含氮的",
    "syllables": "ni-tric",
    "frq": 3
   },
@@ -42749,7 +42749,7 @@
    "id": "tf_5419",
    "word": "validate",
    "phonetic": "/'vælɪdet/",
-   "meaning": "v. [律]使有效, 使生效",
+   "meaning": "v. 使有效, 使生效",
    "syllables": "va-li-da-te",
    "frq": 2
   },
@@ -42781,7 +42781,7 @@
    "id": "tf_5423",
    "word": "tenon",
    "phonetic": "/'tenən/",
-   "meaning": "n. [木工]榫；vt. 接榫, 造榫",
+   "meaning": "n. 榫；vt. 接榫, 造榫",
    "syllables": "te-non",
    "frq": 3
   },
@@ -42813,7 +42813,7 @@
    "id": "tf_5427",
    "word": "amino",
    "phonetic": "/ə'mino/",
-   "meaning": "adj. 氨基的；n. [化学] 氨基",
+   "meaning": "adj. 氨基的",
    "syllables": "a-mi-no",
    "frq": 2
   },
@@ -42869,7 +42869,7 @@
    "id": "tf_5434",
    "word": "victory",
    "phonetic": "/'vɪktəri/",
-   "meaning": "n. 胜利, [罗神]胜利女神",
+   "meaning": "n. 胜利",
    "syllables": "vic-to-ry",
    "frq": 1
   },
@@ -42892,7 +42892,7 @@
    "id": "tf_5437",
    "word": "regolith",
    "phonetic": "/'rɛgə,lɪθ/",
-   "meaning": "n. [地质]风化层, 土被",
+   "meaning": "n. 风化层, 土被",
    "syllables": "re-go-lith",
    "frq": 3
   },
@@ -42923,7 +42923,7 @@
    "id": "tf_5441",
    "word": "hydroxyapatite",
    "phonetic": "",
-   "meaning": "n. [矿]羟磷灰石",
+   "meaning": "n. 羟磷灰石",
    "syllables": "hy-dro-xya-pa-ti-te",
    "frq": 3
   },
@@ -43170,7 +43170,7 @@
    "id": "tf_5472",
    "word": "landslide",
    "phonetic": "/'lændslaɪd/",
-   "meaning": "n. [地]山崩, 滑坡",
+   "meaning": "n. 山崩, 滑坡",
    "syllables": "land-sli-de",
    "frq": 2
   },
@@ -43226,7 +43226,7 @@
    "id": "tf_5479",
    "word": "spurge",
    "phonetic": "/spə:dʒ/",
-   "meaning": "n. [植]大戟",
+   "meaning": "n. 大戟",
    "syllables": "spur-ge",
    "frq": 3
   },
@@ -43289,7 +43289,7 @@
    "id": "tf_5487",
    "word": "needlefish",
    "phonetic": "/'nidl,fɪʃ/",
-   "meaning": "n. [动] 颌针鱼(一种长嘴便鳞之海鱼)",
+   "meaning": "n. 颌针鱼(一种长嘴便鳞之海鱼)",
    "syllables": "ne-ed-le-fish",
    "frq": 0
   },
@@ -43668,7 +43668,7 @@
    "id": "tf_5535",
    "word": "unexplored",
    "phonetic": "/,ʌnɪk'splɔrd/",
-   "meaning": "adj. [地质] 未勘查过的",
+   "meaning": "adj. 未勘查过的",
    "syllables": "u-nex-plo-red",
    "frq": 3
   },
@@ -43692,7 +43692,7 @@
    "id": "tf_5538",
    "word": "woodpecker",
    "phonetic": "/'wʊdpɛkɚ/",
-   "meaning": "n. [鸟]啄木鸟",
+   "meaning": "n. 啄木鸟",
    "syllables": "wo-od-pe-cker",
    "frq": 3
   },
@@ -43716,7 +43716,7 @@
    "id": "tf_5541",
    "word": "wingspan",
    "phonetic": "/'wɪŋ'spæn/",
-   "meaning": "n. [空]翼展",
+   "meaning": "n. 翼展",
    "syllables": "wing-span",
    "frq": 3
   },
@@ -43756,7 +43756,7 @@
    "id": "tf_5546",
    "word": "anvil",
    "phonetic": "/'ænvɪl/",
-   "meaning": "n. [解]砧骨",
+   "meaning": "n. 砧骨",
    "syllables": "an-vil",
    "frq": 3
   },
@@ -44163,7 +44163,7 @@
    "id": "tf_5597",
    "word": "toad",
    "phonetic": "/tod/",
-   "meaning": "n. [动]蟾蜍",
+   "meaning": "n. 蟾蜍",
    "syllables": "to-ad",
    "frq": 2
   },
@@ -44291,7 +44291,7 @@
    "id": "tf_5613",
    "word": "neuron",
    "phonetic": "/'nʊrɑn/",
-   "meaning": "n. [解]神经细胞, 神经元",
+   "meaning": "n. 神经细胞, 神经元",
    "syllables": "neu-ron",
    "frq": 2
   },
@@ -44339,7 +44339,7 @@
    "id": "tf_5619",
    "word": "volt",
    "phonetic": "/volt/",
-   "meaning": "n. (马术中的)环骑, [电工]伏特",
+   "meaning": "n. (马术中的)环骑",
    "frq": 2
   },
   {
@@ -44425,7 +44425,7 @@
    "id": "tf_5630",
    "word": "neurospora",
    "phonetic": "",
-   "meaning": "n. [微]脉孢菌",
+   "meaning": "n. 脉孢菌",
    "syllables": "neu-ro-spo-ra",
    "frq": 0
   },
@@ -44481,7 +44481,7 @@
    "id": "tf_5637",
    "word": "infect",
    "phonetic": "/ɪn'fɛkt/",
-   "meaning": "v. [医] 传染, 感染",
+   "meaning": "v. 传染, 感染",
    "syllables": "in-fect",
    "frq": 2
   },
@@ -44497,7 +44497,7 @@
    "id": "tf_5639",
    "word": "walrus",
    "phonetic": "/'wɔlrəs/",
-   "meaning": "n. [动]海象, 海象胡须",
+   "meaning": "n. 海象, 海象胡须",
    "syllables": "wal-rus",
    "frq": 3
   },
@@ -44545,7 +44545,7 @@
    "id": "tf_5645",
    "word": "amniotic",
    "phonetic": "/,æmnɪ'otɪk/",
-   "meaning": "adj. [昆] 羊膜的",
+   "meaning": "adj. 羊膜的",
    "syllables": "am-nio-tic",
    "frq": 3
   },
@@ -44553,7 +44553,7 @@
    "id": "tf_5646",
    "word": "porpoise",
    "phonetic": "/'pɔrpəs/",
-   "meaning": "n. [动]海豚, 小鲸",
+   "meaning": "n. 海豚, 小鲸",
    "syllables": "por-poi-se",
    "frq": 3
   },
@@ -44615,7 +44615,7 @@
    "id": "tf_5654",
    "word": "erectus",
    "phonetic": "",
-   "meaning": "adj. [拉丁语]直立的",
+   "meaning": "adj. 直立的",
    "syllables": "e-rec-tus",
    "frq": 0
   },
@@ -44759,7 +44759,7 @@
    "id": "tf_5672",
    "word": "morphology",
    "phonetic": "/mɔr'fɑlədʒi/",
-   "meaning": "n. [生物]形态学, [语法]词法",
+   "meaning": "n. 形态学",
    "syllables": "mor-pho-lo-gy",
    "frq": 2
   },
@@ -44782,7 +44782,7 @@
    "id": "tf_5675",
    "word": "platypus",
    "phonetic": "/'plætɪpəs/",
-   "meaning": "n. [动]鸭嘴兽",
+   "meaning": "n. 鸭嘴兽",
    "syllables": "pla-ty-pus",
    "frq": 3
   },
@@ -44805,7 +44805,7 @@
    "id": "tf_5678",
    "word": "halite",
    "phonetic": "/'hælaɪt/",
-   "meaning": "n. [化]岩盐",
+   "meaning": "n. 岩盐",
    "syllables": "ha-li-te",
    "frq": 0
   },
@@ -45422,7 +45422,7 @@
    "id": "tf_5756",
    "word": "landslip",
    "phonetic": "/'lænd'slɪp/",
-   "meaning": "n. [地]山崩, 塌方",
+   "meaning": "n. 山崩, 塌方",
    "syllables": "land-slip",
    "frq": 3
   },
@@ -45780,7 +45780,7 @@
    "id": "tf_5801",
    "word": "bull",
    "phonetic": "/bʊl/",
-   "meaning": "n. [动]公牛, 粗壮如牛的人",
+   "meaning": "n. 公牛, 粗壮如牛的人",
    "frq": 1
   },
   {
@@ -45975,7 +45975,7 @@
    "id": "tf_5826",
    "word": "cougar",
    "phonetic": "/'kuɡɚ/",
-   "meaning": "n. [动]美洲狮(尤指Felis concolor)",
+   "meaning": "n. 美洲狮(尤指Felis concolor)",
    "syllables": "cou-gar",
    "frq": 3
   },
@@ -46191,7 +46191,7 @@
    "id": "tf_5853",
    "word": "custodial",
    "phonetic": "/kʌ'stodɪəl/",
-   "meaning": "adj. 保管的, 保管人的；n. [宗]圣物保管容器",
+   "meaning": "adj. 保管的, 保管人的",
    "syllables": "cu-sto-dial",
    "frq": 3
   },
@@ -46359,7 +46359,7 @@
    "id": "tf_5874",
    "word": "outbuilding",
    "phonetic": "/'aʊt'bɪldɪŋ/",
-   "meaning": "n. [建]外屋, (指车库, 谷仓等)",
+   "meaning": "n. 外屋, (指车库, 谷仓等)",
    "syllables": "o-ut-bui-lding",
    "frq": 3
   },
@@ -46383,7 +46383,7 @@
    "id": "tf_5877",
    "word": "rhyolite",
    "phonetic": "/'raɪə,laɪt/",
-   "meaning": "n. [地]流纹岩",
+   "meaning": "n. 流纹岩",
    "syllables": "rhyo-li-te",
    "frq": 0
   },
@@ -46463,7 +46463,7 @@
    "id": "tf_5887",
    "word": "weft",
    "phonetic": "/wɛft/",
-   "meaning": "n. [纺]织物, 信号旗",
+   "meaning": "n. 织物, 信号旗",
    "frq": 3
   },
   {
@@ -46653,7 +46653,7 @@
    "id": "tf_5911",
    "word": "triassic",
    "phonetic": "/traɪ'æsɪk/",
-   "meaning": "adj. [地]三叠纪的；n. 三叠纪",
+   "meaning": "adj. 三叠纪的；n. 三叠纪",
    "syllables": "trias-sic",
    "frq": 3
   },
@@ -46789,7 +46789,7 @@
    "id": "tf_5928",
    "word": "glycoside",
    "phonetic": "/'glaɪkə,saɪd/",
-   "meaning": "n. [化]配醣, 配糖类",
+   "meaning": "n. 配醣, 配糖类",
    "syllables": "gly-co-si-de",
    "frq": 3
   },
@@ -46861,7 +46861,7 @@
    "id": "tf_5937",
    "word": "glycoprotein",
    "phonetic": "/,glaɪkə(ʊ)'prəʊtiːn/",
-   "meaning": "n. [化]糖蛋白类, 醣蛋白",
+   "meaning": "n. 糖蛋白类, 醣蛋白",
    "syllables": "gly-co-pro-te-in",
    "frq": 3
   },
@@ -46940,7 +46940,7 @@
    "id": "tf_5947",
    "word": "proboscis",
    "phonetic": "/pro'bɑsɪs/",
-   "meaning": "n. 鼻子, [昆] 喙",
+   "meaning": "n. 鼻子",
    "syllables": "pro-bo-scis",
    "frq": 3
   },
@@ -47186,7 +47186,7 @@
    "id": "tf_5978",
    "word": "angstrom",
    "phonetic": "/'æŋstrəm/",
-   "meaning": "n. [物理]埃(长度单位)",
+   "meaning": "n. 埃(长度单位)",
    "syllables": "ang-strom",
    "frq": 3
   },
@@ -47338,7 +47338,7 @@
    "id": "tf_5997",
    "word": "ingot",
    "phonetic": "/'ɪŋgət/",
-   "meaning": "n. [冶]锭铁, 工业纯铁",
+   "meaning": "n. 锭铁, 工业纯铁",
    "syllables": "i-ngot",
    "frq": 3
   },
@@ -47526,7 +47526,7 @@
    "id": "tf_6021",
    "word": "puffin",
    "phonetic": "/'pʌfɪn/",
-   "meaning": "n. [鸟]角嘴海雀",
+   "meaning": "n. 角嘴海雀",
    "syllables": "puf-fin",
    "frq": 3
   },
@@ -47678,7 +47678,7 @@
    "id": "tf_6040",
    "word": "gondwanaland",
    "phonetic": "/ɡɔnd'wɑ:nəlænd/",
-   "meaning": "n. [地]冈瓦纳大陆",
+   "meaning": "n. 冈瓦纳大陆",
    "syllables": "gon-dwa-na-land",
    "frq": 0
   },
@@ -47710,7 +47710,7 @@
    "id": "tf_6044",
    "word": "angular",
    "phonetic": "/'æŋɡjəlɚ/",
-   "meaning": "adj. [生物] 有角的, 生硬的, 笨拙的",
+   "meaning": "adj. 有角的, 生硬的, 笨拙的",
    "syllables": "a-ngu-lar",
    "frq": 2
   },
@@ -47718,7 +47718,7 @@
    "id": "tf_6045",
    "word": "wren",
    "phonetic": "/rɛn/",
-   "meaning": "n. [动] 鹪鹩",
+   "meaning": "n. 鹪鹩",
    "frq": 3
   },
   {
@@ -48153,7 +48153,7 @@
    "id": "tf_6100",
    "word": "mudstone",
    "phonetic": "/'mʌd,ston/",
-   "meaning": "n. [地]泥岩",
+   "meaning": "n. 泥岩",
    "syllables": "mud-sto-ne",
    "frq": 3
   },
@@ -48756,7 +48756,7 @@
    "id": "tf_6176",
    "word": "angiotensin",
    "phonetic": "/,ændʒɪo'tɛnsən/",
-   "meaning": "n. [医]血管紧缩素",
+   "meaning": "n. 血管紧缩素",
    "syllables": "a-ngio-ten-sin",
    "frq": 3
   },
@@ -48772,7 +48772,7 @@
    "id": "tf_6178",
    "word": "aldosterone",
    "phonetic": "/æl'dɑstə,ron/",
-   "meaning": "n. [生化]醛甾酮, 醛固酮",
+   "meaning": "n. 醛甾酮, 醛固酮",
    "syllables": "a-ldo-ste-ro-ne",
    "frq": 0
   },
@@ -48820,7 +48820,7 @@
    "id": "tf_6184",
    "word": "jury",
    "phonetic": "/'dʒʊri/",
-   "meaning": "n. [律] 陪审团；adj. [海]临时应急的",
+   "meaning": "n. 陪审团；adj. 临时应急的",
    "syllables": "ju-ry",
    "frq": 1
   },
@@ -48932,7 +48932,7 @@
    "id": "tf_6198",
    "word": "thresher",
    "phonetic": "/'θrɛʃɚ/",
-   "meaning": "n. 打谷者, 打谷机, [鱼]长尾鲨",
+   "meaning": "n. 打谷者, 打谷机",
    "syllables": "thre-sher",
    "frq": 3
   },
@@ -49266,7 +49266,7 @@
    "id": "tf_6240",
    "word": "taproot",
    "phonetic": "/'tæpruːt/",
-   "meaning": "n. [植]主根, 直根",
+   "meaning": "n. 主根, 直根",
    "syllables": "ta-pro-ot",
    "frq": 3
   },
@@ -49780,7 +49780,7 @@
    "id": "tf_6305",
    "word": "entail",
    "phonetic": "/ɪn'tel/",
-   "meaning": "v. 使必需, 使蒙受；n. [建]限定继承权",
+   "meaning": "v. 使必需, 使蒙受；n. 限定继承权",
    "syllables": "e-nta-il",
    "frq": 1
   },
@@ -49843,7 +49843,7 @@
    "id": "tf_6313",
    "word": "quina",
    "phonetic": "/'kwaɪnɚ/",
-   "meaning": "n. [植]金鸡纳树皮, 奎宁",
+   "meaning": "n. 金鸡纳树皮, 奎宁",
    "syllables": "qui-na",
    "frq": 0
   },
@@ -50202,7 +50202,7 @@
    "id": "tf_6358",
    "word": "telescopic",
    "phonetic": "/telɪ'skɒpɪk/",
-   "meaning": "adj. 望远镜的, [眼科] 远视的",
+   "meaning": "adj. 望远镜的",
    "syllables": "te-le-sco-pic",
    "frq": 3
   },
@@ -50306,7 +50306,7 @@
    "id": "tf_6371",
    "word": "chronobiology",
    "phonetic": "",
-   "meaning": "n. [生]时间生物学, 生物钟学",
+   "meaning": "n. 时间生物学, 生物钟学",
    "syllables": "chro-no-bio-lo-gy",
    "frq": 0
   },
@@ -50614,7 +50614,7 @@
    "id": "tf_6410",
    "word": "pancreas",
    "phonetic": "/'pæŋkrɪəs/",
-   "meaning": "n. [解]胰腺",
+   "meaning": "n. 胰腺",
    "syllables": "pan-cre-as",
    "frq": 3
   },
@@ -50725,7 +50725,7 @@
    "id": "tf_6424",
    "word": "pomegranate",
    "phonetic": "/'pɑmɪɡrænɪt/",
-   "meaning": "n. [植]石榴",
+   "meaning": "n. 石榴",
    "syllables": "po-me-gra-na-te",
    "frq": 3
   },
@@ -51390,7 +51390,7 @@
    "id": "tf_6508",
    "word": "myxoma",
    "phonetic": "/mɪk'somə/",
-   "meaning": "n. [医]粘液瘤",
+   "meaning": "n. 粘液瘤",
    "syllables": "my-xo-ma",
    "frq": 0
   },
@@ -51454,7 +51454,7 @@
    "id": "tf_6516",
    "word": "photodissociation",
    "phonetic": "/,fotodɪ,sosi'eʃɪn/",
-   "meaning": "n. [物][化]光离解, 光解 (作用)",
+   "meaning": "n. 光离解, 光解 (作用)",
    "syllables": "pho-to-dis-so-cia-tion",
    "frq": 0
   },
@@ -51478,7 +51478,7 @@
    "id": "tf_6519",
    "word": "aphid",
    "phonetic": "/'eɪfɪd/",
-   "meaning": "n. [动]蚜虫",
+   "meaning": "n. 蚜虫",
    "syllables": "a-phid",
    "frq": 3
   },
@@ -52661,7 +52661,7 @@
    "id": "tf_6668",
    "word": "tribespeople",
    "phonetic": "/'traɪbzpipl/",
-   "meaning": "n. [复] 部落（或宗族等）成员",
+   "meaning": "n. 部落（或宗族等）成员",
    "syllables": "tri-be-speo-ple",
    "frq": 3
   },
@@ -52762,7 +52762,7 @@
    "id": "tf_6681",
    "word": "leafcutter",
    "phonetic": "",
-   "meaning": "n. [昆]南美切叶蚁",
+   "meaning": "n. 南美切叶蚁",
    "syllables": "le-af-cut-ter",
    "frq": 0
   },
@@ -53126,7 +53126,7 @@
    "id": "tf_6727",
    "word": "turnip",
    "phonetic": "/'tɝnɪp/",
-   "meaning": "n. [植]芜箐(甘蓝)",
+   "meaning": "n. 芜箐(甘蓝)",
    "syllables": "tur-nip",
    "frq": 3
   },
@@ -53253,7 +53253,7 @@
    "id": "tf_6743",
    "word": "albedo",
    "phonetic": "/æl'bido/",
-   "meaning": "n. [天文](星体)反照率",
+   "meaning": "n. (星体)反照率",
    "syllables": "al-be-do",
    "frq": 3
   },
@@ -53394,7 +53394,7 @@
    "id": "tf_6761",
    "word": "chipmunk",
    "phonetic": "/'tʃɪpmʌŋk/",
-   "meaning": "n. [动] 花栗鼠",
+   "meaning": "n. 花栗鼠",
    "syllables": "chip-munk",
    "frq": 3
   },
@@ -53730,7 +53730,7 @@
    "id": "tf_6803",
    "word": "millet",
    "phonetic": "/'mɪlɪt/",
-   "meaning": "n. [植]稷, 粟",
+   "meaning": "n. 稷, 粟",
    "syllables": "mil-let",
    "frq": 3
   },
@@ -54087,7 +54087,7 @@
    "id": "tf_6848",
    "word": "sugarcane",
    "phonetic": "",
-   "meaning": "n. [植]甘蔗",
+   "meaning": "n. 甘蔗",
    "syllables": "su-gar-ca-ne",
    "frq": 3
   },
@@ -54143,7 +54143,7 @@
    "id": "tf_6855",
    "word": "nitrate",
    "phonetic": "/'naɪtret/",
-   "meaning": "n. [化]硝酸盐, 硝酸钾",
+   "meaning": "n. 硝酸盐, 硝酸钾",
    "syllables": "ni-tra-te",
    "frq": 2
   },
@@ -54175,7 +54175,7 @@
    "id": "tf_6859",
    "word": "grounding",
    "phonetic": "/'graʊndɪŋ/",
-   "meaning": "n. 基础训练, 染色的底色, [电]接地",
+   "meaning": "n. 基础训练, 染色的底色",
    "syllables": "grou-nding",
    "frq": 2
   },
@@ -54278,7 +54278,7 @@
    "id": "tf_6872",
    "word": "pennycress",
    "phonetic": "",
-   "meaning": "n. [植]菥蓂",
+   "meaning": "n. 菥蓂",
    "syllables": "pen-ny-cress",
    "frq": 0
   },
@@ -54357,7 +54357,7 @@
    "id": "tf_6882",
    "word": "salmon",
    "phonetic": "/'sæmən/",
-   "meaning": "n. [鱼]鲑鱼, 大麻哈鱼",
+   "meaning": "n. 鲑鱼, 大麻哈鱼",
    "syllables": "sa-lmon",
    "frq": 1
   },
@@ -55072,7 +55072,7 @@
    "id": "tf_6972",
    "word": "wand",
    "phonetic": "/wɑnd/",
-   "meaning": "n. 魔杖；[乐]指挥棒",
+   "meaning": "n. 魔杖；指挥棒",
    "frq": 2
   },
   {
@@ -55173,7 +55173,7 @@
    "id": "tf_6985",
    "word": "uniformitarianism",
    "phonetic": "/,jʊnə,fɔrmə'tɛrɪən,ɪzm/",
-   "meaning": "n. [地质]均变论",
+   "meaning": "n. 均变论",
    "syllables": "u-ni-for-mi-ta-ria-nism",
    "frq": 0
   },
@@ -55356,7 +55356,7 @@
    "id": "tf_7008",
    "word": "permafrost",
    "phonetic": "/'pɝməfrɔst/",
-   "meaning": "n. [地]永久冻结带",
+   "meaning": "n. 永久冻结带",
    "syllables": "per-ma-frost",
    "frq": 3
   },
@@ -55748,7 +55748,7 @@
    "id": "tf_7058",
    "word": "coriander",
    "phonetic": "/,kɔrɪ'ændɚ/",
-   "meaning": "n. [植]胡荽",
+   "meaning": "n. 胡荽",
    "syllables": "co-ria-nder",
    "frq": 3
   },
@@ -55985,7 +55985,7 @@
    "id": "tf_7088",
    "word": "loder",
    "phonetic": "",
-   "meaning": "n. [计]装填器",
+   "meaning": "n. 装填器",
    "syllables": "lo-der",
    "frq": 0
   },
@@ -56065,7 +56065,7 @@
    "id": "tf_7098",
    "word": "superorganisms",
    "phonetic": "/,sju:pə'rɔ:ɡənizəm/",
-   "meaning": "n. [生]超个体(指群居昆虫等的群体)",
+   "meaning": "n. 超个体(指群居昆虫等的群体)",
    "syllables": "su-pe-ror-ga-nisms",
    "frq": 3
   },
@@ -56278,7 +56278,7 @@
    "id": "tf_7125",
    "word": "acidity",
    "phonetic": "/ə'sɪdəti/",
-   "meaning": "n. 酸度, 酸性, [医]酸过多",
+   "meaning": "n. 酸度, 酸性",
    "syllables": "a-ci-di-ty",
    "frq": 2
   },
@@ -56970,7 +56970,7 @@
    "id": "tf_7212",
    "word": "sparrow",
    "phonetic": "/'spæro/",
-   "meaning": "n. [鸟]麻雀",
+   "meaning": "n. 麻雀",
    "syllables": "spar-row",
    "frq": 2
   },
@@ -57018,7 +57018,7 @@
    "id": "tf_7218",
    "word": "tendon",
    "phonetic": "/'tɛndən/",
-   "meaning": "n. [解]腱",
+   "meaning": "n. 腱",
    "syllables": "te-ndon",
    "frq": 2
   },
@@ -57074,7 +57074,7 @@
    "id": "tf_7225",
    "word": "redwing",
    "phonetic": "/'rɛdwɪŋ/",
-   "meaning": "n. [动](欧洲产的)红翼鸫",
+   "meaning": "n. (欧洲产的)红翼鸫",
    "syllables": "red-wing",
    "frq": 3
   },
@@ -57249,7 +57249,7 @@
    "id": "tf_7247",
    "word": "cabbage",
    "phonetic": "/ˈkæbɪdʒ/",
-   "meaning": "n. [植]甘蓝, 卷心菜",
+   "meaning": "n. 甘蓝, 卷心菜",
    "syllables": "cab-ba-ge",
    "frq": 2
   },
@@ -57289,7 +57289,7 @@
    "id": "tf_7252",
    "word": "pistachio",
    "phonetic": "/pɪ'stæʃɪo/",
-   "meaning": "n. [植]阿月浑子树",
+   "meaning": "n. 阿月浑子树",
    "syllables": "pi-sta-chio",
    "frq": 3
   },
@@ -57544,7 +57544,7 @@
    "id": "tf_7284",
    "word": "exoskeleton",
    "phonetic": "/'ɛksoskɛlɪtn/",
-   "meaning": "n. [动] 外骨骼",
+   "meaning": "n. 外骨骼",
    "syllables": "e-xo-ske-le-ton",
    "frq": 3
   },
@@ -57701,7 +57701,7 @@
    "id": "tf_7304",
    "word": "verb",
    "phonetic": "/vɝb/",
-   "meaning": "n. [语]动词",
+   "meaning": "n. 动词",
    "frq": 1
   },
   {
@@ -58186,7 +58186,7 @@
    "id": "tf_7365",
    "word": "civet",
    "phonetic": "/'sɪvɪt/",
-   "meaning": "n. [动物]麝猫",
+   "meaning": "n. 麝猫",
    "syllables": "ci-vet",
    "frq": 3
   },
@@ -58321,7 +58321,7 @@
    "id": "tf_7382",
    "word": "schist",
    "phonetic": "/ʃɪst/",
-   "meaning": "n. [地]片岩",
+   "meaning": "n. 片岩",
    "frq": 3
   },
   {
@@ -58661,7 +58661,7 @@
    "id": "tf_7425",
    "word": "woad",
    "phonetic": "/wod/",
-   "meaning": "n. [植]菘蓝",
+   "meaning": "n. 菘蓝",
    "syllables": "wo-ad",
    "frq": 3
   },
@@ -58685,7 +58685,7 @@
    "id": "tf_7428",
    "word": "salal",
    "phonetic": "",
-   "meaning": "n. [植](产于北美洲太平洋沿岸的)沙龙白珠树",
+   "meaning": "n. (产于北美洲太平洋沿岸的)沙龙白珠树",
    "syllables": "sa-lal",
    "frq": 0
   },
@@ -58709,7 +58709,7 @@
    "id": "tf_7431",
    "word": "acetate",
    "phonetic": "/'æsɪtet/",
-   "meaning": "n. [化]醋酸盐",
+   "meaning": "n. 醋酸盐",
    "syllables": "a-ce-ta-te",
    "frq": 3
   },
@@ -58717,7 +58717,7 @@
    "id": "tf_7432",
    "word": "micronutrient",
    "phonetic": "/,maɪkro'njʊtrɪənt/",
-   "meaning": "n. [生]微量营养素",
+   "meaning": "n. 微量营养素",
    "syllables": "mi-cro-nu-tri-ent",
    "frq": 3
   },
@@ -58725,7 +58725,7 @@
    "id": "tf_7433",
    "word": "turmeric",
    "phonetic": "/'tɝmərɪk/",
-   "meaning": "n. [植]姜黄, 姜黄根, 姜黄根粉末",
+   "meaning": "n. 姜黄, 姜黄根, 姜黄根粉末",
    "syllables": "tur-me-ric",
    "frq": 3
   },
@@ -58741,7 +58741,7 @@
    "id": "tf_7435",
    "word": "saffron",
    "phonetic": "/'sæfrən/",
-   "meaning": "n. [植]藏红花",
+   "meaning": "n. 藏红花",
    "syllables": "saf-fron",
    "frq": 3
   },
@@ -59167,7 +59167,7 @@
    "id": "tf_7489",
    "word": "neuroglia",
    "phonetic": "/njʊ'rɑglɪə/",
-   "meaning": "n. [解]神经胶(质)",
+   "meaning": "n. 神经胶(质)",
    "syllables": "neu-ro-glia",
    "frq": 0
   },
@@ -60202,7 +60202,7 @@
    "id": "tf_7619",
    "word": "foment",
    "phonetic": "/fə(ʊ)'ment/",
-   "meaning": "v. [医]热敷",
+   "meaning": "v. 热敷",
    "syllables": "fo-ment",
    "frq": 3
   },
@@ -60472,7 +60472,7 @@
    "id": "tf_7653",
    "word": "leo",
    "phonetic": "",
-   "meaning": "n. [天]狮子座，狮子宫",
+   "meaning": "n. 狮子座，狮子宫",
    "frq": 2
   },
   {
@@ -60678,7 +60678,7 @@
    "id": "tf_7679",
    "word": "mycology",
    "phonetic": "/maɪ'kɑlədʒi/",
-   "meaning": "n. [植]真菌学",
+   "meaning": "n. 真菌学",
    "syllables": "my-co-lo-gy",
    "frq": 3
   },
@@ -60694,7 +60694,7 @@
    "id": "tf_7681",
    "word": "nevus",
    "phonetic": "/'ni:vəs/",
-   "meaning": "n. [医]痣",
+   "meaning": "n. 痣",
    "syllables": "ne-vus",
    "frq": 0
   },
@@ -60757,7 +60757,7 @@
    "id": "tf_7689",
    "word": "varve",
    "phonetic": "/vɑrv/",
-   "meaning": "n. [地质]纹泥",
+   "meaning": "n. 纹泥",
    "syllables": "var-ve",
    "frq": 0
   },
@@ -61670,7 +61670,7 @@
    "id": "tf_7804",
    "word": "maraca",
    "phonetic": "/məˈrækə/",
-   "meaning": "n. [音]沙球",
+   "meaning": "n. 沙球",
    "syllables": "ma-ra-ca",
    "frq": 3
   },
@@ -61702,7 +61702,7 @@
    "id": "tf_7808",
    "word": "synthesizer",
    "phonetic": "/'sɪnθəsaɪzɚ/",
-   "meaning": "n. 综合者, [电子]合成器",
+   "meaning": "n. 综合者",
    "syllables": "syn-the-si-zer",
    "frq": 3
   },
@@ -61789,7 +61789,7 @@
    "id": "tf_7819",
    "word": "tapir",
    "phonetic": "/'teɪpə; -ɪə/",
-   "meaning": "n. [动]貘",
+   "meaning": "n. 貘",
    "syllables": "ta-pir",
    "frq": 3
   },
@@ -62034,7 +62034,7 @@
    "id": "tf_7850",
    "word": "foghorn",
    "phonetic": "/'fɔɡhɔrn/",
-   "meaning": "n. [航海]雾角, 尖而响的声音",
+   "meaning": "n. 雾角, 尖而响的声音",
    "syllables": "fo-ghorn",
    "frq": 3
   },
@@ -62066,7 +62066,7 @@
    "id": "tf_7854",
    "word": "plum",
    "phonetic": "/plʌm/",
-   "meaning": "n. [植] 李子, 洋李",
+   "meaning": "n. 李子, 洋李",
    "frq": 2
   },
   {
@@ -62445,7 +62445,7 @@
    "id": "tf_7902",
    "word": "tern",
    "phonetic": "/tɝn/",
-   "meaning": "n. 三个一组, [鸟]燕鸥",
+   "meaning": "n. 三个一组",
    "frq": 3
   },
   {
@@ -62546,7 +62546,7 @@
    "id": "tf_7915",
    "word": "tadpole",
    "phonetic": "/'tæd'pol/",
-   "meaning": "n. [动]蝌蚪",
+   "meaning": "n. 蝌蚪",
    "syllables": "tad-po-le",
    "frq": 3
   },
@@ -62996,7 +62996,7 @@
    "id": "tf_7972",
    "word": "radish",
    "phonetic": "/'rædɪʃ/",
-   "meaning": "n. [植]萝卜",
+   "meaning": "n. 萝卜",
    "syllables": "ra-dish",
    "frq": 3
   },
@@ -64000,7 +64000,7 @@
    "id": "tf_8098",
    "word": "flavin",
    "phonetic": "/'flævɪn/",
-   "meaning": "n. [化]黄素, 四羟酮醇",
+   "meaning": "n. 黄素, 四羟酮醇",
    "syllables": "fla-vin",
    "frq": 0
   },
@@ -64032,7 +64032,7 @@
    "id": "tf_8102",
    "word": "alumina",
    "phonetic": "/ə'lumɪnə/",
-   "meaning": "n. [化]氧化铝(亦称矾土)",
+   "meaning": "n. 氧化铝(亦称矾土)",
    "syllables": "a-lu-mi-na",
    "frq": 3
   },
@@ -64723,7 +64723,7 @@
    "id": "tf_8189",
    "word": "chlorate",
    "phonetic": "/'klorɪt/",
-   "meaning": "n. [化]氯酸盐",
+   "meaning": "n. 氯酸盐",
    "syllables": "chlo-ra-te",
    "frq": 0
   },
@@ -65624,7 +65624,7 @@
    "id": "tf_8303",
    "word": "jewellery",
    "phonetic": "/'dʒu:əlri/",
-   "meaning": "n. [总称]珠宝",
+   "meaning": "n. 珠宝",
    "syllables": "je-wel-le-ry",
    "frq": 1
   },
@@ -65764,7 +65764,7 @@
    "id": "tf_8321",
    "word": "guarantor",
    "phonetic": "/'ɡærəntɚ/",
-   "meaning": "n. [律]保证人",
+   "meaning": "n. 保证人",
    "syllables": "gua-ra-ntor",
    "frq": 3
   },
@@ -65923,7 +65923,7 @@
    "id": "tf_8341",
    "word": "anteater",
    "phonetic": "/'æntitɚ/",
-   "meaning": "n. [动]食蚁动物",
+   "meaning": "n. 食蚁动物",
    "syllables": "a-ntea-ter",
    "frq": 3
   },
@@ -66290,7 +66290,7 @@
    "id": "tf_8387",
    "word": "crossbreed",
    "phonetic": "/'krɔs,brid/",
-   "meaning": "n. [生物]杂种 v异种交配",
+   "meaning": "n. 杂种 v异种交配",
    "syllables": "cross-bre-ed",
    "frq": 3
   },
@@ -66553,7 +66553,7 @@
    "id": "tf_8420",
    "word": "epidermis",
    "phonetic": "/,ɛpɪ'dɝmɪs/",
-   "meaning": "n. [生]表皮, 上皮",
+   "meaning": "n. 表皮, 上皮",
    "syllables": "e-pi-der-mis",
    "frq": 3
   },
@@ -66625,7 +66625,7 @@
    "id": "tf_8429",
    "word": "mastodon",
    "phonetic": "/'mæstə,dɑn/",
-   "meaning": "n. [古生]乳齿象, 庞然大物",
+   "meaning": "n. 乳齿象, 庞然大物",
    "syllables": "ma-sto-don",
    "frq": 3
   },
@@ -66734,7 +66734,7 @@
    "id": "tf_8443",
    "word": "yolk",
    "phonetic": "/jok/",
-   "meaning": "n. 蛋黄, [生物] 卵黄",
+   "meaning": "n. 蛋黄",
    "frq": 3
   },
   {
@@ -66796,7 +66796,7 @@
    "id": "tf_8451",
    "word": "mania",
    "phonetic": "/'menɪə/",
-   "meaning": "n. [医]颠狂, 狂躁, 癖好",
+   "meaning": "n. 颠狂, 狂躁, 癖好",
    "syllables": "ma-nia",
    "frq": 2
   },
@@ -67176,7 +67176,7 @@
    "id": "tf_8499",
    "word": "oat",
    "phonetic": "/ot/",
-   "meaning": "n. [植]燕麦, 麦片粥",
+   "meaning": "n. 燕麦, 麦片粥",
    "syllables": "o-at",
    "frq": 3
   },
@@ -67367,7 +67367,7 @@
    "id": "tf_8523",
    "word": "dulcimer",
    "phonetic": "/'dʌlsɪmɚ/",
-   "meaning": "n. [乐] 洋琴",
+   "meaning": "n. 洋琴",
    "syllables": "dul-ci-mer",
    "frq": 3
   },
@@ -67774,7 +67774,7 @@
    "id": "tf_8574",
    "word": "juniper",
    "phonetic": "/'dʒunɪpɚ/",
-   "meaning": "n. [植]刺柏属丛木或树木",
+   "meaning": "n. 刺柏属丛木或树木",
    "syllables": "ju-ni-per",
    "frq": 2
   },
@@ -68433,7 +68433,7 @@
    "id": "tf_8657",
    "word": "plaint",
    "phonetic": "/plent/",
-   "meaning": "n. [诗]悲叹, 抱怨",
+   "meaning": "n. 悲叹, 抱怨",
    "syllables": "pla-int",
    "frq": 3
   },
@@ -68505,7 +68505,7 @@
    "id": "tf_8666",
    "word": "subclass",
    "phonetic": "/'sʌbklæs/",
-   "meaning": "n. [生]亚纲, 子集",
+   "meaning": "n. 亚纲, 子集",
    "syllables": "sub-class",
    "frq": 3
   },
@@ -69141,7 +69141,7 @@
    "id": "tf_8746",
    "word": "laurasia",
    "phonetic": "/lɔ:'reiʃə/",
-   "meaning": "n. [地质] 劳亚古大陆",
+   "meaning": "n. 劳亚古大陆",
    "syllables": "lau-ra-sia",
    "frq": 0
   },
@@ -69188,7 +69188,7 @@
    "id": "tf_8752",
    "word": "constellation",
    "phonetic": "/,kɑnstə'leʃən/",
-   "meaning": "n. [天]星群, 星座",
+   "meaning": "n. 星群, 星座",
    "syllables": "con-stel-la-tion",
    "frq": 2
   },
@@ -69395,7 +69395,7 @@
    "id": "tf_8778",
    "word": "strawberry",
    "phonetic": "/'strɔbɛri/",
-   "meaning": "n. [植]草莓",
+   "meaning": "n. 草莓",
    "syllables": "straw-ber-ry",
    "frq": 2
   },
@@ -69521,7 +69521,7 @@
    "id": "tf_8794",
    "word": "snipe",
    "phonetic": "/snaɪp/",
-   "meaning": "n. [鸟]鹬",
+   "meaning": "n. 鹬",
    "syllables": "sni-pe",
    "frq": 3
   },
@@ -69617,7 +69617,7 @@
    "id": "tf_8806",
    "word": "rehydrate",
    "phonetic": "/ri:'haidreit/",
-   "meaning": "v. [化] 再水化, 再水合",
+   "meaning": "v. 再水化, 再水合",
    "syllables": "re-hy-dra-te",
    "frq": 3
   },
@@ -69750,7 +69750,7 @@
    "id": "tf_8823",
    "word": "inchworm",
    "phonetic": "/'ɪntʃwɝm/",
-   "meaning": "n. [昆] 尺蠖",
+   "meaning": "n. 尺蠖",
    "syllables": "inc-hworm",
    "frq": 0
   },
@@ -69766,7 +69766,7 @@
    "id": "tf_8825",
    "word": "voltage",
    "phonetic": "/'voltɪdʒ/",
-   "meaning": "n. [电工]电压, 伏特数",
+   "meaning": "n. 电压, 伏特数",
    "syllables": "vo-lta-ge",
    "frq": 2
   },
@@ -69909,7 +69909,7 @@
    "id": "tf_8843",
    "word": "lotus",
    "phonetic": "/'lotəs/",
-   "meaning": "n. [植] 莲(花)；adj. 贪图安乐的",
+   "meaning": "n. 莲(花)；adj. 贪图安乐的",
    "syllables": "lo-tus",
    "frq": 2
   },
@@ -69989,7 +69989,7 @@
    "id": "tf_8853",
    "word": "subduction",
    "phonetic": "/səb'dʌkʃən/",
-   "meaning": "n. [地]潜没(指地壳的板块沉到另一板块之下)",
+   "meaning": "n. 潜没(指地壳的板块沉到另一板块之下)",
    "syllables": "sub-duc-tion",
    "frq": 3
   },
@@ -70005,7 +70005,7 @@
    "id": "tf_8855",
    "word": "electrocardiogram",
    "phonetic": "/ɪ,lɛktro'kɑrdɪoɡræm/",
-   "meaning": "n. [医]心电图",
+   "meaning": "n. 心电图",
    "syllables": "e-lec-tro-ca-rdio-gram",
    "frq": 3
   },
@@ -70029,7 +70029,7 @@
    "id": "tf_8858",
    "word": "electroencephalogram",
    "phonetic": "/ɪ,lektrəʊɪn'sef(ə)ləgræm; -'kef-/",
-   "meaning": "n. [医]脑电图",
+   "meaning": "n. 脑电图",
    "syllables": "e-lec-tro-en-ce-pha-lo-gram",
    "frq": 3
   },
@@ -70092,7 +70092,7 @@
    "id": "tf_8866",
    "word": "accusation",
    "phonetic": "/,ækju'zeʃən/",
-   "meaning": "n. 谴责, [律]指控",
+   "meaning": "n. 谴责",
    "syllables": "ac-cu-sa-tion",
    "frq": 1
   },
@@ -70308,7 +70308,7 @@
    "id": "tf_8893",
    "word": "perimeter",
    "phonetic": "/pə'rɪmɪtɚ/",
-   "meaning": "n. [树数] 周长, 周界",
+   "meaning": "n. 周长, 周界",
    "syllables": "pe-ri-me-ter",
    "frq": 2
   },
@@ -70623,7 +70623,7 @@
    "id": "tf_8933",
    "word": "ankle",
    "phonetic": "/'æŋkl/",
-   "meaning": "n. [解]踝",
+   "meaning": "n. 踝",
    "syllables": "an-kle",
    "frq": 1
   },
@@ -70671,7 +70671,7 @@
    "id": "tf_8939",
    "word": "hydra",
    "phonetic": "",
-   "meaning": "n. [希神]九头怪蛇, 难以根除之祸害, [动]水螅",
+   "meaning": "n. 九头怪蛇, 难以根除之祸害",
    "syllables": "hy-dra",
    "frq": 3
   },
@@ -70679,7 +70679,7 @@
    "id": "tf_8940",
    "word": "coelenterate",
    "phonetic": "/sɪ'lɛntəret/",
-   "meaning": "n. [动]腔肠动物；adj. 腔肠动物的",
+   "meaning": "n. 腔肠动物；adj. 腔肠动物的",
    "syllables": "coe-le-nte-ra-te",
    "frq": 0
   },
@@ -70719,7 +70719,7 @@
    "id": "tf_8945",
    "word": "dictaphone",
    "phonetic": "",
-   "meaning": "n. 录音电话机（商标名称） [商标名] 录音机",
+   "meaning": "n. 录音电话机（商标名称）",
    "syllables": "dic-ta-pho-ne",
    "frq": 3
   },
@@ -71187,7 +71187,7 @@
    "id": "tf_9004",
    "word": "boron",
    "phonetic": "/'borɑn/",
-   "meaning": "n. [化]硼",
+   "meaning": "n. 硼",
    "syllables": "bo-ron",
    "frq": 3
   },
@@ -71234,7 +71234,7 @@
    "id": "tf_9010",
    "word": "chlorine",
    "phonetic": "/'klɔrin/",
-   "meaning": "n. [化]氯",
+   "meaning": "n. 氯",
    "syllables": "chlo-ri-ne",
    "frq": 2
   },
@@ -71242,7 +71242,7 @@
    "id": "tf_9011",
    "word": "bromine",
    "phonetic": "/'bromin/",
-   "meaning": "n. [化]溴",
+   "meaning": "n. 溴",
    "syllables": "bro-mi-ne",
    "frq": 3
   },
@@ -71701,7 +71701,7 @@
    "id": "tf_9069",
    "word": "abalone",
    "phonetic": "/,æbə'loni/",
-   "meaning": "n. [动]鲍鱼(软体动物)",
+   "meaning": "n. 鲍鱼(软体动物)",
    "syllables": "a-ba-lo-ne",
    "frq": 3
   },
@@ -71740,7 +71740,7 @@
    "id": "tf_9074",
    "word": "urchin",
    "phonetic": "/'ɜːtʃɪn/",
-   "meaning": "n. 顽童, [动物]刺猥, [动物]海胆",
+   "meaning": "n. 顽童",
    "syllables": "ur-chin",
    "frq": 3
   },
@@ -72061,7 +72061,7 @@
    "id": "tf_9115",
    "word": "poikilotherm",
    "phonetic": "",
-   "meaning": "n. [动]变温动物, 冷血动物",
+   "meaning": "n. 变温动物, 冷血动物",
    "syllables": "poi-ki-lo-therm",
    "frq": 0
   },
@@ -72203,7 +72203,7 @@
    "id": "tf_9133",
    "word": "poikilothermic",
    "phonetic": "",
-   "meaning": "adj. [动]变温的, 冷血动物的",
+   "meaning": "adj. 变温的, 冷血动物的",
    "syllables": "poi-ki-lo-ther-mic",
    "frq": 0
   },
@@ -72267,7 +72267,7 @@
    "id": "tf_9141",
    "word": "mollusk",
    "phonetic": "/'mɔləsk/",
-   "meaning": "n. [动]软体动物",
+   "meaning": "n. 软体动物",
    "syllables": "mol-lusk",
    "frq": 3
   },
@@ -72315,7 +72315,7 @@
    "id": "tf_9147",
    "word": "metazoan",
    "phonetic": "/,mɛtə'zoən/",
-   "meaning": "n. n&a. [动]后生动物(的)",
+   "meaning": "n. n&a. 后生动物(的)",
    "syllables": "me-ta-zo-an",
    "frq": 0
   },
@@ -72410,7 +72410,7 @@
    "id": "tf_9159",
    "word": "lintel",
    "phonetic": "/'lɪntl/",
-   "meaning": "n. [建]楣, 过梁",
+   "meaning": "n. 楣, 过梁",
    "syllables": "li-ntel",
    "frq": 3
   },
@@ -72521,7 +72521,7 @@
    "id": "tf_9173",
    "word": "synapsis",
    "phonetic": "/si'næpsis/",
-   "meaning": "n. [生]染色体结合, 突触",
+   "meaning": "n. 染色体结合, 突触",
    "syllables": "sy-nap-sis",
    "frq": 0
   },

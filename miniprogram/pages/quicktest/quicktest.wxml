@@ -88,8 +88,8 @@
       </view>
       <text class="result-desc">{{rating.desc}}</text>
       <view class="result-meta">
-        <text class="result-meta-item">✅ 答对 {{correctCount}} 题</text>
-        <text class="result-meta-item">⏱️ 用时 {{elapsed}} 秒</text>
+        <text class="result-meta-item">✓ 答对 {{correctCount}} 题</text>
+        <text class="result-meta-item">用时 {{elapsed}} 秒</text>
       </view>
       <view class="result-actions">
         <view class="btn btn-retry" bindtap="onRetry"><image class="btn-icon" src="/images/icons/refresh.png" mode="aspectFit" />再来一次</view>

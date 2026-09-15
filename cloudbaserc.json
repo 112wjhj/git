@@ -11,7 +11,9 @@
       "installDependency": true,
       "handler": "index.main",
       "envVariables": {
-        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}",
+        "WORKER_URL": "{{WORKER_URL}}",
+        "GEN_KEY": "{{GEN_KEY}}"
       }
     },
     {
@@ -33,7 +35,11 @@
       "installDependency": true,
       "handler": "index.main",
       "envVariables": {
-        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}",
+        "ADMIN_OPENIDS": "od9RJ3Qfp4E-5OgTcAfKP8w3E90Q"
+      },
+      "permissions": {
+        "openapi": []
       }
     },
     {
@@ -44,18 +50,23 @@
       "installDependency": true,
       "handler": "index.main",
       "envVariables": {
-        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}",
+        "ADMIN_OPENIDS": "od9RJ3Qfp4E-5OgTcAfKP8w3E90Q"
+      },
+      "permissions": {
+        "openapi": []
       }
     },
     {
       "name": "aiGenerateArticle",
-      "timeout": 300,
+      "timeout": 60,
       "memorySize": 1024,
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main",
       "envVariables": {
-        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
+        "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}",
+        "ADMIN_OPENIDS": "od9RJ3Qfp4E-5OgTcAfKP8w3E90Q"
       }
     },
     {
@@ -124,7 +135,10 @@
       "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "ADMIN_OPENIDS": "od9RJ3Qfp4E-5OgTcAfKP8w3E90Q"
+      }
     },
     {
       "name": "etymologyGenerate",
@@ -140,28 +154,41 @@
       "memorySize": 256,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "permissions": {
+        "openapi": []
+      }
     },
     {
       "name": "teamService",
       "timeout": 30,
-      "memorySize": 512,
+      "memorySize": 256,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "permissions": {
+        "openapi": [
+          "subscribeMessage.send"
+        ]
+      }
     },
     {
       "name": "sendTeamReminder",
       "timeout": 30,
-      "memorySize": 512,
+      "memorySize": 256,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "permissions": {
+        "openapi": [
+          "subscribeMessage.send"
+        ]
+      }
     },
     {
       "name": "sendReviewReminder",
-      "timeout": 30,
-      "memorySize": 512,
+      "timeout": 60,
+      "memorySize": 256,
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main",
@@ -176,15 +203,18 @@
     {
       "name": "checkinReward",
       "timeout": 30,
-      "memorySize": 512,
+      "memorySize": 256,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "permissions": {
+        "openapi": []
+      }
     },
     {
       "name": "checkMembership",
       "timeout": 30,
-      "memorySize": 512,
+      "memorySize": 256,
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main"
@@ -195,18 +225,140 @@
       "memorySize": 1024,
       "runtime": "Nodejs18.15",
       "installDependency": true,
-      "handler": "index.main"
+      "handler": "index.main",
+      "envVariables": {
+        "ADMIN_OPENIDS": "od9RJ3Qfp4E-5OgTcAfKP8w3E90Q"
+      },
+      "permissions": {
+        "openapi": []
+      }
     },
     {
       "name": "aiStudyCoach",
       "timeout": 60,
-      "memorySize": 1024,
+      "memorySize": 512,
       "runtime": "Nodejs18.15",
       "installDependency": true,
       "handler": "index.main",
       "envVariables": {
         "HUNYUAN_API_KEY": "{{HUNYUAN_API_KEY}}"
       }
+    },
+    {
+      "name": "getBank",
+      "timeout": 10,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "getExamples",
+      "timeout": 10,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "permissions": {
+        "openapi": []
+      }
+    },
+    {
+      "name": "getWordExample",
+      "timeout": 8,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "permissions": {
+        "openapi": []
+      }
+    },
+    {
+      "name": "getOpenid",
+      "timeout": 10,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "queryWord",
+      "timeout": 10,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "permissions": {
+        "openapi": []
+      }
+    },
+    {
+      "name": "createOrder",
+      "timeout": 10,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "permissions": {
+        "openapi": [
+          "auth.code2Session"
+        ]
+      }
+    },
+    {
+      "name": "payCallback",
+      "timeout": 10,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "upsertReviewSubscriber",
+      "timeout": 20,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "archiveLearningSession",
+      "timeout": 60,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "permissions": {
+        "openapi": []
+      }
+    },
+    {
+      "name": "archiveUserArticle",
+      "timeout": 60,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main",
+      "permissions": {
+        "openapi": []
+      }
+    },
+    {
+      "name": "ttsAudio",
+      "timeout": 30,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
+    },
+    {
+      "name": "ttsArticleAudio",
+      "timeout": 120,
+      "memorySize": 512,
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "handler": "index.main"
     }
   ]
 }

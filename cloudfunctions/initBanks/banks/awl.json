@@ -199,7 +199,7 @@
    "id": "awl_0033",
    "word": "conceptualization",
    "phonetic": "/kən,septjjəlai'zeiʃən; -li'z-/",
-   "meaning": "[计] 概念表达"
+   "meaning": "概念表达"
   },
   {
    "id": "awl_0034",
@@ -355,7 +355,7 @@
    "id": "awl_0059",
    "word": "contracting",
    "phonetic": "/'kɔntræktiŋ/",
-   "meaning": "[法] 缔约的, 承包的"
+   "meaning": "缔约的, 承包的"
   },
   {
    "id": "awl_0060",
@@ -397,13 +397,13 @@
    "id": "awl_0066",
    "word": "dataset",
    "phonetic": "",
-   "meaning": "[电] 资料组"
+   "meaning": "资料组"
   },
   {
    "id": "awl_0067",
    "word": "dating",
    "phonetic": "/'deitiŋ/",
-   "meaning": "[计] 记日期的"
+   "meaning": "记日期的"
   },
   {
    "id": "awl_0068",
@@ -445,7 +445,7 @@
    "id": "awl_0074",
    "word": "defining",
    "phonetic": "/di'fain/",
-   "meaning": "[计] 定义的"
+   "meaning": "定义的"
   },
   {
    "id": "awl_0075",
@@ -463,7 +463,7 @@
    "id": "awl_0077",
    "word": "definitional",
    "phonetic": "",
-   "meaning": "[计] 定义的"
+   "meaning": "定义的"
   },
   {
    "id": "awl_0078",
@@ -505,7 +505,7 @@
    "id": "awl_0084",
    "word": "distributional",
    "phonetic": "",
-   "meaning": "[计] 分布的"
+   "meaning": "分布的"
   },
   {
    "id": "awl_0085",
@@ -739,7 +739,7 @@
    "id": "awl_0123",
    "word": "functionality",
    "phonetic": "/,fʌŋkəʃə'næliti/",
-   "meaning": "[计] 功能性, 泛函性"
+   "meaning": "功能性, 泛函性"
   },
   {
    "id": "awl_0124",
@@ -991,7 +991,7 @@
    "id": "awl_0165",
    "word": "interpretive",
    "phonetic": "/in'tə:pritiv/",
-   "meaning": "[计] 解释的, 翻译的"
+   "meaning": "解释的, 翻译的"
   },
   {
    "id": "awl_0166",
@@ -1291,7 +1291,7 @@
    "id": "awl_0215",
    "word": "processing",
    "phonetic": "/prəu'sesiŋ/",
-   "meaning": "[计] 处理"
+   "meaning": "处理"
   },
   {
    "id": "awl_0216",
@@ -1525,13 +1525,13 @@
    "id": "awl_0254",
    "word": "structurally",
    "phonetic": "/'strʌktʃərəl/",
-   "meaning": "[计] 结构地"
+   "meaning": "结构地"
   },
   {
    "id": "awl_0255",
    "word": "structuring",
    "phonetic": "/'strʌktʃə/",
-   "meaning": "[计] 结构的"
+   "meaning": "结构的"
   },
   {
    "id": "awl_0256",
@@ -1579,7 +1579,7 @@
    "id": "awl_0263",
    "word": "var",
    "phonetic": "/vɑ:r/",
-   "meaning": "[计] 增值二手商"
+   "meaning": "增值二手商"
   },
   {
    "id": "awl_0264",
@@ -1747,7 +1747,7 @@
    "id": "awl_0291",
    "word": "categorization",
    "phonetic": "",
-   "meaning": "[计] 归类, 分类"
+   "meaning": "归类, 分类"
   },
   {
    "id": "awl_0292",
@@ -1771,7 +1771,7 @@
    "id": "awl_0295",
    "word": "commissioning",
    "phonetic": "/kə'miʃəniŋ/",
-   "meaning": "[计] 试的"
+   "meaning": "试的"
   },
   {
    "id": "awl_0296",
@@ -1873,7 +1873,7 @@
    "id": "awl_0312",
    "word": "computing",
    "phonetic": "/kəm'pju:tiŋ/",
-   "meaning": "[计] 计算"
+   "meaning": "计算"
   },
   {
    "id": "awl_0313",
@@ -1885,7 +1885,7 @@
    "id": "awl_0314",
    "word": "computation",
    "phonetic": "/.kɒmpju'teiʃən/",
-   "meaning": "n. 计算, 计数, 计算结果"
+   "meaning": "n. 计算, 计数"
   },
   {
    "id": "awl_0315",
@@ -2209,7 +2209,7 @@
    "id": "awl_0368",
    "word": "evaluate",
    "phonetic": "/i'væljueit/",
-   "meaning": "vt. 评估, 评价, 赋值"
+   "meaning": "vt. 评估, 评价"
   },
   {
    "id": "awl_0369",
@@ -2227,7 +2227,7 @@
    "id": "awl_0371",
    "word": "evaluator",
    "phonetic": "/i'væljjeitər/",
-   "meaning": "[计] 计算多项式, 求值子, 鉴别程序, 鉴别器"
+   "meaning": "计算多项式, 求值子, 鉴别程序, 鉴别器"
   },
   {
    "id": "awl_0372",
@@ -2341,7 +2341,7 @@
    "id": "awl_0390",
    "word": "institutionalization",
    "phonetic": "",
-   "meaning": "[法] 制度化"
+   "meaning": "制度化"
   },
   {
    "id": "awl_0391",
@@ -2389,13 +2389,13 @@
    "id": "awl_0398",
    "word": "investing",
    "phonetic": "/in'vest/",
-   "meaning": "[医] 包埋, 围模"
+   "meaning": "包埋, 围模"
   },
   {
    "id": "awl_0399",
    "word": "investigating",
    "phonetic": "/in'vestigeit/",
-   "meaning": "[法] 调查, 调查研究, 审查"
+   "meaning": "调查, 调查研究, 审查"
   },
   {
    "id": "awl_0400",
@@ -2767,7 +2767,7 @@
    "id": "awl_0461",
    "word": "purchasing",
    "phonetic": "/'pə:tʃəs/",
-   "meaning": "[计] 采购的"
+   "meaning": "采购的"
   },
   {
    "id": "awl_0462",
@@ -2983,7 +2983,7 @@
    "id": "awl_0497",
    "word": "seeking",
    "phonetic": "/si:k/",
-   "meaning": "[计] 查找, 寻找, 故障检查"
+   "meaning": "查找, 寻找, 故障检查"
   },
   {
    "id": "awl_0498",
@@ -3151,7 +3151,7 @@
    "id": "awl_0525",
    "word": "trading",
    "phonetic": "/'treidiŋ/",
-   "meaning": "[经] 交易"
+   "meaning": "交易"
   },
   {
    "id": "awl_0526",
@@ -3547,7 +3547,7 @@
    "id": "awl_0591",
    "word": "coordinating",
    "phonetic": "/kəu'ɒ:dineit/",
-   "meaning": "[计] 协调的"
+   "meaning": "协调的"
   },
   {
    "id": "awl_0592",
@@ -3829,7 +3829,7 @@
    "id": "awl_0638",
    "word": "funding",
    "phonetic": "/'fʌndiŋ/",
-   "meaning": "[经] 债务转期"
+   "meaning": "债务转期"
   },
   {
    "id": "awl_0639",
@@ -4045,13 +4045,13 @@
    "id": "awl_0674",
    "word": "interacting",
    "phonetic": "/.intər'ækt/",
-   "meaning": "[计] 相互制约"
+   "meaning": "相互制约"
   },
   {
    "id": "awl_0675",
    "word": "interactional",
    "phonetic": "",
-   "meaning": "[计] 交互的, 会话的"
+   "meaning": "交互的, 会话的"
   },
   {
    "id": "awl_0676",
@@ -4117,7 +4117,7 @@
    "id": "awl_0686",
    "word": "laying",
    "phonetic": "/'leiiŋ/",
-   "meaning": "[计] 布置, 敷设"
+   "meaning": "布置, 敷设"
   },
   {
    "id": "awl_0687",
@@ -4141,7 +4141,7 @@
    "id": "awl_0690",
    "word": "linking",
    "phonetic": "/'liŋkiŋ/",
-   "meaning": "[计] 连接, 链接"
+   "meaning": "连接, 链接"
   },
   {
    "id": "awl_0691",
@@ -4183,7 +4183,7 @@
    "id": "awl_0697",
    "word": "maximization",
    "phonetic": "/,mæksəmai'zeiʃən/",
-   "meaning": "[计] 极大化, 最大化"
+   "meaning": "极大化, 最大化"
   },
   {
    "id": "awl_0698",
@@ -4519,7 +4519,7 @@
    "id": "awl_0753",
    "word": "sequencing",
    "phonetic": "/'si:kwənsiŋ/",
-   "meaning": "[计] 排序; 定序"
+   "meaning": "排序; 定序"
   },
   {
    "id": "awl_0754",
@@ -4537,7 +4537,7 @@
    "id": "awl_0756",
    "word": "sequestration",
    "phonetic": "/,si:kwe'streiʃən,,si:kwə-,,se-,si,kwe-/",
-   "meaning": "[化] 螯合作用; 多价螯合作用"
+   "meaning": "螯合作用; 多价螯合作用"
   },
   {
    "id": "awl_0757",
@@ -4579,7 +4579,7 @@
    "id": "awl_0763",
    "word": "shifting",
    "phonetic": "/'ʃiftiŋ/",
-   "meaning": "[计] 移位, 移位操作"
+   "meaning": "移位, 移位操作"
   },
   {
    "id": "awl_0764",
@@ -5053,7 +5053,7 @@
    "id": "awl_0842",
    "word": "communicating",
    "phonetic": "/kə'mju:nikeit/",
-   "meaning": "[计] 通信的"
+   "meaning": "通信的"
   },
   {
    "id": "awl_0843",
@@ -5341,7 +5341,7 @@
    "id": "awl_0890",
    "word": "emerging",
    "phonetic": "/i'mə:dʒ/",
-   "meaning": "[法] 出现的, 发生的, 形成的"
+   "meaning": "出现的, 发生的, 形成的"
   },
   {
    "id": "awl_0891",
@@ -5617,13 +5617,13 @@
    "id": "awl_0936",
    "word": "internally",
    "phonetic": "/in'tənəli/",
-   "meaning": "[计] 内部的"
+   "meaning": "内部的"
   },
   {
    "id": "awl_0937",
    "word": "internet",
    "phonetic": "/'intənet/",
-   "meaning": "[计] 因特网, 国际互连网, 网际网络, 互连网络, 广域网"
+   "meaning": "因特网, 国际互连网, 网际网络, 互连网络, 广域网"
   },
   {
    "id": "awl_0938",
@@ -5689,7 +5689,7 @@
    "id": "awl_0948",
    "word": "labelling",
    "phonetic": "",
-   "meaning": "[计] 标号的, 标明, 标记"
+   "meaning": "标号的, 标明, 标记"
   },
   {
    "id": "awl_0949",
@@ -6151,7 +6151,7 @@
    "id": "awl_1025",
    "word": "stat",
    "phonetic": "/stæt/",
-   "meaning": "[电] 静"
+   "meaning": "静"
   },
   {
    "id": "awl_1026",
@@ -6505,7 +6505,7 @@
    "id": "awl_1084",
    "word": "discretionary",
    "phonetic": "/dis'kreʃənəri/",
-   "meaning": "[计] 选择的"
+   "meaning": "选择的"
   },
   {
    "id": "awl_1085",
@@ -6625,7 +6625,7 @@
    "id": "awl_1104",
    "word": "expanding",
    "phonetic": "/iks'pændiŋ/",
-   "meaning": "[机] 扩张工作"
+   "meaning": "扩张工作"
   },
   {
    "id": "awl_1105",
@@ -6709,7 +6709,7 @@
    "id": "awl_1118",
    "word": "facilitation",
    "phonetic": "/fə,sili'teiʃən/",
-   "meaning": "[医] 容易化, 助长, 接通[作用]"
+   "meaning": "容易化, 助长, 接通[作用]"
   },
   {
    "id": "awl_1119",
@@ -6937,7 +6937,7 @@
    "id": "awl_1156",
    "word": "marginalization",
    "phonetic": "/,mɑ:dʒinəlai'zeiʃən,-li'z-/",
-   "meaning": "[医]边缘化"
+   "meaning": "边缘化"
   },
   {
    "id": "awl_1157",
@@ -7021,7 +7021,7 @@
    "id": "awl_1170",
    "word": "monitoring",
    "phonetic": "/'mɔnitəriŋ/",
-   "meaning": "[计] 监控, 监督, 监视"
+   "meaning": "监控, 监督, 监视"
   },
   {
    "id": "awl_1171",
@@ -7033,7 +7033,7 @@
    "id": "awl_1172",
    "word": "networking",
    "phonetic": "/'netwə:k/",
-   "meaning": "[计] 连网, 建网"
+   "meaning": "连网, 建网"
   },
   {
    "id": "awl_1173",
@@ -7363,7 +7363,7 @@
    "id": "awl_1227",
    "word": "stent",
    "phonetic": "",
-   "meaning": "[医] 斯滕特氏印模膏; 斯滕特氏印模; 移植片固定模"
+   "meaning": "斯滕特氏印模膏; 斯滕特氏印模; 移植片固定模"
   },
   {
    "id": "awl_1228",
@@ -7501,7 +7501,7 @@
    "id": "awl_1250",
    "word": "targeted",
    "phonetic": "/'tɑːɡɪtɪd/",
-   "meaning": "[医]定向的"
+   "meaning": "定向的"
   },
   {
    "id": "awl_1251",
@@ -7687,7 +7687,7 @@
    "id": "awl_1281",
    "word": "assign",
    "phonetic": "/ə'sain/",
-   "meaning": "vt. 分配, 指派, 赋值"
+   "meaning": "vt. 分配, 指派"
   },
   {
    "id": "awl_1282",
@@ -7921,7 +7921,7 @@
    "id": "awl_1320",
    "word": "discriminant",
    "phonetic": "/dis'kriminənt/",
-   "meaning": "[计] 判别式"
+   "meaning": "判别式"
   },
   {
    "id": "awl_1321",
@@ -8311,7 +8311,7 @@
    "id": "awl_1385",
    "word": "indexing",
    "phonetic": "/'indeksiŋ/",
-   "meaning": "[计] 标引; 变址"
+   "meaning": "标引; 变址"
   },
   {
    "id": "awl_1386",
@@ -8443,7 +8443,7 @@
    "id": "awl_1407",
    "word": "intervening",
    "phonetic": "/.intə'vi:n/",
-   "meaning": "[计] 中间的, 插入的"
+   "meaning": "中间的, 插入的"
   },
   {
    "id": "awl_1408",
@@ -8863,7 +8863,7 @@
    "id": "awl_1477",
    "word": "tracking",
    "phonetic": "/'trækiŋ/",
-   "meaning": "[计] 跟踪, 追踪"
+   "meaning": "跟踪, 追踪"
   },
   {
    "id": "awl_1478",
@@ -8899,7 +8899,7 @@
    "id": "awl_1483",
    "word": "transformational",
    "phonetic": "/,trænsfə'meiʃənəl,,trænz-,,trɑ:n-/",
-   "meaning": "[计] 变换的"
+   "meaning": "变换的"
   },
   {
    "id": "awl_1484",
@@ -9307,7 +9307,7 @@
    "id": "awl_1551",
    "word": "controlling",
    "phonetic": "",
-   "meaning": "[计] 控制的"
+   "meaning": "控制的"
   },
   {
    "id": "awl_1552",
@@ -9499,7 +9499,7 @@
    "id": "awl_1583",
    "word": "dynamically",
    "phonetic": "/dai'næmikəl/",
-   "meaning": "[计] 动态的"
+   "meaning": "动态的"
   },
   {
    "id": "awl_1584",
@@ -9637,7 +9637,7 @@
    "id": "awl_1606",
    "word": "globally",
    "phonetic": "/'gləubl/",
-   "meaning": "[计] 全局地"
+   "meaning": "全局地"
   },
   {
    "id": "awl_1607",
@@ -9691,7 +9691,7 @@
    "id": "awl_1615",
    "word": "grading",
    "phonetic": "/'^reidiŋ/",
-   "meaning": "[经] 分级, 归类"
+   "meaning": "分级, 归类"
   },
   {
    "id": "awl_1616",
@@ -10183,7 +10183,7 @@
    "id": "awl_1697",
    "word": "surviving",
    "phonetic": "/sə'vaiviŋ/",
-   "meaning": "[法] 继续存在的, 未死的, 依然健在的"
+   "meaning": "继续存在的, 未死的, 依然健在的"
   },
   {
    "id": "awl_1698",
@@ -10261,7 +10261,7 @@
    "id": "awl_1710",
    "word": "uniqueness",
    "phonetic": "/ju:'ni:knis/",
-   "meaning": "[计] 唯一性"
+   "meaning": "唯一性"
   },
   {
    "id": "awl_1711",
@@ -10813,7 +10813,7 @@
    "id": "awl_1802",
    "word": "deviance",
    "phonetic": "",
-   "meaning": "[法] 越轨行为"
+   "meaning": "越轨行为"
   },
   {
    "id": "awl_1803",
@@ -11065,7 +11065,7 @@
    "id": "awl_1844",
    "word": "inspectorate",
    "phonetic": "/in'spektərit/",
-   "meaning": "[法] 检查员, 检查员的管辖区域, 视察团"
+   "meaning": "检查员, 检查员的管辖区域, 视察团"
   },
   {
    "id": "awl_1845",
@@ -11293,7 +11293,7 @@
    "id": "awl_1882",
    "word": "randomness",
    "phonetic": "",
-   "meaning": "[计] 随机性"
+   "meaning": "随机性"
   },
   {
    "id": "awl_1883",
@@ -11323,7 +11323,7 @@
    "id": "awl_1887",
    "word": "reinforcer",
    "phonetic": "/,ri:in'fɔ:sər/",
-   "meaning": "[化] 增强材料; 增强填料; 增强剂"
+   "meaning": "增强材料; 增强填料; 增强剂"
   },
   {
    "id": "awl_1888",
@@ -11767,7 +11767,7 @@
    "id": "awl_1961",
    "word": "coherently",
    "phonetic": "/kəu'hiərənt/",
-   "meaning": "[建] 结合地"
+   "meaning": "结合地"
   },
   {
    "id": "awl_1962",
@@ -11887,7 +11887,7 @@
    "id": "awl_1981",
    "word": "concurrently",
    "phonetic": "/kən'kʌrənt/",
-   "meaning": "[计] 并行地"
+   "meaning": "并行地"
   },
   {
    "id": "awl_1982",
@@ -12055,7 +12055,7 @@
    "id": "awl_2009",
    "word": "durability",
    "phonetic": "/,djuərə'biliti/",
-   "meaning": "[计] 耐久性, 耐用性, 持久性"
+   "meaning": "耐久性, 耐用性, 持久性"
   },
   {
    "id": "awl_2010",
@@ -12151,7 +12151,7 @@
    "id": "awl_2025",
    "word": "founding",
    "phonetic": "/'faundiŋ/",
-   "meaning": "[计] 铸造"
+   "meaning": "铸造"
   },
   {
    "id": "awl_2026",
@@ -12439,7 +12439,7 @@
    "id": "awl_2073",
    "word": "overlapping",
    "phonetic": "/'əuvə'læpiŋ/",
-   "meaning": "[计] 重叠, 覆盖"
+   "meaning": "重叠, 覆盖"
   },
   {
    "id": "awl_2074",
@@ -12667,13 +12667,13 @@
    "id": "awl_2111",
    "word": "router",
    "phonetic": "/'ru:tər, 'raj-/",
-   "meaning": "[计] 路由器"
+   "meaning": "路由器"
   },
   {
    "id": "awl_2112",
    "word": "routing",
    "phonetic": "/'ru:tiŋ/",
-   "meaning": "[计] 路由选择; 布线"
+   "meaning": "路由选择; 布线"
   },
   {
    "id": "awl_2113",
@@ -13267,7 +13267,7 @@
    "id": "awl_2211",
    "word": "intrinsically",
    "phonetic": "/in'trinsikəl/",
-   "meaning": "[计] 本质的"
+   "meaning": "本质的"
   },
   {
    "id": "awl_2212",
@@ -13333,7 +13333,7 @@
    "id": "awl_2222",
    "word": "panelling",
    "phonetic": "/'pænəliŋ/",
-   "meaning": "n. 镶板, [总称]格子"
+   "meaning": "n. 镶板, 格子"
   },
   {
    "id": "awl_2223",

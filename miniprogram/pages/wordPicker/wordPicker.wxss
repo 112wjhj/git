@@ -49,6 +49,15 @@
 .mark-icon { font-size: 24rpx; }
 .word-phonetic { font-size: 22rpx; color: #9CA3AF; margin-left: 8rpx; }
 .word-meaning { font-size: 24rpx; color: #9CA3AF; margin-top: 4rpx; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ===== 考频徽标（高频/中频/低频）===== */
+.frq-badge { display: inline-block; font-size: 18rpx; padding: 2rpx 10rpx; border-radius: 8rpx; margin-left: 10rpx; font-weight: 600; vertical-align: 4rpx; line-height: 1.4; }
+.frq-badge.f-high { color: #B91C1C; background: #FEE2E2; }
+.frq-badge.f-mid { color: #B45309; background: #FEF3C7; }
+.frq-badge.f-low { color: #64748B; background: #F1F5F9; }
+.theme-dark .frq-badge.f-low { color: #CBD5E1; background: #334155; }
+.theme-dark .frq-badge.f-high { color: #FCA5A5; background: rgba(153, 27, 27, 0.3); }
+.theme-dark .frq-badge.f-mid { color: #FCD34D; background: rgba(180, 83, 9, 0.3); }
 .word-checkbox { width: 40rpx; height: 40rpx; border-radius: 8rpx; border: 3rpx solid #D1D5DB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .word-checkbox.checked { background: var(--color-primary); border-color: var(--color-primary); }
 .check-mark { color: #fff; font-size: 24rpx; font-weight: 700; }

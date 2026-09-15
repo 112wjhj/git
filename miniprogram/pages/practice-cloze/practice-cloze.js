@@ -88,10 +88,23 @@ Page({
     var sentences = data.sentences || []
     var coreWords = data.coreWords || []
     var usedInArticle = data.usedWordsInArticle || data.usedWords || []
+    // ★ 用户指定完形词：阅读页点词加入（"我想重点练这个词"）→ 强制优先挖空
+    var requestedWords = []
+    var reqSeen = {}
+    ;(data.requestedClozeWords || []).forEach(function (w) {
+      var lw = String(w || '').toLowerCase().trim().replace(/[^a-z'-]/g, '')
+      if (!lw || lw.length < 2 || reqSeen[lw]) return
+      reqSeen[lw] = true
+      requestedWords.push({ word: lw, pos: '', reason: '你指定想重点练习的单词', frequency: '', fromCore: true, requested: true })
+    })
 
-    // 1. 构建候选词池
+    // 1. 构建候选词池（指定词最先入池，确保优先级最高）
     var seen = {}
     var pool = []
+    requestedWords.forEach(function (rw) {
+      seen[rw.word] = true
+      pool.push(rw)
+    })
     coreWords.forEach(function (cw) {
       var w = (cw.word || '').toLowerCase().trim()
       if (!w || seen[w]) return
@@ -105,16 +118,18 @@ Page({
       pool.push({ word: w, pos: '', reason: '词库单词', frequency: '', fromCore: false })
     })
 
-    // 2. 过滤：≥4字母，排除常见词
+    // 2. 过滤：≥4字母，排除常见词（★ 用户指定词不受此限，尊重其选择）
     var candidates = pool.filter(function (w) {
+      if (w.requested) return true
       if (w.word.length < 4) return false
       if (COMMON_WORDS.indexOf(w.word) >= 0) return false
       return true
     })
 
-    // 3. 排序优先级
+    // 3. 排序优先级（指定词恒最前）
     candidates.sort(function (a, b) {
-      var scoreA = 0, scoreB = 0
+      var scoreA = a.requested ? 1000 : 0
+      var scoreB = b.requested ? 1000 : 0
       var posA = (a.pos || '').toLowerCase(), posB = (b.pos || '').toLowerCase()
       if (posA.indexOf('verb') >= 0) scoreA += 3
       if (posA.indexOf('noun') >= 0 || posA.indexOf('adjective') >= 0) scoreA += 2
@@ -385,11 +400,25 @@ Page({
     }
 
     // ★ 语境未掌握词池：回写（填错自动入池 / 填对达曝光阈值毕业 / 填错重置计数）
+    //   跨词库生成的短文，每个词可能来自不同词库 → 按词所属词库分别回写词池
     var poolResults = []
     for (var pi = 0; pi < blankWords.length; pi++) {
       poolResults.push({ word: blankWords[pi].answer, correct: results[pi].correct })
     }
-    contextPool.applyClozeResults(this.data.bankId, poolResults)
+    var bankMap = (this._articleData && this._articleData.usedWordBanks) || null
+    if (bankMap) {
+      var grouped = {}
+      poolResults.forEach(function (r) {
+        var bk = bankMap[(r.word || '').toLowerCase()] || this.data.bankId || ''
+        if (!grouped[bk]) grouped[bk] = []
+        grouped[bk].push(r)
+      }.bind(this))
+      Object.keys(grouped).forEach(function (bk) {
+        if (grouped[bk].length) contextPool.applyClozeResults(bk, grouped[bk])
+      })
+    } else {
+      contextPool.applyClozeResults(this.data.bankId, poolResults)
+    }
 
     // ★ 判分回灌学习档案：本次练习成绩写入（供 AI 伙伴客观校准，防重复提交）
     if (!setData.submitted) {
@@ -512,7 +541,13 @@ Page({
   onMarkContextUnmastered() {
     var word = this.data.wordPopup.word
     if (!word) return
-    contextPool.addWord(this.data.bankId, word)
+    // ★ 跨词库文章：词可能来自其它词库 → 标进它所属词库的词池（没有映射则默认当前词库）
+    var bk = this.data.bankId
+    try {
+      var wb = (this._articleData && this._articleData.usedWordBanks) || null
+      if (wb && wb[word.toLowerCase()]) bk = wb[word.toLowerCase()]
+    } catch (e) {}
+    contextPool.addWord(bk, word)
     this.setData({ 'wordPopup.show': false })
     wx.showToast({ title: '已加入语境未掌握词池', icon: 'none' })
   },

@@ -81,6 +81,7 @@ Page({
 
     // ===== 生成 =====
     generating: false,
+    genStage: '',                 // ★ 生成等待浮层的阶段文案（构思→打磨→润色→完成）
 
     // ===== 文章展示 =====
     article: null,
@@ -114,6 +115,10 @@ Page({
     fsPreviewFailed: false,// 截图失败（弹层保留，显示失败提示+退出）
 
     fsCapturing: false,    // ★ 截图 canvas 是否在绘制中（绘制完立即移除，防止真机 opacity:0 失效全屏显示）
+
+    // ===== 智能筛词结果确认弹窗 =====
+    showSmartPick: false,   // 是否展示"智能筛出的重点词"列表（用户确认后再生成）
+    smartPickList: [],      // 筛出的词列表 [{word, meaning}]
 
     // ===== 历史 =====
     history: [],
@@ -156,6 +161,10 @@ Page({
   _shareUnlockMode: '',
 
   onLoad(options) {
+    // ★ 复制全文按钮：仅开发版/体验版开放（正式版隐藏）——运营用，把生成的短文复制到公众号
+    var canCopyArticle = false
+    try { canCopyArticle = wx.getAccountInfoSync().miniProgram.envVersion !== 'release' } catch (e) {}
+    this.setData({ canCopyArticle: canCopyArticle })
     var genres = aiArticleService.getAllGenres()
     var todayGenre = aiArticleService.getTodayGenre()
     var marvelRoles = aiArticleService.MARVEL_ROLES || []
@@ -220,9 +229,42 @@ Page({
 
   /** ★ 热启动场景：小程序已在后台，从群卡片点回走 onShow 而非 onLoad，同样处理 shareTicket */
   onShow(options) {
+    // ★ 热启动：从群卡片点回，处理 shareTicket（分享解锁验证）
     if (options && options.shareTicket) {
       this._verifyQunidaoShare(options.shareTicket)
     }
+    // 同步自定义 TabBar 选中态（第 4 个 Tab，索引 3）
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 1 })
+    }
+    this.setData({ tabBarPad: getTabBarPad() })
+    // ★ 选词状态自愈：页面实例被重建后（重编译/系统回收），实例缓存和 selectedMap 会丢失，
+    //   但用户并没有主动清空选词 → 从 Storage 恢复，避免"选了 22 词却提示至少需要 3 个单词"
+    if (!this.data.selectedCount && (!this._selectedWordsCache || this._selectedWordsCache.length === 0)) {
+      try {
+        var storedPicked = wx.getStorageSync('qb_ai_selected_words')
+        if (storedPicked && Array.isArray(storedPicked) && storedPicked.length > 0) {
+          var restoreMap = {}
+          for (var si = 0; si < storedPicked.length; si++) restoreMap[storedPicked[si]] = true
+          this._selectedWordsCache = storedPicked.slice()
+          this.setData({ selectedMap: restoreMap, selectedCount: storedPicked.length })
+          console.log('[ai-reader] onShow 自愈 | 从 Storage 恢复选词:', storedPicked.length, '词')
+        }
+      } catch (e) {}
+    }
+    // ★ 检测是否有外部传入的待勾选单词（来自单词详解弹窗"生成短文"按钮）
+    var app = getApp()
+    if (app.globalData.pendingAiWordList && app.globalData.pendingAiWordList.length > 0) {
+      var pendingList = app.globalData.pendingAiWordList
+      app.globalData.pendingAiWordList = null
+      this._autoSelectWords(pendingList)
+    }
+    // ★ 清除新短文标记（用户已进入AI短文页）
+    try { wx.removeStorageSync('qb_ai_article_new') } catch (e) {}
+    // ★ 【沉没成本促单】连续打卡礼包检查
+    this._checkStreakGift()
+    // ★ 刷新免费按钮状态（跨天/解锁后额度变化）
+    this._refreshFreeButtonState()
   },
 
   /** ★ 严格分享验证：shareTicket → getShareInfo → 云函数解密 → 解锁 */
@@ -294,40 +336,9 @@ Page({
     })
   },
 
-  onShow() {
-        // 同步自定义 TabBar 选中态（第 4 个 Tab，索引 3）
-    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-      this.getTabBar().setData({ selected: 1 })
-    }
-    this.setData({ tabBarPad: getTabBarPad() })
-    // ★ 选词状态自愈：页面实例被重建后（重编译/系统回收），实例缓存和 selectedMap 会丢失，
-    //   但用户并没有主动清空选词 → 从 Storage 恢复，避免"选了 22 词却提示至少需要 3 个单词"
-    if (!this.data.selectedCount && (!this._selectedWordsCache || this._selectedWordsCache.length === 0)) {
-      try {
-        var storedPicked = wx.getStorageSync('qb_ai_selected_words')
-        if (storedPicked && Array.isArray(storedPicked) && storedPicked.length > 0) {
-          var restoreMap = {}
-          for (var si = 0; si < storedPicked.length; si++) restoreMap[storedPicked[si]] = true
-          this._selectedWordsCache = storedPicked.slice()
-          this.setData({ selectedMap: restoreMap, selectedCount: storedPicked.length })
-          console.log('[ai-reader] onShow 自愈 | 从 Storage 恢复选词:', storedPicked.length, '词')
-        }
-      } catch (e) {}
-    }
-    // ★ 检测是否有外部传入的待勾选单词（来自单词详解弹窗"生成短文"按钮）
-    var app = getApp()
-    if (app.globalData.pendingAiWordList && app.globalData.pendingAiWordList.length > 0) {
-      var pendingList = app.globalData.pendingAiWordList
-      app.globalData.pendingAiWordList = null
-      this._autoSelectWords(pendingList)
-    }
-    // ★ 清除新短文标记（用户已进入AI短文页）
-    try { wx.removeStorageSync('qb_ai_article_new') } catch (e) {}
-    // ★ 【沉没成本促单】连续打卡礼包检查
-    this._checkStreakGift()
-  },
 
   onUnload() {
+    this._stopReadAloud()
     // ★ 释放大数组，防止内存泄漏
     this._allLearnedWords = null
     this._filteredWords = null
@@ -983,9 +994,19 @@ Page({
     }
     todayList.sort(function (a, b) { return (b.firstStudyAt || 0) - (a.firstStudyAt || 0) })
 
+    // ★ 免费用户按钮状态：今日免费额度是否已用（决定"免费生成一篇" vs "分享解锁更多"）
+    var freeUsedToday = false
+    try {
+      var dBtn = new Date()
+      var dBtnKey = 'qb_article_daily_' + dBtn.getFullYear() + '-' + (dBtn.getMonth() + 1) + '-' + dBtn.getDate()
+      freeUsedToday = (wx.getStorageSync(dBtnKey) || 0) >= 1
+    } catch (e) {}
+
     this.setData({
       masteredCount: mastered,
       totalLearned: allWords.length,
+      isPaidUser: isPaid,
+      freeUsedToday: freeUsedToday,
       // ★ 修复：isPro 必须是真实会员（月卡/永久/词库解锁），免费用户虽然每天能生成 1 篇，
       //   但不应显示"会员无限"——顶部应显示 🔒 锁 + "需开通"
       isPro: isPaid,
@@ -1293,8 +1314,132 @@ Page({
     return selected
   },
 
+  /** ★ 智能生成：自动筛选"考频高 + 难记"的重点词 → 弹出结果列表，用户确认后再生成 */
+  onSmartGenerate() {
+    if (this.data.generating) return
+    var picks = this._smartPickWords(15)
+    if (picks.length < 3) {
+      wx.showToast({ title: '词库数据未加载，请稍后再试', icon: 'none' })
+      return
+    }
+    // 写入手动选词同一链路的状态（缓存/Storage/selectedMap），生成流程零改动
+    var map = {}
+    var words = []
+    var list = []
+    picks.forEach(function (p) {
+      map[p.word] = true
+      words.push(p.word)
+      list.push({ word: p.word, meaning: p.meaning || '' })
+    })
+    this._selectedWordsCache = words
+    try { wx.setStorageSync('qb_ai_selected_words', words) } catch (e) {}
+    this.setData({ selectedMap: map, selectedCount: picks.length, showSmartPick: true, smartPickList: list })
+  },
+
+  /** ★ 确认用这批"智能筛出的重点词"生成短文 */
+  onSmartPickConfirm() {
+    this.setData({ showSmartPick: false })
+    this.onGenerate()
+  },
+
+  /** ★ 关闭筛词结果弹窗：词已勾选在页面上，可自己增删后再点「生成短文」 */
+  onSmartPickClose() {
+    this.setData({ showSmartPick: false })
+  },
+
+  /**
+   * ★ 智能选词打分（系统判定，无需调 AI）：
+   *   考频权重：高频(1)>中频(2)>低频(3)
+   *   难记信号：答错次数 ×3、犹豫次数 ×2、标记"没印象" +5
+   *   已掌握（stage 7）强降权——短文用于巩固薄弱词，不再重复已会的
+   *   未学词 +1——高频生词有新知价值
+   */
+  _smartPickWords(n) {
+    var bankId = dataManager.getCurrentBankId() || ''
+    var progress = dataManager.getProgress(bankId)
+    var pool = []
+    var seen = {}
+    var addItem = function (word, meaning, frq, wp) {
+      if (!word) return
+      var key = word.toLowerCase()
+      for (var i = 0; i < pool.length; i++) {
+        if (pool[i].word.toLowerCase() === key) {
+          if (!pool[i].meaning && meaning) pool[i].meaning = meaning
+          return
+        }
+      }
+      pool.push({ word: word, meaning: meaning || '', frq: frq || 3, wp: wp })
+    }
+    // 当前词库全量（自带考频 frq：1 高频 / 2 中频 / 3 低频）
+    try {
+      var bankObj = require('../../utils/bankStorage').readBank(bankId)
+      ;((bankObj && bankObj.words) || []).forEach(function (w) {
+        addItem(w.word, w.meaning || '', w.frq, progress[w.id])
+      })
+    } catch (e) {}
+    // 兜底：仅已学词（_collectAllLearnedWords 已带 stage/难度元数据）
+    if (!pool.length) {
+      ;(this._allLearnedWords || []).forEach(function (w) {
+        addItem(w.word, w.meaning || '', 3, { stage: w.stage || 0 })
+      })
+    }
+    if (!pool.length) return []
+
+    // ★ 基础功能词黑名单：a/the/you/are/in… 这类词看一眼就会，永远不配当"重点词"
+    var basic = {}
+    'a an the and or but if of at by for with about into through during before after to from up down in out on off over under again then once here there when where why how all any both each few more most other some such no nor not only own same so than too very can will just should now must may might shall i me my we our us you your he him his she her it its they them their what which who whom this that these those am is are was were be been being have has had having do does did doing would could ought because while also well even much many like get got make made say said says'.split(' ').forEach(function (w) { basic[w] = true })
+
+    pool.forEach(function (item) {
+      var wp = item.wp
+      var letters = (item.word || '').replace(/[^a-zA-Z]/g, '').length
+      var s = 0
+      // 短于 4 字母或在基础词表内 → 直接剔除
+      if (letters < 4 || basic[(item.word || '').toLowerCase()]) { item._skip = true; return }
+      // 考频：高频 > 中频 > 低频（常用词既好融入故事，也确实是高频考点）
+      s += (4 - (item.frq || 3)) * 2
+      // 词长：5-9 字母"好写进叙事"适度加分；≥10 的超长词拗口难融入故事，反而降权
+      if (letters >= 5 && letters <= 9) s += 3
+      if (letters >= 10) s -= 8
+      if (letters >= 12) s -= 5
+      // 难记信号
+      if (wp) {
+        s += (wp.failCount || 0) * 3
+        s += (wp.hesitateCount || 0) * 2
+        if (wp.marked) s += 5
+        if (wp.stage >= 7) s -= 100
+      } else {
+        s += 2
+      }
+      item._score = s
+      item._letters = letters
+    })
+    var valid = pool.filter(function (item) { return !item._skip })
+    valid.sort(function (a, b) {
+      if (b._score !== a._score) return b._score - a._score
+      return (a.frq || 3) - (b.frq || 3)  // 同分优先高频（常用词更值得当重点）
+    })
+    var top = valid.slice(0, n || 15)
+    // 未学词的释义不在 _allLearnedWords 里，缓存供 onGenerate 注入
+    var m = this._smartMeaningMap || (this._smartMeaningMap = {})
+    top.forEach(function (item) { m[item.word.toLowerCase()] = item.meaning })
+    return top
+  },
+
   async onGenerate() {
     if (this.data.generating) return
+    this._stopReadAloud()  // ★ 重新生成前停止朗读（避免旧文章音频压在新文章上）
+
+    // ★ 免费用户今日额度已用完：按钮即分享入口，直接打开分享解锁弹层（不再走"撞额度→弹 modal"的老路）
+    if (!this.data.isPaidUser && this.data.freeUsedToday) {
+      this._shareUnlockMode = 'daily'
+      this.setData({
+        showQunidaoShare: true,
+        qdShareIcon: '📝',
+        qdShareTitle: 'AI 短文',
+        qdShareDesc: '今天免费额度已用完。分享到微信群，从群卡片点回小程序，验证通过后即可再生成 1 篇。'
+      })
+      return
+    }
 
     // ★ 优先用 _selectedWordsCache（选词回传缓存），避免 setData 时序问题
     var words
@@ -1313,6 +1458,11 @@ Page({
       var meaningMap = {}
       for (var i = 0; i < (this._allLearnedWords || []).length; i++) {
         meaningMap[(this._allLearnedWords[i].word || '').toLowerCase()] = this._allLearnedWords[i].meaning || ''
+      }
+      // ★ 智能选词的未学词释义不在 _allLearnedWords，从智能缓存补齐
+      var smartMeanings = this._smartMeaningMap || {}
+      for (var sk in smartMeanings) {
+        if (!meaningMap[sk]) meaningMap[sk] = smartMeanings[sk]
       }
       words = this._selectedWordsCache.map(function (w) {
         return { word: w, meaning: meaningMap[w.toLowerCase()] || '' }
@@ -1351,8 +1501,8 @@ Page({
       }
     }
     // ====== 调用云函数生成 ======
-    this.setData({ generating: true })
-    wx.showLoading({ title: 'AI 正在为你创作，通常 1-2 分钟', mask: true })
+    // ★ 等待提示用页面自绘浮层（native showLoading 标题长度有限会截断长文案）；阶段文案走 genStage
+    this.setData({ generating: true, genStage: '正在构思情节，组织语言...' })
 
     try {
       // ★ 「笔灵」智能风格匹配
@@ -1383,20 +1533,26 @@ Page({
         lifeStory: genreKey === 'life' ? this.data.lifeStory : undefined,
         count: this.data.selectedCount,
         grammar: grammarKeys.length > 0 ? grammarKeys : undefined,
+        // ★ 词库名称 → 云函数锚定语言难度基准（考研词库出考研级句式，高考词库出高考级）
+        bankName: (function () {
+          try {
+            var plan = dataManager.getStudyPlan(dataManager.getCurrentBankId())
+            return (plan && plan.bankName) || ''
+          } catch (e) { return '' }
+        })(),
         useGateway: !!this._useGatewayAndRetry  // ★ 用户确认后走资源点
       }
       // ★ 用完后重置标记（避免影响下次调用）
       this._useGatewayAndRetry = false
-      var res = await aiArticleService.generateArticle(words, opts, function (poll, max) {
+      var res = await aiArticleService.generateArticle(words, opts, (poll, max) => {
         // ★ 分阶段进度提示：不报具体秒数（避免与预期形成落差），阶段文案让等待有感知进度
         var stage
-        if (poll <= 3) stage = '正在构思情节...'
-        else if (poll <= 12) stage = '正在逐句打磨...'
-        else if (poll <= 25) stage = '正在润色语言...'
-        else stage = '即将完成，最后检查...'
-        wx.showLoading({ title: stage, mask: true })
+        if (poll <= 3) stage = '正在构思情节，组织语言...'
+        else if (poll <= 12) stage = '正在逐句打磨，反复斟酌用词...'
+        else if (poll <= 25) stage = '正在润色语言，让故事更自然...'
+        else stage = '即将完成，最后检查一遍...'
+        this.setData({ genStage: stage })
       })
-      wx.hideLoading()
 
       if (res.ok) {
         // ★ 生成成功：确认当日额度 +1（免费用户每日 1 次限制）
@@ -1569,6 +1725,17 @@ Page({
     } catch (e) {}
   },
 
+  /** ★ 刷新免费按钮状态（跨天/解锁后额度变化时由 onShow 调用） */
+  _refreshFreeButtonState() {
+    if (this.data.isPaidUser) return
+    try {
+      var dNow = new Date()
+      var dKey = 'qb_article_daily_' + dNow.getFullYear() + '-' + (dNow.getMonth() + 1) + '-' + dNow.getDate()
+      var used = (wx.getStorageSync(dKey) || 0) >= 1
+      if (used !== this.data.freeUsedToday) this.setData({ freeUsedToday: used })
+    } catch (e) {}
+  },
+
   /** ★ 分享解锁弹窗：关闭 */
   onQunidaoShareClose() {
     this.setData({ showQunidaoShare: false })
@@ -1598,6 +1765,7 @@ Page({
         wx.setStorageSync(k2, u2 + 1)
       }
     } catch (e) {}
+    this.setData({ freeUsedToday: true })  // ★ 按钮切换为分享解锁
   },
 
   // ===== 历史记录 =====
@@ -1628,7 +1796,7 @@ Page({
     var expanded = !this.data.historyExpanded
     this.setData({
       historyExpanded: expanded,
-      displayHistory: expanded ? this.data.history : this.data.history.slice(0, 3)
+      displayHistory: expanded ? this.data.history : this.data.history.slice(0, 1)
     })
   },
 
@@ -1789,6 +1957,139 @@ Page({
     if (this.data.articleCollapsed) {
       try { wx.pageScrollTo({ scrollTop: 0, duration: 200 }) } catch (e) {}
     }
+  },
+
+  /** ★ 复制全文（仅开发版/体验版）：标题 + 英文正文逐段拼接，供公众号等外部分享 */
+  onCopyArticle() {
+    var a = this.data.article || this._rawArticle
+    if (!a) return
+    var paras = []
+    if ((a.paragraphs || []).length) {
+      // 渲染格式：paragraphs[].words[].text/space
+      a.paragraphs.forEach(function (p) {
+        var t = (p.words || []).map(function (w) { return (w.text || '') + (w.space || '') }).join('').trim()
+        if (t) paras.push(t)
+      })
+    } else if (typeof a.content === 'string' && a.content.trim()) {
+      // 原始格式兜底：content 为正文文本
+      a.content.split(/\n+/).forEach(function (t) { if (t.trim()) paras.push(t.trim()) })
+    }
+    if (!paras.length) return
+    var text = (a.title ? a.title + '\n\n' : '') + paras.join('\n\n')
+    wx.setClipboardData({ data: text })  // 系统自带"内容已复制"提示
+  },
+
+  /** ★ 朗读全文：分批合成（规避单次调用超时）+ 队列连播 + 段落高亮联动 */
+  async onToggleReadAloud() {
+    if (this.data.reading) { this._stopReadAloud(); return }
+    var build = this._buildReadSentences()
+    if (!build.sentences.length) { wx.showToast({ title: '暂无可朗读的正文', icon: 'none' }); return }
+    this.setData({ reading: true, readIdx: 0, readTotal: build.sentences.length })
+
+    // ★ 分批合成：每批 10 句（单次调用 20-40 秒会撞小程序默认 15 秒超时）
+    var CHUNK = 10
+    var playable = []
+    var failedTotal = 0
+    try {
+      for (var start = 0; start < build.sentences.length; start += CHUNK) {
+        var chunk = build.sentences.slice(start, start + CHUNK)
+        this.setData({ readIdx: Math.min(start + chunk.length, build.sentences.length) })
+        var res = await wx.cloud.callFunction({
+          name: 'ttsArticleAudio',
+          data: { sentences: chunk },
+          config: { timeout: 60000 }
+        })
+        var r = (res.result || {})
+        var okList = (r.audio || []).filter(function (a) { return a.url })
+        okList.forEach(function (a) {
+          playable.push({ url: a.url, para: build.paraMap[start + a.i] })
+        })
+        failedTotal += chunk.length - okList.length
+      }
+    } catch (e) {
+      console.warn('[朗读] 批次调用异常:', e.message)
+    }
+
+    if (!playable.length) {
+      wx.showModal({
+        title: '无法朗读',
+        content: failedTotal > 0 ? '有 ' + failedTotal + ' 句合成失败，请稍后再试' : '暂无可朗读的内容',
+        showCancel: false
+      })
+      this.setData({ reading: false, readIdx: 0 })
+      return
+    }
+    if (failedTotal > 0) wx.showToast({ title: failedTotal + ' 句合成失败已跳过', icon: 'none' })
+
+    // 播放队列
+    this._readQueue = playable
+    this._readToken = (this._readToken || 0) + 1
+    this._readIdx = 0
+    this.setData({ readIdx: 0 })
+    this._playNextInQueue(this._readToken)
+  },
+
+  /** 队列播放：回调只注册一次；任何异常自动跳下一句，绝不卡死 */
+  _playNextInQueue(token) {
+    if (token !== (this._readToken || 0)) return
+    var queue = this._readQueue || []
+    if (this._readIdx >= queue.length) { this._stopReadAloud(); return }
+    var item = queue[this._readIdx]
+    if (!item || !item.url) { this._readIdx++; return this._playNextInQueue(token) }
+    this.setData({ readIdx: this._readIdx + 1, readPara: item.para })
+    try { wx.pageScrollTo({ selector: '#para-' + item.para, offsetTop: -120, duration: 300 }) } catch (e) {}
+
+    var self = this
+    if (!this._readAudioCtx) {
+      var ctx = wx.createInnerAudioContext()
+      ctx.obeyMuteSwitch = false
+      ctx.onEnded(function () {
+        self._readIdx++
+        setTimeout(function () { self._playNextInQueue(self._readToken || 0) }, 60)
+      })
+      ctx.onError(function (err) {
+        console.warn('[朗读] 播放异常，跳下一句:', err && err.errMsg || err)
+        self._readIdx++
+        setTimeout(function () { self._playNextInQueue(self._readToken || 0) }, 60)
+      })
+      this._readAudioCtx = ctx
+    }
+    try {
+      this._readAudioCtx.src = item.url
+      this._readAudioCtx.play()
+    } catch (e) {
+      this._readIdx++
+      setTimeout(function () { self._playNextInQueue(token) }, 60)
+    }
+  },
+
+  _stopReadAloud() {
+    this._readToken = (this._readToken || 0) + 1
+    if (this._readAudioCtx) {
+      try { this._readAudioCtx.stop() } catch (e) {}
+    }
+    if (this.data.reading || this.data.readPara >= 0) {
+      this.setData({ reading: false, readPara: -1, readIdx: 0 })
+    }
+  },
+
+  /** 收集朗读句子：按段落顺序，段内按句末标点切分；返回句子与所在段落映射 */
+  _buildReadSentences() {
+    var sentences = []
+    var paraMap = []
+    ;(this.data.article.paragraphs || []).forEach(function (p, pi) {
+      var text = (p.words || []).map(function (w) { return (w.text || '') + (w.space || '') }).join('').replace(/\s+/g, ' ').trim()
+      if (!text) return
+      var parts = text.match(/[^.!?]+[.!?]+["']?\s*/g) || []
+      var rest = text.replace(/[^.!?]+[.!?]+["']?\s*/g, '').trim()
+      if (rest) parts.push(rest)
+      if (!parts.length) parts = [text]
+      parts.forEach(function (s) {
+        var t = s.trim()
+        if (t) { sentences.push(t); paraMap.push(pi) }
+      })
+    })
+    return { sentences: sentences, paraMap: paraMap }
   },
 
   /** ★ 收藏/取消收藏当前短文 */

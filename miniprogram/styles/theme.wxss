@@ -37,9 +37,9 @@ page {
   --color-bg-warm: #F9FAFB;       /* 更浅的中性承载区 */
   --color-card: #FFFFFF;           /* 卡片纯白 */
   --color-card-warm: #FFFFFF;     /* 卡片纯白（与 card 统一，靠阴影分层） */
-  --color-text: #1E293B;          /* 深灰蓝文字（非纯黑） */
-  --color-text-secondary: #64748B;/* 灰蓝辅助 */
-  --color-text-hint: #94A3B8;     /* 浅灰提示 */
+  --color-text: #111827;          /* 深灰蓝文字（非纯黑） */
+  --color-text-secondary: #4B5563;/* 灰蓝辅助 */
+  --color-text-hint: #6B7280;     /* 浅灰提示 */
   --color-text-placeholder: #CBD5E1;
   --color-border: #E2E8F0;        /* 边框 */
   --color-divider: #F1F5F9;

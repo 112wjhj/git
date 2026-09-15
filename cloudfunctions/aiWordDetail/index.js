@@ -30,16 +30,18 @@ async function getFromDB(words) {
   }
 }
 
-/** 写入 DB（upsert） */
-async function saveToDB(entries) {
+/** 写入 DB（upsert）
+ *  ★ 云成本审计：原来每个词都先 `where().get()` 查一次再写入（20 词 = 1 读 + 1 写/词 = 41 次 DB 操作）。
+ *   调用方 main 进来时已经用 getFromDB 查过一遍，这里直接复用那份结果：
+ *   已存在的用 doc(_id) 更新，不存在的直接 add —— 省掉 N 次多余的查询。 */
+async function saveToDB(entries, knownMap) {
+  const known = knownMap || {}
   for (const e of entries) {
     if (!e.word) continue
+    const exist = known[e.word.toLowerCase().trim()]
     try {
-      const exist = await db.collection(COLLECTION)
-        .where({ word: e.word.toLowerCase().trim() })
-        .limit(1).get()
-      if (exist.data && exist.data.length > 0) {
-        await db.collection(COLLECTION).doc(exist.data[0]._id).update({ data: e })
+      if (exist && exist._id) {
+        await db.collection(COLLECTION).doc(exist._id).update({ data: e })
       } else {
         await db.collection(COLLECTION).add({ data: e })
       }
@@ -127,10 +129,10 @@ exports.main = async (event) => {
     aiData = await callHunyuan(missing) || []
   }
 
-  // ③ 写入 DB
+  // ③ 写入 DB（复用 ① 已经查到的 dbMap，避免每词再查一次）
   const toSave = aiData.filter(d => d.word)
   if (toSave.length > 0) {
-    await saveToDB(toSave)
+    await saveToDB(toSave, dbMap)
     console.log('[aiWordDetail] DB写入:', toSave.length, '条')
   }
 

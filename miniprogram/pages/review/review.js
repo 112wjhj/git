@@ -68,6 +68,7 @@ Page({
     todayWords: 0,
     // 例句
     exampleEn: '', exampleZh: '', exampleZhShown: false,
+    exampleFromBank: false, // ★ 例句来源：true=词库自带真题例句，false=公共词典例句库
     // 等待倒计时
     showWaiting: true,
     waitingTimeText: '',
@@ -94,6 +95,7 @@ Page({
     showDetailPaywall: false,
     currentBankId: '',
     currentPartHint: '',  // ★ 按份分组复习：当前份提示（如"第1份 · 12词"）
+    freeReviewMode: false, // ★ 自主复习模式（学满七遍后自行选份复习）
   },
 
   _nextReviewAt: 0,
@@ -118,9 +120,29 @@ Page({
         ? String(options.parts).split(',').map(s => parseInt(s, 10)).filter(n => n > 0)
         : []
       this._markedSort = options.sort === 'part' ? 'part' : 'desc'
-      this.setData({ reviewTitle: '标记词复习', studyTip: motivation.getStudyTip() })
+      this.setData({ reviewTitle: '难词复习', studyTip: motivation.getStudyTip() })
       this._loadMarkedWords()
       this._initConfusableIndex()
+      return
+    }
+
+    // ★ 自主复习模式（学满七遍后）：按份复习，不检查时间、不做定时排期
+    if (options.free === '1') {
+      this._freeReviewMode = true
+      const freePart = parseInt(options.part || '1') || 1
+      const freeBankId = dataManager.getCurrentBankId() || ''
+      this._saveKey = `${SAVE_KEY}_free_${freeBankId}_${freePart}`
+      this._nextReviewAt = 0
+      this.setData({
+        reviewType: 'free',
+        freeReviewMode: true,
+        part: freePart,
+        reviewTitle: '第 ' + freePart + ' 份 · 自主复习',
+        studyTip: motivation.getStudyTip()
+      })
+      this.loadWords('free', freePart, true)
+      this._initConfusableIndex()
+      this._checkPendingGenerate()
       return
     }
 
@@ -137,9 +159,10 @@ Page({
 
     this._nextReviewAt = nextReviewAt > 0 ? nextReviewAt : 0
     this._saveKey = `${SAVE_KEY}_${bankId}_${part}_${type}`
+    const expStage = TYPE_STAGE[type] || 0
     this.setData({
       reviewType: type, part,
-      reviewTitle: TITLES[type] || '复习',
+      reviewTitle: (expStage >= 2 ? dataManager.getRoundLabel(expStage + 1) : '') || TITLES[type] || '复习',
       studyTip: motivation.getStudyTip()
     })
 
@@ -313,7 +336,7 @@ Page({
     }
 
     if (words.length === 0) {
-      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
+      wx.showToast({ title: '当前词库暂无难词本单词', icon: 'none' })
       setTimeout(function () { wx.navigateBack() }, 1500)
       return
     }
@@ -367,9 +390,12 @@ Page({
     self._asyncBackfillMeanings(bankId)
 
     // 预载发音
-    var wordTexts = words.map(function (w) { return w.word }).filter(Boolean)
+    // ★ 成本 + 音速优化：原来把本次复习全部词的 mp3 全量预下载（用户没听到的词也产生云存储下行流量）；
+    //   现改为：批量预取「播放链接」（零 mp3 流量，点击即播）＋ 只为开头 1 个词预落盘。
+    var wordTexts = words.slice(0, 20).map(function (w) { return w.word }).filter(Boolean)
     if (wordTexts.length > 0) {
-      ttsService.preloadAndPrefetch(wordTexts).catch(function () {})
+      ttsService.preloadAndPrefetch(wordTexts, null, { skipDownload: true }).catch(function () {})
+      ttsService.prefetchLocal(wordTexts[0])
     }
   },
 
@@ -400,9 +426,20 @@ Page({
     try { wx.removeStorageSync(this._getMarkedProgressKey()) } catch (e) {}
   },
 
+  /**
+   * ★ 本遍复习对应的"已完成遍数"（stage）
+   *   优先 URL 显式传入（支持第8遍、第9遍……），否则按复习类型推导；
+   *   两者都推不出时返回 0。
+   */
+  _expectedStage() {
+    if (this._freeReviewMode) return 7   // 自主复习：视作七遍后，启用智能加练等后段能力
+    return TYPE_STAGE[this.data.reviewType] || 0
+  },
+
   loadWords(type, part, skipTimeCheck) {
-    const expectedStage = TYPE_STAGE[type]
-    if (expectedStage === undefined) {
+    // ★ 本遍期望的 stage：第8遍及以后由 URL 的 stage 参数决定，其余按复习类型推导
+    const expectedStage = this._expectedStage()
+    if (!expectedStage) {
       wx.showToast({ title: '未知复习类型', icon: 'none' })
       setTimeout(() => wx.navigateBack(), 1500)
       return
@@ -420,10 +457,15 @@ Page({
     // 按个体 nextReviewAt 加载：stage>=3 时只纳入 review time 已到的词，
     // 避免把不同天学的词混在同一批复习里（每词独立计算复习时间）
     const stage2Only = expectedStage <= 2
+    const freeMode = !!this._freeReviewMode
     let words = (allWords || []).filter(w => {
       const wp = progress[w.id]
       if (!wp || wp.part !== part) return false
       if (!wp.firstStudyAt) return false  // ★ 防护：必须有首次学习记录，排除数据不一致的未学词
+      if (freeMode) {
+        // ★ 自主复习：纳入该份已学满七遍的全部单词，不检查时间（用户想什么时候复习都行）
+        return wp.stage >= 7
+      }
       if (wp.stage !== expectedStage) return false
       if (!skipTimeCheck && !stage2Only && wp.nextReviewAt > 0 && wp.nextReviewAt > now) return false
       return true
@@ -448,26 +490,38 @@ Page({
     for (const w of words) {
       w.marked = !!(progress[w.id] && progress[w.id].marked)
     }
-    // ★ 同步补充 frq 字段（跟 study/wordlist 一致）
+    // ★ 同步补充 frq 字段（跟 study/wordlist 一致）+ 词库自带例句（真题例句）
     try {
       var bankObj = require('../../utils/bankStorage').readBank(bankId)
       if (bankObj && bankObj.words) {
         var frqMap = {}
-        bankObj.words.forEach(function (bw) { if (bw.frq) frqMap[bw.id] = bw.frq })
-        words.forEach(function (w) { if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id] })
+        var exMap = {}
+        bankObj.words.forEach(function (bw) {
+          if (bw.frq) frqMap[bw.id] = bw.frq
+          if (bw.example) exMap[bw.id] = bw
+        })
+        words.forEach(function (w) {
+          if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id]
+          if (!w.example && exMap[w.id]) {
+            w.example = exMap[w.id].example
+            w.exampleZh = exMap[w.id].exampleZh || ''
+          }
+        })
       }
     } catch (e) {}
 
-    // 修复坏数据：nextReviewAt=0 但 stage 有等待间隔（>=3），用 firstStudyAt 或当前时间重算
+    // 修复坏数据：nextReviewAt=0 但 stage 有等待间隔（>=3），用 firstStudyAt 重算
+    // ★ 自主复习（七遍后）不再排期，跳过修复
     let repaired = 0
-    const intervals = dataManager.PASS_INTERVALS || {}
-    for (const w of words) {
-      const wp = progress[w.id]
-      if (wp && wp.nextReviewAt === 0 && expectedStage >= 3 && intervals[expectedStage]) {
-        const base = wp.firstStudyAt || now
-        wp.nextReviewAt = base + intervals[expectedStage]
-        if (!wp.firstStudyAt) wp.firstStudyAt = base
-        repaired++
+    if (!freeMode && expectedStage < 7) {
+      for (const w of words) {
+        const wp = progress[w.id]
+        if (wp && wp.nextReviewAt === 0 && expectedStage >= 3) {
+          const base = wp.firstStudyAt || now
+          wp.nextReviewAt = base + (dataManager.getPassOffset(expectedStage) || 0)
+          if (!wp.firstStudyAt) wp.firstStudyAt = base
+          repaired++
+        }
       }
     }
     if (repaired) dataManager.saveProgress(progress)
@@ -497,7 +551,10 @@ Page({
       // ★ 修复（审计 复习域 S6）：无到期词时显示独立空态，不进入"🎉 今日打卡成功！"庆祝面板
       //   （原实现 setData showDone:true 会显示假的庆祝界面）
       try { wx.removeStorageSync(this._saveKey) } catch (e) {}
-      this.setData({ showWaiting: false, showDone: false, showEmpty: true, nextHint: '没有需要复习的单词', progressPercent: 100 })
+      this.setData({
+        showWaiting: false, showDone: false, showEmpty: true, progressPercent: 100,
+        nextHint: freeMode ? '本份暂无可自主复习的单词' : '没有需要复习的单词'
+      })
       return
     }
 
@@ -527,8 +584,12 @@ Page({
     this._updateCurrentExample()
     this._asyncBackfillMeanings(bankId)
     // 预载发音：先获取 fileID，再预取 tempURL，播放时秒播
-    const wordsToPrefetch = (this.data.words || []).map(w => w.word)
-    ttsService.preloadAndPrefetch(wordsToPrefetch).catch(() => {})
+    // ★ 成本 + 音速优化：只取链接（零 mp3 流量），并为下一个词预落盘
+    const wordsToPrefetch = (this.data.words || []).slice(0, 20).map(w => w.word)
+    if (wordsToPrefetch.length > 0) {
+      ttsService.preloadAndPrefetch(wordsToPrefetch, null, { skipDownload: true }).catch(() => {})
+      ttsService.prefetchLocal(wordsToPrefetch[0])
+    }
   },
 
   /** ★ 异步补全缺失的释义/音标：本地词库缓存缺失/损坏时，从云端下载词库兜底。
@@ -549,21 +610,30 @@ Page({
       bank.words.forEach(function (bw) { if (bw && bw.id) map[bw.id] = bw })
       var words = self.data.words || []
       var changed = false
+      var exChanged = false
       words.forEach(function (w) {
         var src = map[w.id]
         if (!src) return
         if (!w.meaning && src.meaning) { w.meaning = src.meaning; changed = true }
         if (!w.phonetic && src.phonetic) { w.phonetic = src.phonetic; changed = true }
+        // ★ 词库自带例句（真题例句）：随词库下发，优先于公共词典例句库
+        if (!w.example && src.example) { w.example = src.example; w.exampleZh = src.exampleZh || ''; exChanged = true }
       })
-      if (!changed) return
+      if (!changed && !exChanged) return
       var updates = { words: words }
       var cw = self.data.currentWord
       if (cw && map[cw.id]) {
         if (!cw.meaning && map[cw.id].meaning) cw.meaning = map[cw.id].meaning
         if (!cw.phonetic && map[cw.id].phonetic) cw.phonetic = map[cw.id].phonetic
+        if (!cw.example && map[cw.id].example) {
+          cw.example = map[cw.id].example
+          cw.exampleZh = map[cw.id].exampleZh || ''
+          exChanged = true
+        }
         updates.currentWord = cw
       }
       self.setData(updates)
+      if (exChanged) self._updateCurrentExample()
       // 词库缓存现已就绪，触发生词本自愈写回，其他页面（速刷/自测/词表）一并根治
       try { dataManager.enrichUnknownWords(bankId) } catch (e) {}
       console.log('[review] 云端词库兜底：释义/音标补全完成')
@@ -602,19 +672,24 @@ Page({
     } catch(e) {}
   },
 
-  /** 更新当前单词例句 — 统一按词查询云函数 */
+  /** 更新当前单词例句 — 词库自带例句优先，否则查公共词典例句库 */
   _updateCurrentExample() {
     const cw = this.data.currentWord
     if (!cw || !cw.word) {
       this.setData({ exampleEn: '', exampleZh: '' })
       return
     }
+    // ★ 词库自带例句（真题例句）：已随词库下发到本词对象，直接显示，无需联网
+    if (cw.example) {
+      this.setData({ exampleEn: cw.example, exampleZh: cw.exampleZh || '', exampleFromBank: true })
+      return
+    }
     // 先清空（避免显示上一个单词的例句）
-    this.setData({ exampleEn: '', exampleZh: '' })
+    this.setData({ exampleEn: '', exampleZh: '', exampleFromBank: false })
     // 异步按需查询（不阻塞 UI）
     exampleLookup.fetchExample(cw.word, cw.meaning).then(({ en, zh }) => {
       if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-        this.setData({ exampleEn: en, exampleZh: zh })
+        this.setData({ exampleEn: en, exampleZh: zh, exampleFromBank: false })
       }
     }).catch(() => {})
   },
@@ -768,8 +843,8 @@ Page({
       if (enabled === false) return
     } catch (e) {}
 
-    // 只在第5遍及之后的复习中生效（TYPE_STAGE >= 4）
-    var expectedStage = TYPE_STAGE[this.data.reviewType]
+    // 只在第5遍及之后的复习中生效（expectedStage >= 4）
+    var expectedStage = this._expectedStage()
     if (!expectedStage || expectedStage < 4) return
 
     var w = this.data.currentWord
@@ -834,7 +909,7 @@ Page({
     }
 
     const progress = dataManager.getProgress()
-    const mExpStage = TYPE_STAGE[this.data.reviewType] || 0
+    const mExpStage = this._expectedStage()
     let wp = progress[w.id]
     if (!wp) {
       // ★ 修复（审计 复习域 S16）：loadWords 已保证列表内词必有 wp（stage/firstStudyAt/part 过滤），
@@ -1038,6 +1113,47 @@ Page({
     } catch (e) {}
   },
 
+  /** ★ 没印象：复习页的负向自评（智能调度数据采集 + 立刻再练一次）
+   *   行为与学习页「不熟」一致：记 rating=0 → failCount++/consecutivePass=0 → 追加到队尾一次（每词最多 3 次）。
+   *   背景：原来复习页没有负向按钮，负向信号只能靠工具条「难词本」按钮间接触发（"加入难词本" ≠ "我没印象"）。
+   */
+  onUnfamiliar() {
+    var w = this.data.currentWord
+    if (!w || !w.id) { this.nextWord(); return }
+    var evMs = this._wordShowTime ? Date.now() - this._wordShowTime : 0
+    try {
+      var progress = dataManager.getProgress()
+      var wp = progress[w.id]
+      if (wp) {
+        wp.failCount = (wp.failCount || 0) + 1
+        wp.consecutivePass = 0
+        wp.lastFailAt = Date.now()
+        dataManager.saveProgress(progress)
+      }
+    } catch (e) {}
+    try {
+      var p2 = dataManager.getProgress()
+      reviewEventLog.log({
+        wordId: w.id, word: w.word, bankId: this.data.currentBankId,
+        rating: 0,
+        stage: this._markedReviewMode ? -1 : this._expectedStage(),
+        due: (p2[w.id] && p2[w.id].nextReviewAt) || 0,
+        durationMs: evMs,
+        source: this._markedReviewMode ? 'marked' : 'review'
+      })
+    } catch (e) {}
+    try {
+      this._smartRepeatCount = this._smartRepeatCount || {}
+      var count = this._smartRepeatCount[w.id] || 0
+      if (count < 3) {
+        this._smartRepeatCount[w.id] = count + 1
+        this.data.words.push(w)
+        wx.showToast({ title: '再练一次', icon: 'none', duration: 1200 })
+      }
+    } catch (e) {}
+    this.nextWord()
+  },
+
   onRemember() {
     const { currentWord, reviewType } = this.data
     if (!currentWord) return
@@ -1062,11 +1178,31 @@ Page({
 
     const progress = dataManager.getProgress()
     const wp = progress[currentWord.id]
-    const expectedStage = TYPE_STAGE[reviewType]
+    const expectedStage = this._expectedStage()
     const now = Date.now()
 
     if (wp) {
-      if (wp.stage === expectedStage) {
+      if (this._freeReviewMode) {
+        // ★ 自主复习：不论当前 stage，直接再巩固一遍；学满七遍后不再统一调度 → 不设下一次时间
+        reviewEventLog.log({
+          wordId: currentWord.id, word: currentWord.word,
+          bankId: this.data.currentBankId, rating: 1,
+          stage: wp.stage, due: wp.nextReviewAt || 0,
+          durationMs: evMs, source: 'free'
+        })
+        wp.stage = Math.min((wp.stage || 0) + 1, dataManager.MAX_STAGE)
+        wp.modifiedAt = now
+        wp.nextReviewAt = 0          // ★ 不再排期：用户想什么时候复习就什么时候复习
+        if (!wp.firstStudyAt) wp.firstStudyAt = now
+        wp.lastReviewedAt = now
+        wp.freeReviewCount = (wp.freeReviewCount || 0) + 1
+        wp.consecutivePass = (wp.consecutivePass || 0) + 1
+        if (wp.consecutivePass >= 2 && dataManager.isHardWord('', this.data.part, currentWord.id)) {
+          dataManager.removeHardWord('', this.data.part, currentWord.id)
+        }
+        dataManager.saveProgress(progress)
+        dataManager.recordDailyActivity('review', 1)
+      } else if (wp.stage === expectedStage) {
         // ★ 事件流水：计划到期时间/当前 stage 须在改动前取
         reviewEventLog.log({
           wordId: currentWord.id, word: currentWord.word,
@@ -1076,10 +1212,12 @@ Page({
         })
         const oldStage = wp.stage
         const newStage = oldStage + 1
-        wp.stage = Math.min(newStage, 7)
+        wp.stage = Math.min(newStage, dataManager.MAX_STAGE)
         wp.modifiedAt = now
         // ★ 滚动式推算下一遍：按实际完成时间给足完整间隔，
-        //   拖延复习后不再因 nextReviewAt 已过期而"无缝衔接"连环赶进度
+        //   拖延复习后不再因 nextReviewAt 已过期而"无缝衔接"连环赶进度；
+        //   ★ 完成第 7 遍（oldStage=6）后 calcNextReviewRolling 返回 0 → 不再排期，
+        //     之后由用户从「自主复习」自选份数随时复习
         wp.nextReviewAt = dataManager.calcNextReviewRolling(oldStage, wp.firstStudyAt || now, now)
         if (!wp.firstStudyAt) wp.firstStudyAt = now
         wp.lastReviewedAt = now
@@ -1174,7 +1312,7 @@ Page({
             known: this._markedKnown || 0,
             unknown: this._markedUnknown || 0
           },
-          nextHint: '标记词复习完成，进度已重置'
+          nextHint: '难词复习完成，进度已重置'
         })
         // ★ 标记词复习结束同样弹出已标记的详解（之前直接 return，标记的详解被丢弃）
         if (wordDetailManager.getMarkedCount() > 0) {
@@ -1194,9 +1332,9 @@ Page({
         return { word: w.word, meaning: w.meaning || '' }
       })
 
-      // ★ 检查难词本：如果是第 7 遍复习（168h），检查该 part 是否有难词
+      // ★ 检查难词本：第 7 遍复习（168h）或自主复习时，检查该 part 是否有难词
       let hardWordsHint = ''
-      if (this.data.reviewType === '168h') {
+      if (this.data.reviewType === '168h' || this._freeReviewMode) {
         const hardCount = dataManager.getHardWordCount('', this.data.part)
         if (hardCount > 0) {
           hardWordsHint = `🔥 本份还有 ${hardCount} 个难词没攻克，建议来一轮攻坚遍`
@@ -1210,7 +1348,8 @@ Page({
         todayWords: todayWords,
         aiEntryWords: aiEntryWords,
         hardWordsHint: hardWordsHint,
-        nextHint: ''
+        // ★ 自主复习：不提示"下次复习时间"，一切由用户决定
+        nextHint: this._freeReviewMode ? '本份已再巩固一遍，随时可以再来' : ''
       })
       try { wx.removeStorageSync(this._saveKey) } catch (e) {}
       // ★ 复习完后如果有标记详解的词，延时弹窗
@@ -1307,6 +1446,9 @@ Page({
   },
 
   onShareAppMessage() {
+    if (this._freeReviewMode) {
+      return { title: '七遍词 · 自主复习', path: '/pages/review-list/review-list' }
+    }
     return {
       title: `七遍词 · ${this.data.reviewTitle}`,
       path: `/pages/review/review?type=${this.data.reviewType}&part=${this.data.part}`,

@@ -1,0 +1,10 @@
+{
+  "name": "ttsArticleAudio",
+  "version": "1.0.0",
+  "description": "文章全文朗读 — 逐句 TTS 合成 + hash 云存储缓存",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.2",
+    "tencentcloud-sdk-nodejs-tts": "^4.0.900"
+  }
+}

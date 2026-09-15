@@ -103,6 +103,8 @@ function saveArticle(bankId, sessionId, article) {
       grammarHighlights: article.grammarHighlights || [],
       tenseHighlights: article.tenseHighlights || [],
       sentencePatterns: article.sentencePatterns || [],
+      usedWordBanks: article.usedWordBanks || null,   // ★ 跨词库：词→所属词库映射（完形词池归位用）
+      requestedClozeWords: article.requestedClozeWords || [],   // ★ 阅读页指定的完形练习词（进入完形优先挖空）
       genre: article.genre || null,
       lifeStory: article.lifeStory || null,
       bankId: bankId || ''  // ★ 内嵌 bankId：学习流恢复时子页面（完形填空等）依赖它定位存储键

@@ -156,6 +156,9 @@ App({
         self._checkDataIntegrity()
         self._checkStreakGift()
         self._checkCloudRestore()
+        // ★ 学习事件上行（智能调度数据采集）：把本地复习流水按批汇总到云端 learn_events。
+        //   客户端直写数据库、不走云函数、节流 6 小时、失败静默 —— 不影响任何学习流程。
+        try { require('./services/learnEventUploader').flush() } catch (e) {}
       }, 1000)
     }, 0)
   },
@@ -165,6 +168,9 @@ App({
     try {
       require('./services/ttsService').checkAndRebuild()
     } catch (e) { console.warn('[app] TTS重建异常:', e && e.message || e) }
+    // ★ 学习事件上行（智能调度数据采集）：小程序经常常驻后台不销毁，只靠 onLaunch 会漏传 ——
+    //   这里补一个前台触发。上传器内部有 6 小时/30 条节流，不会造成频繁请求。
+    try { require('./services/learnEventUploader').flush() } catch (e) {}
     // ★ 从后台切回前台时重建映射表（节流：5分钟内不重复构建）
     var now = Date.now()
     if (now - (this.globalData._lastBuildMapTime || 0) > 5 * 60 * 1000) {
@@ -405,6 +411,8 @@ App({
         var k = keys[i]
         if (k.indexOf('qb_unknown_words_') !== 0) continue
         var bankId = k.substring('qb_unknown_words_'.length)
+        // ★ 学习轨道：乱序轨的词表与顺序轨完全相同（仅顺序不同），跳过避免重复遍历
+        if (bankId.indexOf('@r') > 0) continue
         bankIdsFromUnknown[bankId] = true
         try {
           var words = wx.getStorageSync(k)
@@ -595,8 +603,11 @@ App({
       // 3. 云端有备份才提示
       var self = this
       backupService.checkCloudBackup().then(function (cloud) {
-        if (!cloud || !cloud.has || !cloud.cloudTime) return
+        // ★ 云成本审计：这个「每天只检测一次」的标记原来写在下面的 if 里面，导致
+        //   「本机无数据 + 云端也没有备份」的用户每次冷启动都要重跑一遍：
+        //   getOpenid 云函数 + getTempFileURL，甚至下载整份备份文件。现在无条件写标记。
         try { wx.setStorageSync('qb_restore_check_date', dayKey) } catch (e) {}
+        if (!cloud || !cloud.has || !cloud.cloudTime) return
         wx.showModal({
           title: '检测到云端备份',
           content: '发现 ' + backupService.formatTime(cloud.cloudTime) + ' 的学习备份，当前设备暂无学习数据，是否恢复？',

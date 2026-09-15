@@ -12,20 +12,37 @@
 
   <!-- ★ 标记词入口：独立于复习任务（词库已学完、无复习任务也能用） -->
   <view class="marked-entries" wx:if="{{markedCount > 0}}">
-    <!-- 复习标记词（点击弹出选份/排序配置） -->
+    <!-- 复习难词本（点击弹出选份/排序配置） -->
     <view class="marked-entry" bindtap="onMarkedReview">
       <image class="icon-repl me-icon" src="/images/icons/pin.png" mode="aspectFit" />
-      <text class="me-text">复习标记词</text>
+      <text class="me-text">复习难词本</text>
       <text class="me-count">共{{markedCount}}个</text>
       <text class="me-arrow">›</text>
     </view>
 
-    <!-- 标记词组成词本：重新走完整 7 遍复习 -->
+    <!-- 难词本组成词本：重新走完整 7 遍复习 -->
     <view class="marked-entry marked-bank-entry" bindtap="onMarkedBankStart">
       <image class="icon-repl me-icon" src="/images/icons/refresh.png" mode="aspectFit" />
-      <text class="me-text">标记词组成词本 · 重新 7 遍</text>
+      <text class="me-text">难词本组成词本 · 重新 7 遍</text>
       <text class="me-count">第1遍重新开始</text>
       <text class="me-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ★ 自主复习：已学满七遍的份，不再统一定时调度，任选一份随时复习 -->
+  <view class="free-panel" wx:if="{{freeParts.length > 0}}">
+    <view class="free-head">
+      <text class="free-title">自主复习</text>
+      <text class="free-sub">已学满七遍 · 不限时间，任选一份巩固（共{{freeTotal}}词）</text>
+    </view>
+    <view class="free-part-grid">
+      <view class="free-part"
+            wx:for="{{freeParts}}" wx:key="part"
+            data-part="{{item.part}}" bindtap="onFreePartTap"
+            hover-class="free-part-hover" hover-stay-time="60">
+        <text class="free-part-name">第 {{item.part}} 份</text>
+        <text class="free-part-count">{{item.count}} 词</text>
+      </view>
     </view>
   </view>
 
@@ -91,16 +108,16 @@
     <view class="empty-btn" bindtap="onGoBack">返回首页</view>
   </view>
 
-  <!-- ★ 标记词组成词本：份数选择 -->
-  <part-picker show="{{showMarkedBankPicker}}" wordCount="{{markedCount}}" title="标记词组成词本"
-               desc="将标记词组成独立词本，从第 1 遍重新开始完整 7 遍复习" confirmText="生成词本"
+  <!-- ★ 难词本组成词本：份数选择 -->
+  <part-picker show="{{showMarkedBankPicker}}" wordCount="{{markedCount}}" title="难词本组成词本"
+               desc="将难词本组成独立词本，从第 1 遍重新开始完整 7 遍复习" confirmText="生成词本"
                bind:confirm="onMarkedBankConfirm" bind:close="onMarkedBankPickerClose" />
 
-  <!-- ★ 标记词复习配置面板：选份 + 排序方式 -->
+  <!-- ★ 难词本复习配置面板：选份 + 排序方式 -->
   <view class="mc-overlay {{themeClass}}" wx:if="{{showMarkedConfig}}" catch:tap="onMarkedConfigClose">
     <view class="mc-sheet" catch:tap="noop">
-      <view class="mc-title">复习标记词</view>
-      <view class="mc-desc">共 {{markedTotal}} 个标记词，按下面配置开始复习</view>
+      <view class="mc-title">复习难词本</view>
+      <view class="mc-desc">共 {{markedTotal}} 个难词本单词，按下面配置开始复习</view>
 
       <!-- 份数选择 -->
       <view class="mc-section-title">

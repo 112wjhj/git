@@ -1,35 +1,56 @@
 <view class="page {{themeClass}}">
-  <!-- 速刷模式 -->
+  <!-- 速刷模式（方案A：状态带 + 词区去卡片 + 大按钮） -->
   <block wx:if="{{!showEmpty && quickWords.length > 0}}">
-    <view class="quick-top">
-      <text class="quick-back" bindtap="onBack">← 退出</text>
-      <text class="quick-title">{{quickTitle}}</text>
-      <text class="quick-progress">{{quickIdx + 1}} / {{quickWords.length}}</text>
-    </view>
-
-    <view class="quick-track">
-      <view class="quick-fill" style="width: {{(quickIdx + 1) / quickWords.length * 100}}%"></view>
-    </view>
-
-    <view class="quick-card-area">
-      <view class="quick-card" bindtap="onPlaySound">
-        <text class="quick-word">{{quickWords[quickIdx].word}}</text>
-        <text class="quick-phonetic" wx:if="{{quickWords[quickIdx].phonetic}}">{{quickWords[quickIdx].phonetic}}</text>
-        <text class="quick-pos" wx:if="{{quickWords[quickIdx].pos}}">{{quickWords[quickIdx].pos}}</text>
-        <text class="quick-primary">{{quickWords[quickIdx].primary}}</text>
-        <text class="quick-rest" wx:if="{{quickWords[quickIdx].rest}}">；{{quickWords[quickIdx].rest}}</text>
+    <view class="status-band">
+      <view class="status-row">
+        <view class="status-left">
+          <view class="back-btn pressable" hover-class="hv-press" bindtap="onBack">
+            <image class="icon-repl back-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />
+          </view>
+          <text class="stage-name">{{quickTitle}}</text>
+        </view>
+        <view class="status-right">
+          <text class="total-text">{{quickIdx + 1}}/{{quickWords.length}}</text>
+        </view>
+      </view>
+      <view class="prow">
+        <view class="pbar"><view class="pfill" style="width: {{(quickIdx + 1) / quickWords.length * 100}}%"></view></view>
       </view>
     </view>
 
+    <view class="quick-card-area">
+      <view class="word-stage" bindtap="onPlaySound">
+        <text class="word-text {{quickWords[quickIdx].word.length > 11 ? 'sz-long' : (quickWords[quickIdx].word.length > 8 ? 'sz-mid' : '')}}">{{quickWords[quickIdx].word}}</text>
+        <view class="pron-row" wx:if="{{quickWords[quickIdx].phonetic}}">
+          <text class="quick-phonetic">{{quickWords[quickIdx].phonetic}}</text>
+          <text class="quick-pos" wx:if="{{quickWords[quickIdx].pos}}">{{quickWords[quickIdx].pos}}</text>
+        </view>
+        <view class="quick-meaning">
+          <text class="quick-primary">{{quickWords[quickIdx].primary}}</text>
+          <text class="quick-rest" wx:if="{{quickWords[quickIdx].rest}}">{{quickWords[quickIdx].rest}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="study-tip">点单词可听发音</view>
+
     <view class="quick-actions">
-      <view class="qbtn qbtn-prev" bindtap="onQuickPrev">上一个</view>
-      <view class="qbtn qbtn-next" bindtap="onQuickNext">下一个 →</view>
+      <view class="study-actions">
+        <view class="btn-prev pressable" hover-class="hv-press" bindtap="onQuickPrev">
+          <image class="icon-repl btn-prev-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />
+        </view>
+        <view class="btn-unfamiliar pressable" hover-class="hv-press" bindtap="onQuickUnfamiliar">不熟</view>
+        <view class="btn-remember pressable" hover-class="hv-press-deep" bindtap="onQuickNext">
+          下一个
+          <image class="icon-repl btn-next-icon" src="/images/icons/arrow-right.png" mode="aspectFit" />
+        </view>
+      </view>
     </view>
   </block>
 
   <!-- 空状态 -->
   <view class="empty" wx:if="{{showEmpty}}">
-    <text class="empty-icon">📭</text>
+    <image class="empty-icon-img" src="/images/icons/mailbox.png" mode="aspectFit" />
     <text class="empty-title">{{emptyTitle}}</text>
     <text class="empty-msg">{{emptyMsg}}</text>
     <view class="empty-btn" bindtap="onBack">返回</view>

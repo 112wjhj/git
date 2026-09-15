@@ -1,0 +1,12 @@
+{
+  "name": "context-gen-worker",
+  "version": "1.0.0",
+  "description": "语境练习场·长文生成 worker（云托管，无 60s 云函数限制，跑 hy4-preview 完整长文）",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "got": "^11.8.6"
+  }
+}

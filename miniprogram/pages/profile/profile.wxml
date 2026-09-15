@@ -6,28 +6,32 @@
     <text class="greeting-text">{{greetingText}}</text>
   </view>
 
-  <!-- ===== 打卡卡片区：我的打卡 + 搭子打卡 ===== -->
-  <view class="checkin-cards">
-    <!-- 我的打卡 → 详情弹层 -->
-    <view class="checkin-card checkin-mine" bindtap="onOpenStreakDetail">
-      <text class="checkin-card-arrow">›</text>
-      <text class="checkin-card-icon">🔥</text>
-      <view class="checkin-card-num-row">
-        <text class="checkin-card-num">{{streakDays}}</text>
-        <text class="checkin-card-unit">天</text>
-      </view>
-      <text class="checkin-card-label">连续打卡</text>
+  <!-- ===== 打卡主卡：连续天数 + 今日状态一眼可见（点卡看详情弹层） ===== -->
+  <view class="checkin-hero pressable" hover-class="hv-press" bindtap="onOpenStreakDetail">
+    <view class="ch-fire">
+      <text class="ch-fire-emoji">🔥</text>
     </view>
-    <!-- 搭子打卡 → 队伍详情页 -->
-    <view class="checkin-card checkin-team" bindtap="onGoTeam">
-      <text class="checkin-card-arrow">›</text>
-      <text class="checkin-card-icon">👥</text>
-      <view class="checkin-card-num-row">
-        <text class="checkin-card-num">{{hasTeam ? (teamStreak || 0) : '—'}}</text>
-        <text class="checkin-card-unit">天</text>
+    <view class="ch-info">
+      <view class="ch-num-row">
+        <text class="ch-num">{{streakDays}}</text>
+        <text class="ch-unit">天</text>
       </view>
-      <text class="checkin-card-label">{{hasTeam ? '搭子连续打卡' : '未组队'}}</text>
+      <text class="ch-label">连续打卡</text>
     </view>
+    <view class="ch-right">
+      <view class="ch-today {{checkedInToday ? 'ok' : 'go'}}" catchtap="onTodayTap">
+        {{checkedInToday ? '今日已打卡 ✓' : '去打卡'}}
+      </view>
+      <text class="ch-right-sub" wx:if="{{!checkedInToday}}">学一组就打卡</text>
+    </view>
+  </view>
+
+  <!-- ===== 打卡搭子横条 ===== -->
+  <view class="duo-band pressable" hover-class="hv-press" bindtap="onGoTeam">
+    <image class="icon-repl db-icon" src="/images/icons/team.png" mode="aspectFit" />
+    <text class="db-title">打卡搭子</text>
+    <text class="db-desc">{{hasTeam ? '搭子连续 ' + (teamStreak || 0) + ' 天' : '未组队 · 找个搭子一起坚持'}}</text>
+    <text class="db-action">{{hasTeam ? '查看 ›' : '去组队 ›'}}</text>
   </view>
 
   <!-- ===== 成长推荐：AI 学习报告 + 个性化推荐 ===== -->
@@ -71,7 +75,7 @@
           </view>
           <view class="bl-info">
             <text class="bl-name">{{item.bankName}}</text>
-            <text class="bl-meta" wx:if="{{item.completed}}">✅ 已完成</text>
+            <text class="bl-meta bl-done" wx:if="{{item.completed}}">已完成</text>
             <text class="bl-meta" wx:else>{{item.mastered}}/{{item.total}} 词 · {{item.percent > 0 ? item.percent + '%' : '未开始'}}</text>
           </view>
           <view class="bl-right">
@@ -130,7 +134,7 @@
 
   <!-- 空状态 -->
   <view class="empty-state" wx:if="{{bankList.length === 0}}">
-    <text class="empty-icon">🌱</text>
+    <image class="empty-icon-img" src="/images/icons/library.png" mode="aspectFit" />
     <text class="empty-title">还没有学习记录</text>
     <text class="empty-desc">去「词库广场」挑选词库，开始你的学习之旅吧</text>
   </view>
@@ -158,7 +162,7 @@
       <scroll-view class="sd-scroll" scroll-y enhanced show-scrollbar="{{false}}">
         <!-- 今日打卡状态 -->
         <view class="sd-status {{checkedInToday ? 'checked' : ''}}">
-          {{checkedInToday ? '今日已打卡 ✅' : '今日尚未打卡'}}
+          {{checkedInToday ? '✓ 今日已打卡' : '今日尚未打卡'}}
         </view>
 
         <!-- 连续打卡 -->

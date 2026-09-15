@@ -16,18 +16,10 @@
     </view>
   </scroll-view>
 
-  <!-- 二级菜单：份数标签（仅词库模式） -->
+  <!-- 二级菜单：分份（仅词库 tab 且已分份时显示） -->
   <scroll-view class="part-bar" scroll-x show-scrollbar="{{false}}" wx:if="{{partList.length > 0}}">
-    <view class="part-item {{activePart === item.part ? 'active' : ''}}" wx:for="{{partList}}" wx:key="part" bindtap="onPartTap" data-part="{{item.part}}">
-      <text>{{item.label}} ({{item.count}})</text>
-    </view>
+    <view class="part-item {{activePart === item.part ? 'active' : ''}}" wx:for="{{partList}}" wx:key="part" bindtap="onPartTap" data-part="{{item.part}}">{{item.label}}</view>
   </scroll-view>
-
-  <!-- 三级筛选：全部单词 / 标记词（仅词库模式） -->
-  <view class="sub-filter" wx:if="{{partList.length > 0}}">
-    <view class="sub-btn {{subFilter === 'all' ? 'active' : ''}}" bindtap="onSubFilterTap" data-filter="all">全部单词</view>
-    <view class="sub-btn {{subFilter === 'marked' ? 'active' : ''}}" bindtap="onSubFilterTap" data-filter="marked">标记词</view>
-  </view>
 
   <!-- 批量操作 -->
   <view class="batch-actions" wx:if="{{total > 0}}">
@@ -48,7 +40,7 @@
     <view class="vl-list" style="padding-top: {{padTop}}px; padding-bottom: {{padBottom}}px;">
       <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{visibleList}}" wx:key="vIndex" bindtap="onToggleWord" data-vidx="{{item.vIndex}}" hover-class="word-item-hover">
         <view class="word-info">
-          <text class="word-text">{{item.word}}<image wx:if="{{item.marked}}" class="icon-repl word-marked-ico" src="/images/icons/bookmark.png" mode="aspectFit" /></text>
+          <text class="word-text">{{item.word}}<image wx:if="{{item.marked}}" class="icon-repl word-marked-ico" src="/images/icons/bookmark.png" mode="aspectFit" /><text class="frq-badge {{item.frqCls}}">{{item.frqText}}</text></text>
           <text class="word-meaning">{{item.meaning}}</text>
         </view>
         <view class="word-pool-btn {{item.inPool ? 'active' : ''}}" wx:if="{{poolMode}}" catchtap="onTogglePool" data-vidx="{{item.vIndex}}">{{item.inPool ? '已入池' : '标未掌握'}}</view>

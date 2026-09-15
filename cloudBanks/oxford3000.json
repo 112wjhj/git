@@ -7,7 +7,7 @@
    "id": "oxford3000_00001",
    "word": "a",
    "phonetic": "/ei/",
-   "meaning": "第一个字母 A; 一个; 第一的 art. 累加器, 加法器, 地址, 振幅, 模拟, 区域, 面积, 汇编, 组件, 异步",
+   "meaning": "第一个字母 A; 一个;第一的",
    "frq": 5
   },
   {
@@ -28,7 +28,7 @@
    "id": "oxford3000_00004",
    "word": "ability",
    "phonetic": "/ә'biliti/",
-   "meaning": "n. 能力, 才干 [经] 能力, 才能",
+   "meaning": "n. 能力, 才干",
    "frq": 783
   },
   {
@@ -182,7 +182,7 @@
    "id": "oxford3000_00026",
    "word": "accurate",
    "phonetic": "/'ækjurәt/",
-   "meaning": "a. 正确的, 精确的 [经] 准确的, 精确的",
+   "meaning": "a. 正确的, 精确的",
    "frq": 2728
   },
   {
@@ -224,14 +224,14 @@
    "id": "oxford3000_00032",
    "word": "acknowledge",
    "phonetic": "/әk'nɒlidʒ/",
-   "meaning": "vt. 承认, 告知收悉, 答谢, 报偿 [经] 承认, 答谢, 收到的通知",
+   "meaning": "vt. 承认, 告知收悉, 答谢, 报偿",
    "frq": 1654
   },
   {
    "id": "oxford3000_00033",
    "word": "acquire",
    "phonetic": "/ә'kwaiә/",
-   "meaning": "vt. 获得, 学到 [电] 目标锁定",
+   "meaning": "vt. 获得, 学到",
    "frq": 2063
   },
   {
@@ -245,7 +245,7 @@
    "id": "oxford3000_00035",
    "word": "act",
    "phonetic": "/ækt/",
-   "meaning": "n. 行动, 行为, 幕, 法案 vi. 行动, 表演, 假装, 见效, 表现, 担当 vt. 扮演, 装作 先进通信技术, 先进计算机工艺, 自动代码翻译技术",
+   "meaning": "n. 行动, 行为, 幕, 法案 vi. 行动, 表演, 假装, 见效, 表现, 担当 vt. 扮演, 装作",
    "frq": 837
   },
   {
@@ -301,7 +301,7 @@
    "id": "oxford3000_00043",
    "word": "ad",
    "phonetic": "/æd/",
-   "meaning": "n. 广告 地址, 模拟-数字",
+   "meaning": "n. 广告 地址",
    "frq": 1748
   },
   {
@@ -329,7 +329,7 @@
    "id": "oxford3000_00047",
    "word": "additional",
    "phonetic": "/ә'diʃәnәl/",
-   "meaning": "a. 附加的, 另外的, 额外的 [机] 加添的, 附加的",
+   "meaning": "a. 附加的, 另外的, 额外的",
    "frq": 1319
   },
   {
@@ -343,7 +343,7 @@
    "id": "oxford3000_00049",
    "word": "adequate",
    "phonetic": "/'ædikwәt/",
-   "meaning": "a. 适当的, 足够的 [法] 胜任的, 适当的, 充分的",
+   "meaning": "a. 适当的, 足够的",
    "frq": 3297
   },
   {
@@ -406,7 +406,7 @@
    "id": "oxford3000_00058",
    "word": "advanced",
    "phonetic": "/әd'vɑ:nst/",
-   "meaning": "a. 在前的, 高级的, 先进的, 年老的 [法] 预付的, 预支的, 垫付的",
+   "meaning": "a. 在前的, 高级的, 先进的, 年老的",
    "frq": 2797
   },
   {
@@ -434,7 +434,7 @@
    "id": "oxford3000_00062",
    "word": "advertisement",
    "phonetic": "/.ædvә'taizmәnt/",
-   "meaning": "n. 广告, 启事, 广告宣传 [法] 广告, 公告, 告示",
+   "meaning": "n. 广告, 启事, 广告宣传",
    "frq": 5957
   },
   {
@@ -448,7 +448,7 @@
    "id": "oxford3000_00064",
    "word": "advice",
    "phonetic": "/әd'vais/",
-   "meaning": "n. 忠告, 劝告, 意见, 报道, 通知 [经] 通知书, 通知, 建议",
+   "meaning": "n. 忠告, 劝告, 意见, 报道, 通知",
    "frq": 1641
   },
   {
@@ -560,7 +560,7 @@
    "id": "oxford3000_00080",
    "word": "aggressive",
    "phonetic": "/ә'gresiv/",
-   "meaning": "a. 侵略的, 挑畔的, 进取的 [法] 侵略的, 爱挑衅的, 行为过火的",
+   "meaning": "a. 侵略的, 挑畔的, 进取的",
    "frq": 2514
   },
   {
@@ -581,7 +581,7 @@
    "id": "oxford3000_00083",
    "word": "agreement",
    "phonetic": "/ә'gri:mәnt/",
-   "meaning": "n. 同意, 合约, 协议 [经] 契约, 协议, 协定",
+   "meaning": "n. 同意, 合约, 协议",
    "frq": 1059
   },
   {
@@ -616,21 +616,21 @@
    "id": "oxford3000_00088",
    "word": "aircraft",
    "phonetic": "/'єәkræft/",
-   "meaning": "n. 航空器, 飞机 [机] 航空器",
+   "meaning": "n. 航空器, 飞机",
    "frq": 2803
   },
   {
    "id": "oxford3000_00089",
    "word": "airport",
    "phonetic": "/'єәpɒ:t/",
-   "meaning": "n. 飞机场 [机] 航空站, 机场",
+   "meaning": "n. 飞机场",
    "frq": 1765
   },
   {
    "id": "oxford3000_00090",
    "word": "alarm",
    "phonetic": "/ә'lɑ:m/",
-   "meaning": "n. 惊恐, 警报, 警钟 vt. 使惊恐, 警告 报警信号",
+   "meaning": "n. 惊恐, 警报, 警钟 vt. 使惊恐, 警告",
    "frq": 3693
   },
   {
@@ -882,14 +882,14 @@
    "id": "oxford3000_00126",
    "word": "analyse",
    "phonetic": "/'ænәlaiz/",
-   "meaning": "vt. 分析, 细察, 分解 [经] 分析",
+   "meaning": "vt. 分析, 细察, 分解",
    "frq": 12788
   },
   {
    "id": "oxford3000_00127",
    "word": "analysis",
    "phonetic": "/ә'nælәsis/",
-   "meaning": "n. 分析 分析机; 分析员; 分析; 分析程序",
+   "meaning": "n. 分析; 分析员; 分析",
    "frq": 811
   },
   {
@@ -994,7 +994,7 @@
    "id": "oxford3000_00142",
    "word": "annually",
    "phonetic": "/'ænjuәli/",
-   "meaning": "adv. 一年一次, 每年 [经] 年度的, 每年的",
+   "meaning": "adv. 一年一次, 每年",
    "frq": 4025
   },
   {
@@ -1099,7 +1099,7 @@
    "id": "oxford3000_00157",
    "word": "apparent",
    "phonetic": "/ә'pærәnt/",
-   "meaning": "a. 清晰可见的, 显然的, 表面上的 [电] 外在的",
+   "meaning": "a. 清晰可见的, 显然的, 表面上的",
    "frq": 2502
   },
   {
@@ -1120,7 +1120,7 @@
    "id": "oxford3000_00160",
    "word": "appear",
    "phonetic": "/ә'piә/",
-   "meaning": "vi. 出现, 显得, 来到 [法] 出庭, 到案, 出现",
+   "meaning": "vi. 出现, 显得, 来到",
    "frq": 395
   },
   {
@@ -1155,14 +1155,14 @@
    "id": "oxford3000_00165",
    "word": "appoint",
    "phonetic": "/ә'pɒint/",
-   "meaning": "vt. 任命, 指定, 下令 [法] 派, 派任, 任命",
+   "meaning": "vt. 任命, 指定, 下令",
    "frq": 3172
   },
   {
    "id": "oxford3000_00166",
    "word": "appointment",
    "phonetic": "/ә'pɒintmәnt/",
-   "meaning": "n. 约会, 委任的职位, 委派 [经] 任命, 派, 指定",
+   "meaning": "n. 约会, 委任的职位, 委派",
    "frq": 3021
   },
   {
@@ -1183,7 +1183,7 @@
    "id": "oxford3000_00169",
    "word": "appropriate",
    "phonetic": "/ә'prәupriәt/",
-   "meaning": "a. 适当的 [经] 适当的, 拨出, 占用",
+   "meaning": "a. 适当的",
    "frq": 1493
   },
   {
@@ -1218,7 +1218,7 @@
    "id": "oxford3000_00174",
    "word": "approximately",
    "phonetic": "/ә'prɒksimәtli/",
-   "meaning": "adv. 大约, 大致, 近于 [经] 大约, 近似",
+   "meaning": "adv. 大约, 大致, 近于",
    "frq": 2365
   },
   {
@@ -1267,14 +1267,14 @@
    "id": "oxford3000_00181",
    "word": "armed",
    "phonetic": "/ɑ:md/",
-   "meaning": "a. 有扶手的, 武装的, 有防卫器官的 [法] 武装的, 持械的, \"F带武器的",
+   "meaning": "a. 有扶手的, 武装的, 有防卫器官的",
    "frq": 2580
   },
   {
    "id": "oxford3000_00182",
    "word": "arms",
    "phonetic": "/ɑ:mz/",
-   "meaning": "n. 武器, 军事行动 [机] 武器, 军械, 枪械",
+   "meaning": "n. 武器, 军事行动",
    "frq": 0
   },
   {
@@ -1316,7 +1316,7 @@
    "id": "oxford3000_00188",
    "word": "arrival",
    "phonetic": "/ә'raivl/",
-   "meaning": "n. 到达, 抵达, 到达者 [经] 到达, 到达物",
+   "meaning": "n. 到达, 抵达, 到达者",
    "frq": 3194
   },
   {
@@ -1379,7 +1379,7 @@
    "id": "oxford3000_00197",
    "word": "as",
    "phonetic": "/æz/",
-   "meaning": "adv. 同样地, 例如 prep. 做为, 当作 conj. 当...之时, 以...的方式, 像...一样, 因为 高级系统, 先进系统, 辅助存储器, 自治系统",
+   "meaning": "adv. 同样地, 例如 prep. 做为, 当作 conj. 当...之时, 以...的方式, 像...一样, 因为",
    "frq": 33
   },
   {
@@ -1428,7 +1428,7 @@
    "id": "oxford3000_00204",
    "word": "assistance",
    "phonetic": "/ә'sistәns/",
-   "meaning": "n. 协助, 援助 [经] 援助, 帮助",
+   "meaning": "n. 协助, 援助",
    "frq": 2081
   },
   {
@@ -1463,7 +1463,7 @@
    "id": "oxford3000_00209",
    "word": "assure",
    "phonetic": "/ә'ʃuә/",
-   "meaning": "vt. 保证, 使确信, 弄清楚, 担保 [法] 确信, 保证, 保障",
+   "meaning": "vt. 保证, 使确信, 弄清楚, 担保",
    "frq": 2571
   },
   {
@@ -1491,7 +1491,7 @@
    "id": "oxford3000_00213",
    "word": "attach",
    "phonetic": "/ә'tætʃ/",
-   "meaning": "vt. 附上, 使依附, 使附属, 使喜爱, 系, 缚 vi. 附属, 归属, 联系在一起 挂接服务器命令, 关联, 挂接, 附加",
+   "meaning": "vt. 附上, 使依附, 使附属, 使喜爱, 系, 缚 vi. 附属, 归属, 联系在一起",
    "frq": 2320
   },
   {
@@ -1547,7 +1547,7 @@
    "id": "oxford3000_00221",
    "word": "attorney",
    "phonetic": "/ә'tә:ni/",
-   "meaning": "n. 代理人, 律师 [经] 律师, 代理人",
+   "meaning": "n. 代理人, 律师",
    "frq": 1069
   },
   {
@@ -1568,14 +1568,14 @@
    "id": "oxford3000_00224",
    "word": "attractive",
    "phonetic": "/ә'træktiv/",
-   "meaning": "a. 吸引人的, 有魅力的 [法] 有吸引力的, 有迷惑力的",
+   "meaning": "a. 吸引人的, 有魅力的",
    "frq": 2811
   },
   {
    "id": "oxford3000_00225",
    "word": "audience",
    "phonetic": "/'ɒ:diәns/",
-   "meaning": "n. 听众, 观众, 读者 [法] 听讼, 观众, 听众",
+   "meaning": "n. 听众, 观众, 读者",
    "frq": 1074
   },
   {
@@ -1596,14 +1596,14 @@
    "id": "oxford3000_00228",
    "word": "author",
    "phonetic": "/'ɒ:θә/",
-   "meaning": "n. 作家, 作家的著作, 创始人 [法] 作者, 著作人, 本人",
+   "meaning": "n. 作家, 作家的著作, 创始人",
    "frq": 685
   },
   {
    "id": "oxford3000_00229",
    "word": "authority",
    "phonetic": "/ɒ:'θɒriti/",
-   "meaning": "n. 权力, 当权者, 当局, 权威, 专家 [经] 代理权, 授权, 权威",
+   "meaning": "n. 权力, 当权者, 当局, 权威, 专家",
    "frq": 832
   },
   {
@@ -1645,7 +1645,7 @@
    "id": "oxford3000_00235",
    "word": "avoid",
    "phonetic": "/ә'vɒid/",
-   "meaning": "vt. 避免, 防止, 撤消 [法] 避免, 回避, 躲开",
+   "meaning": "vt. 避免, 防止, 撤消",
    "frq": 908
   },
   {
@@ -1743,7 +1743,7 @@
    "id": "oxford3000_00249",
    "word": "bacteria",
    "phonetic": "/bæk'tiәriә/",
-   "meaning": "pl. 细菌 细菌, [无芽胞]杆菌",
+   "meaning": "pl. 细菌 细菌",
    "frq": 3611
   },
   {
@@ -1771,7 +1771,7 @@
    "id": "oxford3000_00253",
    "word": "baggage",
    "phonetic": "/'bægidʒ/",
-   "meaning": "n. 行李 [经] 行李",
+   "meaning": "n. 行李",
    "frq": 7286
   },
   {
@@ -1827,7 +1827,7 @@
    "id": "oxford3000_00261",
    "word": "bar",
    "phonetic": "/bɑ:/",
-   "meaning": "n. 条, 棒, 酒吧, 栅, 障碍物 vt. 禁止, 阻挡, 妨碍 棒形图",
+   "meaning": "n. 条, 棒, 酒吧, 栅, 障碍物 vt. 禁止, 阻挡, 妨碍",
    "frq": 991
   },
   {
@@ -1855,7 +1855,7 @@
    "id": "oxford3000_00265",
    "word": "basic",
    "phonetic": "/'beisik/",
-   "meaning": "n. 基本原理, 要素, 基本规律 a. 基本的, 碱性的 (计算机)BASIC语言",
+   "meaning": "n. 基本原理, 要素, 基本规律 a. 基本的, 碱性的 BASIC语言",
    "frq": 1144
   },
   {
@@ -2079,7 +2079,7 @@
    "id": "oxford3000_00297",
    "word": "bell",
    "phonetic": "/bel/",
-   "meaning": "n. 铃, 钟 响铃命令",
+   "meaning": "n. 铃, 钟",
    "frq": 2646
   },
   {
@@ -2156,7 +2156,7 @@
    "id": "oxford3000_00308",
    "word": "betting",
    "phonetic": "/'betiŋ/",
-   "meaning": "n. 打赌 [法] 打赌, 赌博",
+   "meaning": "n. 打赌",
    "frq": 16416
   },
   {
@@ -2429,7 +2429,7 @@
    "id": "oxford3000_00347",
    "word": "boring",
    "phonetic": "/'bɒ:riŋ/",
-   "meaning": "a. 烦人的, 无聊的, 无趣的 [机] 成孔期, 搪孔",
+   "meaning": "a. 烦人的, 无聊的, 无趣的",
    "frq": 4915
   },
   {
@@ -2499,7 +2499,7 @@
    "id": "oxford3000_00357",
    "word": "boy",
    "phonetic": "/bɒi/",
-   "meaning": "n. 男孩 [法] 男孩, 少年, 儿子",
+   "meaning": "n. 男孩",
    "frq": 382
   },
   {
@@ -2548,7 +2548,7 @@
    "id": "oxford3000_00364",
    "word": "break",
    "phonetic": "/breik/",
-   "meaning": "n. 休息, 中断, 破裂处, 绝交, 破晓, 突变 vt. 打破, 弄破, 弄坏, 破坏, 违反, 打断, 削弱, 放弃 vi. 破碎, 决裂, 破晓, 突变, 变弱, 暂停 n. 分隔符 分隔符; 中断; DOS内部命令:设定扫描中断按键的时机",
+   "meaning": "n. 休息, 中断, 破裂处, 绝交, 破晓, 突变 vt. 打破, 弄破, 弄坏, 破坏, 违反, 打断, 削弱, 放弃 vi. 破碎, 决裂, 破晓, 突变, 变弱, 暂停 n. 分隔符 分隔符; 中断",
    "frq": 494
   },
   {
@@ -2639,7 +2639,7 @@
    "id": "oxford3000_00377",
    "word": "brilliant",
    "phonetic": "/'briljәnt/",
-   "meaning": "a. 光辉的, 灿烂的, 有才气的 [机] 亮的",
+   "meaning": "a. 光辉的, 灿烂的, 有才气的",
    "frq": 3159
   },
   {
@@ -2723,7 +2723,7 @@
    "id": "oxford3000_00389",
    "word": "building",
    "phonetic": "/'bildiŋ/",
-   "meaning": "n. 建筑物, 建筑 [法] 营造, 建筑, 建筑物",
+   "meaning": "n. 建筑物, 建筑",
    "frq": 501
   },
   {
@@ -2786,7 +2786,7 @@
    "id": "oxford3000_00398",
    "word": "business",
    "phonetic": "/'biznis/",
-   "meaning": "n. 生意, 事情, 业务, 商业, 商行, 职责 [经] 企业, 商业, 营业",
+   "meaning": "n. 生意, 事情, 业务, 商业, 商行, 职责",
    "frq": 246
   },
   {
@@ -2835,7 +2835,7 @@
    "id": "oxford3000_00405",
    "word": "buyer",
    "phonetic": "/'baiә/",
-   "meaning": "n. 买主, 买方 [经] 买主, 买方, 买手",
+   "meaning": "n. 买主, 买方",
    "frq": 2953
   },
   {
@@ -2891,14 +2891,14 @@
    "id": "oxford3000_00413",
    "word": "calculation",
    "phonetic": "/.kælkju'leiʃәn/",
-   "meaning": "n. 计算, 考虑, 计算的结果 [经] 计算",
+   "meaning": "n. 计算, 考虑, 计算的结果",
    "frq": 4642
   },
   {
    "id": "oxford3000_00414",
    "word": "call",
    "phonetic": "/kɒ:l/",
-   "meaning": "n. 呼叫, 访问, 打电话, 号召, 召集, 要求 vt. 呼叫, 召集, 打电话 vi. 叫喊, 访问, 叫牌 调用; 呼叫; DOS内部命令:在批处理文件中调用另一个批处理文件",
+   "meaning": "n. 呼叫, 访问, 打电话, 号召, 召集, 要求 vt. 呼叫, 召集, 打电话 vi. 叫喊, 访问, 叫牌 调用; 呼叫",
    "frq": 122
   },
   {
@@ -2968,7 +2968,7 @@
    "id": "oxford3000_00424",
    "word": "candidate",
    "phonetic": "/'kændideit/",
-   "meaning": "n. 候选人, 投考者 [法] 候选, 候补者",
+   "meaning": "n. 候选人, 投考者",
    "frq": 957
   },
   {
@@ -2989,7 +2989,7 @@
    "id": "oxford3000_00427",
    "word": "cap",
    "phonetic": "/kæp/",
-   "meaning": "n. 盖子, 帽子 vt. 戴帽子, 覆盖, 胜过 vi. 脱帽致意 调用程序分析, 容量, 代码分析程序, 计算机辅助生产, 计算机辅助印刷",
+   "meaning": "n. 盖子, 帽子 vt. 戴帽子, 覆盖, 胜过 vi. 脱帽致意",
    "frq": 2306
   },
   {
@@ -3024,14 +3024,14 @@
    "id": "oxford3000_00432",
    "word": "capture",
    "phonetic": "/'kæptʃә/",
-   "meaning": "n. 抓取, 战利品, 捕获之物 vt. 抓取, 获得, 迷住 截获命令",
+   "meaning": "n. 抓取, 战利品, 捕获之物 vt. 抓取, 获得, 迷住",
    "frq": 1715
   },
   {
    "id": "oxford3000_00433",
    "word": "car",
    "phonetic": "/kɑ:/",
-   "meaning": "n. 汽车, 客车 [机] 车",
+   "meaning": "n. 汽车, 客车",
    "frq": 289
   },
   {
@@ -3059,7 +3059,7 @@
    "id": "oxford3000_00437",
    "word": "career",
    "phonetic": "/kә'riә/",
-   "meaning": "n. 事业, 生涯, 成功 [法] 职业, 专业, 履历",
+   "meaning": "n. 事业, 生涯, 成功",
    "frq": 741
   },
   {
@@ -3143,7 +3143,7 @@
    "id": "oxford3000_00449",
    "word": "cat",
    "phonetic": "/kæt/",
-   "meaning": "n. 猫, 恶妇 vi. 呕吐 计算机辅助教育, 计算机辅助测试, 计算机辅助翻译, 计算机辅助排版 计算机辅助教学, 计算机辅助翻译, 计算机辅助排字, 计算机辅助测试",
+   "meaning": "n. 猫, 恶妇 vi. 呕吐",
    "frq": 1775
   },
   {
@@ -3171,7 +3171,7 @@
    "id": "oxford3000_00453",
    "word": "CD",
    "phonetic": "",
-   "meaning": "n. 镭射碟, 镭射唱片 光盘, 压缩盘, 载波检测, DOS内部命令:显示或改变当前目录",
+   "meaning": "n. 镭射碟, 镭射唱片 光盘, 压缩盘, 载波检测",
    "frq": 0
   },
   {
@@ -3185,7 +3185,7 @@
    "id": "oxford3000_00455",
    "word": "ceiling",
    "phonetic": "/'si:liŋ/",
-   "meaning": "n. 天花板 [经] 顶点, 顶线, 上限",
+   "meaning": "n. 天花板",
    "frq": 2641
   },
   {
@@ -3220,7 +3220,7 @@
    "id": "oxford3000_00460",
    "word": "cent",
    "phonetic": "/sent/",
-   "meaning": "n. 分 [经] 美分",
+   "meaning": "n. 分",
    "frq": 0
   },
   {
@@ -3255,14 +3255,14 @@
    "id": "oxford3000_00465",
    "word": "ceremony",
    "phonetic": "/'serimәni/",
-   "meaning": "n. 典礼, 仪式, 礼节 [法] 典礼, 仪式",
+   "meaning": "n. 典礼, 仪式, 礼节",
    "frq": 2670
   },
   {
    "id": "oxford3000_00466",
    "word": "certain",
    "phonetic": "/'sә:tәn/",
-   "meaning": "a. 确定的, 某一个的, 必然的 [法] 确凿的, 无疑的, 可靠的",
+   "meaning": "a. 确定的, 某一个的, 必然的",
    "frq": 577
   },
   {
@@ -3297,7 +3297,7 @@
    "id": "oxford3000_00471",
    "word": "chairman",
    "phonetic": "/'tʃєәmәn/",
-   "meaning": "n. 主席, 会长 [经] 主席",
+   "meaning": "n. 主席, 会长",
    "frq": 1372
   },
   {
@@ -3367,7 +3367,7 @@
    "id": "oxford3000_00481",
    "word": "charity",
    "phonetic": "/'tʃæriti/",
-   "meaning": "n. 慈悲, 博爱, 慈善团体, 施舍 [法] 宽大, 宽恕, 慈善机关",
+   "meaning": "n. 慈悲, 博爱, 慈善团体, 施舍",
    "frq": 3287
   },
   {
@@ -3535,7 +3535,7 @@
    "id": "oxford3000_00505",
    "word": "choice",
    "phonetic": "/tʃɒis/",
-   "meaning": "n. 选择, 精选品, 选择权 a. 精选的, 挑三拣四的, 上等的 DOS内部命令:在批处理文件中 该命令用于提示用户作出选择, 决定批处理文件的流程",
+   "meaning": "n. 选择, 精选品, 选择权 a. 精选的, 挑三拣四的, 上等的",
    "frq": 630
   },
   {
@@ -3591,21 +3591,21 @@
    "id": "oxford3000_00513",
    "word": "citizen",
    "phonetic": "/'sitizn/",
-   "meaning": "n. 市民, 公民 [法] 公民, 国民, 市民",
+   "meaning": "n. 市民, 公民",
    "frq": 1084
   },
   {
    "id": "oxford3000_00514",
    "word": "city",
    "phonetic": "/'siti/",
-   "meaning": "n. 城市, 市 [法] 都市, 城市, 市",
+   "meaning": "n. 城市, 市",
    "frq": 290
   },
   {
    "id": "oxford3000_00515",
    "word": "civil",
    "phonetic": "/'sivәl/",
-   "meaning": "a. 市民的, 公民的, 有礼貌的 [法] 公民的, 国民的, 民用的",
+   "meaning": "a. 市民的, 公民的, 有礼貌的",
    "frq": 1050
   },
   {
@@ -3752,7 +3752,7 @@
    "id": "oxford3000_00536",
    "word": "cloth",
    "phonetic": "/klɒ:θ. klɒθ/",
-   "meaning": "n. 布料, 织品, 布 [建] 布",
+   "meaning": "n. 布料, 织品, 布",
    "frq": 3540
   },
   {
@@ -3787,7 +3787,7 @@
    "id": "oxford3000_00541",
    "word": "CM",
    "phonetic": "",
-   "meaning": "厘米, 中央存储器, 通信多路转换器, 控制标志, 磁心存储器 锔(96号元素)",
+   "meaning": "厘米",
    "frq": 0
   },
   {
@@ -3962,7 +3962,7 @@
    "id": "oxford3000_00566",
    "word": "command",
    "phonetic": "/kә'mɑ:nd/",
-   "meaning": "n. 命令, 指挥, 控制, 部队, 司令部 v. 命令, 指挥, 控制 命令; 指令; DOS外部命令:启动新的命令处理器",
+   "meaning": "n. 命令, 指挥, 控制, 部队, 司令部 v. 命令, 指挥, 控制 命令; 指令",
    "frq": 2378
   },
   {
@@ -3990,7 +3990,7 @@
    "id": "oxford3000_00570",
    "word": "commit",
    "phonetic": "/kә'mit/",
-   "meaning": "vt. 委托(托付), 犯罪, 指派...作战, 使承担义务 [法] 犯, 做, 把...交托给",
+   "meaning": "vt. 委托(托付), 犯罪, 指派...作战, 使承担义务",
    "frq": 1394
   },
   {
@@ -4004,7 +4004,7 @@
    "id": "oxford3000_00572",
    "word": "committee",
    "phonetic": "/kә'miti/",
-   "meaning": "n. 委员会 [经] 委员会",
+   "meaning": "n. 委员会",
    "frq": 1428
   },
   {
@@ -4039,7 +4039,7 @@
    "id": "oxford3000_00577",
    "word": "community",
    "phonetic": "/kә'mju:niti/",
-   "meaning": "n. 社区, 公众, 共有, 共同体 [经] 公众, 共有, 社会",
+   "meaning": "n. 社区, 公众, 共有, 共同体",
    "frq": 296
   },
   {
@@ -4060,7 +4060,7 @@
    "id": "oxford3000_00580",
    "word": "comparison",
    "phonetic": "/kәm'pærisn/",
-   "meaning": "n. 比较, 对照, 比喻 [经] 比较, 对比",
+   "meaning": "n. 比较, 对照, 比喻",
    "frq": 2166
   },
   {
@@ -4074,14 +4074,14 @@
    "id": "oxford3000_00582",
    "word": "competition",
    "phonetic": "/.kɒmpi'tiʃәn/",
-   "meaning": "n. 竞争, 竞赛 [经] 竞争, 竞销, 比赛",
+   "meaning": "n. 竞争, 竞赛",
    "frq": 1345
   },
   {
    "id": "oxford3000_00583",
    "word": "competitive",
    "phonetic": "/kәm'petitiv/",
-   "meaning": "a. 竞争的 [经] 竞争的",
+   "meaning": "a. 竞争的",
    "frq": 2307
   },
   {
@@ -4179,7 +4179,7 @@
    "id": "oxford3000_00597",
    "word": "concerning",
    "phonetic": "/kәn'sә:niŋ/",
-   "meaning": "prep. 关于 [法] 关于",
+   "meaning": "prep. 关于",
    "frq": 3395
   },
   {
@@ -4200,7 +4200,7 @@
    "id": "oxford3000_00600",
    "word": "conclusion",
    "phonetic": "/kәn'klu:ʒәn/",
-   "meaning": "n. 结论, 结尾, 推论 [法] 缔结, 结论, 推论",
+   "meaning": "n. 结论, 结尾, 推论",
    "frq": 1666
   },
   {
@@ -4228,14 +4228,14 @@
    "id": "oxford3000_00604",
    "word": "conference",
    "phonetic": "/'kɒnfәrәns/",
-   "meaning": "n. 会议 [经] 会议, 讨论会, 协商会",
+   "meaning": "n. 会议",
    "frq": 965
   },
   {
    "id": "oxford3000_00605",
    "word": "confidence",
    "phonetic": "/'kɒnfidәns/",
-   "meaning": "n. 信心 [电] 可靠",
+   "meaning": "n. 信心",
    "frq": 1870
   },
   {
@@ -4263,7 +4263,7 @@
    "id": "oxford3000_00609",
    "word": "confined",
    "phonetic": "/kәn'faind/",
-   "meaning": "a. 被限制的, 狭窄的, 在分娩中的, 坐月子的 [法] 有限的, 狭窄的",
+   "meaning": "a. 被限制的, 狭窄的, 在分娩中的, 坐月子的",
    "frq": 20015
   },
   {
@@ -4284,14 +4284,14 @@
    "id": "oxford3000_00612",
    "word": "confront",
    "phonetic": "/kәn'frʌnt/",
-   "meaning": "vt. 使面对, 对抗, 遭遇, 使对质, 比较 [法] 对证, 使对质, 比较",
+   "meaning": "vt. 使面对, 对抗, 遭遇, 使对质, 比较",
    "frq": 2415
   },
   {
    "id": "oxford3000_00613",
    "word": "confuse",
    "phonetic": "/kәn'fju:z/",
-   "meaning": "vt. 使混乱, 使狼狈, 使困惑 [法] 混淆",
+   "meaning": "vt. 使混乱, 使狼狈, 使困惑",
    "frq": 3518
   },
   {
@@ -4354,7 +4354,7 @@
    "id": "oxford3000_00622",
    "word": "consequence",
    "phonetic": "/'kɒnsikwәns/",
-   "meaning": "n. 结果, 重要性 [法] 结果, 后果, 推断",
+   "meaning": "n. 结果, 重要性",
    "frq": 1626
   },
   {
@@ -4389,7 +4389,7 @@
    "id": "oxford3000_00627",
    "word": "consideration",
    "phonetic": "/kәn.sidә'reiʃәn/",
-   "meaning": "n. 考虑, 原因 [法] 考虑, 思考, 报酬",
+   "meaning": "n. 考虑, 原因",
    "frq": 2487
   },
   {
@@ -4431,7 +4431,7 @@
    "id": "oxford3000_00633",
    "word": "consumer",
    "phonetic": "/kәn'sju:mә/",
-   "meaning": "n. 消费者 [经] 消费者, 用户",
+   "meaning": "n. 消费者",
    "frq": 1052
   },
   {
@@ -4508,7 +4508,7 @@
    "id": "oxford3000_00644",
    "word": "continuously",
    "phonetic": "/kәn'tinjuәsli/",
-   "meaning": "adv. 不断地, 连续地 [电] 连续地",
+   "meaning": "adv. 不断地, 连续地",
    "frq": 6940
   },
   {
@@ -4543,7 +4543,7 @@
    "id": "oxford3000_00649",
    "word": "contribution",
    "phonetic": "/.kɒntri'bju:ʃәn/",
-   "meaning": "n. 捐助, 捐助之物, 贡献 [经] 贡献, 捐款, 补助品",
+   "meaning": "n. 捐助, 捐助之物, 贡献",
    "frq": 1776
   },
   {
@@ -4557,14 +4557,14 @@
    "id": "oxford3000_00651",
    "word": "controlled",
    "phonetic": "/kәn'trәuld/",
-   "meaning": "a. 受约束的, 克制的 [法] 受管制的, 受控制的, 受管辖的",
+   "meaning": "a. 受约束的, 克制的",
    "frq": 7349
   },
   {
    "id": "oxford3000_00652",
    "word": "convenient",
    "phonetic": "/kәn'vi:njәnt/",
-   "meaning": "a. 方便的, 合宜的 [法] 适当的, 合理而可行的, 方便的",
+   "meaning": "a. 方便的, 合宜的",
    "frq": 5368
   },
   {
@@ -4578,14 +4578,14 @@
    "id": "oxford3000_00654",
    "word": "conventional",
    "phonetic": "/kәn'venʃәnl/",
-   "meaning": "a. 传统的, 习惯的, 约定的 [经] 惯例的, 常规的, 传统的",
+   "meaning": "a. 传统的, 习惯的, 约定的",
    "frq": 2554
   },
   {
    "id": "oxford3000_00655",
    "word": "conversation",
    "phonetic": "/.kɒnvә'seiʃәn/",
-   "meaning": "n. 会话, 说话, 交谈 [法] 交谈, 社交, 性交",
+   "meaning": "n. 会话, 说话, 交谈",
    "frq": 1164
   },
   {
@@ -4599,7 +4599,7 @@
    "id": "oxford3000_00657",
    "word": "convince",
    "phonetic": "/kәn'vins/",
-   "meaning": "vt. 说服, 使相信 [法] 使确信, 使信服, 使人认识错误",
+   "meaning": "vt. 说服, 使相信",
    "frq": 2039
   },
   {
@@ -4620,7 +4620,7 @@
    "id": "oxford3000_00660",
    "word": "cookie",
    "phonetic": "/'kuki/",
-   "meaning": "n. 饼干, 小甜点 [建] 糕点",
+   "meaning": "n. 饼干, 小甜点",
    "frq": 3269
   },
   {
@@ -4648,7 +4648,7 @@
    "id": "oxford3000_00664",
    "word": "copy",
    "phonetic": "/'kɒpi/",
-   "meaning": "n. 副本, 摹仿, 一册 v. 复印, 抄袭, 复制 副本; 复制; DOS内部命令:复制文件 将几个文件合并成一个文件, 以及将文件传至外设或在设备之间传送",
+   "meaning": "n. 副本, 摹仿, 一册 v. 复印, 抄袭, 复制 副本; 复制",
    "frq": 1927
   },
   {
@@ -4725,7 +4725,7 @@
    "id": "oxford3000_00675",
    "word": "council",
    "phonetic": "/'kaunsәl/",
-   "meaning": "n. 会议, 委员会 [经] 委员会",
+   "meaning": "n. 会议, 委员会",
    "frq": 2612
   },
   {
@@ -4746,7 +4746,7 @@
    "id": "oxford3000_00678",
    "word": "country",
    "phonetic": "/'kʌntri/",
-   "meaning": "n. 国家, 乡村, 地区, 故乡 a. 乡下的, 农村的 DOS外部命令:用于设定国家代码, 包括日期时间及货币格式",
+   "meaning": "n. 国家, 乡村, 地区, 故乡 a. 乡下的, 农村的",
    "frq": 166
   },
   {
@@ -4795,7 +4795,7 @@
    "id": "oxford3000_00685",
    "word": "cousin",
    "phonetic": "/'kʌzәn/",
-   "meaning": "n. 堂兄弟姊妹, 表兄弟姊妹 [法] 同辈表亲或堂亲",
+   "meaning": "n. 堂兄弟姊妹, 表兄弟姊妹",
    "frq": 2714
   },
   {
@@ -4809,7 +4809,7 @@
    "id": "oxford3000_00687",
    "word": "covered",
    "phonetic": "/'kʌvәd/",
-   "meaning": "a. 隐蔽着的, 掩藏着的, 有屋顶的 [建] 涂抹了的, 覆盖了的, 掩盖了的",
+   "meaning": "a. 隐蔽着的, 掩藏着的, 有屋顶的",
    "frq": 9218
   },
   {
@@ -4837,7 +4837,7 @@
    "id": "oxford3000_00691",
    "word": "cracked",
    "phonetic": "/krækt/",
-   "meaning": "a. 破碎的, 破裂的, 声音嘶哑的 [建] 有裂缝的, 裂化的",
+   "meaning": "a. 破碎的, 破裂的, 声音嘶哑的",
    "frq": 9308
   },
   {
@@ -4893,7 +4893,7 @@
    "id": "oxford3000_00699",
    "word": "crime",
    "phonetic": "/kraim/",
-   "meaning": "n. 犯罪, 罪行, 罪恶 [法] 犯罪, 罪, 罪恶",
+   "meaning": "n. 犯罪, 罪行, 罪恶",
    "frq": 828
   },
   {
@@ -4935,7 +4935,7 @@
    "id": "oxford3000_00705",
    "word": "criticism",
    "phonetic": "/'kritisizm/",
-   "meaning": "n. 批评, 评论, 非难 [法] 批判, 批评, 评论",
+   "meaning": "n. 批评, 评论, 非难",
    "frq": 2093
   },
   {
@@ -4991,7 +4991,7 @@
    "id": "oxford3000_00713",
    "word": "cruel",
    "phonetic": "/'kru:әl/",
-   "meaning": "a. 残酷的, 令人极痛苦的 [法] 残忍的, 残酷的",
+   "meaning": "a. 残酷的, 令人极痛苦的",
    "frq": 4762
   },
   {
@@ -5138,7 +5138,7 @@
    "id": "oxford3000_00734",
    "word": "customs",
    "phonetic": "",
-   "meaning": "n. 海关, 关卡, 关税 [经] 关税, 海关",
+   "meaning": "n. 海关, 关卡, 关税",
    "frq": 0
   },
   {
@@ -5159,7 +5159,7 @@
    "id": "oxford3000_00737",
    "word": "cycling",
    "phonetic": "/'saikliŋ/",
-   "meaning": "n. 骑脚踏车兜风, 骑脚踏车消遣 [机] 循环操作",
+   "meaning": "n. 骑脚踏车兜风, 骑脚踏车消遣",
    "frq": 8200
   },
   {
@@ -5208,21 +5208,21 @@
    "id": "oxford3000_00744",
    "word": "dancing",
    "phonetic": "/'dænsiŋ/",
-   "meaning": "n. 舞蹈 [建] 跳动的",
+   "meaning": "n. 舞蹈",
    "frq": 4709
   },
   {
    "id": "oxford3000_00745",
    "word": "danger",
    "phonetic": "/'deindʒә/",
-   "meaning": "n. 危险, 威胁 [法] 危险, 危险物, 危机",
+   "meaning": "n. 危险, 威胁",
    "frq": 1546
   },
   {
    "id": "oxford3000_00746",
    "word": "dangerous",
    "phonetic": "/'deindʒәrәs/",
-   "meaning": "a. 危险的 [法] 危险的, 危害的",
+   "meaning": "a. 危险的",
    "frq": 1457
   },
   {
@@ -5243,7 +5243,7 @@
    "id": "oxford3000_00749",
    "word": "data",
    "phonetic": "/'deitә/",
-   "meaning": "pl. 资料, 数据 数据; DOS内部命令:用于显示或设定系统的日期",
+   "meaning": "pl. 资料, 数据 数据",
    "frq": 559
   },
   {
@@ -5313,7 +5313,7 @@
    "id": "oxford3000_00759",
    "word": "debt",
    "phonetic": "/det/",
-   "meaning": "n. 债务, 罪过 [经] 借款, 欠款, 债务",
+   "meaning": "n. 债务, 罪过",
    "frq": 1871
   },
   {
@@ -5418,14 +5418,14 @@
    "id": "oxford3000_00774",
    "word": "defence",
    "phonetic": "/di'fens/",
-   "meaning": "n. 防卫, 防卫设备 [经] (诉讼程序中的)辩护",
+   "meaning": "n. 防卫, 防卫设备",
    "frq": 21674
   },
   {
    "id": "oxford3000_00775",
    "word": "defend",
    "phonetic": "/di'fend/",
-   "meaning": "vt. 防护, 辩护, 防卫 [法] 作...的辩护律师, 辩护, 为...答辩",
+   "meaning": "vt. 防护, 辩护, 防卫",
    "frq": 1750
   },
   {
@@ -5439,7 +5439,7 @@
    "id": "oxford3000_00777",
    "word": "definite",
    "phonetic": "/'definit/",
-   "meaning": "a. 明确的, 一定的 [法] 明确的, 确切的, 一定的",
+   "meaning": "a. 明确的, 一定的",
    "frq": 6780
   },
   {
@@ -5509,7 +5509,7 @@
    "id": "oxford3000_00787",
    "word": "deliver",
    "phonetic": "/di'livә/",
-   "meaning": "vt. 递送, 陈述, 释放, 发表, 引渡, 投递, 交付 [经] 交运",
+   "meaning": "vt. 递送, 陈述, 释放, 发表, 引渡, 投递, 交付",
    "frq": 1288
   },
   {
@@ -5558,7 +5558,7 @@
    "id": "oxford3000_00794",
    "word": "departure",
    "phonetic": "/di'pɑ:tʃә/",
-   "meaning": "n. 离开, 出发, 违背, 偏离 [经] 启运",
+   "meaning": "n. 离开, 出发, 违背, 偏离",
    "frq": 3867
   },
   {
@@ -5621,7 +5621,7 @@
    "id": "oxford3000_00803",
    "word": "description",
    "phonetic": "/di'skripʃәn/",
-   "meaning": "n. 描述, 说明, 种类 [经] 说明书(物品), 品名种类, 货物名称",
+   "meaning": "n. 描述, 说明, 种类",
    "frq": 2171
   },
   {
@@ -5635,7 +5635,7 @@
    "id": "oxford3000_00805",
    "word": "deserted",
    "phonetic": "/di'zә:tid/",
-   "meaning": "a. 被遗弃的, 废弃的 [法] 被遗弃的, 无人的, 放弃的",
+   "meaning": "a. 被遗弃的, 废弃的",
    "frq": 9992
   },
   {
@@ -5712,7 +5712,7 @@
    "id": "oxford3000_00816",
    "word": "detailed",
    "phonetic": "/'di:teild/",
-   "meaning": "a. 详细的, 复杂的 [法] 详细的, 详尽的",
+   "meaning": "a. 详细的, 复杂的",
    "frq": 3125
   },
   {
@@ -5754,7 +5754,7 @@
    "id": "oxford3000_00822",
    "word": "device",
    "phonetic": "/di'vais/",
-   "meaning": "n. 装置, 设计, 策略, 发明物, 设备 设备; DOS内部命令:该命令要求DOS安装一个设备驱动程序",
+   "meaning": "n. 装置, 设计, 策略, 发明物, 设备 设备",
    "frq": 1507
   },
   {
@@ -5789,7 +5789,7 @@
    "id": "oxford3000_00827",
    "word": "diary",
    "phonetic": "/'daiәri/",
-   "meaning": "n. 日记 [经] 日记簿",
+   "meaning": "n. 日记",
    "frq": 4334
   },
   {
@@ -5824,7 +5824,7 @@
    "id": "oxford3000_00832",
    "word": "different",
    "phonetic": "/'difәrәnt/",
-   "meaning": "a. 不同的 [机] 差动, 微分的, 差速器",
+   "meaning": "a. 不同的",
    "frq": 237
   },
   {
@@ -5922,14 +5922,14 @@
    "id": "oxford3000_00846",
    "word": "disagree",
    "phonetic": "/.disә'gri:/",
-   "meaning": "vi. 不一致, 不适宜 [法] 抵触, 不同意, 争执",
+   "meaning": "vi. 不一致, 不适宜",
    "frq": 2679
   },
   {
    "id": "oxford3000_00847",
    "word": "disagreement",
    "phonetic": "/.disә'gri:mәnt/",
-   "meaning": "n. 不合, 争论, 不一致 [法] 不一致, 不同意, 陪审团的意见不一",
+   "meaning": "n. 不合, 争论, 不一致",
    "frq": 5117
   },
   {
@@ -6027,7 +6027,7 @@
    "id": "oxford3000_00861",
    "word": "discovery",
    "phonetic": "/dis'kʌvәri/",
-   "meaning": "n. 发现, 被发现的事物 [法] 要求告知, 发现, 发觉",
+   "meaning": "n. 发现, 被发现的事物",
    "frq": 2227
   },
   {
@@ -6048,7 +6048,7 @@
    "id": "oxford3000_00864",
    "word": "disease",
    "phonetic": "/di'zi:z/",
-   "meaning": "n. 疾病, 弊病 [疾]病",
+   "meaning": "n. 疾病, 弊病",
    "frq": 775
   },
   {
@@ -6083,7 +6083,7 @@
    "id": "oxford3000_00869",
    "word": "dishonest",
    "phonetic": "/dis'ɒnist/",
-   "meaning": "a. 不诚实的 [法] 不忠实的, 不诚实的, 欺诈的",
+   "meaning": "a. 不诚实的",
    "frq": 12320
   },
   {
@@ -6146,7 +6146,7 @@
    "id": "oxford3000_00878",
    "word": "distribute",
    "phonetic": "/di'stribju:t/",
-   "meaning": "vt. 分配, 散布, 分发 [经] 分配, 分发",
+   "meaning": "vt. 分配, 散布, 分发",
    "frq": 2944
   },
   {
@@ -6167,7 +6167,7 @@
    "id": "oxford3000_00881",
    "word": "disturb",
    "phonetic": "/dis'tә:b/",
-   "meaning": "vt. 扰乱, 妨碍, 使不安 [法] 滋扰, 扰乱",
+   "meaning": "vt. 扰乱, 妨碍, 使不安",
    "frq": 4565
   },
   {
@@ -6237,7 +6237,7 @@
    "id": "oxford3000_00891",
    "word": "dollar",
    "phonetic": "/'dɒlә/",
-   "meaning": "n. 美元, 元(加、澳等国货币单位) [经] 纯经济的, 美元, 元",
+   "meaning": "n. 美元, 元(加、澳等国货币单位)",
    "frq": 0
   },
   {
@@ -6524,7 +6524,7 @@
    "id": "oxford3000_00932",
    "word": "dying",
    "phonetic": "/'daiiŋ/",
-   "meaning": "a. 垂死的 [法] 快要死的, 垂死的, 临终的",
+   "meaning": "a. 垂死的",
    "frq": 4582
   },
   {
@@ -6608,7 +6608,7 @@
    "id": "oxford3000_00944",
    "word": "economic",
    "phonetic": "/.i:kә'nɒmik/",
-   "meaning": "a. 经济上的, 实用的, 节省的 [经] 经济的",
+   "meaning": "a. 经济上的, 实用的, 节省的",
    "frq": 453
   },
   {
@@ -6741,7 +6741,7 @@
    "id": "oxford3000_00963",
    "word": "election",
    "phonetic": "/i'lekʃәn/",
-   "meaning": "n. 选举, 当选, 选择权 [法] 选举, 当选",
+   "meaning": "n. 选举, 当选, 选择权",
    "frq": 801
   },
   {
@@ -6916,14 +6916,14 @@
    "id": "oxford3000_00988",
    "word": "employer",
    "phonetic": "/im'plɒiә/",
-   "meaning": "n. 雇主, 老板 [经] 雇主, 业主",
+   "meaning": "n. 雇主, 老板",
    "frq": 2297
   },
   {
    "id": "oxford3000_00989",
    "word": "employment",
    "phonetic": "/im'plɒimәnt/",
-   "meaning": "n. 雇用, 职业, 工作 [经] 职业, 雇用, 职工招请",
+   "meaning": "n. 雇用, 职业, 工作",
    "frq": 2534
   },
   {
@@ -6951,14 +6951,14 @@
    "id": "oxford3000_00993",
    "word": "encourage",
    "phonetic": "/in'kʌridʒ/",
-   "meaning": "vt. 鼓励, 支持, 激励 [法] 怂恿, 煽动, 助长",
+   "meaning": "vt. 鼓励, 支持, 激励",
    "frq": 1184
   },
   {
    "id": "oxford3000_00994",
    "word": "encouragement",
    "phonetic": "/in'kʌridʒmәnt/",
-   "meaning": "n. 鼓励, 激励, 奖励 [法] 怂恿, 煽动, 助长",
+   "meaning": "n. 鼓励, 激励, 奖励",
    "frq": 6193
   },
   {
@@ -7028,7 +7028,7 @@
    "id": "oxford3000_01004",
    "word": "enjoy",
    "phonetic": "/in'dʒɒi/",
-   "meaning": "vt. 享受, 喜欢, 欣赏 [法] 享受, 享有, 获得某种利益",
+   "meaning": "vt. 享受, 喜欢, 欣赏",
    "frq": 881
   },
   {
@@ -7042,7 +7042,7 @@
    "id": "oxford3000_01006",
    "word": "enjoyment",
    "phonetic": "/in'dʒɒimәnt/",
-   "meaning": "n. 享乐, 快乐, 享受 [经] 使用权",
+   "meaning": "n. 享乐, 快乐, 享受",
    "frq": 7629
   },
   {
@@ -7063,14 +7063,14 @@
    "id": "oxford3000_01009",
    "word": "enquiry",
    "phonetic": "/in'kwaiәri/",
-   "meaning": "n. 询问 [经] 询价, 询盘",
+   "meaning": "n. 询问",
    "frq": 24159
   },
   {
    "id": "oxford3000_01010",
    "word": "ensure",
    "phonetic": "/in'ʃuә/",
-   "meaning": "vt. 确定, 保证, 担保, 保护 [经] 确保, 确定",
+   "meaning": "vt. 确定, 保证, 担保, 保护",
    "frq": 1754
   },
   {
@@ -7140,7 +7140,7 @@
    "id": "oxford3000_01020",
    "word": "entitle",
    "phonetic": "/in'taitl/",
-   "meaning": "vt. 给...权利, 取名为, 给予名称, 叫做 [法] 给...权利, 使有资格, 称呼",
+   "meaning": "vt. 给...权利, 取名为, 给予名称, 叫做",
    "frq": 3465
   },
   {
@@ -7175,7 +7175,7 @@
    "id": "oxford3000_01025",
    "word": "environmental",
    "phonetic": "/in.vaiәrәn'mentәl/",
-   "meaning": "a. 周围的, 环境的 [经] 环境的, 环保的",
+   "meaning": "a. 周围的, 环境的",
    "frq": 819
   },
   {
@@ -7259,7 +7259,7 @@
    "id": "oxford3000_01037",
    "word": "estate",
    "phonetic": "/i'steit/",
-   "meaning": "n. 不动产, (人生的)阶段, 阶层, 财产 [经] 房地产, 遗产, 财产",
+   "meaning": "n. 不动产, (人生的)阶段, 阶层, 财产",
    "frq": 1778
   },
   {
@@ -7280,7 +7280,7 @@
    "id": "oxford3000_01040",
    "word": "even",
    "phonetic": "/'i:vәn/",
-   "meaning": "a. 平坦的, 相等的, 连贯的, 均等的, 公平的, 偶数的, 平均的, 平衡的, 恰好的 vt. 使平坦, 使相等 vi. 变平, 成为相等 adv. 甚至, 实际上, 完全, 十分 n. 偶数, 偶校验 偶数, 偶校验",
+   "meaning": "a. 平坦的, 相等的, 连贯的, 均等的, 公平的, 偶数的, 平均的, 平衡的, 恰好的 vt. 使平坦, 使相等 vi. 变平, 成为相等 adv. 甚至, 实际上, 完全, 十分 n. 偶数",
    "frq": 107
   },
   {
@@ -7343,7 +7343,7 @@
    "id": "oxford3000_01049",
    "word": "evidence",
    "phonetic": "/'evidәns/",
-   "meaning": "n. 根据, 证据, 迹象 [经] 证据, 凭证",
+   "meaning": "n. 根据, 证据, 迹象",
    "frq": 606
   },
   {
@@ -7462,7 +7462,7 @@
    "id": "oxford3000_01066",
    "word": "exciting",
    "phonetic": "/ik'saitiŋ/",
-   "meaning": "a. 令人兴奋的, 刺激的 [电] 激磁",
+   "meaning": "a. 令人兴奋的, 刺激的",
    "frq": 2926
   },
   {
@@ -7525,21 +7525,21 @@
    "id": "oxford3000_01075",
    "word": "existence",
    "phonetic": "/ig'zistәns/",
-   "meaning": "n. 存在, 生存 [法] 存在, 存在状态, 实体",
+   "meaning": "n. 存在, 生存",
    "frq": 2213
   },
   {
    "id": "oxford3000_01076",
    "word": "exit",
    "phonetic": "/'eksit/",
-   "meaning": "n. 出口, 退场, 离去, 去世 vi. 退出, 脱离, 去世 退出; DOS内部命令:本命令用于退出当前的命令处理器(COMMAND.COM) 恢复前一个命令处理器",
+   "meaning": "n. 出口, 退场, 离去, 去世 vi. 退出, 脱离, 去世 退出",
    "frq": 3798
   },
   {
    "id": "oxford3000_01077",
    "word": "expand",
    "phonetic": "/ik'spænd/",
-   "meaning": "vt. 使膨胀, 详述, 扩张 vi. 张开, 发展 vt. 展开 vi. 展开 展开; DOS外部命令:将原始DOS磁盘上的压缩文件解压缩并拷贝到硬盘上",
+   "meaning": "vt. 使膨胀, 详述, 扩张 vi. 张开, 发展 vt. 展开 vi. 展开 展开",
    "frq": 1572
   },
   {
@@ -7567,14 +7567,14 @@
    "id": "oxford3000_01081",
    "word": "expense",
    "phonetic": "/ik'spens/",
-   "meaning": "n. 费用, 代价, 开支, 损失 [经] 费用, 开支, 将支出转为费用",
+   "meaning": "n. 费用, 代价, 开支, 损失",
    "frq": 2137
   },
   {
    "id": "oxford3000_01082",
    "word": "expensive",
    "phonetic": "/ik'spensiv/",
-   "meaning": "a. 贵的, 奢华的, 费用浩大的, 乱化钱的 [经] 高价的, 昂贵的, 浪费的",
+   "meaning": "a. 贵的, 奢华的, 费用浩大的, 乱化钱的",
    "frq": 1664
   },
   {
@@ -7616,7 +7616,7 @@
    "id": "oxford3000_01088",
    "word": "explanation",
    "phonetic": "/.eksplә'neiʃәn/",
-   "meaning": "n. 解释, 说明, 辩解, 表明 [经] 解释, 注释, 说明",
+   "meaning": "n. 解释, 说明, 辩解, 表明",
    "frq": 2054
   },
   {
@@ -7686,7 +7686,7 @@
    "id": "oxford3000_01098",
    "word": "extensive",
    "phonetic": "/ik'stensiv/",
-   "meaning": "a. 广的, 广泛的, 多方面的 [经] 广大的, 扩大的",
+   "meaning": "a. 广的, 广泛的, 多方面的",
    "frq": 2845
   },
   {
@@ -7707,7 +7707,7 @@
    "id": "oxford3000_01101",
    "word": "extraordinary",
    "phonetic": "/ik'strɒ:dәnәri/",
-   "meaning": "a. 非常的, 特别的, 非凡的 [经] 非常的, 特别的, 临时的",
+   "meaning": "a. 非常的, 特别的, 非凡的",
    "frq": 2625
   },
   {
@@ -7763,7 +7763,7 @@
    "id": "oxford3000_01109",
    "word": "factory",
    "phonetic": "/'fæktәri/",
-   "meaning": "n. 工厂, 产生地, 代理店 [经] 工厂, 代理店, 商行在国外的代理处",
+   "meaning": "n. 工厂, 产生地, 代理店",
    "frq": 2132
   },
   {
@@ -7812,7 +7812,7 @@
    "id": "oxford3000_01116",
    "word": "faith",
    "phonetic": "/feiθ/",
-   "meaning": "n. 信心, 信任, 忠实, 保证 [法] 信任, 信仰, 信念",
+   "meaning": "n. 信心, 信任, 忠实, 保证",
    "frq": 1326
   },
   {
@@ -7903,7 +7903,7 @@
    "id": "oxford3000_01129",
    "word": "farmer",
    "phonetic": "/'fɑ:mә/",
-   "meaning": "n. 农夫, 农场主 [法] 农民, 农场主, 承包者",
+   "meaning": "n. 农夫, 农场主",
    "frq": 1589
   },
   {
@@ -8022,7 +8022,7 @@
    "id": "oxford3000_01146",
    "word": "federal",
    "phonetic": "/'fedәrәl/",
-   "meaning": "a. 联邦的, 联合的, 同盟的 [法] 联邦的, 联邦制的, 联盟的",
+   "meaning": "a. 联邦的, 联合的, 同盟的",
    "frq": 493
   },
   {
@@ -8176,14 +8176,14 @@
    "id": "oxford3000_01168",
    "word": "financial",
    "phonetic": "/fai'nænʃәl/",
-   "meaning": "a. 财政的, 金融的 [经] 财政的, 金融的, 财务的",
+   "meaning": "a. 财政的, 金融的",
    "frq": 827
   },
   {
    "id": "oxford3000_01169",
    "word": "find",
    "phonetic": "/faind/",
-   "meaning": "vt. 发现, 感到, 找到, 认为, 得到 vi. 裁决 n. 发现 查找; DOS外部命令:在指定的文件或从键盘输入的文本行中 寻找指定的字符串, 将符合条件的行或行数输出到标准输出设备上",
+   "meaning": "vt. 发现, 感到, 找到, 认为, 得到 vi. 裁决 n. 发现 查找",
    "frq": 95
   },
   {
@@ -8281,7 +8281,7 @@
    "id": "oxford3000_01183",
    "word": "fixed",
    "phonetic": "/fikst/",
-   "meaning": "a. 固定的, 不变的 [法] 固定的, 确定的, 不变的",
+   "meaning": "a. 固定的, 不变的",
    "frq": 4332
   },
   {
@@ -8456,14 +8456,14 @@
    "id": "oxford3000_01208",
    "word": "for",
    "phonetic": "/fɒ:/",
-   "meaning": "prep. 为, 因为, 至于 conj. 因为 DOS批处理命令:对一组参数重复执行指定的命令",
+   "meaning": "prep. 为, 因为, 至于 conj. 因为",
    "frq": 13
   },
   {
    "id": "oxford3000_01209",
    "word": "force",
    "phonetic": "/fɒ:s/",
-   "meaning": "n. 力量, 武力, 势力, 影响力, 军队, 力, 效力 vt. 强迫, 强夺, 推动, 提高 人工转移; 强制",
+   "meaning": "n. 力量, 武力, 势力, 影响力, 军队, 力, 效力 vt. 强迫, 强夺, 推动, 提高; 强制",
    "frq": 372
   },
   {
@@ -8477,7 +8477,7 @@
    "id": "oxford3000_01211",
    "word": "foreign",
    "phonetic": "/'fɒ:rin/",
-   "meaning": "a. 外国的, 外交的, 外省的, 外来的, 不相关的 [机] 外来的",
+   "meaning": "a. 外国的, 外交的, 外省的, 外来的, 不相关的",
    "frq": 689
   },
   {
@@ -8505,7 +8505,7 @@
    "id": "oxford3000_01215",
    "word": "forgive",
    "phonetic": "/fә'giv/",
-   "meaning": "vt. 原谅, 宽恕, 免除 [法] 免除, 宽恕, 原谅",
+   "meaning": "vt. 原谅, 宽恕, 免除",
    "frq": 3595
   },
   {
@@ -8561,7 +8561,7 @@
    "id": "oxford3000_01223",
    "word": "fortune",
    "phonetic": "/'fɒ:tʃәn/",
-   "meaning": "n. 财富, 运气, 兴隆, 大量财产, 好运, 命运 [法] 命运, 财产, 大量财产",
+   "meaning": "n. 财富, 运气, 兴隆, 大量财产, 好运, 命运",
    "frq": 2703
   },
   {
@@ -8603,7 +8603,7 @@
    "id": "oxford3000_01229",
    "word": "freedom",
    "phonetic": "/'fri:dәm/",
-   "meaning": "n. 自由, 坦率, 特权 [法] 自由, 自主, 免除",
+   "meaning": "n. 自由, 坦率, 特权",
    "frq": 1148
   },
   {
@@ -8666,7 +8666,7 @@
    "id": "oxford3000_01238",
    "word": "friend",
    "phonetic": "/frend/",
-   "meaning": "n. 朋友, 支持者, 赞助者 [法] 朋友, 友人, 赞助者",
+   "meaning": "n. 朋友, 支持者, 赞助者",
    "frq": 265
   },
   {
@@ -8953,7 +8953,7 @@
    "id": "oxford3000_01279",
    "word": "generate",
    "phonetic": "/'dʒenәreit/",
-   "meaning": "vt. 产生, 发生, 导致 [电] 产生",
+   "meaning": "vt. 产生, 发生, 导致",
    "frq": 1692
   },
   {
@@ -9107,7 +9107,7 @@
    "id": "oxford3000_01301",
    "word": "GM",
    "phonetic": "",
-   "meaning": "通用汽车公司, 总经理, 导弹 [经] 通用汽车公司",
+   "meaning": "通用汽车公司, 总经理, 导弹",
    "frq": 0
   },
   {
@@ -9156,7 +9156,7 @@
    "id": "oxford3000_01308",
    "word": "goods",
    "phonetic": "/guds/",
-   "meaning": "n. 货物 [经] 货物, 商品, 动产",
+   "meaning": "n. 货物",
    "frq": 0
   },
   {
@@ -9170,7 +9170,7 @@
    "id": "oxford3000_01310",
    "word": "government",
    "phonetic": "/'gʌvәnmәnt/",
-   "meaning": "n. 政府, 内阁 [经] 政府, 政治, 政体",
+   "meaning": "n. 政府, 内阁",
    "frq": 201
   },
   {
@@ -9233,7 +9233,7 @@
    "id": "oxford3000_01319",
    "word": "grand",
    "phonetic": "/grænd/",
-   "meaning": "a. 庄重的, 壮观的, 显赫的, 重大的, 最高的, 雄伟的, 宏大的, 豪华的, 傲慢的 [法] 重大的, 主要的, 伟大的",
+   "meaning": "a. 庄重的, 壮观的, 显赫的, 重大的, 最高的, 雄伟的, 宏大的, 豪华的, 傲慢的",
    "frq": 2237
   },
   {
@@ -9254,7 +9254,7 @@
    "id": "oxford3000_01322",
    "word": "grandfather",
    "phonetic": "/'grændfɑ:ðә/",
-   "meaning": "n. 祖父, 始祖 [电] 原始资料组",
+   "meaning": "n. 祖父, 始祖",
    "frq": 2950
   },
   {
@@ -9380,7 +9380,7 @@
    "id": "oxford3000_01340",
    "word": "growth",
    "phonetic": "/grәuθ/",
-   "meaning": "n. 生长, 栽培, 增长 等比级数",
+   "meaning": "n. 生长, 栽培, 增长",
    "frq": 787
   },
   {
@@ -9422,7 +9422,7 @@
    "id": "oxford3000_01346",
    "word": "guilty",
    "phonetic": "/'gilti/",
-   "meaning": "a. 犯罪的, 有过失的, 自觉有错的, 心虚的 [法] 有罪的, 犯罪的, 自觉有罪的",
+   "meaning": "a. 犯罪的, 有过失的, 自觉有错的, 心虚的",
    "frq": 2061
   },
   {
@@ -9562,7 +9562,7 @@
    "id": "oxford3000_01366",
    "word": "harmless",
    "phonetic": "/'hɑ:mlis/",
-   "meaning": "a. 无害处的, 未受损害的, 无辜的, 无恶意的 [法] 无害的, 无恶意的, 无损害的",
+   "meaning": "a. 无害处的, 未受损害的, 无辜的, 无恶意的",
    "frq": 7615
   },
   {
@@ -9583,7 +9583,7 @@
    "id": "oxford3000_01369",
    "word": "hatred",
    "phonetic": "/'heitrid/",
-   "meaning": "n. 憎恨, 仇恨, 憎恶 [法] 敌意, 憎恨, 憎恶",
+   "meaning": "n. 憎恨, 仇恨, 憎恶",
    "frq": 5252
   },
   {
@@ -9723,7 +9723,7 @@
    "id": "oxford3000_01389",
    "word": "help",
    "phonetic": "/help/",
-   "meaning": "n. 帮忙, 帮助者, 补救办法, 有益的东西 vt. 帮助, 帮忙, 接济, 治疗, 款待 vi. 有用, 救命, 招待 帮助, 帮助程序; DOS外部命令: DOS命令的电子文件帮助程序",
+   "meaning": "n. 帮忙, 帮助者, 补救办法, 有益的东西 vt. 帮助, 帮忙, 接济, 治疗, 款待 vi. 有用, 救命, 招待 帮助, 帮助程序",
    "frq": 167
   },
   {
@@ -9814,14 +9814,14 @@
    "id": "oxford3000_01402",
    "word": "highly",
    "phonetic": "/'haili/",
-   "meaning": "adv. 非常, 非常赞许地 [电] 大大地",
+   "meaning": "adv. 非常, 非常赞许地",
    "frq": 1320
   },
   {
    "id": "oxford3000_01403",
    "word": "highway",
    "phonetic": "/'haiwei/",
-   "meaning": "n. 公路, 大道, 捷径 [法] 公路, 大路",
+   "meaning": "n. 公路, 大道, 捷径",
    "frq": 2583
   },
   {
@@ -9870,7 +9870,7 @@
    "id": "oxford3000_01410",
    "word": "historical",
    "phonetic": "/hi'stɒrikәl/",
-   "meaning": "a. 历史的, 史实的, 历史上的 [法] 历史性的",
+   "meaning": "a. 历史的, 史实的, 历史上的",
    "frq": 1472
   },
   {
@@ -9940,7 +9940,7 @@
    "id": "oxford3000_01420",
    "word": "homework",
    "phonetic": "/'hәumwә:k/",
-   "meaning": "n. 家庭作业, 家里做的工作 [经] 家庭作业",
+   "meaning": "n. 家庭作业, 家里做的工作",
    "frq": 4778
   },
   {
@@ -10199,7 +10199,7 @@
    "id": "oxford3000_01457",
    "word": "if",
    "phonetic": "/if/",
-   "meaning": "conj. 如果, 是否, 无论何时, 假设, 即使 n. 条件 DOS批处理命令:根据所测试的条件决定是否执行另一条命令",
+   "meaning": "conj. 如果, 是否, 无论何时, 假设, 即使 n. 条件",
    "frq": 40
   },
   {
@@ -10220,14 +10220,14 @@
    "id": "oxford3000_01460",
    "word": "illegal",
    "phonetic": "/i'li:gәl/",
-   "meaning": "a. 违法的, 不合规定的 [经] 非法的, 犯规的",
+   "meaning": "a. 违法的, 不合规定的",
    "frq": 2071
   },
   {
    "id": "oxford3000_01461",
    "word": "illegally",
    "phonetic": "",
-   "meaning": "[法] 非法地, 不合法地, 违法地",
+   "meaning": "非法地, 不合法地, 违法地",
    "frq": 6834
   },
   {
@@ -10290,7 +10290,7 @@
    "id": "oxford3000_01470",
    "word": "immoral",
    "phonetic": "/i'mɒrәl/",
-   "meaning": "a. 不道德的, 邪恶的, 放荡的 [法] 不道德的, 道德败坏的, 邪恶的",
+   "meaning": "a. 不道德的, 邪恶的, 放荡的",
    "frq": 9751
   },
   {
@@ -10311,14 +10311,14 @@
    "id": "oxford3000_01473",
    "word": "impatiently",
    "phonetic": "",
-   "meaning": "adv. 不耐烦, 忍受不了, 急躁, [表]急欲, 急切",
+   "meaning": "adv. 不耐烦, 忍受不了, 急躁",
    "frq": 11692
   },
   {
    "id": "oxford3000_01474",
    "word": "implication",
    "phonetic": "/.impli'keiʃәn/",
-   "meaning": "n. 牵连, 含义, 暗示 [法] 推断, 含蓄之意, 暗示",
+   "meaning": "n. 牵连, 含义, 暗示",
    "frq": 2434
   },
   {
@@ -10339,7 +10339,7 @@
    "id": "oxford3000_01477",
    "word": "importance",
    "phonetic": "/im'pɒ:tәns/",
-   "meaning": "n. 重要, 重要性, 重要地位, 自大 [机] 重要, 重要性",
+   "meaning": "n. 重要, 重要性, 重要地位, 自大",
    "frq": 1573
   },
   {
@@ -10444,21 +10444,21 @@
    "id": "oxford3000_01492",
    "word": "include",
    "phonetic": "/in'klu:d/",
-   "meaning": "vt. 包括, 把...算入, 包住 DOS内部命令:在CONFIG.SYS文件的一个配置块中包含另一配置块的内容",
+   "meaning": "vt. 包括, 把...算入, 包住",
    "frq": 292
   },
   {
    "id": "oxford3000_01493",
    "word": "including",
    "phonetic": "",
-   "meaning": "prep. 包含, 包括 [经] 包括, 算入",
+   "meaning": "prep. 包含, 包括",
    "frq": 393
   },
   {
    "id": "oxford3000_01494",
    "word": "income",
    "phonetic": "/'inkʌm/",
-   "meaning": "n. 收入, 收益, 流入 [经] 收益",
+   "meaning": "n. 收入, 收益, 流入",
    "frq": 1138
   },
   {
@@ -10570,14 +10570,14 @@
    "id": "oxford3000_01510",
    "word": "industry",
    "phonetic": "/'indәstri/",
-   "meaning": "n. 勤劳, 工业, 企业, 产业, 有组织的劳动 [经] 工业, 实业",
+   "meaning": "n. 勤劳, 工业, 企业, 产业, 有组织的劳动",
    "frq": 551
   },
   {
    "id": "oxford3000_01511",
    "word": "inevitable",
    "phonetic": "/in'evitәbl/",
-   "meaning": "a. 不可避免的, 必然的 [法] 不可避免的, 无法规避的, 必然的",
+   "meaning": "a. 不可避免的, 必然的",
    "frq": 3561
   },
   {
@@ -10633,7 +10633,7 @@
    "id": "oxford3000_01519",
    "word": "informal",
    "phonetic": "/in'fɒ:mәl/",
-   "meaning": "a. 非正式的, 不拘礼的, 通俗的 [经] 非正式的, 日常使用的",
+   "meaning": "a. 非正式的, 不拘礼的, 通俗的",
    "frq": 4529
   },
   {
@@ -10682,7 +10682,7 @@
    "id": "oxford3000_01526",
    "word": "injured",
    "phonetic": "/'indʒәd/",
-   "meaning": "a. 受伤的, 受损害的, 被触怒的 [法] 受害的, 被害的",
+   "meaning": "a. 受伤的, 受损害的, 被触怒的",
    "frq": 5517
   },
   {
@@ -10752,7 +10752,7 @@
    "id": "oxford3000_01536",
    "word": "install",
    "phonetic": "/in'stɒ:l/",
-   "meaning": "vt. 安装, 安置, 使就职 安装, 安装程序; DOS内部命令:安装常驻程序",
+   "meaning": "vt. 安装, 安置, 使就职 安装, 安装程序",
    "frq": 2505
   },
   {
@@ -10836,7 +10836,7 @@
    "id": "oxford3000_01548",
    "word": "intend",
    "phonetic": "/in'tend/",
-   "meaning": "vt. 计划, 打算, 意思是 [法] 想要, 打算, 意旨",
+   "meaning": "vt. 计划, 打算, 意思是",
    "frq": 1536
   },
   {
@@ -10864,7 +10864,7 @@
    "id": "oxford3000_01552",
    "word": "interested",
    "phonetic": "/'intristid/",
-   "meaning": "a. 感兴趣的 [法] 有利害关系的, 有股份的, 偏私的",
+   "meaning": "a. 感兴趣的",
    "frq": 1280
   },
   {
@@ -10955,7 +10955,7 @@
    "id": "oxford3000_01565",
    "word": "introduce",
    "phonetic": "/.intrә'dju:s/",
-   "meaning": "vt. 介绍, 引入, 采用, 输入 [法] 引进, 输入, 介绍",
+   "meaning": "vt. 介绍, 引入, 采用, 输入",
    "frq": 1225
   },
   {
@@ -10969,14 +10969,14 @@
    "id": "oxford3000_01567",
    "word": "invent",
    "phonetic": "/in'vent/",
-   "meaning": "vt. 发明, 创作, 虚构 [机] 发明",
+   "meaning": "vt. 发明, 创作, 虚构",
    "frq": 3398
   },
   {
    "id": "oxford3000_01568",
    "word": "invention",
    "phonetic": "/in'venʃәn/",
-   "meaning": "n. 发明, 创作能力, 虚构的故事 [经] 发明",
+   "meaning": "n. 发明, 创作能力, 虚构的故事",
    "frq": 4773
   },
   {
@@ -11011,7 +11011,7 @@
    "id": "oxford3000_01573",
    "word": "invitation",
    "phonetic": "/.invi'teiʃәn/",
-   "meaning": "n. 邀请, 请柬, 引诱 [经] 邀请, 招待, 吸引",
+   "meaning": "n. 邀请, 请柬, 引诱",
    "frq": 4072
   },
   {
@@ -11032,7 +11032,7 @@
    "id": "oxford3000_01576",
    "word": "involvement",
    "phonetic": "/in'vɔlvmәnt/",
-   "meaning": "n. 卷入, 牵连, 包含, 困窘 [经] 财政困难, 经济上的困窘",
+   "meaning": "n. 卷入, 牵连, 包含, 困窘",
    "frq": 2311
   },
   {
@@ -11081,7 +11081,7 @@
    "id": "oxford3000_01583",
    "word": "it",
    "phonetic": "/it/",
-   "meaning": "pron. 它 信息论, 输入终端, 智能终端, 内捕获",
+   "meaning": "pron. 它",
    "frq": 10
   },
   {
@@ -11221,7 +11221,7 @@
    "id": "oxford3000_01603",
    "word": "judgement",
    "phonetic": "/'dʒʌdʒmәnt/",
-   "meaning": "n. 审判, 判决, 判断 [经] 判定, 审定, 鉴定",
+   "meaning": "n. 审判, 判决, 判断",
    "frq": 14669
   },
   {
@@ -11291,7 +11291,7 @@
    "id": "oxford3000_01613",
    "word": "K",
    "phonetic": "/kei/",
-   "meaning": "键, 关键字, 千, 千字节 钾(19号元素)",
+   "meaning": "键, 关键字, 千",
    "frq": 0
   },
   {
@@ -11480,7 +11480,7 @@
    "id": "oxford3000_01640",
    "word": "label",
    "phonetic": "/'leibl/",
-   "meaning": "n. 标签, 称号, 商标, 标志 vt. 贴标签于, 标注 标志; 标注; DOS外部命令:用于建立改变或删除磁盘卷标号",
+   "meaning": "n. 标签, 称号, 商标, 标志 vt. 贴标签于, 标注 标志; 标注",
    "frq": 2619
   },
   {
@@ -11634,7 +11634,7 @@
    "id": "oxford3000_01662",
    "word": "lawyer",
    "phonetic": "/'lɒ:jә/",
-   "meaning": "n. 律师 [经] 律师",
+   "meaning": "n. 律师",
    "frq": 816
   },
   {
@@ -11753,14 +11753,14 @@
    "id": "oxford3000_01679",
    "word": "legal",
    "phonetic": "/'li:gәl/",
-   "meaning": "a. 法律的, 法定的, 合法的 [经] 法定权利; 法律(上)的, 合法的",
+   "meaning": "a. 法律的, 法定的, 合法的; 法律(上)的, 合法的",
    "frq": 883
   },
   {
    "id": "oxford3000_01680",
    "word": "legally",
    "phonetic": "/'li:gәli/",
-   "meaning": "adv. 法律上, 合法地 [法] 法律上, 合法地, 法定地",
+   "meaning": "adv. 法律上, 合法地",
    "frq": 4563
   },
   {
@@ -11956,7 +11956,7 @@
    "id": "oxford3000_01708",
    "word": "literature",
    "phonetic": "/'litәrәtʃә/",
-   "meaning": "n. 文学, 文艺, 著作 [经] 广告, 商品介绍等文学",
+   "meaning": "n. 文学, 文艺, 著作",
    "frq": 1549
   },
   {
@@ -12061,7 +12061,7 @@
    "id": "oxford3000_01723",
    "word": "logical",
    "phonetic": "/'lɒdʒikәl/",
-   "meaning": "a. 合乎逻辑的, 合理的 [法] 逻辑的, 符合逻辑的",
+   "meaning": "a. 合乎逻辑的, 合理的",
    "frq": 4569
   },
   {
@@ -12355,7 +12355,7 @@
    "id": "oxford3000_01765",
    "word": "manner",
    "phonetic": "/'mænә/",
-   "meaning": "n. 样子, 礼貌, 风格 [法] 方式, 方法, 样式",
+   "meaning": "n. 样子, 礼貌, 风格",
    "frq": 1818
   },
   {
@@ -12369,7 +12369,7 @@
    "id": "oxford3000_01767",
    "word": "manufacturer",
    "phonetic": "/.mænju'fæktʃәrә/",
-   "meaning": "n. 制造业者, 厂商 [经] 制造人, 制造商, 制造厂",
+   "meaning": "n. 制造业者, 厂商",
    "frq": 2251
   },
   {
@@ -12418,7 +12418,7 @@
    "id": "oxford3000_01774",
    "word": "marketing",
    "phonetic": "/'mɑ:kitiŋ/",
-   "meaning": "n. 行销, 买卖 [经] 推销, 在市场买卖, 销售",
+   "meaning": "n. 行销, 买卖",
    "frq": 2292
   },
   {
@@ -12432,7 +12432,7 @@
    "id": "oxford3000_01776",
    "word": "married",
    "phonetic": "/'mærid/",
-   "meaning": "a. 已婚的, 婚姻的 [法] 结了婚的, 有配偶的, 夫妇的",
+   "meaning": "a. 已婚的, 婚姻的",
    "frq": 1610
   },
   {
@@ -12495,7 +12495,7 @@
    "id": "oxford3000_01785",
    "word": "mathematics",
    "phonetic": "/.mæθә'mætiks/",
-   "meaning": "n. 数学 [机] 数学",
+   "meaning": "n. 数学",
    "frq": 4257
   },
   {
@@ -12530,7 +12530,7 @@
    "id": "oxford3000_01790",
    "word": "mayor",
    "phonetic": "/'mєә/",
-   "meaning": "n. 市长 [法] 市长",
+   "meaning": "n. 市长",
    "frq": 2486
   },
   {
@@ -12565,7 +12565,7 @@
    "id": "oxford3000_01795",
    "word": "means",
    "phonetic": "/mi:nz/",
-   "meaning": "n. 方法, 手段, 工具, 财产, 收入 [经] 方法, 手段, 工具; 意谓",
+   "meaning": "n. 方法, 手段, 工具, 财产, 收入; 意谓",
    "frq": 0
   },
   {
@@ -12593,7 +12593,7 @@
    "id": "oxford3000_01799",
    "word": "meat",
    "phonetic": "/mi:t/",
-   "meaning": "n. 肉, 餐, 食物 [经] 肉类",
+   "meaning": "n. 肉, 餐, 食物",
    "frq": 1788
   },
   {
@@ -12635,7 +12635,7 @@
    "id": "oxford3000_01805",
    "word": "meeting",
    "phonetic": "/'mi:tiŋ/",
-   "meaning": "n. 会议, 会面 [法] 会议, 会谈, 集会",
+   "meaning": "n. 会议, 会面",
    "frq": 772
   },
   {
@@ -12656,7 +12656,7 @@
    "id": "oxford3000_01808",
    "word": "membership",
    "phonetic": "/'membәʃip/",
-   "meaning": "n. 会员的资格, 全体会员, 会员数目 [法] 会员资格, 成员资格, 会籍",
+   "meaning": "n. 会员的资格, 全体会员, 会员数目",
    "frq": 3085
   },
   {
@@ -12677,7 +12677,7 @@
    "id": "oxford3000_01811",
    "word": "mentally",
    "phonetic": "/'mentli/",
-   "meaning": "adv. 心理上, 精神上, 智力上 [法] 精神上, 智力上",
+   "meaning": "adv. 心理上, 精神上, 智力上",
    "frq": 4365
   },
   {
@@ -12789,7 +12789,7 @@
    "id": "oxford3000_01827",
    "word": "mile",
    "phonetic": "/mail/",
-   "meaning": "n. 英里, 很大距离 [机] 英里, 哩",
+   "meaning": "n. 英里, 很大距离",
    "frq": 0
   },
   {
@@ -12810,14 +12810,14 @@
    "id": "oxford3000_01830",
    "word": "milligram",
    "phonetic": "/'miligræm/",
-   "meaning": "n. 毫克 [电] 毫克",
+   "meaning": "n. 毫克",
    "frq": 0
   },
   {
    "id": "oxford3000_01831",
    "word": "millimetre",
    "phonetic": "/'milimi:tә/",
-   "meaning": "n. 毫米 [机] 公厘",
+   "meaning": "n. 毫米",
    "frq": 0
   },
   {
@@ -12859,7 +12859,7 @@
    "id": "oxford3000_01837",
    "word": "ministry",
    "phonetic": "/'ministri/",
-   "meaning": "n. 部, 内阁, 服务 [经] 部",
+   "meaning": "n. 部, 内阁, 服务",
    "frq": 4242
   },
   {
@@ -12901,7 +12901,7 @@
    "id": "oxford3000_01843",
    "word": "missing",
    "phonetic": "/'misiŋ/",
-   "meaning": "a. 不见的, 缺少的 [法] 行踪不明的, 失踪的, 遗失的",
+   "meaning": "a. 不见的, 缺少的",
    "frq": 3499
   },
   {
@@ -12992,7 +12992,7 @@
    "id": "oxford3000_01856",
    "word": "money",
    "phonetic": "/'mʌni/",
-   "meaning": "n. 金钱, 一笔款, 财富, 货币, 金额 [经] 货币, 金钱, 财产",
+   "meaning": "n. 金钱, 一笔款, 财富, 货币, 金额",
    "frq": 232
   },
   {
@@ -13006,7 +13006,7 @@
    "id": "oxford3000_01858",
    "word": "month",
    "phonetic": "/mʌnθ/",
-   "meaning": "n. 月 [经] 月",
+   "meaning": "n. 月",
    "frq": 236
   },
   {
@@ -13041,7 +13041,7 @@
    "id": "oxford3000_01863",
    "word": "more",
    "phonetic": "/mɒ:/",
-   "meaning": "n. 更多 a. 多的, 程度较大的, 更大的 adv. 多, 更多, 进一步 DOS外部命令:显示满屏后自动暂停, 并显示:\"--More--\", 按任意键继续",
+   "meaning": "n. 更多 a. 多的, 程度较大的, 更大的 adv. 多, 更多, 进一步",
    "frq": 81
   },
   {
@@ -13069,7 +13069,7 @@
    "id": "oxford3000_01867",
    "word": "mostly",
    "phonetic": "/'mәustli/",
-   "meaning": "adv. 大概, 大部分, 主要 [经] 大部份",
+   "meaning": "adv. 大概, 大部分, 主要",
    "frq": 1324
   },
   {
@@ -13097,7 +13097,7 @@
    "id": "oxford3000_01871",
    "word": "motorcycle",
    "phonetic": "/'mәutәsaikl/",
-   "meaning": "n. 摩托车 [机] 机动车, 机踏车, 摩托车",
+   "meaning": "n. 摩托车",
    "frq": 6059
   },
   {
@@ -13132,7 +13132,7 @@
    "id": "oxford3000_01876",
    "word": "move",
    "phonetic": "/mu:v/",
-   "meaning": "n. 移动, 迁居, 步骤 vt. 移动, 开动, 感动, 搬(家) vi. 移动, 离开, 运行, 迁移, 摇动, 搬家, 交往, 进展, 脱手 移动; 传送; DOS外部命令:移动文件, 它可将文件移动到指定的地方",
+   "meaning": "n. 移动, 迁居, 步骤 vt. 移动, 开动, 感动, 搬(家) vi. 移动, 离开, 运行, 迁移, 摇动, 搬家, 交往, 进展, 脱手 移动; 传送",
    "frq": 207
   },
   {
@@ -13153,7 +13153,7 @@
    "id": "oxford3000_01879",
    "word": "moving",
    "phonetic": "/'mu:viŋ/",
-   "meaning": "a. 动人的, 令人感动的, 鼓动的, 原动的, [无比较级]活动的, 转动的",
+   "meaning": "a. 动人的, 令人感动的, 鼓动的, 原动的",
    "frq": 6132
   },
   {
@@ -13314,14 +13314,14 @@
    "id": "oxford3000_01902",
    "word": "nation",
    "phonetic": "/'neiʃәn/",
-   "meaning": "n. 国家, 民族 [法] 民族, 国家",
+   "meaning": "n. 国家, 民族",
    "frq": 412
   },
   {
    "id": "oxford3000_01903",
    "word": "national",
    "phonetic": "/'næʃәnәl/",
-   "meaning": "a. 国家的, 国立的, 全国性的, 民族的 [经] 全国性的, 国家的, 国民的",
+   "meaning": "a. 国家的, 国立的, 全国性的, 民族的",
    "frq": 231
   },
   {
@@ -13489,7 +13489,7 @@
    "id": "oxford3000_01927",
    "word": "net",
    "phonetic": "/net/",
-   "meaning": "n. 网, 网状物, 罗网, 净利, 净价 a. 净的, 最终的 vt. 用网捕, 撒网, 净赚, 得到 vi. 编网 网络, 网络分析程序",
+   "meaning": "n. 网, 网状物, 罗网, 净利, 净价 a. 净的, 最终的 vt. 用网捕, 撒网, 净赚, 得到 vi. 编网 网络, 网络",
    "frq": 2884
   },
   {
@@ -13503,7 +13503,7 @@
    "id": "oxford3000_01929",
    "word": "never",
    "phonetic": "/'nevә/",
-   "meaning": "adv. 从不, 决不, 不曾 [法] 永不, 决不, 从来没有",
+   "meaning": "adv. 从不, 决不, 不曾",
    "frq": 138
   },
   {
@@ -13517,7 +13517,7 @@
    "id": "oxford3000_01931",
    "word": "new",
    "phonetic": "/nju:/",
-   "meaning": "a. 新的, 陌生的, 最近的, 不熟悉的 [法] 新发现的, 新的, 重新开始的",
+   "meaning": "a. 新的, 陌生的, 最近的, 不熟悉的",
    "frq": 88
   },
   {
@@ -13531,7 +13531,7 @@
    "id": "oxford3000_01933",
    "word": "news",
    "phonetic": "/nju:z/",
-   "meaning": "n. 新闻, 消息, 报导 [法] 新闻, 消息, 新闻报导",
+   "meaning": "n. 新闻, 消息, 报导",
    "frq": 574
   },
   {
@@ -13573,7 +13573,7 @@
    "id": "oxford3000_01939",
    "word": "night",
    "phonetic": "/nait/",
-   "meaning": "n. 夜, 夜晚, 晚上, 黑暗, 夜晚的工作 [法] 夜, 黑夜, 黑暗",
+   "meaning": "n. 夜, 夜晚, 晚上, 黑暗, 夜晚的工作",
    "frq": 209
   },
   {
@@ -13608,7 +13608,7 @@
    "id": "oxford3000_01944",
    "word": "noisy",
    "phonetic": "/'nɒizi/",
-   "meaning": "a. 嘈杂的, 喧闹的 [机] 噪声的, 嘈杂的",
+   "meaning": "a. 嘈杂的, 喧闹的",
    "frq": 6565
   },
   {
@@ -13629,7 +13629,7 @@
    "id": "oxford3000_01947",
    "word": "nor",
    "phonetic": "/nɒ:/",
-   "meaning": "conj. 也不, 也没有 或非",
+   "meaning": "conj. 也不, 也没有",
    "frq": 1062
   },
   {
@@ -13839,7 +13839,7 @@
    "id": "oxford3000_01977",
    "word": "occupy",
    "phonetic": "/'ɒkjupai/",
-   "meaning": "vt. 占领, 占(时间、空间等), 住进, 担任, 使从事, 使全神贯注 [法] 占领, 占据, 占有",
+   "meaning": "vt. 占领, 占(时间、空间等), 住进, 担任, 使从事, 使全神贯注",
    "frq": 2710
   },
   {
@@ -13853,7 +13853,7 @@
    "id": "oxford3000_01979",
    "word": "ocean",
    "phonetic": "/'әuʃәn/",
-   "meaning": "n. 海洋, 广阔, 许多, 一大片 [法] 海洋, 海",
+   "meaning": "n. 海洋, 广阔, 许多, 一大片",
    "frq": 1842
   },
   {
@@ -13895,7 +13895,7 @@
    "id": "oxford3000_01985",
    "word": "offence",
    "phonetic": "/ә'fens/",
-   "meaning": "n. 犯罪, 冒犯, 违反, 罪过, 过错, 攻击 [法] 犯法, 罪过, 过错",
+   "meaning": "n. 犯罪, 冒犯, 违反, 罪过, 过错, 攻击",
    "frq": 22003
   },
   {
@@ -13909,7 +13909,7 @@
    "id": "oxford3000_01987",
    "word": "offensive",
    "phonetic": "/ә'fensiv/",
-   "meaning": "a. 令人不快的, 侮辱的, 攻击性的 [法] 攻击的, 进攻的, 冒犯的",
+   "meaning": "a. 令人不快的, 侮辱的, 攻击性的",
    "frq": 3168
   },
   {
@@ -14063,7 +14063,7 @@
    "id": "oxford3000_02009",
    "word": "opinion",
    "phonetic": "/ә'pinjәn/",
-   "meaning": "n. 意见, 评价, 主张 [经] 意见",
+   "meaning": "n. 意见, 评价, 主张",
    "frq": 1124
   },
   {
@@ -14147,7 +14147,7 @@
    "id": "oxford3000_02021",
    "word": "organ",
    "phonetic": "/'ɒ:gәn/",
-   "meaning": "n. 风琴, 器官, 元件, 机构, 机关 [电] 风琴",
+   "meaning": "n. 风琴, 器官, 元件, 机构, 机关",
    "frq": 3394
   },
   {
@@ -14252,7 +14252,7 @@
    "id": "oxford3000_02036",
    "word": "outer",
    "phonetic": "/'autә/",
-   "meaning": "a. 外部的, 外面的, 在外的, 远离中心的 [机] 外部的, 外面的, 外侧的",
+   "meaning": "a. 外部的, 外面的, 在外的, 远离中心的",
    "frq": 3698
   },
   {
@@ -14280,7 +14280,7 @@
    "id": "oxford3000_02040",
    "word": "outstanding",
    "phonetic": "/.aut'stændiŋ/",
-   "meaning": "a. 杰出的, 突出的, 未偿付的, 未决定的 [经] 未解决的, 未偿付",
+   "meaning": "a. 杰出的, 突出的, 未偿付的, 未决定的",
    "frq": 4000
   },
   {
@@ -14329,7 +14329,7 @@
    "id": "oxford3000_02047",
    "word": "owner",
    "phonetic": "/'әunә/",
-   "meaning": "n. 拥有者, 物主, 所有人 [经] 所有者, 物主, 业主",
+   "meaning": "n. 拥有者, 物主, 所有人",
    "frq": 1021
   },
   {
@@ -14406,7 +14406,7 @@
    "id": "oxford3000_02058",
    "word": "painter",
    "phonetic": "/'peintә/",
-   "meaning": "n. 画家, 油漆匠 [机] 油漆匠, 喷漆匠",
+   "meaning": "n. 画家, 油漆匠",
    "frq": 3322
   },
   {
@@ -14476,7 +14476,7 @@
    "id": "oxford3000_02068",
    "word": "parent",
    "phonetic": "/'perәnt/",
-   "meaning": "n. 父母, 父母亲, 根源 [法] 父亲, 母亲, 根源",
+   "meaning": "n. 父母, 父母亲, 根源",
    "frq": 327
   },
   {
@@ -14490,7 +14490,7 @@
    "id": "oxford3000_02070",
    "word": "parliament",
    "phonetic": "/'pɑ:lәmәnt/",
-   "meaning": "n. 国会, 议会 [法] 会议, 国会, 议院",
+   "meaning": "n. 国会, 议会",
    "frq": 5169
   },
   {
@@ -14532,7 +14532,7 @@
    "id": "oxford3000_02076",
    "word": "partnership",
    "phonetic": "/'pɑ:tnәʃip/",
-   "meaning": "n. 合伙, 合股, 合作关系 [经] 合伙(合作)关系, 全体合伙人",
+   "meaning": "n. 合伙, 合股, 合作关系",
    "frq": 2912
   },
   {
@@ -14560,7 +14560,7 @@
    "id": "oxford3000_02080",
    "word": "passenger",
    "phonetic": "/'pæsindʒә/",
-   "meaning": "n. 乘客, 旅客 [经] 乘客, 旅客",
+   "meaning": "n. 乘客, 旅客",
    "frq": 2080
   },
   {
@@ -14574,7 +14574,7 @@
    "id": "oxford3000_02082",
    "word": "passport",
    "phonetic": "/'pæspɒ:t/",
-   "meaning": "n. 护照, 手段, 通行证 [法] 通行证, 护照",
+   "meaning": "n. 护照, 手段, 通行证",
    "frq": 6239
   },
   {
@@ -14588,7 +14588,7 @@
    "id": "oxford3000_02084",
    "word": "path",
    "phonetic": "/pɑ:θ/",
-   "meaning": "n. 路径, 小路, 道路, 途径, 路线, 轨道 路径; DOS内部命令:设定DOS读取程序的路径",
+   "meaning": "n. 路径, 小路, 道路, 途径, 路线, 轨道 路径",
    "frq": 1336
   },
   {
@@ -14616,7 +14616,7 @@
    "id": "oxford3000_02088",
    "word": "pause",
    "phonetic": "/pɒ:z/",
-   "meaning": "n. 暂停, 中止, 停顿, 间歇, 踌躇, 休止符 vi. 暂停, 中止, 停顿, 踌躇 DOS内部命令:暂时停止批处理文件的执行",
+   "meaning": "n. 暂停, 中止, 停顿, 间歇, 踌躇, 休止符 vi. 暂停, 中止, 停顿, 踌躇",
    "frq": 2777
   },
   {
@@ -14630,7 +14630,7 @@
    "id": "oxford3000_02090",
    "word": "payment",
    "phonetic": "/'peimәnt/",
-   "meaning": "n. 付款, 支付的款项(或实物), 偿还, 报应, 惩罚 [经] 支付, 缴纳, 支付款额",
+   "meaning": "n. 付款, 支付的款项(或实物), 偿还, 报应, 惩罚",
    "frq": 2106
   },
   {
@@ -14644,7 +14644,7 @@
    "id": "oxford3000_02092",
    "word": "peaceful",
    "phonetic": "/'pi:sful/",
-   "meaning": "a. 平静的, 和平的, 和平时期的, 爱好和平的, 喜爱安静的 [法] 和平的, 爱好和平的, 和平时期的",
+   "meaning": "a. 平静的, 和平的, 和平时期的, 爱好和平的, 喜爱安静的",
    "frq": 3655
   },
   {
@@ -14679,7 +14679,7 @@
    "id": "oxford3000_02097",
    "word": "penny",
    "phonetic": "/'peni/",
-   "meaning": "n. 便士, 一分, 小钱, 点滴 [经] 便士",
+   "meaning": "n. 便士, 一分, 小钱, 点滴",
    "frq": 0
   },
   {
@@ -14707,7 +14707,7 @@
    "id": "oxford3000_02101",
    "word": "per",
    "phonetic": "/pә:/",
-   "meaning": "prep. 每一, 通过, 经, 按照 [经] 每, 按照",
+   "meaning": "prep. 每一, 通过, 经, 按照",
    "frq": 669
   },
   {
@@ -14735,14 +14735,14 @@
    "id": "oxford3000_02105",
    "word": "performance",
    "phonetic": "/pә'fɒ:mәns/",
-   "meaning": "n. 施行, 工作情况, 成绩, 行为, 表现, 演出 [电] 绩效, 性能",
+   "meaning": "n. 施行, 工作情况, 成绩, 行为, 表现, 演出",
    "frq": 675
   },
   {
    "id": "oxford3000_02106",
    "word": "performer",
    "phonetic": "/pә'fɒ:mә/",
-   "meaning": "n. 表演者, 执行者, 完成者 [法] 执行者, 履行者, 实行者",
+   "meaning": "n. 表演者, 执行者, 完成者",
    "frq": 3962
   },
   {
@@ -14791,7 +14791,7 @@
    "id": "oxford3000_02113",
    "word": "person",
    "phonetic": "/'pә:sn/",
-   "meaning": "n. 人, 人身, 人称 [法] 人, 法人, 人身",
+   "meaning": "n. 人, 人身, 人称",
    "frq": 345
   },
   {
@@ -14833,7 +14833,7 @@
    "id": "oxford3000_02119",
    "word": "petrol",
    "phonetic": "/'petrәl/",
-   "meaning": "n. 汽油 [经] 汽油, 挥发油, 石油",
+   "meaning": "n. 汽油",
    "frq": 22027
   },
   {
@@ -15092,7 +15092,7 @@
    "id": "oxford3000_02156",
    "word": "player",
    "phonetic": "/'pleiә/",
-   "meaning": "n. 竞赛者, 上场队员, 游戏者, 演员 [经] 交易者",
+   "meaning": "n. 竞赛者, 上场队员, 游戏者, 演员",
    "frq": 513
   },
   {
@@ -15260,7 +15260,7 @@
    "id": "oxford3000_02180",
    "word": "political",
    "phonetic": "/pә'litikl/",
-   "meaning": "a. 政治的, 政治上的, 政党的, 从事政治的 [法] 政治的, 政治上的, 党派政治的",
+   "meaning": "a. 政治的, 政治上的, 政党的, 从事政治的",
    "frq": 277
   },
   {
@@ -15274,14 +15274,14 @@
    "id": "oxford3000_02182",
    "word": "politician",
    "phonetic": "/.pɒli'tiʃәn/",
-   "meaning": "n. 政客, 政治家, 从事党派政治的人 [法] 政客, 政治家",
+   "meaning": "n. 政客, 政治家, 从事党派政治的人",
    "frq": 1783
   },
   {
    "id": "oxford3000_02183",
    "word": "politics",
    "phonetic": "/'pɒlitiks/",
-   "meaning": "n. 政治, 政治学, 政见, 政治活动 [法] 政治, 政治学, 政纲",
+   "meaning": "n. 政治, 政治学, 政见, 政治活动",
    "frq": 951
   },
   {
@@ -15302,7 +15302,7 @@
    "id": "oxford3000_02186",
    "word": "poor",
    "phonetic": "/puә. pɒ:/",
-   "meaning": "a. 贫穷的, 贫乏的, 不幸的, 可怜的, 拙劣的, 卑鄙的 [经] 低劣的, 不良的",
+   "meaning": "a. 贫穷的, 贫乏的, 不幸的, 可怜的, 拙劣的, 卑鄙的",
    "frq": 713
   },
   {
@@ -15316,7 +15316,7 @@
    "id": "oxford3000_02188",
    "word": "popular",
    "phonetic": "/'pɒpjulә/",
-   "meaning": "a. 通俗的, 流行的, 受欢迎的, 大众的, 人民的, 普及的 [经] 大众的, 通俗的, 普及的",
+   "meaning": "a. 通俗的, 流行的, 受欢迎的, 大众的, 人民的, 普及的",
    "frq": 924
   },
   {
@@ -15358,21 +15358,21 @@
    "id": "oxford3000_02194",
    "word": "possess",
    "phonetic": "/pә'zes/",
-   "meaning": "vt. 持有, 占有, 拥有, 克制, 支配, 迷住 [法] 持有, 占有, 具有",
+   "meaning": "vt. 持有, 占有, 拥有, 克制, 支配, 迷住",
    "frq": 2842
   },
   {
    "id": "oxford3000_02195",
    "word": "possession",
    "phonetic": "/pә'zeʃәn/",
-   "meaning": "n. 拥有, 占有, 所有, 财产, 领土, 领地, 自制, 着迷 [经] 占有, 持有",
+   "meaning": "n. 拥有, 占有, 所有, 财产, 领土, 领地, 自制, 着迷",
    "frq": 3593
   },
   {
    "id": "oxford3000_02196",
    "word": "possibility",
    "phonetic": "/.pɒsә'biliti/",
-   "meaning": "n. 可能性, 可能的事 [法] 可能性, 可能发生的事, 不确定权",
+   "meaning": "n. 可能性, 可能的事",
    "frq": 1195
   },
   {
@@ -15449,21 +15449,21 @@
    "id": "oxford3000_02207",
    "word": "power",
    "phonetic": "/'pauә/",
-   "meaning": "n. 力, 体力, 力量, 势力, 动力, 权力, 强国, 乘方, 强度, 幂, 功率 vt. 使...有力量, 供以动力, 激励 乘幂; DOS外部命令:能控制许多电池电源计算机上的电源管理特性",
+   "meaning": "n. 力, 体力, 力量, 势力, 动力, 权力, 强国, 乘方, 强度, 幂, 功率 vt. 使...有力量, 供以动力, 激励 乘幂",
    "frq": 271
   },
   {
    "id": "oxford3000_02208",
    "word": "powerful",
    "phonetic": "/'pauәful/",
-   "meaning": "a. 有力的, 有权力的, 强大的 [机] 强力的",
+   "meaning": "a. 有力的, 有权力的, 强大的",
    "frq": 1159
   },
   {
    "id": "oxford3000_02209",
    "word": "practical",
    "phonetic": "/'præktikl/",
-   "meaning": "a. 实际的, 现实的, 实用性的 [法] 事实上的, 实际上的, 接近...的",
+   "meaning": "a. 实际的, 现实的, 实用性的",
    "frq": 2281
   },
   {
@@ -15505,7 +15505,7 @@
    "id": "oxford3000_02215",
    "word": "precise",
    "phonetic": "/pri'sais/",
-   "meaning": "a. 精确的, 严谨的, 明确的 [机] 精密的, 正确的",
+   "meaning": "a. 精确的, 严谨的, 明确的",
    "frq": 3826
   },
   {
@@ -15526,7 +15526,7 @@
    "id": "oxford3000_02218",
    "word": "prefer",
    "phonetic": "/pri'fә:/",
-   "meaning": "vt. 宁可, 较喜欢, 提出 [法] 给予优先权, 优先偿还, 提出",
+   "meaning": "vt. 宁可, 较喜欢, 提出",
    "frq": 1716
   },
   {
@@ -15547,7 +15547,7 @@
    "id": "oxford3000_02221",
    "word": "premises",
    "phonetic": "",
-   "meaning": "n. 房屋, 上述各点, 上述房屋 [经] 房屋, 店铺, 契约前言",
+   "meaning": "n. 房屋, 上述各点, 上述房屋",
    "frq": 0
   },
   {
@@ -15575,7 +15575,7 @@
    "id": "oxford3000_02225",
    "word": "presence",
    "phonetic": "/'prezns/",
-   "meaning": "n. 出席, 面前, 存在, 仪态, 风度 [电] 出现",
+   "meaning": "n. 出席, 面前, 存在, 仪态, 风度",
    "frq": 1264
   },
   {
@@ -15603,7 +15603,7 @@
    "id": "oxford3000_02229",
    "word": "president",
    "phonetic": "/'prezidәnt/",
-   "meaning": "n. 总统, 总裁, 董事长, (学院)院长, (大学)校长, 主管人, 主持人 [经] 总经理, 董事长, 总裁",
+   "meaning": "n. 总统, 总裁, 董事长, (学院)院长, (大学)校长, 主管人, 主持人",
    "frq": 303
   },
   {
@@ -15652,7 +15652,7 @@
    "id": "oxford3000_02236",
    "word": "previous",
    "phonetic": "/'pri:viәs/",
-   "meaning": "a. 早先的, 前面的, 过急的 [法] 以前的, 生前的, 前述的",
+   "meaning": "a. 早先的, 前面的, 过急的",
    "frq": 1276
   },
   {
@@ -15694,7 +15694,7 @@
    "id": "oxford3000_02242",
    "word": "primary",
    "phonetic": "/'praimәri/",
-   "meaning": "n. 最主要者, 原色 a. 主要的, 初期的, 根本的, 原始的, 首要的, 基本的 初等量; 主要的; 一次的",
+   "meaning": "n. 最主要者, 原色 a. 主要的, 初期的, 根本的, 原始的, 首要的, 基本的; 主要的; 一次的",
    "frq": 1504
   },
   {
@@ -15722,7 +15722,7 @@
    "id": "oxford3000_02246",
    "word": "print",
    "phonetic": "/print/",
-   "meaning": "n. 打印, 版, 印刷物, 痕迹, 印刷业, 印刷字体, 图片, 印花布, 印章 v. 打印, 印刷, 铭记, 留印记于, 用印刷体写 DOS外部命令:在打印机上打印文件, 可一边打印文件一边执行其他工作",
+   "meaning": "n. 打印, 版, 印刷物, 痕迹, 印刷业, 印刷字体, 图片, 印花布, 印章 v. 打印, 印刷, 铭记, 留印记于, 用印刷体写",
    "frq": 2207
   },
   {
@@ -15764,7 +15764,7 @@
    "id": "oxford3000_02252",
    "word": "prisoner",
    "phonetic": "/'priznә/",
-   "meaning": "n. 囚犯, 犯人, 战俘 [法] 犯人, 囚犯, 扣押犯",
+   "meaning": "n. 囚犯, 犯人, 战俘",
    "frq": 2419
   },
   {
@@ -15820,7 +15820,7 @@
    "id": "oxford3000_02260",
    "word": "proceed",
    "phonetic": "/prәu'si:d/",
-   "meaning": "vi. 继续进行, 进行, 开始, 发出, 起诉 [法] 所得, 收入, 收益",
+   "meaning": "vi. 继续进行, 进行, 开始, 发出, 起诉",
    "frq": 2697
   },
   {
@@ -15925,21 +15925,21 @@
    "id": "oxford3000_02275",
    "word": "promote",
    "phonetic": "/prәu'mәut/",
-   "meaning": "vt. 促进, 晋升, 创办, 推销 [经] 促进, 推广, 推销",
+   "meaning": "vt. 促进, 晋升, 创办, 推销",
    "frq": 1328
   },
   {
    "id": "oxford3000_02276",
    "word": "promotion",
    "phonetic": "/prәu'mәuʃәn/",
-   "meaning": "n. 晋级, 创建, 增进 [经] 推广, 推销, 促进",
+   "meaning": "n. 晋级, 创建, 增进",
    "frq": 3786
   },
   {
    "id": "oxford3000_02277",
    "word": "prompt",
    "phonetic": "/prɒmpt/",
-   "meaning": "n. 激励, 提示, 提醒物, 提词, 付款期限 a. 迅速的, 敏捷的, 立刻的, 提词员的 vt. 激励, 鼓动, 提示 adv. 准时地 提示符; DOS内部命令:设定DOS命令行的提示符",
+   "meaning": "n. 激励, 提示, 提醒物, 提词, 付款期限 a. 迅速的, 敏捷的, 立刻的, 提词员的 vt. 激励, 鼓动, 提示 adv. 准时地 提示符",
    "frq": 3114
   },
   {
@@ -16002,7 +16002,7 @@
    "id": "oxford3000_02286",
    "word": "proposal",
    "phonetic": "/prә'pәuzl/",
-   "meaning": "n. 提议, 计划, 求婚 [经] 提案, 申请, 投标",
+   "meaning": "n. 提议, 计划, 求婚",
    "frq": 1625
   },
   {
@@ -16023,7 +16023,7 @@
    "id": "oxford3000_02289",
    "word": "protect",
    "phonetic": "/prә'tekt/",
-   "meaning": "vt. 防卫, 保护, 警戒 [法] 庇护, 保护, 警戒",
+   "meaning": "vt. 防卫, 保护, 警戒",
    "frq": 749
   },
   {
@@ -16100,14 +16100,14 @@
    "id": "oxford3000_02300",
    "word": "publication",
    "phonetic": "/.pʌbli'keiʃәn/",
-   "meaning": "n. 出版物, 出版, 公布 [经] 发布",
+   "meaning": "n. 出版物, 出版, 公布",
    "frq": 2459
   },
   {
    "id": "oxford3000_02301",
    "word": "publicity",
    "phonetic": "/pʌb'lisiti/",
-   "meaning": "n. 名声, 宣传, 公开场合 [经] 宣传, 广告",
+   "meaning": "n. 名声, 宣传, 公开场合",
    "frq": 4540
   },
   {
@@ -16156,7 +16156,7 @@
    "id": "oxford3000_02308",
    "word": "punishment",
    "phonetic": "/'pʌniʃmәnt/",
-   "meaning": "n. 处罚, 刑罚, 惩罚 [法] 罚, 处罚, 刑罚",
+   "meaning": "n. 处罚, 刑罚, 惩罚",
    "frq": 3110
   },
   {
@@ -16233,7 +16233,7 @@
    "id": "oxford3000_02319",
    "word": "qualified",
    "phonetic": "/'kwɒlifaid/",
-   "meaning": "a. 有资格的 [经] 合格的, 有条件的, 有限制的",
+   "meaning": "a. 有资格的",
    "frq": 5981
   },
   {
@@ -16338,7 +16338,7 @@
    "id": "oxford3000_02334",
    "word": "racing",
    "phonetic": "/'reisiŋ/",
-   "meaning": "n. 赛马, 赛车 [机] 空转, 急转",
+   "meaning": "n. 赛马, 赛车",
    "frq": 10760
   },
   {
@@ -16359,7 +16359,7 @@
    "id": "oxford3000_02337",
    "word": "railway",
    "phonetic": "/'reilwei/",
-   "meaning": "n. 铁路, 轨道 [经] 铁路",
+   "meaning": "n. 铁路, 轨道",
    "frq": 8369
   },
   {
@@ -16506,7 +16506,7 @@
    "id": "oxford3000_02358",
    "word": "reality",
    "phonetic": "/ri'æliti/",
-   "meaning": "n. 实在, 事实, 实体, 逼真 [法] 现实, 实在存在的事物, 实在性",
+   "meaning": "n. 实在, 事实, 实体, 逼真",
    "frq": 1032
   },
   {
@@ -16541,7 +16541,7 @@
    "id": "oxford3000_02363",
    "word": "reasonable",
    "phonetic": "/'ri:znәbl/",
-   "meaning": "a. 合理的, 明理的, 适当的 [法] 合理的, 公道的, 正当的",
+   "meaning": "a. 合理的, 明理的, 适当的",
    "frq": 2510
   },
   {
@@ -16576,7 +16576,7 @@
    "id": "oxford3000_02368",
    "word": "recent",
    "phonetic": "/'ri:snt/",
-   "meaning": "a. 最近的, 近代的, 最新的 [经] 最近的, 新进的",
+   "meaning": "a. 最近的, 近代的, 最新的",
    "frq": 567
   },
   {
@@ -16604,7 +16604,7 @@
    "id": "oxford3000_02372",
    "word": "recognition",
    "phonetic": "/.rekәg'niʃәn/",
-   "meaning": "n. 赞誉, 认得, 识别, 承认, 认可, 认识 [电] 认识",
+   "meaning": "n. 赞誉, 认得, 识别, 承认, 认可, 认识",
    "frq": 2441
   },
   {
@@ -16618,7 +16618,7 @@
    "id": "oxford3000_02374",
    "word": "recommend",
    "phonetic": "/.rekә'mend/",
-   "meaning": "vt. 推荐, 介绍, 劝告, 使受欢迎, 托付 [经] 建议, 推荐",
+   "meaning": "vt. 推荐, 介绍, 劝告, 使受欢迎, 托付",
    "frq": 1688
   },
   {
@@ -16695,7 +16695,7 @@
    "id": "oxford3000_02385",
    "word": "refusal",
    "phonetic": "/ri'fju:zl/",
-   "meaning": "n. 拒绝, 推却, 优先决定权 [法] 拒绝, 谢绝, 取舍权",
+   "meaning": "n. 拒绝, 推却, 优先决定权",
    "frq": 5933
   },
   {
@@ -16849,7 +16849,7 @@
    "id": "oxford3000_02407",
    "word": "relevant",
    "phonetic": "/'relivәnt/",
-   "meaning": "a. 有关联的, 有关系的, 适当的, 相应的 [法] 有关的, 相关的",
+   "meaning": "a. 有关联的, 有关系的, 适当的, 相应的",
    "frq": 2814
   },
   {
@@ -16863,7 +16863,7 @@
    "id": "oxford3000_02409",
    "word": "religion",
    "phonetic": "/ri'lidʒәn/",
-   "meaning": "n. 宗教, 信仰 [法] 宗教, 宗教信仰, 信仰",
+   "meaning": "n. 宗教, 信仰",
    "frq": 1383
   },
   {
@@ -16877,21 +16877,21 @@
    "id": "oxford3000_02411",
    "word": "remain",
    "phonetic": "/ri'mein/",
-   "meaning": "vi. 保持, 逗留, 剩余 [法] 停留, 居住, 继续",
+   "meaning": "vi. 保持, 逗留, 剩余",
    "frq": 426
   },
   {
    "id": "oxford3000_02412",
    "word": "remaining",
    "phonetic": "",
-   "meaning": "[电] 剩余的",
+   "meaning": "剩余的",
    "frq": 2155
   },
   {
    "id": "oxford3000_02413",
    "word": "remains",
    "phonetic": "/ri'meins/",
-   "meaning": "n. 剩余物, 废墟, 残余 [法] 遗体, 尸体, 遗骸",
+   "meaning": "n. 剩余物, 废墟, 残余",
    "frq": 5315
   },
   {
@@ -16982,7 +16982,7 @@
    "id": "oxford3000_02426",
    "word": "repeated",
    "phonetic": "/ri'pi:tid/",
-   "meaning": "a. 重复的, 再三的 [法] 反复的, 再三的, 屡次的",
+   "meaning": "a. 重复的, 再三的",
    "frq": 5546
   },
   {
@@ -16996,7 +16996,7 @@
    "id": "oxford3000_02428",
    "word": "replace",
    "phonetic": "/ri'pleis/",
-   "meaning": "vt. 代替, 替换, 放回, 归还 替换; DOS外部命令:取代或更新文件",
+   "meaning": "vt. 代替, 替换, 放回, 归还 替换",
    "frq": 1182
   },
   {
@@ -17038,7 +17038,7 @@
    "id": "oxford3000_02434",
    "word": "reputation",
    "phonetic": "/.repju'teiʃәn/",
-   "meaning": "n. 名誉, 名声, 声望 [法] 名声, 名誉, 公认证据",
+   "meaning": "n. 名誉, 名声, 声望",
    "frq": 2411
   },
   {
@@ -17052,7 +17052,7 @@
    "id": "oxford3000_02436",
    "word": "require",
    "phonetic": "/ri'kwaiә/",
-   "meaning": "vt. 需要, 命令, 要求 [法] 需要, 要求, 命令",
+   "meaning": "vt. 需要, 命令, 要求",
    "frq": 446
   },
   {
@@ -17080,7 +17080,7 @@
    "id": "oxford3000_02440",
    "word": "reservation",
    "phonetic": "/.rezә'veiʃәn/",
-   "meaning": "n. 保留, 预定, 保留品, 保留地 [经] 预定, 预约, 权益保留",
+   "meaning": "n. 保留, 预定, 保留品, 保留地",
    "frq": 3046
   },
   {
@@ -17164,7 +17164,7 @@
    "id": "oxford3000_02452",
    "word": "responsible",
    "phonetic": "/ri'spɒnsәbl/",
-   "meaning": "a. 有责任的, 负责的, 责任重大的 [法] 应负责任的, 有责任的, 能履行责任的",
+   "meaning": "a. 有责任的, 负责的, 责任重大的",
    "frq": 1365
   },
   {
@@ -17185,7 +17185,7 @@
    "id": "oxford3000_02455",
    "word": "restore",
    "phonetic": "/ri'stɒ:/",
-   "meaning": "vt. 回复, 恢复, 归还, 修补, 修复 vt. 还原 vi. 还原 还原; DOS外部命令:从备份盘中取回文件",
+   "meaning": "vt. 回复, 恢复, 归还, 修补, 修复 vt. 还原 vi. 还原 还原",
    "frq": 2543
   },
   {
@@ -17220,7 +17220,7 @@
    "id": "oxford3000_02460",
    "word": "retain",
    "phonetic": "/ri'tein/",
-   "meaning": "vt. 保持, 保有, 留住, 记得, 付定金聘请 [经] 保留, 留存",
+   "meaning": "vt. 保持, 保有, 留住, 记得, 付定金聘请",
    "frq": 2724
   },
   {
@@ -17234,14 +17234,14 @@
    "id": "oxford3000_02462",
    "word": "retired",
    "phonetic": "/ri'taiәd/",
-   "meaning": "a. 隐退的, 退休的, 退役的 [经] 退休的, 已收回的",
+   "meaning": "a. 隐退的, 退休的, 退役的",
    "frq": 3670
   },
   {
    "id": "oxford3000_02463",
    "word": "retirement",
    "phonetic": "/ri'taiәmәnt/",
-   "meaning": "n. 退休, 隐居, 撤退 [经] 退休, 退股, (固定资产)报废",
+   "meaning": "n. 退休, 隐居, 撤退",
    "frq": 2442
   },
   {
@@ -17325,7 +17325,7 @@
    "id": "oxford3000_02475",
    "word": "rid",
    "phonetic": "/rid/",
-   "meaning": "vt. 免除, 以...清除, 使获自由, 使摆脱 [法] 免除, 清除, 摆脱",
+   "meaning": "vt. 免除, 以...清除, 使获自由, 使摆脱",
    "frq": 3041
   },
   {
@@ -17402,14 +17402,14 @@
    "id": "oxford3000_02486",
    "word": "river",
    "phonetic": "/'rivә/",
-   "meaning": "n. 河, 江 [法] 河流, 江河, 内河",
+   "meaning": "n. 河, 江",
    "frq": 1327
   },
   {
    "id": "oxford3000_02487",
    "word": "road",
    "phonetic": "/rәud/",
-   "meaning": "n. 路, 道路, 公路, 途径, 方法 [法] 公路, 道路, 行车道",
+   "meaning": "n. 路, 道路, 公路, 途径, 方法",
    "frq": 489
   },
   {
@@ -17626,7 +17626,7 @@
    "id": "oxford3000_02518",
    "word": "rural",
    "phonetic": "/'ruәrәl/",
-   "meaning": "a. 乡下的, 田园的, 乡村风味的 [法] 农村的, 乡村的, 有关农业的",
+   "meaning": "a. 乡下的, 田园的, 乡村风味的",
    "frq": 2006
   },
   {
@@ -17703,7 +17703,7 @@
    "id": "oxford3000_02529",
    "word": "sailor",
    "phonetic": "/'seilә/",
-   "meaning": "n. 水手, 船员, 海员 [法] 水手, 船员, 海员",
+   "meaning": "n. 水手, 船员, 海员",
    "frq": 5030
   },
   {
@@ -17724,7 +17724,7 @@
    "id": "oxford3000_02532",
    "word": "sale",
    "phonetic": "/seil/",
-   "meaning": "n. 出售, 卖, 拍卖, 销售额, 廉价出售 [经] 卖, 出售; 销售(货)",
+   "meaning": "n. 出售, 卖, 拍卖, 销售额, 廉价出售; 销售(货)",
    "frq": 2234
   },
   {
@@ -17766,7 +17766,7 @@
    "id": "oxford3000_02538",
    "word": "satisfaction",
    "phonetic": "/.sætis'fækʃәn/",
-   "meaning": "n. 满足, 满意, 快事, 赔偿, 赎罪, 报仇的机会 [经] 偿还, 赎回",
+   "meaning": "n. 满足, 满意, 快事, 赔偿, 赎罪, 报仇的机会",
    "frq": 2779
   },
   {
@@ -17941,7 +17941,7 @@
    "id": "oxford3000_02563",
    "word": "sea",
    "phonetic": "/si:/",
-   "meaning": "n. 海, 海洋, 海浪, 大量 [法] 海, 海洋",
+   "meaning": "n. 海, 海洋, 海浪, 大量",
    "frq": 989
   },
   {
@@ -17997,7 +17997,7 @@
    "id": "oxford3000_02571",
    "word": "secretary",
    "phonetic": "/'sekrәtәri/",
-   "meaning": "n. 秘书, 书记, 大臣 [经] 秘书",
+   "meaning": "n. 秘书, 书记, 大臣",
    "frq": 2009
   },
   {
@@ -18102,7 +18102,7 @@
    "id": "oxford3000_02586",
    "word": "senator",
    "phonetic": "/'senәtә/",
-   "meaning": "n. 参议员, (某些大学的)理事 [法] 参议员, 上议员",
+   "meaning": "n. 参议员, (某些大学的)理事",
    "frq": 2769
   },
   {
@@ -18137,7 +18137,7 @@
    "id": "oxford3000_02591",
    "word": "sensitive",
    "phonetic": "/'sensitiv/",
-   "meaning": "a. 敏感的, 易感的, 灵敏的, 感光的 [机] 敏感的, 灵敏的, 感度高的",
+   "meaning": "a. 敏感的, 易感的, 灵敏的, 感光的",
    "frq": 2506
   },
   {
@@ -18165,7 +18165,7 @@
    "id": "oxford3000_02595",
    "word": "separately",
    "phonetic": "/'sepәrәtli/",
-   "meaning": "adv. [表]分开, 不相连, 分隔, 分离, 不同, 单独, 独立, 各自, 各别, 脱离肉体, 灵魂 分离地",
+   "meaning": "adv. 分开, 不相连, 分隔, 分离, 不同, 单独, 独立, 各自, 各别, 脱离肉体, 灵魂 分离地",
    "frq": 5463
   },
   {
@@ -18193,7 +18193,7 @@
    "id": "oxford3000_02599",
    "word": "serious",
    "phonetic": "/'siәriәs/",
-   "meaning": "a. 严肃的, 认真的, 重要的, 严重的 [电] 严重的",
+   "meaning": "a. 严肃的, 认真的, 重要的, 严重的",
    "frq": 755
   },
   {
@@ -18207,7 +18207,7 @@
    "id": "oxford3000_02601",
    "word": "servant",
    "phonetic": "/'sә:vәnt/",
-   "meaning": "n. 仆人, 有用物, 公务员, 雇员 [法] 受雇人, 服务者, 公务员",
+   "meaning": "n. 仆人, 有用物, 公务员, 雇员",
    "frq": 3938
   },
   {
@@ -18235,7 +18235,7 @@
    "id": "oxford3000_02605",
    "word": "set",
    "phonetic": "/set/",
-   "meaning": "n. 日落, 同伙, 组合, 集合, 装置 vt. 放, 安置, 放置, 设定, 使凝结, 点燃, 确定, 点缀, 使就位, 树立, 分配, 调整 vi. 日落, 凝固, 定型, 搁住, 结果, 适合 a. 决心的, 规定的, 故意的, 持久的, 固定的, 老套的, 准备好的 设置; DOS内部命令:改变或显示分配给环境变量的值",
+   "meaning": "n. 日落, 同伙, 组合, 集合, 装置 vt. 放, 安置, 放置, 设定, 使凝结, 点燃, 确定, 点缀, 使就位, 树立, 分配, 调整 vi. 日落, 凝固, 定型, 搁住, 结果, 适合 a. 决心的, 规定的, 故意的, 持久的, 固定的, 老套的, 准备好的 设置",
    "frq": 294
   },
   {
@@ -18256,7 +18256,7 @@
    "id": "oxford3000_02608",
    "word": "severe",
    "phonetic": "/si'viә/",
-   "meaning": "a. 严格的, 尖锐的, 严肃的, 严重的, 严厉的, 朴素的 [法] 严厉的, 苛刻的, 严重的",
+   "meaning": "a. 严格的, 尖锐的, 严肃的, 严重的, 严厉的, 朴素的",
    "frq": 2330
   },
   {
@@ -18361,7 +18361,7 @@
    "id": "oxford3000_02623",
    "word": "share",
    "phonetic": "/ʃєә/",
-   "meaning": "n. 部分, 参与, 一份, 参股, 份额 vt. 均分, 分担, 分享, 分配, 共有 vi. 分享 共享; DOS外部命令:在网络或多工系统中提供文件共享 文件锁定及检测磁盘更动和对超过32MB硬盘分区的支持",
+   "meaning": "n. 部分, 参与, 一份, 参股, 份额 vt. 均分, 分担, 分享, 分配, 共有 vi. 分享 共享",
    "frq": 711
   },
   {
@@ -18375,7 +18375,7 @@
    "id": "oxford3000_02625",
    "word": "sharply",
    "phonetic": "/'ʃɑ:pli/",
-   "meaning": "adv. 锐利地, 严厉地, 厉害地 [经] 剧烈地",
+   "meaning": "adv. 锐利地, 严厉地, 厉害地",
    "frq": 3908
   },
   {
@@ -18417,7 +18417,7 @@
    "id": "oxford3000_02631",
    "word": "shell",
    "phonetic": "/ʃel/",
-   "meaning": "n. 贝壳, 壳, 外形, 炮弹 vt. 去壳, 脱落, 炮轰 vi. 剥落, 脱壳 外壳; DOS内部命令:指定命令行处理程序",
+   "meaning": "n. 贝壳, 壳, 外形, 炮弹 vt. 去壳, 脱落, 炮轰 vi. 剥落, 脱壳 外壳",
    "frq": 2560
   },
   {
@@ -18431,7 +18431,7 @@
    "id": "oxford3000_02633",
    "word": "shift",
    "phonetic": "/ʃift/",
-   "meaning": "n. 变化, 移动, 轮班, 手段, 应急办法, 移位 vt. 替换, 转移, 改变, 推卸, 变速 vi. 转换, 移动, 转变, 推托, 变速 DOS内部命令:该命令可将批处理参数向左移动一个位置",
+   "meaning": "n. 变化, 移动, 轮班, 手段, 应急办法, 移位 vt. 替换, 转移, 改变, 推卸, 变速 vi. 转换, 移动, 转变, 推托, 变速",
    "frq": 1680
   },
   {
@@ -18515,7 +18515,7 @@
    "id": "oxford3000_02645",
    "word": "shopping",
    "phonetic": "/'ʃɒpiŋ/",
-   "meaning": "n. 买东西, 购物 [经] 购物, 买东西",
+   "meaning": "n. 买东西, 购物",
    "frq": 2713
   },
   {
@@ -18837,7 +18837,7 @@
    "id": "oxford3000_02691",
    "word": "skilled",
    "phonetic": "/'skild/",
-   "meaning": "a. 熟练的 [经] 熟练的, 有技能的",
+   "meaning": "a. 熟练的",
    "frq": 4903
   },
   {
@@ -19068,7 +19068,7 @@
    "id": "oxford3000_02724",
    "word": "software",
    "phonetic": "/'sɒftwєә/",
-   "meaning": "n. 软件 软设备",
+   "meaning": "n. 软件",
    "frq": 1577
   },
   {
@@ -19159,7 +19159,7 @@
    "id": "oxford3000_02737",
    "word": "son",
    "phonetic": "/sʌn/",
-   "meaning": "n. 儿子, 女婿, 子孙 [法] 儿子, 女婿, 养子",
+   "meaning": "n. 儿子, 女婿, 子孙",
    "frq": 481
   },
   {
@@ -19194,7 +19194,7 @@
    "id": "oxford3000_02742",
    "word": "sort",
    "phonetic": "/sɒ:t/",
-   "meaning": "n. 种类, 方式, 品质, 态度, 举止 vt. 分类, 排序, 挑选 vi. 交往, 协调 排序; DOS外部命令:从标准输入设备接收数据, 整个数据输入完后 对它以行为单位进行排序, 然后在标准输出设备上输出",
+   "meaning": "n. 种类, 方式, 品质, 态度, 举止 vt. 分类, 排序, 挑选 vi. 交往, 协调 排序",
    "frq": 835
   },
   {
@@ -19600,7 +19600,7 @@
    "id": "oxford3000_02800",
    "word": "steal",
    "phonetic": "/sti:l/",
-   "meaning": "vt. 剽窃；偷偷地做；偷窃；vi. 窃取；偷偷地行动；[棒球]偷垒；n. 偷窃；便宜货；偷垒；[篮球]断球",
+   "meaning": "vt. 剽窃；偷偷地做；偷窃；vi. 窃取；偷偷地行动；偷垒；n. 偷窃；便宜货；偷垒；断球",
    "frq": 1784
   },
   {
@@ -19782,14 +19782,14 @@
    "id": "oxford3000_02826",
    "word": "stranger",
    "phonetic": "/'streindʒә/",
-   "meaning": "n. 陌生人, 门外汉 [法] 局外人, 非当事人, 第三者",
+   "meaning": "n. 陌生人, 门外汉",
    "frq": 2691
   },
   {
    "id": "oxford3000_02827",
    "word": "strategy",
    "phonetic": "/'strætidʒi/",
-   "meaning": "n. 战略, 策略 [经] 战略, 策略",
+   "meaning": "n. 战略, 策略",
    "frq": 844
   },
   {
@@ -19838,7 +19838,7 @@
    "id": "oxford3000_02834",
    "word": "strict",
    "phonetic": "/strikt/",
-   "meaning": "a. 严厉的, 绝对的, 详尽的, 严格的, 精确的 [法] 严格的, 精确的, 绝对的",
+   "meaning": "a. 严厉的, 绝对的, 详尽的, 严格的, 精确的",
    "frq": 3553
   },
   {
@@ -19859,7 +19859,7 @@
    "id": "oxford3000_02837",
    "word": "striking",
    "phonetic": "/'straikiŋ/",
-   "meaning": "a. 醒目的, 惊人的, 打击的, 罢工的 [法] 罢工的, 罢市的, 罢课的",
+   "meaning": "a. 醒目的, 惊人的, 打击的, 罢工的",
    "frq": 4594
   },
   {
@@ -20020,7 +20020,7 @@
    "id": "oxford3000_02860",
    "word": "successful",
    "phonetic": "/sәk'sesful/",
-   "meaning": "a. 成功的, 一帆风顺的, 顺利的 [经] 成功的",
+   "meaning": "a. 成功的, 一帆风顺的, 顺利的",
    "frq": 1101
   },
   {
@@ -20076,7 +20076,7 @@
    "id": "oxford3000_02868",
    "word": "sufficient",
    "phonetic": "/sә'fiʃәnt/",
-   "meaning": "a. 充分的, 足够的 [法] 充分的, 足够的",
+   "meaning": "a. 充分的, 足够的",
    "frq": 3099
   },
   {
@@ -20097,7 +20097,7 @@
    "id": "oxford3000_02871",
    "word": "suggest",
    "phonetic": "/sәg'dʒest/",
-   "meaning": "vt. 提议, 建议, 促成, 暗示, 启发, 使人想起 [法] 建议, 提出, 提议",
+   "meaning": "vt. 提议, 建议, 促成, 暗示, 启发, 使人想起",
    "frq": 430
   },
   {
@@ -20118,7 +20118,7 @@
    "id": "oxford3000_02874",
    "word": "suitable",
    "phonetic": "/'sju:tәbl/",
-   "meaning": "a. 适当的, 相配的 [法] 合适的, 适宜的, 适当的",
+   "meaning": "a. 适当的, 相配的",
    "frq": 4756
   },
   {
@@ -20153,7 +20153,7 @@
    "id": "oxford3000_02879",
    "word": "summer",
    "phonetic": "/'sʌmә/",
-   "meaning": "n. 夏季, 全盛时期 vi. 避暑, 过夏天 加法器",
+   "meaning": "n. 夏季, 全盛时期 vi. 避暑, 过夏天",
    "frq": 619
   },
   {
@@ -20181,7 +20181,7 @@
    "id": "oxford3000_02883",
    "word": "supermarket",
    "phonetic": "/'sju:pәmɑ:kit/",
-   "meaning": "n. 超级市场 [经] 超级市场, 自助售货商店",
+   "meaning": "n. 超级市场",
    "frq": 4682
   },
   {
@@ -20202,7 +20202,7 @@
    "id": "oxford3000_02886",
    "word": "supporter",
    "phonetic": "/sә'pɒ:tә/",
-   "meaning": "n. 支持者, 后盾, 迫随者, 护身织物 [法] 支持者, 赡养者, 抚养者",
+   "meaning": "n. 支持者, 后盾, 迫随者, 护身织物",
    "frq": 2437
   },
   {
@@ -20223,7 +20223,7 @@
    "id": "oxford3000_02889",
    "word": "surely",
    "phonetic": "/'ʃuәli/",
-   "meaning": "adv. 的确地, 安全地 [经] 保证, 保证人, 保证金",
+   "meaning": "adv. 的确地, 安全地",
    "frq": 2410
   },
   {
@@ -20314,14 +20314,14 @@
    "id": "oxford3000_02902",
    "word": "suspicion",
    "phonetic": "/sә'spiʃәn/",
-   "meaning": "n. 怀疑, 觉察, 嫌疑 [法] 怀疑, 疑心, 嫌疑",
+   "meaning": "n. 怀疑, 觉察, 嫌疑",
    "frq": 3762
   },
   {
    "id": "oxford3000_02903",
    "word": "suspicious",
    "phonetic": "/sә'spiʃәs/",
-   "meaning": "a. 可疑的, 多疑的, 怀疑的 [法] 怀疑的, 令人怀疑的, 可疑的",
+   "meaning": "a. 可疑的, 多疑的, 怀疑的",
    "frq": 4603
   },
   {
@@ -20342,7 +20342,7 @@
    "id": "oxford3000_02906",
    "word": "swearing",
    "phonetic": "",
-   "meaning": "[法] 发誓, 宣誓",
+   "meaning": "发誓, 宣誓",
    "frq": 20255
   },
   {
@@ -20629,7 +20629,7 @@
    "id": "oxford3000_02947",
    "word": "television",
    "phonetic": "/'teli.viʒәn/",
-   "meaning": "n. 电视 [电] 电视",
+   "meaning": "n. 电视",
    "frq": 794
   },
   {
@@ -20944,7 +20944,7 @@
    "id": "oxford3000_02992",
    "word": "threat",
    "phonetic": "/θret/",
-   "meaning": "n. 恐吓, 恶兆, 威胁 [经] 威胁",
+   "meaning": "n. 恐吓, 恶兆, 威胁",
    "frq": 1066
   },
   {
@@ -20958,7 +20958,7 @@
    "id": "oxford3000_02994",
    "word": "threatening",
    "phonetic": "/'θretniŋ/",
-   "meaning": "a. 胁迫的, 危险的 [法] 威胁的, 恐吓的, 危险的",
+   "meaning": "a. 胁迫的, 危险的",
    "frq": 11078
   },
   {
@@ -20979,7 +20979,7 @@
    "id": "oxford3000_02997",
    "word": "throughout",
    "phonetic": "/θru:'aut/",
-   "meaning": "adv. 到处, 贯穿全部地, 自始至终 prep. 遍及, 在各处 吞吐量",
+   "meaning": "adv. 到处, 贯穿全部地, 自始至终 prep. 遍及, 在各处",
    "frq": 983
   },
   {
@@ -21056,7 +21056,7 @@
    "id": "oxford3000_03008",
    "word": "time",
    "phonetic": "/taim/",
-   "meaning": "n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间 vt. 测定...的时间, 记录...的时间, 计时, 定时 a. 时间的, 记时的, 定时的, 定期的, 分期的 DOS内部命令:用于显示或设定系统的时间",
+   "meaning": "n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间 vt. 测定...的时间, 记录...的时间, 计时, 定时 a. 时间的, 记时的, 定时的, 定期的, 分期的",
    "frq": 52
   },
   {
@@ -21168,7 +21168,7 @@
    "id": "oxford3000_03024",
    "word": "ton",
    "phonetic": "/tʌn/",
-   "meaning": "n. 吨 [经] 吨",
+   "meaning": "n. 吨",
    "frq": 0
   },
   {
@@ -21196,7 +21196,7 @@
    "id": "oxford3000_03028",
    "word": "tonne",
    "phonetic": "/tʌn/",
-   "meaning": "n. 吨, 公吨 [经] 吨",
+   "meaning": "n. 吨, 公吨",
    "frq": 0
   },
   {
@@ -21301,7 +21301,7 @@
    "id": "oxford3000_03043",
    "word": "town",
    "phonetic": "/taun/",
-   "meaning": "n. 城镇, 市, 镇 [法] 城镇, 城市, 闹市",
+   "meaning": "n. 城镇, 市, 镇",
    "frq": 488
   },
   {
@@ -21336,21 +21336,21 @@
    "id": "oxford3000_03048",
    "word": "trading",
    "phonetic": "/'treidiŋ/",
-   "meaning": "[经] 交易",
+   "meaning": "交易",
    "frq": 3408
   },
   {
    "id": "oxford3000_03049",
    "word": "tradition",
    "phonetic": "/trә'diʃәn/",
-   "meaning": "n. 传说, 传统, 交付 [法] 传统, 惯例, 移交",
+   "meaning": "n. 传说, 传统, 交付",
    "frq": 1243
   },
   {
    "id": "oxford3000_03050",
    "word": "traditional",
    "phonetic": "/trә'diʃәnl/",
-   "meaning": "a. 传统的, 惯例的 [经] 传统的, 惯例的",
+   "meaning": "a. 传统的, 惯例的",
    "frq": 925
   },
   {
@@ -21441,7 +21441,7 @@
    "id": "oxford3000_03063",
    "word": "traveller",
    "phonetic": "/'trævlә/",
-   "meaning": "n. 旅行者 [经] 旅行商",
+   "meaning": "n. 旅行者",
    "frq": 20361
   },
   {
@@ -21462,7 +21462,7 @@
    "id": "oxford3000_03066",
    "word": "tree",
    "phonetic": "/tri:/",
-   "meaning": "n. 树, 木料, 树状物 vt. 把...赶上树 树; DOS外部命令:显示指定磁盘驱动器的目录结构",
+   "meaning": "n. 树, 木料, 树状物 vt. 把...赶上树 树",
    "frq": 596
   },
   {
@@ -21553,7 +21553,7 @@
    "id": "oxford3000_03079",
    "word": "truth",
    "phonetic": "/tru:θ/",
-   "meaning": "n. 事实, 实情 [法] 真实, 真相, 事实",
+   "meaning": "n. 事实, 实情",
    "frq": 850
   },
   {
@@ -21637,7 +21637,7 @@
    "id": "oxford3000_03091",
    "word": "type",
    "phonetic": "/taip/",
-   "meaning": "n. 类型, 样式, 典型, 榜样, 标志, 符号, 型, 式 vi. 打字 vt. 作为代表, 测定类型, 用打字机打 类型; 键入; DOS内部命令:在屏幕上显示指定文件的内容",
+   "meaning": "n. 类型, 样式, 典型, 榜样, 标志, 符号, 型, 式 vi. 打字 vt. 作为代表, 测定类型, 用打字机打 类型; 键入",
    "frq": 590
   },
   {
@@ -21679,7 +21679,7 @@
    "id": "oxford3000_03097",
    "word": "ultimately",
    "phonetic": "/'ʌltimәtli/",
-   "meaning": "adv. 最后, 最终 [法] 最后, 终究, 总之",
+   "meaning": "adv. 最后, 最终",
    "frq": 1774
   },
   {
@@ -21693,21 +21693,21 @@
    "id": "oxford3000_03099",
    "word": "unable",
    "phonetic": "/ʌn'eibl/",
-   "meaning": "a. 不能的, 不会的 [法] 无能力的, 无资格的, 没有办法的",
+   "meaning": "a. 不能的, 不会的",
    "frq": 2136
   },
   {
    "id": "oxford3000_03100",
    "word": "unacceptable",
    "phonetic": "/.ʌnәk'septәbl/",
-   "meaning": "a. 无法接受的, 不受欢迎的 [法] 不能接受的, 不受欢迎的, 难以承认的",
+   "meaning": "a. 无法接受的, 不受欢迎的",
    "frq": 6531
   },
   {
    "id": "oxford3000_03101",
    "word": "uncertain",
    "phonetic": "/.ʌn'sә:tn/",
-   "meaning": "a. 不确定的, 无常的, 不确信的, 不可预测的 [法] 不确定的, 未定的, 不确信的",
+   "meaning": "a. 不确定的, 无常的, 不确信的, 不可预测的",
    "frq": 4291
   },
   {
@@ -21770,7 +21770,7 @@
    "id": "oxford3000_03110",
    "word": "understanding",
    "phonetic": "/.ʌndә'stændiŋ/",
-   "meaning": "n. 理解, 谅解 [法] 协商, 协议, 谅解",
+   "meaning": "n. 理解, 谅解",
    "frq": 1298
   },
   {
@@ -21798,21 +21798,21 @@
    "id": "oxford3000_03114",
    "word": "unemployed",
    "phonetic": "/.ʌnim'plɒid/",
-   "meaning": "a. 失业的, 未被利用的 [经] 没有被雇用的, 失业的, 没有被利用的",
+   "meaning": "a. 失业的, 未被利用的",
    "frq": 6402
   },
   {
    "id": "oxford3000_03115",
    "word": "unemployment",
    "phonetic": "/.ʌnim'plɒimәnt/",
-   "meaning": "n. 失业, 失业人数 [经] 失业",
+   "meaning": "n. 失业, 失业人数",
    "frq": 3492
   },
   {
    "id": "oxford3000_03116",
    "word": "unexpected",
    "phonetic": "/.ʌnik'spektid/",
-   "meaning": "a. 料想不到的, 突然的, 意外的 [法] 不能预料的, 意外的",
+   "meaning": "a. 料想不到的, 突然的, 意外的",
    "frq": 3567
   },
   {
@@ -21826,7 +21826,7 @@
    "id": "oxford3000_03118",
    "word": "unfair",
    "phonetic": "/.ʌn'fєә/",
-   "meaning": "a. 不公平的, 不正直的, 不正当的 [法] 不正直的, 不公平的, 偏颇的",
+   "meaning": "a. 不公平的, 不正直的, 不正当的",
    "frq": 4493
   },
   {
@@ -21917,7 +21917,7 @@
    "id": "oxford3000_03131",
    "word": "united",
    "phonetic": "/ju:'naitid/",
-   "meaning": "a. 联合的, 团结的, 一致的, 和睦的 [法] 联合的, 统一的, 一致的",
+   "meaning": "a. 联合的, 团结的, 一致的, 和睦的",
    "frq": 1460
   },
   {
@@ -22001,7 +22001,7 @@
    "id": "oxford3000_03143",
    "word": "unreasonable",
    "phonetic": "/.ʌn'ri:znәbl/",
-   "meaning": "a. 不合理的, 过度的, 不切实际的 [法] 不讲道理的, 非理智的, 不合理的",
+   "meaning": "a. 不合理的, 过度的, 不切实际的",
    "frq": 9239
   },
   {
@@ -22050,7 +22050,7 @@
    "id": "oxford3000_03150",
    "word": "unwilling",
    "phonetic": "/.ʌn'wiliŋ/",
-   "meaning": "a. 不愿意的, 勉强的 [法] 不愿意的, 勉强的, 不服从的",
+   "meaning": "a. 不愿意的, 勉强的",
    "frq": 6237
   },
   {
@@ -22120,7 +22120,7 @@
    "id": "oxford3000_03160",
    "word": "urban",
    "phonetic": "/'ә:bәn/",
-   "meaning": "a. 都市的, 住在都市的, 习惯于都市的 [法] 城市的, 都市的, 市区的",
+   "meaning": "a. 都市的, 住在都市的, 习惯于都市的",
    "frq": 1583
   },
   {
@@ -22134,14 +22134,14 @@
    "id": "oxford3000_03162",
    "word": "urgent",
    "phonetic": "/'ә:dʒәnt/",
-   "meaning": "a. 紧急的, 急迫的, 催逼的 [经] 紧急的, 急迫的",
+   "meaning": "a. 紧急的, 急迫的, 催逼的",
    "frq": 5330
   },
   {
    "id": "oxford3000_03163",
    "word": "us",
    "phonetic": "/ʌs/",
-   "meaning": "pron. 我们 [经] 美国",
+   "meaning": "pron. 我们",
    "frq": 113
   },
   {
@@ -22162,14 +22162,14 @@
    "id": "oxford3000_03166",
    "word": "useful",
    "phonetic": "/'ju:sful/",
-   "meaning": "a. 有用的, 有益的 [机] 有用的, 有效的",
+   "meaning": "a. 有用的, 有益的",
    "frq": 2026
   },
   {
    "id": "oxford3000_03167",
    "word": "useless",
    "phonetic": "/'ju:slis/",
-   "meaning": "a. 无用的, 无效的, 无益的 [机] 无用, 无价值, 无效",
+   "meaning": "a. 无用的, 无效的, 无益的",
    "frq": 5657
   },
   {
@@ -22197,14 +22197,14 @@
    "id": "oxford3000_03171",
    "word": "vacation",
    "phonetic": "/vei'keiʃәn/",
-   "meaning": "n. 假期, 休假 [法] 假期, 停审期, 休庭期",
+   "meaning": "n. 假期, 休假",
    "frq": 2622
   },
   {
    "id": "oxford3000_03172",
    "word": "valid",
    "phonetic": "/'vælid/",
-   "meaning": "a. 有确实根据的, 有法律效力的, 正当的, 正确的 [经] 有效的",
+   "meaning": "a. 有确实根据的, 有法律效力的, 正当的, 正确的",
    "frq": 4703
   },
   {
@@ -22218,14 +22218,14 @@
    "id": "oxford3000_03174",
    "word": "valuable",
    "phonetic": "/'væljuәbl/",
-   "meaning": "a. 有价值的, 贵重的, 宝贵的, 可估价的 [经] 有价值的, 可估价的, 贵重的",
+   "meaning": "a. 有价值的, 贵重的, 宝贵的, 可估价的",
    "frq": 2605
   },
   {
    "id": "oxford3000_03175",
    "word": "value",
    "phonetic": "/'vælju:/",
-   "meaning": "n. 价值, 价格, 购买力, 评价, 估价, 计算结果 vt. 评价, 估价, 重视 计算结果",
+   "meaning": "n. 价值, 价格, 购买力, 评价, 估价",
    "frq": 499
   },
   {
@@ -22246,7 +22246,7 @@
    "id": "oxford3000_03178",
    "word": "varied",
    "phonetic": "/'vєәrid/",
-   "meaning": "a. 不同的, 杂色的, 各式各样的 [法] 不同的, 种种的, 变化的",
+   "meaning": "a. 不同的, 杂色的, 各式各样的",
    "frq": 6384
   },
   {
@@ -22260,7 +22260,7 @@
    "id": "oxford3000_03180",
    "word": "various",
    "phonetic": "/'vєәriәs/",
-   "meaning": "a. 不同的, 各种的, 多方面的, 许多的, 个别的, 杂色的 [法] 不同的, 种种的, 各式各样的",
+   "meaning": "a. 不同的, 各种的, 多方面的, 许多的, 个别的, 杂色的",
    "frq": 859
   },
   {
@@ -22330,7 +22330,7 @@
    "id": "oxford3000_03190",
    "word": "victim",
    "phonetic": "/'viktim/",
-   "meaning": "n. 受害人, 牺牲者, 牺牲品 [法] 受害人, 被害人, 遭难者",
+   "meaning": "n. 受害人, 牺牲者, 牺牲品",
    "frq": 1063
   },
   {
@@ -22365,7 +22365,7 @@
    "id": "oxford3000_03195",
    "word": "violence",
    "phonetic": "/'vaiәlәns/",
-   "meaning": "n. 猛烈, 暴力, 暴虐, 暴行 [法] 暴行, 暴力, 暴乱",
+   "meaning": "n. 猛烈, 暴力, 暴虐, 暴行",
    "frq": 1037
   },
   {
@@ -22421,7 +22421,7 @@
    "id": "oxford3000_03203",
    "word": "visitor",
    "phonetic": "/'vizitә/",
-   "meaning": "n. 参观者, 游客, 访客 [法] 视察人, 检视人, 检查员",
+   "meaning": "n. 参观者, 游客, 访客",
    "frq": 1698
   },
   {
@@ -22519,7 +22519,7 @@
    "id": "oxford3000_03217",
    "word": "wallet",
    "phonetic": "/'wɒlit/",
-   "meaning": "n. 皮夹 [法] 皮包, 皮夹, 钱袋",
+   "meaning": "n. 皮夹",
    "frq": 5587
   },
   {
@@ -22568,7 +22568,7 @@
    "id": "oxford3000_03224",
    "word": "warning",
    "phonetic": "/'wɒ:niŋ/",
-   "meaning": "n. 警告, 预告, 预兆, 通知 [法] 警告, 警戒, 预告; 警告的, 注意的",
+   "meaning": "n. 警告, 预告, 预兆, 通知; 警告的, 注意的",
    "frq": 2102
   },
   {
@@ -22582,7 +22582,7 @@
    "id": "oxford3000_03226",
    "word": "washing",
    "phonetic": "/'wɒʃiŋ/",
-   "meaning": "n. 洗涤, 浸, 洗涤物 [机] 涂浆, 洗涤",
+   "meaning": "n. 洗涤, 浸, 洗涤物",
    "frq": 8958
   },
   {
@@ -22631,21 +22631,21 @@
    "id": "oxford3000_03233",
    "word": "weak",
    "phonetic": "/wi:k/",
-   "meaning": "a. 不牢固的, 弱的, 虚弱的, 软弱的, 无力的, 无权力的, (论据等)不充分的 [经] 疲软的",
+   "meaning": "a. 不牢固的, 弱的, 虚弱的, 软弱的, 无力的, 无权力的, (论据等)不充分的",
    "frq": 2070
   },
   {
    "id": "oxford3000_03234",
    "word": "weakness",
    "phonetic": "/'wi:knis/",
-   "meaning": "n. 虚弱, 薄弱, 弱点 [经] 欲振乏力",
+   "meaning": "n. 虚弱, 薄弱, 弱点",
    "frq": 3487
   },
   {
    "id": "oxford3000_03235",
    "word": "wealth",
    "phonetic": "/welθ/",
-   "meaning": "n. 财富, 资源, 财产, 丰富, 富裕, 大量 [经] 财富",
+   "meaning": "n. 财富, 资源, 财产, 丰富, 富裕, 大量",
    "frq": 2559
   },
   {
@@ -22687,7 +22687,7 @@
    "id": "oxford3000_03241",
    "word": "wedding",
    "phonetic": "/'wediŋ/",
-   "meaning": "n. 婚礼, 结婚, 结婚周年纪念日, 结合 [法] 结婚, 婚礼, 结婚纪念日",
+   "meaning": "n. 婚礼, 结婚, 结婚周年纪念日, 结合",
    "frq": 2176
   },
   {
@@ -22813,7 +22813,7 @@
    "id": "oxford3000_03259",
    "word": "whereas",
    "phonetic": "/hwєәr'æz/",
-   "meaning": "conj. 然而, 鉴于 [法] 考虑到, 鉴于, 就...而论",
+   "meaning": "conj. 然而, 鉴于",
    "frq": 2731
   },
   {
@@ -22939,7 +22939,7 @@
    "id": "oxford3000_03277",
    "word": "wife",
    "phonetic": "/waif/",
-   "meaning": "n. 妻子, 太太, 夫人 [法] 妻子, 已婚妇女",
+   "meaning": "n. 妻子, 太太, 夫人",
    "frq": 466
   },
   {
@@ -23023,7 +23023,7 @@
    "id": "oxford3000_03289",
    "word": "winner",
    "phonetic": "/'winә/",
-   "meaning": "n. 胜利者, 优胜者 [法] 取胜者",
+   "meaning": "n. 胜利者, 优胜者",
    "frq": 1916
   },
   {
@@ -23156,7 +23156,7 @@
    "id": "oxford3000_03308",
    "word": "worker",
    "phonetic": "/'wә:kә/",
-   "meaning": "n. 工人, 劳动者 [经] 工人, 劳工, 劳动者",
+   "meaning": "n. 工人, 劳动者",
    "frq": 573
   },
   {
@@ -23170,7 +23170,7 @@
    "id": "oxford3000_03310",
    "word": "world",
    "phonetic": "/wә:ld/",
-   "meaning": "n. 世界, 地球, 宇宙, 万物, 世人, 人间, 领域, 世事, 世故, 社会生活, 大量 [法] 世界, 地球, 世人",
+   "meaning": "n. 世界, 地球, 宇宙, 万物, 世人, 人间, 领域, 世事, 世故, 社会生活, 大量",
    "frq": 123
   },
   {
@@ -23233,7 +23233,7 @@
    "id": "oxford3000_03319",
    "word": "wounded",
    "phonetic": "",
-   "meaning": "a. 受伤的 [法] 受伤者; 受伤的, 受了损害的",
+   "meaning": "a. 受伤的; 受伤的, 受了损害的",
    "frq": 5376
   },
   {
@@ -23324,7 +23324,7 @@
    "id": "oxford3000_03332",
    "word": "year",
    "phonetic": "/jiә/",
-   "meaning": "n. 年, 年度, 年龄 [经] 年度",
+   "meaning": "n. 年, 年度, 年龄",
    "frq": 54
   },
   {
@@ -23394,7 +23394,7 @@
    "id": "oxford3000_03342",
    "word": "youth",
    "phonetic": "/ju:θ/",
-   "meaning": "n. 年轻, 青年时代, 青年们, 青春 [法] 青年, 青年时期, 青春时期",
+   "meaning": "n. 年轻, 青年时代, 青年们, 青春",
    "frq": 1397
   },
   {

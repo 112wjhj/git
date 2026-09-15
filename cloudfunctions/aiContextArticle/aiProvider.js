@@ -8,7 +8,7 @@
 const got = require('got')
 
 const GATEWAY_URL = 'https://cloud1-d8gj73kil262dd09a.api.tcloudbasegateway.com/v1/ai/cloudbase/chat/completions'
-const GATEWAY_MODEL = 'hy3'
+const GATEWAY_MODEL = 'hy4-preview'
 const GATEWAY_API_KEY = process.env.HUNYUAN_API_KEY || process.env.AI_API_KEY
 
 async function callAI(opts) {
@@ -26,16 +26,25 @@ async function callAI(opts) {
     try {
       var startTime = Date.now()
       const response = await got.post(GATEWAY_URL, {
-        json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: o.maxTokens || 2200, stream: false },
+        json: {
+          model: GATEWAY_MODEL,
+          messages: messages,
+          temperature: 0.8,
+          max_tokens: o.maxTokens || 2200,
+          stream: false,
+          // ★ 官方参数：hy4-preview 默认 reasoning_effort=high（深度思考）会导致生成超时，
+          //   官方文档明确 hy4-preview 支持 none，设为 none 关闭推理
+          reasoning_effort: 'none'
+        },
         headers: { 'Authorization': 'Bearer ' + GATEWAY_API_KEY },
-        // ★ 50 秒内必须返回（微信云开发云函数默认超时上限 60s：留 10s 写 DB/返回）
-        timeout: { request: 50000 },
+        // ★ 55 秒内必须返回（微信云开发云函数默认超时上限 60s：留 5s 给 catch/写 DB/返回）
+        timeout: { request: 55000 },
         responseType: 'json'
       })
       var elapsed = Date.now() - startTime
       var text = response.body && response.body.choices && response.body.choices[0] && response.body.choices[0].message && response.body.choices[0].message.content
       if (!text) throw new Error('AI 返回为空')
-      console.log('[aiProvider] 资源点 ✅ 成功 | 耗时:', elapsed + 'ms | 文本长度:', text.length)
+      console.log('[aiProvider] 资源点 ✅ 成功 | 耗时:', elapsed + 'ms | 文本长度:', text.length, '| 模型:', (response.body && response.body.model) || '(响应未回显 model)')
       return text
     } catch (e) {
       lastErr = e

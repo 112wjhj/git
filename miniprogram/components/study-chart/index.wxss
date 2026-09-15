@@ -1,11 +1,11 @@
 /**
  * 学习趋势柱状图组件样式
- * 配色与打卡日历火焰色呼应：#FF8C42 → #FF6B35 渐变
+ * 配色与全站品牌色统一：靛蓝 #6366F1 → #818CF8
  */
 
 .chart-card {
-  margin: 0 32rpx 48rpx;
-  padding: 24rpx 20rpx 18rpx;
+  margin: 0 32rpx 24rpx;
+  padding: 20rpx 18rpx 14rpx;
   background: var(--color-card);
   border-radius: 12rpx;
   box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.05);
@@ -48,7 +48,7 @@
 }
 .chart-tab.active {
   background: var(--color-card);
-  color: #FF6B35;
+  color: #4F46E5;
   font-weight: 600;
   box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.08);
 }
@@ -57,7 +57,7 @@
 .chart-body {
   position: relative;
   width: 100%;
-  height: 280rpx;
+  height: 250rpx;
   overflow: hidden;          /* ★ 约束 canvas 绘制区，防止原生组件溢出盖到 Tab 栏 */
   contain: layout paint;     /* ★ 隔离渲染，减少页面切换时的重绘闪烁 */
 }
@@ -206,7 +206,7 @@
   margin-top: 2rpx;
 }
 .touch-tooltip .tt-row.total .tt-val {
-  color: #FF6B35;
+  color: #4F46E5;
 }
 
 /* 平板端适配 */

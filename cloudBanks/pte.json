@@ -21,7 +21,7 @@
    "id": "pte_0003",
    "word": "able",
    "phonetic": "/'ebl/",
-   "meaning": "adj. 能；[经管] 有能力的；能干的",
+   "meaning": "adj. 能；有能力的；能干的",
    "frq": 1
   },
   {
@@ -112,7 +112,7 @@
    "id": "pte_0016",
    "word": "accident",
    "phonetic": "/'æksədənt/",
-   "meaning": "n. 事故；意外；[法] 意外事件",
+   "meaning": "n. 事故；意外",
    "frq": 1
   },
   {
@@ -280,7 +280,7 @@
    "id": "pte_0040",
    "word": "addition",
    "phonetic": "/ə'dɪʃən/",
-   "meaning": "n. 添加；[数] 加法；增加物",
+   "meaning": "n. 添加；加法；增加物",
    "frq": 2
   },
   {
@@ -756,7 +756,7 @@
    "id": "pte_0108",
    "word": "ambulance",
    "phonetic": "/'æmbjələns/",
-   "meaning": "n. [车辆][医] 救护车；战时流动医院",
+   "meaning": "n. 救护车；战时流动医院",
    "frq": 2
   },
   {
@@ -1022,7 +1022,7 @@
    "id": "pte_0146",
    "word": "apple",
    "phonetic": "/'æpl/",
-   "meaning": "n. 苹果，苹果树，苹果似的东西；[美俚]炸弹，手榴弹，（棒球的）球；[美俚]人，家伙。",
+   "meaning": "n. 苹果，苹果树，苹果似的东西；炸弹，手榴弹，（棒球的）球；人，家伙。",
    "frq": 2
   },
   {
@@ -1148,7 +1148,7 @@
    "id": "pte_0164",
    "word": "armed",
    "phonetic": "ɑ:md",
-   "meaning": "adj. a. 有扶手的, 武装的, 有防卫器官的；[法] 武装的, 持械的, \"F带武器的",
+   "meaning": "adj. a. 有扶手的, 武装的, 有防卫器官的",
    "frq": 2
   },
   {
@@ -1638,7 +1638,7 @@
    "id": "pte_0234",
    "word": "band",
    "phonetic": "/bænd/",
-   "meaning": "n. 带，环；[物] 波段；(演奏流行音乐的) 乐队",
+   "meaning": "n. 带，环；波段；(演奏流行音乐的) 乐队",
    "frq": 1
   },
   {
@@ -1736,7 +1736,7 @@
    "id": "pte_0248",
    "word": "battery",
    "phonetic": "/'bæt(ə)rɪ/",
-   "meaning": "n. [电] 电池，蓄电池",
+   "meaning": "n. 电池，蓄电池",
    "frq": 2
   },
   {
@@ -1890,7 +1890,7 @@
    "id": "pte_0270",
    "word": "behaviour",
    "phonetic": "bi'heivjә",
-   "meaning": "n. 行为, 举止；[计] 特性, 性能, 特点",
+   "meaning": "n. 行为, 举止；特性, 性能, 特点",
    "frq": 1
   },
   {
@@ -2051,7 +2051,7 @@
    "id": "pte_0293",
    "word": "bill",
    "phonetic": "/bɪl/",
-   "meaning": "n. [法] 法案；广告；账单",
+   "meaning": "n. 法案；广告；账单",
    "frq": 1
   },
   {
@@ -2093,7 +2093,7 @@
    "id": "pte_0299",
    "word": "bit",
    "phonetic": "/bɪt/",
-   "meaning": "n. [计] 比特（二进位制信息单位）；少量；马嚼子",
+   "meaning": "n. 比特（二进位制信息单位）；少量；马嚼子",
    "frq": 1
   },
   {
@@ -2191,7 +2191,7 @@
    "id": "pte_0313",
    "word": "blue",
    "phonetic": "/blu/",
-   "meaning": "n. 蓝色；[复数]（美国海、陆、空三军穿的）蓝色制服；蓝颜料",
+   "meaning": "n. 蓝色；蓝颜料",
    "frq": 1
   },
   {
@@ -2632,7 +2632,7 @@
    "id": "pte_0376",
    "word": "business",
    "phonetic": "/ˈbɪznəs/",
-   "meaning": "n. 商业；[贸易] 生意；[贸易] 交易",
+   "meaning": "n. 商业；生意；交易",
    "frq": 1
   },
   {
@@ -2744,7 +2744,7 @@
    "id": "pte_0392",
    "word": "calendar",
    "phonetic": "/'kæləndɚ/",
-   "meaning": "n. 日历；[天] 历法；日程表",
+   "meaning": "n. 日历；历法；日程表",
    "frq": 3
   },
   {
@@ -2933,7 +2933,7 @@
    "id": "pte_0419",
    "word": "cartoon",
    "phonetic": "/kɑr'tun/",
-   "meaning": "n. 卡通片，[电影] 动画片；连环漫画；v. 为…画漫画",
+   "meaning": "n. 卡通片；连环漫画；v. 为…画漫画",
    "frq": 3
   },
   {
@@ -2989,7 +2989,7 @@
    "id": "pte_0427",
    "word": "category",
    "phonetic": "/'kætəɡɔri/",
-   "meaning": "n. 种类，分类；[数] 范畴",
+   "meaning": "n. 种类，分类；范畴",
    "frq": 1
   },
   {
@@ -3276,7 +3276,7 @@
    "id": "pte_0468",
    "word": "cheese",
    "phonetic": "/tʃiz/",
-   "meaning": "n. [食品] 奶酪；干酪；要人",
+   "meaning": "n. 奶酪；干酪；要人",
    "frq": 2
   },
   {
@@ -3353,7 +3353,7 @@
    "id": "pte_0479",
    "word": "chip",
    "phonetic": "/tʃɪp/",
-   "meaning": "v. 削，凿；削成碎片；n. [电子] 芯片",
+   "meaning": "v. 削，凿；削成碎片；n. 芯片",
    "frq": 2
   },
   {
@@ -3388,7 +3388,7 @@
    "id": "pte_0484",
    "word": "chuck",
    "phonetic": "/tʃʌk/",
-   "meaning": "n. [机] 卡盘；抚弄；赶走",
+   "meaning": "n. 卡盘；抚弄；赶走",
    "frq": 3
   },
   {
@@ -3423,7 +3423,7 @@
    "id": "pte_0489",
    "word": "circuit",
    "phonetic": "/'sɝkɪt/",
-   "meaning": "n. [电子] 电路，回路；巡回；一圈",
+   "meaning": "n. 电路，回路；巡回；一圈",
    "frq": 2
   },
   {
@@ -3500,7 +3500,7 @@
    "id": "pte_0500",
    "word": "cleaner",
    "phonetic": "/'klinɚ/",
-   "meaning": "n. [化工] 清洁剂；清洁工；干洗店",
+   "meaning": "n. 清洁剂；清洁工；干洗店",
    "frq": 3
   },
   {
@@ -3542,7 +3542,7 @@
    "id": "pte_0506",
    "word": "client",
    "phonetic": "/'klaɪənt/",
-   "meaning": "n. [经] 客户；顾客；委托人",
+   "meaning": "n. 客户；顾客；委托人",
    "frq": 1
   },
   {
@@ -3717,7 +3717,7 @@
    "id": "pte_0531",
    "word": "collection",
    "phonetic": "/kə'lɛkʃən/",
-   "meaning": "n. 采集，聚集；[税收] 征收；收藏品",
+   "meaning": "n. 采集，聚集；征收；收藏品",
    "frq": 1
   },
   {
@@ -3843,14 +3843,14 @@
    "id": "pte_0549",
    "word": "communication",
    "phonetic": "/kə,mjunɪ'keʃən/",
-   "meaning": "n. 通讯，[通信] 通信；交流；信函",
+   "meaning": "n. 通讯；交流；信函",
    "frq": 1
   },
   {
    "id": "pte_0550",
    "word": "community",
    "phonetic": "/kə'mjʊnəti/",
-   "meaning": "n. 社区；[生态] 群落；共同体",
+   "meaning": "n. 社区；群落；共同体",
    "frq": 1
   },
   {
@@ -3864,7 +3864,7 @@
    "id": "pte_0552",
    "word": "compare",
    "phonetic": "/kəm'pɛr/",
-   "meaning": "n. 比较；v. 比拟，喻为；[语]构成",
+   "meaning": "n. 比较；v. 比拟，喻为；构成",
    "frq": 1
   },
   {
@@ -4347,14 +4347,14 @@
    "id": "pte_0621",
    "word": "convenient",
    "phonetic": "/kən'vinɪənt/",
-   "meaning": "adj. 方便的；[废语]适当的；[口语]近便的",
+   "meaning": "adj. 方便的；适当的",
    "frq": 2
   },
   {
    "id": "pte_0622",
    "word": "convention",
    "phonetic": "/kən'vɛnʃən/",
-   "meaning": "n. 大会；[法] 惯例；[计] 约定",
+   "meaning": "n. 大会；惯例；约定",
    "frq": 2
   },
   {
@@ -4424,7 +4424,7 @@
    "id": "pte_0632",
    "word": "cooperation",
    "phonetic": "/ko,ɑpə'reʃən/",
-   "meaning": "n. 合作，协作；[劳经] 协力",
+   "meaning": "n. 合作，协作；协力",
    "frq": 3
   },
   {
@@ -4452,7 +4452,7 @@
    "id": "pte_0636",
    "word": "corn",
    "phonetic": "/kɔrn/",
-   "meaning": "n. （美）玉米；（英）谷物；[皮肤] 鸡眼",
+   "meaning": "n. （美）玉米；（英）谷物；鸡眼",
    "frq": 3
   },
   {
@@ -4655,7 +4655,7 @@
    "id": "pte_0665",
    "word": "credit",
    "phonetic": "/'krɛdɪt/",
-   "meaning": "n. 信用，信誉；[金融] 贷款；学分",
+   "meaning": "n. 信用，信誉；贷款；学分",
    "frq": 1
   },
   {
@@ -4998,7 +4998,7 @@
    "id": "pte_0714",
    "word": "daughter",
    "phonetic": "/'dɔtɚ/",
-   "meaning": "n. 女儿；[遗][农学] 子代；adj. 女儿的",
+   "meaning": "n. 女儿；子代；adj. 女儿的",
    "frq": 1
   },
   {
@@ -5201,7 +5201,7 @@
    "id": "pte_0743",
    "word": "delivery",
    "phonetic": "/dɪ'lɪvəri/",
-   "meaning": "n. [贸易] 交付；分娩；递送",
+   "meaning": "n. 交付；分娩；递送",
    "frq": 2
   },
   {
@@ -5299,7 +5299,7 @@
    "id": "pte_0757",
    "word": "depth",
    "phonetic": "/dɛpθ/",
-   "meaning": "n. [海洋] 深度；深奥",
+   "meaning": "n. 深度；深奥",
    "frq": 2
   },
   {
@@ -5404,7 +5404,7 @@
    "id": "pte_0772",
    "word": "detailed",
    "phonetic": "'di:teild",
-   "meaning": "adj. a. 详细的, 复杂的；[法] 详细的, 详尽的",
+   "meaning": "adj. a. 详细的, 复杂的",
    "frq": 2
   },
   {
@@ -5544,7 +5544,7 @@
    "id": "pte_0792",
    "word": "dimension",
    "phonetic": "/dɪ'mɛnʃ(ə)n; daɪ-/",
-   "meaning": "n. 方面；[数] 维；尺寸",
+   "meaning": "n. 方面；维；尺寸",
    "frq": 2
   },
   {
@@ -5586,7 +5586,7 @@
    "id": "pte_0798",
    "word": "directory",
    "phonetic": "/dəˈrɛktəri; (also) daɪˈrɛktəri/",
-   "meaning": "n. [计] 目录；工商名录；姓名地址录",
+   "meaning": "n. 目录；工商名录；姓名地址录",
    "frq": 3
   },
   {
@@ -5649,7 +5649,7 @@
    "id": "pte_0807",
    "word": "disc",
    "phonetic": "/dɪsk/",
-   "meaning": "n. 圆盘，[电子] 唱片（等于disk）；vt. 灌唱片",
+   "meaning": "n. 圆盘；vt. 灌唱片",
    "frq": 2
   },
   {
@@ -5698,7 +5698,7 @@
    "id": "pte_0814",
    "word": "disease",
    "phonetic": "/dɪ'ziz/",
-   "meaning": "n. 病，[医] 疾病；弊病；vt. 传染",
+   "meaning": "n. 病；弊病；vt. 传染",
    "frq": 1
   },
   {
@@ -5719,7 +5719,7 @@
    "id": "pte_0817",
    "word": "disk",
    "phonetic": "/dɪsk/",
-   "meaning": "n. [计] 磁盘，磁碟片；圆盘，盘状物；唱片",
+   "meaning": "n. 磁盘，磁碟片；圆盘，盘状物；唱片",
    "frq": 2
   },
   {
@@ -5817,7 +5817,7 @@
    "id": "pte_0831",
    "word": "division",
    "phonetic": "/də'vɪʒən/",
-   "meaning": "n. [数] 除法；部门；分配",
+   "meaning": "n. 除法；部门；分配",
    "frq": 1
   },
   {
@@ -5845,7 +5845,7 @@
    "id": "pte_0835",
    "word": "document",
    "phonetic": "/dɑkjəmənt/",
-   "meaning": "n. 文件，公文；[计] 文档；证件",
+   "meaning": "n. 文件，公文；文档；证件",
    "frq": 1
   },
   {
@@ -6111,7 +6111,7 @@
    "id": "pte_0873",
    "word": "duty",
    "phonetic": "/'dʊti/",
-   "meaning": "n. 责任；[税收] 关税；职务",
+   "meaning": "n. 责任；关税；职务",
    "frq": 1
   },
   {
@@ -6538,7 +6538,7 @@
    "id": "pte_0934",
    "word": "energy",
    "phonetic": "/'ɛnɚdʒi/",
-   "meaning": "n. [物] 能量；精力；活力",
+   "meaning": "n. 能量；精力；活力",
    "frq": 1
   },
   {
@@ -6608,7 +6608,7 @@
    "id": "pte_0944",
    "word": "enquiry",
    "phonetic": "/ɛnˈkwaɪri, ˈɛnkwəri/",
-   "meaning": "n. [计] 询问，[贸易] 询盘",
+   "meaning": "n. 询问",
    "frq": 2
   },
   {
@@ -6692,7 +6692,7 @@
    "id": "pte_0956",
    "word": "envelope",
    "phonetic": "/'envələʊp; 'ɒn-/",
-   "meaning": "n. 信封，封皮；包膜；[天] 包层",
+   "meaning": "n. 信封，封皮；包膜；包层",
    "frq": 2
   },
   {
@@ -6825,7 +6825,7 @@
    "id": "pte_0975",
    "word": "even",
    "phonetic": "/'ivən/",
-   "meaning": "adj. [数] 偶数的；平坦的；相等的",
+   "meaning": "adj. 偶数的；平坦的；相等的",
    "frq": 1
   },
   {
@@ -7042,7 +7042,7 @@
    "id": "pte_1006",
    "word": "existing",
    "phonetic": "i^'zistiŋ",
-   "meaning": "adj. a. 存在的, 目前的, 现存的；[计] 现成的, 已有的, 现存的",
+   "meaning": "adj. a. 存在的, 目前的, 现存的",
    "frq": 1
   },
   {
@@ -7224,7 +7224,7 @@
    "id": "pte_1032",
    "word": "external",
    "phonetic": "/ɪk'stɝnl/",
-   "meaning": "adj. 外部的；表面的；[药] 外用的",
+   "meaning": "adj. 外部的；表面的；外用的",
    "frq": 2
   },
   {
@@ -7287,7 +7287,7 @@
    "id": "pte_1041",
    "word": "factor",
    "phonetic": "/'fæktɚ/",
-   "meaning": "n. 因素；要素；[物] 因数",
+   "meaning": "n. 因素；要素；因数",
    "frq": 1
   },
   {
@@ -7315,7 +7315,7 @@
    "id": "pte_1045",
    "word": "fair",
    "phonetic": "/fɛr/",
-   "meaning": "adj. 公平的；美丽的，白皙的；[气象] 晴朗的",
+   "meaning": "adj. 公平的；美丽的，白皙的；晴朗的",
    "frq": 1
   },
   {
@@ -7448,7 +7448,7 @@
    "id": "pte_1064",
    "word": "fault",
    "phonetic": "/fɔlt/",
-   "meaning": "n. 故障；[地质] 断层；错误",
+   "meaning": "n. 故障；断层；错误",
    "frq": 2
   },
   {
@@ -7959,7 +7959,7 @@
    "id": "pte_1137",
    "word": "formula",
    "phonetic": "/'fɔrmjələ/",
-   "meaning": "n. [数] 公式，准则；配方；婴儿食品",
+   "meaning": "n. 公式，准则；配方；婴儿食品",
    "frq": 2
   },
   {
@@ -8008,7 +8008,7 @@
    "id": "pte_1144",
    "word": "frame",
    "phonetic": "/frem/",
-   "meaning": "n. 框架；结构；[电影] 画面",
+   "meaning": "n. 框架；结构；画面",
    "frq": 2
   },
   {
@@ -8022,7 +8022,7 @@
    "id": "pte_1146",
    "word": "free",
    "phonetic": "/fri/",
-   "meaning": "adj. 免费的；自由的，不受约束的；[化学] 游离的",
+   "meaning": "adj. 免费的；自由的，不受约束的；游离的",
    "frq": 1
   },
   {
@@ -8169,7 +8169,7 @@
    "id": "pte_1167",
    "word": "function",
    "phonetic": "/'fʌŋkʃən/",
-   "meaning": "n. 功能；[数] 函数；职责",
+   "meaning": "n. 功能；函数；职责",
    "frq": 1
   },
   {
@@ -8295,7 +8295,7 @@
    "id": "pte_1185",
    "word": "gas",
    "phonetic": "/ɡæs/",
-   "meaning": "n. 气体；[矿业] 瓦斯；汽油",
+   "meaning": "n. 气体；瓦斯；汽油",
    "frq": 1
   },
   {
@@ -8337,7 +8337,7 @@
    "id": "pte_1191",
    "word": "gene",
    "phonetic": "/dʒin/",
-   "meaning": "n. [遗] 基因，遗传因子",
+   "meaning": "n. 基因，遗传因子",
    "frq": 2
   },
   {
@@ -8414,7 +8414,7 @@
    "id": "pte_1202",
    "word": "giant",
    "phonetic": "/'dʒaɪənt/",
-   "meaning": "n. 巨人；伟人；[动] 巨大的动物",
+   "meaning": "n. 巨人；伟人；巨大的动物",
    "frq": 2
   },
   {
@@ -8596,7 +8596,7 @@
    "id": "pte_1228",
    "word": "governor",
    "phonetic": "/'ɡʌvɚnɚ/",
-   "meaning": "n. 主管人员；统治者，管理者；[自] 调节器",
+   "meaning": "n. 主管人员；统治者，管理者；调节器",
    "frq": 2
   },
   {
@@ -8904,7 +8904,7 @@
    "id": "pte_1272",
    "word": "handle",
    "phonetic": "/'hændl/",
-   "meaning": "n. [建] 把手；柄；手感",
+   "meaning": "n. 把手；柄；手感",
    "frq": 2
   },
   {
@@ -9408,7 +9408,7 @@
    "id": "pte_1344",
    "word": "host",
    "phonetic": "/host/",
-   "meaning": "n. [计] 主机；主人；主持人",
+   "meaning": "n. 主机；主人；主持人",
    "frq": 1
   },
   {
@@ -9450,7 +9450,7 @@
    "id": "pte_1350",
    "word": "housing",
    "phonetic": "/'haʊzɪŋ/",
-   "meaning": "n. 房屋；住房供给；[机] 外壳",
+   "meaning": "n. 房屋；住房供给；外壳",
    "frq": 2
   },
   {
@@ -9597,7 +9597,7 @@
    "id": "pte_1371",
    "word": "illegal",
    "phonetic": "/ɪ'ligl/",
-   "meaning": "adj. [法] 非法的；违法的；违反规则的",
+   "meaning": "adj. 非法的；违法的；违反规则的",
    "frq": 2
   },
   {
@@ -9625,7 +9625,7 @@
    "id": "pte_1375",
    "word": "imagination",
    "phonetic": "/ɪ,mædʒɪ'neʃən/",
-   "meaning": "n. [心理] 想象力；空想；幻想物",
+   "meaning": "n. 想象力；空想；幻想物",
    "frq": 2
   },
   {
@@ -9765,7 +9765,7 @@
    "id": "pte_1395",
    "word": "incident",
    "phonetic": "/'ɪnsɪdənt/",
-   "meaning": "n. 事件，事变；插曲；adj. [光] 入射的",
+   "meaning": "n. 事件，事变；插曲；adj. 入射的",
    "frq": 2
   },
   {
@@ -10010,7 +10010,7 @@
    "id": "pte_1430",
    "word": "input",
    "phonetic": "/'ɪn'pʊt/",
-   "meaning": "n. 投入；输入电路；v. [自][电子] 输入",
+   "meaning": "n. 投入；输入电路",
    "frq": 2
   },
   {
@@ -10143,7 +10143,7 @@
    "id": "pte_1449",
    "word": "intend",
    "phonetic": "in'tend",
-   "meaning": "vt. 计划, 打算, 意思是；[法] 想要, 打算, 意旨",
+   "meaning": "vt. 计划, 打算, 意思是",
    "frq": 1
   },
   {
@@ -10479,7 +10479,7 @@
    "id": "pte_1497",
    "word": "jury",
    "phonetic": "/'dʒʊri/",
-   "meaning": "n. [法] 陪审团；评判委员会；adj. 应急的",
+   "meaning": "n. 陪审团；评判委员会；adj. 应急的",
    "frq": 2
   },
   {
@@ -10521,7 +10521,7 @@
    "id": "pte_1503",
    "word": "kettle",
    "phonetic": "/'kɛtl/",
-   "meaning": "n. 壶；[化工] 釜；罐",
+   "meaning": "n. 壶；釜；罐",
    "frq": 3
   },
   {
@@ -10563,7 +10563,7 @@
    "id": "pte_1509",
    "word": "kilometre",
    "phonetic": "/kɪ'lɔmɪtɚ/",
-   "meaning": "n. [计量] 公里；[计量] 千米",
+   "meaning": "n. 公里；千米",
    "frq": 2
   },
   {
@@ -10745,7 +10745,7 @@
    "id": "pte_1535",
    "word": "lane",
    "phonetic": "/len/",
-   "meaning": "n. 小巷；[航][水运] 航线；车道",
+   "meaning": "n. 小巷；航线；车道",
    "frq": 2
   },
   {
@@ -10836,7 +10836,7 @@
    "id": "pte_1548",
    "word": "layer",
    "phonetic": "/'leɪr/",
-   "meaning": "n. 层，层次；膜；[植]压条",
+   "meaning": "n. 层，层次；膜；压条",
    "frq": 2
   },
   {
@@ -11130,7 +11130,7 @@
    "id": "pte_1590",
    "word": "link",
    "phonetic": "/lɪŋk/",
-   "meaning": "n. [计] 链环，环节；联系，关系；v. 连接，连结",
+   "meaning": "n. 链环，环节；联系，关系；v. 连接，连结",
    "frq": 1
   },
   {
@@ -11151,7 +11151,7 @@
    "id": "pte_1593",
    "word": "list",
    "phonetic": "/lɪst/",
-   "meaning": "n. [计] 列表；清单；目录",
+   "meaning": "n. 列表；清单；目录",
    "frq": 1
   },
   {
@@ -11228,7 +11228,7 @@
    "id": "pte_1604",
    "word": "local",
    "phonetic": "/ˈloʊkl/",
-   "meaning": "n. [计] 局部；当地居民；本地新闻",
+   "meaning": "n. 局部；当地居民；本地新闻",
    "frq": 1
   },
   {
@@ -11277,13 +11277,13 @@
    "id": "pte_1611",
    "word": "long",
    "phonetic": "/lɔŋ/",
-   "meaning": "n. 长时间；[语] 长音节；（服装的）长尺寸",
+   "meaning": "n. 长时间；长音节；（服装的）长尺寸",
    "frq": 1
   },
   {
    "id": "pte_1612",
    "word": "long-term",
-   "meaning": "adj. a. 长期的；[经] 长期, (通常指一年以上)",
+   "meaning": "adj. a. 长期的",
    "phonetic": "/ˌlɔːŋ ˈtɜːrm/",
    "frq": 0
   },
@@ -11312,7 +11312,7 @@
    "id": "pte_1616",
    "word": "lorry",
    "phonetic": "/'lɔri/",
-   "meaning": "n. （英）卡车；[车辆] 货车；运料车",
+   "meaning": "n. （英）卡车；货车；运料车",
    "frq": 2
   },
   {
@@ -11739,7 +11739,7 @@
    "id": "pte_1677",
    "word": "maximum",
    "phonetic": "/ˈmæksəməm/",
-   "meaning": "n. [数] 极大，最大限度；最大量；adj. 最高的",
+   "meaning": "n. 极大，最大限度；最大量；adj. 最高的",
    "frq": 2
   },
   {
@@ -11893,7 +11893,7 @@
    "id": "pte_1699",
    "word": "memory",
    "phonetic": "/'mɛməri/",
-   "meaning": "n. 记忆，记忆力；内存，[计] 存储器；回忆",
+   "meaning": "n. 记忆，记忆力；内存；回忆",
    "frq": 1
   },
   {
@@ -12131,7 +12131,7 @@
    "id": "pte_1733",
    "word": "mixed",
    "phonetic": "mikst",
-   "meaning": "adj. a. 混合的, 形形色色的, 弄糊涂的；[计] 混合的",
+   "meaning": "adj. a. 混合的, 形形色色的, 弄糊涂的",
    "frq": 2
   },
   {
@@ -12593,7 +12593,7 @@
    "id": "pte_1799",
    "word": "negative",
    "phonetic": "/'nɛɡətɪv/",
-   "meaning": "adj. [数] 负的；消极的；否定的",
+   "meaning": "adj. 负的；消极的；否定的",
    "frq": 2
   },
   {
@@ -12635,7 +12635,7 @@
    "id": "pte_1805",
    "word": "nerve",
    "phonetic": "/nɝv/",
-   "meaning": "n. 神经；勇气；[植] 叶脉",
+   "meaning": "n. 神经；勇气；叶脉",
    "frq": 2
   },
   {
@@ -12775,7 +12775,7 @@
    "id": "pte_1825",
    "word": "noise",
    "phonetic": "/nɔɪz/",
-   "meaning": "n. [环境] 噪音；响声；杂音",
+   "meaning": "n. 噪音；响声；杂音",
    "frq": 2
   },
   {
@@ -12922,7 +12922,7 @@
    "id": "pte_1846",
    "word": "nuclear",
    "phonetic": "/'nuklɪɚ/",
-   "meaning": "adj. 原子能的；[细胞] 细胞核的；中心的",
+   "meaning": "adj. 原子能的；细胞核的；中心的",
    "frq": 1
   },
   {
@@ -13251,7 +13251,7 @@
    "id": "pte_1893",
    "word": "operation",
    "phonetic": "/,ɑpə'reʃən/",
-   "meaning": "n. 操作；经营；[外科] 手术",
+   "meaning": "n. 操作；经营；手术",
    "frq": 1
   },
   {
@@ -13307,7 +13307,7 @@
    "id": "pte_1901",
    "word": "option",
    "phonetic": "/'ɑpʃən/",
-   "meaning": "n. [计] 选项；选择权；买卖的特权",
+   "meaning": "n. 选项；选择权；买卖的特权",
    "frq": 1
   },
   {
@@ -13342,7 +13342,7 @@
    "id": "pte_1906",
    "word": "organ",
    "phonetic": "/'ɔrɡən/",
-   "meaning": "n. [生物] 器官；机构；风琴",
+   "meaning": "n. 器官；机构；风琴",
    "frq": 2
   },
   {
@@ -13517,7 +13517,7 @@
    "id": "pte_1931",
    "word": "overtime",
    "phonetic": "/,ovə'taɪm/",
-   "meaning": "n. [劳经] 加班时间；延长时间；加时赛",
+   "meaning": "n. 加班时间；延长时间；加时赛",
    "frq": 3
   },
   {
@@ -13538,7 +13538,7 @@
    "id": "pte_1934",
    "word": "owner",
    "phonetic": "/'onɚ/",
-   "meaning": "n. [经] 所有者；物主",
+   "meaning": "n. 所有者；物主",
    "frq": 1
   },
   {
@@ -13566,7 +13566,7 @@
    "id": "pte_1938",
    "word": "package",
    "phonetic": "/'pækɪdʒ/",
-   "meaning": "n. 包，包裹；套装软件，[计] 程序包；adj. 一揽子的",
+   "meaning": "n. 包，包裹；套装软件；adj. 一揽子的",
    "frq": 1
   },
   {
@@ -13692,7 +13692,7 @@
    "id": "pte_1956",
    "word": "park",
    "phonetic": "/pɑrk/",
-   "meaning": "n. 公园；[交] 停车场；v. 停放",
+   "meaning": "n. 公园；停车场；v. 停放",
    "frq": 1
   },
   {
@@ -13951,7 +13951,7 @@
    "id": "pte_1993",
    "word": "perception",
    "phonetic": "/pɚ'sɛpʃən/",
-   "meaning": "n. 知觉；[生理] 感觉；看法",
+   "meaning": "n. 知觉；感觉；看法",
    "frq": 2
   },
   {
@@ -14126,7 +14126,7 @@
    "id": "pte_2018",
    "word": "physical",
    "phonetic": "/'fɪzɪkl/",
-   "meaning": "adj. [物] 物理的；身体的；物质的",
+   "meaning": "adj. 物理的；身体的；物质的",
    "frq": 1
   },
   {
@@ -14441,7 +14441,7 @@
    "id": "pte_2063",
    "word": "policeman",
    "phonetic": "/pə'lismən/",
-   "meaning": "n. 警察，警员；[分化] 淀帚（橡皮头玻璃搅棒）",
+   "meaning": "n. 警察，警员；淀帚（橡皮头玻璃搅棒）",
    "frq": 2
   },
   {
@@ -14532,7 +14532,7 @@
    "id": "pte_2076",
    "word": "population",
    "phonetic": "/,pɑpju'leʃən/",
-   "meaning": "n. 人口；[生物] 种群，[生物] 群体；全体居民",
+   "meaning": "n. 人口；种群；全体居民",
    "frq": 1
   },
   {
@@ -14560,7 +14560,7 @@
    "id": "pte_2080",
    "word": "positive",
    "phonetic": "/'pɑzətɪv/",
-   "meaning": "adj. 积极的；[数] 正的，[医][化学] 阳性的；确定的，肯定的",
+   "meaning": "adj. 积极的；正的；确定的，肯定的",
    "frq": 1
   },
   {
@@ -14630,14 +14630,14 @@
    "id": "pte_2090",
    "word": "potato",
    "phonetic": "/pə'teto/",
-   "meaning": "n. [作物] 土豆，[作物] 马铃薯",
+   "meaning": "n. 土豆",
    "frq": 2
   },
   {
    "id": "pte_2091",
    "word": "potential",
    "phonetic": "/pə'tɛnʃl/",
-   "meaning": "n. 潜能；可能性；[电] 电势",
+   "meaning": "n. 潜能；可能性；电势",
    "frq": 2
   },
   {
@@ -14840,7 +14840,7 @@
    "id": "pte_2120",
    "word": "pressure",
    "phonetic": "/'prɛʃɚ/",
-   "meaning": "n. 压力；压迫，[物] 压强；v. 迫使",
+   "meaning": "n. 压力；压迫；v. 迫使",
    "frq": 1
   },
   {
@@ -14889,7 +14889,7 @@
    "id": "pte_2127",
    "word": "previously",
    "phonetic": "'pri:vju:sli",
-   "meaning": "adv. 先, 先前, 以前；[计] 先前地",
+   "meaning": "adv. 先, 先前, 以前",
    "frq": 1
   },
   {
@@ -14966,7 +14966,7 @@
    "id": "pte_2138",
    "word": "printer",
    "phonetic": "/'prɪntɚ/",
-   "meaning": "n. [计] 打印机；印刷工；印花工",
+   "meaning": "n. 打印机；印刷工；印花工",
    "frq": 2
   },
   {
@@ -14980,7 +14980,7 @@
    "id": "pte_2140",
    "word": "priority",
    "phonetic": "/praɪ'ɔrəti/",
-   "meaning": "n. 优先；优先权；[数] 优先次序",
+   "meaning": "n. 优先；优先权",
    "frq": 2
   },
   {
@@ -15078,7 +15078,7 @@
    "id": "pte_2154",
    "word": "product",
    "phonetic": "/'prɑdʌkt/",
-   "meaning": "n. 产品；结果；[数] 乘积",
+   "meaning": "n. 产品；结果；乘积",
    "frq": 1
   },
   {
@@ -15169,7 +15169,7 @@
    "id": "pte_2167",
    "word": "promotion",
    "phonetic": "/prə'moʃən/",
-   "meaning": "n. 提升，[劳经] 晋升；推销，促销；促进",
+   "meaning": "n. 提升；推销，促销；促进",
    "frq": 2
   },
   {
@@ -15400,7 +15400,7 @@
    "id": "pte_2200",
    "word": "pupil",
    "phonetic": "/pjupl/",
-   "meaning": "n. 学生；[解剖] 瞳孔；未成年人",
+   "meaning": "n. 学生；瞳孔；未成年人",
    "frq": 1
   },
   {
@@ -15484,7 +15484,7 @@
    "id": "pte_2212",
    "word": "quality",
    "phonetic": "/'kwɑləti/",
-   "meaning": "n. 质量，[统计] 品质；特性；才能",
+   "meaning": "n. 质量；特性；才能",
    "frq": 1
   },
   {
@@ -15862,7 +15862,7 @@
    "id": "pte_2266",
    "word": "recipe",
    "phonetic": "/'rɛsəpi/",
-   "meaning": "n. 食谱；[临床] 处方；秘诀",
+   "meaning": "n. 食谱；处方；秘诀",
    "frq": 3
   },
   {
@@ -16121,7 +16121,7 @@
    "id": "pte_2303",
    "word": "relatively",
    "phonetic": "'relәtivli",
-   "meaning": "adv. 相对地, 比较地, 相当地；[计] 相对地",
+   "meaning": "adv. 相对地, 比较地, 相当地",
    "frq": 1
   },
   {
@@ -16190,7 +16190,7 @@
   {
    "id": "pte_2313",
    "word": "remaining",
-   "meaning": "vi. [电] 剩余的",
+   "meaning": "vi. 剩余的",
    "phonetic": "/rɪˈmeɪnɪŋ/",
    "frq": 2
   },
@@ -16282,7 +16282,7 @@
    "id": "pte_2326",
    "word": "reply",
    "phonetic": "/rɪ'plai/",
-   "meaning": "v. 回答；[法] 答辩；回击",
+   "meaning": "v. 回答；答辩；回击",
    "frq": 1
   },
   {
@@ -16408,7 +16408,7 @@
    "id": "pte_2344",
    "word": "resist",
    "phonetic": "/rɪ'zɪst/",
-   "meaning": "v. 抵抗，抗拒；忍耐；n. [助剂] 抗蚀剂",
+   "meaning": "v. 抵抗，抗拒；忍耐；n. 抗蚀剂",
    "frq": 2
   },
   {
@@ -16499,7 +16499,7 @@
    "id": "pte_2357",
    "word": "restaurant",
    "phonetic": "/ˈrɛstəˌrɑnt; ˈrɛstərənt; ˈrɛsˌtrɑnt/",
-   "meaning": "n. 餐馆；[经] 饭店",
+   "meaning": "n. 餐馆；饭店",
    "frq": 2
   },
   {
@@ -16597,7 +16597,7 @@
    "id": "pte_2371",
    "word": "reward",
    "phonetic": "/rɪ'wɔrd/",
-   "meaning": "n. [劳经] 报酬；报答；酬谢",
+   "meaning": "n. 报酬；报答；酬谢",
    "frq": 2
   },
   {
@@ -16786,7 +16786,7 @@
    "id": "pte_2398",
    "word": "routine",
    "phonetic": "/rʊ'tin/",
-   "meaning": "n. [计] 程序；日常工作；例行公事",
+   "meaning": "n. 程序；日常工作；例行公事",
    "frq": 2
   },
   {
@@ -17332,14 +17332,14 @@
    "id": "pte_2476",
    "word": "sensitive",
    "phonetic": "/'sɛnsətɪv/",
-   "meaning": "adj. 敏感的；感觉的；[仪] 灵敏的",
+   "meaning": "adj. 敏感的；感觉的；灵敏的",
    "frq": 2
   },
   {
    "id": "pte_2477",
    "word": "sentence",
    "phonetic": "/'sɛntəns/",
-   "meaning": "n. [语][计] 句子，命题；宣判，判决；v. 判决，宣判",
+   "meaning": "n. 句子，命题；宣判，判决；v. 判决，宣判",
    "frq": 1
   },
   {
@@ -17353,14 +17353,14 @@
    "id": "pte_2479",
    "word": "sequence",
    "phonetic": "/'sikwəns/",
-   "meaning": "n. [数][计] 序列；顺序；续发事件",
+   "meaning": "n. 序列；顺序；续发事件",
    "frq": 2
   },
   {
    "id": "pte_2480",
    "word": "series",
    "phonetic": "/'sɪriz/",
-   "meaning": "n. 系列，连续；[电] 串联；级数",
+   "meaning": "n. 系列，连续；串联；级数",
    "frq": 1
   },
   {
@@ -17409,7 +17409,7 @@
    "id": "pte_2487",
    "word": "set",
    "phonetic": "/sɛt/",
-   "meaning": "n. [数] 集合；一套；布景",
+   "meaning": "n. 集合；一套；布景",
    "frq": 1
   },
   {
@@ -17430,7 +17430,7 @@
    "id": "pte_2490",
    "word": "settlement",
    "phonetic": "/'sɛtlmənt/",
-   "meaning": "n. 解决，处理；[会计] 结算；沉降",
+   "meaning": "n. 解决，处理；结算；沉降",
    "frq": 2
   },
   {
@@ -18115,7 +18115,7 @@
   {
    "id": "pte_2588",
    "word": "so-called",
-   "meaning": "adj. a. 所谓的, 号称的；[法] 所谓的, 据称的",
+   "meaning": "adj. a. 所谓的, 号称的",
    "phonetic": "/ˌsoʊ ˈkɔːld/",
    "frq": 0
   },
@@ -18165,7 +18165,7 @@
    "id": "pte_2595",
    "word": "soldier",
    "phonetic": "/'soldʒɚ/",
-   "meaning": "n. 军人；[昆] 兵蚁；懒汉",
+   "meaning": "n. 军人；兵蚁；懒汉",
    "frq": 2
   },
   {
@@ -18389,7 +18389,7 @@
    "id": "pte_2627",
    "word": "species",
    "phonetic": "/'spiʃiz/",
-   "meaning": "n. [生物] 物种；种类；adj. 物种上的",
+   "meaning": "n. 物种；种类；adj. 物种上的",
    "frq": 1
   },
   {
@@ -18417,7 +18417,7 @@
    "id": "pte_2631",
    "word": "speech",
    "phonetic": "/spitʃ/",
-   "meaning": "n. 演讲；讲话；[语] 语音",
+   "meaning": "n. 演讲；讲话；语音",
    "frq": 1
   },
   {
@@ -18795,7 +18795,7 @@
    "id": "pte_2685",
    "word": "stone",
    "phonetic": "/ston/",
-   "meaning": "n. 石头；结石；[宝] 宝石",
+   "meaning": "n. 石头；结石；宝石",
    "frq": 1
   },
   {
@@ -19012,7 +19012,7 @@
    "id": "pte_2716",
    "word": "studio",
    "phonetic": "/'studɪo/",
-   "meaning": "n. 工作室；[广播][电视] 演播室；画室",
+   "meaning": "n. 工作室；演播室；画室",
    "frq": 1
   },
   {
@@ -19047,7 +19047,7 @@
    "id": "pte_2721",
    "word": "subject",
    "phonetic": "/ˈsʌbdʒekt/",
-   "meaning": "n. 主题；科目；[语] 主语",
+   "meaning": "n. 主题；科目；主语",
    "frq": 1
   },
   {
@@ -19250,7 +19250,7 @@
    "id": "pte_2750",
    "word": "supporter",
    "phonetic": "sә'pɒ:tә",
-   "meaning": "n. 支持者, 后盾, 迫随者；[法] 支持者, 赡养者, 抚养者",
+   "meaning": "n. 支持者, 后盾, 迫随者",
    "frq": 2
   },
   {
@@ -19761,7 +19761,7 @@
    "id": "pte_2823",
    "word": "text",
    "phonetic": "/tɛkst/",
-   "meaning": "n. [计] 文本；课文；主题",
+   "meaning": "n. 文本；课文；主题",
    "frq": 1
   },
   {
@@ -20027,7 +20027,7 @@
    "id": "pte_2861",
    "word": "till",
    "phonetic": "/tɪl/",
-   "meaning": "n. [地理][水文] 冰碛；放钱的抽屉；备用现金",
+   "meaning": "n. 冰碛；放钱的抽屉；备用现金",
    "frq": 2
   },
   {
@@ -20244,7 +20244,7 @@
    "id": "pte_2892",
    "word": "towel",
    "phonetic": "/'taʊəl/",
-   "meaning": "n. 毛巾，手巾；[纸] 纸巾；v. 用毛巾擦",
+   "meaning": "n. 毛巾，手巾；纸巾；v. 用毛巾擦",
    "frq": 2
   },
   {
@@ -20307,7 +20307,7 @@
    "id": "pte_2901",
    "word": "trailer",
    "phonetic": "/'trelɚ/",
-   "meaning": "n. 拖车；[电视] 预告片；追踪者",
+   "meaning": "n. 拖车；预告片；追踪者",
    "frq": 3
   },
   {
@@ -20356,7 +20356,7 @@
    "id": "pte_2908",
    "word": "transition",
    "phonetic": "/træn'zɪʃən/",
-   "meaning": "n. 过渡；转变；[分子生物] 转换",
+   "meaning": "n. 过渡；转变；转换",
    "frq": 2
   },
   {
@@ -20594,7 +20594,7 @@
    "id": "pte_2942",
    "word": "tyre",
    "phonetic": "/'taɪɚ/",
-   "meaning": "vt. 装轮胎于；n. [橡胶] 轮胎；轮箍",
+   "meaning": "vt. 装轮胎于；轮箍",
    "frq": 2
   },
   {
@@ -20622,7 +20622,7 @@
    "id": "pte_2946",
    "word": "unable",
    "phonetic": "/ʌn'ebl/",
-   "meaning": "adj. 不会的，不能的；[劳经] 无能力的；不能胜任的",
+   "meaning": "adj. 不会的，不能的；无能力的；不能胜任的",
    "frq": 2
   },
   {
@@ -20734,14 +20734,14 @@
    "id": "pte_2962",
    "word": "unique",
    "phonetic": "/jʊ'nik/",
-   "meaning": "adj. 独特的，稀罕的；[数] 唯一的，独一无二的；n. 独一无二的人或物",
+   "meaning": "adj. 独特的，稀罕的；唯一的，独一无二的；n. 独一无二的人或物",
    "frq": 2
   },
   {
    "id": "pte_2963",
    "word": "unit",
    "phonetic": "/'junɪt/",
-   "meaning": "n. 单位，单元；装置；[军] 部队",
+   "meaning": "n. 单位，单元；装置；部队",
    "frq": 1
   },
   {
@@ -21021,7 +21021,7 @@
    "id": "pte_3003",
    "word": "vehicle",
    "phonetic": "/'viːɪkl/",
-   "meaning": "n. [车辆] 车辆；工具；交通工具",
+   "meaning": "n. 车辆；工具；交通工具",
    "frq": 1
   },
   {
@@ -21070,7 +21070,7 @@
    "id": "pte_3010",
    "word": "video",
    "phonetic": "/'vɪdɪo/",
-   "meaning": "n. [电子] 视频；录像，录像机；电视",
+   "meaning": "n. 视频；录像，录像机；电视",
    "frq": 1
   },
   {
@@ -21119,7 +21119,7 @@
    "id": "pte_3017",
    "word": "virus",
    "phonetic": "/'vaɪrəs/",
-   "meaning": "n. [病毒] 病毒；恶毒；毒害",
+   "meaning": "n. 病毒；恶毒；毒害",
    "frq": 2
   },
   {
@@ -21350,7 +21350,7 @@
    "id": "pte_3050",
    "word": "weak",
    "phonetic": "/wik/",
-   "meaning": "adj. [经] 疲软的；虚弱的；无力的",
+   "meaning": "adj. 疲软的；虚弱的；无力的",
    "frq": 2
   },
   {
@@ -21490,7 +21490,7 @@
    "id": "pte_3070",
    "word": "wet",
    "phonetic": "/wɛt/",
-   "meaning": "adj. [气象][物] 潮湿的；有雨的；n. 雨天",
+   "meaning": "adj. 潮湿的；有雨的；n. 雨天",
    "frq": 2
   },
   {
@@ -21861,14 +21861,14 @@
    "id": "pte_3123",
    "word": "word",
    "phonetic": "/wɝd/",
-   "meaning": "n. [语] 单词；话语；消息",
+   "meaning": "n. 单词；话语；消息",
    "frq": 1
   },
   {
    "id": "pte_3124",
    "word": "work",
    "phonetic": "/wɝk/",
-   "meaning": "n. 工作；[物] 功；产品",
+   "meaning": "n. 工作；功；产品",
    "frq": 1
   },
   {

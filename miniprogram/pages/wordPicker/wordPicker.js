@@ -13,6 +13,7 @@ var ITEM_RPX = 120            // 每行固定高度（rpx），与 wxss 一致
 var BUFFER_ROWS = 8           // 上下缓冲行数，猛滑时不露白
 var dataManager = require('../../services/dataManager')
 var contextPool = require('../../utils/contextPool')
+var bankStorage = require('../../utils/bankStorage')
 
 Page({
   data: {
@@ -38,9 +39,12 @@ Page({
   _viewHeight: 600,           // 列表区可视高度（px）
   _scrollTop: 0,
   _selectedSet: {},
-  _poolSet: {},          // ★ 词池（语境未掌握）词集合，仅 practice 模式使用
+  _casingMap: {},        // ★ wordLower -> 原始词形（跨词库/跨 tab 回传保真用）
+  _bankPools: {},        // ★ 词池（语境未掌握）：bankId -> { wordLower:true }，practice 模式按词库缓存
+  _banks: [],            // ★ practice 跨词库版：允许选择的词库白名单
+  _multiPractice: false, // ★ practice 跨词库版标志（有白名单、无单一 bankId）
   _mode: 'normal',       // 'normal'（AI短文）| 'practice'（语境练习场）
-  _bankId: '',           // practice 模式下限定的词库
+  _bankId: '',           // practice 单词库版限定的词库
 
   onLoad() {
     var app = getApp()
@@ -51,18 +55,40 @@ Page({
       if (w) this._selectedSet[w.toLowerCase()] = true
     }.bind(this))
 
-    // ★ 语境练习场模式：限定词库
+    // ★ 语境练习场模式：
+    //   - 单词库版：mode='practice' + bankId（原有行为）
+    //   - 跨词库版：mode='practice' + banks 白名单（词库可多选，逐词按所属词库标词池）
     this._mode = data.mode || 'normal'
     this._bankId = data.bankId || ''
-    // ★ 词池（语境未掌握）：仅 practice 模式（有明确 bankId）才加载
-    this._poolSet = {}
-    if (this._mode === 'practice' && this._bankId) {
-      // ★ 进入选词页时把标记词增量同步进池（只加不删，幂等）
-      contextPool.seedMarkedWords(this._bankId, dataManager.getMarkedWords(this._bankId))
-      var poolWords = contextPool.getPoolWords(this._bankId)
-      var ps = {}
-      poolWords.forEach(function (w) { if (w) ps[(w || '').toLowerCase()] = true })
-      this._poolSet = ps
+    this._banks = (Array.isArray(data.banks) ? data.banks : []).filter(function (b) { return !!b })
+    this._multiPractice = (this._mode === 'practice') && !this._bankId && this._banks.length > 0
+
+    // ★ 词形归一映射：跨词库选中词可能来自不同 tab，用调用方传入的全量词表还原原始词形
+    //   （onConfirm 只遍历当前 tab 的 _allWords，会漏掉其它 tab 选中的词 → 丢失大小写）
+    this._casingMap = {}
+    if (Array.isArray(data.allWords)) {
+      var casingMap = this._casingMap
+      data.allWords.forEach(function (aw) {
+        if (aw && aw.word) {
+          var lower = aw.word.toLowerCase()
+          if (!casingMap[lower]) casingMap[lower] = aw.word
+        }
+      })
+    }
+
+    // ★ 词池（语境未掌握）：仅 practice 模式加载。按词库各自建立池集合缓存：
+    //   池成员判断 / 标词写入都按"该词所属词库"独立（跨词库选词时每个词标进自己的词库池）
+    this._bankPools = {}
+    if (this._mode === 'practice') {
+      var self = this
+      var poolBanks = this._banks && this._banks.length ? this._banks : (this._bankId ? [this._bankId] : [])
+      poolBanks.forEach(function (bk) {
+        // ★ 进入选词页时把标记词增量同步进池（只加不删，幂等）
+        contextPool.seedMarkedWords(bk, dataManager.getMarkedWords(bk))
+        var ps = {}
+        contextPool.getPoolWords(bk).forEach(function (w) { if (w) ps[(w || '').toLowerCase()] = true })
+        self._bankPools[bk] = ps
+      })
     }
 
     var safeBottom = 0
@@ -78,7 +104,7 @@ Page({
       if (viewH < 200) viewH = sys.windowHeight * 0.6
     } catch (e) {}
     this._viewHeight = viewH
-    this.setData({ safeAreaBottom: safeBottom, itemHeight: itemPx, poolMode: (this._mode === 'practice' && !!this._bankId) })
+    this.setData({ safeAreaBottom: safeBottom, itemHeight: itemPx, poolMode: (this._mode === 'practice') })
 
     this._buildTabList()
   },
@@ -88,14 +114,37 @@ Page({
     if (app.globalData) delete app.globalData._wordPickerData
   },
 
+  // ====== 范围 & 词池辅助 ======
+
+  /** ★ 本次列表涉及的词库计划：
+   *   bankId 传入 → 单库；否则跨词库版只返回白名单（_banks），AI短文普通模式返回全部学习计划 */
+  _scopePlans(bankId) {
+    if (bankId) return [{ bankId: bankId }]
+    var plans = dataManager.getAllStudyPlans()
+    if (this._banks && this._banks.length) {
+      var allow = {}
+      this._banks.forEach(function (b) { allow[b] = true })
+      plans = plans.filter(function (p) { return !!allow[p.bankId] })
+    }
+    return plans
+  },
+
+  /** ★ 某词是否在其所属词库的语境未掌握池中 */
+  _inPoolOf(bankId, word) {
+    var bk = bankId || ''
+    var set = this._bankPools[bk]
+    return !!(set && set[(word || '').toLowerCase()])
+  },
+
   // ====== 一级菜单 ======
 
   _buildTabList() {
     var self = this
     var tabList = []
+    var isSinglePractice = (self._mode === 'practice' && !!self._bankId && !self._multiPractice)
 
-    if (self._mode === 'practice' && self._bankId) {
-      // ★ 语境练习场模式：三个固定入口，数据限定在当前词库
+    if (isSinglePractice) {
+      // ★ 语境练习场·单词库模式：三个固定入口，数据限定在当前词库
       var todayCount = self._countTodayWords(self._bankId)
       tabList.push({ key: 'today', label: '今日所学', count: todayCount })
 
@@ -103,20 +152,23 @@ Page({
       tabList.push({ key: 'all', label: '全部单词', count: allCount })
 
       var markedCount = self._countMarkedWords(self._bankId)
-      tabList.push({ key: 'marked', label: '标记词', count: markedCount })
+      tabList.push({ key: 'marked', label: '难词本', count: markedCount })
     } else {
-      // 正常模式：今日所学 + 各词库
+      // 普通模式（AI短文）/ 语境练习场·跨词库模式：今日所学 + 各词库（词库 tab 展示该词库全部单词，已学在前）
       var todayCount2 = self._countTodayWords()
       tabList.push({ key: 'today', label: '今日所学', count: todayCount2 })
 
-      var plans = dataManager.getAllStudyPlans()
+      var plans = self._scopePlans('')
       plans.forEach(function (p) {
         var bankId = p.bankId
         var bankName = (p.plan && p.plan.bankName) || bankId
-        var count = self._countBankLearned(bankId)
-        if (count > 0) {
-          tabList.push({ key: 'bank_' + bankId, label: bankName, count: count, bankId: bankId })
-        }
+        // ★ tab 计数 = 词库全部单词数（与 tab 打开后的列表口径一致）
+        var fullCount = 0
+        try {
+          var bankObj = bankStorage.readBank(bankId)
+          fullCount = (bankObj && bankObj.words && bankObj.words.length) || 0
+        } catch (e) {}
+        tabList.push({ key: 'bank_' + bankId, label: bankName, count: fullCount, bankId: bankId })
       })
     }
 
@@ -125,7 +177,7 @@ Page({
   },
 
   _countTodayWords(bankId) {
-    var plans = bankId ? [{ bankId: bankId }] : dataManager.getAllStudyPlans()
+    var plans = this._scopePlans(bankId)
     var now = new Date()
     var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
     var todayEnd = todayStart + 86400000 - 1
@@ -143,7 +195,7 @@ Page({
   },
 
   _countMarkedWords(bankId) {
-    var plans = bankId ? [{ bankId: bankId }] : dataManager.getAllStudyPlans()
+    var plans = this._scopePlans(bankId)
     var count = 0
     for (var i = 0; i < plans.length; i++) {
       var progress = dataManager.getProgress(plans[i].bankId)
@@ -171,31 +223,54 @@ Page({
     this.setData({ activeTab: key, activePart: 0, partList: [], subFilter: 'all', searchText: '' })
 
     if (key === 'today') {
-      this._loadTodayWords(this._mode === 'practice' ? this._bankId : '')
+      // 单库/跨库都交给 scope（跨库=今日所学聚合多个词库；单库=仅该词库）
+      this._loadTodayWords(this._mode === 'practice' && !this._multiPractice ? this._bankId : '')
     } else if (key === 'all') {
       this._loadAllBankWords(this._bankId)
     } else if (key === 'marked') {
-      this._loadMarkedWords(this._mode === 'practice' ? this._bankId : '')
+      this._loadMarkedWords(this._mode === 'practice' && !this._multiPractice ? this._bankId : '')
     } else if (key.indexOf('bank_') === 0) {
-      var bankId = key.substring(5)
-      this._loadBankParts(bankId)
+      this._openBankTab(key.substring(5))
     }
+  },
+
+  /** ★ 词库 tab：读该词库分份计划，生成「第 N 份」二级菜单，默认落在当前学习的份 */
+  _openBankTab(bankId) {
+    this._activeBankTab = bankId
+    var plan = dataManager.getStudyPlan(bankId)
+    var partCount = (plan && plan.partCount) || 0
+    var currentPart = (plan && plan.currentPart) || 0
+    var plist = []
+    if (partCount > 0) {
+      plist.push({ part: 0, label: '全部' })
+      for (var i = 1; i <= partCount; i++) plist.push({ part: i, label: '第' + i + '份' })
+    }
+    this.setData({ partList: plist, activePart: currentPart })
+    this._loadBankAllWords(bankId, currentPart)
+  },
+
+  /** ★ 点份数：只看这一份的词（0 = 全部） */
+  onPartTap(e) {
+    var part = parseInt(e.currentTarget.dataset.part) || 0
+    if (!this._activeBankTab) return
+    this.setData({ activePart: part })
+    this._loadBankAllWords(this._activeBankTab, part)
   },
 
   // ====== 今日所学 ======
 
   _loadTodayWords(bankId) {
     var self = this
-    var plans = bankId ? [{ bankId: bankId }] : dataManager.getAllStudyPlans()
+    var plans = this._scopePlans(bankId)
     var now = new Date()
     var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
     var todayEnd = todayStart + 86400000 - 1
     var words = []
 
     plans.forEach(function (p) {
-      var bankId = p.bankId
-      var progress = dataManager.getProgress(bankId)
-      var unknownWords = dataManager.getUnknownWords(bankId) || []
+      var bk = p.bankId
+      var progress = dataManager.getProgress(bk)
+      var unknownWords = dataManager.getUnknownWords(bk) || []
       var wordMap = {}
       unknownWords.forEach(function (w) { wordMap[w.id] = w })
 
@@ -212,8 +287,10 @@ Page({
           phonetic: w.phonetic || '',
           marked: !!(wp.marked),
           selected: !!self._selectedSet[(w.word || '').toLowerCase()],
-          inPool: !!self._poolSet[(w.word || '').toLowerCase()],
-          sortTime: ts
+          inPool: self._inPoolOf(bk, w.word),
+          frq: w.frq || 3,
+          sortTime: ts,
+          _bank: bk     // ★ 所属词库（标词池/池状态判断用）
         })
       }
     })
@@ -244,8 +321,10 @@ Page({
         phonetic: w.phonetic || '',
         marked: !!(wp.marked),
         selected: !!self._selectedSet[(w.word || '').toLowerCase()],
-        inPool: !!self._poolSet[(w.word || '').toLowerCase()],
-        sortTime: wp.firstStudyAt || 0
+        inPool: self._inPoolOf(bankId, w.word),
+        frq: w.frq || 3,
+        sortTime: wp.firstStudyAt || 0,
+        _bank: bankId     // ★ 所属词库（标词池/池状态判断用）
       })
     }
 
@@ -258,13 +337,13 @@ Page({
 
   _loadMarkedWords(bankId) {
     var self = this
-    var plans = bankId ? [{ bankId: bankId }] : dataManager.getAllStudyPlans()
+    var plans = this._scopePlans(bankId)
     var words = []
 
     plans.forEach(function (p) {
-      var bankId = p.bankId
-      var progress = dataManager.getProgress(bankId)
-      var unknownWords = dataManager.getUnknownWords(bankId) || []
+      var bk = p.bankId
+      var progress = dataManager.getProgress(bk)
+      var unknownWords = dataManager.getUnknownWords(bk) || []
       var wordMap = {}
       unknownWords.forEach(function (w) { wordMap[w.id] = w })
 
@@ -279,8 +358,10 @@ Page({
           phonetic: w.phonetic || '',
           marked: true,
           selected: !!self._selectedSet[(w.word || '').toLowerCase()],
-          inPool: !!self._poolSet[(w.word || '').toLowerCase()],
-          sortTime: wp.markedAt || wp.firstStudyAt || 0
+          inPool: self._inPoolOf(bk, w.word),
+          frq: w.frq || 3,
+          sortTime: wp.markedAt || wp.firstStudyAt || 0,
+          _bank: bk     // ★ 所属词库（标词池/池状态判断用）
         })
       }
     })
@@ -292,96 +373,56 @@ Page({
 
   // ====== 词库 → 份数标签 ======
 
-  _loadBankParts(bankId) {
+  /** ★ 词库 tab：加载单词 —— partNo=0 显示全部；partNo>0 只看属于该份的词
+   *  排序：标记词置顶 → 已学在前 → 按份号升序(第1份→第N份) → 同份内高频在前 → 未学词按高频在前 */
+  _loadBankAllWords(bankId, partNo) {
     var self = this
-    var plan = dataManager.getStudyPlan(bankId)
-    var partCount = (plan && plan.partCount) || 10
-    var currentPart = (plan && plan.currentPart) || 1
+    partNo = partNo || 0
     var progress = dataManager.getProgress(bankId)
-    var unknownWords = dataManager.getUnknownWords(bankId) || []
-    var partList = []
-
-    for (var p = 1; p <= Math.min(currentPart, partCount); p++) {
-      var count = 0
-      for (var i = 0; i < unknownWords.length; i++) {
-        var w = unknownWords[i]
-        if (w.part === p) {
-          var wp = progress[w.id]
-          if (wp && wp.stage >= 1) count++
+    var build = function (bankWords) {
+      var list = []
+      ;(bankWords || []).forEach(function (w) {
+        if (!w || !w.word) return
+        var wp = progress[w.id]
+        var lower = (w.word || '').toLowerCase()
+        // ★ 选中某份时，只显示属于该份的词（分份记录在 progress[id].part）
+        if (partNo > 0 && (!wp || (wp.part || 0) !== partNo)) return
+        list.push({
+          word: w.word,
+          meaning: w.meaning || '',
+          phonetic: w.phonetic || '',
+          marked: !!(wp && wp.marked),
+          selected: !!self._selectedSet[lower],
+          inPool: self._inPoolOf(bankId, w.word),
+          sortTime: (wp && wp.firstStudyAt) || 0,
+          frq: w.frq || 3,                     // 考频：1 高 / 2 中 / 3 低
+          _part: (wp && wp.part) || 0,         // 分份号（0 = 尚未分份）
+          _learned: !!(wp && wp.stage >= 1),   // 是否已学
+          _bank: bankId                        // ★ 所属词库（标词池/池状态判断用）
+        })
+      })
+      list.sort(function (a, b) {
+        var am = a.marked ? 1 : 0, bm = b.marked ? 1 : 0
+        if (am !== bm) return bm - am
+        var al = a._learned ? 1 : 0, bl = b._learned ? 1 : 0
+        if (al !== bl) return bl - al
+        if (al && bl) {
+          var pa = a._part > 0 ? a._part : 999
+          var pb = b._part > 0 ? b._part : 999
+          if (pa !== pb) return pa - pb
         }
-      }
-      if (count > 0) {
-        partList.push({ part: p, label: '第' + p + '份', count: count })
-      }
-    }
-
-    self.setData({ partList: partList })
-
-    // ★ 默认选中用户当前正在学习的那一份
-    var defaultPart = currentPart
-    var found = false
-    for (var j = 0; j < partList.length; j++) {
-      if (partList[j].part === defaultPart) { found = true; break }
-    }
-    if (!found && partList.length > 0) defaultPart = partList[0].part
-
-    if (partList.length > 0) {
-      self._switchPart(defaultPart, bankId)
-    } else {
-      self._allWords = []
+        if (a.frq !== b.frq) return a.frq - b.frq
+        return a.word.toLowerCase() < b.word.toLowerCase() ? -1 : 1
+      })
+      self._allWords = list
       self._updateDisplay()
     }
-  },
-
-  // ====== 切换份 ======
-
-  onPartTap(e) {
-    var part = parseInt(e.currentTarget.dataset.part)
-    var bankId = this.data.activeTab.substring(5)
-    this._switchPart(part, bankId)
-  },
-
-  _switchPart(part, bankId) {
-    this.setData({ activePart: part, subFilter: 'all' })
-    this._loadBankPartWords(bankId, part, 'all')
-  },
-
-  // ====== 三级筛选：全部 / 标记词 ======
-
-  onSubFilterTap(e) {
-    var filter = e.currentTarget.dataset.filter
-    var bankId = this.data.activeTab.substring(5)
-    this.setData({ subFilter: filter })
-    this._loadBankPartWords(bankId, this.data.activePart, filter)
-  },
-
-  _loadBankPartWords(bankId, part, subFilter) {
-    var self = this
-    var progress = dataManager.getProgress(bankId)
-    var unknownWords = dataManager.getUnknownWords(bankId) || []
-    var words = []
-
-    for (var i = 0; i < unknownWords.length; i++) {
-      var w = unknownWords[i]
-      if (w.part !== part) continue
-      var wp = progress[w.id]
-      if (!wp || wp.stage < 1) continue
-      // 三级筛选：标记词模式只显示 marked=true
-      if (subFilter === 'marked' && !wp.marked) continue
-      words.push({
-        word: w.word,
-        meaning: w.meaning || '',
-        phonetic: w.phonetic || '',
-        marked: !!(wp.marked),
-        selected: !!self._selectedSet[(w.word || '').toLowerCase()],
-        inPool: !!self._poolSet[(w.word || '').toLowerCase()],
-        sortTime: wp.firstStudyAt || 0
-      })
-    }
-
-    words.sort(function (a, b) { return b.sortTime - a.sortTime })
-    self._allWords = words
-    self._updateDisplay()
+    // 词库全量以 bankStorage 缓存为准（getUnknownWords 可能不含已掌握词）
+    try {
+      var bankObj = bankStorage.readBank(bankId)
+      if (bankObj && bankObj.words && bankObj.words.length) { build(bankObj.words); return }
+    } catch (e) {}
+    build(dataManager.getUnknownWords(bankId) || [])
   },
 
   // ====== 更新显示 ======
@@ -404,8 +445,8 @@ Page({
     var emptyHint = ''
     if (filtered.length === 0) {
       if (this.data.activeTab === 'today') emptyHint = '今天还没有学习单词'
-      else if (this.data.subFilter === 'marked') emptyHint = '该份暂无标记词'
-      else emptyHint = '该份暂无已学单词'
+      else if (this.data.subFilter === 'marked') emptyHint = '该份暂无难词本单词'
+      else emptyHint = '该词库暂无单词'
     }
 
     this._selectedCount = selectedCount
@@ -434,7 +475,8 @@ Page({
     for (var i = start; i < end; i++) {
       var it = filtered[i]
       // 给可见项打上真实下标 vIndex，勾选时用它映射回 _filteredWords
-      visible.push({ word: it.word, meaning: it.meaning, marked: it.marked, selected: it.selected, inPool: it.inPool, vIndex: i })
+      var frqNum = it.frq || it._frq || 3
+      visible.push({ word: it.word, meaning: it.meaning, marked: it.marked, selected: it.selected, inPool: it.inPool, vIndex: i, frq: frqNum, frqText: frqNum === 1 ? '高频' : (frqNum === 2 ? '中频' : '低频'), frqCls: frqNum === 1 ? 'f-high' : (frqNum === 2 ? 'f-mid' : 'f-low') })
     }
     // ★ padding 撑高：顶部 padding = 已滚过高度，底部 padding = 剩余高度。
     //   不用超大 spacer/transform，渲染层只持有可见行，setData 不随词库总量变慢。
@@ -490,20 +532,26 @@ Page({
   },
 
   // ====== 标为语境未掌握（词池）======
-  // ★ 仅 practice 模式（有明确 bankId）可用；点击在词池中加入/移出该词
+  // ★ practice 模式可用（单词库限定 / 跨词库皆可）；按词条所属词库加入/移出词池
   onTogglePool(e) {
-    if (this._mode !== 'practice' || !this._bankId) return
+    if (this._mode !== 'practice') return
     var vidx = parseInt(e.currentTarget.dataset.vidx)
     var item = this._filteredWords && this._filteredWords[vidx]
     if (!item || isNaN(vidx)) return
     var word = item.word
     var wordLower = (word || '').toLowerCase()
-    var nowInPool = !item.inPool
-    if (nowInPool) contextPool.addWord(this._bankId, word)
-    else contextPool.removeWord(this._bankId, word)
+    var bank = item._bank || this._bankId || ''   // ★ 词所属词库（跨词库时各词独立落池）
+    if (!bank) {
+      wx.showToast({ title: '无法标记（缺少词库）', icon: 'none' })
+      return
+    }
+    var nowInPool = !this._inPoolOf(bank, word)
+    if (nowInPool) contextPool.addWord(bank, word)
+    else contextPool.removeWord(bank, word)
     // 同步内存池集合（保证切 Tab / 滚动重渲染后状态一致）
-    if (nowInPool) this._poolSet[wordLower] = true
-    else delete this._poolSet[wordLower]
+    if (!this._bankPools[bank]) this._bankPools[bank] = {}
+    if (nowInPool) this._bankPools[bank][wordLower] = true
+    else delete this._bankPools[bank][wordLower]
     item.inPool = nowInPool
     var updateData = {}
     var visiblePos = vidx - (this.data.startIndex || 0)
@@ -544,11 +592,17 @@ Page({
   // ====== 确定回传 ======
 
   onConfirm() {
-    // ★ O(n) 词表映射（原双重循环在万级词库 + 大量勾选时要 1-2 秒）
+    // ★ 词表映射：优先用调用方传入的全量词表（跨词库/跨 tab 都能还原词形），
+    //   再补当前 tab 词表（O(n)，避免万级词库 + 大量勾选时卡顿）
     var wordMap = {}
+    var lowerKeys = Object.keys(this._casingMap || {})
+    for (var ci = 0; ci < lowerKeys.length; ci++) {
+      wordMap[lowerKeys[ci]] = this._casingMap[lowerKeys[ci]]
+    }
     for (var i = 0; i < this._allWords.length; i++) {
       var w = this._allWords[i].word
-      wordMap[w.toLowerCase()] = w
+      var lw = w.toLowerCase()
+      if (!wordMap[lw]) wordMap[lw] = w
     }
     var selectedWords = []
     for (var key in this._selectedSet) {

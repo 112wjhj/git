@@ -1,23 +1,9 @@
-<view class="page {{themeClass}}" style="padding-bottom: {{tabBarPad}}px;">
+<view class="page {{themeClass}}" style="padding-bottom: {{totalLearned > 0 ? tabBarPad + 130 : tabBarPad}}px;">
 
-  <!-- ===== 1. 状态区 ===== -->
-  <view class="status-section">
-    <view class="status-card">
-      <view class="status-item">
-        <text class="status-num">{{masteredCount}}</text>
-        <text class="status-label">已掌握词汇</text>
-      </view>
-      <view class="status-divider"></view>
-      <view class="status-item">
-        <text class="status-num">{{totalLearned}}</text>
-        <text class="status-label">已学习单词</text>
-      </view>
-      <view class="status-divider"></view>
-      <view class="status-item">
-        <text class="status-num" wx:if="{{isPro}}">∞</text><image wx:else class="status-lock-img" src="/images/icons/lock.png" mode="aspectFit" />
-        <text class="status-label">{{isPro ? '会员无限' : '需开通'}}</text>
-      </view>
-    </view>
+  <!-- ===== 1. 状态区（方案：三大格压成一行小字，首屏让位给生成流程） ===== -->
+  <view class="status-strip">
+    <text class="ss-text">已学 <text class="ss-num">{{totalLearned}}</text> 词 · 掌握 <text class="ss-num">{{masteredCount}}</text> 词</text>
+    <text class="ss-pro {{isPro ? 'in' : (freeUsedToday ? '' : 'free')}}">{{isPro ? '会员 · 无限生成' : (freeUsedToday ? '今日免费篇已用完' : '今日可免费生成')}}</text>
   </view>
 
   <!-- ===== 语境练习场入口 ===== -->
@@ -81,13 +67,7 @@
         </view>
       </view>
 
-      <!-- 生成按钮 -->
-      <view class="generate-bar">
-        <view class="generate-btn-inline {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
-          <text wx:if="{{!generating}}"><image class="btn-icon" src="/images/icons/sparkle.png" mode="aspectFit" />生成短文{{selectedCount > 0 ? '（' + selectedCount + ' 个单词）' : ''}}</text>
-          <text wx:else>创作中...</text>
-        </view>
-      </view>
+      <!-- ★ 生成按钮已改为吸底常驻栏（generate-dock），任何位置都能一键生成 -->
     </view>
 
     <!-- ===== 4. 「笔灵」风格 + 语法选择 ===== -->
@@ -124,7 +104,7 @@
             <text class="genre-emoji" wx:else>{{item.genre.emoji}}</text>
             <text class="genre-label">{{item.genre.label}}</text>
             <text class="genre-vip-tag" wx:if="{{item.genre.vipOnly}}">VIP</text>
-            <text class="genre-hot-tag" wx:if="{{item.genre.hot}}">🔥热门</text>
+            <text class="genre-hot-tag" wx:if="{{item.genre.hot}}">热门</text>
           </view>
         </block>
       </scroll-view>
@@ -171,7 +151,7 @@
         </view>
         <view class="life-panel-footer">
           <text class="life-panel-info">当前：{{lifeStory ? lifeStory.emoji + ' ' + lifeStory.label : '未选择'}} · {{lifeStory ? (lifeStory.type === 'history' ? '🌍 国外历史' : '🏘 身边真实') : ''}}</text>
-          <view class="ls-shuffle" bindtap="onShuffleLifeStory">🔄 换一个</view>
+          <view class="ls-shuffle" bindtap="onShuffleLifeStory"><image class="icon-repl" src="/images/icons/refresh.png" mode="aspectFit" />换一个</view>
         </view>
       </view>
     </view>
@@ -204,7 +184,7 @@
 
         <!-- ⏳ 时态语态 -->
         <view class="grammar-divider"></view>
-        <view class="grammar-sub-title">⏳ 时态语态</view>
+        <view class="grammar-sub-title"><image class="btn-icon" src="/images/icons/clock.png" mode="aspectFit" />时态语态</view>
         <view class="grammar-tags">
           <view class="grammar-tag {{selectedGrammar[item.key] ? 'selected' : ''}} {{!isPro ? 'locked' : ''}}"
             wx:for="{{tenseOptions}}" wx:key="key"
@@ -252,6 +232,10 @@
           <view class="favorite-btn" catch:tap="onFavorite">
             <text>{{isFavorited ? '❤️ 已收藏' : '♡ 收藏'}}</text>
           </view>
+          <!-- ★ 复制全文（仅开发版/体验版可见） -->
+          <view class="copy-btn" catch:tap="onCopyArticle" wx:if="{{canCopyArticle}}">
+            <text>📋 复制全文</text>
+          </view>
           <!-- ★ "漫威英雄"风格：全屏阅读入口 -->
           <view class="fs-reader-btn" catch:tap="onOpenReaderFromView" wx:if="{{articleGenre && (articleGenre.key === 'marvel' || articleGenre.key === 'spiderman')}}">
             <text>📖 全屏阅读</text>
@@ -264,7 +248,7 @@
         <view class="sentence-hint" wx:if="{{!articleCollapsed}}">{{highlightMode ? '点击单词标亮/取消 · 再点「标亮」退出' : '点击单词查看释义 · 点击「译」查看翻译'}}</view>
 
         <block wx:for="{{article.paragraphs}}" wx:key="index" wx:if="{{!articleCollapsed}}">
-          <view class="paragraph">
+          <view class="paragraph {{readPara === index ? 'para-reading' : ''}}" id="para-{{index}}">
             <view class="sentence-row">
               <view class="sentence-text" catch:tap="onWordTap">
                 <block wx:for="{{item.words}}" wx:for-item="w" wx:key="index">
@@ -306,7 +290,7 @@
       <!-- ★ 本文使用的时态列表（折叠） -->
       <view class="grammar-list-section" wx:if="{{article.tenseList.length > 0}}">
         <view class="grammar-list-header" bindtap="onToggleTenseList">
-          <text>⏳ 本文使用的时态（{{article.tenseList.length}} 处）</text>
+          <text>本文使用的时态（{{article.tenseList.length}} 处）</text>
           <text class="grammar-list-arrow">{{showTenseList ? '▲' : '▼'}}</text>
         </view>
         <view class="grammar-list-body" wx:if="{{showTenseList}}">
@@ -337,6 +321,14 @@
         <view class="unused-list" wx:if="{{article.unusedWords.length > 0}}">
           <text class="unused-label">未使用：</text>
           <text class="unused-word" wx:for="{{article.unusedWords}}" wx:key="word">{{item.word}}</text>
+        </view>
+      </view>
+
+      <!-- ★ 朗读全文 -->
+      <view class="read-bar" wx:if="{{!articleCollapsed}}">
+        <view class="read-btn {{reading ? 'reading' : ''}}" bindtap="onToggleReadAloud">
+          <text wx:if="{{!reading}}">🔊 朗读全文</text>
+          <text wx:else>⏹ 停止朗读（{{readIdx}}/{{readTotal}} 句）</text>
         </view>
       </view>
     </view>
@@ -373,18 +365,19 @@
     <!-- ===== 7. 历史记录 & 收藏 ===== -->
     <view class="section" wx:if="{{history.length > 0 || favoriteCount > 0}}">
       <view class="section-title-row">
-        <text class="section-title">历史记录</text>
+        <text class="section-title">最近一篇</text>
         <view class="section-links">
-          <text class="section-link" bindtap="onOpenAiCenter">AI 中心</text>
-          <text class="section-link" bindtap="onOpenFavorites">我的收藏 →</text>
+          <text class="section-link" bindtap="onOpenFavorites">我的收藏</text>
+          <text class="section-link" bindtap="onOpenAiCenter">全部记录 · AI 中心 →</text>
         </view>
       </view>
       <view class="history-list">
         <view class="history-item" wx:for="{{displayHistory}}" wx:key="date" data-index="{{index}}" bindtap="onHistoryTap">
           <image class="history-cover" src="{{item.coverImage}}" mode="aspectFill" wx:if="{{item.coverImage}}"></image>
           <view class="history-info">
+            <text class="history-genre-chip" wx:if="{{item.genre}}">{{item.genre}}</text>
             <text class="history-title ellipsis">{{item.title}}</text>
-            <text class="history-meta">{{item.genre}} · {{item.dateText}}</text>
+            <text class="history-meta">{{item.dateText}}</text>
           </view>
           <view class="history-fav-btn" catch:tap="onToggleHistoryFav" data-index="{{index}}" data-title="{{item.title}}">
             <text>{{item.isFavorited ? '❤️' : '♡'}}</text>
@@ -515,14 +508,54 @@
       <view class="qd-share-desc">
         {{qdShareDesc}}
       </view>
-      <view class="qd-share-tip">📣 分享到群里，再获得一次生成短文的机会</view>
+      <view class="qd-share-tip">分享到群里，再获得一次生成短文的机会</view>
       <view class="qd-share-steps">
         <view class="qd-step">1. 点击下方按钮分享到微信群</view>
         <view class="qd-step">2. 在群里点开分享的卡片</view>
-        <view class="qd-step">3. 回到小程序自动验证解锁 ✅</view>
+        <view class="qd-step">3. 回到小程序自动验证解锁 ✓</view>
       </view>
+      <view class="qd-share-warn">注意：仅分享到微信群有效，发给个人好友无效</view>
       <button class="qd-share-btn" open-type="share" bindtap="onQunidaoShareTap">分享到群解锁</button>
       <view class="qd-share-cancel" bindtap="onQunidaoShareClose">暂不分享</view>
+    </view>
+  </view>
+
+  <!-- ★ 智能筛词结果确认弹窗：先看筛了哪些词，点"生成"才真正生成 -->
+  <view class="smart-mask" wx:if="{{showSmartPick}}" catchtap="onSmartPickClose">
+    <view class="smart-wrap" catchtap="noop">
+      <view class="smart-title"><image class="btn-icon" src="/images/icons/sparkle.png" mode="aspectFit" />已筛选 {{smartPickList.length}} 个重点词</view>
+      <view class="smart-sub">按「考频高 + 值得巩固」从当前词库选出，已自动勾选。核对没问题点「生成」，想调整可关闭后自行增删单词</view>
+      <scroll-view class="smart-list" scroll-y>
+        <view class="smart-row" wx:for="{{smartPickList}}" wx:key="word">
+          <text class="smart-word">{{item.word}}</text>
+          <text class="smart-meaning">{{item.meaning}}</text>
+        </view>
+      </scroll-view>
+      <view class="smart-gen" bindtap="onSmartPickConfirm">就用这批词生成</view>
+      <view class="smart-cancel" bindtap="onSmartPickClose">关闭（词已勾选，可自行调整）</view>
+    </view>
+  </view>
+
+  <!-- ★ 生成等待全屏浮层：文案可完整换行展示（不用原生 toast，避免长文被截断） -->
+  <view class="loading-overlay" wx:if="{{generating}}" catchtouchmove="noop">
+    <view class="loading-card">
+      <view class="loading-spinner"></view>
+      <text class="loading-title">AI 正在创作你的专属短文</text>
+      <text class="loading-text">{{genStage || '正在构思情节，组织语言...'}}这篇会打磨得更用心，通常需要 1-2 分钟，请耐心等一等。</text>
+    </view>
+  </view>
+
+  <!-- ===== ★ 吸底生成栏（方案：常驻底部，任何位置一键生成；文章态也保留入口） ===== -->
+  <view class="generate-dock" wx:if="{{totalLearned > 0}}" style="bottom: {{tabBarPad + 10}}px;">
+    <view class="gd-smart pressable" hover-class="hv-press" bindtap="onSmartGenerate">
+      <image class="icon-repl gd-smart-icon" src="/images/icons/sparkle.png" mode="aspectFit" />
+    </view>
+    <view class="gd-main pressable {{generating ? 'disabled' : ''}}" hover-class="hv-press-deep" hover-stay-time="80" bindtap="onGenerate">
+      <image class="icon-repl gd-icon" wx:if="{{!isPaidUser && !freeUsedToday}}" src="/images/icons/gift.png" mode="aspectFit" />
+      <text wx:if="{{generating}}">创作中...</text>
+      <text wx:elif="{{!isPaidUser && freeUsedToday}}">分享解锁更多 ›</text>
+      <text wx:elif="{{!isPaidUser}}">免费生成一篇</text>
+      <text wx:else>生成短文{{selectedCount > 0 ? ' · 已选 ' + selectedCount + ' 词' : ''}}</text>
     </view>
   </view>
 

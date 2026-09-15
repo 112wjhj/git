@@ -414,6 +414,8 @@ var _lastCallTime = 0    // ★ 上次 AI 调用时间（用于间隔控制）
 var MIN_CALL_INTERVAL = 8000  // ★ 最小调用间隔 8 秒（避免 429 限流）
 
 async function generateArticle(words, opts, onProgress) {
+  var o = opts || {}   // ★ 必须在函数开头定义：426 行的间隔检查(!o._retried)要用到 o
+
   // ★ 防抖：生成中禁止重复调用
   if (_generating) {
     console.log('[aiArticleService] ⚠️ 已有生成任务进行中，跳过')
@@ -423,7 +425,7 @@ async function generateArticle(words, opts, onProgress) {
   // ★ 最小调用间隔控制：避免快速连续调用触发 429
   var now = Date.now()
   var elapsed = now - _lastCallTime
-  if (elapsed < MIN_CALL_INTERVAL) {
+  if (!o._retried && elapsed < MIN_CALL_INTERVAL) {
     var waitMs = MIN_CALL_INTERVAL - elapsed
     console.log('[aiArticleService] ⏳ 间隔不足，需等待 ' + Math.ceil(waitMs / 1000) + ' 秒')
     return { ok: false, error: '请稍候 ' + Math.ceil(waitMs / 1000) + ' 秒再生成（避免限流）', waitMs: waitMs }
@@ -431,7 +433,6 @@ async function generateArticle(words, opts, onProgress) {
   _generating = true
   _lastCallTime = now
 
-  var o = opts || {}
   var genreKey = o.genreKey || getTodayGenre().key
   var role = o.role || ''  // ★ 漫威风格的角色（其余风格忽略）
   var taskId = 'ai_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8)
@@ -442,7 +443,7 @@ async function generateArticle(words, opts, onProgress) {
   try {
     var res = await wx.cloud.callFunction({
       name: 'aiGenerateArticle',
-      data: { taskId: taskId, words: words, genreKey: genreKey, role: role, lifeStory: o.lifeStory || null, count: o.count, grammar: o.grammar, useGateway: !!o.useGateway },
+      data: { taskId: taskId, words: words, genreKey: genreKey, role: role, lifeStory: o.lifeStory || null, count: o.count, grammar: o.grammar, bankName: o.bankName || '', useGateway: !!o.useGateway },
       config: { timeout: 60000 }  // ★ 60秒同步等待（云函数 37-60s 生成，10s 太短必然超时进轮询）
     })
 
@@ -462,6 +463,14 @@ async function generateArticle(words, opts, onProgress) {
     // 明确失败
     if (res && res.result && !res.result.ok && res.result.error) {
       console.log('[aiArticleService] 同步失败:', res.result.error)
+      // ★ 超时类错误自动重试一次（兜底网关偶发慢/冷启动/限流）
+      var isTimeoutErr = /超时|timeout|Timeout/i.test(res.result.error)
+      if (isTimeoutErr && !o._retried) {
+        console.log('[aiArticleService] 超时，3秒后自动重试一次')
+        _generating = false
+        await new Promise(function (r) { setTimeout(r, 3000) })
+        return generateArticle(words, Object.assign({}, opts, { _retried: true }))
+      }
       _generating = false
       // ★ P1-8：透传服务端 code（PAYWALL/QUOTA），供调用方（study/review/ai-article-entry）友好提示
       return { ok: false, error: res.result.error, code: res.result.code || '' }
@@ -477,13 +486,18 @@ async function generateArticle(words, opts, onProgress) {
   // ====== DB 轮询（直接查数据库，不走云函数，无 3 秒限制）======
   var db = wx.cloud.database()
   var taskCollection = db.collection('ai_article_tasks')
-  var maxPolls = 90  // 90 × 3s = 270s 上限（匹配云函数 300s 超时；生成+审核+重试可能超过 120s）
+  var maxPolls = 90  // 轮数上限（真正的终止条件是下面的总时长预算）
   var delay = 3000
+  // ★ 云成本审计：原来是固定 3 秒 × 最多 90 轮 = 最多 90 次 DB 读。
+  //   改为指数退避（3s → 15s 封顶）+ 总时长预算：结果一出现立刻停，正常只要 5~10 轮。
+  var deadline = Date.now() + 270 * 1000
 
   for (var i = 0; i < maxPolls; i++) {
     if (onProgress) onProgress(i + 1, maxPolls)
 
     await new Promise(function (resolve) { setTimeout(resolve, delay) })
+    delay = Math.min(Math.round(delay * 1.6), 15000)
+    if (Date.now() > deadline) break
 
     try {
       var taskRes = await taskCollection.doc(taskId).get()
@@ -761,45 +775,51 @@ async function _doArchiveBatch(items, callback) {
   // 复制一份，避免修改原数组
   var workingItems = items.slice()
 
-  await Promise.all(workingItems.map(function (item, idx) {
-    // 已归档过的跳过（保留轻量索引）
-    if (item.archived && item.archivedId) {
-      return Promise.resolve()
-    }
+  // ★ 云成本审计：原来是 Promise.all 全量并发 —— 几十篇未归档文章会同时打出几十个
+  //   云函数调用（易被限流，也会造成瞬时并发高峰）。改为每批 2 个串行推进。
+  var ARCHIVE_CONCURRENCY = 2
+  for (var ci = 0; ci < workingItems.length; ci += ARCHIVE_CONCURRENCY) {
+    await Promise.all(workingItems.slice(ci, ci + ARCHIVE_CONCURRENCY).map(function (item, k) {
+      var idx = ci + k
+      // 已归档过的跳过（保留轻量索引）
+      if (item.archived && item.archivedId) {
+        return Promise.resolve()
+      }
 
-    return new Promise(function (resolve) {
-      wx.cloud.callFunction({
-        name: 'archiveUserArticle',
-        data: {
-          action: 'archive',
-          article: {
-            title: item.title,
-            genre: item.genre,
-            genreKey: item.genreKey,
-            date: item.date,
-            createdAt: item.createdAt,
-            article: item.article,        // 完整内容
-            inputWords: item.inputWords,
-            bankId: item.bankId || ''
+      return new Promise(function (resolve) {
+        wx.cloud.callFunction({
+          name: 'archiveUserArticle',
+          data: {
+            action: 'archive',
+            article: {
+              title: item.title,
+              genre: item.genre,
+              genreKey: item.genreKey,
+              date: item.date,
+              createdAt: item.createdAt,
+              article: item.article,        // 完整内容
+              inputWords: item.inputWords,
+              bankId: item.bankId || ''
+            }
+          },
+          success: function (res) {
+            if (res.result && res.result.ok && res.result.archivedId) {
+              // ★ 转为轻量索引：删除大块内容，保留 archivedId
+              workingItems[idx].archived = true
+              workingItems[idx].archivedId = res.result.archivedId
+              delete workingItems[idx].article
+              delete workingItems[idx].inputWords
+            }
+            resolve()
+          },
+          fail: function () {
+            // 归档失败：保留本地完整内容，下次再试
+            resolve()
           }
-        },
-        success: function (res) {
-          if (res.result && res.result.ok && res.result.archivedId) {
-            // ★ 转为轻量索引：删除大块内容，保留 archivedId
-            workingItems[idx].archived = true
-            workingItems[idx].archivedId = res.result.archivedId
-            delete workingItems[idx].article
-            delete workingItems[idx].inputWords
-          }
-          resolve()
-        },
-        fail: function () {
-          // 归档失败：保留本地完整内容，下次再试
-          resolve()
-        }
+        })
       })
-    })
-  }))
+    }))
+  }
 
   callback(workingItems)
 }

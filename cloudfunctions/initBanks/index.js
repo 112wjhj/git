@@ -23,7 +23,9 @@ const FILES = [
   'xiaoxue',    'xiaoxue_examples',
   'pets3',
   'zhuanshengben','zhuanshengben_examples',
-  'xuewei',     'xuewei_examples'
+  'xuewei',     'xuewei_examples',
+
+  'bswx'
 ]
 
 /** 分批并行上传，4 个一批，避免超时 */

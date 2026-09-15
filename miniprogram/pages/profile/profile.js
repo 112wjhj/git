@@ -368,7 +368,7 @@ onExportBank() {
         // ★ 修复：真机上连续弹两个 showActionSheet，第二个可能被系统拦截（点了没反应）
         setTimeout(function () {
           wx.showActionSheet({
-            itemList: ['导出全部单词', '导出不认识的词', '导出标记词'],
+            itemList: ['导出全部单词', '导出不认识的词', '导出难词'],
             success: function (res2) {
               if (res2.tapIndex === 0) self._exportAllWords(bank.id, bank.name)
               else if (res2.tapIndex === 1) self._exportUnknownWords(bank.id, bank.name)
@@ -427,7 +427,7 @@ onExportBank() {
   _doExportTxt(bankId, bankName) {
     var self = this
     var progress = dataManager.getProgress(bankId)
-    if (!progress) { wx.showToast({ title: '暂无标记词可导出', icon: 'none' }); return }
+    if (!progress) { wx.showToast({ title: '暂无难词可导出', icon: 'none' }); return }
     var unknownWords = dataManager.getUnknownWords(bankId) || []
     var wordMap = {}
     for (var i = 0; i < unknownWords.length; i++) wordMap[unknownWords[i].id] = unknownWords[i]
@@ -446,9 +446,9 @@ onExportBank() {
         })
       }
     }
-    if (markedList.length === 0) { wx.showToast({ title: '暂无标记词可导出', icon: 'none' }); return }
+    if (markedList.length === 0) { wx.showToast({ title: '暂无难词可导出', icon: 'none' }); return }
     // ★ 统一用简单格式 + 分享文件，跟其他两个选项一致
-    self._writeAndShareTxt(self._buildSimpleTxtContent(markedList), bankId, bankName, '标记词')
+    self._writeAndShareTxt(self._buildSimpleTxtContent(markedList), bankId, bankName, '难词')
   },
 
   _getAllBankWords(bankId) {
@@ -523,7 +523,7 @@ onExportBank() {
       var d = new Date()
       function pad(n) { return n < 10 ? '0' + n : '' + n }
       var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
-      var typeStr = type || '标记词'
+      var typeStr = type || '难词'
       // ★ 安卓修复：文件名含中文时 shareFileMessage 在安卓微信高频报"发送中断"（iOS 正常）
       //   分享用文件名一律纯 ASCII（内容不受影响，仍是完整中文）
       var filePath = wx.env.USER_DATA_PATH + '/qbc_export_' + bankId + '_' + Date.now() + '.txt'
@@ -981,24 +981,43 @@ onExportBank() {
     this.setData({ teamSheetOptions: {}, teamSheetShow: true })
   },
 
+  /** ★ 打卡主卡「今日状态」徽章：已打卡 → 看详情弹层；未打卡 → 回首页学习 */
+  onTodayTap() {
+    if (this.data.checkedInToday) {
+      this.onOpenStreakDetail()
+      return
+    }
+    wx.switchTab({ url: '/pages/index/index' })
+  },
+
   /** 搭子弹层关闭：刷新顶部胶囊的搭子连续天数 */
   onTeamSheetClose() {
     this.setData({ teamSheetShow: false, teamSheetOptions: {} })
     this._loadTeamSummary()
   },
 
-  /** ★ 静默加载搭子队伍摘要（顶部胶囊展示用） */
-  _loadTeamSummary() {
+  /** ★ 静默加载搭子队伍摘要（顶部胶囊展示用）
+   *  ★ 云成本审计：原来每次 profile onShow 都拉一次云端（无缓存）。
+   *    改为 5 分钟本地缓存，冷启动/切页频繁时不再重复调用；队伍页关闭时会主动刷新。 */
+  _loadTeamSummary(force) {
     var self = this
     if (!wx.cloud) return
+    var CACHE_KEY = 'qb_team_summary_cache'
+    var TTL = 5 * 60 * 1000
+    try {
+      var cached = wx.getStorageSync(CACHE_KEY)
+      if (!force && cached && cached.t && (Date.now() - cached.t) < TTL) {
+        this.setData({ hasTeam: !!cached.hasTeam, teamStreak: cached.teamStreak || 0 })
+        return
+      }
+    } catch (e) {}
     wx.cloud.callFunction({ name: 'teamService', data: { action: 'getMyTeam' } })
       .then(function (res) {
         var r = res.result || {}
-        if (r.ok && r.team) {
-          self.setData({ hasTeam: true, teamStreak: (r.team.currentStreak || 0) })
-        } else {
-          self.setData({ hasTeam: false, teamStreak: 0 })
-        }
+        var hasTeam = !!(r.ok && r.team)
+        var teamStreak = hasTeam ? (r.team.currentStreak || 0) : 0
+        self.setData({ hasTeam: hasTeam, teamStreak: teamStreak })
+        try { wx.setStorageSync(CACHE_KEY, { t: Date.now(), hasTeam: hasTeam, teamStreak: teamStreak }) } catch (e) {}
       })
       .catch(function () {
         // 静默失败：保留上次状态

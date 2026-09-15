@@ -2,6 +2,7 @@
   <view class="pa-header">
     <text class="pa-title">{{bankName}} · 语境短文</text>
     <text class="pa-sub">{{specialGrammarLabel ? '专项训练：' + specialGrammarLabel + (specialGrammarLabel.indexOf('、') >= 0 ? '（全文穿插使用这些语法点）' : '（全文围绕该语法点生成）') : 'AI 自由选取词库单词，生成高质量英语文章'}}</text>
+    <text class="pa-sub-cross" wx:if="{{multiBankHint}}">{{multiBankHint}}</text>
   </view>
 
   <view class="genre-section" wx:if="{{!article}}">
@@ -27,12 +28,13 @@
       <text class="marvel-roles-tip">不选具体角色时，AI 会根据单词自动挑选最合适的英雄</text>
     </view>
 
-    <!-- ★ 选词入口 -->
+    <!-- ★ 选词入口（默认=AI 智能挑选整本已学词；手动选词后显示已选数） -->
     <view class="word-picker-entry" bindtap="onOpenWordPicker">
       <image class="icon-repl wpe-icon" src="/images/icons/list.png" mode="aspectFit" />
       <view class="wpe-info">
         <text class="wpe-text">选择单词</text>
-        <text class="wpe-count">{{unusedWordCount}} 个单词可选</text>
+        <text class="wpe-count" wx:if="{{manualPicked}}">{{unusedWordCount}} 个已选</text>
+        <text class="wpe-count" wx:else>整本已学词 · AI 智能挑选</text>
       </view>
       <text class="wpe-arrow">›</text>
     </view>
@@ -55,12 +57,17 @@
     <view class="generate-btn {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
       <text>{{generating ? 'AI 创作中...' : '✨ 生成语境短文'}}</text>
     </view>
-    <text class="generate-hint">AI 将从词库中自由选取单词，融入一篇完整文章</text>
+    <text class="generate-hint" wx:if="{{manualPicked}}">将按你选择的 {{unusedWordCount}} 个单词生成</text>
+    <text class="generate-hint" wx:else>默认：AI 自动从整本已学词中挑选重点词（未掌握词池优先），也可点「选择单词」自定义</text>
   </view>
 
-  <view class="loading-area" wx:if="{{generating}}">
-    <view class="loading-spinner"></view>
-    <text class="loading-text">AI 正在创作中，约需 15-30 秒...</text>
+  <!-- ★ 生成等待全屏浮层：文案可完整换行展示（不用原生 toast，避免长文被截断） -->
+  <view class="loading-overlay" wx:if="{{generating}}" catchtouchmove="noop">
+    <view class="loading-card">
+      <view class="loading-spinner"></view>
+      <text class="loading-title">AI 正在创作你的专属短文</text>
+      <text class="loading-text">这一篇会打磨得更用心：把你想练的单词自然融进故事、逐句配好翻译和精讲。大约需要 1-2 分钟，请耐心等一等。</text>
+    </view>
   </view>
 
   <view class="article-area" wx:if="{{article && !generating}}">
@@ -141,13 +148,12 @@
               <text class="kc-example" wx:if="{{p.example}}">例：{{p.example}}</text>
             </view>
           </block>
-          <!-- ★ 句子精讲 -->
+          <!-- ★ 句子精讲（纯文字：AI 整句精讲；结构图见上方语法/时态卡片的「看语法结构图」，不重复展示） -->
           <block wx:if="{{item.analysis}}">
             <view class="kc-divider"></view>
             <view class="kc-section">
               <text class="kc-label">句子精讲</text>
               <text class="kc-analysis">{{item.analysis}}</text>
-              <grammar-diagram wx:if="{{item.analysisDiagramKey}}" grammar-key="{{item.analysisDiagramKey}}" compact="{{true}}" />
             </view>
           </block>
           <!-- ★ 笔记区域 -->
@@ -242,6 +248,10 @@
       <text class="wp-word">{{wordPopup.word}}</text>
       <text class="wp-meaning" wx:if="{{wordPopup.meaning}}">{{wordPopup.meaning}}</text>
       <text class="wp-meaning empty" wx:else>该单词不在你的词库中</text>
+      <!-- ★ 指定为完形练习词：进入完形填空时优先挖空这个单词 -->
+      <view class="wp-request {{wordPopup.requested ? 'active' : ''}}" bindtap="onRequestClozeWord">
+        <text>{{wordPopup.requested ? '✓ 已指定 · 完形将优先练习' : '📌 指定为完形练习词'}}</text>
+      </view>
     </view>
   </view>
 

@@ -8,7 +8,7 @@
  * ★ API Key：环境变量 AI_API_KEY
  */
 const cloud = require('wx-server-sdk')
-const { callAI } = require('./aiProvider')
+const { callAI, probe } = require('./aiProvider')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV, timeout: 60000 })
 
 const db = cloud.database()
@@ -35,8 +35,7 @@ var GENRES = [
   { key: 'life', label: '人生体验', desc: '随机体验一段别人的人生，代入感拉满', guide: '【人生体验】以第二人称/第一人称代入，写一段"体验别人的人生"的英文故事。剧本身份由 lifeStory 参数提供（含 label/plot/mood），按其剧本要点与情感基调执行。' },
   { key: 'kaoyan', label: '考研真题风', desc: '贴近考研英语真题的学术长难句风格', guide: '句式贴近考研阅读真题，多用长难句、学术词汇，风格严谨正式' },
   { key: 'ielts', label: '雅思考试风', desc: '贴近雅思阅读和写作 Task 2 的学术语篇风格', guide: '贴近雅思阅读和写作 Task 2 的学术语篇，逻辑严密，衔接词丰富，正式书面语' },
-  // ★ 《去你的岛》热门主题（蹭热度活动）：内核是"两种性格的错位" + 独特叙事结构
-  { key: 'qunidao', label: '去你的岛', desc: '关于"说不出口的爱"的凄美爱情故事', guide: '【内核】两人相爱却因性格错位走向遗憾：一方热烈直白、渴望回应和承诺；另一方把爱藏在行动里、从不把喜欢说出口。一个要"一句笃定的我爱你"，一个以为"做了就是爱"。直到再也无法开口，才明白那句没来得及说的话。【人物】女方用女性英文名（Mia/Lily/Emma/Sophie/Nora），男方用男性英文名（Jack/Noah/Ethan/Owen/Adam），禁同性名或性别模糊。【★ 叙事】1. 悬念开场：第一段用具体场景细节钩住读者（如"她走后的第182天，他还在楼下等她"），禁抽象抒情开头；2. 记忆锚点：全文反复出现一个具象物件（未寄出的信/备用钥匙/凉掉的咖啡/翻旧的书）至少3次且含义递进；3. 转折揭示：中间至少一次反转（读者以为他冷漠，其实他一直在默默付出），让前文细节突然有意义；4. 独特升华：不复述电影桥段，结局有自己的视角（遗憾是教会珍惜当下的起点）；5. 细节质感：用感官细节写场景，对话有停顿和潜台词；6. 情绪曲线：有起伏转折，结尾温柔释然，让读者看到自己——没说完的话，趁还来得及去说【★ 金句原创】goldenLine 必须本文原创、贴合语境，严禁引用网络流传语录/影视台词/名人名言，禁止任何网上能搜到原文的句子' },
+
 ]
 
 function trimWordList(words, max) {
@@ -56,13 +55,13 @@ function trimWordList(words, max) {
 //   严禁复述任何电影台词/漫画原文/可搜索名句；角色性格与能力须与原著设定一致。
 var MARVEL_ROLES = [
   { key: 'auto', en: 'Auto', label: '智能匹配', guide: '' },
-  { key: 'ironman', en: 'Iron Man', label: '钢铁侠', guide: '【内核·角色核心】钢铁侠的共鸣点：一个习惯用自负和玩笑掩饰脆弱的天才，在危机降临时发现自己其实愿意为别人付出一切。他拥有的不是超能力，而是才华与资源——但真正让他成为英雄的，是"我本可以只为自己而活，却选择扛起全世界"。【★ 创作要求】1. 第二人称"You are Tony Stark"；2. 人物弧线：开场是光芒万丈的天才发明家（自负、幽默、掌控一切），中段遭遇危机暴露恐惧与孤独（深夜独自修战甲、无人可倾诉），末段做出牺牲选择（卸下铠甲也有勇气）；3. 展示工程师气质：随手改造设备、用科技化解危机、实验室里孤独的钻研；4. 力量展示：战甲飞行、掌心炮(Repulsor)、单束光炮(Uni-beam)的震撼细节；5. 内心戏：他不需要别人拯救，但渴望有人懂他铠甲下的软肋；6. 结尾升华：真正的钢铁不在铠甲，在决定挺身而出的那一刻；7. 自然融入科技/发明相关单词；8. ★ 禁止复述电影台词，剧情必须原创。' },
-  { key: 'spider', en: 'Spider-Man', label: '蜘蛛侠', guide: '【内核·角色核心】蜘蛛侠的共鸣点：一个平凡的年轻人，得到超能力后才发现——能力越大，责任越大，而责任往往意味着牺牲。他帮助所有人，却没人认识面具下的他；他守护了整座城市，城市却不知道他的名字。这是每个普通人的隐喻：我们都在自己的能力范围内默默扛着不属于自己的重量。【★ 创作要求】1. 固定开场"You are Spider-Man. With great power comes great responsibility."；2. 全程第二人称"你"代入：一个会累、会怕、会难过的青年（爬墙、荡过城市、感知危险，但错过朋友生日、让亲人担心、独自在天台吃冷三明治）；3. 青年气息：爱开玩笑、有学业烦恼、会错过朋友约定、穷得买不起咖啡；4. 【★ 力量展示（1-2段，中段）】写具体震撼的动作（抓住坠落公交车、徒手接广告牌、荡过百米高楼救人），随后立刻接责任对比：力量越大，能看见的苦难越多，越不能逃避；5. 固定句式"When you see ___, you ___."；6. 赞美词（brave, selfless, heroic, devoted）赞美选择和牺牲，不是轻飘飘的夸奖；7. 逻辑严谨：蜘蛛侠是20多岁青年，小孩可叫他"蜘蛛侠哥哥"，禁年龄错乱；8. 结尾升华："即使没人记得你的名字，你依然选择做对的事"；9. ★ 禁止复述电影台词，剧情必须原创。' },
-  { key: 'captain', en: 'Captain America', label: '美国队长', guide: '【内核·角色核心】美国队长的共鸣点：一个永远会选择"做正确的事"而非"做容易的事"的人。他不是一个拥有超能力的强者，而是一个坚持原则的普通人——即使全世界都告诉他妥协更明智，他依然会站起来说"我可以一直这样坚持"（I can do this all day 的内核：不是逞强，是信念）。他是理想的化身：守护弱小、对抗不公、忠于朋友。【★ 创作要求】1. 第二人称"You are Captain America"；2. 领袖气质：身先士卒、守护同伴、永远站在最前面；3. 信念冲突：中段必须有一个"坚持原则 vs 现实妥协"的两难选择，他选择了艰难但正确的那条路；4. 盾牌动作：投掷反弹、举盾防御、盾牌是信念的延伸；5. 战士品格：可以被打倒，但不会投降；6. 结尾升华："真正的勇气不是没有恐惧，而是明知有恐惧依然向前"；7. 自然融入正义/自由/守护相关单词；8. ★ 禁止复述电影台词，剧情必须原创。' },
-  { key: 'thor', en: 'Thor', label: '雷神', guide: '【内核·角色核心】雷神的共鸣点：一个生来拥有一切的神，在失去一切后学会成为真正的自己。他曾经只凭力量与血统就觉得自己了不起，直到被剥夺、被打碎，才发现真正的力量不是雷神之锤给的，而是他选择成为什么样的人。骄傲者的成长：从"我配得上"到"我值得"。【★ 创作要求】1. 第二人称"You are Thor"；2. 史诗神话基调：雷霆、战场、王国(realm)、荣耀、诸神黄昏的沉重感；3. 力量展示：召唤闪电、挥锤、飞跃天际的震撼场面；4. 【★ 成长弧线（必须）】开场傲慢自负（觉得自己天下无敌），中段经历失败/失去（锤子被夺走/家园被毁/朋友牺牲），末段学会谦逊与责任（不靠力量也证明自己）；5. 兄弟情/亲情元素（深沉的情感羁绊）；6. 幽默与悲壮并存；7. 结尾升华："真正的力量源于守护而非征服"；8. ★ 禁止复述电影台词，剧情必须原创。' },
-  { key: 'strange', en: 'Doctor Strange', label: '奇异博士', guide: '【内核·角色核心】奇异博士的共鸣点：一个曾经只相信科学与自己双手的人，在失去一切后学会谦卑，发现世界上有比"掌控"更重要的东西。他看过 1400 万种可能，每一种都指向失败——但他依然选择走那条最艰难的路，因为那是唯一能守护重要之人的路。聪明人的牺牲：知道结局依然选择战斗。【★ 创作要求】1. 第二人称"You are Doctor Strange"；2. 奇幻秘术基调：魔法阵、维度(dimensions)、时间循环、传送门(portals)；3. 【★ 智慧与牺牲（必须）】预见无数种可能，每一种都通向失败，但他选择最难的那一条——明知会输也要守护；4. 人物弧线：开场是骄傲的外科医生（只信手术刀），中段被现实打碎（双手失去/骄傲受挫），末段用魔法和智慧承担使命；5. 冷静理智下的温柔（他看似冷漠，实则把重担都扛在自己肩上）；6. 结尾升华："胜利不是看结果，而是看你在最绝望时有没有转身离开"；7. 自然融入时间/维度/魔法相关单词；8. ★ 禁止复述电影台词，剧情必须原创。' },
-  { key: 'panther', en: 'Black Panther', label: '黑豹', guide: '【内核·角色核心】黑豹的共鸣点：一个国王的责任——他不仅是战士，更是守护者、决策者、为整个民族扛起未来的人。他继承王位，也继承祖辈的智慧与重担；他的力量来自土地与传承，而他的伟大来自愿意为了子民放下个人荣辱。责任与传承：王冠之重。【★ 创作要求】1. 第二人称"You are the Black Panther"；2. 王者与部落基调：瓦坎达(Wakanda)、丛林、王国、传统与隐藏科技的融合；3. 【★ 领袖担当（必须）】中段必须面临一个"个人意愿 vs 子民利益"的抉择，他选择后者——哪怕那意味着牺牲自己；4. 力量展示：黑豹战衣（振金）、爪击、超凡体能；5. 智慧与冷静（国王不是莽夫，先思考后行动）；6. 传承感：祖先的智慧在耳边回响，他每一步都在为下一代铺路；7. 结尾升华："王的责任不是统治，而是守护"；8. ★ 禁止复述电影台词，剧情必须原创。' },
-  { key: 'guardians', en: 'Guardians of the Galaxy', label: '银河护卫队', guide: '【内核·角色核心】银河护卫队的共鸣点：一群被世界抛弃的怪人，在彼此身上找到了家。他们每个人都不完美——一个失去母亲的地球人、一个话唠浣熊、一个只会说三个词的树人、一个战斗狂魔、一个刺客——但正是这群格格不入的人，组成了银河系最坚固的羁绊。家不是血缘，是选择。【★ 创作要求】1. 第二人称"You travel with the Guardians of the Galaxy"；2. 星际冒险基调：银河(galaxy)、宇宙、星球、外星人、飞船；3. 团队群像：每个成员性格鲜明（嘴硬心软、幼稚搞怪、沉默深情），对话有斗嘴有默契；4. 【★ 团队羁绊（必须）】中段必须有一个"各自逃命 vs 一起面对"的选择，他们嘴上互相嫌弃，行动上却绝不丢下任何人；5. 幽默与温情并存（笑中带泪）；6. 结尾升华："一群格格不入的人，成了彼此的家人"；7. 自然融入宇宙/星际/团队相关单词；8. ★ 禁止复述电影台词，剧情必须原创。' }
+  { key: 'ironman', en: 'Iron Man', label: '钢铁侠', guide: '【内核·角色核心】钢铁侠的共鸣点：一个习惯用自负和玩笑掩饰脆弱的天才，在危机降临时发现自己其实愿意为别人付出一切。他拥有的不是超能力，而是才华与资源——但真正让他成为英雄的，是"我本可以只为自己而活，却选择扛起全世界"。【★ 创作要求】1. 第二人称"You are Tony Stark"；2. 人物弧线：开场是光芒万丈的天才发明家（自负、幽默、掌控一切），中段遭遇危机暴露恐惧与孤独（深夜独自修战甲、无人可倾诉），末段做出牺牲选择（卸下铠甲也有勇气）；3. 展示工程师气质：随手改造设备、用科技化解危机、实验室里孤独的钻研；4. 力量展示：战甲飞行、掌心炮(Repulsor)、单束光炮(Uni-beam)的震撼细节；5. 内心戏：他不需要别人拯救，但渴望有人懂他铠甲下的软肋；6. 结尾由你自然收束，不必复述主题；7. 自然融入科技/发明相关单词；8. ★ 禁止复述电影台词，剧情必须原创。' },
+  { key: 'spider', en: 'Spider-Man', label: '蜘蛛侠', guide: '【内核·角色核心】蜘蛛侠的共鸣点：一个平凡的年轻人，得到超能力后才发现——能力越大，责任越大，而责任往往意味着牺牲。他帮助所有人，却没人认识面具下的他；他守护了整座城市，城市却不知道他的名字。这是每个普通人的隐喻：我们都在自己的能力范围内默默扛着不属于自己的重量。【★ 创作要求】1. 开场自由构思，无需套用任何固定台词；2. 第二人称"你"代入，写出他作为一个真实青年的状态（爬墙、荡过城市、感知危险，也带着普通人的牵挂、疲惫与幽默）；3. 青年气息：会开玩笑，也有学业与生活的烦恼——但不必刻意渲染穷困窘迫，他有能力也有担当；4. 可安排一次具体的行动场面，动作要有画面感，情节由你自由构思；5. 句式自由，怎么有力量就怎么写；6. 赞美词（brave, selfless, heroic, devoted）赞美选择和牺牲，不是轻飘飘的夸奖；7. 逻辑严谨：蜘蛛侠是20多岁青年，小孩可叫他"蜘蛛侠哥哥"，禁年龄错乱；8. 结尾由你自然收束，不必复述主题；9. ★ 禁止复述电影台词，剧情必须原创。' },
+  { key: 'captain', en: 'Captain America', label: '美国队长', guide: '【内核·角色核心】美国队长的共鸣点：一个永远会选择"做正确的事"而非"做容易的事"的人。他不是一个拥有超能力的强者，而是一个坚持原则的普通人——即使全世界都告诉他妥协更明智，他依然会站起来说"我可以一直这样坚持"（I can do this all day 的内核：不是逞强，是信念）。他是理想的化身：守护弱小、对抗不公、忠于朋友。【★ 创作要求】1. 第二人称"You are Captain America"；2. 领袖气质：身先士卒、守护同伴、永远站在最前面；3. 如有冲突，可以放在"坚持原则 vs 现实妥协"之间——他往往选择艰难但正确的那条路，具体情境由你构思；4. 盾牌动作：投掷反弹、举盾防御、盾牌是信念的延伸；5. 战士品格：可以被打倒，但不会投降；6. 结尾由你自然收束，不必复述主题；7. 自然融入正义/自由/守护相关单词；8. ★ 禁止复述电影台词，剧情必须原创。' },
+  { key: 'thor', en: 'Thor', label: '雷神', guide: '【内核·角色核心】雷神的共鸣点：一个生来拥有一切的神，在失去一切后学会成为真正的自己。他曾经只凭力量与血统就觉得自己了不起，直到被剥夺、被打碎，才发现真正的力量不是雷神之锤给的，而是他选择成为什么样的人。骄傲者的成长：从"我配得上"到"我值得"。【★ 创作要求】1. 第二人称"You are Thor"；2. 史诗神话基调：雷霆、战场、王国(realm)、荣耀、诸神黄昏的沉重感；3. 力量展示：召唤闪电、挥锤、飞跃天际的震撼场面；4. 可写出他从骄傲到谦逊的转变，但经历与细节由你自由构思，只要转变真实可信即可，不必套用固定三幕；5. 兄弟情/亲情元素（深沉的情感羁绊）；6. 幽默与悲壮并存；7. 结尾由你自然收束，不必复述主题；8. ★ 禁止复述电影台词，剧情必须原创。' },
+  { key: 'strange', en: 'Doctor Strange', label: '奇异博士', guide: '【内核·角色核心】奇异博士的共鸣点：一个曾经只相信科学与自己双手的人，在失去一切后学会谦卑，发现世界上有比"掌控"更重要的东西。他看过 1400 万种可能，每一种都指向失败——但他依然选择走那条最艰难的路，因为那是唯一能守护重要之人的路。聪明人的牺牲：知道结局依然选择战斗。【★ 创作要求】1. 第二人称"You are Doctor Strange"；2. 奇幻秘术基调：魔法阵、维度(dimensions)、时间循环、传送门(portals)；3. 他的魅力在于明知前路艰难仍做出选择——具体处境与选择由你自由构思；4. 人物弧线：开场是骄傲的外科医生（只信手术刀），中段被现实打碎（双手失去/骄傲受挫），末段用魔法和智慧承担使命；5. 冷静理智下的温柔（他看似冷漠，实则把重担都扛在自己肩上）；6. 结尾由你自然收束，不必复述主题；7. 自然融入时间/维度/魔法相关单词；8. ★ 禁止复述电影台词，剧情必须原创。' },
+  { key: 'panther', en: 'Black Panther', label: '黑豹', guide: '【内核·角色核心】黑豹的共鸣点：一个国王的责任——他不仅是战士，更是守护者、决策者、为整个民族扛起未来的人。他继承王位，也继承祖辈的智慧与重担；他的力量来自土地与传承，而他的伟大来自愿意为了子民放下个人荣辱。责任与传承：王冠之重。【★ 创作要求】1. 第二人称"You are the Black Panther"；2. 王者与部落基调：瓦坎达(Wakanda)、丛林、王国、传统与隐藏科技的融合；3. 可写他在"个人意愿 vs 子民利益"之间的取舍，他往往选择后者——具体情境与抉择由你构思；4. 力量展示：黑豹战衣（振金）、爪击、超凡体能；5. 智慧与冷静（国王不是莽夫，先思考后行动）；6. 传承感：祖先的智慧在耳边回响，他每一步都在为下一代铺路；7. 结尾由你自然收束，不必复述主题；8. ★ 禁止复述电影台词，剧情必须原创。' },
+  { key: 'guardians', en: 'Guardians of the Galaxy', label: '银河护卫队', guide: '【内核·角色核心】银河护卫队的共鸣点：一群被世界抛弃的怪人，在彼此身上找到了家。他们每个人都不完美——一个失去母亲的地球人、一个话唠浣熊、一个只会说三个词的树人、一个战斗狂魔、一个刺客——但正是这群格格不入的人，组成了银河系最坚固的羁绊。家不是血缘，是选择。【★ 创作要求】1. 第二人称"You travel with the Guardians of the Galaxy"；2. 星际冒险基调：银河(galaxy)、宇宙、星球、外星人、飞船；3. 团队群像：每个成员性格鲜明（嘴硬心软、幼稚搞怪、沉默深情），对话有斗嘴有默契；4. 可写一场让团队不得不共同面对的处境，展现他们"嘴上互相嫌弃、行动上绝不丢下彼此"的羁绊——具体情节由你构思；5. 幽默与温情并存（笑中带泪）；6. 结尾由你自然收束，不必复述主题；7. 自然融入宇宙/星际/团队相关单词；8. ★ 禁止复述电影台词，剧情必须原创。' }
 ]
 
 var MARVEL_ROLE_KEYWORDS = {
@@ -96,7 +95,7 @@ function matchMarvelRoleServer(words) {
   return MARVEL_ROLES[0]
 }
 
-function buildPrompt(words, genre, count, retryFeedback, grammar) {
+function buildPrompt(words, genre, count, retryFeedback, grammar, bankName) {
   var wordList = words.map(function (w) {
     return w.word + (w.meaning ? '(' + w.meaning + ')' : '')
   }).join(', ')
@@ -117,7 +116,7 @@ function buildPrompt(words, genre, count, retryFeedback, grammar) {
       '【★ 情感基调】' + (ls.mood === 'cool'
         ? '爽剧：一路顺遂、逆袭、荣耀或自由，让读者读得爽、有代入感和满足感，情节不断向上，结尾高光收尾'
         : '感悟剧：以平凡/艰辛/遗憾为主，但要自然真实、不煽情，结尾用一句朴素深刻的大道理/人生感悟中和，让读者读完若有所思') +
-      '【★ 叙事要求】1. 细节真实：身份的职业/场景/物品/对话要具体可信；2. 完整三幕：建立（这个人是谁、在过什么日子）→ 冲突（生活给的考验或选择）→ 解决（改变或领悟）；3. 意象反复：埋一个贯穿全文的物或场景（如路灯、旧外套、长船、画布），至少出现 3 次且含义递进；4. 情绪有起伏；5. 结尾要有记忆点和回响——爽剧高光收尾，感悟剧留一句大道理；6. 严禁说教腔，大道理要融进故事里自然带出'
+      '【★ 叙事建议】细节要真实可信（身份的职业/场景/物品/对话具体可感）；情绪要有起伏；结尾要有记忆点——爽剧走向高光，感悟剧留下余味。具体写法由你自由发挥，只要自然动人；严禁说教腔，道理要融进故事里自然带出'
   }
 
   // ★ 语法名称映射
@@ -157,91 +156,114 @@ function buildPrompt(words, genre, count, retryFeedback, grammar) {
     }
   }
 
-  var system = '你是一位才华横溢的英语作家，擅长为读者写出有深度、有结构、让人沉浸的微型短文。你的作品要让读者感受到故事张力、人物真实情绪和主题的回响。你的输出必须是严格的 JSON，不要任何 Markdown 包裹。'
+  // ★ 语言难度基准：按词库名称锚定对应考试的水平（词汇可以简单，句式不能平庸）
+  var LEVEL_STYLES = [
+    { keys: ['考研', '专八'], label: '考研/专八',
+      techniques: '虚拟语气、倒装句、强调句（It is... that...）、分词短语作状语、独立主格、同位语从句、非谓语动词链、插入语',
+      tenseNote: '时态必须丰富：至少用到过去完成时、过去进行时、虚拟条件句中的两种，禁止全文单一一般过去时/一般现在时' },
+    { keys: ['雅思', '托福', 'GRE'], label: '雅思/托福',
+      techniques: '让步状语从句（Although/Even though）、定语从句链、分词短语、插入语、平行结构、修辞问句',
+      tenseNote: '叙事中至少交替使用一般过去时与过去完成时/过去进行时' },
+    { keys: ['六级'], label: '大学英语六级',
+      techniques: '定语从句、名词性从句、非谓语动词、with 复合结构、被动语态、现在完成时',
+      tenseNote: '至少使用现在完成时或过去完成时一次' },
+    { keys: ['四级', '高考'], label: '高考/四级',
+      techniques: '定语从句、宾语从句、状语从句、非谓语动词、with 复合结构',
+      tenseNote: '至少使用一种完成时或进行时' },
+    { keys: ['中考'], label: '中考',
+      techniques: '宾语从句、状语从句、并列句',
+      tenseNote: '时态准确、句式通顺即可' }
+  ]
+  var levelLabel = '通用中高级（大学四六级之间）'
+  var levelTechniques = '定语从句、状语从句、非谓语动词、插入语、现在完成时'
+  var levelTenseNote = '至少使用一种完成时或进行时，避免全文单一时态'
+  for (var li = 0; li < LEVEL_STYLES.length; li++) {
+    var hit = false
+    for (var lk = 0; lk < LEVEL_STYLES[li].keys.length; lk++) {
+      if ((bankName || '').indexOf(LEVEL_STYLES[li].keys[lk]) >= 0) {
+        levelLabel = LEVEL_STYLES[li].label
+        levelTechniques = LEVEL_STYLES[li].techniques
+        levelTenseNote = LEVEL_STYLES[li].tenseNote
+        hit = true
+        break
+      }
+    }
+    if (hit) break
+  }
+
+  var system = '你是一位在高质量英语学习刊物上开专栏的英语作家，同时深谙中国学生的英语阅读痛点。你的标志性风格：轻快、幽默、有画面感——读者会微笑着读完并忍不住转发。你的核心技艺：用清晰的词汇写出流畅有节奏的句子，故事完整、结局明亮或有余味，从不写苦大仇深的调子。' +
+    '★ 你服务的是通过阅读学单词的中国学生：他们需要"读得下去又有营养"的文章——句子可以有从句与倒装，但用词必须克制在常用范围内，超纲词一律括号标中文释义。' +
+    '★ 关键：趣味与难度来自具体的生活细节、幽默反转和句式节奏，绝不来自生僻词堆砌或沉重苦情。' +
+    '★ 你的输出必须是严格的 JSON，不要任何 Markdown 包裹。'
 
   var userLines = [
     '请用以下单词为读者创作一篇英文短文（读者只读不写，所以你的文字本身要承担全部表达力）。',
     '',
-    '【硬性要求】',
-    '1. 单词融入规则（★ 故事优先，单词次之）：',
+    '1. 目标单词（★ 故事优先，单词次之）：',
     '   - 从以下候选单词中，自主挑选【最多 20 个】最能自然融入故事的单词使用：',
     '     ' + wordList,
-    '   - 不要试图用尽所有单词！如果某个词塞进去会破坏故事或让句子别扭，宁可不用',
-    '   - ★ 铁律：故事完整性和文笔优美 > 单词覆盖率。为了塞词而破坏剧情是绝对禁止的',
-    '   - 实际使用的单词数量不是越多越好，8-15 个自然融入就是理想状态',
-    '   - 未使用的单词全部诚实列入 unusedWords，说明原因（如：无法自然融入情节）',
-    '   - 绝对不允许为了塞单词而写出僵硬、出戏或破坏情节逻辑的句子',
+    '   - ★ 铁律：故事完整性和文笔优美 > 单词覆盖率。8-15 个自然融入是理想状态，塞词破坏剧情是绝对禁止的',
     '',
-    '2. 词汇控制：',
-    '   - 非目标单词优先使用英语最常用 2000 词',
-    '   - 若必须使用稍难的非目标单词，在第一次出现时用括号标注中文释义，格式如：dragonfruit (火龙果)',
+    '2. 词汇控制（★ 难度来自句式，不来自生僻词）：',
+    '   - ★ 铁律：句子结构可以复杂（从句嵌套、分词短语、倒装强调），但用词必须克制——一个自然的句子里出现 1 个生词就够了，禁止堆砌生僻词',
+    '   - 稍难的非目标单词首次出现时，在词后用括号标注中文释义，格式：<英文生词> (<中文>)；★ 注意：<生词> 只是格式占位符，文章中禁止出现 dragonfruit、papaya 等示例词——只标注你故事里真正用到的难词',
     '   - 目标单词绝对不标注释义',
+    '   - 用常用词写出不平庸的句式，才是真功夫',
     '',
-    '3. 文章质量（★ 最重要，全面提升深度与结构）：',
-    '   - 【人物深度】主角要有真实的内心活动、矛盾和成长。不能只是行动的符号',
-    '   - 【情节结构】完整的三幕弧线：建立（场景与人物）→ 冲突（张力升级）→ 解决（转折与回响）',
-    '   - 【动笔顺序】先想清楚这个故事的三幕和转折点在哪，再动笔写。禁止平铺直叙的流水账',
-    '   - 【象征元素】至少埋一个反复出现的物或意象（如一封信、一束光、一声回响），深化主题',
-    '   - 【主题层次】表层是好故事，深层要有一点思考空间（不是道德训诫，而是留白让读者回味）',
-    '   - 【细节质感】用具象的感官细节（颜色、声音、气味、触感）替代抽象描述',
-    '   - 【情绪曲线】情绪不能是平的。要有起落、转折、对比',
-    '   - 【节奏控制】句子长短交错：短句（6-10词）制造张力和转折，长句（20-28词）展开描写和内心活动。禁止超过 30 词的句子',
-    '   - 【对话质感】对话要像真人会说的话，有停顿、有潜台词，不机械',
-    '   - 【结尾留白】结尾要有记忆点和回响感，不要把话说尽，给读者留下回味',
+    '3. 语言难度基准：' + levelLabel + '（★ 读者会拿这个考试的真实阅读水平来检验你的文章）',
+    '   - 从以下结构中挑 2-3 个你最有把握的，自然融入（禁止堆砌）：' + levelTechniques,
+    '   - ' + levelTenseNote,
+    '   - ★ 可读性熔断：任何高级句式若让中文翻译变扭、或需要读两遍才能懂，就换成简单清晰的写法——读者愿意读完，永远比语法展示重要',
     '',
-    '4. 风格控制：',
-    '   - 用户选择风格：' + genreText,
-    '   - 风格写作指导：' + genreGuide,
-    '   - 若为"随机"，从以下列表随机选一个：科幻设定、悬疑推理、旅行见闻、生活喜剧、校园故事、职场故事、历史奇遇、童话新编、友情故事、家庭温情、学术议论、抒情散文、商业报道',
-    '   - 默认随机不含浪漫言情',
+    '4. 写作要求（这是给刊物写的稿子，不是练习册范文）：',
+    '   - 【总基调（最高优先级）】轻松、欢快、幽默，读起来爽：有玩笑、有反转、有生活趣味；沉重、苦情、压抑的调子一律不要；若风格指导中有孤独/牺牲/沉重等元素，用幽默自嘲轻描淡写地带过，不深挖不煽情',
+    '   - 【★ 篇幅目标】正文控制在 10-14 个句子（约 250-350 个英文单词），sentences 数组的条目数必须与正文句数完全一致。',
+    '     单一场景、单一冲突，把一个小故事讲完整——有铺垫、有转折、有收尾；不要超过 16 句（过长会导致输出被截断）',
+    '   - 【写作提示（可借鉴，不必全部照做）】用动作和细节呈现情绪，往往比直接说出感受更有力量；',
+    '     可调动感官让场景"被看见"；若有贯穿全文的物件，可让它的含义随情节推进而加深；对话可以有点言外之意',
+    '   - 【开场】直接进入一个具体画面或动作。禁止概述式开头（As a student... 之类一律不要）',
+    '   - 【转折】情节要有一次预期违背：读者以为会这样，故事偏偏不这样走',
+    '   - 【节奏】短句（6-10词）给张力，长句（20-28词）给画面，禁止超过 30 词的句子',
+    '   - 【人物】主角要有具体的渴望和真实的代价，不能只是行动的符号',
+    '   - 【结尾】收在一个具体画面或动作上，留白回味。禁止总结、禁止点题、禁止说教',
     '',
-    '5. 逐句翻译（★ 翻译质量至关重要）：',
-    '   - 将文章按句号、问号、感叹号为分隔符拆分到 sentences 数组',
-    '   - 每项包含 en（英文原句，纯文本无释义）和 zh（流畅的中文翻译）',
-    '   - zh 必须用流畅的中文重述句意，而非逐字转换',
-    '   - 翻译要符合中文表达习惯，自然准确',
-    '   - sentences 数组必须返回，不能省略',
-    '   - sentences 中的 en 必须与文章中的句子完全一致（用于后续语法高亮匹配）',
+    '5. 风格：' + genreText,
+    '   ' + genreGuide,
+    '   随机风格候选（若适用）：科幻设定、悬疑推理、旅行见闻、生活喜剧、校园故事、职场故事、历史奇遇、童话新编、友情故事、家庭温情（默认不含浪漫言情）',
     '',
-    '6. content 字段为纯文本（不需要 HTML 标记），含括号释义（非目标难词后标注）',
+    '6. 翻译（★ 最重要的单项，决定读者是否继续读）：按句号/问号/感叹号拆分到 sentences 数组，每项 {en: 英文原句, zh: 中文翻译}；',
+    '   zh 必须是流畅、地道、自然的中文——读起来像中国人原创的句子，绝不是英文的逐字直译；',
+    '   - 高级语法句（倒装/虚拟/强调）的中文按中文习惯重述，一眼就懂；允许拆句、合并、调整语序；',
+    '   - en 与正文完全一致（用于语法高亮匹配）；不可省略',
+    '',
+    '7. content 为纯文本（无 HTML 标记），含括号释义；goldenLine 取文中一句最值得回味的话（只要英文，不要中文翻译）',
     ''
   ]
 
   // ★ 重试时加入上次的审核反馈
   if (retryFeedback) {
-    userLines.push('6. 上次生成的问题反馈：' + retryFeedback)
-    userLines.push('   请在本次创作中特别注意改进上述问题。')
+    userLines.push('【上一版的问题】' + retryFeedback)
+    userLines.push('   这一版必须针对上述问题改进。')
     userLines.push('')
   }
 
-  userLines.push('7. goldenLine 是文中一句最值得回味的话（英文），goldenLineZh 是它的中文翻译。')
-
-  // ★ 语法句型指令 — AI 直接在 content 中用 HTML 标签标记
+  // ★ 语法专项：读者主动选择的考点，务必体现并如实标注
   if (grammarNames.length > 0 || tenseNames.length > 0) {
-    userLines.push('')
-    userLines.push('8. 语法句型要求：')
+    userLines.push('【指定语法专项】（读者主动选择，务必体现）')
     if (grammarNames.length > 0) {
-      userLines.push('   - 请尝试在文章中自然地融入以下语法结构：' + grammarNames.join('、'))
-      userLines.push('   - 只需要 1-2 个句子使用这些语法即可，不必每句都使用')
+      userLines.push('   - 融入以下句型各 1-2 处：' + grammarNames.join('、'))
     }
     if (tenseNames.length > 0) {
-      userLines.push('   - 文章的主要时态请使用：' + tenseNames.join('、'))
-      userLines.push('   - 不需要每句话都严格使用，但整体以此时态为主')
+      userLines.push('   - 主要时态使用：' + tenseNames.join('、'))
     }
-    userLines.push('   - 流畅度始终是最高优先级，不要为了使用语法而写出不自然的句子')
+    userLines.push('   - 流畅度始终最高优先，不自然的句子宁可不用该结构')
+    userLines.push('   - 只需把这些结构自然写进文章里，不要额外输出任何标注数组')
     userLines.push('')
-    userLines.push('   ★★★ 语法/时态标注要求（非常重要）：')
-    userLines.push('   - 在 grammarHighlights 数组中标注使用了指定语法句型的句子和名称')
-    userLines.push('   - grammarHighlights 格式：[{"sentence":"完整的英文句子（纯文本）","grammar":"语法名称"}]')
-    userLines.push('   - 在 tenseHighlights 数组中标注使用了指定时态的句子和名称')
-    userLines.push('   - tenseHighlights 格式：[{"sentence":"完整的英文句子（纯文本）","tense":"时态名称"}]')
-    userLines.push('   - 如果某个句子同时使用了语法和时态，在两个数组中都标注')
-    userLines.push('   - 未使用的语法/时态不需要列出')
   }
 
   userLines.push('')
   userLines.push('【输出格式】严格 JSON：')
-  var outputFormat = '{"title":"文章标题","content":"文章正文纯文本（含括号释义）","sentences":[{"en":"英文句子（纯文本）","zh":"流畅的中文翻译"}],"usedWords":["实际使用的目标单词"],"unusedWords":[{"word":"未使用词","reason":"原因"}],"goldenLine":"英文金句","goldenLineZh":"金句的中文翻译","style":"实际使用的风格","wordCount":100,"grammarHighlights":[{"sentence":"英文句子","grammar":"语法名称"}],"tenseHighlights":[{"sentence":"英文句子","tense":"时态名称"}]}'
+  var outputFormat = '{"title":"文章标题","content":"文章正文纯文本（含括号释义）","sentences":[{"en":"英文句子（纯文本）","zh":"流畅的中文翻译"}],"usedWords":["实际使用的目标单词"],"goldenLine":"英文金句"}'
   userLines.push(outputFormat)
 
   return {
@@ -398,6 +420,58 @@ exports.main = async function (event, context) {
   var T0 = Date.now()
   console.log('[aiGenerateArticle] ===== 开始 =====')
 
+  // ★ 诊断探针：不消耗额度、不生成文章，只确认网关实际使用的模型与响应速度
+  //   Console 用法：wx.cloud.callFunction({ name: 'aiGenerateArticle', data: { debug: true } })
+  if (event.debug === true || event.debug === 'true' || event.probe === true || event.debug === 'real') {
+    // ★ 安全与成本加固（云成本审计）：探针会真实调用 AI 网关，而这段分支原本写在额度校验
+    //   （consumeQuota，见下方 :471 附近）之前 —— 任意用户 callFunction({ debug:'real',
+    //   maxTokens:4000 }) 就能零额度、无会员地跑真实生成 prompt。现改为仅管理员可用 + 锁死 maxTokens。
+    var probeAdmins = (process.env.ADMIN_OPENIDS || '').split(',').map(function (s) { return s.trim() }).filter(Boolean)
+    var probeOpenid = (cloud.getWXContext() || {}).OPENID || ''
+    if (!probeAdmins.length || probeAdmins.indexOf(probeOpenid) < 0) {
+      console.warn('[aiGenerateArticle] 诊断探针非管理员调用被拒:', probeOpenid ? probeOpenid.slice(0, 8) : '(无 openid)')
+      return { ok: false, error: '无权限' }
+    }
+    // ★ real 模式：用「真实生成 prompt」做对照实验（可指定 maxTokens，封顶 600）
+    //   用途：区分是「模型理解 prompt 就慢」还是「输出 token 太多才慢」
+    if (event.debug === 'real') {
+      var dw = event.words || []
+      var dg = GENRES[0]
+      for (var di = 0; di < GENRES.length; di++) {
+        if (GENRES[di].key === (event.genreKey || 'campus')) { dg = GENRES[di]; break }
+      }
+      var dPrompt = buildPrompt(dw, dg, dw.length || 30, undefined, event.grammar || [], event.bankName || '')
+      var dMt = Math.min(Math.max(Number(event.maxTokens) || 200, 1), 600)
+      var dr = await probe({ messages: dPrompt.messages, maxTokens: dMt, timeout: 55000, extra: event.extra || null })
+      return {
+        ok: dr.ok, debug: 'real',
+        requestedModel: dr.requestedModel,
+        responseModel: dr.responseModel || '',
+        maxTokens: dMt, elapsed: dr.elapsed,
+        usage: dr.usage || null,
+        bodyKeys: dr.bodyKeys || [],
+        textLen: (dr.text || '').length,
+        textHead: (dr.text || '').slice(0, 300),
+        error: dr.error || '', statusCode: dr.statusCode || 0
+      }
+    }
+    // ★ 极简探针：确认网关/模型是否正常
+    var dbg = await probe({ maxTokens: 50, timeout: 30000 })
+    console.log('[aiGenerateArticle] 诊断探针结果:', JSON.stringify(dbg))
+    return {
+      ok: dbg.ok, debug: true,
+      requestedModel: dbg.requestedModel,
+      responseModel: dbg.responseModel || '',
+      elapsed: dbg.elapsed,
+      text: dbg.text || '',
+      usage: dbg.usage || null,
+      bodyKeys: dbg.bodyKeys || [],
+      error: dbg.error || '',
+      statusCode: dbg.statusCode || 0,
+      body: dbg.body || null
+    }
+  }
+
   // ★ 服务端鉴权（P0-3）：AI 短文每日免费 1 篇、漫威热点每日 1 次，会员/词库解锁不限；额度云端原子计数
   try {
     var auth = require('./authService')
@@ -419,6 +493,7 @@ exports.main = async function (event, context) {
   var lifeStory = event.lifeStory || null  // ★ 人生体验风格：身份剧本（label/plot/mood/type）
   var count = event.count || 30
   var grammar = event.grammar || []
+  var bankName = event.bankName || ''  // ★ 词库名称 → 锚定文章的语言难度基准（考研/高考/雅思…）
   // ★ 纯网关模式：aiProvider.callAI 已直接走资源点，无需 enableGateway 开关
 
   if (!words || !Array.isArray(words) || words.length === 0) {
@@ -483,12 +558,14 @@ exports.main = async function (event, context) {
       console.log('[aiGenerateArticle] 第' + (attempt + 1) + '次生成 →')
 
       // ★ 生成（重试时带入反馈）
-      // ★ max_tokens 保持默认 4000（文章需要长输出，不传即用默认值）
-      var promptData = buildPrompt(trimmed, genre, count, retryFeedback || undefined, grammar)
+      // ★ max_tokens 2600：原默认 4000 会让混元生成超过 55 秒必超时（微信云函数 60s 硬上限）
+      //   配合 prompt 里的「6-8 句」篇幅约束，实际输出约 1200-1800 token，耗时可降到 25-35 秒
+      var promptData = buildPrompt(trimmed, genre, count, retryFeedback || undefined, grammar, bankName)
       var rawText = await callAI({
         provider: 'hunyuan',
         messages: promptData.messages,
-        timeout: 50000,   // ★ 50秒内必须返回（云函数 60s 硬限制，留余量）
+        maxTokens: 1000,  // ★ 精简输出字段后，实际约 700-900 token；上限 1000 防跑飞
+        timeout: 55000,   // ★ 55秒内返回（云函数 60s 硬限制，留 5s 余量给 catch/DB 返回）
         maxRetries: 0     // ★ 不重试（重试会耗尽 60s 被截断）
       })
       article = parseArticle(rawText)
@@ -543,7 +620,7 @@ exports.main = async function (event, context) {
     console.error('[aiGenerateArticle] ❌ 失败 | 耗时:', Date.now() - T0, 'ms | 错误:', e.message, '| 堆栈:', e.stack)
     var errMsg = e.message || '生成失败'
     // 友好化常见错误
-    if (errMsg.indexOf('timeout') >= 0 || errMsg.indexOf('TimeoutError') >= 0) {
+    if (errMsg.toLowerCase().indexOf('timeout') >= 0 || errMsg.indexOf('TimeoutError') >= 0) {
       errMsg = 'AI 响应超时，请稍后重试'
     } else if (errMsg.indexOf('connect') >= 0 || errMsg.indexOf('ETIMEDOUT') >= 0 || errMsg.indexOf('ECONNRESET') >= 0) {
       errMsg = '网络连接失败，请稍后重试'

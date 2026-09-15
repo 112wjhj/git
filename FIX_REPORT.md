@@ -89,7 +89,23 @@
 ## 📌 待你操作的事项
 
 1. **【必须】吊销/轮换混元网关旧 JWT**（10 个云函数曾硬编码，源码已删，但 Key 本体已泄露）
-2. **【必须】云函数环境变量配置**：HUNYUAN_API_KEY（10 个 AI 云函数）、ADMIN_OPENIDS（batchFixExamples/initBanks）
-3. **【必须】重新部署所有改过的云函数**：aiGenerateArticle、aiContextArticle、aiDialogue、aiSentenceChallenge、aiStudyCoach、aiGenerateWordDetail、aiWordDetail、payCallback、checkinReward、archiveUserArticle、batchFixExamples、initBanks、upsertReviewSubscriber
+2. **【已完成 2026-09-14】云函数环境变量配置**：`ADMIN_OPENIDS` 已写入 5 个管理/运维函数并回读校验通过
+   （`genExampleAudio`、`aiFixExample`、`batchFixExamples`、`initBanks`、`aiGenerateArticle`；白名单 = 主号 openid）。
+   `HUNYUAN_API_KEY` 本就在线上，本次写入时已合并保留、未被覆盖。
+   同步在 `cloudbaserc.json` 里声明，避免以后 CLI 部署时被清掉。执行脚本：`.tcb_deploy/set_admin_openids.js`
+3. **【部分已完成 2026-09-14】重新部署改过的云函数**
+   - ✅ 已部署（白名单原先没上线，配了等于没配）：`genExampleAudio`、`aiFixExample`、`aiGenerateArticle`
+   - ✅ 线上本就有白名单、无需部署：`batchFixExamples`、`initBanks`
+   - ⚠️ 踩坑记录：本地 `cloudfunctions/<fn>/` 下**没有 `node_modules`**（.gitignore 排除），
+     用 `updateFunctionCode({installDependency:true})` 直接部署会**丢掉依赖** → 线上报
+     `Cannot find module 'wx-server-sdk'`。正确做法见 `.tcb_deploy/fix_missing_deps.js`：
+     用「线上旧快照里的 node_modules + 本地源码」重组目录再上传（部署后代码体积约 8MB 即说明依赖已带上）。
+   - ✅ 已全部部署（2026-09-14 21:18~21:28，共 13 个）：aiContextArticle、aiDialogue、aiSentenceChallenge、aiStudyCoach、aiGenerateWordDetail、aiWordDetail、aiStudyReport、checkinReward、archiveUserArticle、ttsAudio、ttsArticleAudio、getBank、getExamples
+     - 部署前先下载线上包逐文件对比，确认差异**只包含审计里的定向修复**（`authService.js` 额度集合标记短路、`aiProvider.js` 尊重调用方 timeout、`ttsAudio` reportBroken 校验、`getBank`/`getExamples` 模块级缓存、`ttsArticleAudio` 批量查库等），无半成品
+     - `payCallback`、`upsertReviewSubscriber` 本地与线上本就一致，未重复部署
+     - 部署后冒烟验证：13 个函数全部正常加载模块（返回"无登录态/缺少参数"等业务错误，无 `Cannot find module`）；`getBank` 用 `bswx` 实测返回完整词库（1868 词），热路径正常
+   - ⬜ **可选未落实**：`config.json` / `cloudbaserc.json` 里声明的**内存下调**尚未应用到线上（属省钱优化，非必需，且有不小的 OOM 风险，故未擅自执行）：
+     `aiStudyCoach` 1024→512MB、`checkinReward` 512→256MB、`archiveUserArticle` 512→256MB。
+     其余超时项线上值均 ≥ 声明值，无需调整。要改再单独说。
 4. **【建议】真机回归测试**：大词库（专八）学习 → 进度保存、付费流程（下单→支付→回调发货）、分享解锁、打卡奖励领取
 5. **【建议】确认云端集合**：ai_usage（额度计数）、reward_claims（打卡频控）会在首次调用时自动创建

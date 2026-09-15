@@ -7,15 +7,37 @@ const db = cloud.database()
 const _ = db.command
 
 exports.main = async (event) => {
-  const { word } = event
+  // ★ 成本与安全加固（云成本审计）：原来 word 无任何校验，传入任意超长随机串都会
+  //   触发一次"下载有道音频 + 上传云存储 + 写库"，可被用来灌满云存储与账单。
+  const rawWord = event && event.word
+  const word = typeof rawWord === 'string' ? rawWord.trim() : ''
   if (!word) return { err: '缺少 word 参数' }
+  // 长度上限 60：核对了 131,822 条词库词条，最长的一条是 41 字符的短语
+  //（"preservation and transportation of samples"），放宽到 60 不会误伤任何真实词条，
+  //  同时仍然挡住超长随机串灌云存储的滥用。
+  if (word.length > 60 || !/[A-Za-z]/.test(word) || /[\r\n\t\u0000-\u001f]/.test(word)) {
+    return { err: 'word 参数不合法' }
+  }
 
   const collection = db.collection('word_audio_cache')
 
   // ★ 坏记录上报（客户端播放云端链接失败时调用）：管理员权限删除缓存记录
   //   客户端直连数据库删除无权限（记录是云函数创建的），必须走这里
+  //   ★ 加固（云成本审计）：必须带上客户端实际拿到的 fileID 且与库中记录一致才允许删除。
+  //     否则任何人传 { action:'reportBroken', word:'xxx' } 就能按单词名批量删掉全网音频缓存
+  //     → 所有用户重新触发"下载+上传+写库"，是纯粹的放大浪费。
   if (event.action === 'reportBroken') {
+    const reportFileID = event.fileID
+    if (!reportFileID || typeof reportFileID !== 'string') {
+      return { ok: false, error: '缺少 fileID（加固后必须携带实际播放的 fileID）' }
+    }
     try {
+      const { data: rows } = await collection.where({ word }).limit(1).get()
+      if (!rows || rows.length === 0) return { ok: true }
+      if (rows[0].cloudFileID !== reportFileID) {
+        console.warn('[ttsAudio] reportBroken fileID 不匹配，拒绝删除:', word)
+        return { ok: false, error: 'fileID 不匹配' }
+      }
       await collection.where({ word }).remove()
       console.log('[ttsAudio] 坏记录已删除:', word)
       return { ok: true }

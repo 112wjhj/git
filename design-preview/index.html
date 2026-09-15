@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>背单词页改版 · 三个方向对比稿</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#E2E5EC; font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; padding:32px 24px 64px; }
+  .page-title { text-align:center; font-size:22px; font-weight:800; color:#1E293B; margin-bottom:6px; }
+  .page-sub { text-align:center; font-size:13px; color:#64748B; margin-bottom:36px; }
+  .row { display:flex; gap:28px; justify-content:center; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; align-items:center; }
+  .col-label { font-size:15px; font-weight:800; color:#1E293B; margin-bottom:4px; }
+  .col-desc { font-size:12px; color:#64748B; margin-bottom:14px; text-align:center; max-width:375px; line-height:1.6; }
+  .col-rec { color:#4F46E5; }
+  .phone { width:375px; height:800px; border-radius:36px; background:#0B0C10; padding:10px; box-shadow:0 24px 48px rgba(15,23,42,.28); flex-shrink:0; }
+  .screen { width:100%; height:100%; border-radius:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+
+  /* ================== 通用内容 ================== */
+  .word { font-weight:800; letter-spacing:.5px; }
+  .phon { font-style:italic; }
+  .syl-a { font-weight:700; } .syl-dot { opacity:.4; margin:0 3px; }
+  .badge-frq { font-size:11px; font-weight:700; padding:2px 9px; border-radius:9px; }
+
+  /* ================== 当前效果 ================== */
+  .sc0 { background:#F3F4F8; }
+  .sc0 .top { background:rgba(255,255,255,.92); padding:12px 18px 8px; border-bottom:1px solid #F1F5F9; }
+  .sc0 .top-row { display:flex; justify-content:space-between; }
+  .sc0 .phase { font-size:10px; color:#94A3B8; letter-spacing:2px; font-weight:600; text-transform:uppercase; }
+  .sc0 .stage { font-size:15px; font-weight:700; color:#6366F1; margin-top:2px; }
+  .sc0 .timers { text-align:right; }
+  .sc0 .cd { font-size:19px; font-weight:800; color:#1E293B; }
+  .sc0 .total { display:inline-block; font-size:11px; font-weight:600; color:#B45309; background:#FEF3C7; border-radius:99px; padding:1px 8px; margin-top:3px; }
+  .sc0 .gwrap { background:rgba(255,255,255,.92); padding:4px 18px 8px; }
+  .sc0 .gbar { height:4px; background:#F1F5F9; border-radius:2px; overflow:hidden; }
+  .sc0 .gfill { width:26%; height:100%; background:linear-gradient(90deg,#6366F1,#818CF8); border-radius:2px; }
+  .sc0 .gmeta { display:flex; justify-content:space-between; font-size:11px; color:#94A3B8; margin-top:4px; }
+  .sc0 .tip { text-align:center; font-size:11px; color:#9CA3AF; padding:8px 12px 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sc0 .body { flex:1; padding:10px 22px 0; overflow:hidden; }
+  .sc0 .card { background:#fff; border-radius:16px; box-shadow:0 1px 2px rgba(0,0,0,.04); padding:24px 18px 16px; position:relative; text-align:center; border:1px solid rgba(255,255,255,.9); }
+  .sc0 .card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#6366F1,#818CF8,#A5B4FC); border-radius:16px 16px 0 0; }
+  .sc0 .frq { position:absolute; top:10px; right:10px; }
+  .sc0 .frq-1 { color:#D97706; background:#FEF3C7; border:1px solid #FCD34D; }
+  .sc0 .word { font-size:40px; color:#1E293B; }
+  .sc0 .pron-row { display:flex; justify-content:center; align-items:center; gap:14px; margin-top:6px; }
+  .sc0 .phon { font-size:13px; color:#64748B; }
+  .sc0 .syl { font-size:13px; } .sc0 .syl-a { color:#1e3a5f; } .sc0 .syl-b { color:#4F46E5; }
+  .sc0 .hidden-m { margin:16px 0 0; padding:10px; border-radius:99px; background:#F3F4F6; color:#9CA3AF; font-size:13px; }
+  .sc0 .bar { margin-top:10px; padding:8px 14px; border-radius:99px; font-size:12.5px; color:#6B7280; background:#F3F4F6; border:1px solid #E5E7EB; display:flex; justify-content:center; align-items:center; gap:6px; }
+  .sc0 .bar.warn { background:#FEF3C7; border-color:#FCD34D; color:#D97706; }
+  .sc0 .bar.soft { background:rgba(99,102,241,.05); border:1px solid rgba(99,102,241,.16); color:#6366F1; }
+  .sc0 .bottom { background:rgba(255,255,255,.95); padding:10px 18px 22px; display:flex; gap:10px; border-top:1px solid #F1F5F9; }
+  .sc0 .prev { flex:0 0 40%; height:44px; border-radius:22px; border:1.5px solid #E2E8F0; color:#475569; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; background:#fff; gap:5px; }
+  .sc0 .ok { flex:1; height:44px; border-radius:22px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; letter-spacing:3px; box-shadow:0 2px 8px rgba(99,102,241,.25); gap:6px; }
+
+  /* ================== 方案 A 沉浸聚焦 ================== */
+  .scA { background:linear-gradient(180deg,#F6F7FB 0%,#F3F4F8 30%); }
+  .scA .status { padding:16px 22px 0; }
+  .scA .status-row { display:flex; justify-content:space-between; align-items:baseline; }
+  .scA .stage { font-size:16px; font-weight:800; color:#1E293B; }
+  .scA .stage em { font-style:normal; font-size:11px; font-weight:700; color:#6366F1; background:rgba(99,102,241,.09); border-radius:6px; padding:2px 8px; margin-right:8px; vertical-align:2px; }
+  .scA .cd { font-size:15px; font-weight:700; color:#475569; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:5px; }
+  .scA .cd svg { opacity:.55; }
+  .scA .pwrap { margin-top:12px; display:flex; align-items:center; gap:10px; }
+  .scA .pbar { flex:1; height:5px; background:#E7E9F2; border-radius:3px; overflow:hidden; }
+  .scA .pfill { width:26%; height:100%; background:linear-gradient(90deg,#6366F1,#818CF8); border-radius:3px; }
+  .scA .pcount { font-size:12px; font-weight:700; color:#94A3B8; font-variant-numeric:tabular-nums; }
+  .scA .body { flex:1; display:flex; flex-direction:column; align-items:center; padding:34px 26px 0; }
+  .scA .frq-1 { color:#B45309; background:#FEF3C7; }
+  .scA .word { font-size:52px; color:#111827; display:flex; align-items:center; gap:12px; }
+  .scA .word svg { color:#94A3B8; }
+  .scA .pron-row { display:flex; justify-content:center; align-items:center; gap:16px; margin-top:14px; }
+  .scA .phon { font-size:15px; color:#64748B; }
+  .scA .syl { font-size:15px; } .scA .syl-a { color:#334155; } .scA .syl-b { color:#6366F1; }
+  .scA .hidden-m { margin-top:30px; padding:14px 44px; border-radius:14px; border:1.5px dashed #C7CBD9; color:#94A3B8; font-size:14px; background:rgba(255,255,255,.5); }
+  .scA .tip-row { margin-top:auto; padding-bottom:10px; font-size:11px; color:#B6BCCB; text-align:center; }
+  .scA .tools { display:flex; justify-content:center; gap:14px; padding:0 22px 14px; }
+  .scA .tool { flex:1; max-width:104px; display:flex; flex-direction:column; align-items:center; gap:4px; padding:9px 0; border-radius:14px; background:#fff; box-shadow:0 1px 3px rgba(15,23,42,.05); color:#475569; }
+  .scA .tool svg { color:#6366F1; }
+  .scA .tool span { font-size:11px; font-weight:600; }
+  .scA .tool.on { background:#FEF3C7; } .scA .tool.on span { color:#B45309; } .scA .tool.on svg { color:#D97706; }
+  .scA .bottom { padding:12px 22px 24px; display:flex; gap:12px; background:rgba(246,247,251,.9); }
+  .scA .prev { flex:0 0 88px; height:50px; border-radius:25px; background:#fff; box-shadow:0 1px 3px rgba(15,23,42,.06); color:#475569; display:flex; align-items:center; justify-content:center; }
+  .scA .ok { flex:1; height:50px; border-radius:25px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; gap:8px; box-shadow:0 6px 16px rgba(79,70,229,.32); }
+
+  /* ================== 方案 B 纸感词典 ================== */
+  .scB { background:#FAF8F3; color:#292524; font-family:Georgia,'Times New Roman','Noto Serif SC','SimSun',serif; }
+  .scB .status { padding:18px 26px 12px; border-bottom:1.5px solid #E5DFD2; display:flex; justify-content:space-between; align-items:baseline; }
+  .scB .stage { font-size:13px; letter-spacing:1px; }
+  .scB .stage b { font-size:15px; }
+  .scB .pageno { font-size:13px; color:#78716C; font-variant-numeric:tabular-nums; }
+  .scB .pageno b { color:#292524; font-size:16px; }
+  .scB .body { flex:1; padding:30px 26px 0; display:flex; flex-direction:column; }
+  .scB .frq { display:inline-block; font-size:10px; letter-spacing:2px; color:#B45309; border:1px solid #D6C7A8; border-radius:3px; padding:2px 7px; margin-bottom:14px; align-self:flex-start; }
+  .scB .word { font-size:56px; color:#1C1917; text-align:left; line-height:1.1; display:flex; align-items:baseline; gap:12px; }
+  .scB .word svg { color:#A8A29E; }
+  .scB .pron-row { display:flex; align-items:baseline; gap:14px; margin-top:10px; padding-bottom:18px; border-bottom:1px solid #EDE8DC; }
+  .scB .phon { font-size:15px; color:#78716C; }
+  .scB .syl { font-size:14px; color:#57534E; }
+  .scB .hidden-m { margin-top:26px; color:#A8A29E; font-size:15px; font-style:italic; display:flex; align-items:center; gap:8px; }
+  .scB .hidden-m::after { content:''; flex:1; height:1px; background:#EDE8DC; }
+  .scB .tools { margin-top:auto; display:flex; gap:0; border-top:1.5px solid #E5DFD2; padding-top:14px; }
+  .scB .tool { flex:1; text-align:center; font-size:13px; color:#57534E; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .scB .tool + .tool { border-left:1px solid #EDE8DC; }
+  .scB .tool svg { color:#B45309; }
+  .scB .tip-row { font-size:11px; color:#A8A29E; text-align:center; padding:10px 0 8px; font-family:-apple-system,'PingFang SC',sans-serif; }
+  .scB .bottom { padding:12px 26px 24px; background:#FAF8F3; }
+  .scB .ok { height:52px; border-radius:8px; background:#292524; color:#FAF8F3; display:flex; align-items:center; justify-content:center; font-size:16px; letter-spacing:2px; font-family:-apple-system,'PingFang SC',sans-serif; font-weight:600; }
+  .scB .back { text-align:center; font-size:12px; color:#A8A29E; margin-top:10px; font-family:-apple-system,'PingFang SC',sans-serif; }
+
+  /* ================== 方案 C 轻美容 ================== */
+  .scC { background:#F3F4F8; }
+  .scC .top { padding:18px 20px 14px; background:linear-gradient(180deg,#E4E3FB 0%,rgba(228,227,251,0) 100%); }
+  .scC .top-row { display:flex; justify-content:space-between; align-items:center; }
+  .scC .stage { font-size:15px; font-weight:800; color:#1E293B; }
+  .scC .stage em { font-style:normal; font-size:11px; font-weight:700; color:#6366F1; background:#fff; border-radius:6px; padding:2px 8px; margin-right:8px; box-shadow:0 1px 2px rgba(79,70,229,.12); }
+  .scC .cd { font-size:15px; font-weight:700; color:#475569; display:flex; align-items:center; gap:5px; }
+  .scC .pwrap { margin-top:12px; display:flex; align-items:center; gap:10px; }
+  .scC .pbar { flex:1; height:6px; background:rgba(255,255,255,.7); border-radius:3px; overflow:hidden; }
+  .scC .pfill { width:26%; height:100%; background:linear-gradient(90deg,#6366F1,#818CF8); border-radius:3px; }
+  .scC .pcount { font-size:12px; font-weight:700; color:#64748B; }
+  .scC .tip { text-align:center; font-size:11px; color:#9CA3AF; padding:6px 12px 0; }
+  .scC .body { flex:1; padding:12px 22px 0; }
+  .scC .card { background:#fff; border-radius:20px; box-shadow:0 8px 24px rgba(79,70,229,.10), 0 2px 6px rgba(15,23,42,.04); padding:26px 18px 18px; position:relative; text-align:center; }
+  .scC .frq { position:absolute; top:14px; right:14px; }
+  .scC .frq-1 { color:#D97706; background:#FEF3C7; }
+  .scC .word { font-size:44px; color:#1E293B; }
+  .scC .pron-row { display:flex; justify-content:center; align-items:center; gap:14px; margin-top:8px; }
+  .scC .phon { font-size:13px; color:#64748B; }
+  .scC .syl { font-size:13px; } .scC .syl-a { color:#334155; } .scC .syl-b { color:#6366F1; }
+  .scC .hidden-m { margin:18px 0 0; padding:12px; border-radius:99px; background:#F5F5FF; border:1.5px dashed #C7D2FE; color:#818CF8; font-size:13px; font-weight:600; }
+  .scC .bar { margin-top:10px; padding:9px 14px; border-radius:14px; font-size:12.5px; color:#475569; background:#F8F9FC; border:1px solid #EEF0F6; display:flex; justify-content:center; align-items:center; gap:7px; }
+  .scC .bar svg { color:#6366F1; }
+  .scC .bar.warn { background:#FFFBEB; border-color:#FDE68A; color:#B45309; } .scC .bar.warn svg { color:#D97706; }
+  .scC .bottom { padding:10px 18px 22px; display:flex; gap:10px; }
+  .scC .prev { flex:0 0 40%; height:46px; border-radius:23px; border:none; background:#fff; box-shadow:0 1px 3px rgba(15,23,42,.07); color:#475569; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; gap:5px; }
+  .scC .ok { flex:1; height:46px; border-radius:23px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; letter-spacing:3px; box-shadow:0 4px 14px rgba(79,70,229,.35); gap:6px; }
+
+  .ico { width:18px; height:18px; flex-shrink:0; }
+  .ico-sm { width:15px; height:15px; }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></symbol>
+</svg>
+
+<div class="page-title">背单词页改版 · 四屏对比</div>
+<div class="page-sub">同一屏内容（abacus /ˈæbəkəs/ 第1遍·新词 12/213），四种视觉方案 · 静态示意稿</div>
+
+<div class="row">
+  <!-- ============ 当前效果 ============ -->
+  <div class="col">
+    <div class="col-label">当前效果（对照）</div>
+    <div class="col-desc">问题：顶部 8 个信息元素、卡片里 4 条操作条叠罗汉、emoji 图标混杂</div>
+    <div class="phone"><div class="screen sc0">
+      <div class="top">
+        <div class="top-row">
+          <div><div class="phase">PHASE 1</div><div class="stage">新词 · 第1遍</div></div>
+          <div class="timers"><div class="cd">⏱ 12:05</div><div class="total">总计时 08:32</div></div>
+        </div>
+      </div>
+      <div class="gwrap">
+        <div class="gbar"><div class="gfill"></div></div>
+        <div class="gmeta"><span>12/213（本阶段）</span><span>▼</span></div>
+      </div>
+      <div class="tip">重复是记忆之母，第 1 遍混个脸熟就好～</div>
+      <div class="body">
+        <div class="card">
+          <span class="badge-frq frq frq-1">高频</span>
+          <div class="word">abacus 🔊</div>
+          <div class="pron-row"><span class="phon">/ˈæbəkəs/</span><span class="syl"><span class="syl-a">a</span><span class="syl-dot">·</span><span class="syl-b">ba</span><span class="syl-dot">·</span><span class="syl-a">cus</span></span></div>
+          <div class="hidden-m">点击显示释义</div>
+          <div class="bar">🏷️ 加入难词本</div>
+          <div class="bar">🔒 AI 造句生成短文</div>
+          <div class="bar soft">📖 单词详解</div>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="prev">← 上一个</div>
+        <div class="ok">记住了 ✓</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ============ 方案 A ============ -->
+  <div class="col">
+    <div class="col-label col-rec">方案 A · 沉浸聚焦（推荐）</div>
+    <div class="col-desc">状态压成一行；单词放大居中成为绝对主角；三个次级操作收成一行工具条；主按钮加大</div>
+    <div class="phone"><div class="screen scA">
+      <div class="status">
+        <div class="status-row">
+          <div class="stage"><em>第1遍</em>新词</div>
+          <div class="cd"><svg class="ico-sm"><use href="#i-clock"/></svg>12:05</div>
+        </div>
+        <div class="pwrap"><div class="pbar"><div class="pfill"></div></div><div class="pcount">12 / 213</div></div>
+      </div>
+      <div class="body">
+        <div class="word">abacus <svg class="ico"><use href="#i-vol"/></svg></div>
+        <div class="pron-row"><span class="phon">/ˈæbəkəs/</span><span class="syl"><span class="syl-a">a</span><span class="syl-dot">·</span><span class="syl-b">ba</span><span class="syl-dot">·</span><span class="syl-a">cus</span></span></div>
+        <div class="hidden-m">点击显示释义</div>
+        <div class="tip-row">重复是记忆之母，第 1 遍混个脸熟就好～</div>
+      </div>
+      <div class="tools">
+        <div class="tool"><svg class="ico"><use href="#i-tag"/></svg><span>难词本</span></div>
+        <div class="tool"><svg class="ico"><use href="#i-pen"/></svg><span>AI 造句</span></div>
+        <div class="tool"><svg class="ico"><use href="#i-book"/></svg><span>单词详解</span></div>
+      </div>
+      <div class="bottom">
+        <div class="prev"><svg class="ico"><use href="#i-left"/></svg></div>
+        <div class="ok">记住了 <svg class="ico"><use href="#i-check"/></svg></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ============ 方案 B ============ -->
+  <div class="col">
+    <div class="col-label">方案 B · 纸感词典</div>
+    <div class="col-desc">米白纸底 + 衬线大字 + 左对齐排版，像翻一本词典；气质最独特，与 app 其他页面差异也最大</div>
+    <div class="phone"><div class="screen scB">
+      <div class="status">
+        <div class="stage"><b>第 1 遍</b> · 新词</div>
+        <div class="pageno"><b>12</b> / 213</div>
+      </div>
+      <div class="body">
+        <span class="frq">高频词</span>
+        <div class="word">abacus <svg class="ico"><use href="#i-vol"/></svg></div>
+        <div class="pron-row"><span class="phon">/ˈæbəkəs/</span><span class="syl">a·ba·cus</span></div>
+        <div class="hidden-m">释义 —— 轻触显现</div>
+      </div>
+      <div class="tools">
+        <div class="tool"><svg class="ico-sm"><use href="#i-tag"/></svg>难词</div>
+        <div class="tool"><svg class="ico-sm"><use href="#i-pen"/></svg>造句</div>
+        <div class="tool"><svg class="ico-sm"><use href="#i-book"/></svg>详解</div>
+      </div>
+      <div class="tip-row">⏱ 12:05 · 已学 8 分钟</div>
+      <div class="bottom">
+        <div class="ok">记住了，下一个 →</div>
+        <div class="back">← 上一个词</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ============ 方案 C ============ -->
+  <div class="col">
+    <div class="col-label">方案 C · 轻美容（保守）</div>
+    <div class="col-desc">布局不动：顶部换柔和渐变带、状态合并、emoji 全换统一图标、卡片换大圆角柔投影，操作条仍是 3 条</div>
+    <div class="phone"><div class="screen scC">
+      <div class="top">
+        <div class="top-row">
+          <div class="stage"><em>第1遍</em>新词</div>
+          <div class="cd"><svg class="ico-sm"><use href="#i-clock"/></svg>12:05</div>
+        </div>
+        <div class="pwrap"><div class="pbar"><div class="pfill"></div></div><div class="pcount">12/213</div></div>
+      </div>
+      <div class="tip">重复是记忆之母，第 1 遍混个脸熟就好～</div>
+      <div class="body">
+        <div class="card">
+          <span class="badge-frq frq frq-1">高频</span>
+          <div class="word">abacus <svg class="ico" style="color:#94A3B8"><use href="#i-vol"/></svg></div>
+          <div class="pron-row"><span class="phon">/ˈæbəkəs/</span><span class="syl"><span class="syl-a">a</span><span class="syl-dot">·</span><span class="syl-b">ba</span><span class="syl-dot">·</span><span class="syl-a">cus</span></span></div>
+          <div class="hidden-m">点击显示释义</div>
+          <div class="bar"><svg class="ico-sm"><use href="#i-tag"/></svg>加入难词本</div>
+          <div class="bar"><svg class="ico-sm"><use href="#i-pen"/></svg>AI 造句生成短文</div>
+          <div class="bar"><svg class="ico-sm"><use href="#i-book"/></svg>单词详解</div>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="prev"><svg class="ico-sm"><use href="#i-left"/></svg> 上一个</div>
+        <div class="ok">记住了 <svg class="ico-sm"><use href="#i-check"/></svg></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+</body>
+</html>

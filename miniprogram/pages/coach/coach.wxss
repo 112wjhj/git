@@ -197,3 +197,22 @@
 
 .theme-dark .quota-bar { background: rgba(99, 102, 241, 0.16); }
 .theme-dark .quota-exhausted { background: rgba(99, 102, 241, 0.22); }
+
+/* ★ 快捷提问芯片 */
+.quick-chips {
+  display: flex;
+  gap: 12rpx;
+  padding: 12rpx 20rpx;
+  flex-wrap: wrap;
+}
+.qc-chip {
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: var(--color-primary);
+  background: var(--color-primary-bg);
+  border: 1rpx solid var(--color-primary-light);
+}
+.qc-press {
+  opacity: 0.7;
+}

@@ -30,7 +30,7 @@
    "id": "zsb_0004",
    "word": "able",
    "phonetic": "/'ebl/",
-   "meaning": "adj. 能；[经管] 有能力的；能干的",
+   "meaning": "adj. 能；有能力的；能干的",
    "syllables": "a-ble",
    "frq": 1
   },
@@ -46,7 +46,7 @@
    "id": "zsb_0006",
    "word": "aboard",
    "phonetic": "/ə'bɔrd/",
-   "meaning": "adv. 在飞机上；[船] 在船上；在火车上",
+   "meaning": "adv. 在飞机上；在船上；在火车上",
    "syllables": "a-bo-ard",
    "frq": 3
   },
@@ -230,7 +230,7 @@
    "id": "zsb_0029",
    "word": "accident",
    "phonetic": "/'æksədənt/",
-   "meaning": "n. 事故；意外；[法] 意外事件",
+   "meaning": "n. 事故；意外",
    "syllables": "ac-ci-dent",
    "frq": 1
   },
@@ -286,7 +286,7 @@
    "id": "zsb_0036",
    "word": "accuracy",
    "phonetic": "/'ækjərəsi/",
-   "meaning": "n. [数] 精确度，准确性",
+   "meaning": "n. 精确度，准确性",
    "syllables": "ac-cu-ra-cy",
    "frq": 2
   },
@@ -445,7 +445,7 @@
    "id": "zsb_0056",
    "word": "acute",
    "phonetic": "/ə'kjut/",
-   "meaning": "adj. 严重的，[医] 急性的；敏锐的；激烈的",
+   "meaning": "adj. 严重的；敏锐的；激烈的",
    "syllables": "a-cu-te",
    "frq": 2
   },
@@ -492,7 +492,7 @@
    "id": "zsb_0062",
    "word": "addition",
    "phonetic": "/ə'dɪʃən/",
-   "meaning": "n. 添加；[数] 加法；增加物",
+   "meaning": "n. 添加；加法；增加物",
    "syllables": "ad-di-tion",
    "frq": 2
   },
@@ -1139,7 +1139,7 @@
    "id": "zsb_0143",
    "word": "altitude",
    "phonetic": "/'æltɪtud/",
-   "meaning": "n. 高地；高度；[数] 顶垂线",
+   "meaning": "n. 高地；高度；顶垂线",
    "syllables": "a-lti-tu-de",
    "frq": 3
   },
@@ -1226,7 +1226,7 @@
    "id": "zsb_0154",
    "word": "ambulance",
    "phonetic": "/'æmbjələns/",
-   "meaning": "n. [车辆][医] 救护车；战时流动医院",
+   "meaning": "n. 救护车；战时流动医院",
    "syllables": "a-mbu-lan-ce",
    "frq": 2
   },
@@ -1600,7 +1600,7 @@
    "id": "zsb_0201",
    "word": "apple",
    "phonetic": "/'æpl/",
-   "meaning": "n. 苹果，苹果树，苹果似的东西；[美俚]炸弹，手榴弹，（棒球的）球；[美俚]人，家伙。",
+   "meaning": "n. 苹果，苹果树，苹果似的东西；炸弹，手榴弹，（棒球的）球；人，家伙。",
    "syllables": "ap-ple",
    "frq": 2
   },
@@ -1704,7 +1704,7 @@
    "id": "zsb_0214",
    "word": "apron",
    "phonetic": "/'eprən/",
-   "meaning": "n. 围裙；[航] 停机坪；舞台口",
+   "meaning": "n. 围裙；停机坪；舞台口",
    "syllables": "a-pron",
    "frq": 3
   },
@@ -1720,7 +1720,7 @@
    "id": "zsb_0216",
    "word": "arbitrary",
    "phonetic": "/ˈɑːrbətreri/",
-   "meaning": "adj. [数] 任意的；武断的；专制的",
+   "meaning": "adj. 任意的；武断的；专制的",
    "syllables": "ar-bi-tra-ry",
    "frq": 2
   },
@@ -2321,7 +2321,7 @@
    "id": "zsb_0292",
    "word": "avenue",
    "phonetic": "/'ævənu/",
-   "meaning": "n. 大街；林荫大道；[比喻](达到某物的)途径，手段，方法",
+   "meaning": "n. 大街；林荫大道；(达到某物的)途径，手段，方法",
    "syllables": "a-ve-nu-e",
    "frq": 2
   },
@@ -2456,7 +2456,7 @@
    "id": "zsb_0309",
    "word": "bacterium",
    "phonetic": "/bæk'tɪrɪəm/",
-   "meaning": "n. [微] 细菌；杆菌属",
+   "meaning": "n. 细菌；杆菌属",
    "syllables": "bac-te-rium",
    "frq": 2
   },
@@ -2494,7 +2494,7 @@
    "id": "zsb_0314",
    "word": "baggage",
    "phonetic": "/'bæɡɪdʒ/",
-   "meaning": "n. 行李；[交] 辎重（军队的）",
+   "meaning": "n. 行李；辎重（军队的）",
    "syllables": "bag-ga-ge",
    "frq": 2
   },
@@ -2588,7 +2588,7 @@
    "id": "zsb_0326",
    "word": "band",
    "phonetic": "/bænd/",
-   "meaning": "n. 带，环；[物] 波段；(演奏流行音乐的) 乐队",
+   "meaning": "n. 带，环；波段；(演奏流行音乐的) 乐队",
    "frq": 1
   },
   {
@@ -2774,7 +2774,7 @@
    "id": "zsb_0350",
    "word": "battery",
    "phonetic": "/'bæt(ə)rɪ/",
-   "meaning": "n. [电] 电池，蓄电池",
+   "meaning": "n. 电池，蓄电池",
    "syllables": "bat-te-ry",
    "frq": 2
   },
@@ -2924,7 +2924,7 @@
    "id": "zsb_0369",
    "word": "beddings",
    "phonetic": "/'bɛdɪŋ/",
-   "meaning": "n. 寝具；（建筑）[建] 基床；（家畜）草垫",
+   "meaning": "n. 寝具；（建筑）；（家畜）草垫",
    "syllables": "bed-dings",
    "frq": 3
   },
@@ -3235,7 +3235,7 @@
    "id": "zsb_0409",
    "word": "bill",
    "phonetic": "/bɪl/",
-   "meaning": "n. [法] 法案；广告；账单",
+   "meaning": "n. 法案；广告；账单",
    "frq": 1
   },
   {
@@ -3336,7 +3336,7 @@
    "id": "zsb_0422",
    "word": "bit",
    "phonetic": "/bɪt/",
-   "meaning": "n. [计] 比特（二进位制信息单位）；少量；马嚼子",
+   "meaning": "n. 比特（二进位制信息单位）；少量；马嚼子",
    "frq": 1
   },
   {
@@ -3449,7 +3449,7 @@
    "id": "zsb_0437",
    "word": "blue",
    "phonetic": "/blu/",
-   "meaning": "n. 蓝色；[复数]（美国海、陆、空三军穿的）蓝色制服；蓝颜料",
+   "meaning": "n. 蓝色；蓝颜料",
    "syllables": "blu-e",
    "frq": 1
   },
@@ -3527,7 +3527,7 @@
    "id": "zsb_0447",
    "word": "bookcase",
    "phonetic": "/'bʊkkes/",
-   "meaning": "n. [家具] 书柜，书架",
+   "meaning": "n. 书柜，书架",
    "syllables": "bo-ok-ca-se",
    "frq": 3
   },
@@ -4163,7 +4163,7 @@
    "id": "zsb_0529",
    "word": "business",
    "phonetic": "/ˈbɪznəs/",
-   "meaning": "n. 商业；[贸易] 生意；[贸易] 交易",
+   "meaning": "n. 商业；生意；交易",
    "syllables": "busi-ness",
    "frq": 1
   },
@@ -4317,7 +4317,7 @@
    "id": "zsb_0549",
    "word": "camel",
    "phonetic": "/'kæml/",
-   "meaning": "n. [畜牧][脊椎] 骆驼；打捞浮筒；工作作风官僚",
+   "meaning": "n. 骆驼；打捞浮筒；工作作风官僚",
    "syllables": "ca-mel",
    "frq": 3
   },
@@ -4364,7 +4364,7 @@
    "id": "zsb_0555",
    "word": "canal",
    "phonetic": "/kə'næl/",
-   "meaning": "n. 运河；[地理] 水道；[建] 管道",
+   "meaning": "n. 运河；水道；管道",
    "syllables": "ca-nal",
    "frq": 2
   },
@@ -4435,7 +4435,7 @@
    "id": "zsb_0564",
    "word": "capsule",
    "phonetic": "/ˈkæpsul/",
-   "meaning": "n. 胶囊；[植] 蒴果；太空舱",
+   "meaning": "n. 胶囊；蒴果；太空舱",
    "syllables": "cap-su-le",
    "frq": 3
   },
@@ -4466,7 +4466,7 @@
    "id": "zsb_0568",
    "word": "carbon",
    "phonetic": "/'kɑrbən/",
-   "meaning": "n. [化学] 碳；碳棒；复写纸",
+   "meaning": "n. 碳；碳棒；复写纸",
    "syllables": "car-bon",
    "frq": 2
   },
@@ -4529,7 +4529,7 @@
    "id": "zsb_0576",
    "word": "carrier",
    "phonetic": "/'kærɪɚ/",
-   "meaning": "n. [化学] 载体；运送者；带菌者",
+   "meaning": "n. 载体；运送者；带菌者",
    "syllables": "car-ri-er",
    "frq": 2
   },
@@ -4553,7 +4553,7 @@
    "id": "zsb_0579",
    "word": "cartoon",
    "phonetic": "/kɑr'tun/",
-   "meaning": "n. 卡通片，[电影] 动画片；连环漫画；v. 为…画漫画",
+   "meaning": "n. 卡通片；连环漫画；v. 为…画漫画",
    "syllables": "car-to-on",
    "frq": 2
   },
@@ -4645,7 +4645,7 @@
    "id": "zsb_0591",
    "word": "category",
    "phonetic": "/'kætəɡɔri/",
-   "meaning": "n. 种类，分类；[数] 范畴",
+   "meaning": "n. 种类，分类；范畴",
    "syllables": "ca-te-go-ry",
    "frq": 1
   },
@@ -4771,7 +4771,7 @@
    "id": "zsb_0607",
    "word": "centigrade",
    "phonetic": "/'sɛntɪɡred/",
-   "meaning": "adj. 摄氏的；[仪] 摄氏温度的；百分度的",
+   "meaning": "adj. 摄氏的；百分度的",
    "syllables": "ce-nti-gra-de",
    "frq": 3
   },
@@ -5052,7 +5052,7 @@
    "id": "zsb_0643",
    "word": "cheese",
    "phonetic": "/tʃiz/",
-   "meaning": "n. [食品] 奶酪；干酪；要人",
+   "meaning": "n. 奶酪；干酪；要人",
    "syllables": "chee-se",
    "frq": 2
   },
@@ -5182,7 +5182,7 @@
    "id": "zsb_0660",
    "word": "chips",
    "phonetic": "/tʃips/",
-   "meaning": "n. [食品] 炸土豆条；小木片；（作赌注用的）圆形筹码",
+   "meaning": "n. 炸土豆条；小木片；（作赌注用的）圆形筹码",
    "frq": 2
   },
   {
@@ -5300,7 +5300,7 @@
    "id": "zsb_0675",
    "word": "circuit",
    "phonetic": "/'sɝkɪt/",
-   "meaning": "n. [电子] 电路，回路；巡回；一圈",
+   "meaning": "n. 电路，回路；巡回；一圈",
    "syllables": "cir-cu-it",
    "frq": 2
   },
@@ -5441,7 +5441,7 @@
    "id": "zsb_0693",
    "word": "clay",
    "phonetic": "/kle/",
-   "meaning": "n. [土壤] 粘土；泥土；肉体",
+   "meaning": "n. 粘土；泥土；肉体",
    "syllables": "cla-y",
    "frq": 2
   },
@@ -5457,7 +5457,7 @@
    "id": "zsb_0695",
    "word": "cleaner",
    "phonetic": "/'klinɚ/",
-   "meaning": "n. [化工] 清洁剂；清洁工；干洗店",
+   "meaning": "n. 清洁剂；清洁工；干洗店",
    "syllables": "clea-ner",
    "frq": 2
   },
@@ -5564,7 +5564,7 @@
    "id": "zsb_0709",
    "word": "clothing",
    "phonetic": "/'kloðɪŋ/",
-   "meaning": "n. （总称）[服装] 服装；帆装；v. 覆盖（clothe的ing形式）",
+   "meaning": "n. （总称）；帆装；v. 覆盖（clothe的ing形式）",
    "syllables": "clo-thing",
    "frq": 2
   },
@@ -5713,7 +5713,7 @@
    "id": "zsb_0728",
    "word": "collection",
    "phonetic": "/kə'lɛkʃən/",
-   "meaning": "n. 采集，聚集；[税收] 征收；收藏品",
+   "meaning": "n. 采集，聚集；征收；收藏品",
    "syllables": "col-lec-tion",
    "frq": 1
   },
@@ -5864,7 +5864,7 @@
    "id": "zsb_0747",
    "word": "communication",
    "phonetic": "/kə,mjunɪ'keʃən/",
-   "meaning": "n. 通讯，[通信] 通信；交流；信函",
+   "meaning": "n. 通讯；交流；信函",
    "syllables": "com-mu-ni-ca-tion",
    "frq": 1
   },
@@ -5904,7 +5904,7 @@
    "id": "zsb_0752",
    "word": "compare",
    "phonetic": "/kəm'pɛr/",
-   "meaning": "n. 比较；v. 比拟，喻为；[语]构成",
+   "meaning": "n. 比较；v. 比拟，喻为；构成",
    "syllables": "co-mpa-re",
    "frq": 1
   },
@@ -5984,7 +5984,7 @@
    "id": "zsb_0762",
    "word": "composition",
    "phonetic": "/,kɑmpə'zɪʃən/",
-   "meaning": "n. 作文，作曲，作品；[材] 构成；合成物",
+   "meaning": "n. 作文，作曲，作品；构成；合成物",
    "syllables": "co-mpo-si-tion",
    "frq": 2
   },
@@ -6448,7 +6448,7 @@
    "id": "zsb_0820",
    "word": "convenient",
    "phonetic": "/kən'vinɪənt/",
-   "meaning": "adj. 方便的；[废语]适当的；[口语]近便的",
+   "meaning": "adj. 方便的；适当的",
    "syllables": "con-ven-ient",
    "frq": 2
   },
@@ -6544,7 +6544,7 @@
    "id": "zsb_0832",
    "word": "corn",
    "phonetic": "/kɔrn/",
-   "meaning": "n. （美）玉米；（英）谷物；[皮肤] 鸡眼",
+   "meaning": "n. （美）玉米；（英）谷物；鸡眼",
    "frq": 2
   },
   {
@@ -6796,7 +6796,7 @@
    "id": "zsb_0864",
    "word": "credit",
    "phonetic": "/'krɛdɪt/",
-   "meaning": "n. 信用，信誉；[金融] 贷款；学分",
+   "meaning": "n. 信用，信誉；贷款；学分",
    "syllables": "cre-dit",
    "frq": 1
   },
@@ -7052,7 +7052,7 @@
    "id": "zsb_0897",
    "word": "dam",
    "phonetic": "/dæm/",
-   "meaning": "v. 控制；筑坝；n. [水利] 水坝",
+   "meaning": "v. 控制；筑坝；n. 水坝",
    "frq": 3
   },
   {
@@ -7152,7 +7152,7 @@
    "id": "zsb_0910",
    "word": "daughter",
    "phonetic": "/'dɔtɚ/",
-   "meaning": "n. 女儿；[遗][农学] 子代；adj. 女儿的",
+   "meaning": "n. 女儿；子代；adj. 女儿的",
    "syllables": "da-ug-hter",
    "frq": 1
   },
@@ -7486,7 +7486,7 @@
    "id": "zsb_0952",
    "word": "depth",
    "phonetic": "/dɛpθ/",
-   "meaning": "n. [海洋] 深度；深奥",
+   "meaning": "n. 深度；深奥",
    "frq": 1
   },
   {
@@ -7779,7 +7779,7 @@
    "id": "zsb_0989",
    "word": "dimension",
    "phonetic": "/dɪ'mɛnʃ(ə)n; daɪ-/",
-   "meaning": "n. 方面；[数] 维；尺寸",
+   "meaning": "n. 方面；维；尺寸",
    "syllables": "di-men-sion",
    "frq": 2
   },
@@ -7850,7 +7850,7 @@
    "id": "zsb_0998",
    "word": "directory",
    "phonetic": "/dəˈrɛktəri; (also) daɪˈrɛktəri/",
-   "meaning": "n. [计] 目录；工商名录；姓名地址录",
+   "meaning": "n. 目录；工商名录；姓名地址录",
    "syllables": "di-rec-to-ry",
    "frq": 2
   },
@@ -8001,7 +8001,7 @@
    "id": "zsb_1017",
    "word": "disease",
    "phonetic": "/dɪ'ziz/",
-   "meaning": "n. 病，[医] 疾病；弊病；vt. 传染",
+   "meaning": "n. 病；弊病；vt. 传染",
    "syllables": "di-sea-se",
    "frq": 1
   },
@@ -8024,7 +8024,7 @@
    "id": "zsb_1020",
    "word": "disk",
    "phonetic": "/dɪsk/",
-   "meaning": "n. [计] 磁盘，磁碟片；圆盘，盘状物；唱片",
+   "meaning": "n. 磁盘，磁碟片；圆盘，盘状物；唱片",
    "frq": 2
   },
   {
@@ -8143,7 +8143,7 @@
    "id": "zsb_1035",
    "word": "division",
    "phonetic": "/də'vɪʒən/",
-   "meaning": "n. [数] 除法；部门；分配",
+   "meaning": "n. 除法；部门；分配",
    "syllables": "di-vi-sion",
    "frq": 1
   },
@@ -8167,7 +8167,7 @@
    "id": "zsb_1038",
    "word": "document",
    "phonetic": "/dɑkjəmənt/",
-   "meaning": "n. 文件，公文；[计] 文档；证件",
+   "meaning": "n. 文件，公文；文档；证件",
    "syllables": "do-cu-ment",
    "frq": 1
   },
@@ -8243,7 +8243,7 @@
    "id": "zsb_1048",
    "word": "download",
    "phonetic": "/,daʊn'lod/",
-   "meaning": "v. [计] 下载",
+   "meaning": "v. 下载",
    "syllables": "dow-nlo-ad",
    "frq": 3
   },
@@ -8499,7 +8499,7 @@
    "id": "zsb_1082",
    "word": "duty",
    "phonetic": "/'dʊti/",
-   "meaning": "n. 责任；[税收] 关税；职务",
+   "meaning": "n. 责任；关税；职务",
    "syllables": "du-ty",
    "frq": 1
   },
@@ -8993,7 +8993,7 @@
    "id": "zsb_1144",
    "word": "energy",
    "phonetic": "/'ɛnɚdʒi/",
-   "meaning": "n. [物] 能量；精力；活力",
+   "meaning": "n. 能量；精力；活力",
    "syllables": "e-ner-gy",
    "frq": 1
   },
@@ -9065,7 +9065,7 @@
    "id": "zsb_1153",
    "word": "enquiry",
    "phonetic": "/ɛnˈkwaɪri, ˈɛnkwəri/",
-   "meaning": "n. [计] 询问，[贸易] 询盘",
+   "meaning": "n. 询问",
    "syllables": "en-qui-ry",
    "frq": 2
   },
@@ -9129,7 +9129,7 @@
    "id": "zsb_1161",
    "word": "envelope",
    "phonetic": "/'envələʊp; 'ɒn-/",
-   "meaning": "n. 信封，封皮；包膜；[天] 包层",
+   "meaning": "n. 信封，封皮；包膜；包层",
    "syllables": "en-ve-lo-pe",
    "frq": 2
   },
@@ -9161,7 +9161,7 @@
    "id": "zsb_1165",
    "word": "equality",
    "phonetic": "/ɪ'kwɑləti/",
-   "meaning": "n. 平等；相等；[数] 等式",
+   "meaning": "n. 平等；相等；等式",
    "syllables": "e-qua-li-ty",
    "frq": 2
   },
@@ -9185,7 +9185,7 @@
    "id": "zsb_1168",
    "word": "eraser",
    "phonetic": "/ɪ'resɚ/",
-   "meaning": "n. 橡皮；擦除器；[计] 清除器",
+   "meaning": "n. 橡皮；擦除器",
    "syllables": "e-ra-ser",
    "frq": 3
   },
@@ -9257,7 +9257,7 @@
    "id": "zsb_1177",
    "word": "even",
    "phonetic": "/'ivən/",
-   "meaning": "adj. [数] 偶数的；平坦的；相等的",
+   "meaning": "adj. 偶数的；平坦的；相等的",
    "syllables": "e-ven",
    "frq": 1
   },
@@ -9760,7 +9760,7 @@
    "id": "zsb_1240",
    "word": "fair",
    "phonetic": "/fɛr/",
-   "meaning": "adj. 公平的；美丽的，白皙的；[气象] 晴朗的",
+   "meaning": "adj. 公平的；美丽的，白皙的；晴朗的",
    "syllables": "fa-ir",
    "frq": 1
   },
@@ -9922,7 +9922,7 @@
    "id": "zsb_1261",
    "word": "fault",
    "phonetic": "/fɔlt/",
-   "meaning": "n. 故障；[地质] 断层；错误",
+   "meaning": "n. 故障；断层；错误",
    "syllables": "fa-ult",
    "frq": 1
   },
@@ -10773,7 +10773,7 @@
    "id": "zsb_1371",
    "word": "founding",
    "phonetic": "/'faʊndɪŋ/",
-   "meaning": "adj. 创办的；发起的；v. [机] 铸造",
+   "meaning": "adj. 创办的；发起的；v. 铸造",
    "syllables": "fou-nding",
    "frq": 3
   },
@@ -10844,7 +10844,7 @@
    "id": "zsb_1380",
    "word": "free",
    "phonetic": "/fri/",
-   "meaning": "adj. 免费的；自由的，不受约束的；[化学] 游离的",
+   "meaning": "adj. 免费的；自由的，不受约束的；游离的",
    "syllables": "fre-e",
    "frq": 1
   },
@@ -10915,7 +10915,7 @@
    "id": "zsb_1389",
    "word": "friction",
    "phonetic": "/'frɪkʃən/",
-   "meaning": "n. 摩擦，[力] 摩擦力",
+   "meaning": "n. 摩擦",
    "syllables": "fric-tion",
    "frq": 3
   },
@@ -10986,7 +10986,7 @@
    "id": "zsb_1398",
    "word": "frog",
    "phonetic": "/frɔɡ/",
-   "meaning": "n. 青蛙；[铁路] 辙叉；饰扣",
+   "meaning": "n. 青蛙；辙叉；饰扣",
    "frq": 2
   },
   {
@@ -11052,7 +11052,7 @@
    "id": "zsb_1407",
    "word": "function",
    "phonetic": "/'fʌŋkʃən/",
-   "meaning": "n. 功能；[数] 函数；职责",
+   "meaning": "n. 功能；函数；职责",
    "syllables": "fun-ction",
    "frq": 1
   },
@@ -11115,7 +11115,7 @@
    "id": "zsb_1415",
    "word": "gale",
    "phonetic": "/ɡel/",
-   "meaning": "n. [气象] 大风，狂风；（突发的）一阵",
+   "meaning": "n. 大风，狂风；（突发的）一阵",
    "syllables": "ga-le",
    "frq": 3
   },
@@ -11195,7 +11195,7 @@
    "id": "zsb_1425",
    "word": "gas",
    "phonetic": "/ɡæs/",
-   "meaning": "n. 气体；[矿业] 瓦斯；汽油",
+   "meaning": "n. 气体；瓦斯；汽油",
    "frq": 1
   },
   {
@@ -11560,7 +11560,7 @@
    "id": "zsb_1472",
    "word": "grain",
    "phonetic": "/ɡren/",
-   "meaning": "n. 粮食；颗粒；[作物] 谷物",
+   "meaning": "n. 粮食；颗粒；谷物",
    "syllables": "gra-in",
    "frq": 2
   },
@@ -11984,7 +11984,7 @@
    "id": "zsb_1527",
    "word": "handle",
    "phonetic": "/'hændl/",
-   "meaning": "n. [建] 把手；柄；手感",
+   "meaning": "n. 把手；柄；手感",
    "syllables": "han-dle",
    "frq": 1
   },
@@ -12337,7 +12337,7 @@
    "id": "zsb_1572",
    "word": "helicopter",
    "phonetic": "/'hɛlɪkɑptɚ/",
-   "meaning": "n. [航] 直升飞机；vi. [航] 乘直升飞机；vt. 由直升机运送",
+   "meaning": "n. 直升飞机；vt. 由直升机运送",
    "syllables": "he-li-cop-ter",
    "frq": 2
   },
@@ -12717,7 +12717,7 @@
    "id": "zsb_1621",
    "word": "host",
    "phonetic": "/host/",
-   "meaning": "n. [计] 主机；主人；主持人",
+   "meaning": "n. 主机；主人；主持人",
    "frq": 1
   },
   {
@@ -12910,7 +12910,7 @@
    "id": "zsb_1646",
    "word": "hydrogen",
    "phonetic": "/'haɪdrədʒən/",
-   "meaning": "n. [化学] 氢",
+   "meaning": "n. 氢",
    "syllables": "hy-dro-gen",
    "frq": 2
   },
@@ -12995,7 +12995,7 @@
    "id": "zsb_1657",
    "word": "illegal",
    "phonetic": "/ɪ'ligl/",
-   "meaning": "adj. [法] 非法的；违法的；违反规则的",
+   "meaning": "adj. 非法的；违法的；违反规则的",
    "syllables": "il-le-gal",
    "frq": 2
   },
@@ -13113,7 +13113,7 @@
    "id": "zsb_1672",
    "word": "incident",
    "phonetic": "/'ɪnsɪdənt/",
-   "meaning": "n. 事件，事变；插曲；adj. [光] 入射的",
+   "meaning": "n. 事件，事变；插曲；adj. 入射的",
    "syllables": "in-ci-dent",
    "frq": 1
   },
@@ -13519,7 +13519,7 @@
    "id": "zsb_1723",
    "word": "inventor",
    "phonetic": "/ɪn'vɛntɚ/",
-   "meaning": "n. 发明家；[专利] 发明人；创造者",
+   "meaning": "n. 发明家；创造者",
    "syllables": "in-ve-ntor",
    "frq": 3
   },
@@ -13575,7 +13575,7 @@
    "id": "zsb_1730",
    "word": "irrigation",
    "phonetic": "/ˌɪrɪˈɡeʃn/",
-   "meaning": "n. 灌溉；[临床] 冲洗；冲洗法",
+   "meaning": "n. 灌溉；冲洗；冲洗法",
    "syllables": "ir-ri-ga-tion",
    "frq": 3
   },
@@ -13790,7 +13790,7 @@
    "id": "zsb_1758",
    "word": "judgement",
    "phonetic": "/'dʒʌdʒmənt/",
-   "meaning": "n. 意见；判断力；[法] 审判",
+   "meaning": "n. 意见；判断力；审判",
    "syllables": "jud-ge-ment",
    "frq": 2
   },
@@ -13891,7 +13891,7 @@
    "id": "zsb_1771",
    "word": "kettle",
    "phonetic": "/'kɛtl/",
-   "meaning": "n. 壶；[化工] 釜；罐",
+   "meaning": "n. 壶；釜；罐",
    "syllables": "ket-tle",
    "frq": 2
   },
@@ -13952,7 +13952,7 @@
    "id": "zsb_1779",
    "word": "kilometre",
    "phonetic": "/kɪ'lɔmɪtɚ/",
-   "meaning": "n. [计量] 公里；[计量] 千米",
+   "meaning": "n. 公里；千米",
    "syllables": "ki-lo-me-tre",
    "frq": 2
   },
@@ -14610,7 +14610,7 @@
    "id": "zsb_1864",
    "word": "link",
    "phonetic": "/lɪŋk/",
-   "meaning": "n. [计] 链环，环节；联系，关系；v. 连接，连结",
+   "meaning": "n. 链环，环节；联系，关系；v. 连接，连结",
    "frq": 1
   },
   {
@@ -14639,7 +14639,7 @@
    "id": "zsb_1868",
    "word": "list",
    "phonetic": "/lɪst/",
-   "meaning": "n. [计] 列表；清单；目录",
+   "meaning": "n. 列表；清单；目录",
    "frq": 1
   },
   {
@@ -14670,7 +14670,7 @@
    "id": "zsb_1872",
    "word": "litre",
    "phonetic": "/'li:tə/",
-   "meaning": "n. [计量] 公升（米制容量单位）",
+   "meaning": "n. 公升（米制容量单位）",
    "syllables": "li-tre",
    "frq": 2
   },
@@ -14734,7 +14734,7 @@
    "id": "zsb_1880",
    "word": "local",
    "phonetic": "/ˈloʊkl/",
-   "meaning": "n. [计] 局部；当地居民；本地新闻",
+   "meaning": "n. 局部；当地居民；本地新闻",
    "syllables": "lo-cal",
    "frq": 1
   },
@@ -14749,7 +14749,7 @@
    "id": "zsb_1882",
    "word": "locust",
    "phonetic": "/'lokəst/",
-   "meaning": "n. [植保] 蝗虫，[昆] 蚱蜢",
+   "meaning": "n. 蝗虫",
    "syllables": "lo-cust",
    "frq": 3
   },
@@ -14773,7 +14773,7 @@
    "id": "zsb_1885",
    "word": "long",
    "phonetic": "/lɔŋ/",
-   "meaning": "n. 长时间；[语] 长音节；（服装的）长尺寸",
+   "meaning": "n. 长时间；长音节；（服装的）长尺寸",
    "frq": 1
   },
   {
@@ -14796,7 +14796,7 @@
    "id": "zsb_1888",
    "word": "lorry",
    "phonetic": "/'lɔri/",
-   "meaning": "n. （英）卡车；[车辆] 货车；运料车",
+   "meaning": "n. （英）卡车；货车；运料车",
    "syllables": "lor-ry",
    "frq": 2
   },
@@ -15230,7 +15230,7 @@
    "id": "zsb_1944",
    "word": "maximum",
    "phonetic": "/ˈmæksəməm/",
-   "meaning": "n. [数] 极大，最大限度；最大量；adj. 最高的",
+   "meaning": "n. 极大，最大限度；最大量；adj. 最高的",
    "syllables": "ma-xi-mum",
    "frq": 2
   },
@@ -15405,7 +15405,7 @@
    "id": "zsb_1966",
    "word": "memory",
    "phonetic": "/'mɛməri/",
-   "meaning": "n. 记忆，记忆力；内存，[计] 存储器；回忆",
+   "meaning": "n. 记忆，记忆力；内存；回忆",
    "syllables": "me-mo-ry",
    "frq": 1
   },
@@ -15555,7 +15555,7 @@
    "id": "zsb_1985",
    "word": "microcomputer",
    "phonetic": "/'maɪkrokəm'pjʊtɚ/",
-   "meaning": "n. 微电脑；[计] 微型计算机",
+   "meaning": "n. 微电脑；微型计算机",
    "syllables": "mi-cro-co-mpu-ter",
    "frq": 3
   },
@@ -16602,7 +16602,7 @@
    "id": "zsb_2119",
    "word": "noise",
    "phonetic": "/nɔɪz/",
-   "meaning": "n. [环境] 噪音；响声；杂音",
+   "meaning": "n. 噪音；响声；杂音",
    "syllables": "noi-se",
    "frq": 1
   },
@@ -16798,7 +16798,7 @@
    "id": "zsb_2144",
    "word": "nuclear",
    "phonetic": "/'nuklɪɚ/",
-   "meaning": "adj. 原子能的；[细胞] 细胞核的；中心的",
+   "meaning": "adj. 原子能的；细胞核的；中心的",
    "syllables": "nu-cle-ar",
    "frq": 1
   },
@@ -16860,7 +16860,7 @@
    "id": "zsb_2152",
    "word": "nylon",
    "phonetic": "/'naɪlɑn/",
-   "meaning": "n. 尼龙，[纺] 聚酰胺纤维；尼龙袜",
+   "meaning": "n. 尼龙；尼龙袜",
    "syllables": "ny-lon",
    "frq": 3
   },
@@ -16932,7 +16932,7 @@
    "id": "zsb_2161",
    "word": "October",
    "phonetic": "/ɑk'tobɚ/",
-   "meaning": "n. [天] 十月",
+   "meaning": "n. 十月",
    "syllables": "oc-to-ber",
    "frq": 1
   },
@@ -16986,7 +16986,7 @@
    "id": "zsb_2168",
    "word": "offshore",
    "phonetic": "/,ɔf'ʃɔr/",
-   "meaning": "adj. 离岸的；[海洋] 近海的；吹向海面的",
+   "meaning": "adj. 离岸的；近海的；吹向海面的",
    "syllables": "off-sho-re",
    "frq": 3
   },
@@ -17111,7 +17111,7 @@
    "id": "zsb_2184",
    "word": "opener",
    "phonetic": "/'opnɚ/",
-   "meaning": "n. [五金] 开启工具；开启的人",
+   "meaning": "n. 开启工具；开启的人",
    "syllables": "o-pe-ner",
    "frq": 3
   },
@@ -17143,7 +17143,7 @@
    "id": "zsb_2188",
    "word": "operation",
    "phonetic": "/,ɑpə'reʃən/",
-   "meaning": "n. 操作；经营；[外科] 手术",
+   "meaning": "n. 操作；经营；手术",
    "syllables": "o-pe-ra-tion",
    "frq": 1
   },
@@ -17246,7 +17246,7 @@
    "id": "zsb_2201",
    "word": "organ",
    "phonetic": "/'ɔrɡən/",
-   "meaning": "n. [生物] 器官；机构；风琴",
+   "meaning": "n. 器官；机构；风琴",
    "syllables": "or-gan",
    "frq": 2
   },
@@ -17509,7 +17509,7 @@
    "id": "zsb_2234",
    "word": "owner",
    "phonetic": "/'onɚ/",
-   "meaning": "n. [经] 所有者；物主",
+   "meaning": "n. 所有者；物主",
    "syllables": "ow-ner",
    "frq": 1
   },
@@ -17532,7 +17532,7 @@
    "id": "zsb_2237",
    "word": "oxygen",
    "phonetic": "/'ɑksɪdʒən/",
-   "meaning": "n. [化学] 氧气，[化学] 氧",
+   "meaning": "n. 氧气",
    "syllables": "o-xy-gen",
    "frq": 2
   },
@@ -17563,7 +17563,7 @@
    "id": "zsb_2241",
    "word": "package",
    "phonetic": "/'pækɪdʒ/",
-   "meaning": "n. 包，包裹；套装软件，[计] 程序包；adj. 一揽子的",
+   "meaning": "n. 包，包裹；套装软件；adj. 一揽子的",
    "syllables": "pa-cka-ge",
    "frq": 1
   },
@@ -17746,7 +17746,7 @@
    "id": "zsb_2264",
    "word": "park",
    "phonetic": "/pɑrk/",
-   "meaning": "n. 公园；[交] 停车场；v. 停放",
+   "meaning": "n. 公园；停车场；v. 停放",
    "frq": 1
   },
   {
@@ -17941,7 +17941,7 @@
    "id": "zsb_2289",
    "word": "pear",
    "phonetic": "/pɛr/",
-   "meaning": "n. [园艺] 梨树；梨子",
+   "meaning": "n. 梨树；梨子",
    "syllables": "pe-ar",
    "frq": 3
   },
@@ -18225,7 +18225,7 @@
    "id": "zsb_2325",
    "word": "physical",
    "phonetic": "/'fɪzɪkl/",
-   "meaning": "adj. [物] 物理的；身体的；物质的",
+   "meaning": "adj. 物理的；身体的；物质的",
    "syllables": "phy-si-cal",
    "frq": 1
   },
@@ -18233,7 +18233,7 @@
    "id": "zsb_2326",
    "word": "physician",
    "phonetic": "/fɪ'zɪʃən/",
-   "meaning": "n. [医] 医师；内科医师",
+   "meaning": "n. 医师；内科医师",
    "syllables": "phy-si-cian",
    "frq": 2
   },
@@ -18357,7 +18357,7 @@
    "id": "zsb_2342",
    "word": "pine",
    "phonetic": "/paɪn/",
-   "meaning": "v. 渴望，痛苦；憔悴；n. [林] 松树",
+   "meaning": "v. 渴望，痛苦；憔悴；n. 松树",
    "syllables": "pi-ne",
    "frq": 2
   },
@@ -18365,7 +18365,7 @@
    "id": "zsb_2343",
    "word": "pineapple",
    "phonetic": "/'paɪn'æpl/",
-   "meaning": "n. [园艺] 菠萝；[园艺] 凤梨；adj. 凤梨科的",
+   "meaning": "n. 菠萝；凤梨；adj. 凤梨科的",
    "syllables": "pi-ne-ap-ple",
    "frq": 3
   },
@@ -18654,7 +18654,7 @@
    "id": "zsb_2380",
    "word": "policeman",
    "phonetic": "/pə'lismən/",
-   "meaning": "n. 警察，警员；[分化] 淀帚（橡皮头玻璃搅棒）",
+   "meaning": "n. 警察，警员；淀帚（橡皮头玻璃搅棒）",
    "syllables": "po-li-ce-man",
    "frq": 2
   },
@@ -18772,7 +18772,7 @@
    "id": "zsb_2395",
    "word": "population",
    "phonetic": "/,pɑpju'leʃən/",
-   "meaning": "n. 人口；[生物] 种群，[生物] 群体；全体居民",
+   "meaning": "n. 人口；种群；全体居民",
    "syllables": "po-pu-la-tion",
    "frq": 1
   },
@@ -18936,7 +18936,7 @@
    "id": "zsb_2416",
    "word": "potato",
    "phonetic": "/pə'teto/",
-   "meaning": "n. [作物] 土豆，[作物] 马铃薯",
+   "meaning": "n. 土豆",
    "syllables": "po-ta-to",
    "frq": 2
   },
@@ -18944,7 +18944,7 @@
    "id": "zsb_2417",
    "word": "potential",
    "phonetic": "/pə'tɛnʃl/",
-   "meaning": "n. 潜能；可能性；[电] 电势",
+   "meaning": "n. 潜能；可能性；电势",
    "syllables": "po-te-ntial",
    "frq": 1
   },
@@ -18968,7 +18968,7 @@
    "id": "zsb_2420",
    "word": "powder",
    "phonetic": "/'paʊdɚ/",
-   "meaning": "n. 粉；粉末；[化工][军] 火药",
+   "meaning": "n. 粉；粉末；火药",
    "syllables": "pow-der",
    "frq": 2
   },
@@ -19167,7 +19167,7 @@
    "id": "zsb_2445",
    "word": "pressure",
    "phonetic": "/'prɛʃɚ/",
-   "meaning": "n. 压力；压迫，[物] 压强；v. 迫使",
+   "meaning": "n. 压力；压迫；v. 迫使",
    "syllables": "pres-su-re",
    "frq": 1
   },
@@ -19254,7 +19254,7 @@
    "id": "zsb_2456",
    "word": "printer",
    "phonetic": "/'prɪntɚ/",
-   "meaning": "n. [计] 打印机；印刷工；印花工",
+   "meaning": "n. 打印机；印刷工；印花工",
    "syllables": "pri-nter",
    "frq": 2
   },
@@ -19350,7 +19350,7 @@
    "id": "zsb_2468",
    "word": "product",
    "phonetic": "/'prɑdʌkt/",
-   "meaning": "n. 产品；结果；[数] 乘积",
+   "meaning": "n. 产品；结果；乘积",
    "syllables": "pro-duct",
    "frq": 1
   },
@@ -19548,7 +19548,7 @@
    "id": "zsb_2493",
    "word": "pulse",
    "phonetic": "/pʌls/",
-   "meaning": "n. [电子] 脉冲；脉搏；v. 使跳动",
+   "meaning": "n. 脉冲；脉搏；v. 使跳动",
    "syllables": "pul-se",
    "frq": 2
   },
@@ -19603,7 +19603,7 @@
    "id": "zsb_2500",
    "word": "pupil",
    "phonetic": "/pjupl/",
-   "meaning": "n. 学生；[解剖] 瞳孔；未成年人",
+   "meaning": "n. 学生；瞳孔；未成年人",
    "syllables": "pu-pil",
    "frq": 1
   },
@@ -19705,7 +19705,7 @@
    "id": "zsb_2513",
    "word": "quality",
    "phonetic": "/'kwɑləti/",
-   "meaning": "n. 质量，[统计] 品质；特性；才能",
+   "meaning": "n. 质量；特性；才能",
    "syllables": "qua-li-ty",
    "frq": 1
   },
@@ -19857,7 +19857,7 @@
    "id": "zsb_2532",
    "word": "radioactive",
    "phonetic": "/'redɪo'æktɪv/",
-   "meaning": "adj. [核] 放射性的；有辐射的",
+   "meaning": "adj. 放射性的；有辐射的",
    "syllables": "ra-dio-ac-ti-ve",
    "frq": 3
   },
@@ -19865,7 +19865,7 @@
    "id": "zsb_2533",
    "word": "radium",
    "phonetic": "/'redɪəm/",
-   "meaning": "n. [化学] 镭（88号元素符号Ra）",
+   "meaning": "n. 镭（88号元素符号Ra）",
    "syllables": "ra-dium",
    "frq": 3
   },
@@ -19944,7 +19944,7 @@
    "id": "zsb_2543",
    "word": "random",
    "phonetic": "/'rændəm/",
-   "meaning": "adj. [数] 随机的；任意的；胡乱的",
+   "meaning": "adj. 随机的；任意的；胡乱的",
    "syllables": "ra-ndom",
    "frq": 2
   },
@@ -20157,7 +20157,7 @@
    "id": "zsb_2570",
    "word": "recipe",
    "phonetic": "/'rɛsəpi/",
-   "meaning": "n. 食谱；[临床] 处方；秘诀",
+   "meaning": "n. 食谱；处方；秘诀",
    "syllables": "re-ci-pe",
    "frq": 2
   },
@@ -20308,7 +20308,7 @@
    "id": "zsb_2589",
    "word": "refreshments",
    "phonetic": "/rɪ'freʃm(ə)nts/",
-   "meaning": "n. 点心；[食品] 茶点；小吃",
+   "meaning": "n. 点心；茶点；小吃",
    "syllables": "re-fres-hments",
    "frq": 3
   },
@@ -20444,7 +20444,7 @@
    "id": "zsb_2606",
    "word": "relay",
    "phonetic": "/rɪ'le/",
-   "meaning": "v. 转播；接替；n. [电] 继电器",
+   "meaning": "v. 转播；接替；n. 继电器",
    "syllables": "re-la-y",
    "frq": 3
   },
@@ -20563,7 +20563,7 @@
    "id": "zsb_2621",
    "word": "repairs",
    "phonetic": "",
-   "meaning": "n. 修理；[会计] 修理费；备件",
+   "meaning": "n. 修理；备件",
    "syllables": "re-pa-irs",
    "frq": 2
   },
@@ -20587,7 +20587,7 @@
    "id": "zsb_2624",
    "word": "reply",
    "phonetic": "/rɪ'plai/",
-   "meaning": "v. 回答；[法] 答辩；回击",
+   "meaning": "v. 回答；答辩；回击",
    "syllables": "re-ply",
    "frq": 1
   },
@@ -20715,7 +20715,7 @@
    "id": "zsb_2640",
    "word": "resist",
    "phonetic": "/rɪ'zɪst/",
-   "meaning": "v. 抵抗，抗拒；忍耐；n. [助剂] 抗蚀剂",
+   "meaning": "v. 抵抗，抗拒；忍耐；n. 抗蚀剂",
    "syllables": "re-sist",
    "frq": 2
   },
@@ -20754,7 +20754,7 @@
    "id": "zsb_2645",
    "word": "restaurant",
    "phonetic": "/ˈrɛstəˌrɑnt; ˈrɛstərənt; ˈrɛsˌtrɑnt/",
-   "meaning": "n. 餐馆；[经] 饭店",
+   "meaning": "n. 餐馆；饭店",
    "syllables": "res-tau-rant",
    "frq": 1
   },
@@ -20834,7 +20834,7 @@
    "id": "zsb_2655",
    "word": "revision",
    "phonetic": "/rɪ'vɪʒən/",
-   "meaning": "n. [印刷] 修正；复习；修订本",
+   "meaning": "n. 修正；复习；修订本",
    "syllables": "re-vi-sion",
    "frq": 2
   },
@@ -20850,7 +20850,7 @@
    "id": "zsb_2657",
    "word": "reward",
    "phonetic": "/rɪ'wɔrd/",
-   "meaning": "n. [劳经] 报酬；报答；酬谢",
+   "meaning": "n. 报酬；报答；酬谢",
    "syllables": "re-ward",
    "frq": 2
   },
@@ -21050,7 +21050,7 @@
    "id": "zsb_2683",
    "word": "roller",
    "phonetic": "/'rolɚ/",
-   "meaning": "n. [机] 滚筒；[机] 滚轴；辊子",
+   "meaning": "n. 滚筒；滚轴；辊子",
    "syllables": "rol-ler",
    "frq": 3
   },
@@ -21137,7 +21137,7 @@
    "id": "zsb_2694",
    "word": "routine",
    "phonetic": "/rʊ'tin/",
-   "meaning": "n. [计] 程序；日常工作；例行公事",
+   "meaning": "n. 程序；日常工作；例行公事",
    "syllables": "rou-ti-ne",
    "frq": 2
   },
@@ -21208,7 +21208,7 @@
    "id": "zsb_2703",
    "word": "ruler",
    "phonetic": "/'rulɚ/",
-   "meaning": "n. 尺；统治者；[测] 划线板，划线的人",
+   "meaning": "n. 尺；统治者；划线板，划线的人",
    "syllables": "ru-ler",
    "frq": 2
   },
@@ -21373,7 +21373,7 @@
    "id": "zsb_2724",
    "word": "saleswoman",
    "phonetic": "/'seilz,wumən/",
-   "meaning": "n. [贸易] 女售货员；[贸易] 女店员",
+   "meaning": "n. 女售货员；女店员",
    "syllables": "sa-le-swo-man",
    "frq": 3
   },
@@ -21956,7 +21956,7 @@
    "id": "zsb_2798",
    "word": "sensitive",
    "phonetic": "/'sɛnsətɪv/",
-   "meaning": "adj. 敏感的；感觉的；[仪] 灵敏的",
+   "meaning": "adj. 敏感的；感觉的；灵敏的",
    "syllables": "sen-si-ti-ve",
    "frq": 2
   },
@@ -21964,7 +21964,7 @@
    "id": "zsb_2799",
    "word": "sentence",
    "phonetic": "/'sɛntəns/",
-   "meaning": "n. [语][计] 句子，命题；宣判，判决；v. 判决，宣判",
+   "meaning": "n. 句子，命题；宣判，判决；v. 判决，宣判",
    "syllables": "se-nten-ce",
    "frq": 1
   },
@@ -21988,7 +21988,7 @@
    "id": "zsb_2802",
    "word": "separation",
    "phonetic": "/,sɛpə'reʃən/",
-   "meaning": "n. 分离，分开；间隔，距离；[法] 分居",
+   "meaning": "n. 分离，分开；间隔，距离；分居",
    "syllables": "se-pa-ra-tion",
    "frq": 2
   },
@@ -22036,7 +22036,7 @@
    "id": "zsb_2808",
    "word": "set",
    "phonetic": "/sɛt/",
-   "meaning": "n. [数] 集合；一套；布景",
+   "meaning": "n. 集合；一套；布景",
    "frq": 1
   },
   {
@@ -22051,7 +22051,7 @@
    "id": "zsb_2810",
    "word": "settlement",
    "phonetic": "/'sɛtlmənt/",
-   "meaning": "n. 解决，处理；[会计] 结算；沉降",
+   "meaning": "n. 解决，处理；结算；沉降",
    "syllables": "set-tle-ment",
    "frq": 1
   },
@@ -22168,7 +22168,7 @@
    "id": "zsb_2825",
    "word": "shallow",
    "phonetic": "/'ʃælo/",
-   "meaning": "adj. 浅的；肤浅的；n. [地理] 浅滩",
+   "meaning": "adj. 浅的；肤浅的；n. 浅滩",
    "syllables": "shal-low",
    "frq": 2
   },
@@ -22230,7 +22230,7 @@
    "id": "zsb_2833",
    "word": "sharpener",
    "phonetic": "/'ʃɑrpənɚ/",
-   "meaning": "n. 卷笔刀；[机] 磨具；研磨者",
+   "meaning": "n. 卷笔刀；磨具；研磨者",
    "syllables": "shar-pe-ner",
    "frq": 3
   },
@@ -22873,7 +22873,7 @@
    "id": "zsb_2917",
    "word": "sleeve",
    "phonetic": "/sliv/",
-   "meaning": "n. [机] 套筒，[机] 套管；袖子，[服装] 袖套；vt. 给……装袖子",
+   "meaning": "n. 套筒；袖子；vt. 给……装袖子",
    "syllables": "slee-ve",
    "frq": 2
   },
@@ -23201,7 +23201,7 @@
    "id": "zsb_2960",
    "word": "soldier",
    "phonetic": "/'soldʒɚ/",
-   "meaning": "n. 军人；[昆] 兵蚁；懒汉",
+   "meaning": "n. 军人；兵蚁；懒汉",
    "syllables": "so-ldi-er",
    "frq": 1
   },
@@ -23389,7 +23389,7 @@
    "id": "zsb_2984",
    "word": "spaceship",
    "phonetic": "/'spesʃɪp/",
-   "meaning": "n. [航] 宇宙飞船",
+   "meaning": "n. 宇宙飞船",
    "syllables": "spa-ce-ship",
    "frq": 3
   },
@@ -23485,7 +23485,7 @@
    "id": "zsb_2996",
    "word": "speech",
    "phonetic": "/spitʃ/",
-   "meaning": "n. 演讲；讲话；[语] 语音",
+   "meaning": "n. 演讲；讲话；语音",
    "syllables": "spe-ech",
    "frq": 1
   },
@@ -23816,7 +23816,7 @@
    "id": "zsb_3039",
    "word": "statistics",
    "phonetic": "/stə'tɪstɪks/",
-   "meaning": "n. 统计；统计学；[统计] 统计资料",
+   "meaning": "n. 统计；统计学",
    "syllables": "sta-ti-stics",
    "frq": 2
   },
@@ -23957,7 +23957,7 @@
    "id": "zsb_3057",
    "word": "stone",
    "phonetic": "/ston/",
-   "meaning": "n. 石头；结石；[宝] 宝石",
+   "meaning": "n. 石头；结石；宝石",
    "syllables": "sto-ne",
    "frq": 1
   },
@@ -24172,7 +24172,7 @@
    "id": "zsb_3085",
    "word": "studio",
    "phonetic": "/'studɪo/",
-   "meaning": "n. 工作室；[广播][电视] 演播室；画室",
+   "meaning": "n. 工作室；演播室；画室",
    "syllables": "stu-dio",
    "frq": 1
   },
@@ -24204,7 +24204,7 @@
    "id": "zsb_3089",
    "word": "subject",
    "phonetic": "/ˈsʌbdʒekt/",
-   "meaning": "n. 主题；科目；[语] 主语",
+   "meaning": "n. 主题；科目；主语",
    "syllables": "sub-ject",
    "frq": 1
   },
@@ -24244,7 +24244,7 @@
    "id": "zsb_3094",
    "word": "subtraction",
    "phonetic": "/səb'trækʃən/",
-   "meaning": "n. [数] 减法；减少；差集",
+   "meaning": "n. 减法；减少；差集",
    "syllables": "sub-trac-tion",
    "frq": 3
   },
@@ -24354,7 +24354,7 @@
    "id": "zsb_3108",
    "word": "suitcase",
    "phonetic": "/'sutkes/",
-   "meaning": "n. [轻] 手提箱；衣箱",
+   "meaning": "n. 手提箱；衣箱",
    "syllables": "su-it-ca-se",
    "frq": 2
   },
@@ -24553,7 +24553,7 @@
    "id": "zsb_3133",
    "word": "surplus",
    "phonetic": "/'sɝpləs/",
-   "meaning": "n. 剩余；[贸易] 顺差；盈余",
+   "meaning": "n. 剩余；顺差；盈余",
    "syllables": "sur-plus",
    "frq": 2
   },
@@ -25028,7 +25028,7 @@
    "id": "zsb_3194",
    "word": "telegraph",
    "phonetic": "/'tɛlɪɡræf/",
-   "meaning": "n. [通信] 电报机，电报；v. 电汇；流露出",
+   "meaning": "n. 电报机，电报；v. 电汇；流露出",
    "syllables": "te-le-graph",
    "frq": 2
   },
@@ -25198,7 +25198,7 @@
    "id": "zsb_3216",
    "word": "text",
    "phonetic": "/tɛkst/",
-   "meaning": "n. [计] 文本；课文；主题",
+   "meaning": "n. 文本；课文；主题",
    "frq": 1
   },
   {
@@ -25565,7 +25565,7 @@
    "id": "zsb_3264",
    "word": "thunderstorm",
    "phonetic": "/'θʌndɚstɔrm/",
-   "meaning": "n. [气象] 雷暴；雷暴雨；大雷雨",
+   "meaning": "n. 雷暴；雷暴雨；大雷雨",
    "syllables": "thu-nder-storm",
    "frq": 3
   },
@@ -25650,7 +25650,7 @@
    "id": "zsb_3275",
    "word": "till",
    "phonetic": "/tɪl/",
-   "meaning": "n. [地理][水文] 冰碛；放钱的抽屉；备用现金",
+   "meaning": "n. 冰碛；放钱的抽屉；备用现金",
    "frq": 2
   },
   {
@@ -25868,7 +25868,7 @@
    "id": "zsb_3303",
    "word": "toothache",
    "phonetic": "/'tuθek/",
-   "meaning": "n. [口腔] 牙痛",
+   "meaning": "n. 牙痛",
    "syllables": "too-tha-che",
    "frq": 3
   },
@@ -25907,7 +25907,7 @@
    "id": "zsb_3308",
    "word": "tortoise",
    "phonetic": "/ˈtɔrtəs/",
-   "meaning": "n. 龟，[脊椎] 乌龟（等于testudo）；迟缓的人",
+   "meaning": "n. 龟；迟缓的人",
    "syllables": "tor-toi-se",
    "frq": 3
   },
@@ -25979,7 +25979,7 @@
    "id": "zsb_3317",
    "word": "towel",
    "phonetic": "/'taʊəl/",
-   "meaning": "n. 毛巾，手巾；[纸] 纸巾；v. 用毛巾擦",
+   "meaning": "n. 毛巾，手巾；纸巾；v. 用毛巾擦",
    "syllables": "to-wel",
    "frq": 2
   },
@@ -26449,7 +26449,7 @@
    "id": "zsb_3378",
    "word": "typhoon",
    "phonetic": "/taɪ'fʊn/",
-   "meaning": "n. [气象] 台风",
+   "meaning": "n. 台风",
    "syllables": "ty-pho-on",
    "frq": 3
   },
@@ -26473,7 +26473,7 @@
    "id": "zsb_3381",
    "word": "tyre",
    "phonetic": "/'taɪɚ/",
-   "meaning": "vt. 装轮胎于；n. [橡胶] 轮胎；轮箍",
+   "meaning": "vt. 装轮胎于；轮箍",
    "syllables": "ty-re",
    "frq": 2
   },
@@ -26513,7 +26513,7 @@
    "id": "zsb_3386",
    "word": "unable",
    "phonetic": "/ʌn'ebl/",
-   "meaning": "adj. 不会的，不能的；[劳经] 无能力的；不能胜任的",
+   "meaning": "adj. 不会的，不能的；无能力的；不能胜任的",
    "syllables": "u-na-ble",
    "frq": 1
   },
@@ -26729,7 +26729,7 @@
    "id": "zsb_3413",
    "word": "unique",
    "phonetic": "/jʊ'nik/",
-   "meaning": "adj. 独特的，稀罕的；[数] 唯一的，独一无二的；n. 独一无二的人或物",
+   "meaning": "adj. 独特的，稀罕的；唯一的，独一无二的；n. 独一无二的人或物",
    "syllables": "u-ni-qu-e",
    "frq": 1
   },
@@ -26737,7 +26737,7 @@
    "id": "zsb_3414",
    "word": "unit",
    "phonetic": "/'junɪt/",
-   "meaning": "n. 单位，单元；装置；[军] 部队",
+   "meaning": "n. 单位，单元；装置；部队",
    "syllables": "u-nit",
    "frq": 1
   },
@@ -26801,7 +26801,7 @@
    "id": "zsb_3422",
    "word": "unmarried",
    "phonetic": "/,ʌn'mærɪd/",
-   "meaning": "adj. [法] 未婚的；单身的；独身的",
+   "meaning": "adj. 未婚的；单身的；独身的",
    "syllables": "un-mar-ri-ed",
    "frq": 3
   },
@@ -27111,7 +27111,7 @@
    "id": "zsb_3461",
    "word": "vehicle",
    "phonetic": "/'viːɪkl/",
-   "meaning": "n. [车辆] 车辆；工具；交通工具",
+   "meaning": "n. 车辆；工具；交通工具",
    "syllables": "ve-hi-cle",
    "frq": 1
   },
@@ -27127,7 +27127,7 @@
    "id": "zsb_3463",
    "word": "vertical",
    "phonetic": "/'vɝtɪkl/",
-   "meaning": "adj. 垂直的，直立的；[解剖] 头顶的，顶点的；n. 垂直线，垂直面",
+   "meaning": "adj. 垂直的，直立的；头顶的，顶点的；n. 垂直线，垂直面",
    "syllables": "ver-ti-cal",
    "frq": 2
   },
@@ -27157,7 +27157,7 @@
    "id": "zsb_3467",
    "word": "vice",
    "phonetic": "/vaɪs/",
-   "meaning": "n. 恶习；缺点；[机] 老虎钳",
+   "meaning": "n. 恶习；缺点；老虎钳",
    "syllables": "vi-ce",
    "frq": 3
   },
@@ -27181,7 +27181,7 @@
    "id": "zsb_3470",
    "word": "video",
    "phonetic": "/'vɪdɪo/",
-   "meaning": "n. [电子] 视频；录像，录像机；电视",
+   "meaning": "n. 视频；录像，录像机；电视",
    "syllables": "vi-deo",
    "frq": 1
   },
@@ -27285,7 +27285,7 @@
    "id": "zsb_3483",
    "word": "virus",
    "phonetic": "/'vaɪrəs/",
-   "meaning": "n. [病毒] 病毒；恶毒；毒害",
+   "meaning": "n. 病毒；恶毒；毒害",
    "syllables": "vi-rus",
    "frq": 2
   },
@@ -27641,7 +27641,7 @@
    "id": "zsb_3529",
    "word": "weak",
    "phonetic": "/wik/",
-   "meaning": "adj. [经] 疲软的；虚弱的；无力的",
+   "meaning": "adj. 疲软的；虚弱的；无力的",
    "syllables": "we-ak",
    "frq": 1
   },
@@ -27846,7 +27846,7 @@
    "id": "zsb_3555",
    "word": "wet",
    "phonetic": "/wɛt/",
-   "meaning": "adj. [气象][物] 潮湿的；有雨的；n. 雨天",
+   "meaning": "adj. 潮湿的；有雨的；n. 雨天",
    "frq": 2
   },
   {
@@ -28295,14 +28295,14 @@
    "id": "zsb_3613",
    "word": "word",
    "phonetic": "/wɝd/",
-   "meaning": "n. [语] 单词；话语；消息",
+   "meaning": "n. 单词；话语；消息",
    "frq": 1
   },
   {
    "id": "zsb_3614",
    "word": "work",
    "phonetic": "/wɝk/",
-   "meaning": "n. 工作；[物] 功；产品",
+   "meaning": "n. 工作；功；产品",
    "frq": 1
   },
   {
@@ -28648,7 +28648,7 @@
    "id": "zsb_3659",
    "word": "zebra",
    "phonetic": "/'zɛbrə; 'zi-/",
-   "meaning": "n. [脊椎] 斑马；adj. 有斑纹的",
+   "meaning": "n. 斑马；adj. 有斑纹的",
    "syllables": "ze-bra",
    "frq": 3
   },
@@ -28695,7 +28695,7 @@
    "id": "zsb_3665",
    "word": "zoom",
    "phonetic": "/zum/",
-   "meaning": "n. 急速上升；嗡嗡声；[摄] 变焦摄影",
+   "meaning": "n. 急速上升；嗡嗡声；变焦摄影",
    "syllables": "zo-om",
    "frq": 3
   },
@@ -29606,7 +29606,7 @@
    "id": "zsb_3781",
    "word": "calculation",
    "phonetic": "/,kælkju'leʃən/",
-   "meaning": "n. 计算，计算结果",
+   "meaning": "n. 计算",
    "syllables": "cal-cu-la-tion",
    "frq": 2
   },

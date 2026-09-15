@@ -26,6 +26,9 @@ Page({
     markedAllChecked: true,// 是否全部份已勾选（用于全选/全不选文案）
     markedSort: 'desc',    // desc=标记时间倒序 | part=按份分组
     markedTotal: 0,        // 选中份的标记词总数
+    // ★ 自主复习：已学满七遍的份（不再统一定时调度，用户任选一份随时复习）
+    freeParts: [],         // [{ part, count }]
+    freeTotal: 0,          // 可自主复习的词总数
     tabBarPad: 80
   },
 
@@ -43,12 +46,17 @@ Page({
   loadData() {
     const bankId = dataManager.getCurrentBankId()
     if (!bankId) {
-      this.setData({ isEmpty: true, cards: [], totalDueCount: 0, totalWords: 0 })
+      this.setData({ isEmpty: true, cards: [], totalDueCount: 0, totalWords: 0, freeParts: [], freeTotal: 0 })
       return
     }
 
     const plan = dataManager.getStudyPlan(bankId)
     const bankName = (plan && plan.bankName) || ''
+
+    // ★ 自主复习份列表（学满七遍的份，不受"待复习任务"影响）
+    this._loadFreeParts(bankId)
+    // ★ 统计当前词库的标记词数量
+    this._loadMarkedCount(bankId)
 
     const tasks = calcUpcomingReviews(bankId)
     if (tasks.length === 0) {
@@ -86,9 +94,24 @@ Page({
       isEmpty: false,
       bankName
     })
+  },
 
-    // ★ 统计当前词库的标记词数量
-    this._loadMarkedCount(bankId)
+  /** ★ 统计可自主复习的份（该份已学满七遍的单词数） */
+  _loadFreeParts(bankId) {
+    const progress = dataManager.getProgress(bankId)
+    const map = {}
+    for (const wordId in progress) {
+      const wp = progress[wordId]
+      if (wp && dataManager.isExtraRound(wp.stage)) {
+        const p = wp.part || 1
+        map[p] = (map[p] || 0) + 1
+      }
+    }
+    const freeParts = Object.keys(map)
+      .map(p => ({ part: parseInt(p, 10), count: map[p] }))
+      .sort((a, b) => a.part - b.part)
+    const freeTotal = freeParts.reduce((s, x) => s + x.count, 0)
+    this.setData({ freeParts, freeTotal })
   },
 
   /** ★ 统计当前词库的标记词数量 */
@@ -109,7 +132,7 @@ Page({
       return
     }
     if (!this.data.markedCount) {
-      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
+      wx.showToast({ title: '当前词库暂无难词本单词', icon: 'none' })
       return
     }
 
@@ -181,7 +204,7 @@ Page({
   onMarkedBankStart() {
     const bankId = dataManager.getCurrentBankId()
     if (!this.data.markedCount) {
-      wx.showToast({ title: '当前词库暂无标记词', icon: 'none' })
+      wx.showToast({ title: '当前词库暂无难词本单词', icon: 'none' })
       return
     }
     // ★ 若该标记词词本已存在且有学习进度 → 提示覆盖（重新生成 = 从第 1 遍重新开始）
@@ -197,7 +220,7 @@ Page({
       }
       if (learned > 0) {
         wx.showModal({
-          title: '已有标记词词本',
+          title: '已有难词词本',
           content: `「${existPlan.bankName}」已有学习进度，重新生成将从头开始完整 7 遍复习。是否继续？`,
           confirmText: '重新生成',
           confirmColor: '#3B82F6',
@@ -254,6 +277,13 @@ Page({
       url: '/pages/review/review?type=' + card.reviewType +
            '&part=' + card.part + dueParam
     })
+  },
+
+  /** ★ 自主复习：学满七遍的份，不设时间，用户任选一份随时复习 */
+  onFreePartTap(e) {
+    const part = parseInt(e.currentTarget.dataset.part || '0')
+    if (!part) return
+    wx.navigateTo({ url: '/pages/review/review?free=1&part=' + part })
   },
 
   /** 返回首页 */

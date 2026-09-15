@@ -25,9 +25,11 @@ async function callAI(opts) {
     try {
       var startTime = Date.now()
       const response = await got.post(GATEWAY_URL, {
-        json: { model: GATEWAY_MODEL, messages: messages, temperature: 0.8, max_tokens: o.maxTokens || 4000, stream: false },
+        json: { model: GATEWAY_MODEL, messages: messages, temperature: o.temperature == null ? 0.8 : o.temperature, max_tokens: o.maxTokens || 4000, stream: false },
         headers: { 'Authorization': 'Bearer ' + GATEWAY_API_KEY },
-        timeout: { request: 30000 },
+        // ★ 云成本审计：原来硬编码 30s，调用方传的 o.timeout（如 aiStudyCoach 传 40000）
+        //   被忽略 → 30 秒超时后重试，第一发的 token 已经花掉，等于双付。改为尊重传入值。
+        timeout: { request: o.timeout || 30000 },
         responseType: 'json'
       })
       var elapsed = Date.now() - startTime

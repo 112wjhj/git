@@ -17,6 +17,12 @@ var _queue = []
 var _running = 0
 var MAX_PARALLEL = 3
 
+// ★ 动态两维度的批结果（修复竞态：基础详解迟到落缓存时补上动态结果，
+//   否则该词的联想/例句区永远停在"生成中"）
+// _dynState: null | 'success' | 'failed' | 'locked'
+var _dynState = null
+var _lastDynMap = {}
+
 /**
  * 标记单词 + 启动后台预加载
  * @returns {boolean} 是否标记成功（false=已标记过）
@@ -92,7 +98,7 @@ function _loadDetail(word, meaning) {
       _running--
       if (res.result && res.result.ok && res.result.data && res.result.data.length > 0) {
         var d = res.result.data[0]
-        _detailCache[word] = {
+        var entry = {
           word: word,
           meaning: meaning || d.meaning || '',
           root: d.root || '',
@@ -106,6 +112,19 @@ function _loadDetail(word, meaning) {
           dynamicFailed: false,
           loaded: true
         }
+        // ★ 基础详解迟到时补上本批动态结果（动态批已结束才有 _dynState）
+        var dyn = _dynState === 'success' ? _lastDynMap[word.toLowerCase()] : null
+        if (dyn) {
+          entry.memoryTip = dyn.memoryTip || ''
+          entry.example = dyn.example || ''
+          entry.exampleZh = dyn.exampleZh || ''
+          entry.dynamicLoaded = true
+        } else if (_dynState === 'locked') {
+          entry.dynamicLocked = true
+        } else if (_dynState === 'failed') {
+          entry.dynamicFailed = true
+        }
+        _detailCache[word] = entry
       } else {
         _detailCache[word] = { word: word, meaning: meaning, loaded: false }
       }
@@ -172,6 +191,9 @@ async function loadDynamic(bankId) {
     if (res.result && res.result.success && res.result.data) {
       var dynMap = {}
       res.result.data.forEach(function (d) { dynMap[d.word.toLowerCase()] = d })
+      // ★ 记录本批结果：基础详解迟到的词条落地时补合并（见 _loadDetail）
+      _dynState = 'success'
+      _lastDynMap = dynMap
       // 合并到缓存
       for (var i = 0; i < _markedWords.length; i++) {
         var w = _markedWords[i].word
@@ -189,13 +211,16 @@ async function loadDynamic(bankId) {
       }
     } else if (res.result && res.result.code === 'PAYWALL') {
       // 服务端鉴权未通过（本地会员缓存与云端不一致等）→ 锁定并引导付费，不能停在"生成中"
+      _dynState = 'locked'
       _markAll('dynamicLocked', true)
     } else {
       console.warn('[wordDetailManager] 动态生成失败:', res.result && res.result.error)
+      _dynState = 'failed'
       _markAll('dynamicFailed', true)
     }
   } catch (e) {
     console.warn('[wordDetailManager] 动态加载失败:', e.message)
+    _dynState = 'failed'
     _markAll('dynamicFailed', true)
   }
 
@@ -208,6 +233,8 @@ function clear() {
   _detailCache = {}
   _queue = []
   _running = 0
+  _dynState = null
+  _lastDynMap = {}
 }
 
 module.exports = {

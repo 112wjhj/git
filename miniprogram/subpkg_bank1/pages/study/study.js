@@ -132,6 +132,7 @@ Page({
     exampleEn: '',      // 当前单词例句（英文）
     exampleZh: '',      // 当前单词例句（中文）
     exampleZhShown: false,  // ★ 例句中文翻译是否展开
+    exampleFromBank: false, // ★ 例句来源：true=词库自带真题例句，false=公共词典例句库
     studyTip: '',           // ★ 场景1：学习结束时的背词方法提示
     azIndex: [],
     activeLetter: '',
@@ -184,7 +185,12 @@ Page({
       dataManager.debugStorageState()
       console.error('[study debug] bankId 为空！页面将无法加载数据')
     }
-    this.SAVE_KEY = `qb_study_save_${bankId}_${part}`
+    // ★ 学习轨道：续学点按「实际读写的轨道」隔离，顺序轨 / 乱序轨互不干扰。
+    //   注意 bankId 是基础词库 id（getCurrentBankId 始终返回基础 id），
+    //   要拿带轨道后缀的 id 必须用 getCurrentTrackId()。
+    const trackId = dataManager.getCurrentTrackId() || bankId
+    this._isShuffleTrack = dataManager.isCurrentTrackShuffle()
+    this.SAVE_KEY = `qb_study_save_${trackId}_${part}`
     this.setData({ part, studyTip: motivation.getStudyTip() })
     this.loadWords(part)
     console.log('[study debug] _examples 状态:', !!this._examples)
@@ -255,7 +261,17 @@ Page({
       'progressKeys:', Object.keys(progress).length)
 
     // _allWords 保留全量（含已学词），保证 restoreProgress 索引一致
-    const partWords = (words || []).filter(w => w.part === part)
+    // ★ 乱序轨：只取本份「还没学完」的词 —— 顺序每天都会重排，
+    //   跨天续学时以剩余未学词作为新列表，不会重复刷已掌握的词
+    const shuffleTrack = dataManager.isCurrentTrackShuffle()
+    const partWords = (words || []).filter(w => {
+      if (w.part !== part) return false
+      if (shuffleTrack) {
+        const wp = progress && progress[w.id]
+        if (wp && wp.stage >= 2) return false
+      }
+      return true
+    })
     console.log('[study debug] part:', part, 'partWords:', partWords.length)
 
     // ★ 同步读取词库缓存，补充 frq/meaning/phonetic 字段（旧版或云端恢复的 unknown_words 可能缺失）
@@ -274,6 +290,11 @@ Page({
       if (!w.frq && frqMap[w.id]) w.frq = frqMap[w.id]
       if (w.meaning === undefined && wordMap[w.id] && wordMap[w.id].meaning !== undefined) w.meaning = wordMap[w.id].meaning
       if (w.phonetic === undefined && wordMap[w.id] && wordMap[w.id].phonetic !== undefined) w.phonetic = wordMap[w.id].phonetic
+      // ★ 词库自带例句（如刘晓艳真题例句）：随词库数据下发，优先于公共词典例句库
+      if (!w.example && wordMap[w.id] && wordMap[w.id].example) {
+        w.example = wordMap[w.id].example
+        w.exampleZh = wordMap[w.id].exampleZh || ''
+      }
     })
     console.log('[study] 同步frqMap:', Object.keys(frqMap).length, '有frq词数:', partWords.filter(function(w){return w.frq}).length)
 
@@ -309,21 +330,33 @@ Page({
     if (partWords[1]) console.log('[study] 示例:', partWords[1].word, '→', partWords[1].syllables || '(无)')
     this._allWords = partWords  // 全量列表，索引稳定
 
-    // ★ 异步加载词库，补充 frq 字段（缓存为空时兜底）
+    // ★ 异步加载词库，补充 frq / 自带例句（缓存为空或刚被清理时兜底）
     var self = this
     require('../../../services/wordBanks').getBank(bankId).then(function(bank) {
       console.log('[study] 异步词库:', bank && bank.words ? bank.words.length + '词' : '空')
       if (bank && bank.words) {
         var fm = {}
-        bank.words.forEach(function(w) { if (w.frq) fm[w.id] = w.frq })
+        var exm = {}
+        bank.words.forEach(function(w) { if (w.frq) fm[w.id] = w.frq; if (w.example) exm[w.id] = w })
         var updated = false
-        console.log('[study] 异步frqMap:', Object.keys(fm).length)
+        var exUpdated = false
+        console.log('[study] 异步frqMap:', Object.keys(fm).length, '自带例句:', Object.keys(exm).length)
         for (var i = 0; i < self._allWords.length; i++) {
           var w = self._allWords[i]
           if (!w.frq && fm[w.id]) { w.frq = fm[w.id]; updated = true }
+          if (!w.example && exm[w.id]) { w.example = exm[w.id].example; w.exampleZh = exm[w.id].exampleZh || ''; exUpdated = true }
         }
         if (updated && self._displayWords[self._localIdx]) {
           self.setData({ 'currentWord.frq': self._displayWords[self._localIdx].frq || 0 })
+        }
+        // ★ 词库自带例句刚补上（例如词库缓存刚被清理）：刷新当前词的例句显示
+        var cwData = self.data.currentWord
+        if (exUpdated && cwData && !cwData.example && exm[cwData.id]) {
+          self.setData({
+            'currentWord.example': exm[cwData.id].example,
+            'currentWord.exampleZh': exm[cwData.id].exampleZh || ''
+          })
+          self._updateCurrentExample()
         }
       }
     }).catch(function(e){})
@@ -349,24 +382,34 @@ Page({
     this.startTotalTimer()
     this.enterStudy()
     // 预载发音：先获取 fileID，再预取 tempURL，播放时秒播
-    const wordsToPrefetch = this._allWords.map(w => w.word)
-    ttsService.preloadAndPrefetch(wordsToPrefetch).catch(() => {})
+    // ★ 成本 + 音速优化：原来把整份词的 mp3 全量预下载（用户没听到的词也产生云存储下行流量）；
+    //   现改为：只批量预取「播放链接」（零 mp3 流量，点击即播），并只为开头 1 个词预落盘 mp3。
+    const wordsToPrefetch = this._allWords.slice(0, 20).map(w => w.word)
+    if (wordsToPrefetch.length > 0) {
+      ttsService.preloadAndPrefetch(wordsToPrefetch, null, { skipDownload: true }).catch(() => {})
+      ttsService.prefetchLocal(wordsToPrefetch[0])
+    }
   },
 
-  /** 更新当前单词例句 — 统一按词查询云函数 */
+  /** 更新当前单词例句 — 词库自带例句优先，否则查公共词典例句库 */
   _updateCurrentExample() {
     const cw = this.data.currentWord
     if (!cw || !cw.word) {
       this.setData({ exampleEn: '', exampleZh: '' })
       return
     }
+    // ★ 词库自带例句（真题例句）：已随词库下发到本词对象，直接显示，无需联网
+    if (cw.example) {
+      this.setData({ exampleEn: cw.example, exampleZh: cw.exampleZh || '', exampleFromBank: true })
+      return
+    }
     // 先清空（避免显示上一个单词的例句）
-    this.setData({ exampleEn: '', exampleZh: '' })
+    this.setData({ exampleEn: '', exampleZh: '', exampleFromBank: false })
     // 异步按需查询（不阻塞 UI）
     exampleLookup.fetchExample(cw.word, cw.meaning).then(({ en, zh }) => {
       // 确保仍然是同一个单词（防止快速翻页时例句错位）
       if (this.data.currentWord && this.data.currentWord.word === cw.word) {
-        this.setData({ exampleEn: en, exampleZh: zh })
+        this.setData({ exampleEn: en, exampleZh: zh, exampleFromBank: false })
       }
     }).catch(() => {})
   },
@@ -571,7 +614,9 @@ Page({
         localIdx: this._localIdx || 0,
         groupStart: this._groupStart || 0,
         sessionStart: this._sessionStart || Date.now(),
-        part: this.data.part
+        part: this.data.part,
+        // ★ 乱序轨：顺序每天刷新，续学点必须带上日期，跨天不再复用（否则游标会错位）
+        day: require('../../../utils/dailyShuffle').dayKey()
       })
     } catch (e) {}
   },
@@ -583,6 +628,12 @@ Page({
       if (!saved || saved.part !== this.data.part) return false
       if (!saved.phase || saved.phase === 'done') return false
       if (!this._allWords || !this._allWords.length) return false
+      // ★ 乱序轨：单词顺序每天刷新，跨天的续学点游标会指到别的词上 → 当天重新开始
+      //   （loadWords 已把未学词放在最前，从第一个词继续即可）
+      if (this._isShuffleTrack) {
+        const dk = require('../../../utils/dailyShuffle').dayKey()
+        if (saved.day && saved.day !== dk) return false
+      }
 
       // 检查边界：cursor 不能超过总数
       let cursor = saved.cursor || 0
@@ -901,6 +952,41 @@ Page({
     }
   },
 
+  /** ★ 不熟：学习页的负向信号（智能调度数据采集 + 立刻巩固一次）
+   *   - 记 rating=0 到事件流水（与复习页「没印象」同一套数据，供记忆模型/排期研究使用）
+   *   - failCount++ / consecutivePass=0（与复习页一致，供难词判定复用）
+   *   - 复用本会话已有的「智能加练」计数器：把这个词追加到本份末尾再来一次，每词每份最多 3 次
+   *   - 复位 _wordShowTime，避免紧接着的 _checkSmartRepeat 因同一段停留时长重复追加
+   */
+  onUnfamiliar() {
+    if (this._advancing) return
+    if (this._jumpFromCursor !== undefined) { this._restoreAfterJump(); return }
+    var w = this.data.currentWord
+    if (w && w.id) {
+      this._currentRating = 0
+      try {
+        var progress = dataManager.getProgress()
+        var wp = progress[w.id]
+        if (wp) {
+          wp.failCount = (wp.failCount || 0) + 1
+          wp.consecutivePass = 0
+          dataManager.saveProgress(progress)
+        }
+      } catch (e) {}
+      try {
+        this._smartRepeatCount = this._smartRepeatCount || {}
+        var count = this._smartRepeatCount[w.id] || 0
+        if (count < 3 && this._displayWords) {
+          this._smartRepeatCount[w.id] = count + 1
+          this._displayWords.push(w)
+          wx.showToast({ title: '再巩固一次', icon: 'none', duration: 1200 })
+        }
+      } catch (e) {}
+      this._wordShowTime = Date.now()
+    }
+    this.onRemember()
+  },
+
   onRemember() {
     // ★ 修复（审计 UI域 G7）：防连点——快速双击会连跳两个词（中间词被跳过）
     if (this._advancing) return
@@ -913,6 +999,23 @@ Page({
     var self = this
     setTimeout(function () { if (self._advancing) self._advancing = false }, 250)
     this._checkSmartRepeat()
+    // ★ 学习事件流水（智能调度数据采集）：学习页每次「记得了」也是一次回忆尝试。
+    //   看卡时长必须在 _commitHesitation 重置 _wordShowTime 之前取。
+    try {
+      var evWord = this.data.currentWord
+      if (evWord && evWord.id) {
+        var evWp = dataManager.getProgress()[evWord.id] || {}
+        require('../../../services/reviewEventLog').log({
+          wordId: evWord.id, word: evWord.word, bankId: this.data.currentBankId,
+          rating: (this._currentRating === 0) ? 0 : 1,
+          stage: (typeof evWp.stage === 'number') ? evWp.stage : -1,
+          due: evWp.nextReviewAt || 0,
+          durationMs: this._wordShowTime ? (Date.now() - this._wordShowTime) : 0,
+          source: 'study'
+        })
+      }
+    } catch (e) {}
+    this._currentRating = 1   // ★ 复位：默认「记住了」
     this._commitHesitation()
     if (this._phase !== 'study' && this._phase !== 'review') return
     haptics.light()  // ★ 推进触感
@@ -943,7 +1046,9 @@ Page({
       const prefetchCount = 5
       const upcomingWords = this._allWords.slice(prefetchStart, prefetchStart + prefetchCount).map(w => w.word)
       if (upcomingWords.length > 0) {
-        ttsService.prefetchTempUrls(upcomingWords).catch(() => {})
+        // ★ 只取链接（零 mp3 流量）；下一个词预落盘（用户必定听到 → 本地播放、1 次流量、零延迟）
+        ttsService.preloadAndPrefetch(upcomingWords, null, { skipDownload: true }).catch(() => {})
+        ttsService.prefetchLocal(upcomingWords[0])
       }
       return
     }
@@ -1169,6 +1274,18 @@ Page({
     try {
       var pending = wx.getStorageSync('qb_ai_pending_words')
       if (pending && pending.length > 0) {
+        // ★ 云成本审计：原来只要待办还在（生成失败时也会保留），每次进学习页都会自动重跑一次
+        //   「短文生成」——全项目最贵的一次 AI 调用（aiGenerateArticle：300s 超时 / 1024MB）。
+        //   现在同一批词最多自动重试 2 次，之后只显示失败提示条，由用户手动点重试。
+        var tryKey = 'qb_ai_pending_try_' + pending.length + '_' + String(pending[0]) + '_' + String(pending[pending.length - 1])
+        var tried = 0
+        try { tried = wx.getStorageSync(tryKey) || 0 } catch (e) {}
+        if (tried >= 2) {
+          console.log('[study] AI 短文待办已自动重试', tried, '次，改为手动重试')
+          this.setData({ articleStatus: 'failed', articleBannerText: '❌ 短文生成失败，点击重试' })
+          return
+        }
+        try { wx.setStorageSync(tryKey, tried + 1) } catch (e) {}
         this.setData({ aiSentenceWords: pending })
         this._startBackgroundGenerate()
       }
@@ -1349,7 +1466,13 @@ Page({
     // ★ 修复（审计 核心问题2）：记录"本份学完时间"供 20h 冷却判定（reviewCalc.getLastStudyTime 优先读取），
     //   否则冷却锚定 plan.createdAt，第 2 份起学完立即解锁
     try {
-      plan.lastStudyTime = Date.now()
+      const doneAt = Date.now()
+      plan.lastStudyTime = doneAt
+      // ★ 彻底修复：写入专用「本份完成锚点」，它是 20h 冷却的唯一可信来源。
+      //   firstStudyAt 会在速刷/复习（距上次 >12h）时被刷新为 now，用它当锚点会把冷却无限往前推；
+      //   partCompletedAt 只在「本份真正学完」时写入，不受复习影响。
+      plan.partCompletedAt = doneAt
+      plan.partCompletedPart = this.data.part
       dataManager.saveStudyPlan(plan)
     } catch (e) {}
     // ★ 数据安全：本份学完自动备份（同一份只备份一次，失败由补偿同步重试）
@@ -1389,7 +1512,7 @@ Page({
     }
     let markedHint = ''
     if (markedCount > 0) {
-      markedHint = `🏷️ 有 ${markedCount} 个标记词，可在词表中筛选查看并重点复习`
+      markedHint = `🏷️ 有 ${markedCount} 个难词，可在词表中筛选查看并重点复习`
     }
 
     // ★ 犹豫统计 + 难词本检查

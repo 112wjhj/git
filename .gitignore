@@ -29,3 +29,11 @@ archive/
 
 # 云函数密钥（含真实小程序凭据，禁止提交）
 cloudfunctions/*/config.js
+_key.txt
+.tcb_deploy/
+
+# 新项目工作区：3C 租赁小程序（独立项目，暂存于此，不纳入七遍词版本控制）
+rental-platform/
+
+# 工具临时目录（HTTPS 抓取脚本、CloudBase skills 克隆）
+.hermes-tmp/

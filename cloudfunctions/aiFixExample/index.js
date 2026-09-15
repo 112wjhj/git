@@ -46,7 +46,18 @@ function validateExample(word, en) {
   return false
 }
 
+// ★ 安全加固（云成本审计）：本函数每次调用都会真实调用 AI 网关，而它在生产里没有任何
+//   前端调用方（只有开发者工具里的 utils/exampleFixer.js 会用到）——属于"能被任意客户端
+//   直调的裸 AI 接口"。与 batchFixExamples 一致，改为仅管理员可用（环境变量 ADMIN_OPENIDS）。
+const ADMIN_OPENIDS = (process.env.ADMIN_OPENIDS || '').split(',').map(function (s) { return s.trim() }).filter(Boolean)
+
 exports.main = async (event) => {
+  const callerOpenid = (cloud.getWXContext() || {}).OPENID || ''
+  if (!ADMIN_OPENIDS.length || ADMIN_OPENIDS.indexOf(callerOpenid) < 0) {
+    console.warn('[aiFixExample] 非管理员调用被拒:', callerOpenid ? callerOpenid.slice(0, 8) : '(无 openid)')
+    return { ok: false, error: '无权限' }
+  }
+
   const { word, meaning, pos } = event
   if (!word || typeof word !== 'string') {
     return { ok: false, error: '缺少 word 参数' }

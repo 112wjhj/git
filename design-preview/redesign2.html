@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首页 / AI短文 / 成长足迹 · 三页改版对比稿</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#E2E5EC; font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; padding:32px 24px 64px; }
+  .sec-title { font-size:20px; font-weight:800; color:#1E293B; margin:52px 0 6px; text-align:center; }
+  .sec-desc { font-size:13px; color:#64748B; text-align:center; margin-bottom:24px; line-height:1.7; }
+  .row { display:flex; gap:28px; justify-content:center; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; align-items:center; }
+  .col-label { font-size:15px; font-weight:800; color:#1E293B; margin-bottom:4px; }
+  .col-rec { color:#4F46E5; }
+  .phone { width:375px; height:800px; border-radius:36px; background:#0B0C10; padding:10px; box-shadow:0 24px 48px rgba(15,23,42,.28); flex-shrink:0; }
+  .screen { width:100%; height:100%; border-radius:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; background:#F3F4F8; font-size:14px; }
+  .ico { width:18px; height:18px; flex-shrink:0; }
+  .ico-sm { width:15px; height:15px; }
+  .card { background:#fff; border-radius:16px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .btn { border-radius:99px; display:flex; align-items:center; justify-content:center; gap:6px; font-weight:700; }
+  .chip { font-size:11px; font-weight:700; padding:2px 9px; border-radius:7px; }
+
+  /* ========== 首页 · 当前 ========== */
+  .i0-top { padding:14px 18px 6px; display:flex; justify-content:space-between; align-items:center; }
+  .i0-title { font-size:19px; font-weight:800; color:#1E293B; }
+  .i0-bank { margin:6px 18px 0; background:#fff; border-radius:12px; padding:9px 12px; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#1E293B; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .i0-badge { background:#EF4444; color:#fff; font-size:10px; font-weight:700; border-radius:8px; padding:1px 6px; }
+  .i0-track { margin:8px 18px 0; background:#fff; border-radius:12px; padding:8px; display:flex; gap:6px; align-items:center; }
+  .i0-seg { flex:1; text-align:center; font-size:12px; color:#64748B; padding:6px; border-radius:9px; }
+  .i0-seg.on { background:#EDE9FE; color:#4F46E5; font-weight:700; }
+  .i0-heros { display:flex; gap:10px; margin:10px 18px 0; }
+  .i0-hero { flex:1; background:#fff; border-radius:16px; padding:16px 12px; text-align:center; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .i0-hero img { width:26px; height:26px; opacity:.8; }
+  .i0-ht { display:block; font-size:15px; font-weight:800; color:#1E293B; margin-top:6px; }
+  .i0-hs { display:block; font-size:11px; color:#64748B; margin-top:3px; }
+  .i0-minis { display:flex; gap:6px; justify-content:center; margin-top:9px; }
+  .i0-mini { font-size:10.5px; color:#64748B; background:#F3F4F6; border-radius:8px; padding:4px 9px; }
+  .i0-go { margin-top:10px; height:38px; border-radius:19px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; font-size:13.5px; letter-spacing:1px; }
+  .i0-go.ghost { background:#F3F4F6; color:#64748B; }
+  .i0-more { margin:8px 18px 0; text-align:right; font-size:11px; color:#94A3B8; }
+  .i0-foot { margin:6px 18px 0; background:#fff; border-radius:12px; padding:9px 12px; display:flex; justify-content:space-between; font-size:11.5px; color:#64748B; }
+  .i0-foot b { color:#4F46E5; }
+  .i0-chart { margin:10px 18px; background:#fff; border-radius:14px; padding:12px; flex:1; }
+  .i0-bars { display:flex; align-items:flex-end; gap:7px; height:90px; margin-top:12px; }
+  .i0-bar { flex:1; background:#E0E7FF; border-radius:4px 4px 0 0; }
+  .i0-bar.hot { background:#6366F1; }
+
+  /* ========== 首页 · 新方案 ========== */
+  .i1-top { padding:16px 20px 4px; display:flex; justify-content:space-between; align-items:center; }
+  .i1-title { font-size:20px; font-weight:800; color:#1E293B; }
+  .i1-bank { margin:10px 20px 0; display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:#1E293B; }
+  .i1-bank .badge { background:#EF4444; color:#fff; font-size:10px; font-weight:700; border-radius:8px; padding:1px 6px; }
+  .i1-bank .add { margin-left:auto; width:24px; height:24px; border-radius:8px; background:#fff; color:#6366F1; font-size:16px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(15,23,42,.08); font-weight:600; }
+  .i1-main { margin:12px 20px 0; background:linear-gradient(160deg,#FFFFFF 0%,#F4F3FF 100%); border-radius:20px; padding:20px; box-shadow:0 8px 24px rgba(79,70,229,.10); }
+  .i1-main .num { font-size:15px; font-weight:800; color:#1E293B; }
+  .i1-main .num em { font-style:normal; color:#4F46E5; }
+  .i1-minis { display:flex; gap:8px; margin-top:10px; }
+  .i1-mini { font-size:11.5px; color:#475569; background:#fff; border:1px solid #EEF0F6; border-radius:9px; padding:5px 10px; display:flex; gap:4px; align-items:center; }
+  .i1-stats { display:flex; align-items:baseline; gap:8px; margin-top:14px; }
+  .i1-stats .big { font-size:34px; font-weight:800; color:#4F46E5; }
+  .i1-stats .lbl { font-size:11.5px; color:#94A3B8; }
+  .i1-bar { margin-top:10px; height:7px; background:#ECEEF5; border-radius:4px; overflow:hidden; }
+  .i1-bar div { width:43%; height:100%; background:linear-gradient(90deg,#6366F1,#818CF8); border-radius:4px; }
+  .i1-meta { display:flex; justify-content:space-between; font-size:11px; color:#94A3B8; margin-top:6px; }
+  .i1-go { margin-top:14px; height:48px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; font-size:16px; letter-spacing:2px; box-shadow:0 6px 16px rgba(79,70,229,.32); }
+  .i1-rev { margin:10px 20px 0; background:#fff; border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:10px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .i1-rev .t { font-size:13px; font-weight:700; color:#1E293B; }
+  .i1-rev .d { font-size:11px; color:#94A3B8; margin-top:1px; }
+  .i1-rev .go { margin-left:auto; font-size:12px; font-weight:700; color:#4F46E5; background:#EDE9FE; border-radius:99px; padding:6px 12px; white-space:nowrap; }
+  .i1-track { margin:10px 20px 0; display:flex; gap:8px; }
+  .i1-tseg { flex:1; background:#fff; border-radius:11px; padding:8px 12px; font-size:12px; color:#64748B; display:flex; justify-content:space-between; align-items:center; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .i1-tseg.on { background:#EDE9FE; color:#4F46E5; font-weight:700; }
+  .i1-chart { margin:12px 20px; background:#fff; border-radius:14px; padding:12px; flex:1; }
+  .i1-bars { display:flex; align-items:flex-end; gap:7px; height:80px; margin-top:12px; }
+  .i1-bar2 { flex:1; background:#E0E7FF; border-radius:4px 4px 0 0; }
+  .i1-bar2.hot { background:#6366F1; }
+
+  /* ========== AI短文 · 当前 ========== */
+  .a0 { padding-bottom:0; }
+  .a0-stats { margin:12px 18px 0; background:#fff; border-radius:14px; padding:14px 0; display:flex; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .a0-stat { flex:1; text-align:center; }
+  .a0-stat b { font-size:22px; color:#1E293B; }
+  .a0-stat span { display:block; font-size:10.5px; color:#94A3B8; margin-top:2px; }
+  .a0-entry { margin:10px 18px 0; background:#fff; border-radius:14px; padding:12px 14px; display:flex; gap:10px; align-items:center; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .a0-ew { width:38px; height:38px; border-radius:11px; background:#EDE9FE; display:flex; align-items:center; justify-content:center; color:#4F46E5; }
+  .a0-et { font-size:13.5px; font-weight:700; color:#1E293B; }
+  .a0-ed { font-size:10.5px; color:#94A3B8; margin-top:2px; }
+  .a0-steps { display:flex; gap:3px; margin-top:6px; align-items:center; }
+  .a0-dot { width:5px; height:5px; border-radius:50%; background:#DDD6FE; }
+  .a0-dot.on { background:#6366F1; } .a0-ln { width:10px; height:1.5px; background:#DDD6FE; }
+  .a0-sec { margin:12px 18px 0; background:#fff; border-radius:14px; padding:13px 14px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .a0-st { font-size:13px; font-weight:700; color:#1E293B; margin-bottom:9px; }
+  .a0-tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .a0-tag { font-size:11.5px; color:#475569; background:#F3F4F6; border-radius:8px; padding:5px 10px; }
+  .a0-tag.sel { background:#4F46E5; color:#fff; }
+  .a0-genbtns { display:flex; gap:8px; margin-top:11px; }
+  .a0-smart { flex:1; font-size:12px; color:#475569; border:1.5px dashed #C7CBD9; border-radius:12px; text-align:center; padding:9px 4px; }
+  .a0-gen { flex:1.2; font-size:12.5px; color:#fff; background:linear-gradient(135deg,#6366F1,#4F46E5); border-radius:12px; text-align:center; padding:9px 4px; font-weight:700; }
+  .a0-genres { display:flex; gap:8px; overflow:hidden; }
+  .a0-gr { flex-shrink:0; width:62px; text-align:center; background:#F8F9FC; border:1.5px solid transparent; border-radius:12px; padding:10px 4px; font-size:11px; color:#475569; }
+  .a0-gr em { font-style:normal; font-size:20px; display:block; }
+  .a0-gr.on { border-color:#6366F1; background:#EDE9FE; }
+  .a0-gram { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; color:#1E293B; }
+  .a0-art { margin:12px 18px; background:#fff; border-radius:14px; padding:16px; flex:1; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .a0-at { font-size:16px; font-weight:800; color:#1E293B; margin-top:6px; }
+  .a0-ap { font-size:12px; color:#475569; line-height:1.9; margin-top:8px; }
+  .a0-ap b { color:#4F46E5; font-weight:700; }
+
+  /* ========== AI短文 · 新方案 ========== */
+  .a1-status { margin:14px 20px 0; display:flex; align-items:center; gap:6px; font-size:12px; color:#64748B; }
+  .a1-status b { color:#1E293B; }
+  .a1-status .pro { margin-left:auto; font-size:11px; color:#B45309; background:#FEF3C7; border-radius:99px; padding:3px 10px; font-weight:700; }
+  .a1-entry { margin:12px 20px 0; background:#fff; border-radius:14px; padding:12px 14px; display:flex; gap:10px; align-items:center; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .a1-sec { margin:12px 20px 0; }
+  .a1-st { font-size:13px; font-weight:700; color:#1E293B; margin-bottom:9px; display:flex; justify-content:space-between; }
+  .a1-st span { font-weight:500; color:#94A3B8; font-size:11.5px; }
+  .a1-tags { display:flex; flex-wrap:wrap; gap:7px; }
+  .a1-tag { font-size:12px; color:#475569; background:#fff; border-radius:9px; padding:6px 12px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .a1-tag.sel { background:#4F46E5; color:#fff; font-weight:600; }
+  .a1-tag.more { color:#6366F1; background:#EDE9FE; font-weight:600; }
+  .a1-genres { display:flex; gap:8px; overflow:hidden; }
+  .a1-gr { flex-shrink:0; width:64px; text-align:center; background:#fff; border:1.5px solid transparent; border-radius:13px; padding:11px 4px; font-size:11px; color:#475569; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .a1-gr em { font-style:normal; font-size:21px; display:block; margin-bottom:3px; }
+  .a1-gr.on { border-color:#6366F1; background:#EDE9FE; font-weight:700; }
+  .a1-gram { background:#fff; border-radius:13px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; color:#1E293B; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .a1-gram .r { font-size:11.5px; color:#94A3B8; font-weight:500; }
+  .a1-bottom { position:absolute; bottom:0; left:0; right:0; padding:10px 20px 22px; background:linear-gradient(180deg, rgba(243,244,248,0) 0%, #F3F4F8 30%); display:flex; gap:10px; }
+  .a1-smart { flex:0 0 44px; height:50px; border-radius:25px; background:#fff; border:1.5px dashed #C7CBD9; display:flex; align-items:center; justify-content:center; color:#6366F1; font-size:11px; }
+  .a1-gen { flex:1; height:50px; border-radius:25px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; font-size:15.5px; letter-spacing:1px; box-shadow:0 6px 16px rgba(79,70,229,.32); }
+  .a1-spacer { height:96px; flex-shrink:0; }
+
+  /* ========== 成长足迹 · 当前 ========== */
+  .p0-greet { padding:16px 20px 4px; }
+  .p0-gd { font-size:11.5px; color:#94A3B8; }
+  .p0-gt { font-size:19px; font-weight:800; color:#1E293B; margin-top:2px; }
+  .p0-cards { display:flex; gap:10px; margin:12px 18px 0; }
+  .p0-card { flex:1; background:#fff; border-radius:16px; padding:16px; text-align:center; box-shadow:0 1px 3px rgba(15,23,42,.05); position:relative; }
+  .p0-card .em { font-size:24px; }
+  .p0-card .num { font-size:26px; font-weight:800; color:#1E293B; margin-top:6px; }
+  .p0-card .num i { font-style:normal; font-size:12px; color:#94A3B8; font-weight:600; margin-left:2px; }
+  .p0-card .lb { font-size:11px; color:#94A3B8; margin-top:2px; }
+  .p0-card .ar { position:absolute; top:12px; right:12px; color:#CBD5E1; }
+  .p0-rec { margin:10px 18px 0; background:#fff; border-radius:14px; padding:12px 14px; display:flex; gap:10px; align-items:center; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .p0-sec { margin:14px 18px 0; }
+  .p0-st { font-size:13px; font-weight:700; color:#1E293B; margin-bottom:9px; }
+  .p0-bank { background:#fff; border-radius:14px; padding:13px 14px; margin-bottom:10px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .p0-btop { display:flex; align-items:center; gap:9px; }
+  .p0-bic { width:34px; height:34px; border-radius:10px; background:#EDE9FE; display:flex; align-items:center; justify-content:center; font-size:16px; }
+  .p0-bn { font-size:13.5px; font-weight:700; color:#1E293B; }
+  .p0-bm { font-size:11px; color:#94A3B8; margin-top:2px; }
+  .p0-bp { margin-left:auto; font-size:15px; font-weight:800; color:#4F46E5; }
+  .p0-bbar { margin-top:10px; height:6px; background:#F1F5F9; border-radius:3px; overflow:hidden; }
+  .p0-bbar div { height:100%; border-radius:3px; }
+  .p0-quote { text-align:center; font-size:11.5px; color:#B6BCCB; line-height:2; margin-top:16px; }
+
+  /* ========== 成长足迹 · 新方案 ========== */
+  .p1-greet { padding:16px 20px 4px; display:flex; align-items:baseline; }
+  .p1-gd { font-size:11.5px; color:#94A3B8; }
+  .p1-gt { font-size:20px; font-weight:800; color:#1E293B; margin-left:auto; }
+  .p1-hero { margin:12px 20px 0; background:linear-gradient(160deg,#FFFFFF 0%,#FFF7ED 100%); border-radius:20px; padding:18px 20px; box-shadow:0 8px 24px rgba(180,83,9,.08); display:flex; align-items:center; gap:16px; }
+  .p1-fire { width:52px; height:52px; border-radius:16px; background:#FFEDD5; display:flex; align-items:center; justify-content:center; color:#EA580C; }
+  .p1-hero .num { font-size:34px; font-weight:800; color:#1E293B; line-height:1; }
+  .p1-hero .num i { font-style:normal; font-size:13px; color:#94A3B8; font-weight:600; }
+  .p1-hero .lb { font-size:11.5px; color:#9A3412; margin-top:4px; font-weight:600; }
+  .p1-today { margin-left:auto; text-align:center; }
+  .p1-tb { font-size:11.5px; font-weight:800; border-radius:99px; padding:7px 14px; }
+  .p1-tb.ok { background:#D1FAE5; color:#059669; }
+  .p1-tb.no { background:#4F46E5; color:#fff; box-shadow:0 4px 12px rgba(79,70,229,.3); }
+  .p1-td { font-size:10px; color:#94A3B8; margin-top:5px; }
+  .p1-duo { margin:10px 20px 0; background:#fff; border-radius:14px; padding:12px 14px; display:flex; align-items:center; gap:10px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .p1-rec { margin:10px 20px 0; background:#fff; border-radius:14px; padding:12px 14px; display:flex; gap:10px; align-items:center; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .p1-sec { margin:14px 20px 0; }
+  .p1-st { font-size:13px; font-weight:700; color:#1E293B; margin-bottom:9px; }
+  .p1-bank { background:#fff; border-radius:14px; padding:13px 14px; margin-bottom:10px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .p1-btop { display:flex; align-items:center; gap:9px; }
+  .p1-bic { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+  .p1-bp { margin-left:auto; text-align:right; }
+  .p1-bp b { font-size:16px; font-weight:800; }
+  .p1-bp span { display:block; font-size:10px; color:#94A3B8; }
+  .p1-bbar { margin-top:10px; height:7px; background:#F1F5F9; border-radius:4px; overflow:hidden; display:flex; }
+  .p1-bbar i { height:100%; border-radius:4px; }
+  .p1-bmeta { display:flex; justify-content:space-between; font-size:10.5px; color:#94A3B8; margin-top:5px; }
+  .p1-quote { text-align:center; font-size:11.5px; color:#B6BCCB; line-height:2; margin-top:16px; }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="g-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="g-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="g-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="g-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="g-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="g-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="g-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="g-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="g-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="g-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></symbol>
+  <symbol id="g-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol>
+  <symbol id="g-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+</svg>
+
+<!-- ================================================== 首页 -->
+<div class="sec-title">① 首页</div>
+<div class="sec-desc">问题：六条横条平铺无主次；学习/复习双卡等权；「七遍」进度只有一行小字；✓⏳🎉 emoji 残留<br>新方案：一张主卡 = 当前份 + 掌握度大数字 + 进度条 + 大按钮；待复习收成一条横带；速刷/自测收进主卡</div>
+<div class="row">
+  <div class="col">
+    <div class="col-label">当前（对照）</div>
+    <div class="phone"><div class="screen">
+      <div class="i0-top"><span class="i0-title">七遍词</span><svg class="ico" style="color:#94A3B8"><use href="#g-gear"/></svg></div>
+      <div class="i0-bank">📖 高考核心词 <span class="i0-badge">12</span> <span style="margin-left:auto;color:#94A3B8">▾</span></div>
+      <div class="i0-track"><div class="i0-seg on">顺序 43%</div><div class="i0-seg">乱序 开启</div><span style="font-size:10px;color:#CBD5E1">按词库原顺序学习</span></div>
+      <div class="i0-heros">
+        <div class="i0-hero">
+          <img src="/images/icons/book.png" onerror="this.outerHTML='<span style=\'font-size:24px\'>📖</span>'">
+          <span class="i0-ht">第 3 份</span>
+          <span class="i0-hs">开始学习 · 48 词</span>
+          <div class="i0-minis"><span class="i0-mini">⚡速刷</span><span class="i0-mini">✎自测</span></div>
+          <div class="btn i0-go">开始学习 →</div>
+        </div>
+        <div class="i0-hero">
+          <span style="font-size:24px">⏳</span>
+          <span class="i0-ht">暂无到期</span>
+          <span class="i0-hs">最近 · 明天 09:00</span>
+          <span class="i0-hs">第 9 份 · 第3遍</span>
+          <div class="btn i0-go ghost">提前复习 →</div>
+        </div>
+      </div>
+      <div class="i0-more">⚙ 调整份数</div>
+      <div class="i0-foot"><span>进度 <b>43%</b> · 已掌握 210/488 · 第 3/10 份</span><b>词表</b></div>
+      <div class="i0-chart"><span style="font-size:12px;font-weight:700;color:#475569">学习趋势 · 近7天</span>
+        <div class="i0-bars"><div class="i0-bar" style="height:40%"></div><div class="i0-bar" style="height:65%"></div><div class="i0-bar hot" style="height:90%"></div><div class="i0-bar" style="height:55%"></div><div class="i0-bar" style="height:70%"></div><div class="i0-bar hot" style="height:100%"></div><div class="i0-bar" style="height:45%"></div></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="col-label col-rec">新方案</div>
+    <div class="phone"><div class="screen">
+      <div class="i1-top"><span class="i1-title">七遍词</span><svg class="ico" style="color:#94A3B8"><use href="#g-gear"/></svg></div>
+      <div class="i1-bank">📖 高考核心词 <span class="badge">12</span> <span style="color:#94A3B8;font-size:11px">▾</span><span class="add">+</span></div>
+      <div class="i1-main">
+        <div class="num"><em>第 3 份</em> · 共 10 份</div>
+        <div class="i1-minis">
+          <span class="i1-mini"><svg class="ico-sm" style="color:#6366F1"><use href="#g-bolt"/></svg>速刷本份</span>
+          <span class="i1-mini"><svg class="ico-sm" style="color:#6366F1"><use href="#g-pen"/></svg>自测本份</span>
+          <span class="i1-mini" style="margin-left:auto;color:#94A3B8;border:none">⚙ 调整份数</span>
+        </div>
+        <div class="i1-stats"><span class="big">43%</span><span class="lbl">掌握度<br>210 / 488 词</span></div>
+        <div class="i1-bar"><div></div></div>
+        <div class="i1-meta"><span>已掌握 210 词</span><span>第 3 / 10 份</span></div>
+        <div class="btn i1-go">开始学习 →</div>
+      </div>
+      <div class="i1-rev">
+        <svg class="ico" style="color:#6366F1"><use href="#g-refresh"/></svg>
+        <div><div class="t">2 份待复习 · 共 534 词</div><div class="d">最近：第 9 份 · 第3遍 · 30 分钟后</div></div>
+        <span class="go">去复习 →</span>
+      </div>
+      <div class="i1-track">
+        <div class="i1-tseg on"><span>顺序轨</span><span>43%</span></div>
+        <div class="i1-tseg"><span>乱序轨</span><span>开启</span></div>
+      </div>
+      <div class="i1-chart"><span style="font-size:12px;font-weight:700;color:#475569">学习趋势 · 近7天</span>
+        <div class="i1-bars"><div class="i1-bar2" style="height:40%"></div><div class="i1-bar2" style="height:65%"></div><div class="i1-bar2 hot" style="height:90%"></div><div class="i1-bar2" style="height:55%"></div><div class="i1-bar2" style="height:70%"></div><div class="i1-bar2 hot" style="height:100%"></div><div class="i1-bar2" style="height:45%"></div></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ================================================== AI短文 -->
+<div class="sec-title">② AI 短文</div>
+<div class="sec-desc">问题：生成按钮埋在页面中部；统计三大格占首屏；六个区块纵铺太长；🎯📤🎁🔥⏳ emoji 当图标<br>新方案：统计压成一行小字；生成主按钮吸底常驻；区块收敛（样式卡 emoji 保留——那是内容个性）</div>
+<div class="row">
+  <div class="col">
+    <div class="col-label">当前（对照）</div>
+    <div class="phone"><div class="screen a0">
+      <div class="a0-stats">
+        <div class="a0-stat"><b>210</b><span>已掌握词汇</span></div>
+        <div class="a0-stat"><b>488</b><span>已学习单词</span></div>
+        <div class="a0-stat"><b style="color:#94A3B8">🔒</b><span>需开通</span></div>
+      </div>
+      <div class="a0-entry">
+        <div class="a0-ew"><svg class="ico"><use href="#g-target"/></svg></div>
+        <div><div class="a0-et">语境练习场 <span class="chip" style="background:#FEF3C7;color:#B45309">会员</span></div><div class="a0-ed">5 步学习流：短文 → 精读 → 完形 → 造句 → 对话</div>
+        <div class="a0-steps"><span class="a0-dot on"></span><span class="a0-ln"></span><span class="a0-dot"></span><span class="a0-ln"></span><span class="a0-dot"></span><span class="a0-ln"></span><span class="a0-dot"></span><span class="a0-ln"></span><span class="a0-dot"></span></div></div>
+        <span style="margin-left:auto;color:#CBD5E1">›</span>
+      </div>
+      <div class="a0-sec">
+        <div class="a0-st">选择单词 · 已选 5</div>
+        <div class="a0-tags"><span class="a0-tag sel">abacus</span><span class="a0-tag sel">bureau</span><span class="a0-tag">candid</span><span class="a0-tag sel">dilemma</span><span class="a0-tag sel">eloquent</span><span class="a0-tag">fabricate</span><span class="a0-tag" style="color:#6366F1">更多 ›</span></div>
+        <div class="a0-genbtns"><div class="a0-smart">🎯 智能生成</div><div class="a0-gen">🎁 免费生成一篇</div></div>
+      </div>
+      <div class="a0-sec">
+        <div class="a0-st">文体风格</div>
+        <div class="a0-genres">
+          <div class="a0-gr on"><em>✨</em>推荐</div><div class="a0-gr"><em>🪐</em>故事星球</div><div class="a0-gr"><em>🦸</em>漫威英雄</div><div class="a0-gr"><em>🎭</em>人生体验</div><div class="a0-gr"><em>📝</em>真题风</div>
+        </div>
+      </div>
+      <div class="a0-sec">
+        <div class="a0-gram"><span>语法句型</span><span style="color:#94A3B8;font-size:11px">已选 1 ▲</span></div>
+      </div>
+      <div class="a0-art">
+        <span class="chip" style="background:#EDE9FE;color:#4F46E5">故事星球·科幻</span>
+        <div class="a0-at">The Last Bookstore</div>
+        <div class="a0-ap">In the year 2157, Mara worked in a <b>bureau</b> of forgotten things. One day she found an <b>abacus</b> that could <b>candidly</b> answer any <b>dilemma</b>…</div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="col-label col-rec">新方案</div>
+    <div class="phone"><div class="screen">
+      <div class="i1-top"><span class="i1-title">AI 短文</span><svg class="ico" style="color:#94A3B8"><use href="#g-gear"/></svg></div>
+      <div class="a1-status">已学 <b>488</b> 词 · 掌握 <b>210</b> 词<span class="pro">会员无限 →</span></div>
+      <div class="a1-entry">
+        <div class="a0-ew"><svg class="ico"><use href="#g-target"/></svg></div>
+        <div><div class="a0-et">语境练习场 <span class="chip" style="background:#FEF3C7;color:#B45309">会员</span></div><div class="a0-ed">短文 → 精读 → 完形 → 造句 → 对话</div></div>
+        <span style="margin-left:auto;color:#CBD5E1">›</span>
+      </div>
+      <div class="a1-sec">
+        <div class="a1-st">选择单词 <span>已选 5 · 点选即换</span></div>
+        <div class="a1-tags"><span class="a1-tag sel">abacus</span><span class="a1-tag sel">bureau</span><span class="a1-tag">candid</span><span class="a1-tag sel">dilemma</span><span class="a1-tag sel">eloquent</span><span class="a1-tag">fabricate</span><span class="a1-tag more">更多 ›</span></div>
+      </div>
+      <div class="a1-sec">
+        <div class="a1-st">文体风格</div>
+        <div class="a1-genres">
+          <div class="a1-gr on"><em>✨</em>推荐</div><div class="a1-gr"><em>🪐</em>故事星球</div><div class="a1-gr"><em>🦸</em>漫威英雄</div><div class="a1-gr"><em>🎭</em>人生体验</div><div class="a1-gr"><em>📝</em>真题风</div>
+        </div>
+      </div>
+      <div class="a1-sec">
+        <div class="a1-gram"><span>语法句型</span><span class="r">已选 1 · 已选太多文章会不自然</span></div>
+      </div>
+      <div class="a1-sec">
+        <div class="a1-st">最近一篇</div>
+        <div class="a0-art" style="margin:0">
+          <span class="chip" style="background:#EDE9FE;color:#4F46E5">故事星球·科幻</span>
+          <div class="a0-at">The Last Bookstore</div>
+          <div class="a0-ap">In the year 2157, Mara worked in a <b>bureau</b> of forgotten things. One day she found an <b>abacus</b>…</div>
+        </div>
+      </div>
+      <div class="a1-spacer"></div>
+      <div class="a1-bottom">
+        <div class="a1-smart"><svg class="ico"><use href="#g-sparkle"/></svg></div>
+        <div class="btn a1-gen"><svg class="ico" style="filter:brightness(0) invert(1)"><use href="#g-gift"/></svg>免费生成一篇</div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ================================================== 成长足迹 -->
+<div class="sec-title">③ 成长足迹</div>
+<div class="sec-desc">问题：打卡卡看不到「今天打没打卡」（要点进弹层才知道）；🔥👥✅🌱 emoji；词库进度行拥挤<br>新方案：打卡主卡大数字 + 今日状态徽章直接可见；词库行加粗进度条 + 两端对齐</div>
+<div class="row">
+  <div class="col">
+    <div class="col-label">当前（对照）</div>
+    <div class="phone"><div class="screen">
+      <div class="p0-greet"><div class="p0-gd">9月13日 星期六</div><div class="p0-gt">下午好，继续加油</div></div>
+      <div class="p0-cards">
+        <div class="p0-card"><span class="ar">›</span><div class="em">🔥</div><div class="num">26<i>天</i></div><div class="lb">连续打卡</div></div>
+        <div class="p0-card"><span class="ar">›</span><div class="em">👥</div><div class="num">—<i>天</i></div><div class="lb">未组队</div></div>
+      </div>
+      <div class="p0-rec">
+        <svg class="ico" style="color:#6366F1"><use href="#g-chart"/></svg>
+        <div><div style="font-size:13px;font-weight:700;color:#1E293B">成长推荐</div><div style="font-size:10.5px;color:#94A3B8">AI 学习报告 · 本月学习总结</div></div>
+        <span style="margin-left:auto;color:#CBD5E1">›</span>
+      </div>
+      <div class="p0-sec">
+        <div class="p0-st">📚 全部词库进度</div>
+        <div class="p0-bank">
+          <div class="p0-btop"><div class="p0-bic">📖</div><div><div class="p0-bn">高考核心词</div><div class="p0-bm">210/488 词 · 43%</div></div><span class="p0-bp">43%</span></div>
+          <div class="p0-bbar"><div style="width:43%;background:linear-gradient(90deg,#6366F1,#818CF8)"></div></div>
+        </div>
+        <div class="p0-bank">
+          <div class="p0-btop"><div class="p0-bic" style="background:#D1FAE5">📗</div><div><div class="p0-bn">四级核心词</div><div class="p0-bm">58/450 词 · 12%</div></div><span class="p0-bp" style="color:#94A3B8">12%</span></div>
+          <div class="p0-bbar"><div style="width:12%;background:#10B981"></div></div>
+        </div>
+      </div>
+      <div class="p0-quote">不积跬步，无以至千里<br>不积小流，无以成江海</div>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="col-label col-rec">新方案</div>
+    <div class="phone"><div class="screen">
+      <div class="p1-greet"><span class="p1-gd">9月13日 星期六 · 下午好</span><span class="p1-gt">成长足迹</span></div>
+      <div class="p1-hero">
+        <div class="p1-fire"><svg class="ico" style="width:26px;height:26px"><use href="#g-fire"/></svg></div>
+        <div><div class="num">26 <i>天</i></div><div class="lb">连续打卡</div></div>
+        <div class="p1-today"><div class="p1-tb ok">今日已打卡 ✓</div><div class="p1-td">连击最长 41 天</div></div>
+      </div>
+      <div class="p1-duo">
+        <svg class="ico" style="color:#6366F1"><use href="#g-users"/></svg>
+        <div style="font-size:13px;font-weight:700;color:#1E293B">打卡搭子</div>
+        <div style="font-size:11px;color:#94A3B8">未组队 · 找个搭子一起坚持</div>
+        <span style="margin-left:auto;font-size:12px;font-weight:700;color:#4F46E5">去组队 ›</span>
+      </div>
+      <div class="p1-rec">
+        <svg class="ico" style="color:#6366F1"><use href="#g-chart"/></svg>
+        <div><div style="font-size:13px;font-weight:700;color:#1E293B">成长推荐</div><div style="font-size:10.5px;color:#94A3B8">AI 学习报告 · 本月学习总结</div></div>
+        <span style="margin-left:auto;color:#CBD5E1">›</span>
+      </div>
+      <div class="p1-sec">
+        <div class="p1-st">全部词库进度</div>
+        <div class="p1-bank">
+          <div class="p1-btop"><div class="p1-bic" style="background:#EDE9FE"><svg class="ico" style="color:#4F46E5"><use href="#g-book"/></svg></div><div style="font-size:13.5px;font-weight:700;color:#1E293B">高考核心词</div><div class="p1-bp"><b style="color:#4F46E5">43%</b><span>210/488 词</span></div></div>
+          <div class="p1-bbar"><i style="width:43%;background:linear-gradient(90deg,#6366F1,#818CF8)"></i></div>
+          <div class="p1-bmeta"><span>第 3/10 份学习中</span><span>点击切换词库</span></div>
+        </div>
+        <div class="p1-bank">
+          <div class="p1-btop"><div class="p1-bic" style="background:#D1FAE5"><svg class="ico" style="color:#059669"><use href="#g-book"/></svg></div><div style="font-size:13.5px;font-weight:700;color:#1E293B">四级核心词</div><div class="p1-bp"><b style="color:#94A3B8">12%</b><span>58/450 词</span></div></div>
+          <div class="p1-bbar"><i style="width:12%;background:#10B981"></i></div>
+        </div>
+      </div>
+      <div class="p1-quote">不积跬步，无以至千里 · 不积小流，无以成江海</div>
+    </div></div>
+  </div>
+</div>
+</body>
+</html>

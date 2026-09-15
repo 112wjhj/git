@@ -34,6 +34,8 @@
     <view class="ft-seg">
       <text class="ft {{wlFilter === 'all' ? 'on' : ''}}" data-filter="all" bindtap="onFilter">全部</text>
       <text class="ft {{wlFilter === 'marked' ? 'on' : ''}}" data-filter="marked" bindtap="onFilter">标记 {{markedCount > 0 ? markedCount : ''}}</text>
+      <text class="ft {{wlFilter === 'known' ? 'on' : ''}}" data-filter="known" bindtap="onFilter">已认识 {{knownCount > 0 ? knownCount : ''}}</text>
+      <text class="ft ft-clear" wx:if="{{wlFilter === 'known' && knownCount > 0}}" bindtap="onClearKnown">清空</text>
     </view>
     <view class="ft ft-quick" catchtap="onQuickPickPart"><image class="btn-icon-sm" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
     <view class="ft ft-test" catchtap="onSelfTestPickPart"><image class="btn-icon-sm" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
@@ -41,6 +43,9 @@
 
   <!-- 份号标签（折行，已掌握时隐藏）-->
   <view class="parts-bar" wx:if="{{!isMastered && !quickMode}}">
+    <view class="pt {{wlPart === 0 ? 'on' : ''}}" wx:if="{{partInfos.length > 1}}" data-part="0" bindtap="onPartTap">
+      <text>全部</text>
+    </view>
     <view
       class="pt {{wlPart === item.part ? 'on' : ''}}"
       wx:for="{{partInfos}}" wx:key="part"
@@ -61,19 +66,20 @@
 
   <!-- 空态 -->
   <view class="empty" wx:if="{{!quickMode && !searching && words.length === 0}}">
-    <text wx:if="{{wlFilter === 'marked' && markedCount === 0}}">当前份数暂无标记词</text>
+    <text wx:if="{{wlFilter === 'marked' && markedCount === 0}}">暂无难词本单词</text>
+    <text wx:if="{{wlFilter === 'known' && knownCount === 0}}">暂无「已认识」记录：筛选单词时点「认识」的词会记在这里</text>
     <text wx:else>该份暂无单词</text>
   </view>
 
   <!-- 双列词表（搜索时隐藏，显示搜索结果） -->
   <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && !searching && words.length > 0}}" bindscrolltolower="onMasteredScrollLower">
     <view class="w-row" wx:for="{{words}}" wx:for-item="w" wx:for-index="i" wx:key="idx">
-      <!-- ★ 标记模式下，标记词和未标记词之间显示分隔线 -->
-      <view class="w-separator" wx:if="{{wlFilter === 'marked' && markedCount > 0 && i === markedCount}}"></view>
         <text class="w-idx">{{w.idx}}</text>
       <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
         <view class="w-word-wrap" bindtap="onExpand" data-idx="{{i}}" data-real-idx="{{w._realIdx}}" data-word="{{w.word}}">
+      <!-- pin 为标记指示（点击切换用行右侧按钮）；全部模式下显示份标签 -->
       <image class="icon-repl w-mark" src="/images/icons/pin.png" mode="aspectFit" wx:if="{{w.marked}}" />
+      <text class="w-part-tag" wx:if="{{wlPart === 0 && partCount > 1 && w.part}}">第{{w.part}}份</text>
       <text class="w-frq frq-{{w.frq}}" wx:if="{{w.frq}}">●</text>
       <view class="w-word-info">
             <!-- ★ 音节划分模式：按自然拼读音节分组显示（与学习页一致的交替配色） -->
@@ -98,6 +104,14 @@
           <text class="w-mean-rest" wx:if="{{w.rest}}">；{{w.rest}}</text>
         </view>
       </view>
+      <!-- ★ 行右侧按钮：已认识行显示「移出」（撤销记录），其余行为标记/取消标记 -->
+      <view class="w-mark-btn on" wx:if="{{w.known}}" catchtap="onRemoveKnown" data-idx="{{i}}">移出</view>
+      <view class="w-mark-btn {{w.marked ? 'on' : ''}}" wx:else catchtap="onToggleMarkRow" data-idx="{{i}}">{{w.marked ? '已标记' : '标记'}}</view>
+    </view>
+    <!-- ★ 加载进度脚标：分页渲染可见化（上滑到底自动追加下一页） -->
+    <view class="w-foot" wx:if="{{scopeTotal > 0}}">
+      <text wx:if="{{words.length < scopeTotal}}">上滑加载更多 · 已显示 {{words.length}}/{{scopeTotal}}</text>
+      <text wx:else>已显示全部 {{scopeTotal}} 词</text>
     </view>
   </scroll-view>
 

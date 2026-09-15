@@ -14,6 +14,7 @@ function countDueReviews(bankId) {
   let count = 0
   for (const w of (words || [])) {
     const wp = progress[w.id]
+    // ★ 学满七遍（stage>=7）后不再统一定时调度，由用户自主复习 → 不计入"待复习任务"
     if (wp && wp.stage >= 2 && wp.stage < 7 && wp.nextReviewAt !== undefined && wp.nextReviewAt <= now) {
       count++
     }
@@ -34,6 +35,7 @@ function calcUpcomingReviews(bankId) {
   let repairedCount = 0  // ★ 跟踪修复了多少条 nextReviewAt=0 的坏数据
   for (const w of (words || [])) {
     const wp = progress[w.id]
+    // ★ 学满七遍（stage>=7）后不再统一定时调度 → 不生成复习任务；七遍内照常定时复习
     if (!wp || wp.stage < 2 || wp.stage >= 7 || wp.nextReviewAt === undefined) continue
     let effectiveReviewAt = wp.nextReviewAt
     if (effectiveReviewAt === 0) {
@@ -47,7 +49,7 @@ function calcUpcomingReviews(bankId) {
     if (!map[key]) {
       map[key] = {
         bankId, part: wp.part, stage: wp.stage, count: 0, nextReviewAt: effectiveReviewAt,
-        label: dataManager.STAGE_NAMES[wp.stage + 1] || '第' + (wp.stage + 2) + '遍'
+        label: dataManager.getRoundLabel(wp.stage + 1) || ('第' + (wp.stage + 1) + '遍')
       }
     }
     map[key].count++
@@ -63,7 +65,7 @@ function calcUpcomingReviews(bankId) {
   return Object.values(map)
     .sort((a, b) => a.nextReviewAt - b.nextReviewAt)
     .map(r => {
-      const reviewType = dataManager.REVIEW_TYPE_MAP[r.stage] || ''
+      const reviewType = dataManager.getReviewType(r.stage)
       const passed = r.nextReviewAt <= now
       return {
         ...r,
@@ -159,31 +161,27 @@ function getLastStudyTime(bankId) {
   //   而非 plan.createdAt（计划创建时间——第 2 份起学完立即解锁，与"等 20 小时"文案不符）
   // ★ 防御：lastStudyTime 必须落在过去（<= now）且为正值；未来值/0 视为无效，走兜底，
   //   避免错误未来值导致"now - lastTime < 0"永远不解锁
-  if (plan && plan.lastStudyTime && plan.lastStudyTime > 0 && plan.lastStudyTime <= Date.now()) {
-    return plan.lastStudyTime
+  const now = Date.now()
+  // ★ 彻底修复：冷却只能使用「完成时写入、且不会被复习/速刷刷新」的可信锚点。
+  //   1) plan.partCompletedAt：study 本份学完时写入的专用锚点（首选，最可靠）
+  //   2) plan.lastStudyTime：旧字段，兼容历史数据
+  //   两者都必须落在「过去」（<= now）；未来值视为无效（防止时钟异常导致 now - lastTime < 0 永不解锁）。
+  if (plan) {
+    const doneAt = plan.partCompletedAt || 0
+    if (doneAt > 0 && doneAt <= now) return doneAt
+    const last = plan.lastStudyTime || 0
+    if (last > 0 && last <= now) return last
   }
-  // ★ 兼容旧数据：无 lastStudyTime 时，用本份最大 firstStudyAt 兜底（比 createdAt 更接近真实学完时间）
-  const words = dataManager.getUnknownWords(bankId)
-  const progress = dataManager.getProgress(bankId)
-  let maxFirst = 0
-  for (const w of (words || [])) {
-    const wp = progress[w.id]
-    if (wp && wp.firstStudyAt && wp.firstStudyAt > maxFirst) maxFirst = wp.firstStudyAt
-  }
-  if (maxFirst > 0) return maxFirst
-  if (plan && plan.createdAt) return plan.createdAt
-  let min = Infinity
-  for (const w of (words || [])) {
-    const wp = progress[w.id]
-    if (wp && wp.nextReviewAt > 0 && wp.nextReviewAt < min) min = wp.nextReviewAt
-  }
-  // ★ 兜底（lastStudyTime 缺失/无效时）：返回"足够早"的时间，确保不会卡死在 20h 边缘。
-  //   原写法 return Date.now() - 20*3600*1000 配合判定 "now - lastTime > 20h"（严格大于），
-  //   会导致 lastStudyTime 一旦缺失就永远等于 20h、永远差一点、永远不解锁。
-  //   这里返回 21h 前（且 min 分支用 Math.min 防未来时间），保证缺失时立即可解锁。
-  return min < Infinity
-    ? Math.min(min - 12 * 3600 * 1000, Date.now())
-    : Date.now() - 21 * 3600 * 1000
+  // ★ 关键修复：不再回退 max(firstStudyAt)。
+  //   旧实现把「本份最大 firstStudyAt」当兜底锚点，而 study 提交路径会在单词距上次学习超过 12h 时
+  //   把 firstStudyAt 刷新为 now —— 于是只要上面的锚点缺失（云恢复 / 存储写失败 / 被旧快照覆盖），
+  //   每次速刷、复习都会把锚点往前推，导致「20h 永远差一点、永远不解锁」的永久卡死。
+  // ★ fail-open：拿不到可信锚点就视为「很久以前就已完成」，直接放行下一份（返回 0 → now - 0 远大于 20h）。
+  //   宁可偶尔少等一次，也绝不因为数据异常把用户永久锁在冷却态。
+  console.warn('[getLastStudyTime] 无可信完成锚点 → fail-open 放行 | bankId=', bankId,
+    '| partCompletedAt=', plan && plan.partCompletedAt,
+    '| lastStudyTime=', plan && plan.lastStudyTime)
+  return 0
 }
 
 module.exports = { countDueReviews, calcUpcomingReviews, formatReviewTime, checkPartLearned, getLastStudyTime }

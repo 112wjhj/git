@@ -67,10 +67,21 @@ Component({
       this._shareTeamId = ''    // 分享卡片用 teamId
       this._joining = false
       // 异步获取自己的 openid（拿不到不影响主流程）
+      // ★ 云成本审计：openid 已被 membershipService 缓存在 qb_dev_openid，先读本地；没有再调云函数
       var self = this
-      wx.cloud.callFunction({ name: 'getOpenid' })
-        .then(function (res) { self._myOpenid = (res.result && res.result.openid) || '' })
-        .catch(function () {})
+      var cachedOpenid = ''
+      try { cachedOpenid = wx.getStorageSync('qb_dev_openid') || '' } catch (e) {}
+      if (cachedOpenid) {
+        this._myOpenid = cachedOpenid
+      } else {
+        wx.cloud.callFunction({ name: 'getOpenid' })
+          .then(function (res) {
+            var oid = (res.result && res.result.openid) || ''
+            self._myOpenid = oid
+            if (oid) { try { wx.setStorageSync('qb_dev_openid', oid) } catch (e) {} }
+          })
+          .catch(function () {})
+      }
     }
   },
 

@@ -6,6 +6,8 @@ const BANK_META = [
   { id: 'yilin',         name: '译林牛津版初中英语', count: 2048, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
   { id: 'zhongkao',      name: '中考核心词',  count: 2016, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
   { id: 'gaokao',  name: '高考核心词', count: 3668, pkg: 'subpkg_bank2', cat: 'gaozhong' },
+  { id: 'bswx',    name: '北师大版高中英语词汇', count: 1868, pkg: 'subpkg_bank4', cat: 'gaozhong' },
+
   { id: 'taoran',      name: '陶然高考核心词', count: 2049,  pkg: 'subpkg_bank4', cat: 'gaozhong' },
   { id: 'gaozhikao',    name: '高职考核心词',count: 2200, pkg: 'subpkg_bank4', cat: 'gaozhong' },
   { id: 'cet4',    name: '四级核心词', count: 3739, pkg: 'subpkg_bank2', cat: 'siliuji' },
@@ -85,7 +87,7 @@ const FILE_MAP_KEY = 'qb_cloud_file_map'
 const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
 const ENV_ID = 'cloud1-d8gj73kil262dd09a'
 
-const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan', 'awl', 'bnc3000', 'oxford3000', 'coca20000', 'kydg']
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan', 'awl', 'bnc3000', 'oxford3000', 'coca20000', 'kydg', 'bswx']
 const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
 // 公共例句文件 key（单独存储，多词库共享）
 const COMMON_EXAMPLES_KEY = '_common_examples'
@@ -279,7 +281,33 @@ function getFileMap() {
 }
 
 async function downloadBank(id) {
-  // 通过云函数分块下载（自动处理大词库）
+  // ★★ 云成本审计（最大单项优化）：改为「客户端直连云存储」优先。
+  //   原来优先走 getBank 云函数分块，而该函数每收到一个分块都会在函数内把整份词库文件
+  //   完整下载 + JSON.parse 一遍（zhuanba 12197 词 → 5 块 × 2.07MB）。27 个词库全量算下来：
+  //   54 次云函数调用 + 42.0MB 云函数内下载，而真正要交付的数据只有 16.1MB（放大 2.6×）。
+  //   直连一次拉完（CDN 流量，与 staticDataLoader 一致的做法），失败再回落云函数分块。
+  const directFileID = getFileMap()[id]
+  if (directFileID) {
+    try {
+      const res = await wx.cloud.downloadFile({ fileID: directFileID })
+      if (res.statusCode === 200) {
+        const content = wx.getFileSystemManager().readFileSync(res.tempFilePath, 'utf8')
+        const data = JSON.parse(content)
+        const cnt = (data && data.words) ? data.words.length : 0
+        if (cnt > 0) {
+          console.log('[wordBanks] ✅ 直连云存储下载成功:', id, cnt, '词')
+          return data
+        }
+        console.warn('[wordBanks] 直连下载内容为空:', id)
+      } else {
+        console.warn('[wordBanks] 直连下载状态码异常:', res.statusCode)
+      }
+    } catch (e) {
+      console.warn('[wordBanks] 直连下载失败，回落云函数:', id, e.errMsg || e.message)
+    }
+  }
+
+  // —— 兜底：云函数分块下载（自动处理大词库 / 无 fileID 的自定义词库）——
   try {
     console.log('[wordBanks] 云函数下载:', id)
     // ★ 前端把 fileID 传给云函数，免去云函数每次探测上传（省云存储写操作）
@@ -388,12 +416,36 @@ function _invalidateCacheIfNeeded() {
   _setCachedVersion(BANK_DATA_VERSION)
 }
 
+/**
+ * ★ 单库缓存版本：只让「指定词库」重新下载，不牵动其它词库。
+ * 与上面的 BANK_DATA_VERSION 区别：那个是全局的（一改所有用户重下所有词库，
+ * 云额度消耗大），这里只用于"某个词库数据修订了、但要立刻让老用户拿到"的场景。
+ * 用法：修订某词库数据后把它加进这张表并 +1。
+ */
+var BANK_CACHE_VERSIONS = {
+  'liuxiaoyan': 2,  // v2: 真题例句 OCR 清洗（拼接被硬切的 example/exampleZh、修复缺空格、剔除残损条目）
+}
+
+function _invalidateBankCacheIfNeeded(bankId) {
+  var target = BANK_CACHE_VERSIONS[bankId]
+  if (!target) return
+  var key = 'qb_bank_cachever_' + bankId
+  var cached = 0
+  try { cached = wx.getStorageSync(key) || 0 } catch (e) {}
+  if (cached >= target) return
+  console.log('[wordBanks] 词库数据修订 ' + bankId + ' v' + cached + ' → v' + target + '，清除该库缓存')
+  try { require('../utils/bankStorage').removeBank(bankId) } catch (e) {}
+  try { require('../utils/bankStorage').removeChunked('qb_examples_' + bankId) } catch (e) {}
+  try { wx.setStorageSync(key, target) } catch (e) {}
+}
+
 // ★ 定期自动刷新间隔（30天）— 词库为静态数据，30天刷新一次即可；
 //   内容更新走 BANK_DATA_VERSION 版本号机制强制刷新
 var AUTO_REFRESH_INTERVAL = 30 * 24 * 3600 * 1000
 
 async function getBank(id) {
   _invalidateCacheIfNeeded()
+  _invalidateBankCacheIfNeeded(id)
   const cached = await dataManager.getBank(id)
 
   // ★ 检查是否需要自动刷新（每30天重新下载一次，获取最新释义）

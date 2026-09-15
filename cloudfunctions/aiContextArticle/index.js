@@ -2,6 +2,11 @@ const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
 const { callAI } = require('./aiProvider')
+const got = require('got')
+
+// ★ 长耗时生成走云托管 worker（无 60s 限制）：提交 /gen 后由前端轮询 poll
+var WORKER_URL = process.env.WORKER_URL || ''
+var WORKER_KEY = process.env.GEN_KEY || ''
 
 
 const db = cloud.database()
@@ -294,18 +299,45 @@ async function cleanExpiredCache() {
 }
 
 exports.main = async (event) => {
-  var { bankId, genre, unusedWords, usedWords, sessionId, useGateway, mode, grammar, priorityWords } = event
+  var { bankId, genre, unusedWords, usedWords, sessionId, useGateway, mode, grammar, priorityWords, bankName } = event
   var role = event.role || ''  // ★ 漫威风格的角色 key（auto 或具体英雄）
 
   // ★ 服务端鉴权（P0-3）：语境练习场为付费功能（会员/词库解锁）
-  try {
-    var auth = require('./authService')
-    var g = await auth.requireMember(bankId)
-    if (!g.ok) {
-      return { ok: false, error: g.error || '需开通会员', code: g.code || 'PAYWALL' }
+  //   ★ 云成本审计：轮询分支（action==='poll'）不需要再鉴权一次 —— 生成本身已经鉴权过，
+  //     而每篇长文最多轮询 100 次，之前等于白打 100 次会员库读。
+  if (event.action !== 'poll') {
+    try {
+      var auth = require('./authService')
+      var g = await auth.requireMember(bankId)
+      if (!g.ok) {
+        return { ok: false, error: g.error || '需开通会员', code: g.code || 'PAYWALL' }
+      }
+    } catch (authErr) {
+      console.warn('[aiContextArticle] 鉴权模块异常（放行）:', authErr.message || authErr)
     }
-  } catch (authErr) {
-    console.warn('[aiContextArticle] 鉴权模块异常（放行）:', authErr.message || authErr)
+  }
+
+  // ★ 轮询分支：云托管 worker 生成完成后，前端轮询本函数取结果
+  if (event.action === 'poll') {
+    if (!WORKER_URL) return { ok: false, error: 'WORKER_URL 未配置' }
+    var pollTaskId = event.taskId || ''
+    if (!pollTaskId) return { ok: false, error: '缺少 taskId' }
+    try {
+      var pollRes = await got.get(WORKER_URL.replace(/\/+$/, '') + '/task?taskId=' + encodeURIComponent(pollTaskId), { timeout: { request: 10000 }, responseType: 'json' })
+      var pollBody = pollRes.body || {}
+      if (pollBody.status === 'done') {
+        return await articleFromRaw((pollBody.data && pollBody.data.raw) || '', {
+          bankId: event.bankId, genre: event.genre, sessionId: event.sessionId,
+          openid: (cloud.getWXContext() && cloud.getWXContext().OPENID) || '',
+          genMode: (event.mode === 'beauty') ? 'beauty' : 'coverage',
+          effectiveWords: (pollBody.meta && pollBody.meta.effectiveWords) || []
+        })
+      }
+      if (pollBody.status === 'failed') return { ok: false, error: pollBody.error || '生成失败，请重试' }
+      return { ok: true, pending: true, taskId: pollTaskId }
+    } catch (pollErr) {
+      return { ok: false, error: '查询生成状态失败：' + ((pollErr && pollErr.message) || pollErr) }
+    }
   }
 
   // ★ 纯网关模式：aiProvider.callAI 已直接走资源点，无需 enableGateway 开关
@@ -440,8 +472,6 @@ exports.main = async (event) => {
     cet4exam: '大学英语四级（CET-4）真题风格的阅读文章（贴近四级阅读真题：篇章主题典型、句式规范、难度适合四级水平，逻辑清晰）',
     cet6exam: '大学英语六级（CET-6）真题风格的阅读文章（贴近六级阅读真题：长难句更多、词汇更高级、论证更复杂）',
     gaokaoexam: '高考英语真题风格的阅读文章（贴近高考英语阅读理解：篇章地道、题目导向明显、难度适中，兼顾记叙文和说明文）',
-    // ★ 《去你的岛》主题（蹭热度活动）：内核是"两种性格的错位" + 独特叙事结构
-    qunidao: '关于"说不出口的爱"的凄美爱情故事（【内核】两个人明明相爱，却因性格错位走向遗憾：一方热烈直白、渴望回应和明确承诺，付出情绪价值也渴望情绪价值；另一方把爱藏在行动里、从不把喜欢说出口，给得出物质付出却给不出情绪回应。一个要"一句笃定的我爱你"，一个以为"做了就是爱"。【人物命名】女方用明确的女性英文名（如 Mia、Lily、Emma、Sophie、Nora），男方用明确的男性英文名（如 Jack、Noah、Ethan、Owen、Adam），禁止两个同性名或性别模糊的名字。【★ 叙事结构（必须遵守，防止流水账）】1. 悬念开场：第一段用具体场景/细节钩住读者（如"她走后的第182天，他还在楼下等她"），制造悬念，禁止抽象抒情开头；2. 记忆锚点：全文反复出现一个具象物件（未寄出的信、备用钥匙、凉掉的咖啡、翻旧的书）至少3次且含义递进；3. 转折揭示：中间至少一次反转（读者以为他冷漠，其实他在默默做某件事；或她从未真正怪过他），让前文细节突然有意义；4. 独特升华：不要复述电影桥段，结局要有自己的视角（遗憾是教会人珍惜当下的起点；爱不是不说，是说得太晚，但晚说总比不说好）；5. 细节质感：用感官细节写场景，对话有停顿和潜台词；6. 情绪曲线：情绪起伏转折，结尾温柔释然，让读者从中看到自己——那些没说出口的话，趁还来得及，去说吧【★ 金句原创约束】goldenLine 必须是本文原创、贴合本故事语境的一句话，严禁引用或复述网络流传语录、影视/视频台词、名人名言（如"世上并没有希望"这类流传句子），禁止任何网络能搜到原文的句子）'
   }
 // ====== ★ 漫威英雄角色（marvel 风格专属）======
 // ★ IP 红线：角色名属迪士尼/漫威版权，仅生成原创剧情，严禁复述电影台词/漫画原文。
@@ -495,7 +525,45 @@ function matchMarvelRoleServer(words) {
       console.log('[aiContextArticle] 漫威角色:', mRoleKey)
     }
   }
-var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写的文章简洁、自然、一次成型，不做多余思考。你深知用户需要尽快看到结果：请直接动笔，用平实准确的英语快速完成 350-600 词文章，避免华丽辞藻和反复推敲。你擅长分析单词常用度，让高频词构建骨架、目标词自然出现。当创作凄美爱情主题时，你同时懂得用平凡细节制造情感张力，结局温柔释然。'
+var systemPrompt = '你是一位资深的英语学习内容编辑，为「精读 → 填词 → 造句 → 口语对话」的学习流生产语料。你写的是经得起逐句分析的英文：句子地道、有信息量、结构清晰，方便拆句、挖空出题与模仿造句，而不只是好看的散文。' +
+  '★ 你服务的是通过阅读巩固词汇的中国学生：他们需要"能读懂的文学性"——句子可以长、可以有从句嵌套与倒装，但用词必须克制在常用范围内，超纲词一律括号标中文释义；难度来自句式结构与表达，绝不来自生僻词堆砌。' +
+  '★ 你擅长分析单词常用度：高频词构建骨架，目标词在关键位置自然出现，绝不生硬堆砌。' +
+  '★ 你需要高效产出（用户在等待结果）：直接动笔、一次成型，不反复推敲。你的速度底线是不牺牲指定的语法/时态训练要求与【语言难度基准】。'
+
+  // ★ 语言难度基准：按词库名称锚定语法/句式水平（与 aiGenerateArticle 同一套映射）
+  var LEVEL_STYLES = [
+    { keys: ['考研', '专八'], label: '考研/专八',
+      techniques: '虚拟语气、倒装句、强调句（It is... that...）、分词短语作状语、独立主格、同位语从句、插入语',
+      tenseNote: '时态必须丰富：至少用到过去完成时、过去进行时、虚拟条件句中的两种，禁止全文单一一般过去时/一般现在时' },
+    { keys: ['雅思', '托福', 'GRE'], label: '雅思/托福',
+      techniques: '让步状语从句（Although/Even though）、定语从句链、分词短语、插入语、平行结构',
+      tenseNote: '叙事中至少交替使用一般过去时与过去完成时/过去进行时' },
+    { keys: ['六级'], label: '大学英语六级',
+      techniques: '定语从句、名词性从句、非谓语动词、with 复合结构、被动语态、现在完成时',
+      tenseNote: '至少使用现在完成时或过去完成时一次' },
+    { keys: ['四级', '高考'], label: '高考/四级',
+      techniques: '定语从句、宾语从句、状语从句、非谓语动词、with 复合结构',
+      tenseNote: '至少使用一种完成时或进行时' },
+    { keys: ['中考'], label: '中考',
+      techniques: '宾语从句、状语从句、并列句',
+      tenseNote: '时态准确、句式通顺即可' }
+  ]
+  var levelLabel = '通用中高级（大学四六级之间）'
+  var levelTechniques = '定语从句、状语从句、非谓语动词、插入语、现在完成时'
+  var levelTenseNote = '至少使用一种完成时或进行时，避免全文单一时态'
+  for (var lv = 0; lv < LEVEL_STYLES.length; lv++) {
+    var lvHit = false
+    for (var lvk = 0; lvk < LEVEL_STYLES[lv].keys.length; lvk++) {
+      if ((bankName || '').indexOf(LEVEL_STYLES[lv].keys[lvk]) >= 0) {
+        levelLabel = LEVEL_STYLES[lv].label
+        levelTechniques = LEVEL_STYLES[lv].techniques
+        levelTenseNote = LEVEL_STYLES[lv].tenseNote
+        lvHit = true
+        break
+      }
+    }
+    if (lvHit) break
+  }
 
   var userPrompt = [
     '基于以下"未使用"单词列表，创作一篇高质量的英语' + genreText + '。',
@@ -509,8 +577,14 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
     (genMode === 'beauty'
       ? '4. 巧妙融入，绝不生硬堆砌，流畅度和自然度第一；未使用的单词不必全部列出'
       : '4. 融入时自然优先，能融入多少就融入多少——生硬堆砌是绝对禁止的，宁缺毋滥；目标是在快速完成的前提下最大化覆盖'),
-    '5. 文章长度 350-600 词，结构完整',
+    '5. 英文正文目标 300-500 词，结构完整、可独立阅读。★正文必须完整写进 content（与 sentences 逐句英文一致，两处都不得缩写或省略）——不要因为还要输出逐句数据就把正文写短，正文篇幅是第一要求',
     '6. 为后续完形填空和造句提供素材，选择核心单词作为出题重点',
+    '',
+    '【词汇与文笔（与单词覆盖同等重要，同样不可牺牲）】',
+    '   - 候选词少（如 10-15 个）时，正文同样要写够 300 词+：让目标词在情节推进中【自然重复出现】以覆盖足够篇幅，同时用常用词充实内容，不得因目标词少就整体缩水',
+    '   - 目标单词自然融入：一个句子里最多出现 1 个目标生词，禁止连续堆词；塞不进去的词果断放弃，留待下次轮转',
+    '   - 稍难的非目标单词首次出现时括号标中文释义：elaborate (精心制作的)——精读时一眼能懂，不打断阅读',
+    '   - 写作提示（可借鉴，不必全部照做）：用动作和细节呈现情绪，比直说感受更有画面感；若有对话可带一点言外之意；结尾收在一个画面或余味上，不要总结说教',
     (specialGrammar
       ? (isTenseMode
         ? '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料。全文必须统一使用该时态（贯穿始终，包括叙述、描写、对话），让读者在语境中反复接触该时态的动词形式和用法；tenseHighlights 里要重点标注这些时态；核心单词优先选择用在该时态句子中的单词'
@@ -520,6 +594,10 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
             ? '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料（考试高频高阶语法）。全文使用该语法点 5 次以上，且每次出现都要自然融入故事、便于读者在语境中体会结构；grammarHighlights 里重点标注并解释该语法点的构成和含义；核心单词优先选择用在该语法点句子中的单词'
             : '★ 专项训练指令（最重要）：本文是【' + specialGrammarLabel + '】的专项训练材料。文章必须大量使用该句型/语法（每段至少 2-3 处，全文 8 处以上），让读者在语境中反复接触；grammarHighlights 里要重点标注这些句型；核心单词优先选择用在该句型中的单词')))
       : ''),
+    '',
+    '【语言难度基准：' + levelLabel + '】（★ 语法与句式按该考试阅读文章的水准执行，不因追求速度退化为简单句）',
+    '   - 自然融入以下结构各 1-2 处：' + levelTechniques,
+    (isTenseMode ? '' : '   - ' + levelTenseNote),
     '',
     '【核心单词选择规则（重要）】',
     '从文章中使用的词库单词中选择 15-20 个作为核心单词，选择时综合考虑以下维度：',
@@ -544,14 +622,14 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
     userPrompt.push('')
   }
 
-  // ★ 时间要求（60s 云函数限制）：要求 AI 快速完成，不追求完美但必须完整返回
-  userPrompt.push('【速度要求（★ 重要）】请高效完成创作，一次成型、不要反复斟酌修改。文章在保证基本质量的前提下尽快输出，不要追求字字珠玑——宁可朴实也要在规定时间内完成。')
+  // ★ 速度要求（★ 仅在 60s 云函数同步兜底路径注入，见下方 fallbackMessages；
+  //   云托管 worker 无 60s 限制，不带"尽快/宁可朴实"以免模型缩短正文）
 
   userPrompt.push('【输出要求】严格返回 JSON（不要 markdown 包裹）：')
   userPrompt.push('{')
   userPrompt.push('  "title": "文章标题（英文）",')
   userPrompt.push('  "content": "文章正文纯文本，按段落用换行分隔",')
-  userPrompt.push('  "sentences": [{"en": "英文句子", "zh": "流畅的中文翻译"}],')
+  userPrompt.push('  "sentences": [{"en": "英文句子", "zh": "流畅的中文翻译", "analysis": "整句精讲（中文，详见下方「句子精讲」要求；无话可讲的简单句填空字符串""）"}],')
   userPrompt.push('  "coreWords": [')
   userPrompt.push('    {"word": "单词", "frequency": "high/medium/low", "reason": "语法解释：该词在句中的语法作用/时态意义/语境重要性（如：过去式，因为描述过去的事；名词，因为前面有冠词an）", "pos": "noun/verb/adjective/adverb等"}')
   userPrompt.push('  ],')
@@ -564,6 +642,10 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
   userPrompt.push('}')
   userPrompt.push('')
   userPrompt.push('- sentences：按句号拆分，每句提供中文翻译')
+  userPrompt.push('- sentences 的 analysis = 整句精讲（中文，60-120字）。它是"一句话的精讲"，作用是带读者把这句话真正读懂，内容必须与语法/时态/句型卡片【不重复】：')
+  userPrompt.push('   · 语法、时态、句型已在 grammarHighlights / tenseHighlights / sentencePatterns 中单独成卡，句子精讲里【禁止】再复述那些卡片已讲的内容（如禁止写成"本句使用了同位语从句/一般过去时/强调句结构"这类标签式陈述）')
+  userPrompt.push('   · 精讲应从"读懂这句英文本身"出发：点出主干是谁做了什么 → 再讲修饰成分/从句在句中的功能与作用对象 → 长难句如何断句、先读哪部分 → 关键的词义辨析/固定搭配/翻译注意点，让读者看完能独立理解并复述这句话')
+  userPrompt.push('   · 只为确实值得精讲的句子写 analysis（含语法点/固定搭配/长难句/精彩表达）；普通过渡句填空字符串""（不硬凑、不逐句都写，控制总长度避免拖慢生成）')
   userPrompt.push('- coreWords：15-20 个核心词库单词，标注常用度(frequency)、语法解释(reason：说明该词在句中的语法作用/时态/语境)、词性(pos)，综合常用度+语境适配+词性多样性选择')
   userPrompt.push('- usedWordsInArticle：文章中实际使用的所有词库单词（小写）')
   userPrompt.push('- goldenLine：文章结尾一句话，浓缩全文情绪（如遗憾与和解），读者看了会想截图/收藏/分享')
@@ -571,6 +653,35 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
   userPrompt.push('只返回 JSON。')
 
   console.log('[aiContextArticle] 请求 | genre:', genre, '| 未使用:', rawWords.length, '| 优先词:', priorityDedup.length, '| 候选:', effectiveWords.length, '| 已使用:', usedList.length)
+
+  // ★ 构造给模型的消息（worker 提交与回退同步共用）
+  var wMessages = [
+    { role: 'system', content: systemPrompt },
+    { role: 'user', content: userPrompt.join('\n') }
+  ]
+
+  // ★ 优先提交云托管 worker（无 60s 限制）：成功即返回 pending，由前端轮询
+  if (WORKER_URL) {
+    var taskId = 'task_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10)
+    try {
+      await got.post(WORKER_URL.replace(/\/+$/, '') + '/gen', {
+        json: { taskId: taskId, messages: wMessages, maxTokens: 6000, meta: { effectiveWords: effectiveWords } },
+        headers: { 'x-gen-key': WORKER_KEY || '', 'x-api-key': (process.env.HUNYUAN_API_KEY || process.env.AI_API_KEY) || '' },
+        timeout: { request: 35000 },   // ★ 35s：给云托管冷启动（缩到 0 后首请求拉起容器）留足时间，避免误判提交失败而回退同步
+        responseType: 'json'
+      })
+      console.log('[aiContextArticle] 📨 已提交云托管 worker | task:', taskId)
+      return { ok: true, pending: true, taskId: taskId, cached: false }
+    } catch (submitErr) {
+      console.warn('[aiContextArticle] ⚠️ 提交 worker 失败，回退云函数内生成:', (submitErr && submitErr.message) || submitErr)
+    }
+  }
+
+  // ★ 同步兜底专用消息：worker 通道不带速度要求（正文写长），兜底必须在 60s 内完成 → 补一条速度要求
+  var fallbackMessages = wMessages.concat([{
+    role: 'user',
+    content: '【速度要求（★ 重要）】本通道有 60 秒超时限制：请高效完成创作，一次成型、不要反复斟酌修改，在保证基本质量的前提下尽快输出完整 JSON，宁可篇幅略短也必须在时限内完成。'
+  }])
 
   // ★ 不重试（云函数 60s 超时硬限制：外层循环重试会耗尽时间被截断，一次到位；
   //   429 限流时前端会提示重试，比云函数内傻等更合理）
@@ -581,10 +692,8 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
   for (var attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       res = await callAI({
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt.join('\n') }
-        ]
+        messages: fallbackMessages,
+        maxTokens: 1300   // ★ 回退路径：云函数 60s 限制下保持短输出；完整长文由云托管 worker 承担
       })
       break
     } catch (e) {
@@ -628,12 +737,21 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
 
     var usedInArticle = result.usedWordsInArticle || []
     var coverage = effectiveWords.length > 0 ? Math.round((usedInArticle.length / effectiveWords.length) * 1000) / 10 : 0
-    if (!result.wordCount && result.content) {
-      // ★ 修复：content 可能是字符串（\n 分隔）或数组（段落列表），都要能算词数
-      if (typeof result.content === 'string') {
-        result.wordCount = result.content.split(/\s+/).length
-      } else if (Array.isArray(result.content)) {
-        result.wordCount = result.content.join(' ').split(/\s+/).length
+    if (!result.wordCount) {
+      // ★ 正文词数以「逐句英文」为准（页面按 sentences 逐句渲染），避免被 content 中的中文注释/摘要拉低
+      var wc = 0
+      if (Array.isArray(result.sentences)) {
+        result.sentences.forEach(function (s) {
+          if (s && s.en) wc += s.en.trim().split(/\s+/).filter(Boolean).length
+        })
+      }
+      if (wc > 0) result.wordCount = wc
+      else if (result.content) {
+        if (typeof result.content === 'string') {
+          result.wordCount = result.content.split(/\s+/).length
+        } else if (Array.isArray(result.content)) {
+          result.wordCount = result.content.join(' ').split(/\s+/).length
+        }
       }
     }
 
@@ -669,6 +787,83 @@ var systemPrompt = '你是英语短文生成引擎，必须高效输出。你写
     // ★ 3. 存缓存（带 sessionId 和 openid）
     await setCache(bankId, genre, articleData, sessionId, openid, genMode)
     // 异步清理过期缓存
+    cleanExpiredCache()
+
+    return { ok: true, data: articleData, cached: false }
+  } catch (err) {
+    console.error('[aiContextArticle] ❌ 失败:', err.message || err)
+    return { ok: false, error: '生成失败：' + (err.message || '请稍后重试') }
+  }
+}
+
+/**
+ * ★ 解析 AI 原文 → articleData + 写缓存 + 返回
+ *   供两条路径共用：① worker 轮询（poll）取回原文后调用 ② 云函数内同步生成（回退）也可改用它
+ */
+async function articleFromRaw(content, ctx) {
+  try {
+    var result = parseJSON(content)
+    if (!result) {
+      // ★ 容错：AI 可能返回了标题/内容但 JSON 有瑕疵（常见：sentences 某句引号问题）
+      console.warn('[aiContextArticle] ⚠️ JSON 解析失败 | 原文前300字:', (content || '').slice(0, 300).replace(/\n/g, '\\n'))
+      var salvage = trySalvageArticle(content)
+      if (salvage) {
+        console.warn('[aiContextArticle] ⚠️ JSON 解析失败，但成功抢救出标题/内容')
+        result = salvage
+      } else {
+        throw new Error('JSON解析失败: ' + (content || '').slice(0, 200))
+      }
+    }
+
+    var effective = ctx.effectiveWords || []
+    var usedInArticle = result.usedWordsInArticle || []
+    var coverage = effective.length > 0 ? Math.round((usedInArticle.length / effective.length) * 1000) / 10 : 0
+    if (!result.wordCount) {
+      var wc = 0
+      if (Array.isArray(result.sentences)) {
+        result.sentences.forEach(function (s) {
+          if (s && s.en) wc += s.en.trim().split(/\s+/).filter(Boolean).length
+        })
+      }
+      if (wc > 0) result.wordCount = wc
+      else if (result.content) {
+        if (typeof result.content === 'string') {
+          result.wordCount = result.content.split(/\s+/).length
+        } else if (Array.isArray(result.content)) {
+          result.wordCount = result.content.join(' ').split(/\s+/).length
+        }
+      }
+    }
+
+    console.log('[aiContextArticle] ✅ 成功 | 标题:', result.title,
+      '| 用词:', usedInArticle.length, '| 覆盖率:', coverage + '%',
+      '| 核心词:', (result.coreWords || []).length)
+
+    var rawContent = result.content
+    var contentArr
+    if (Array.isArray(rawContent)) {
+      contentArr = rawContent
+    } else if (typeof rawContent === 'string') {
+      contentArr = rawContent.split('\n').filter(function (x) { return x.trim() })
+    } else {
+      contentArr = []
+    }
+
+    var articleData = {
+      title: result.title || 'AI 语境短文',
+      content: contentArr,
+      sentences: Array.isArray(result.sentences) ? result.sentences.filter(function (s) { return s && s.en && s.zh }) : [],
+      coreWords: Array.isArray(result.coreWords) ? result.coreWords.filter(function (c) { return c && c.word }) : [],
+      usedWordsInArticle: usedInArticle,
+      usedWords: usedInArticle,
+      coverage: coverage,
+      wordCount: result.wordCount || 0,
+      grammarHighlights: Array.isArray(result.grammarHighlights) ? result.grammarHighlights : [],
+      tenseHighlights: Array.isArray(result.tenseHighlights) ? result.tenseHighlights : [],
+      sentencePatterns: Array.isArray(result.sentencePatterns) ? result.sentencePatterns : []
+    }
+
+    await setCache(ctx.bankId, ctx.genre, articleData, ctx.sessionId, ctx.openid, ctx.genMode)
     cleanExpiredCache()
 
     return { ok: true, data: articleData, cached: false }

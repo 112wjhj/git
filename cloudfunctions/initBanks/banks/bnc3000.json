@@ -583,7 +583,7 @@
    "id": "bnc_0097",
    "word": "er",
    "phonetic": "/ʌ:, ə:,ə/",
-   "meaning": "[医] 铒(68号元素)"
+   "meaning": "铒(68号元素)"
   },
   {
    "id": "bnc_0098",
@@ -2173,7 +2173,7 @@
    "id": "bnc_0362",
    "word": "value",
    "phonetic": "/'vælju:/",
-   "meaning": "n. 价值, 价格, 购买力, 评价, 估价, 计算结果"
+   "meaning": "n. 价值, 价格, 购买力, 评价, 估价"
   },
   {
    "id": "bnc_0363",
@@ -5449,7 +5449,7 @@
    "id": "bnc_0908",
    "word": "de",
    "phonetic": "/di:/",
-   "meaning": "[化] 非对映体过量"
+   "meaning": "非对映体过量"
   },
   {
    "id": "bnc_0909",
@@ -5485,7 +5485,7 @@
    "id": "bnc_0914",
    "word": "hon",
    "phonetic": "/hʌn/",
-   "meaning": "[化] δ-羟基-γ-氧代正缬氨酸"
+   "meaning": "δ-羟基-γ-氧代正缬氨酸"
   },
   {
    "id": "bnc_0915",
@@ -7243,7 +7243,7 @@
    "id": "bnc_1207",
    "word": "robert",
    "phonetic": "/'rɔbət/",
-   "meaning": "[法] 警察"
+   "meaning": "警察"
   },
   {
    "id": "bnc_1208",
@@ -8329,7 +8329,7 @@
    "id": "bnc_1388",
    "word": "ec",
    "phonetic": "/ek/",
-   "meaning": "[计] 电子计算机, 仿真器控制, 工程更改, 错误纠正"
+   "meaning": "电子计算机, 仿真器控制, 工程更改, 错误纠正"
   },
   {
    "id": "bnc_1389",
@@ -9895,7 +9895,7 @@
    "id": "bnc_1649",
    "word": "darlington",
    "phonetic": "",
-   "meaning": "[计] 达林顿"
+   "meaning": "达林顿"
   },
   {
    "id": "bnc_1650",
@@ -10039,7 +10039,7 @@
    "id": "bnc_1673",
    "word": "increasing",
    "phonetic": "/in'kri:siŋ/",
-   "meaning": "[经] 递增"
+   "meaning": "递增"
   },
   {
    "id": "bnc_1674",
@@ -11023,7 +11023,7 @@
    "id": "bnc_1837",
    "word": "steal",
    "phonetic": "/sti:l/",
-   "meaning": "vt. 剽窃；偷偷地做；偷窃；vi. 窃取；偷偷地行动；[棒球]偷垒；n. [口]偷窃；便宜货；偷垒；[篮球]断球"
+   "meaning": "vt. 剽窃；偷偷地做；偷窃；vi. 窃取；偷偷地行动；偷垒；n. 偷窃；便宜货；偷垒；断球"
   },
   {
    "id": "bnc_1838",
@@ -11521,7 +11521,7 @@
    "id": "bnc_1920",
    "word": "c",
    "phonetic": "/si:/",
-   "meaning": "[计] 调用, 访问, 呼叫, 电容, 进位, 通道, 字符, 清除, 常数, 控制, 周期"
+   "meaning": "调用, 访问, 呼叫, 电容, 进位, 通道, 字符, 清除, 常数, 控制, 周期"
   },
   {
    "id": "bnc_1921",
@@ -12619,7 +12619,7 @@
    "id": "bnc_2103",
    "word": "remaining",
    "phonetic": "/ri'mein/",
-   "meaning": "[电] 剩余的"
+   "meaning": "剩余的"
   },
   {
    "id": "bnc_2104",
@@ -12877,7 +12877,7 @@
    "id": "bnc_2146",
    "word": "funding",
    "phonetic": "/'fʌndiŋ/",
-   "meaning": "[经] 债务转期"
+   "meaning": "债务转期"
   },
   {
    "id": "bnc_2147",
@@ -13009,7 +13009,7 @@
    "id": "bnc_2168",
    "word": "trading",
    "phonetic": "/'treidiŋ/",
-   "meaning": "[经] 交易"
+   "meaning": "交易"
   },
   {
    "id": "bnc_2169",
@@ -13897,7 +13897,7 @@
    "id": "bnc_2316",
    "word": "ai",
    "phonetic": "/ai/",
-   "meaning": "[计] 附加信息, 人工智能"
+   "meaning": "附加信息, 人工智能"
   },
   {
    "id": "bnc_2317",
@@ -15085,7 +15085,7 @@
    "id": "bnc_2514",
    "word": "r",
    "phonetic": "/ɑ:r/",
-   "meaning": "[计] 半径, 比例, 读, 接收, 寄存器, 复位, 电阻, 程式"
+   "meaning": "半径, 比例, 读, 接收, 寄存器, 复位, 电阻, 程式"
   },
   {
    "id": "bnc_2515",
@@ -15367,7 +15367,7 @@
    "id": "bnc_2561",
    "word": "sam",
    "phonetic": "/sæm/",
-   "meaning": "[计] 安全性帐户管理器"
+   "meaning": "安全性帐户管理器"
   },
   {
    "id": "bnc_2562",
@@ -15715,7 +15715,7 @@
    "id": "bnc_2619",
    "word": "processing",
    "phonetic": "/prəu'sesiŋ/",
-   "meaning": "[计] 处理"
+   "meaning": "处理"
   },
   {
    "id": "bnc_2620",
@@ -16123,7 +16123,7 @@
    "id": "bnc_2687",
    "word": "s",
    "phonetic": "/es/",
-   "meaning": "[计] 标量, 服务员, 符号, 堆栈, 状态, 存储器, 开关, 同步, 系统"
+   "meaning": "标量, 服务员, 符号, 堆栈, 状态, 存储器, 开关, 同步, 系统"
   },
   {
    "id": "bnc_2688",
@@ -16753,7 +16753,7 @@
    "id": "bnc_2792",
    "word": "d",
    "phonetic": "/di:/",
-   "meaning": "[计] 数据, 十进制, 数位, 位, 文档, 域"
+   "meaning": "数据, 十进制, 数位, 位, 文档, 域"
   },
   {
    "id": "bnc_2793",
@@ -17089,7 +17089,7 @@
    "id": "bnc_2848",
    "word": "gordon",
    "phonetic": "/'^ɔ:dn/",
-   "meaning": "[计] 哥尔丹"
+   "meaning": "哥尔丹"
   },
   {
    "id": "bnc_2849",
@@ -17173,7 +17173,7 @@
    "id": "bnc_2862",
    "word": "b",
    "phonetic": "/bi:/",
-   "meaning": "[计] 基地址, 数据库, 基极, 二进制, 块, 字组, 布尔, 总线, 占线, 字节"
+   "meaning": "基地址, 数据库, 基极, 二进制, 块, 字组, 布尔, 总线, 占线, 字节"
   },
   {
    "id": "bnc_2863",
@@ -17497,7 +17497,7 @@
    "id": "bnc_2916",
    "word": "alice",
    "phonetic": "/'ælis/",
-   "meaning": "[计] 应用语言接口转换与扩充"
+   "meaning": "应用语言接口转换与扩充"
   },
   {
    "id": "bnc_2917",

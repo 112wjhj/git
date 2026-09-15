@@ -10947,7 +10947,7 @@
   {
    "id": "ky_1564",
    "word": "crash",
-   "meaning": "n.①碰撞，坠毁；②破裂声；③暴跌；v.①碰撞，坠毁；②发出巨响；③崩溃，垮台；④(计算机)死机",
+   "meaning": "n.①碰撞，坠毁；②破裂声；③暴跌；v.①碰撞，坠毁；②发出巨响；③崩溃，垮台；④死机",
    "phonetic": "kræʃ",
    "frq": 2
   },
@@ -13033,7 +13033,7 @@
   {
    "id": "ky_1862",
    "word": "cat",
-   "meaning": "n. 猫, 恶妇；vi. 呕吐；计算机辅助教育, 计算机辅助测试, 计算机辅助翻译",
+   "meaning": "n. 猫, 恶妇；vi. 呕吐",
    "phonetic": "kæt",
    "frq": 1
   },
@@ -26144,7 +26144,7 @@
   {
    "id": "ky_3735",
    "word": "boot",
-   "meaning": "n.①长靴，靴子；②(汽车)行李箱；③(计算机)启动；vt.①踢；②(计算机)启动",
+   "meaning": "n.①长靴，靴子；②(汽车)行李箱；③启动；vt.①踢；②启动",
    "phonetic": "bu:t",
    "frq": 1
   },
@@ -31883,7 +31883,7 @@
   {
    "id": "ky_4555",
    "word": "bug",
-   "meaning": "n.①虫子；②(计算机)漏洞；③窃听器；vt.①窃听；②烦扰，使恼怒",
+   "meaning": "n.①虫子；②漏洞；③窃听器；vt.①窃听；②烦扰，使恼怒",
    "phonetic": "bʌg",
    "frq": 2
   },
@@ -33051,7 +33051,7 @@
   {
    "id": "ky_4722",
    "word": "coronavirus",
-   "meaning": "n. [微]日冕形病毒, 冠状病毒",
+   "meaning": "n. 日冕形病毒, 冠状病毒",
    "frq": 3
   },
   {
@@ -38920,7 +38920,7 @@
    "id": "ky_5565",
    "word": "reflexion",
    "phonetic": "ri'flekʃәn",
-   "meaning": "n. [医] 反射[作用], 反折",
+   "meaning": "n. 反射[作用], 反折",
    "frq": 0
   },
   {
@@ -39749,7 +39749,7 @@
    "id": "ky_5685",
    "word": "tv",
    "phonetic": "'ti:'vi:",
-   "meaning": "n. 电视；[计] 电视, 转移向量",
+   "meaning": "n. 电视",
    "frq": 1
   },
   {
@@ -39858,7 +39858,7 @@
    "id": "ky_5701",
    "word": "affordable",
    "phonetic": "/ə'fɔrdəbl/",
-   "meaning": "adj. [计] 普及型",
+   "meaning": "adj. 普及型",
    "frq": 3
   },
   {
@@ -40889,7 +40889,7 @@
    "id": "ky_5852",
    "word": "download",
    "phonetic": "/,daʊn'lod/",
-   "meaning": "v. [计] 卸载, 下栽",
+   "meaning": "v. 卸载, 下栽",
    "frq": 3
   },
   {
@@ -41331,7 +41331,7 @@
    "id": "ky_5917",
    "word": "funding",
    "phonetic": "'fʌndiŋ",
-   "meaning": "n. [经] 债务转期",
+   "meaning": "n. 债务转期",
    "frq": 1
   },
   {
@@ -41377,7 +41377,7 @@
    "id": "ky_5924",
    "word": "genome",
    "phonetic": "'dʒi:nәum",
-   "meaning": "n. [化] 基因组；[医] 染色体组",
+   "meaning": "n. 基因组；染色体组",
    "frq": 3
   },
   {
@@ -42332,7 +42332,7 @@
   {
    "id": "ky_6065",
    "word": "intranet",
-   "meaning": "n. [计]内联网；企业内部网",
+   "meaning": "n. 内联网；企业内部网",
    "frq": 3
   },
   {
@@ -42702,7 +42702,7 @@
    "id": "ky_6120",
    "word": "limbic",
    "frq": 3,
-   "meaning": "adj. [医] 缘的"
+   "meaning": "adj. 缘的"
   },
   {
    "id": "ky_6121",
@@ -43557,7 +43557,7 @@
    "id": "ky_6249",
    "word": "oncogene",
    "frq": 3,
-   "meaning": "n. [化] 致癌基因"
+   "meaning": "n. 致癌基因"
   },
   {
    "id": "ky_6250",
@@ -43576,7 +43576,7 @@
    "id": "ky_6252",
    "word": "online",
    "phonetic": "/'ɑn'laɪn/",
-   "meaning": "adj. [计] 联机",
+   "meaning": "adj. 联机",
    "frq": 3
   },
   {
@@ -43903,7 +43903,7 @@
   {
    "id": "ky_6301",
    "word": "performative",
-   "meaning": "a. [语][哲](表)述行(为)的；n. [语]述行语, 述行成分",
+   "meaning": "a. (表)述行(为)的；n. 述行语, 述行成分",
    "frq": 3
   },
   {
@@ -44087,7 +44087,7 @@
    "id": "ky_6328",
    "word": "potash",
    "phonetic": "'pɔtæʃ",
-   "meaning": "n. [化] 钾碱；[医] 钾硷, 碳酸钾, 草硷",
+   "meaning": "n. 钾碱；钾硷, 碳酸钾, 草硷",
    "frq": 3
   },
   {

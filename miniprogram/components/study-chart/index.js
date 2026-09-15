@@ -1,14 +1,12 @@
 /**
- * 学习趋势折线填充图组件（Canvas 2D）
+ * 学习趋势柱状图组件（Canvas 2D）
  * ─────────────────────────────
  * ★ 功能：
  *   - 7天/30天切换
- *   - Canvas 2D 绘制折线 + 半透明渐变填充（山峦起伏感）
- *   - 折线颜色 #FF8C42（与打卡火焰色呼应），圆润连接
- *   - 数据点：有数据=实心橙圆+白边，0值=空心灰圆
- *   - 今日标记：X 轴下方小三角 + 日期标签加深
- *   - 进入页面折线从左到右绘制动画
- *   - 点击数据点显示 tooltip（新学/复习详情）
+ *   - Canvas 2D 绘制靛蓝渐变柱（每日学习量对比，与全站色调统一）
+ *   - 今日柱加深 + X 轴下方小三角标记
+ *   - 进入页面柱体从 baseline 生长动画
+ *   - 点击/拖动柱体显示 tooltip（新学/复习详情）
  *   - 平板端 max-width 600px 居中（由父页面 wxss 控制）
  */
 const dataManager = require('../../services/dataManager')
@@ -157,35 +155,25 @@ Component({
         return {
           grid: '#2B2C34',                    // 网格线（--color-divider 暗色值）
           axisText: '#757684',                // 坐标轴文字（--color-text-hint 暗色值）
-          line: '#FF8C42',                    // 折线（火焰色，深底上更醒目）
-          fillTop: 'rgba(255, 140, 66, 0.35)',
-          fillBottom: 'rgba(255, 140, 66, 0)',
-          dotFill: '#FF8C42',                 // 有数据实心点
-          dotStroke: '#FFE3CC',               // 数据点描边（暗色下用暖白，替代纯白）
-          zeroFill: '#26272F',                // 0 值空心点底色（--color-card 暗色值）
-          zeroStroke: '#757684',              // 0 值空心点描边
-          today: '#FF8C42',                   // 今日标记/今日标签（提亮）
+          barTop: '#8B93F8',                  // 柱体渐变顶（暗色提亮靛蓝）
+          barBottom: '#6E76E0',               // 柱体渐变底
+          today: '#A5B4FC',                   // 今日柱/今日标签（提亮）
           label: '#757684',                   // 普通日期标签
-          touchDash: 'rgba(255, 140, 66, 0.5)',
+          touchDash: 'rgba(139, 147, 248, 0.5)',
           highlightFill: '#26272F',           // 触摸高亮点底色
-          highlightStroke: '#FF8C42'
+          highlightStroke: '#8B93F8'
         }
       }
       return {
         grid: '#F0F0F2',
         axisText: '#9CA3AF',
-        line: '#FF8C42',
-        fillTop: 'rgba(255, 140, 66, 0.3)',
-        fillBottom: 'rgba(255, 140, 66, 0)',
-        dotFill: '#FF8C42',
-        dotStroke: '#FFFFFF',
-        zeroFill: '#FFFFFF',
-        zeroStroke: '#D1D5DB',
-        today: '#FF6B35',
+        barTop: '#818CF8',                    // 柱体渐变顶
+        barBottom: '#6366F1',                 // 柱体渐变底（品牌靛蓝）
+        today: '#4F46E5',                     // 今日柱加深
         label: '#9CA3AF',
-        touchDash: 'rgba(255, 107, 53, 0.4)',
+        touchDash: 'rgba(99, 102, 241, 0.5)',
         highlightFill: '#FFFFFF',
-        highlightStroke: '#FF6B35'
+        highlightStroke: '#6366F1'
       }
     },
 
@@ -204,10 +192,12 @@ Component({
       // 边距
       const padLeft = 30
       const padRight = 14
-      const padTop = 18
+      const padTop = 20
       const padBottom = 28
       const chartW = w - padLeft - padRight
       const chartH = h - padTop - padBottom
+      // ★ 保存布局度量，供点按命中整列使用
+      this._layout = { padLeft: padLeft, padRight: padRight, chartW: chartW, slotW: chartW / (data.length || 1) }
 
       // 计算 scaleMax
       let maxCount = 0
@@ -234,15 +224,15 @@ Component({
         ctx.fillText(String(tickVal), padLeft - 4, y)
       }
 
-      // 计算所有数据点坐标
+      // 计算所有柱体坐标（x 为柱中心，y 为柱顶）
       const baselineY = padTop + chartH  // X 轴 Y 坐标
+      const slotW = chartW / (data.length || 1)
+      const barW = Math.min(Math.max(slotW * 0.52, 3), data.length > 15 ? 8 : 20)
       const points = data.map((d, i) => {
-        const x = data.length === 1
-          ? padLeft + chartW / 2
-          : padLeft + (i / (data.length - 1)) * chartW
+        const x = padLeft + slotW * i + slotW / 2
         const y = d.count > 0
           ? padTop + chartH - (d.count / scaleMax) * chartH
-          : baselineY  // 0 值点贴 X 轴
+          : baselineY  // 0 值柱贴 X 轴（不绘制）
         return { x, y, data: d, index: i }
       })
       this._points = points
@@ -250,79 +240,56 @@ Component({
       if (points.length === 0) return
 
       const animProgress = this._animProgress
-      const drawW = chartW * animProgress
 
-      // ===== 绘制填充区域 + 折线（带 clip 限制宽度，实现从左到右动画）=====
-      if (points.length >= 2) {
-        ctx.save()
+      // ===== 柱体（靛蓝渐变，从 baseline 生长动画）=====
+      const barGradient = ctx.createLinearGradient(0, padTop, 0, baselineY)
+      barGradient.addColorStop(0, pal.barTop)
+      barGradient.addColorStop(1, pal.barBottom)
+      const todayGradient = ctx.createLinearGradient(0, padTop, 0, baselineY)
+      todayGradient.addColorStop(0, pal.today)
+      todayGradient.addColorStop(1, pal.barBottom)
+      const radius = Math.min(barW / 2, 4)
+
+      points.forEach((p, i) => {
+        if (p.data.count <= 0) return
+        // 每根柱错峰生长：整体进度内按序号微错开，波浪式立起
+        const local = Math.min(Math.max(animProgress * 1.35 - i / points.length * 0.35, 0), 1)
+        const h = (baselineY - p.y) * local
+        if (h < 0.5) return
+        const x = p.x - barW / 2
+        const y = baselineY - h
+        ctx.fillStyle = i === points.length - 1 ? todayGradient : barGradient
         ctx.beginPath()
-        ctx.rect(padLeft - 2, padTop - 10, drawW + 4, chartH + 20)
-        ctx.clip()
-
-        // 1. 半透明渐变填充
-        const fillGradient = ctx.createLinearGradient(0, padTop, 0, baselineY)
-        fillGradient.addColorStop(0, pal.fillTop)
-        fillGradient.addColorStop(1, pal.fillBottom)
-        ctx.fillStyle = fillGradient
-
-        ctx.beginPath()
-        ctx.moveTo(points[0].x, baselineY)
-        ctx.lineTo(points[0].x, points[0].y)
-        for (let i = 1; i < points.length; i++) {
-          ctx.lineTo(points[i].x, points[i].y)
+        // 圆角柱（仅顶部两角）
+        if (ctx.roundRect) {
+          ctx.roundRect(x, y, barW, h, [radius, radius, 0, 0])
+        } else {
+          ctx.moveTo(x, baselineY)
+          ctx.lineTo(x, y + radius)
+          ctx.arcTo(x, y, x + radius, y, radius)
+          ctx.lineTo(x + barW - radius, y)
+          ctx.arcTo(x + barW, y, x + barW, y + radius, radius)
+          ctx.lineTo(x + barW, baselineY)
+          ctx.closePath()
         }
-        ctx.lineTo(points[points.length - 1].x, baselineY)
-        ctx.closePath()
         ctx.fill()
+      })
 
-        // 2. 折线（暖橙色直线连接，转折处尖角）
-        ctx.strokeStyle = pal.line
-        ctx.lineWidth = 2
-        ctx.lineCap = 'butt'
-        ctx.lineJoin = 'miter'
-        ctx.beginPath()
-        ctx.moveTo(points[0].x, points[0].y)
-        for (let i = 1; i < points.length; i++) {
-          ctx.lineTo(points[i].x, points[i].y)
-        }
-        ctx.stroke()
-
-        ctx.restore()
-      }
-
-      // ===== 数据点（动画后期淡入）=====
-      if (animProgress > 0.8) {
-        const dotOpacity = Math.min((animProgress - 0.8) / 0.2, 1)
+      // ===== 7 天视图：柱顶常驻数字（免点即读；0 值不标，30 天太密不标）=====
+      if (range === 7 && animProgress > 0.85) {
+        ctx.globalAlpha = Math.min((animProgress - 0.85) / 0.15, 1)
+        ctx.font = 'bold 9px sans-serif'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'bottom'
         points.forEach((p, i) => {
-          // 只绘制已经"画到"的点
-          const pointProgress = data.length === 1 ? 1 : (p.x - padLeft) / chartW
-          if (pointProgress > animProgress + 0.05) return
-
-          ctx.globalAlpha = dotOpacity
-          if (p.data.count > 0) {
-            // 实心橙色圆点 + 描边
-            ctx.fillStyle = pal.dotFill
-            ctx.beginPath()
-            ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2)
-            ctx.fill()
-            ctx.strokeStyle = pal.dotStroke
-            ctx.lineWidth = 1.5
-            ctx.stroke()
-          } else {
-            // 空心灰色圆点（0值）
-            ctx.fillStyle = pal.zeroFill
-            ctx.strokeStyle = pal.zeroStroke
-            ctx.lineWidth = 1.5
-            ctx.beginPath()
-            ctx.arc(p.x, p.y, 3, 0, Math.PI * 2)
-            ctx.fill()
-            ctx.stroke()
-          }
-          ctx.globalAlpha = 1
+          if (p.data.count <= 0) return
+          ctx.fillStyle = i === points.length - 1 ? pal.today : pal.barBottom
+          ctx.fillText(String(p.data.count), p.x, p.y - 3)
         })
+        ctx.globalAlpha = 1
       }
 
-      // ===== 今日标记（最后一个点的 X 轴下方小三角）=====
+      // ===== 今日标记（最后一根柱的 X 轴下方小三角）=====
       const isTodayIdx = points.length - 1
       if (animProgress > 0.92 && points.length > 0) {
         const today = points[isTodayIdx]
@@ -366,7 +333,7 @@ Component({
         ctx.stroke()
         ctx.setLineDash([])
 
-        // 高亮数据点（更大圆圈 + 暖橙描边）
+        // 高亮数据点（柱顶圆圈 + 靛蓝描边）
         ctx.fillStyle = pal.highlightFill
         ctx.strokeStyle = pal.highlightStroke
         ctx.lineWidth = 2
@@ -496,24 +463,17 @@ Component({
       if (!touch) return
       const x = touch.x
 
-      if (!this._points || this._points.length === 0) return
+      if (!this._points || !this._points.length || !this._layout) return
 
-      // 找 X 坐标最近的数据点
-      let nearest = null
-      let minDist = Infinity
-      this._points.forEach(p => {
-        const dist = Math.abs(p.x - x)
-        if (dist < minDist) {
-          minDist = dist
-          nearest = p
-        }
-      })
-
-      // 距离太远不响应
-      if (!nearest || minDist > 30) {
+      // ★ 整列命中：点在柱图区内，按列宽换算出是哪一天（比"距柱心30px"宽松得多）
+      const L = this._layout
+      if (x < L.padLeft - L.slotW / 2 || x > L.padLeft + L.chartW + L.slotW / 2) {
         this.setData({ tooltip: null })
         return
       }
+      let idx = Math.floor((x - L.padLeft) / L.slotW)
+      idx = Math.max(0, Math.min(idx, this._points.length - 1))
+      const nearest = this._points[idx]
 
       const d = nearest.data
       // tooltip 位置（相对 .chart-body 容器）

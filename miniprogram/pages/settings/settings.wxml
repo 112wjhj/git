@@ -90,7 +90,7 @@
       <view class="dm-row">
         <view class="dm-info">
           <text class="dm-name">导出词库</text>
-          <text class="dm-desc">导出全部单词 / 不认识词 / 标记词</text>
+          <text class="dm-desc">导出全部单词 / 不认识词 / 难词本</text>
         </view>
         <view class="dm-btn dm-btn-text" bindtap="onExportBank">导出</view>
       </view>
@@ -177,17 +177,23 @@
     </view>
   </view>
 
-  <!-- ★ 侵权投诉处理（漫威IP等第三方版权预留入口，便于快速下架） -->
+  <!-- 高级 / 维护（折叠区） -->
   <view class="section">
-    <view class="section-title"><image class="section-icon" src="/images/icons/lock.png" mode="aspectFit" />侵权投诉处理</view>
-    <view class="notify-card" bindtap="onShowCopyrightComplaint">
+    <view class="notify-card" bindtap="onToggleMaint">
       <view class="nc-info">
-        <view class="nc-title">第三方内容/版权侵权投诉</view>
-        <text class="nc-desc">若认为小程序的 AI 生成内容（如"漫威英雄"主题涉及的第三方角色/形象）侵犯您的版权，请点击查看投诉处理流程，我们收到有效通知后将尽快核实并下架相关内容。</text>
+        <view class="nc-title"><image class="section-icon" src="/images/icons/gear.png" mode="aspectFit" />高级 / 维护</view>
+        <text class="nc-desc">发音缓存、数据清除等</text>
       </view>
-      <text class="nc-arrow">›</text>
+      <text class="nc-arrow">{{maintOpen ? '▲' : '▼'}}</text>
+    </view>
+    <view hidden="{{!maintOpen}}" class="maint-body">
+      <view class="maint-row" bindtap="onPreloadAudio"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />预载发音</view>
+      <view class="maint-row" wx:if="{{preloadProgress}}"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />{{preloadProgress}}</view>
+      <view class="maint-row danger" bindtap="onClearAll"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清除全部数据（重置打卡）</view>
+      <view class="maint-row" bindtap="onDebugTap" data-debugtap="1"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />开发者调试面板</view>
     </view>
   </view>
+
 
   <!-- 使用说明 -->
   <view class="section">
@@ -219,23 +225,6 @@
         <text class="nc-desc">会员服务、购买与退款说明</text>
       </view>
       <text class="nc-arrow">›</text>
-    </view>
-  </view>
-
-  <!-- 高级 / 维护（折叠区） -->
-  <view class="section">
-    <view class="notify-card" bindtap="onToggleMaint">
-      <view class="nc-info">
-        <view class="nc-title"><image class="section-icon" src="/images/icons/gear.png" mode="aspectFit" />高级 / 维护</view>
-        <text class="nc-desc">发音缓存、数据清除等</text>
-      </view>
-      <text class="nc-arrow">{{maintOpen ? '▲' : '▼'}}</text>
-    </view>
-    <view hidden="{{!maintOpen}}" class="maint-body">
-      <view class="maint-row" bindtap="onPreloadAudio"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />预载发音</view>
-      <view class="maint-row" wx:if="{{preloadProgress}}"><image class="btn-icon" src="/images/icons/music.png" mode="aspectFit" />{{preloadProgress}}</view>
-      <view class="maint-row danger" bindtap="onClearAll"><image class="btn-icon" src="/images/icons/trash.png" mode="aspectFit" />清除全部数据（重置打卡）</view>
-      <view class="maint-row" bindtap="onDebugTap" data-debugtap="1"><image class="btn-icon" src="/images/icons/gear.png" mode="aspectFit" />开发者调试面板</view>
     </view>
   </view>
 
@@ -277,7 +266,7 @@
           <text class="ex-item-arrow">›</text>
         </view>
         <view class="ex-item" bindtap="onExportTypePick" data-type="2">
-          <text class="ex-item-name">导出标记词</text>
+          <text class="ex-item-name">导出难词本</text>
           <text class="ex-item-arrow">›</text>
         </view>
       </view>
@@ -381,7 +370,7 @@
           <text class="manual-line sub">第5遍 36小时后复习</text>
           <text class="manual-line sub">第6遍 84小时后复习（约3.5天）</text>
           <text class="manual-line sub">第7遍 168小时后复习（7天后）</text>
-          <text class="manual-line emphasize">七遍通过 → 自动标记为已掌握 ✓</text>
+          <text class="manual-line emphasize">七遍通过 → 自动标记为已掌握 ✓（之后可随时「自主复习」）</text>
         </view>
       </view>
       <view class="manual-block">
@@ -400,7 +389,7 @@
           <text class="manual-line">• 零操心：选好词库 → 每天点「开始学习」 → 到点复习</text>
           <text class="manual-line">• 不用自己算时间：复习提醒完全自动，到时间就出现</text>
           <text class="manual-line">• 不用管进度：每份学完等 20h 自动解锁下一份</text>
-          <text class="manual-line">• 七遍后自动标记已掌握，不再出现</text>
+          <text class="manual-line">• 七遍后自动标记已掌握；想继续巩固可随时进入「自主复习」，自选份数、不限时间</text>
           <text class="manual-line">• 不熟的词反复出现，熟词越来越少出现</text>
           <text class="manual-line">• 坚持七遍，永久记忆</text>
         </view>

@@ -3,6 +3,22 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
+// ★ 云成本审计：fileID 前缀只探测一次并缓存到模块级变量，
+//   原来每次调用都上传一个探测文件（每次都是云存储写操作）
+let _fileIDPrefix = null
+async function _getFileIDPrefix() {
+  if (_fileIDPrefix) return _fileIDPrefix
+  const probe = await cloud.uploadFile({
+    cloudPath: 'cloudBanks/_probe_examples.json',
+    fileContent: Buffer.from('{"t":' + Date.now() + '}')
+  })
+  console.log('[getExamples] 探测 fileID:', probe.fileID)
+  const m = probe.fileID.match(/^(cloud:\/\/[^/]+\/cloudBanks\/)[^/]+\.json$/)
+  if (!m) throw new Error('无法解析探测 fileID: ' + probe.fileID)
+  _fileIDPrefix = m[1]
+  return _fileIDPrefix
+}
+
 exports.main = async (event) => {
   const { bankId } = event
   if (!bankId) return { ok: false, error: '缺少 bankId' }
@@ -11,15 +27,9 @@ exports.main = async (event) => {
   console.log('[getExamples] 请求:', bankId)
 
   try {
-    // 上传探测文件 → 获取真实的 fileID 格式（包含正确的 env + bucket tag）
-    const probe = await cloud.uploadFile({
-      cloudPath: 'cloudBanks/_probe_examples.json',
-      fileContent: Buffer.from('{"t":' + Date.now() + '}')
-    })
-    // 从探测 fileID 推导例句 fileID
+    // ★ 云成本审计：前缀只探测一次并缓存，不再每次调用都上传探测文件
     // probe.fileID = cloud://envId.bucketTag/cloudBanks/_probe_examples.json
-    const exampleFileID = probe.fileID.replace('_probe_examples.json', fileName)
-    console.log('[getExamples] 探测 fileID:', probe.fileID)
+    const exampleFileID = await _getFileIDPrefix() + fileName
     console.log('[getExamples] 推导 fileID:', exampleFileID)
 
     // 下载例句

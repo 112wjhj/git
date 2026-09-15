@@ -32,6 +32,8 @@ const KEYS = {
 
 // ★ 词库读写统一走 bankStorage（大词库自动分块，突破单 key 1MB 上限）
 var bankStorage = require('../utils/bankStorage')
+// ★ 每日确定性洗牌（乱序轨用：份内顺序每天刷新，同一天内稳定）
+var dailyShuffle = require('../utils/dailyShuffle')
 
 // ===== 当前活跃词库 =====
 let _currentBankId = ''
@@ -58,6 +60,90 @@ function set(key, d) {
   }
 }
 function remove(key) { try { wx.removeStorageSync(key) } catch (e) {} }
+
+/* =========================================================================
+ * ★ 学习轨道（顺序轨 / 乱序轨）—— 同一词库的两套独立进度
+ * -------------------------------------------------------------------------
+ * 背景：用户反馈「只记住了单词出现在哪个位置，没真正记住单词本身」。
+ * 方案：同一词库提供两条学习轨道，进度完全独立，可互相对照：
+ *   顺序轨 = 词库 id 本身（cet4）        —— 现有行为，零改动
+ *   乱序轨 = 词库 id + '@r'（cet4@r）    —— 新增，份划分与顺序轨一致，
+ *                                          每份内部顺序按「当天日期」重新洗牌，
+ *                                          跨天自动换新顺序（破解位置记忆）
+ *
+ * ★ 关键设计：resolveId()
+ *   数据层所有按 bankId 的读写都先过 resolveId ——
+ *   「该词库当前选的是哪条轨道」由 qb_track_mode_<baseId> 决定，
+ *   因此**现有的 70+ 处调用（getProgress / getUnknownWords / 复习…）无需改动**
+ *   就会自动落在当前轨道上；而 getCurrentBankId() 仍返回基础 id，
+ *   词库元信息（分包映射、样式、会员权益、AI 内容）不受影响。
+ * ========================================================================= */
+var TRACK_SEP = '@r'                      // 乱序轨 id 后缀
+var KEYS_TRACK_MODE = 'qb_track_mode_'    // 每词库的轨道偏好：'seq' | 'rnd'
+
+/** 是否为轨道 id（乱序轨） */
+function isShuffleTrack(id) {
+  return !!id && String(id).indexOf(TRACK_SEP) > 0
+}
+/** 轨道 id → 基础词库 id（cet4@r → cet4） */
+function baseBankId(id) {
+  var s = String(id || '')
+  var i = s.indexOf(TRACK_SEP)
+  return i > 0 ? s.slice(0, i) : s
+}
+/** 基础 id + 模式 → 轨道 id */
+function trackIdOf(baseId, mode) {
+  return mode === 'rnd' ? String(baseId) + TRACK_SEP : String(baseId)
+}
+/** 读取某词库的轨道偏好（默认顺序轨） */
+function getTrackMode(bankId) {
+  var base = baseBankId(bankId)
+  if (!base) return 'seq'
+  try { return wx.getStorageSync(KEYS_TRACK_MODE + base) === 'rnd' ? 'rnd' : 'seq' } catch (e) { return 'seq' }
+}
+/** 设置某词库的轨道偏好 */
+function setTrackMode(bankId, mode) {
+  var base = baseBankId(bankId)
+  if (!base) return
+  try { wx.setStorageSync(KEYS_TRACK_MODE + base, mode === 'rnd' ? 'rnd' : 'seq') } catch (e) {}
+}
+/**
+ * ★ 数据层统一入口：把「词库 id」解析成「实际读写用的轨道 id」
+ *   - 已经是轨道 id（cet4@r）→ 原样返回
+ *   - 该词库当前处于乱序模式 → 返回 cet4@r
+ *   - 否则返回 cet4（顺序轨，原有行为）
+ */
+function resolveId(bankId) {
+  var id = bankId || _currentBankId
+  if (!id) return ''
+  if (isShuffleTrack(id)) return id
+  if (getTrackMode(id) !== 'rnd') return id
+  // ★ 防御：偏好是乱序、但乱序轨数据不存在（被存储清理 / 备份恢复不完整）时
+  //   回落到顺序轨，避免 getStudyPlan() 返回 null 导致"学习计划凭空消失"
+  return get(KEYS.STUDY_PLAN + id + TRACK_SEP) ? (id + TRACK_SEP) : id
+}
+/** 当前实际读写使用的轨道 id（学习页续学点等需要显式 id 的地方用） */
+function getCurrentTrackId() { return resolveId(_currentBankId) }
+/** 当前词库是否处于乱序轨 */
+function isCurrentTrackShuffle() { return isShuffleTrack(resolveId(_currentBankId)) }
+/** 某词库是否已创建乱序轨 */
+function hasShuffleTrack(bankId) {
+  var base = baseBankId(bankId)
+  return !!base && !!get(KEYS.STUDY_PLAN + base + TRACK_SEP)
+}
+/** 取「轨道 id」对应的基础词库的本地词表缓存（乱序轨与顺序轨共用同一份词表数据） */
+function _bankWordsOf(id) {
+  try { return bankStorage.readBank(baseBankId(id) || id) } catch (e) { return null }
+}
+/**
+ * ★ 直接按「轨道 id」读进度（不做 resolveId）
+ *   供跨轨道遍历使用：getAllStudyPlans(true) 会同时返回 cet4 与 cet4@r，
+ *   若再用 getProgress(cet4) 会被解析成乱序轨 → 同一条进度被统计两次。
+ */
+function _progressRaw(id) {
+  if (!id) return {}
+  try { return bankStorage.readChunked(KEYS.PROGRESS + id) || {} } catch (e) { return {} }
+}
 
 // ===== 一次性数据迁移：旧全局 key → 新按词库 key =====
 function migrateOldData() {
@@ -101,8 +187,16 @@ try { migrateOldData() } catch (e) {}
  * @param {string} [bankName] — 词库名称（可选，用于云端恢复时显示友好名称）
  */
 function setCurrentBankId(bankId, bankName) {
-  console.log('[dataManager] setCurrentBankId:', bankId, 'name:', bankName || '(未传)')
-  _currentBankId = bankId || ''
+  // ★ 学习轨道：外部可能传入轨道 id（cet4@r）——统一归一化成基础 id 存入内存/持久化，
+  //   同时把轨道偏好落盘。这样 getCurrentBankId() 始终返回基础 id，
+  //   词库元信息（分包映射/样式/会员权益/AI 内容）不受影响；
+  //   而数据层会通过 resolveId() 自动落到当前轨道上。
+  const rawId = bankId || ''
+  const base = baseBankId(rawId)
+  if (isShuffleTrack(rawId)) setTrackMode(base, 'rnd')
+  console.log('[dataManager] setCurrentBankId:', rawId, '→ base:', base,
+    'track:', getTrackMode(base), 'name:', bankName || '(未传)')
+  _currentBankId = base
 
   // ★ 持久化到 localStorage（杀进程不丢失）
   // ★ qb_current_bank 是轻量元数据：set() 现在失败会 throw，这里主动兜底——
@@ -182,39 +276,77 @@ function debugStorageState() {
 
 // ===== 学习计划 =====
 function getStudyPlan(bankId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   return id ? get(KEYS.STUDY_PLAN + id) : null
+}
+/** ★ 内部：把学习计划写到指定轨道 id（带空间清理重试），不切换当前词库 */
+function _setPlan(id, plan) {
+  try {
+    set(KEYS.STUDY_PLAN + id, plan)
+  } catch (e) {
+    console.error('[dataManager] ❌ 学习计划保存失败:', id, e.message || e)
+    _emergencyCleanup()
+    try { set(KEYS.STUDY_PLAN + id, plan) } catch (e2) { console.error('[dataManager] ❌ 清理后仍无法保存学习计划:', id) }
+  }
 }
 function saveStudyPlan(plan) {
   if (!plan || !plan.bankId) return
-  setCurrentBankId(plan.bankId, plan.bankName)
-  plan.updatedAt = Date.now()
-  try {
-    set(KEYS.STUDY_PLAN + plan.bankId, plan)
-  } catch (e) {
-    console.error('[dataManager] ❌ 学习计划保存失败:', plan.bankId, e.message || e)
-    _emergencyCleanup()
-    try { set(KEYS.STUDY_PLAN + plan.bankId, plan) } catch (e2) { console.error('[dataManager] ❌ 清理后仍无法保存学习计划:', plan.bankId) }
-  }
-}
-function removeStudyPlan(bankId) {
-  const id = bankId || _currentBankId
+  // ★ 学习轨道：把计划的 bankId 归一成「实际写入的轨道 id」，
+  //   避免出现「计划写进顺序轨、进度写进乱序轨」的错位
+  //   （如 exam 页重建计划时传的是基础 id，但当前处于乱序轨）
+  const id = resolveId(plan.bankId)
   if (!id) return
-  remove(KEYS.STUDY_PLAN + id)
-  bankStorage.removeChunked(KEYS.PROGRESS + id)   // ★ P1-5：进度可能分块存储，用 removeChunked 清理主 key + 全部分块
-  remove(KEYS.UNKNOWN_WORDS + id)
-  remove(KEYS.HARD_WORDS + id)   // ★ 清理难词本
-  bankStorage.removeBank(id)     // ★ 删除词库数据（含分块），确保重新下载最新释义
+  plan.bankId = id
+  // 乱序轨保留「乱序·」前缀，便于在 UI / 日志里区分两条轨道
+  if (isShuffleTrack(id) && plan.bankName && plan.bankName.indexOf('乱序·') !== 0) {
+    plan.bankName = '乱序·' + plan.bankName
+  }
+  setCurrentBankId(id, plan.bankName)
+  plan.updatedAt = Date.now()
+  _setPlan(id, plan)
+}
+/** 清掉某词库两条轨道的学习页续学点 */
+function _clearStudySavePoints(base) {
+  try {
+    const keys = wx.getStorageInfoSync().keys || []
+    const p1 = 'qb_study_save_' + base + '_'
+    const p2 = 'qb_study_save_' + base + TRACK_SEP + '_'
+    for (const k of keys) {
+      if (k.indexOf(p1) === 0 || k.indexOf(p2) === 0) wx.removeStorageSync(k)
+    }
+  } catch (e) {}
+}
+/**
+ * 删除学习计划（含学习数据）。
+ * ★ 学习轨道：传入基础 id 时，顺序轨与乱序轨一起清掉 —— 用户视角就是"删除这个词库"
+ */
+function removeStudyPlan(bankId) {
+  const base = baseBankId(bankId || _currentBankId)
+  if (!base) return
+  const ids = [base, base + TRACK_SEP]
+  for (const id of ids) {
+    remove(KEYS.STUDY_PLAN + id)
+    bankStorage.removeChunked(KEYS.PROGRESS + id)   // ★ P1-5：进度可能分块存储，用 removeChunked 清理主 key + 全部分块
+    remove(KEYS.UNKNOWN_WORDS + id)
+    remove(KEYS.HARD_WORDS + id)   // ★ 清理难词本
+  }
+  remove(KEYS_TRACK_MODE + base)
+  _clearStudySavePoints(base)
+  bankStorage.removeBank(base)     // ★ 删除词库数据（含分块），确保重新下载最新释义
   // ★ 清除当前词库记录（如果删除的就是当前词库）
   const cur = get(KEYS.CURRENT_BANK)
-  if (cur && cur.bankId === id) {
+  if (cur && baseBankId(cur.bankId) === base) {
     remove(KEYS.CURRENT_BANK)
     _currentBankId = ''
   }
 }
 
-/** 获取所有词库的学习计划 */
-function getAllStudyPlans() {
+/**
+ * 获取所有词库的学习计划
+ * ★ 学习轨道：默认**不**把乱序轨当成独立词库返回（UI 里它是同一词库的一个开关）；
+ *   打卡/趋势等跨词库统计需要连轨道一起算时传 includeTracks=true。
+ */
+function getAllStudyPlans(includeTracks) {
   try {
     const res = []
     const allKeys = wx.getStorageInfoSync().keys || []
@@ -223,6 +355,7 @@ function getAllStudyPlans() {
       if (k.startsWith(prefix)) {
         const bankId = k.substring(prefix.length)
         if (!bankId) continue
+        if (!includeTracks && isShuffleTrack(bankId)) continue   // ★ 乱序轨不单独出现
         const plan = get(k)
         if (plan) res.push({ bankId, plan })
       }
@@ -233,7 +366,7 @@ function getAllStudyPlans() {
 
 // ===== 单词进度 =====
 function getProgress(bankId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return {}
   // ★ P1-5 修复：大词库进度可能超单 key 1MB（专八 12197 词学到 6000+ 后必超限），
   //   改走 bankStorage 分块读写（readChunked 兼容旧单 key 格式，超 950KB 自动分块）
@@ -246,12 +379,12 @@ function getProgress(bankId) {
 }
 /** ★ 返回某词库所有标记词（progress[wordId].marked===true）的单词面字符串数组。用于语境未掌握词池初始播种（增量同步标记词）。 */
 function getMarkedWords(bankId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return []
   const progress = getProgress(id) || {}
   const wordMap = {}
   try {
-    const bank = bankStorage.readBank(id)
+    const bank = _bankWordsOf(id)
     if (bank && bank.words) bank.words.forEach(w => { if (w && w.id) wordMap[w.id] = w })
   } catch (e) {}
   const list = []
@@ -266,7 +399,7 @@ function getMarkedWords(bankId) {
   return list
 }
 function saveProgress(p, bankId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return
 
   // ★ 确保有学习进度的词才有 modifiedAt（词级合并的时间基准）
@@ -357,10 +490,12 @@ function _emergencyCleanup() {
         const bankId = k.substring('qb_unknown_words_'.length)
         // ★ 修复：保护当前正在学习的词库——删除其生词本会打断进行中的学习流，
         //    且重建后可能丢失「标记/筛选」上下文，故跳过当前词库
-        if (bankId === curCleanBank) continue
+        // ★ 学习轨道：按基础 id 比较，避免把当前词库的乱序轨生词本误删
+        //   （乱序轨的 part 划分与顺序轨一致，被删后重建会错位）
+        if (baseBankId(bankId) === baseBankId(curCleanBank)) continue
         // ★ 保留小词库，只清理大词库
         const LARGE_BANKS = ['ielts', 'toefl', 'cet4', 'cet6', 'ky', 'zhuansi', 'gaokao', 'zhuanba', 'zhuanshengben']
-        if (LARGE_BANKS.includes(bankId)) {
+        if (LARGE_BANKS.includes(baseBankId(bankId))) {
           try {
             const size = (wx.getStorageSync(k) || '').length
             wx.removeStorageSync(k)
@@ -390,7 +525,7 @@ function _emergencyCleanup() {
  * ★ 同时保留全名作为兼容（cloudSync 旧路径仍用全名）
  */
 function getProgressLite(bankId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return {}
   // ★ P1-5：进度可能分块存储，统一走 readChunked
   const prog = bankStorage.readChunked(KEYS.PROGRESS + id) || {}
@@ -435,7 +570,7 @@ function getWordProgress(wordId, bankId) {
   return p[wordId] || null
 }
 function updateWordProgress(wordId, d, bankId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   const p = getProgress(id)
   // ★ 标记修改时间，用于词级合并
   d.modifiedAt = Date.now()
@@ -450,8 +585,9 @@ var _enrichChecked = {}
 
 /** ★ 生词本释义懒自愈：本地生词本缺 meaning/phonetic（旧数据 / 备份恢复未补全）时，
  *  从词库缓存 qb_bank_* 补回并写回，覆盖速刷 / 自测 / 复习等所有入口 */
-function getUnknownWords(bankId) {
-  const id = bankId || _currentBankId
+/** 读取「规范顺序」词表（不按日洗牌）—— 供所有内部写操作使用，避免把洗牌结果写回存储 */
+function _getUnknownWordsRaw(bankId) {
+  const id = resolveId(bankId)
   if (!id) return []
   var words = get(KEYS.UNKNOWN_WORDS + id) || []
   if (words.length > 0 && !_enrichChecked[id]) {
@@ -463,8 +599,20 @@ function getUnknownWords(bankId) {
   }
   return words
 }
+function getUnknownWords(bankId) {
+  const id = resolveId(bankId)
+  if (!id) return []
+  var words = _getUnknownWordsRaw(id)
+  // ★ 乱序轨：份划分保持不动，只把「每份内部」的顺序按当天日期重排。
+  //   同一天内顺序稳定（中途退出/切页/复习/统计完全一致），跨天自动换新顺序；
+  //   只在读取时计算、不落盘 → 零额外存储、零写入失败风险。
+  if (isShuffleTrack(id) && words.length > 0) {
+    words = dailyShuffle.shuffleWithinParts(words, dailyShuffle.dayKey() + '|' + id)
+  }
+  return words
+}
 function saveUnknownWords(w, bankId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return
   // ★ set() 失败会 throw：生词本是核心数据，清理后重试一次，避免静默丢失
   try {
@@ -480,13 +628,13 @@ function saveUnknownWords(w, bankId) {
 /** ★ 生词本释义自愈：从词库缓存补回缺失的 meaning/phonetic 并写回
  *  修复旧数据 / 备份恢复未补全导致的速刷、自测、复习缺释义问题 */
 function enrichUnknownWords(bankId) {
-  var id = bankId || _currentBankId
+  var id = resolveId(bankId)
   if (!id) return { fixed: 0 }
   _enrichChecked[id] = true
   var words = get(KEYS.UNKNOWN_WORDS + id) || []   // 直接读 storage，避免与 getUnknownWords 懒自愈互相触发
   if (!words || words.length === 0) return { fixed: 0 }
   var bank = null
-  try { bank = bankStorage.readBank(id) } catch (e) { return { fixed: 0 } }
+  try { bank = _bankWordsOf(id) } catch (e) { return { fixed: 0 } }
   if (!bank || !bank.words || bank.words.length === 0) return { fixed: 0 }
   var map = {}
   for (var i = 0; i < bank.words.length; i++) {
@@ -525,7 +673,7 @@ function enrichUnknownWords(bankId) {
 
 /** 获取指定 part 的难词列表（返回 unknownWords 中符合条件的词条） */
 function getHardWords(bankId, part) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return []
   const progress = getProgress(id)
   const unknownWords = getUnknownWords(id) || []
@@ -544,7 +692,7 @@ function getHardWordCount(bankId, part) {
 
 /** 检查某词是否为难词 */
 function isHardWord(bankId, part, wordId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return false
   const progress = getProgress(id)
   const wp = progress[wordId]
@@ -555,7 +703,7 @@ function isHardWord(bankId, part, wordId) {
 
 /** ★ 标记难词（设置 marked=true，兼容旧调用） */
 function addHardWord(bankId, part, wordId, failCount) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return
   const progress = getProgress(id)
   const wp = progress[wordId]
@@ -568,7 +716,7 @@ function addHardWord(bankId, part, wordId, failCount) {
 
 /** ★ 移出难词本（取消 marked，兼容旧调用） */
 function removeHardWord(bankId, part, wordId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return
   const progress = getProgress(id)
   const wp = progress[wordId]
@@ -583,10 +731,10 @@ function removeHardWord(bankId, part, wordId) {
 
 // ===== 今日复习单词（用于极速自测）=====
 function getTodayReviewedWords(bankId) {
-  const id = bankId || _currentBankId
+  const id = resolveId(bankId)
   if (!id) return []
   const progress = getProgress(id)
-  const bank = bankStorage.readBank(id)
+  const bank = _bankWordsOf(id)
   if (!bank || !bank.words) return []
 
   const now = new Date()
@@ -630,14 +778,44 @@ const PASS_INTERVALS = {
 //   第2遍（立刻复习）的 30min 原在 study.js 内联，这里统一收口；第3~6遍与 PASS_INTERVALS 一致
 const PASS_OFFSETS = { 2: 30 * 60 * 1000, ...PASS_INTERVALS }
 
+// ★ 学满七遍后不再做统一定时调度：由用户自主选择复习，第 7 遍起不再排期
+const MAX_STAGE = 99   // 上限保护，避免异常数据无限增长
+
 const REVIEW_TYPE_MAP = { 2: '30min', 3: '12h', 4: '36h', 5: '84h', 6: '168h' }
 const REVIEW_LABELS = { '30min': '30分钟', '12h': '12小时', '36h': '36小时', '84h': '84小时', '168h': '168小时' }
+
+/**
+ * ★ 第 stage 遍的"累进间隔"（首次学习后经过多久到期）
+ *   仅覆盖七遍教学法时间轴；stage >= 7（学满七遍）返回 0，表示不再排期
+ */
+function getPassOffset(stage) {
+  return stage <= 6 ? (PASS_OFFSETS[stage] || 0) : 0
+}
+
+/** ★ 复习类型（间隔族）：第6遍及以后统一 168h，用于跳转复习页 */
+function getReviewType(stage) {
+  return REVIEW_TYPE_MAP[stage] || (stage >= 6 ? '168h' : '')
+}
+
+/** ★ 第 round 遍的显示名；round >= 8 动态生成（如"第8遍·168小时复习"） */
+function getRoundLabel(round) {
+  if (round >= 1 && round <= 7) return STAGE_NAMES[round] || ('第' + round + '遍')
+  if (round > 7) return '第' + round + '遍·168小时复习'
+  return STAGE_NAMES[0]
+}
+
+/** ★ 是否已学满七遍（进入"自主复习"阶段，不再统一定时调度） */
+function isExtraRound(stage) {
+  return stage >= 7
+}
 
 function calcNextReview(stage, firstStudyAt) {
   // ★ 修复（审计 复习域 S5）：stage 2（第2遍→第3遍）用 PASS_OFFSETS[2]=30min，
   //   原来只查 PASS_INTERVALS（从 stage 3 起）会导致 stage-2 词返回 0 → 被 reviewCalc 修成"立即到期"，
   //   30 分钟复习被提前到当下
-  const interval = PASS_OFFSETS[stage]
+  // ★ 学满七遍后不再统一调度 → 没有"下一次"时间
+  if (stage >= 7) return 0
+  const interval = getPassOffset(stage)
   if (!interval || !firstStudyAt) return 0
   return firstStudyAt + interval
 }
@@ -654,21 +832,32 @@ function calcNextReview(stage, firstStudyAt) {
  * @param {number} completedAt 本遍实际完成时间
  */
 function calcNextReviewRolling(curStage, firstStudyAt, completedAt) {
+  const nextOffset = getPassOffset(curStage + 1)
+  // ★ 学满七遍后不再统一调度：完成第7遍（curStage>=6）后返回 0，由用户自主复习
+  if (!nextOffset) return 0
   const now = completedAt || Date.now()
   const t0 = firstStudyAt || now
-  const nextOffset = PASS_OFFSETS[curStage + 1]
-  if (!nextOffset) return 0  // 第7遍为终态，无下一遍
-  const curOffset = PASS_OFFSETS[curStage] || 0
+  const curOffset = getPassOffset(curStage) || 0
   const gap = nextOffset - curOffset
   return Math.max(t0 + nextOffset, now + gap)
 }
 
 // ===== 统计（支持指定 bankId）=====
 function getStats(bankId) {
-  const id = bankId || _currentBankId
-  const plan = getStudyPlan(id)
-  const progress = getProgress(id)
-  const words = getUnknownWords(id)
+  return _statsOf(resolveId(bankId))
+}
+/**
+ * ★ 内部：直接按「轨道 id」统计（不经过 resolveId）
+ *   用于 getStats（当前轨道）与 getTrackOverview（两条轨道对照）
+ */
+function _statsOf(id) {
+  if (!id) {
+    return { bankId: '', bankName: '', totalWords: 0, masteredWords: 0, learningWords: 0,
+      totalPercent: 0, stages: [], currentPart: 0, partCount: 10, pendingWords: 0 }
+  }
+  const plan = get(KEYS.STUDY_PLAN + id)
+  const progress = bankStorage.readChunked(KEYS.PROGRESS + id) || {}
+  const words = get(KEYS.UNKNOWN_WORDS + id) || []
   if (!plan || !words.length) {
     return { bankId: id, bankName: '', totalWords: 0, masteredWords: 0, learningWords: 0,
       totalPercent: 0, stages: [], currentPart: 0, partCount: 10 }
@@ -693,6 +882,133 @@ function getStats(bankId) {
     masteredWords: mastered, learningWords: learning,
     pendingWords: sc[0], totalPercent: Math.round((mastered / total) * 100),
     stages, currentPart: plan.currentPart, partCount: plan.partCount
+  }
+}
+
+/* =========================================================================
+ * ★ 乱序学习轨道的创建 / 切换 / 清理
+ * ========================================================================= */
+
+/**
+ * ★ 创建（或同步）「乱序学习轨道」
+ * - 份划分与顺序轨完全一致 —— 两轨学的是同一批词、同样的分份，只有份内顺序不同，
+ *   因此可以互相对照「我是真记住了，还是只记住了位置」
+ * - 进度从 0 开始、完全独立
+ * - 不复制词表数据：与顺序轨共用同一份 qb_bank_<base> 缓存
+ *   已存在时再调用 = 同步份划分（保留已有 stage），用于顺序轨调整份数/补充单词之后
+ * @returns {{success:boolean, bankId?:string, existed?:boolean, count?:number, partCount?:number, error?:string}}
+ */
+function createShuffleTrack(bankId) {
+  const base = baseBankId(bankId || _currentBankId)
+  if (!base) return { success: false, error: '缺少词库' }
+  const trackId = base + TRACK_SEP
+
+  const srcPlan = get(KEYS.STUDY_PLAN + base)
+  if (!srcPlan) return { success: false, error: '该词库还没有学习计划，请先开始学习' }
+  const srcWords = get(KEYS.UNKNOWN_WORDS + base) || []
+  if (!srcWords.length) return { success: false, error: '该词库还没有单词列表' }
+
+  const oldTrackPlan = get(KEYS.STUDY_PLAN + trackId)
+  const existed = !!oldTrackPlan
+  const partCount = srcPlan.partCount || 10
+
+  const words = srcWords.map(function (w) {
+    return {
+      id: w.id, word: w.word, phonetic: w.phonetic, meaning: w.meaning,
+      frq: w.frq || 0, part: w.part || 1
+    }
+  })
+
+  // 进度：首次创建全部 stage=0；已存在则保留（只同步 part 字段）
+  const progress = existed ? (bankStorage.readChunked(KEYS.PROGRESS + trackId) || {}) : {}
+  const alive = {}
+  words.forEach(function (w) {
+    alive[w.id] = true
+    const wp = progress[w.id]
+    if (wp) {
+      wp.wordId = w.id
+      wp.part = w.part
+    } else {
+      progress[w.id] = { wordId: w.id, part: w.part, stage: 0, nextReviewAt: 0, forgottenCount: 0 }
+    }
+  })
+  // 清掉顺序轨里已不存在的单词残留进度
+  Object.keys(progress).forEach(function (id) { if (!alive[id]) delete progress[id] })
+
+  _setPlan(trackId, {
+    bankId: trackId,
+    bankName: '乱序·' + (srcPlan.bankName || base),
+    totalWords: words.length,
+    partCount: partCount,
+    currentPart: existed ? (oldTrackPlan.currentPart || 1) : 1,
+    createdAt: existed ? (oldTrackPlan.createdAt || Date.now()) : Date.now(),
+    updatedAt: Date.now(),
+    sourceBankId: base,
+    isShuffleBank: true,
+    bankVersion: srcPlan.bankVersion
+  })
+  set(KEYS.UNKNOWN_WORDS + trackId, words)
+  try {
+    bankStorage.writeChunked(KEYS.PROGRESS + trackId, progress)
+  } catch (e) {
+    console.error('[dataManager] ❌ 乱序轨进度初始化失败:', e.message || e)
+  }
+
+  console.log('[dataManager] 乱序轨', existed ? '已同步' : '已创建', trackId, words.length, '词 /', partCount, '份')
+  return { success: true, bankId: trackId, existed: existed, count: words.length, partCount: partCount }
+}
+
+/**
+ * ★ 切换某词库的学习轨道
+ * @param {string} bankId 基础词库 id
+ * @param {'seq'|'rnd'} mode
+ */
+function switchTrack(bankId, mode) {
+  const base = baseBankId(bankId || _currentBankId)
+  if (!base) return { success: false, error: '缺少词库' }
+  if (mode === 'rnd') {
+    const r = createShuffleTrack(base)
+    if (!r.success) return r
+    setTrackMode(base, 'rnd')
+    return { success: true, mode: 'rnd', created: !r.existed, bankId: base + TRACK_SEP, count: r.count }
+  }
+  setTrackMode(base, 'seq')
+  return { success: true, mode: 'seq', bankId: base }
+}
+
+/** ★ 删除乱序轨（回到顺序轨，顺序轨数据不受影响） */
+function removeShuffleTrack(bankId) {
+  const base = baseBankId(bankId || _currentBankId)
+  if (!base) return { success: false, error: '缺少词库' }
+  const trackId = base + TRACK_SEP
+  remove(KEYS.STUDY_PLAN + trackId)
+  bankStorage.removeChunked(KEYS.PROGRESS + trackId)
+  remove(KEYS.UNKNOWN_WORDS + trackId)
+  setTrackMode(base, 'seq')
+  try {
+    const p = 'qb_study_save_' + trackId + '_'
+    const keys = wx.getStorageInfoSync().keys || []
+    for (const k of keys) if (k.indexOf(p) === 0) wx.removeStorageSync(k)
+  } catch (e) {}
+  console.log('[dataManager] 乱序轨已删除:', trackId)
+  return { success: true }
+}
+
+/**
+ * ★ 轨道概览（首页轨道切换器用）：两条轨道的进度对照
+ * @returns {{baseId, mode, hasShuffle, today, seq, rnd}}
+ */
+function getTrackOverview(bankId) {
+  const base = baseBankId(bankId || _currentBankId)
+  if (!base) return null
+  const hasShuffle = hasShuffleTrack(base)
+  return {
+    baseId: base,
+    mode: getTrackMode(base),
+    hasShuffle: hasShuffle,
+    seq: _statsOf(base),
+    rnd: hasShuffle ? _statsOf(base + TRACK_SEP) : null,
+    day: dailyShuffle.dayKey()
   }
 }
 
@@ -874,7 +1190,7 @@ function appendUnknownWords(bankId, newWords, newPartCount, freqMode, noShuffle)
   var plan = getStudyPlan(bankId)
   if (!plan) return { success: false, error: '该词库尚无学习计划，请先正常开始学习' }
 
-  var existing = getUnknownWords(bankId) || []
+  var existing = _getUnknownWordsRaw(bankId) || []
   var existingProgress = getProgress(bankId) || {}
   var currentPart = plan.currentPart || 1
   var oldPartCount = plan.partCount || existing.length || 10
@@ -952,7 +1268,7 @@ function appendUnknownWords(bankId, newWords, newPartCount, freqMode, noShuffle)
  * @param {number} partCount 总份数，默认 10
  */
 function reshuffleFromPart(bankId, fromPart = 2, partCount = 10) {
-  const words = getUnknownWords(bankId)
+  const words = _getUnknownWordsRaw(bankId)
   if (!words || words.length === 0) return 0
 
   const progress = getProgress(bankId)
@@ -1016,7 +1332,7 @@ function reshuffleFromPart(bankId, fromPart = 2, partCount = 10) {
 function countUnlearnedWords(bankId) {
   var plan = getStudyPlan(bankId)
   if (!plan) return 0
-  var words = getUnknownWords(bankId)
+  var words = _getUnknownWordsRaw(bankId)
   if (!words || words.length === 0) return 0
   var progress = getProgress(bankId)
   var currentPart = plan.currentPart
@@ -1055,7 +1371,7 @@ function adjustPartCount(bankId, newPartCount, freqMode, noShuffle) {
       return { success: false, error: '新份数不能少于当前份号（' + currentPart + '）' }
     }
 
-    var words = getUnknownWords(bankId)
+    var words = _getUnknownWordsRaw(bankId)
     if (!words || words.length === 0) return { success: false, error: '没有单词数据' }
 
     var progress = getProgress(bankId)
@@ -1121,7 +1437,7 @@ function repairPartition(bankId) {
   if (!plan) return { fixed: 0, reshuffled: 0 }
 
   const { currentPart, partCount } = plan
-  const words = getUnknownWords(bankId)
+  const words = _getUnknownWordsRaw(bankId)
   const progress = getProgress(bankId)
 
   // 每份应有的平均单词数
@@ -1203,7 +1519,7 @@ function dismissExtraReviews(bankId) {
   if (!plan) return 0
 
   const { currentPart, partCount } = plan
-  const words = getUnknownWords(bankId)
+  const words = _getUnknownWordsRaw(bankId)
   const progress = getProgress(bankId)
 
   const stay = []       // 留在 currentPart 的词（stage < 2 的）
@@ -1256,7 +1572,7 @@ function restoreCurrentPart(bankId) {
   if (!plan) return { total: 0, restored: 0 }
 
   const { currentPart, partCount } = plan
-  const words = getUnknownWords(bankId)
+  const words = _getUnknownWordsRaw(bankId)
   const progress = getProgress(bankId)
 
   // 1) 收集 currentPart 及之后所有词，全部重置为 stage 0
@@ -1323,7 +1639,7 @@ function resetCurrentPart(bankId) {
   if (!plan) return { count: 0, stale: 0, staleParts: '' }
 
   const { currentPart, partCount } = plan
-  const words = getUnknownWords(bankId)
+  const words = _getUnknownWordsRaw(bankId)
   let progress = getProgress(bankId)
 
   // 1) 收集 currentPart 及之后的所有词
@@ -1402,7 +1718,7 @@ function resetCurrentPart(bankId) {
 function dedupeUnknownWords(bankId) {
   var id = bankId || _currentBankId
   if (!id) return { fixed: 0 }
-  var words = getUnknownWords(id)
+  var words = _getUnknownWordsRaw(id)
   if (!words || words.length === 0) return { fixed: 0 }
 
   var seen = {}
@@ -1498,7 +1814,7 @@ function exportAllProgress() {
 function exportUnknownWords(bankId) {
   var id = bankId || _currentBankId
   if (!id) return null
-  var unknownWords = getUnknownWords(id)
+  var unknownWords = _getUnknownWordsRaw(id)
   var progress = getProgress(id)
   var result = []
   for (var i = 0; i < unknownWords.length; i++) {
@@ -1752,13 +2068,15 @@ function setDailyGoal(n) {
 
 /** 获取今日已学单词数（新学 + 复习，跨所有词库） */
 function getTodayLearnCount() {
-  var allPlans = getAllStudyPlans()
+  var allPlans = getAllStudyPlans(true)   // ★ 含乱序轨：两条轨道的学习量都是真实学习量
   var now = new Date()
   var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
   var todayEnd = todayStart + 86400000 - 1
   var count = 0
   for (var i = 0; i < allPlans.length; i++) {
-    var progress = getProgress(allPlans[i].bankId)
+    // ★ 用 _progressRaw 直读轨道 id：列表里已同时含 cet4 与 cet4@r，
+    //   再走 getProgress 会把 cet4 解析成乱序轨，导致同一条进度被算两次
+    var progress = _progressRaw(allPlans[i].bankId)
     if (!progress) continue
     for (var id in progress) {
       var wp = progress[id]
@@ -1779,7 +2097,7 @@ function getTodayLearnCount() {
  * @returns {Array<{dateStr, ts, count, newCount, reviewCount}>}
  */
 function getDailyStats(days) {
-  var allPlans = getAllStudyPlans()
+  var allPlans = getAllStudyPlans(true)   // ★ 含乱序轨
   var now = new Date()
   var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
 
@@ -1800,7 +2118,8 @@ function getDailyStats(days) {
 
   // 遍历所有词库的 progress
   for (var j = 0; j < allPlans.length; j++) {
-    var progress = getProgress(allPlans[j].bankId)
+    // ★ 同上：直读轨道 id，避免 cet4 被解析成乱序轨造成重复计数
+    var progress = _progressRaw(allPlans[j].bankId)
     if (!progress) continue
     for (var id in progress) {
       var wp = progress[id]
@@ -2325,7 +2644,7 @@ function _rebuildUnknownWordsFromLocalBank(bankId, progress) {
     // ★ 无 part 信息（新用户/数据丢失）→ 用 splitIntoParts 重新分份，避免全部堆在第一份
     var plan = getStudyPlan(bankId)
     var partCount = (plan && plan.partCount) || 10
-    var parts = splitIntoParts(bank.words, partCount, bankId, 'even')
+    var parts = splitIntoParts(bank.words, partCount, bankId, 'even', true)
     var words2 = []
     parts.forEach(function (partWords, partIdx) {
       partWords.forEach(function (w) {
@@ -2363,7 +2682,7 @@ function createMarkedWordsBank(sourceBankId, partCount, options) {
     if (progress[wordId] && progress[wordId].marked) markedIds.push(wordId)
   }
   if (markedIds.length === 0) {
-    return { success: false, error: '当前词库暂无标记词' }
+    return { success: false, error: '当前词库暂无难词本单词' }
   }
 
   // 2. 从本地词库缓存 + 生词本获取完整单词信息（id/word/phonetic/meaning/frq）
@@ -2380,7 +2699,7 @@ function createMarkedWordsBank(sourceBankId, partCount, options) {
   //   保证功能可用（study 页会再异步从词库补全释义）
   const markedWords = markedIds.map(id => wordMap[id] || { id: id, word: id, phonetic: '', meaning: '', frq: 0 })
   if (markedWords.length === 0) {
-    return { success: false, error: '未找到标记词的完整信息' }
+    return { success: false, error: '未找到难词的完整信息' }
   }
 
   // 3. 新词库 ID（标记词本再次生成时覆盖同一个词本）
@@ -2390,7 +2709,7 @@ function createMarkedWordsBank(sourceBankId, partCount, options) {
   // ★ 在标记词本内再次生成时避免「标记词·标记词·」叠加
   const newBankName = isMarkedSource
     ? ((srcPlan && srcPlan.bankName) || sourceBankId)
-    : ('标记词·' + ((srcPlan && srcPlan.bankName) || sourceBankId))
+    : ('难词本·' + ((srcPlan && srcPlan.bankName) || sourceBankId))
 
   // 4. 份数收敛：至少 1 份，且不超过标记词数（避免空份）
   const total = markedWords.length
@@ -2475,6 +2794,10 @@ function clearAllData() {
 
 module.exports = {
   setCurrentBankId, getCurrentBankId,
+  // ★ 学习轨道（顺序轨 / 乱序轨）
+  TRACK_SEP, isShuffleTrack, baseBankId, getTrackMode, setTrackMode,
+  getCurrentTrackId, isCurrentTrackShuffle, hasShuffleTrack,
+  createShuffleTrack, switchTrack, removeShuffleTrack, getTrackOverview,
   getStudyPlan, saveStudyPlan, removeStudyPlan, getAllStudyPlans,
   getProgress, getProgressLite, saveProgress, getWordProgress, updateWordProgress, getMarkedWords,
   getUnknownWords, saveUnknownWords, enrichUnknownWords,
@@ -2486,6 +2809,8 @@ module.exports = {
   // ★ 精心排版词库列表（学习/导出时保持原序不 shuffle）
   getNoShuffleBanks: function () { return NO_SHUFFLE_BANKS.slice() },
   STAGE_NAMES, REVIEW_TYPE_MAP, REVIEW_LABELS, PASS_INTERVALS,
+  MAX_STAGE,
+  getPassOffset, getReviewType, getRoundLabel, isExtraRound,
   calcNextReview, calcNextReviewRolling, getStats, splitIntoParts, appendUnknownWords,
   reshuffleFromPart, resetCurrentPart,
   countUnlearnedWords, adjustPartCount,

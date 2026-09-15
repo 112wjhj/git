@@ -67,7 +67,7 @@ function simulateFewMarks() {
     return { word: w.word, meaning: w.meaning, markCount: Math.floor(Math.random() * 5) + 1, _debug: true }
   })
   try { wx.setStorageSync('qb_ai_pending_words', marked) } catch (e) { }
-  wx.showToast({ title: '已写入 5 个测试标记词', icon: 'success' })
+  wx.showToast({ title: '已写入 5 个测试难词', icon: 'success' })
   return marked
 }
 
@@ -82,14 +82,14 @@ function simulateManyMarks() {
     }
   })
   try { wx.setStorageSync('qb_ai_pending_words', marked) } catch (e) { }
-  wx.showToast({ title: '已写入 25 个测试标记词', icon: 'success' })
+  wx.showToast({ title: '已写入 25 个测试难词', icon: 'success' })
   return marked
 }
 
 /** 模拟无标记（清空 pending） */
 function simulateNone() {
   try { wx.removeStorageSync('qb_ai_pending_words') } catch (e) { }
-  wx.showToast({ title: '已清空标记词（模拟无标记）', icon: 'success' })
+  wx.showToast({ title: '已清空难词（模拟无标记）', icon: 'success' })
 }
 
 /** 清空所有 _debug 测试数据 */

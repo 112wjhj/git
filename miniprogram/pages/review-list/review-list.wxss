@@ -489,6 +489,64 @@
 }
 .mc-confirm:active { transform: scale(0.97); }
 
+/* ===== 自主复习（学满七遍后自行选份） ===== */
+.free-panel {
+  margin: 0 24rpx 16rpx;
+  padding: 20rpx 24rpx 8rpx;
+  background: var(--color-card);
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  border-left: 4rpx solid #10B981;
+}
+.free-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  margin-bottom: 12rpx;
+}
+.free-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.free-sub {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+.free-part-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding-bottom: 12rpx;
+}
+.free-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 140rpx;
+  padding: 12rpx 20rpx;
+  background: var(--color-fill);
+  border: 1rpx solid var(--color-border);
+  border-radius: 12rpx;
+  transition: transform 120ms ease;
+}
+.free-part-hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-lighter);
+  transform: scale(0.96);
+}
+.free-part-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.free-part-count {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  margin-top: 2rpx;
+}
+
 /* ===== 夜间模式覆盖 ===== */
 .theme-dark .ov-title, .theme-dark .r-card-title, .theme-dark .me-text, .theme-dark .empty-title { color: var(--color-text); }
 .theme-dark .ov-sub, .theme-dark .r-card-stage, .theme-dark .r-progress-time, .theme-dark .hint-done, .theme-dark .empty-desc, .theme-dark .me-arrow, .theme-dark .r-progress-sep, .theme-dark .r-foot-arrow { color: var(--color-text-hint); }
@@ -497,6 +555,10 @@
 .theme-dark .me-count { color: var(--color-warning); }
 .theme-dark .marked-bank-entry { border-left-color: var(--color-primary); }
 .theme-dark .marked-bank-entry .me-count { color: var(--color-primary); }
+.theme-dark .free-panel { border-left-color: var(--color-success); }
+.theme-dark .free-title { color: var(--color-text); }
+.theme-dark .free-sub, .theme-dark .free-part-count { color: var(--color-text-hint); }
+.theme-dark .free-part { border-color: var(--color-border); background: var(--color-fill); }
 .theme-dark .r-progress-text { color: var(--color-text-secondary); }
 .theme-dark .r-card-foot { border-top-color: var(--color-border); }
 .theme-dark .hint-due { color: var(--color-danger); }

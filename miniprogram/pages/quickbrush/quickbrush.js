@@ -79,8 +79,8 @@ Page({
     if (list.length === 0) {
       this.setData({
         showEmpty: true,
-        emptyTitle: this._hardMode ? '暂无难词' : (this._markedMode ? '暂无标记词' : '暂无已学单词'),
-        emptyMsg: this._hardMode ? '连续 2 次点"不记得"的词会进入难词本' : (this._markedMode ? '在学习时点击"没印象"标记单词后再来速刷' : '请先学习这一份的单词再来速刷')
+        emptyTitle: this._hardMode ? '暂无难词' : (this._markedMode ? '暂无难词本单词' : '暂无已学单词'),
+        emptyMsg: this._hardMode ? '连续 2 次点「不记得」的词会进入难词本' : (this._markedMode ? '在学习时点「加入难词本」标记单词后再来速刷' : '请先学习这一份的单词再来速刷')
       })
       return
     }
@@ -110,17 +110,65 @@ Page({
       }
     })
 
-    const titlePrefix = this._hardMode ? '攻坚遍' : (this._markedMode ? '标记词' : '整份词')
+    const titlePrefix = this._hardMode ? '攻坚遍' : (this._markedMode ? '难词' : '整份词')
     this.setData({
       quickWords,
       quickIdx: 0,
       quickTitle: titlePrefix + ' · 速刷 ' + quickWords.length + ' 词',
       showEmpty: false,
     })
+    // ★ 提速（用户反馈"读音读出来太慢"）：速刷页此前无任何预取，每个词都要点击才走网络。
+    //   进入页面即批量预取「播放链接」（preloadAudio 批量查库补 fileID + 批量 getTempFileURL），
+    //   点击时 L1 命中 tempURL → 立即播放，省掉每次 ~300-500ms 的链接请求。
+    //   ★ 成本约束：skipDownload:true 只取链接不下载 mp3（mp3 由用户真听过后的 playWord 落盘），
+    //     且数量收敛到前 10 个（避免用户没听就退出的流量浪费）；批量调用比逐词调用更省资源点。
+    try {
+      var preloadTexts = quickWords.slice(0, 10).map(function (w) { return w.word }).filter(Boolean)
+      if (preloadTexts.length > 0) tts.preloadAndPrefetch(preloadTexts, null, { skipDownload: true }).catch(function () {})
+    } catch (e) {}
     this._play()
   },
 
+  /** ★ 不熟：速刷页的负向信号（智能调度数据采集 + 立刻再刷一次） */
+  onQuickUnfamiliar() {
+    var w = this.data.quickWords[this.data.quickIdx]
+    if (!w || !w.word) return
+    this._quickRating = 0
+    try {
+      var progress = dataManager.getProgress()
+      var wp = progress[w.id]
+      if (wp) {
+        wp.failCount = (wp.failCount || 0) + 1
+        wp.consecutivePass = 0
+        dataManager.saveProgress(progress)
+      }
+    } catch (e) {}
+    try {
+      this._smartRepeatCount = this._smartRepeatCount || {}
+      var count = this._smartRepeatCount[w.id || w.word] || 0
+      if (count < 3) {
+        this._smartRepeatCount[w.id || w.word] = count + 1
+        this.data.quickWords.push(w)
+        wx.showToast({ title: '再刷一次', icon: 'none', duration: 1200 })
+      }
+    } catch (e) {}
+    this.onQuickNext()
+  },
+
   onQuickNext() {
+    // ★ 学习事件流水（智能调度数据采集）：速刷到下一词即一次「记住了」自评
+    try {
+      var cw = this.data.quickWords[this.data.quickIdx]
+      if (cw && cw.word) {
+        require('../../services/reviewEventLog').log({
+          wordId: cw.id || cw.word, word: cw.word,
+          bankId: this.data.currentBankId || '',
+          rating: (this._quickRating === 0) ? 0 : 1,
+          stage: -1, due: 0, durationMs: 0, source: 'quick'
+        })
+      }
+    } catch (e) {}
+    this._quickRating = 1
     const next = this.data.quickIdx + 1
     if (next >= this.data.quickWords.length) {
       // ★ 补签任务模式：刷完 → 执行补签并返回
@@ -178,6 +226,28 @@ Page({
         this._playTimer = setTimeout(function () { tts.playWord(word) }, 100)
       }
     }
+    // ★ 提速：预取后面 5 个词的音频（用户在当前词停留时后台备好，切换时零等待）
+    this._prefetchNext(5)
+  },
+
+  /** ★ 提速：预取后续若干词的音频（tempURL + 后台落盘本地文件） */
+  _prefetchNext: function (count) {
+    try {
+      var list = this.data.quickWords || []
+      var start = (this.data.quickIdx || 0) + 1
+      var words = []
+      for (var i = start; i < Math.min(list.length, start + (count || 5)); i++) {
+        var w = list[i]
+        if (w && w.word) {
+          var txt = w.word.replace(/\(.*?\)/g, '').replace(/[^\w\s'\-]/g, '').trim()
+          if (txt) words.push(txt)
+        }
+      }
+      if (words.length > 0) {
+        tts.preloadAndPrefetch(words, null, { skipDownload: true }).catch(function () {})
+        tts.prefetchLocal(words[0])   // ★ 下一个词预落盘 → 本地播放、零延迟
+      }
+    } catch (e) {}
   },
 
   onPlaySound() {

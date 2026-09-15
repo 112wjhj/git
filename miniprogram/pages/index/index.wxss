@@ -11,11 +11,6 @@
 /* =============================================
    Header
    ============================================= */
-.header {
-  padding: 80rpx 40rpx 40rpx;
-  text-align: center;
-}
-
 .h-brand {
   display: flex;
   justify-content: center;
@@ -38,10 +33,11 @@
 
 .h-title {
   display: block;
-  font-size: 60rpx;
-  font-weight: 800;
+  font-size: 46rpx;
+  font-weight: 700;
   color: var(--color-text);
-  letter-spacing: 6rpx;
+  letter-spacing: 4rpx;
+  text-align: center;
 }
 
 .h-sub {
@@ -289,7 +285,7 @@
 
 .stat-pct {
   font-size: 64rpx;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-primary);
   line-height: 1;
 }
@@ -657,7 +653,7 @@
 }
 .guide-title {
   font-size: 36rpx;
-  font-weight: 800;
+  font-weight: 700;
   text-align: center;
   color: var(--color-text);
   margin-bottom: 12rpx;
@@ -1020,9 +1016,9 @@
    ★ 精简首页新样式
    ============================================= */
 
-/* Header 精简（仅标题） */
-.header { padding: 60rpx 40rpx 32rpx; text-align: center; position: relative; }
-.h-title { font-size: 52rpx; }
+/* Header 精简（标题左上 + 右上设置，紧凑） */
+.header { display: flex; align-items: center; justify-content: space-between; padding: 50rpx 40rpx 6rpx; position: relative; }
+.h-title { font-size: 42rpx; letter-spacing: 4rpx; text-align: left; }
 
 /* ★ 右上角设置入口 */
 .header-settings {
@@ -1041,31 +1037,28 @@
 .header-settings:active { opacity: 0.7; }
 .header-settings-icon { width: 40rpx; height: 40rpx; }
 
-/* ★ 顶部词库切换器 */
+/* ★ 顶部词库切换器（沉浸式：无白卡，直接坐在背景上） */
 .bank-switcher {
   display: flex;
   align-items: center;
-  gap: 16rpx;
-  margin: 0 32rpx 24rpx;
+  gap: 14rpx;
+  margin: 6rpx 32rpx 0;
 }
 .bs-current {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 12rpx;
-  padding: 20rpx 28rpx;
-  background: var(--color-card);
-  border-radius: 16rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.04);
+  gap: 10rpx;
+  padding: 8rpx 4rpx;
 }
-.bs-current:active { background: var(--color-bg-warm); }
-.bs-icon { font-size: 36rpx; flex-shrink: 0; }
+.bs-current:active { opacity: 0.7; }
+.bs-icon { font-size: 28rpx; flex-shrink: 0; }
 .bs-name {
   flex: 1;
   min-width: 0;
-  font-size: 30rpx;
-  font-weight: 600;
+  font-size: 28rpx;
+  font-weight: 700;
   color: var(--color-text);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1103,6 +1096,121 @@
 }
 .bs-add:active { background: var(--color-primary-lighter); }
 
+/* ===== ★ 主卡（方案A：当前份 + 掌握度大数字 + 进度条 + 主按钮） ===== */
+.main-card {
+  margin: 16rpx 32rpx 0;
+  padding: 28rpx 30rpx 26rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(160deg, #FFFFFF 0%, #F4F3FF 100%);
+  border: 1rpx solid rgba(199, 210, 254, 0.6);
+  box-shadow: 0 8rpx 24rpx rgba(79, 70, 229, 0.1);
+}
+.mc-head { display: flex; align-items: baseline; gap: 14rpx; flex-wrap: wrap; }
+.mc-title { font-size: 32rpx; font-weight: 700; color: var(--color-text); }
+.mc-em { color: var(--color-primary); }
+.mc-sub { font-size: 24rpx; color: var(--color-text-secondary); }
+.mc-stats { display: flex; align-items: baseline; gap: 14rpx; margin-top: 18rpx; }
+.mc-big { font-size: 62rpx; font-weight: 700; color: var(--color-primary-dark); line-height: 1; font-variant-numeric: tabular-nums; }
+.mc-big-pct { font-size: 30rpx; }
+.mc-stats-info { display: flex; flex-direction: column; gap: 4rpx; }
+.mc-stats-lbl { font-size: 20rpx; color: var(--color-text-hint); }
+.mc-stats-val { font-size: 26rpx; font-weight: 700; color: var(--color-text-secondary); }
+.mc-wordlist {
+  margin-left: auto;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+}
+.mc-wordlist:active { background: var(--color-primary-light); }
+.mc-bar { margin-top: 14rpx; height: 12rpx; background: var(--color-divider); border-radius: 6rpx; overflow: hidden; }
+.mc-fill { height: 100%; background: linear-gradient(90deg, var(--color-primary) 0%, #818CF8 100%); border-radius: 6rpx; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.mc-meta { display: flex; justify-content: space-between; margin-top: 10rpx; font-size: 20rpx; color: var(--color-text-hint); }
+.mc-minis { display: flex; align-items: center; gap: 12rpx; margin-top: 16rpx; flex-wrap: wrap; }
+.mc-mini {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: var(--color-card);
+  border: 1rpx solid var(--color-divider);
+  border-radius: 12rpx;
+  padding: 10rpx 20rpx;
+}
+.mc-mini:active { background: var(--color-fill); }
+.mc-mini-plain { margin-left: auto; color: var(--color-text-hint); border-color: transparent; background: transparent; }
+.mc-go {
+  margin-top: 18rpx;
+  height: 86rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  border-radius: 48rpx;
+  box-shadow: 0 8rpx 24rpx rgba(79, 70, 229, 0.32);
+}
+.mc-go:active { transform: scale(0.98); }
+.mc-go.ghost {
+  background: var(--color-card);
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary-lighter);
+  box-shadow: none;
+}
+
+/* ===== ★ 待复习横带 ===== */
+.review-band {
+  margin: 14rpx 32rpx 0;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 16rpx 22rpx;
+  background: var(--color-card);
+  border-radius: 18rpx;
+  box-shadow: var(--shadow-card);
+}
+.rb-icon { opacity: 0.6; flex-shrink: 0; }
+.rb-info { flex: 1; min-width: 0; }
+.rb-title { display: block; font-size: 27rpx; font-weight: 700; color: var(--color-text); }
+.rb-desc { display: block; font-size: 21rpx; color: var(--color-text-hint); margin-top: 3rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-action { font-size: 25rpx; font-weight: 700; color: var(--color-primary-dark); background: var(--color-primary-light); border-radius: 999rpx; padding: 10rpx 22rpx; flex-shrink: 0; }
+
+/* ===== ★ 学习轨道切换（顺序 / 乱序）：两段小卡 ===== */
+.track-row {
+  display: flex;
+  gap: 14rpx;
+  margin: 14rpx 32rpx 0;
+}
+.tr-seg {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13rpx 22rpx;
+  background: var(--color-card);
+  border-radius: 14rpx;
+  box-shadow: var(--shadow-card);
+  transition: background 0.15s;
+}
+.tr-name { font-size: 25rpx; font-weight: 600; color: var(--color-text-secondary); }
+.tr-pct { font-size: 22rpx; color: var(--color-text-hint); font-variant-numeric: tabular-nums; }
+.tr-seg.on { background: var(--color-primary-light); border: 1rpx solid var(--color-primary-lighter); }
+.tr-seg.on .tr-name { color: var(--color-primary-dark); font-weight: 700; }
+.tr-seg.on .tr-pct { color: var(--color-primary); }
+.track-hint {
+  display: block;
+  margin: 10rpx 36rpx 0;
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+
 /* ===== 标记词复习入口 ===== */
 .marked-review-entry { margin: 0 32rpx 16rpx; }
 .mre-card { display: flex; align-items: center; gap: 16rpx; padding: 20rpx 28rpx; background: var(--color-success-light); border: 1rpx solid #BBF7D0; border-radius: 16rpx; transition: background 0.15s; }
@@ -1113,151 +1221,6 @@
 .mre-desc { font-size: 22rpx; color: var(--color-text-secondary); display: block; margin-top: 4rpx; }
 .mre-arrow { font-size: 28rpx; color: #16A34A; flex-shrink: 0; }
 
-/* ★ 双按钮并排：开始学习 + 待复习（用 grid 强制并排，避免 flex 在某些场景失效） */
-.hero-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20rpx;
-  margin: 0 32rpx 24rpx;
-}
-.hero-card {
-  padding: 32rpx 20rpx 24rpx;
-  background: var(--color-bg);
-  border-radius: 20rpx;
-  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.06);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.hero-left {
-  background: linear-gradient(135deg, #DFE7FF 0%, #C9D4FF 100%);
-  border: 2rpx solid #A5B4FC;
-}
-.hero-right {
-  background: linear-gradient(135deg, #FDEBD2 0%, #FBD9A9 100%);
-  border: 2rpx solid #F5C477;
-}
-.hero-emoji {
-  font-size: 52rpx;
-  /* ★ 固定行盒高度：emoji 字形在 iOS 上常超出 font-size 渲染，固定高度保证与图片图标严格等高 */
-  line-height: 52rpx;
-  height: 52rpx;
-  margin-bottom: 16rpx;
-}
-/* ★ 图片版卡片图标：与文字 emoji（.hero-emoji 52rpx + 16rpx 间距）等高，
-     保证左右卡片的标题行/按钮行严格平行对齐 */
-.hero-emoji-img {
-  width: 52rpx;
-  height: 52rpx;
-  margin-right: 0;
-  margin-bottom: 16rpx;
-}
-.hero-title {
-  display: block;
-  font-size: 30rpx;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 8rpx;
-}
-.hero-sub {
-  display: block;
-  font-size: 22rpx;
-  color: var(--color-text-secondary);
-  margin-bottom: 20rpx;
-  line-height: 1.4;
-}
-.hero-meta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  /* ★ 与左侧 hero-mini-actions 实际行高一致（mini-btn 内含 40rpx 图标 + 12rpx 内边距 + 2rpx 边框 ≈ 54rpx），
-     保证左右卡片按钮行平行 */
-  min-height: 54rpx;
-  font-size: 20rpx;
-  color: var(--color-text-hint);
-  margin-bottom: 16rpx;
-  line-height: 1.4;
-}
-
-/* ★ 单独按钮（状态4、右侧待复习卡片）：紧跟内容，不用 margin-top:auto 避免空白 */
-
-.hero-btn {
-  width: 100%;
-  text-align: center;
-  padding: 18rpx 0;
-  background: linear-gradient(135deg, var(--color-primary), #8B5CF6);
-  color: #fff;
-  font-size: 28rpx;
-  font-weight: 600;
-  border-radius: 40rpx;
-  letter-spacing: 2rpx;
-  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.25);
-}
-.hero-btn:active { transform: scale(0.97); }
-.hero-btn.review {
-  background: linear-gradient(135deg, #F59E0B, #F97316);
-  box-shadow: 0 4rpx 12rpx rgba(245, 158, 11, 0.25);
-}
-.hero-btn.ghost {
-  background: var(--color-card);
-  color: var(--color-primary);
-  border: 2rpx solid var(--color-primary-lighter);
-  box-shadow: none;
-}
-.hero-btn.ghost:active { background: var(--color-bg); }
-.hero-btn.disabled {
-  background: var(--color-fill);
-  color: var(--color-text-placeholder);
-  border: none;
-  box-shadow: none;
-}
-
-/* ★ 小标签行：水平排列，与右侧 hero-meta 同行对应 */
-.hero-mini-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16rpx;
-  width: 100%;
-  min-height: 44rpx;
-  margin-bottom: 16rpx;
-}
-
-/* 小药丸按钮（速刷/自测）：不抢主按钮视觉权重 */
-.mini-btn {
-  font-size: 22rpx;
-  color: var(--color-primary);
-  padding: 6rpx 20rpx;
-  background: var(--color-bg);
-  border-radius: 20rpx;
-  border: 1rpx solid var(--color-primary-light);
-  line-height: 1.4;
-}
-.mini-btn:active { background: var(--color-primary-light); transform: scale(0.95); }
-.mini-btn.alt {
-  color: #F97316;
-  background: var(--color-warning-light);
-  border-color: #FED7AA;
-}
-.mini-btn.alt:active { background: var(--color-warning-light); }
-
-.hero-more {
-  margin: 0 32rpx 40rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24rpx;
-  color: var(--color-text-hint);
-}
-.hero-more-item {
-  display: flex;
-  align-items: center;
-  padding: 8rpx 16rpx;
-}
-.hero-more-item:active { color: var(--color-primary); }
-
 /* ★ 复习列表单行 */
 .r-body { flex: 1; }
 .r-line {
@@ -1266,35 +1229,7 @@
   line-height: 1.5;
 }
 .r-item.due .r-line { color: var(--color-danger); }
-
-/* ★ 底部进度小字 */
-.progress-foot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16rpx;
-  margin: 0 32rpx 32rpx;
-  padding: 20rpx 24rpx;
-  background: var(--color-card);
-  border-radius: 16rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
-}
-.pf-text {
-  flex: 1;
-  text-align: center;
-  font-size: 24rpx;
-  color: var(--color-text-secondary);
-}
-.pf-link {
-  font-size: 24rpx;
-  font-weight: 600;
-  color: var(--color-primary);
-  background: var(--color-primary-light);
-  padding: 6rpx 20rpx;
-  border-radius: 16rpx;
-  flex-shrink: 0;
-}
-.pf-link:active { background: var(--color-primary-lighter); }
+/* （旧 hero 双卡/progress-foot 样式已随方案A 主卡改版移除） */
 
 /* ============================================================
    ★★ 首页平板适配（≥768px）★★
@@ -1327,29 +1262,36 @@
   .bs-arrow { font-size: 14px; }
   .bs-add { width: 36px; height: 36px; line-height: 34px; font-size: 22px; border-radius: 8px; }
 
-  /* ★ 双按钮并排（确保等高对齐） */
-  .hero-row { gap: 12px; margin: 0 16px 16px; }
-  .hero-card { padding: 16px 10px 12px; border-radius: 10px; }
-  .hero-emoji { font-size: 26px; line-height: 26px; height: 26px; margin-bottom: 8px; }
-  .hero-emoji-img { width: 26px; height: 26px; margin-bottom: 8px; }
-  .hero-title { font-size: 15px; margin-bottom: 4px; }
-  .hero-sub { font-size: 11px; margin-bottom: 10px; }
-  .hero-meta { min-height: 22px; font-size: 10px; margin-bottom: 8px; }
-  .hero-btn { padding: 9px 0; font-size: 14px; border-radius: 20px; letter-spacing: 1px; }
+  /* ★ 学习轨道切换器（两段小卡） */
+  .track-row { gap: 8px; margin: 10px 16px 0; }
+  .tr-seg { padding: 8px 12px; border-radius: 8px; }
+  .tr-name { font-size: 13px; }
+  .tr-pct { font-size: 11px; }
+  .track-hint { font-size: 11px; margin: 6px 18px 0; }
 
-  /* ★ 速刷/自测小按钮（确保并排不换行；内含图标同步缩小到 14px，与右侧 meta 行 22px 等高） */
-  .hero-mini-actions { gap: 8px; min-height: 22px; margin-bottom: 8px; flex-wrap: nowrap; }
-  .mini-btn { font-size: 11px; padding: 3px 10px; border-radius: 10px; white-space: nowrap; }
-  .mini-btn .btn-icon { width: 14px; height: 14px; margin-right: 2px; }
+  /* ★ 主卡 */
+  .main-card { margin: 12px 16px 0; padding: 18px; border-radius: 14px; }
+  .mc-head { gap: 8px; }
+  .mc-title { font-size: 17px; }
+  .mc-sub { font-size: 12px; }
+  .mc-stats { margin-top: 14px; gap: 10px; }
+  .mc-big { font-size: 38px; }
+  .mc-big-pct { font-size: 16px; }
+  .mc-stats-lbl { font-size: 10px; }
+  .mc-stats-val { font-size: 13px; }
+  .mc-wordlist { font-size: 12px; padding: 5px 12px; }
+  .mc-bar { margin-top: 10px; height: 7px; border-radius: 4px; }
+  .mc-meta { margin-top: 6px; font-size: 10px; }
+  .mc-minis { gap: 8px; margin-top: 12px; }
+  .mc-mini { font-size: 12px; padding: 5px 10px; border-radius: 7px; }
+  .mc-mini .btn-icon-sm { width: 13px; height: 13px; }
+  .mc-go { margin-top: 14px; height: 48px; font-size: 17px; border-radius: 24px; }
 
-  /* 调整份数 / 学习伙伴入口 */
-  .hero-more { margin: 0 16px 20px; font-size: 12px; }
-  .hero-more-item { padding: 4px 8px; }
-
-  /* ★ 底部进度小字（居中） */
-  .progress-foot { margin: 0 16px 16px; padding: 10px 12px; gap: 8px; border-radius: 8px; }
-  .pf-text { font-size: 12px; }
-  .pf-link { font-size: 12px; padding: 4px 8px; border-radius: 8px; }
+  /* ★ 待复习横带 */
+  .review-band { margin: 10px 16px 0; padding: 11px 13px; border-radius: 11px; }
+  .rb-title { font-size: 14px; }
+  .rb-desc { font-size: 11px; }
+  .rb-action { font-size: 12.5px; padding: 6px 12px; }
 
   /* 空状态 */
   .empty-state { padding: 60px 20px; }
@@ -1382,7 +1324,7 @@
   .ap-sheet { max-width: 500px; margin: 0 auto; }
 
   /* 份数调整弹窗内的按钮 */
-  .hero-more { text-align: center; }
+  .mc-mini-plain { margin-left: auto; }
 }
 
 /* ===== ★ 词库切换弹窗 ===== */
@@ -1399,10 +1341,11 @@
 .bss-cancel { margin-top: 16rpx; padding: 24rpx; text-align: center; font-size: 30rpx; color: var(--color-text-hint); border-top: 1rpx solid var(--color-divider); }
 
 
-/* ★ 夜间模式：首页 hero 卡片浅色渐变 → 深色渐变 */
-.theme-dark .hero-card { background: linear-gradient(160deg, var(--color-card) 0%, var(--color-bg-warm) 100%); }
-.theme-dark .hero-left { background: linear-gradient(160deg, var(--color-card) 0%, var(--color-primary-light) 100%); }
-.theme-dark .hero-right { background: linear-gradient(160deg, var(--color-card) 0%, var(--color-warning-light) 100%); }
+/* ★ 夜间模式：首页主卡/待复习横带/轨道小卡 */
+.theme-dark .main-card { background: linear-gradient(160deg, var(--color-card) 0%, var(--color-bg-warm) 100%); border-color: var(--color-border); }
+.theme-dark .mc-bar { background: rgba(139, 147, 248, 0.18); }
+.theme-dark .review-band { background: var(--color-card); }
+.theme-dark .tr-seg.on { background: var(--color-primary-light); }
 
 /* ★ 夜间模式：语义色文字/边框（警示/成功/复习卡片）提亮，浅色值保持日间不变 */
 .theme-dark .comeback-banner { border-color: var(--color-warning); }

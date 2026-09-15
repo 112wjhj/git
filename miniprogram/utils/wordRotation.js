@@ -61,6 +61,16 @@ function saveRotationData(bankId, data) {
   try { wx.setStorageSync(getKey(bankId), data) } catch (e) {}
 }
 
+/** 只读：读取轮换数据，不创建、不写回。不存在返回 null */
+function peekRotationData(bankId) {
+  try {
+    var data = wx.getStorageSync(getKey(bankId))
+    return data || null
+  } catch (e) {
+    return null
+  }
+}
+
 /** 生成文章后，将使用的单词标记为已使用 */
 function markWordsAsUsed(bankId, words) {
   var data = getRotationData(bankId, [])
@@ -117,6 +127,7 @@ function getProgressFromData(data) {
 
 module.exports = {
   getRotationData: getRotationData,
+  peekRotationData: peekRotationData,
   markWordsAsUsed: markWordsAsUsed,
   getProgress: getProgress
 }

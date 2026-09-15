@@ -1,5 +1,5 @@
 .page {
-  min-height: 100vh;
+  height: 100vh;  /* ★ 固定高度：内部滚动（原 min-height 使 scroll-view 被撑开，scrolltolower 永不触发） */
   background: var(--color-bg);
   display: flex;
   flex-direction: column;
@@ -226,7 +226,8 @@
 /* ===== 词表滚动区 ===== */
 .wlist {
   flex: 1;
-  padding: 16rpx 28rpx 40rpx;
+  height: 0;  /* ★ 配合父容器固定高度，滚动区受限 */
+  padding: 16rpx 28rpx 0;
 }
 
 /* ---- 行 ---- */
@@ -325,8 +326,8 @@
 
 /* 右列：释义 */
 .w-mean-col {
-  width: 60%;
-  flex-shrink: 0;
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -606,3 +607,21 @@
 .theme-dark .quick-phonetic, .theme-dark .quick-pos, .theme-dark .quick-rest { color: var(--color-text-hint); }
 .theme-dark .quick-hint-text { color: var(--color-primary); }
 .theme-dark .qbtn-prev { color: var(--color-text-secondary); border-color: var(--color-fill-hover); }
+
+/* ★ 行右侧标记/取消标记按钮（利用单词行右侧留白） */
+.w-mark-btn {
+  flex-shrink: 0;
+  align-self: center;
+  margin-left: 12rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  background: transparent;
+  border: 1rpx solid var(--color-border);
+}
+.w-mark-btn.on {
+  color: var(--color-warning-dark);
+  background: var(--color-warning-light);
+  border-color: var(--color-warning-light);
+}

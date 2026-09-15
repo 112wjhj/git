@@ -22,6 +22,36 @@ async function _getFileIDPrefix() {
   return _fileIDPrefix
 }
 
+// ★ 云成本审计：模块级缓存「已解析的词库数据」。
+//   原来每个分块请求都会把整份词库文件完整下载 + JSON.parse 一遍
+//   （zhuanba 5 块 = 5 × 2.07MB 下载与解析），热实例内完全没必要重复。
+//   TTL 10 分钟：词库数据修订由前端版本号机制（BANK_DATA_VERSION / BANK_CACHE_VERSIONS）
+//   触发重新下载，因此缓存短暂过期不会导致用户拿到旧数据。
+const _bankCache = {}
+const BANK_CACHE_TTL = 10 * 60 * 1000
+const BANK_CACHE_MAX = 3   // ★ 只保留最近 3 个词库，避免热实例内存无限增长
+
+async function _loadBankData(fileID, bankId) {
+  const hit = _bankCache[bankId]
+  if (hit && hit.fileID === fileID && (Date.now() - hit.ts) < BANK_CACHE_TTL) {
+    hit.ts = Date.now()
+    console.log('[getBank] 命中内存缓存:', bankId)
+    return hit.data
+  }
+  const res = await cloud.downloadFile({ fileID })
+  if (res.statusCode !== 200) throw new Error('状态码 ' + res.statusCode)
+  const data = JSON.parse(res.fileContent.toString('utf8'))
+  const keys = Object.keys(_bankCache)
+  if (keys.length >= BANK_CACHE_MAX) {
+    // 淘汰最久未使用的那个
+    let oldest = keys[0]
+    for (const k of keys) if ((_bankCache[k].ts || 0) < (_bankCache[oldest].ts || 0)) oldest = k
+    delete _bankCache[oldest]
+  }
+  _bankCache[bankId] = { ts: Date.now(), fileID: fileID, data: data }
+  return data
+}
+
 exports.main = async (event) => {
   const { bankId, chunkIndex, fileID: eventFileID } = event
   if (!bankId) return { ok: false, error: '缺少 bankId' }
@@ -39,12 +69,7 @@ exports.main = async (event) => {
     }
     console.log('[getBank] 下载 →', fileID)
 
-    const res = await cloud.downloadFile({ fileID })
-    if (res.statusCode !== 200) {
-      return { ok: false, error: '状态码 ' + res.statusCode }
-    }
-    const content = res.fileContent.toString('utf8')
-    const data = JSON.parse(content)
+    const data = await _loadBankData(fileID, bankId)
     const allWords = data.words || []
     const totalCount = allWords.length
     const totalChunks = Math.ceil(totalCount / CHUNK_SIZE)

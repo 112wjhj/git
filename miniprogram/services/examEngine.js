@@ -372,7 +372,15 @@ function createExamPage(sharePath) {
     const words = this._words
     const nextIdx = this.data.wordIndex + 1
     if (nextIdx < this.data.totalWords && words && words[nextIdx]) {
-      ttsService.prefetch(words[nextIdx].word)
+      // ★ 云成本审计：原来逐词单条 prefetch（每词 1 次 getTempFileURL 或 DB 读），
+      //   改为与学习页一致的批量窗口：每 5 个词一次，窗口滚到头才补一次。
+      const from = this._prefetchFrom || 0
+      if (nextIdx < from) return  // 本窗口已预取过
+      const win = words.slice(nextIdx, nextIdx + 5).map(w => w && w.word).filter(Boolean)
+      if (!win.length) return
+      this._prefetchFrom = nextIdx + 5
+      ttsService.preloadAndPrefetch(win, null, { skipDownload: true }).catch(() => {})
+      ttsService.prefetchLocal(win[0])
     }
   },
 
@@ -382,6 +390,14 @@ function createExamPage(sharePath) {
     const { wordIndex, totalWords, rememberedCount } = this.data
     const words = this._words
     const word = words[wordIndex]
+    // ★ 学习事件流水（智能调度数据采集）：自测/考试页的「认识」也是一次回忆尝试
+    try {
+      require('./reviewEventLog').log({
+        wordId: word && word.id, word: word && word.word,
+        bankId: this.data.bankId || this.data.currentBankId || '',
+        rating: 1, stage: -1, due: 0, durationMs: 0, source: 'exam'
+      })
+    } catch (e) {}
     this._history = this._history || []
     // ★ 只存精简字段（word 必须记录：词表批量标记的勾选预填依赖 h.word，审计 S1）
     this._history.push({ action: 'remember', word: word ? word.word : '' })
@@ -413,6 +429,14 @@ function createExamPage(sharePath) {
     const words = this._words
     this._unknownWords = this._unknownWords || []
     const word = words[wordIndex]
+    // ★ 学习事件流水（智能调度数据采集）：自测/考试页的「不认识」也是一次回忆尝试
+    try {
+      require('./reviewEventLog').log({
+        wordId: word && word.id, word: word && word.word,
+        bankId: this.data.bankId || this.data.currentBankId || '',
+        rating: 0, stage: -1, due: 0, durationMs: 0, source: 'exam'
+      })
+    } catch (e) {}
     // ★ 只存精简字段：完整词对象（含 example/etymText/syllables）随筛选进度平方增长，是 SAVE_KEY 超 1MB 的元凶
     this._unknownWords.push(this._slimWord(word))
 
@@ -605,11 +629,16 @@ function createExamPage(sharePath) {
     this._updateCurrentExample()
   },
 
-  /** 按需查询当前单词例句（公共例句库云函数） */
+  /** 例句：词库自带例句（真题例句）优先，否则查公共词典例句库 */
   _updateCurrentExample() {
     const cw = this.data.currentWord
     if (!cw || !cw.word) {
       this.setData({ exampleEn: '', exampleZh: '' })
+      return
+    }
+    // ★ 词库自带例句：随词库数据下发，直接显示，无需联网
+    if (cw.example) {
+      this.setData({ exampleEn: cw.example, exampleZh: cw.exampleZh || '' })
       return
     }
     this.setData({ exampleEn: '', exampleZh: '' })
@@ -627,6 +656,71 @@ function createExamPage(sharePath) {
 
   // ===== ★ 跳过筛选，直接开始 =====
 
+  // ===== ★ 「认识」筛选记录（qb_filter_known_<bankId>）=====
+  // 背景：用户筛选到一半点「跳过筛选」时，原实现会把全部单词塞进学习计划 ——
+  //       等于把刚刚一个个点掉（标为认识）的词又捡回来，筛选白做。
+  //       现在把「认识」的词持久化记录下来：跳过时排除它们，且下次筛选/查看仍可沿用。
+  // 说明：qb_ 前缀的 key 在云备份白名单内（backupService 默认备份 qb_*），换手机不丢。
+  _knownKey() {
+    return 'qb_filter_known_' + (this.data.bankId || this.data.currentBankId || 'default')
+  },
+  _loadKnownRecord() {
+    try {
+      var raw = wx.getStorageSync(this._knownKey())
+      var arr = typeof raw === 'string' ? JSON.parse(raw) : raw
+      return Array.isArray(arr) ? arr : []
+    } catch (e) { return [] }
+  },
+  _saveKnownRecord(list) {
+    try { wx.setStorageSync(this._knownKey(), JSON.stringify(list || [])) } catch (e) {}
+  },
+  /** 本次筛选里被标为「认识」的词（含词表批量标记的结果，都记在 _history 里） */
+  _collectSessionKnown() {
+    var out = []
+    var seen = {}
+    var byWord = {}
+    var list = this._words || []
+    for (var i = 0; i < list.length; i++) { if (list[i] && list[i].word) byWord[list[i].word] = list[i] }
+    var hist = this._history || []
+    for (var j = 0; j < hist.length; j++) {
+      var h = hist[j]
+      if (!h || h.action !== 'remember') continue
+      var txt = (typeof h.word === 'string') ? h.word : ((h.word && h.word.word) || '')
+      if (!txt || seen[txt]) continue
+      seen[txt] = 1
+      var w = byWord[txt]
+      out.push({
+        id: (w && w.id) || txt,
+        word: txt,
+        phonetic: (w && w.phonetic) || '',
+        meaning: (w && w.meaning) || '',
+        t: Date.now()
+      })
+    }
+    return out
+  },
+  /** 把本次「认识」的词并入记录，返回 { set, total, added, prev } */
+  _persistSessionKnown() {
+    var prev = this._loadKnownRecord()
+    var merged = prev.slice()
+    var set = {}
+    for (var i = 0; i < merged.length; i++) {
+      var k = String(merged[i].word || '').toLowerCase()
+      if (k) set[k] = 1
+    }
+    var session = this._collectSessionKnown()
+    var added = 0
+    for (var j = 0; j < session.length; j++) {
+      var kk = String(session[j].word || '').toLowerCase()
+      if (!kk || set[kk]) continue
+      set[kk] = 1
+      merged.push(session[j])
+      added++
+    }
+    if (added) this._saveKnownRecord(merged)
+    return { set: set, total: merged.length, added: added, prev: prev, merged: merged }
+  },
+
   /** ★ 跳过筛选：把全部单词标为不认识，弹份数选择器 */
   onSkipToStudy() {
     var words = this._words
@@ -640,7 +734,11 @@ function createExamPage(sharePath) {
       var self = this
       wx.showModal({
         title: '跳过筛选',
-        content: '将放弃当前筛选，把全部 ' + words.length + ' 个单词直接加入学习计划。',
+        content: (function (n) {
+          return n > 0
+            ? '已经筛掉的 ' + n + ' 个「认识」单词会记录下来、不再加入学习计划；其余单词直接加入。'
+            : '将把全部 ' + words.length + ' 个单词直接加入学习计划。'
+        })(self._collectSessionKnown().length),
         confirmText: '跳过筛选',
         cancelText: '继续筛选',
         success: function (res) {
@@ -656,13 +754,21 @@ function createExamPage(sharePath) {
   _doSkipToStudy(words) {
     // ★ 修复（审计 核心问题4）：快照跳过前的筛选状态，取消份数选择器时还原，
     //   避免"跳过→取消"后 _unknownWords 被全部词污染（继续点认识/不认识计数错乱）
+    // ★ 先把本次筛掉的「认识」词持久化（含此前记录），跳过时它们不再进入学习计划
+    var known = this._persistSessionKnown()
     this._skipSnapshot = {
       unknownWords: (this._unknownWords || []).slice(),
       history: (this._history || []).slice(),
       rememberedCount: this.data.rememberedCount || 0,
-      forgottenCount: this.data.forgottenCount || 0
+      forgottenCount: this.data.forgottenCount || 0,
+      knownRecord: known.prev            // ★ 取消份数选择时回滚「认识」记录
     }
-    this._unknownWords = words.map(function (w) {
+    var knownSet = known.set
+    var skippedKnown = 0
+    this._unknownWords = words.filter(function (w) {
+      if (knownSet[String(w && w.word || '').toLowerCase()]) { skippedKnown++; return false }
+      return true
+    }).map(function (w) {
       return {
         id: w.id, word: w.word, phonetic: w.phonetic,
         meaning: w.meaning, frq: w.frq || 0
@@ -675,13 +781,18 @@ function createExamPage(sharePath) {
       unknownCount: this._unknownWords.length,
       showPartPicker: true
     })
-    console.log('[exam] 跳过筛选，全部单词加入学习计划:', this._unknownWords.length)
+    console.log('[exam] 跳过筛选：已认识记录', known.total, '词（本次新增', known.added, '），其中', skippedKnown, '词被排除 | 加入计划', this._unknownWords.length, '词')
   },
 
   // ===== ★ 份数选择器（使用独立组件，catch:tap 防冒泡） =====
 
   /** 点击"开始学习"→ 弹出份数选择器组件 */
   onShowPartPicker() {
+    // ★ 与「跳过筛选」保持一致：正常筛完时也把本次「认识」的词记录下来（避免只有跳过的场景才有记录）
+    try {
+      var knownRec = this._persistSessionKnown()
+      if (knownRec.added) console.log('[exam] 筛选完成：新增「认识」记录', knownRec.added, '词，累计', knownRec.total, '词')
+    } catch (e) {}
     var unknownWords = this._unknownWords || []
     if (unknownWords.length === 0) {
       wx.showModal({
@@ -794,8 +905,9 @@ function createExamPage(sharePath) {
         forgottenCount: this._skipSnapshot.forgottenCount,
         unknownCount: this._skipSnapshot.unknownWords.length
       })
+      if (this._skipSnapshot.knownRecord) this._saveKnownRecord(this._skipSnapshot.knownRecord)
       this._skipSnapshot = null
-      console.log('[exam] 跳过筛选已取消，还原筛选状态')
+      console.log('[exam] 跳过筛选已取消，还原筛选状态与「认识」记录')
     }
     this.setData({ showPartPicker: false })
   },

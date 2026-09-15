@@ -43,7 +43,20 @@ async function lookup(word) {
   const cache = getAICache()
   if (cache[key]) return cache[key]
 
-  // 第三层：AI 实时生成
+  // 第三层：本地规则引擎（与云端 etymologyGenerate 完全同源，已移植到前端）
+  // ★ 云成本审计：原来直接调 etiologyGenerate 云函数，但该函数是**纯规则引擎**
+  //   （只有前后缀/词根表，不调 AI、不查库、不联网），本地一份逻辑完全等价 ——
+  //   直接本地算，省掉一次云函数调用 + 一次 Storage 写。云端函数仅作历史兼容保留。
+  try {
+    const local = parseWord(key)
+    if (local) {
+      cache[key] = local
+      _setAICache(cache)
+      return local
+    }
+  } catch (e) {}
+
+  // 第四层：云端兜底（本地规则未命中时才会走到，正常情况下不会发生）
   try {
     const res = await wx.cloud.callFunction({
       name: 'etymologyGenerate',
@@ -57,8 +70,8 @@ async function lookup(word) {
       return result.data
     }
   } catch (e) {
-    // 静默降级：AI 调用失败不抛异常
-    console.warn('[etymologyLookup] AI 调用失败:', e.errMsg || e.message)
+    // 静默降级：调用失败不抛异常
+    console.warn('[etymologyLookup] 云端兜底失败:', e.errMsg || e.message)
   }
 
   return null
@@ -96,16 +109,11 @@ async function preload(words) {
 
   // 每次只取 5 个，防止并发过多
   const batch = toFetch.slice(0, 5)
+  // ★ 云成本审计：与 lookup() 同理，本地规则引擎等价，不再逐个调云函数
   for (const key of batch) {
     try {
-      const res = await wx.cloud.callFunction({
-        name: 'etymologyGenerate',
-        data: { word: key }
-      })
-      const result = res.result
-      if (result && result.ok && result.data) {
-        cache[key] = result.data
-      }
+      const local = parseWord(key)
+      if (local) cache[key] = local
     } catch (e) { /* 静默降级 */ }
   }
   _setAICache(cache)

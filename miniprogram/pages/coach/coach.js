@@ -8,6 +8,9 @@ var CHAT_KEY = 'qb_coach_chat_'  // ★ 对话持久化
 var MAX_CHAT_SEND = 12    // ★ 每次发给云函数的历史条数上限（防 prompt 膨胀/超时）
 var MAX_CHAT_STORED = 40  // ★ 本地落盘保留条数上限（防单 key 超 1MB 静默丢失）
 
+// ★ 语法主题关键词（模块级常量：不挂 this，热重载/实例重建都不会丢）
+var GRAMMAR_KEYWORDS = ['定语从句', '状语从句', '名词性从句', '主语从句', '宾语从句', '表语从句', '同位语', '时态', '被动语态', '非谓语动词', '虚拟语气', '主谓一致', '倒装', '强调句', '分词', '动名词', '冠词', '介词短语', '从句']
+
 function _today() {
   var d = new Date()
   return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()
@@ -46,12 +49,10 @@ Page({
     showPaywall: false     // ★ 付费弹窗显隐
   },
 
-  _GRAMMAR_KEYWORDS: ['定语从句', '状语从句', '名词性从句', '主语从句', '宾语从句', '表语从句', '同位语', '时态', '被动语态', '非谓语动词', '虚拟语气', '主谓一致', '倒装', '强调句', '分词', '动名词', '冠词', '介词短语', '从句'],
-
   _hasGrammarPoint: function (text) {
     if (!text) return false
-    for (var i = 0; i < this._GRAMMAR_KEYWORDS.length; i++) {
-      if (text.indexOf(this._GRAMMAR_KEYWORDS[i]) >= 0) return true
+    for (var i = 0; i < GRAMMAR_KEYWORDS.length; i++) {
+      if (text.indexOf(GRAMMAR_KEYWORDS[i]) >= 0) return true
     }
     return false
   },
@@ -68,8 +69,8 @@ Page({
   _buildPracticeHint: function (text) {
     if (!text) return { show: false, text: '' }
     var topic = ''
-    for (var i = 0; i < this._GRAMMAR_KEYWORDS.length; i++) {
-      if (text.indexOf(this._GRAMMAR_KEYWORDS[i]) >= 0) { topic = this._GRAMMAR_KEYWORDS[i]; break }
+    for (var i = 0; i < GRAMMAR_KEYWORDS.length; i++) {
+      if (text.indexOf(GRAMMAR_KEYWORDS[i]) >= 0) { topic = GRAMMAR_KEYWORDS[i]; break }
     }
     var signal = /练习|练一练|练练|短文|运用|巩固|写作|造句|口语|表达|语境/.test(text)
     if (!topic && !signal) return { show: false, text: '' }
@@ -137,6 +138,7 @@ Page({
     wx.cloud.callFunction({
       name: 'aiStudyCoach',
       data: { profile: profile, mode: 'analysis' },
+      config: { timeout: 60000 },
       success: function (res) {
         var r = res && res.result
         if (!r || !r.ok) {
@@ -174,6 +176,14 @@ Page({
     this.setData({ inputValue: e.detail.value })
   },
 
+  // ★ 快捷提问：点预设问题按钮，一键填入并直接发送
+  onQuickAsk: function (e) {
+    var q = (e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.q) || ''
+    if (!q || this.data.loading) return
+    this.setData({ inputValue: q })
+    this.onSend()
+  },
+
   onSend: function () {
     var text = (this.data.inputValue || '').trim()
     if (!text || this.data.loading) return
@@ -192,9 +202,24 @@ Page({
     this._saveMessages()   // ★ 用户消息先落盘
     var self = this
     var profile = studyProfile.buildProfile()
+    // ★ 注入实时学习摘要（让教练的回答更贴合当前状态）
+    try {
+      var dm = dataManager
+      var st = dm.getStats()
+      var streak = dm.getStreakInfo()
+      profile.realtime = {
+        streakDays: streak.streakDays || 0,
+        todayWords: streak.todayWords || 0,
+        totalLearned: st.totalLearned || 0,
+        totalMastered: st.totalMastered || 0,
+        markedCount: st.markedCount || 0,
+        reviewDue: st.reviewDue || 0
+      }
+    } catch (e) {}
     wx.cloud.callFunction({
       name: 'aiStudyCoach',
       data: { profile: profile, mode: 'chat', messages: messages.slice(-MAX_CHAT_SEND) },
+      config: { timeout: 60000 },
       success: function (res) {
         var r = res && res.result
         if (!r || !r.ok || !r.reply) {
@@ -202,11 +227,14 @@ Page({
           return
         }
         // ★ 档案进化：对话中抽取的事实写回长期档案
+        
+        // ★ 去 Markdown 符号（**、## 等），小程序 text 不渲染
+        var replyText = (r.reply || '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/###+/g, '')
         if (r.extractedFacts && r.extractedFacts.length) coachProfile.addFacts(r.extractedFacts)
         // ★ 免费用户：消耗一次每日额度
         var ph = self._buildPracticeHint(r.reply)
         var patch = {
-          messages: self.data.messages.concat([{ role: 'assistant', content: r.reply }]),
+          messages: self.data.messages.concat([{ role: 'assistant', content: replyText }]),
           loading: false,
           errorMsg: '',
           toView: 'coachBottom',

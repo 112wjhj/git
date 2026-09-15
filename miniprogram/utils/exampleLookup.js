@@ -20,7 +20,7 @@
  * v1→v2：修复 _common_examples.json 的 "en|zh" 字符串未解析为对象 {en,zh} 的 bug
  * @type {number}
  */
-const EXAMPLE_VERSION = 2
+const EXAMPLE_VERSION = 3  // ★ v3：合并北师大版高中例句，强制用户端重新下载
 const EXAMPLE_VERSION_KEY = 'qb_example_version'
 
 /** 本地内存缓存：{ wordLower: { en, zh } } */

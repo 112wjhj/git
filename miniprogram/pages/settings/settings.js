@@ -478,7 +478,7 @@ Page({
   _doExportTxt(bankId, bankName) {
     var self = this
     var progress = dataManager.getProgress(bankId)
-    if (!progress) { wx.showToast({ title: '暂无标记词可导出', icon: 'none' }); return }
+    if (!progress) { wx.showToast({ title: '暂无难词可导出', icon: 'none' }); return }
     var unknownWords = dataManager.getUnknownWords(bankId) || []
     var wordMap = {}
     for (var i = 0; i < unknownWords.length; i++) wordMap[unknownWords[i].id] = unknownWords[i]
@@ -494,8 +494,8 @@ Page({
         markedList.push({ word: (detail && detail.word) || ('词ID:' + id), meaning: (detail && detail.meaning) || '' })
       }
     }
-    if (markedList.length === 0) { wx.showToast({ title: '暂无标记词可导出', icon: 'none' }); return }
-    self._writeAndShareTxt(self._buildSimpleTxtContent(markedList), bankId, bankName, '标记词')
+    if (markedList.length === 0) { wx.showToast({ title: '暂无难词可导出', icon: 'none' }); return }
+    self._writeAndShareTxt(self._buildSimpleTxtContent(markedList), bankId, bankName, '难词')
   },
 
   _getAllBankWords(bankId) {
@@ -531,7 +531,7 @@ Page({
       var d = new Date()
       function pad(n) { return n < 10 ? '0' + n : '' + n }
       var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
-      var typeStr = type || '标记词'
+      var typeStr = type || '难词'
       // ★ 安卓修复：文件名含中文时 shareFileMessage 在安卓微信高频报"发送中断"（iOS 正常）
       //   分享用文件名一律纯 ASCII（内容不受影响，仍是完整中文）
       var filePath = wx.env.USER_DATA_PATH + '/qbc_export_' + bankId + '_' + Date.now() + '.txt'
@@ -765,7 +765,10 @@ Page({
     var changelog = require('../../utils/changelog')
     this.setData({
       showChangelog: true,
-      changelogList: changelog.getAllChangelog(),
+      changelogList: changelog.getAllChangelog().map(function (e) {
+        // ★ 有 details 用 details（面向用户的完整描述），否则回退 items
+        return { version: e.version, date: e.date, title: e.title, items: e.details || e.items, note: e.note }
+      }),
       appVersion: changelog.CURRENT_VERSION
     })
   },

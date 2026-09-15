@@ -73,6 +73,7 @@ Page({
 
   onLoad(options) {
     this._part = options && options.part ? parseInt(options.part) : 0
+    this._allScope = options && options.all === '1'  // ★ 词表"全部"模式进入：跨份取所有已学词
     this._bankId = (options && options.bankId) || ''
     this._markedMode = options && options.markedMode === '1'
     this._makeupTask = options && options.makeupTask === '1'  // ★ 补签任务模式（答完即补签）
@@ -120,8 +121,17 @@ Page({
         return true
       })
       poolWords = unknownWords
-      emptyTitle = '暂无标记词'
-      emptyMsg = '在学习时点击"没印象"标记单词后再来测吧'
+      emptyTitle = '暂无难词本单词'
+      emptyMsg = '在学习时点「加入难词本」标记单词后再来测吧'
+    } else if (this._allScope) {
+      // ★ 全部份自测（词表"全部"模式）：跨份取所有已学单词
+      const bankId = this._bankId || dataManager.getCurrentBankId()
+      const unknownWords = dataManager.getUnknownWords(bankId) || []
+      const learnProgress = dataManager.getProgress(bankId)
+      poolWords = unknownWords
+      quizWords = unknownWords.filter(w => learnProgress[w.id] && learnProgress[w.id].stage > 0)
+      emptyTitle = '暂无已学单词'
+      emptyMsg = '请先学习单词再来自测'
     } else if (this._part) {
       // ★ 自测模式：指定份的已学单词（仅临时检验，不写入学习数据）
       const bankId = this._bankId || dataManager.getCurrentBankId()
@@ -197,6 +207,15 @@ Page({
       this.setData({ elapsed: Math.floor((Date.now() - this._startTime) / 1000) })
     }, 1000)
 
+    // ★ 提速（用户反馈"读音读出来太慢"）：自测此前无任何预取，每题发音都要点击才走网络。
+    //   开测即批量预取「播放链接」（批量查库 + 批量 getTempFileURL），切题时立即播放。
+    //   ★ 成本约束：skipDownload:true 只取链接不下载 mp3；数量收敛到前 10 题；
+    //     批量调用比逐词调用更省资源点（原逐词各 1 次 DB + 1 次取链接 → 这里各 1 次）。
+    try {
+      var preWords = questions.slice(0, 10).map(function (q) { return q.word }).filter(Boolean)
+      if (preWords.length > 0) tts.preloadAndPrefetch(preWords, null, { skipDownload: true }).catch(function () {})
+    } catch (e) {}
+
     // ★ 自动播放第一个单词发音
     this._playCurrentWord()
   },
@@ -209,6 +228,16 @@ Page({
     const q = this.data.currentQ
     const selected = q.options[idx]
     const correct = selected.correct
+
+    // ★ 学习事件流水（智能调度数据采集）：选择题的作答本身即一次回忆尝试，无需额外按钮
+    try {
+      require('../../services/reviewEventLog').log({
+        wordId: q.id || q.wordId || q.word, word: q.word || '',
+        bankId: this.data.currentBankId || '',
+        rating: correct ? 1 : 0,
+        stage: -1, due: 0, durationMs: 0, source: 'quiz'
+      })
+    } catch (e) {}
 
     this.setData({
       selectedIdx: idx,
@@ -242,6 +271,20 @@ Page({
         this._playTimer = setTimeout(function () { tts.playWord(word) }, 150)
       }
     }
+    // ★ 提速：预取下一题（+后 3 题）的音频，切题时零等待
+    try {
+      var questions = this.data.questions || []
+      var start = (this.data.currentIndex || 0) + 1
+      var nextWords = []
+      for (var i = start; i < Math.min(questions.length, start + 3); i++) {
+        var nq = questions[i]
+        if (nq && nq.word) nextWords.push(nq.word)
+      }
+      if (nextWords.length > 0) {
+        tts.preloadAndPrefetch(nextWords, null, { skipDownload: true }).catch(function () {})
+        tts.prefetchLocal(nextWords[0])   // ★ 下一题预落盘 → 本地播放、零延迟
+      }
+    } catch (e) {}
   },
 
   /** 下一题或显示结果 */

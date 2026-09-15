@@ -282,7 +282,7 @@ function _playFromFileID(word, fileID, seq) {
             //   下次播放走云函数重新下载。避免个别用户因坏缓存记录反复命中而永久无声
             _removeLocalStorageEntry(word)
             _removeDBEntry(word)
-            _reportBroken(word)  // ★ 客户端删 DB 无权限，走云函数管理员删除
+            _reportBroken(word, fileID)  // ★ 客户端删 DB 无权限，走云函数删除（需带 fileID 校验）
             finish(false)
           })
 
@@ -334,13 +334,15 @@ function _removeDBEntry(word) {
 
 /** ★ 上报云端坏记录（云函数管理员权限删除）
  *   客户端直连 DB 删除大概率无权限（记录由云函数创建），_removeDBEntry 只是尽力而为，
- *   真正的删除走这个云函数接口，确保坏记录被清除、下次触发重新下载 */
-function _reportBroken(word) {
-  if (!word) return
+ *   真正的删除走这个云函数接口，确保坏记录被清除、下次触发重新下载
+ *   ★ 云成本审计加固：必须带上实际播放失败的 fileID，云函数会校验它与库中记录一致才删除
+ *     （否则任何人按单词名就能批量删缓存，导致全网重新合成） */
+function _reportBroken(word, fileID) {
+  if (!word || !fileID) return
   try {
     wx.cloud.callFunction({
       name: 'ttsAudio',
-      data: { action: 'reportBroken', word: word }
+      data: { action: 'reportBroken', word: word, fileID: fileID }
     }).catch(function () {})
   } catch (e) {}
 }
@@ -466,7 +468,7 @@ async function playWord(word, options = {}) {
           //   （仅 cached 响应上报；新鲜下载失败多为网络问题，不误删好记录）
           if (cached) {
             _removeLocalStorageEntry(word)
-            _reportBroken(word)
+            _reportBroken(word, fileID)
           }
           if (options.showError) {
             wx.showToast({ title: '音频加载失败，请检查网络', icon: 'none', duration: 1500 })
@@ -504,6 +506,10 @@ async function playWord(word, options = {}) {
 
       // 后台异步：缓存 fileID + 临时链接
       if (fileID) _cacheToLocal(word, fileID, playUrl)
+      // ★ 音速优化（零增量成本）：用户确实听了这个词 → 把 mp3 落盘本地，
+      //   下次播放走 L0.5 本地文件（零网络、秒播），且不再重复下载。
+      //   只为"听过的词"落盘（而非预取时批量下载），不产生额外流量浪费。
+      if (playUrl || directUrl) _enqueueLocalDownload(word, playUrl || directUrl)
 
     } catch (e) {
       console.warn('[TTS] 云函数调用异常:', word, e.errMsg || e.message)
@@ -548,8 +554,21 @@ async function preloadAudio(words, onProgress) {
   let cached = 0, skipped = 0
   const batchSize = 20
 
-  for (let i = 0; i < words.length; i += batchSize) {
-    const batch = words.slice(i, i + batchSize)
+  // ★ 云成本审计：本地已经有 fileID 的词不必再查库。
+  //   prefetch()（下方 :597 附近）早就有这个短路，preloadAudio 却漏了 ——
+  //   而学习/速刷/自测页每翻一个单词都会调到这里，等于"每词一次 DB 读"白白打出去。
+  const pending = words.filter(function (w) {
+    const st = _getStorage(w)
+    if (st && st.fileID) { cached++; return false }
+    return true
+  })
+  if (pending.length === 0) {
+    if (onProgress) onProgress(words.length, words.length)
+    return { cached: cached, skipped: 0 }
+  }
+
+  for (let i = 0; i < pending.length; i += batchSize) {
+    const batch = pending.slice(i, i + batchSize)
 
     try {
       const { data: rows } = await DB.collection(COLLECTION)
@@ -565,7 +584,7 @@ async function preloadAudio(words, onProgress) {
       skipped += batch.length
     }
 
-    if (onProgress) onProgress(Math.min(i + batchSize, words.length), words.length)
+    if (onProgress) onProgress(Math.min(i + batchSize, pending.length), pending.length)
   }
 
   return { cached, skipped }
@@ -614,10 +633,17 @@ async function prefetch(word) {
  * 遍历 words，对已在 localStorage 有 fileID 的词执行 tempURL 预取，
  * 对缺失 tempURL 的 fileID 合并一次 getTempFileURL 批量换取。
  * 完全无记录的词跳过（不触发云函数）。
+ *
+ * ★ 成本约束：默认不下载 mp3（skipDownload 默认 false 保持旧行为；
+ *   页面预取请传 { skipDownload: true }）——只预取"播放链接"（批量 1 次调用，
+ *   云存储 API 成本极低），mp3 落盘交给「用户真听过之后」在 playWord 里做，
+ *   避免用户没点到的词也消耗下载流量。
  * @param {string[]} words 单词数组
+ * @param {Object} [opts] { skipDownload: true } 只取链接，不下载 mp3
  */
-async function prefetchTempUrls(words) {
+async function prefetchTempUrls(words, opts) {
   if (!words || words.length === 0) return
+  const skipDownload = !!(opts && opts.skipDownload)
   words = words.map(_normalizeWord).filter(Boolean)  // ★ 词形归一化（与 playWord 缓存 key 一致）
   const pendingFileIDs = []
   for (const word of words) {
@@ -625,14 +651,14 @@ async function prefetchTempUrls(words) {
     if (!storedData || !storedData.fileID) continue
     // 已有有效 tempURL → 直接入内存缓存
     if (storedData.tempURL && _getCachedTempURL(storedData.fileID)) {
-      // ★ 顺带异步落盘本地文件缓存（fire-and-forget，限并发）
-      _enqueueLocalDownload(word, storedData.tempURL)
+      // ★ 顺带异步落盘本地文件缓存（fire-and-forget，限并发）；skipDownload 时跳过
+      if (!skipDownload) _enqueueLocalDownload(word, storedData.tempURL)
       continue
     }
     if (storedData.tempURL) {
       _setCachedTempURL(storedData.fileID, storedData.tempURL)
-      // ★ 顺带异步落盘本地文件缓存（fire-and-forget，限并发）
-      _enqueueLocalDownload(word, storedData.tempURL)
+      // ★ 顺带异步落盘本地文件缓存（fire-and-forget，限并发）；skipDownload 时跳过
+      if (!skipDownload) _enqueueLocalDownload(word, storedData.tempURL)
       continue
     }
     // 有 fileID 但无 tempURL → 收集后批量换取
@@ -655,8 +681,8 @@ async function prefetchTempUrls(words) {
       const p = pendingFileIDs[i]
       if (p) {
         _setStorageWithTempURL(p.word, item.fileID, url)
-        // ★ 异步落盘本地文件缓存（fire-and-forget，限并发）
-        _enqueueLocalDownload(p.word, url)
+        // ★ 异步落盘本地文件缓存（fire-and-forget，限并发）；skipDownload 时跳过
+        if (!skipDownload) _enqueueLocalDownload(p.word, url)
       }
     }
   } catch (e) {
@@ -667,17 +693,23 @@ async function prefetchTempUrls(words) {
 /**
  * ★ 预载发音组合函数：先从数据库批量获取 fileID，再批量预取 tempURL
  * 完成后播放时 L1（tempURL 直接播放）可命中，零网络开销，秒播
+ *
+ * ★ 成本约束（云资源点紧张）：页面**自动**预取请传 { skipDownload: true }——
+ *   只批量取播放链接（1 次 getTempFileURL，成本极低），不下 mp3（省流量）；
+ *   mp3 落盘由 playWord 在"用户真听过"后做。
+ *   设置页「预载发音」等用户主动全量下载场景保持默认（会落盘）。
  * @param {string[]} words 单词数组
  * @param {function} [onProgress] 进度回调 (loaded, total)
+ * @param {Object} [opts] { skipDownload: true } 只取链接不下载 mp3
  */
-async function preloadAndPrefetch(words, onProgress) {
+async function preloadAndPrefetch(words, onProgress, opts) {
   if (!words || words.length === 0) return
 
   // 第 1 步：从数据库批量获取 fileID → 存 localStorage
   await preloadAudio(words, onProgress)
 
   // 第 2 步：批量预取 tempURL → 存内存缓存 + localStorage
-  await prefetchTempUrls(words)
+  await prefetchTempUrls(words, opts)
 }
 
 /** ★ 切后台回来时检查是否需要重建 AudioContext（超过 5 分钟未播放则重建） */
@@ -882,4 +914,30 @@ function _drainLocalDownloadQueue() {
   }
 }
 
-module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls, preloadAndPrefetch, checkAndRebuild, getAudioCtx, resetLocalDownloadStats, setLocalDownloadListener, getLocalDownloadStats }
+/**
+ * ★ 音速优化（零增量成本）：只把**下一个会听到的词**的 mp3 落盘。
+ *
+ * 成本背景（云资源点紧张）：
+ *   - 流式播放 tempURL → 消耗 1 次云存储/CDN 下行流量
+ *   - downloadFile 落盘 → 再消耗 1 次下行流量
+ *   - 因此"先落盘、再从本地播放"= 每个词只花 1 次流量，且播放零延迟；
+ *     而"进页面把整份词全落盘"会让用户没听到的词也产生流量（原实现的学习页/复习页就是全量落盘）。
+ * 做法：调用方顺序播放时，只为"当前词的下一个"落盘（用户几乎必定会听到），命中率极高。
+ * @param {string} word 下一个即将播放的词
+ */
+function prefetchLocal(word) {
+  const w = _normalizeWord(word)
+  if (!w) return
+  if (_localExists(w)) return                      // 已有本地文件 → 零延迟，无需处理
+  const st = _getStorage(w)
+  if (!st) return                                  // 无 fileID 记录（新词，需云函数生成）→ 不预热，避免增调用
+  if (st.tempURL) { _enqueueLocalDownload(w, st.tempURL); return }
+  const cached = _getCachedTempURL(st.fileID)
+  if (cached) { _enqueueLocalDownload(w, cached); return }
+  // 有 fileID 但无链接：取一次链接后落盘（单次 getTempFileURL）
+  _prefetchTempURL(st.fileID).then(function (url) {
+    if (url) _enqueueLocalDownload(w, url)
+  }).catch(function () {})
+}
+
+module.exports = { playWord, stop, preloadAudio, hasCache, prefetch, prefetchTempUrls, preloadAndPrefetch, checkAndRebuild, getAudioCtx, resetLocalDownloadStats, setLocalDownloadListener, getLocalDownloadStats, prefetchLocal }

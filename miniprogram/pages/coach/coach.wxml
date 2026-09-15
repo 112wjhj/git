@@ -49,6 +49,14 @@
     <text class="qe-go">去升级 →</text>
   </view>
 
+  <!-- ★ 快捷提问 -->
+  <view class="quick-chips">
+    <view class="qc-chip" hover-class="qc-press" bindtap="onQuickAsk" data-q="我最近哪些词容易忘？帮我分析一下">遗忘分析</view>
+    <view class="qc-chip" hover-class="qc-press" bindtap="onQuickAsk" data-q="帮我安排一下今天的学习计划">今日计划</view>
+    <view class="qc-chip" hover-class="qc-press" bindtap="onQuickAsk" data-q="我的语法弱项怎么突破？">语法弱项</view>
+    <view class="qc-chip" hover-class="qc-press" bindtap="onQuickAsk" data-q="给我一些背单词的建议吧">背词建议</view>
+  </view>
+
   <view class="coach-input-bar">
     <textarea class="coach-input" value="{{inputValue}}" bindinput="onInput" placeholder="聊聊语法，或问我怎么用这个小程序～" auto-height maxlength="500" />
     <view class="coach-send {{loading ? 'disabled' : ''}}" bindtap="onSend">发送</view>

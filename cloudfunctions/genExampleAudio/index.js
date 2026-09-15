@@ -44,15 +44,25 @@ function _downloadTTS(sentence) {
   })
 }
 
-/** 从云存储下载 JSON 文件（探测上传获取真实 fileID 格式） */
-async function _downloadJSON(filename) {
-  const probeName = '_probe_' + Date.now() + '.json'
+/** 从云存储下载 JSON 文件
+ *  ★ 云成本审计修复：原来每次调用都用 `'_probe_' + Date.now() + '.json'` 上传一个探测文件，
+ *    时间戳命名 → 每次都是新文件、且从不删除（跑满全库约 378 次调用 = 378 个垃圾对象）。
+ *    改为固定文件名 + 模块级前缀缓存，最多只探测一次。 */
+let _fileIDPrefix = null
+async function _getFileIDPrefix() {
+  if (_fileIDPrefix) return _fileIDPrefix
   const probe = await cloud.uploadFile({
-    cloudPath: 'cloudBanks/' + probeName,
+    cloudPath: 'cloudBanks/_probe_gen_example_audio.json',
     fileContent: Buffer.from('{}')
   })
-  // probe.fileID = cloud://envId.bucketTag/cloudBanks/_probe_xxx.json
-  const fileID = probe.fileID.replace(probeName, filename)
+  const m = probe.fileID.match(/^(cloud:\/\/[^/]+\/cloudBanks\/)[^/]+\.json$/)
+  if (!m) throw new Error('无法解析探测 fileID: ' + probe.fileID)
+  _fileIDPrefix = m[1]
+  return _fileIDPrefix
+}
+
+async function _downloadJSON(filename) {
+  const fileID = await _getFileIDPrefix() + filename
   console.log('[genExampleAudio] 下载:', fileID)
 
   const res = await cloud.downloadFile({ fileID })
@@ -102,8 +112,22 @@ async function _hasRecord(wordLower) {
 
 // ==================== 主逻辑 ====================
 
+// ★ 安全与成本加固（云成本审计）：
+//   本函数会批量调用 TTS 合成 + 上传云存储（公共例句库 1.9 万条，跑满约 2 万次 TTS/上传/写库），
+//   必须仅限管理员调用（环境变量 ADMIN_OPENIDS，逗号分隔），并把单次上限锁死。
+const ADMIN_OPENIDS = (process.env.ADMIN_OPENIDS || '').split(',').map(function (s) { return s.trim() }).filter(Boolean)
+const MAX_LIMIT = 200
+
 exports.main = async (event) => {
-  const { mode = 'common', bankId, word: singleWord, limit = 50, skip = 0 } = event
+  const callerOpenid = (cloud.getWXContext() || {}).OPENID || ''
+  if (!ADMIN_OPENIDS.length || ADMIN_OPENIDS.indexOf(callerOpenid) < 0) {
+    console.warn('[genExampleAudio] 非管理员调用被拒:', callerOpenid ? callerOpenid.slice(0, 8) : '(无 openid)')
+    return { ok: false, error: '无权限' }
+  }
+
+  const { mode = 'common', bankId, word: singleWord, skip = 0 } = event
+  // ★ 上限锁死：原来 limit 直接取自 event，传 99999 即可一次性跑爆全库
+  const limit = Math.min(Math.max(Number(event.limit) || 50, 1), MAX_LIMIT)
   console.log('[genExampleAudio] 开始:', { mode, bankId, limit, skip })
 
   // ---- 1. 获取例句数据 ----

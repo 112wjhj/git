@@ -21,6 +21,9 @@ const db = cloud.database()
 const MEMBER_COL = 'membership'
 const USAGE_COL = 'ai_usage'
 
+// ★ 云成本审计：集合存在性只需确认一次，模块级标记后不再每次调用都打管理面 API
+let _usageColReady = false
+
 function getOpenid() {
   try { return cloud.getWXContext().OPENID || '' } catch (e) { return '' }
 }
@@ -79,8 +82,11 @@ async function consumeQuota(feature, limit, bankId) {
   const date = _todayStr()
   const key = openid + '_' + feature + '_' + date
   try {
-    // 确保集合存在
-    try { await db.createCollection(USAGE_COL) } catch (e) { /* 已存在 */ }
+    // 确保集合存在（模块级只确认一次）
+    if (!_usageColReady) {
+      try { await db.createCollection(USAGE_COL) } catch (e) { /* 已存在 */ }
+      _usageColReady = true
+    }
     // 原子：创建（已存在则忽略）→ 条件更新（count < limit 才 +1）
     try {
       await db.collection(USAGE_COL).add({ data: { _id: key, openid: openid, feature: feature, date: date, count: 0, createdAt: db.serverDate() } })

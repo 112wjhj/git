@@ -3,5 +3,9 @@
     "@cloudbase/node-sdk": "^3.18.3",
     "csv-parse": "^5.6.0",
     "ecdict": "^0.0.4"
+  },
+  "dependencies": {
+    "@cloudbase/manager-node": "^5.8.4",
+    "tencentcloud-sdk-nodejs-tts": "^4.1.237"
   }
 }

@@ -34,7 +34,7 @@
    "id": 5,
    "word": "goods",
    "phonetic": "guds",
-   "meaning": "n. 货物；[经] 货物, 商品, 动产",
+   "meaning": "n. 货物",
    "frq": 1
   },
   {
@@ -55,7 +55,7 @@
    "id": 8,
    "word": "percentage",
    "phonetic": "pә'sentidʒ",
-   "meaning": "n. 百分比, 比率, 部分；[计] 百分比",
+   "meaning": "n. 百分比, 比率, 部分",
    "frq": 2
   },
   {
@@ -69,7 +69,7 @@
    "id": 10,
    "word": "stranger",
    "phonetic": "'streindʒә",
-   "meaning": "n. 陌生人, 门外汉；[法] 局外人, 非当事人, 第三者",
+   "meaning": "n. 陌生人, 门外汉；局外人, 非当事人, 第三者",
    "frq": 2
   },
   {
@@ -83,7 +83,7 @@
    "id": 12,
    "word": "possibility",
    "phonetic": ".pɒsә'biliti",
-   "meaning": "n. 可能性, 可能的事；[法] 可能性, 可能发生的事, 不确定权",
+   "meaning": "n. 可能性, 可能的事",
    "frq": 1
   },
   {
@@ -97,7 +97,7 @@
    "id": 14,
    "word": "agreement",
    "phonetic": "ә'gri:mәnt",
-   "meaning": "n. 同意, 合约, 协议；[经] 契约, 协议, 协定",
+   "meaning": "n. 同意, 合约, 协议",
    "frq": 1
   },
   {
@@ -132,7 +132,7 @@
    "id": 19,
    "word": "network",
    "phonetic": "'netwә:k",
-   "meaning": "n. 网络, 广播网, 网状物；[计] 网络",
+   "meaning": "n. 网络, 广播网, 网状物",
    "frq": 1
   },
   {
@@ -195,7 +195,7 @@
    "id": 28,
    "word": "oxygen",
    "phonetic": "/'ɑksɪdʒən/",
-   "meaning": "n. [化学] 氧气，[化学] 氧",
+   "meaning": "n. 氧气",
    "frq": 2
   },
   {
@@ -223,7 +223,7 @@
    "id": 32,
    "word": "passenger",
    "phonetic": "'pæsindʒә",
-   "meaning": "n. 乘客, 旅客；[经] 乘客, 旅客",
+   "meaning": "n. 乘客, 旅客",
    "frq": 2
   },
   {
@@ -265,7 +265,7 @@
    "id": 38,
    "word": "gravity",
    "phonetic": "'græviti",
-   "meaning": "n. 地心引力, 重力；[化] 重力",
+   "meaning": "n. 地心引力, 重力",
    "frq": 3
   },
   {
@@ -293,7 +293,7 @@
    "id": 42,
    "word": "Mars",
    "phonetic": "mɑ:z",
-   "meaning": "n. 火星, 战神；[医] 铁",
+   "meaning": "n. 火星, 战神；铁",
    "frq": 3
   },
   {
@@ -307,7 +307,7 @@
    "id": 44,
    "word": "product",
    "phonetic": "'prɒdʌkt",
-   "meaning": "n. 产品, 结果, 乘积；[化] 生产物",
+   "meaning": "n. 产品, 结果, 乘积；生产物",
    "frq": 1
   },
   {
@@ -356,14 +356,14 @@
    "id": 51,
    "word": "customer",
    "phonetic": "'kʌstәmә",
-   "meaning": "n. 消费者；[化] 顾客",
+   "meaning": "n. 消费者；顾客",
    "frq": 1
   },
   {
    "id": 52,
    "word": "battery",
    "phonetic": "'bætәri",
-   "meaning": "n. 电池, 殴打；[化] 蓄电池",
+   "meaning": "n. 电池, 殴打",
    "frq": 2
   },
   {
@@ -405,7 +405,7 @@
    "id": 58,
    "word": "private",
    "phonetic": "'praivit",
-   "meaning": "a. 私人的, 秘密的, 私立的；n. 士兵, 隐士, 阴部；[计] 私人的",
+   "meaning": "a. 私人的, 秘密的, 私立的；n. 士兵, 隐士, 阴部",
    "frq": 1
   },
   {
@@ -454,7 +454,7 @@
    "id": 65,
    "word": "virus",
    "phonetic": "'vaiәrәs",
-   "meaning": "n. 病毒, 滤过性病毒, 毒害；[化] 病毒",
+   "meaning": "n. 病毒, 滤过性病毒, 毒害",
    "frq": 2
   },
   {
@@ -510,21 +510,21 @@
    "id": 73,
    "word": "robot",
    "phonetic": "'rәubәt",
-   "meaning": "n. 机械人, 自动机械, 机械般工作的人；[计] 机器人；自动机",
+   "meaning": "n. 机械人, 自动机械, 机械般工作的人；机器人；自动机",
    "frq": 3
   },
   {
    "id": 74,
    "word": "development",
    "phonetic": "di'velәpmәnt",
-   "meaning": "n. 发展；[化] 展开",
+   "meaning": "n. 发展；展开",
    "frq": 1
   },
   {
    "id": 75,
    "word": "production",
    "phonetic": "prә'dʌkʃәn",
-   "meaning": "n. 制造, 生产, 产物；[医] 产生, 生成",
+   "meaning": "n. 制造, 生产, 产物；产生, 生成",
    "frq": 1
   },
   {
@@ -538,7 +538,7 @@
    "id": 77,
    "word": "contribution",
    "phonetic": ".kɒntri'bju:ʃәn",
-   "meaning": "n. 捐助, 捐助之物, 贡献；[经] 贡献, 捐款, 补助品",
+   "meaning": "n. 捐助, 捐助之物, 贡献",
    "frq": 1
   },
   {
@@ -573,21 +573,21 @@
    "id": 82,
    "word": "agriculture",
    "phonetic": "'ægrikʌltʃә",
-   "meaning": "n. 农业；[机] 农业, 农学",
+   "meaning": "n. 农业",
    "frq": 2
   },
   {
    "id": 83,
    "word": "title",
    "phonetic": "'taitl",
-   "meaning": "n. 头衔, 名称, 标题；vt. 授予头衔, 加标题于；[计] 标题",
+   "meaning": "n. 头衔, 名称, 标题；vt. 授予头衔, 加标题于",
    "frq": 1
   },
   {
    "id": 84,
    "word": "hybrid",
    "phonetic": "'haibrid",
-   "meaning": "n. 混血儿, 杂种, 混合物；a. 混合的, 杂种的, 混合语的；[计] NetWare的主机实用程序, 双重用户建立程序",
+   "meaning": "n. 混血儿, 杂种, 混合物；a. 混合的, 杂种的, 混合语的；NetWare的主机实用程序, 双重用户建立程序",
    "frq": 3
   },
   {
@@ -608,7 +608,7 @@
    "id": 87,
    "word": "discovery",
    "phonetic": "dis'kʌvәri",
-   "meaning": "n. 发现, 被发现的事物；[法] 要求告知, 发现, 发觉",
+   "meaning": "n. 发现, 被发现的事物",
    "frq": 2
   },
   {
@@ -622,28 +622,28 @@
    "id": 89,
    "word": "laboratory",
    "phonetic": "'læbrәtәri",
-   "meaning": "n. 实验室, 研究室, 化工厂；[医] 实验室, 检验室, 化验室",
+   "meaning": "n. 实验室, 研究室, 化工厂",
    "frq": 2
   },
   {
    "id": 90,
    "word": "radium",
    "phonetic": "/'redɪəm/",
-   "meaning": "n. [化学] 镭（88号元素符号Ra）",
+   "meaning": "n. 镭（88号元素符号Ra）",
    "frq": 3
   },
   {
    "id": 91,
    "word": "scientist",
    "phonetic": "'saiәntist",
-   "meaning": "n. 科学家；[医] 科学家",
+   "meaning": "n. 科学家",
    "frq": 2
   },
   {
    "id": 92,
    "word": "mathematics",
    "phonetic": ".mæθә'mætiks",
-   "meaning": "n. 数学；[机] 数学",
+   "meaning": "n. 数学",
    "frq": 2
   },
   {
@@ -671,7 +671,7 @@
    "id": 96,
    "word": "citizen",
    "phonetic": "'sitizn",
-   "meaning": "n. 市民, 公民；[法] 公民, 国民, 市民",
+   "meaning": "n. 市民, 公民",
    "frq": 2
   },
   {
@@ -699,14 +699,14 @@
    "id": 100,
    "word": "giant",
    "phonetic": "/'dʒaɪənt/",
-   "meaning": "n. 巨人；伟人；[动] 巨大的动物",
+   "meaning": "n. 巨人；伟人；巨大的动物",
    "frq": 2
   },
   {
    "id": 101,
    "word": "ocean",
    "phonetic": "'әuʃәn",
-   "meaning": "n. 海洋, 广阔, 许多；[法] 海洋, 海",
+   "meaning": "n. 海洋, 广阔, 许多",
    "frq": 2
   },
   {
@@ -741,21 +741,21 @@
    "id": 106,
    "word": "spacecraft",
    "phonetic": "/'speskræft/",
-   "meaning": "n. [航] 宇宙飞船，航天器",
+   "meaning": "n. 宇宙飞船，航天器",
    "frq": 3
   },
   {
    "id": 107,
    "word": "astronaut",
    "phonetic": "'æstrәnɒ:t",
-   "meaning": "n. 太空旅行者, 宇航员；[法] 美国太空人",
+   "meaning": "n. 太空旅行者, 宇航员",
    "frq": 3
   },
   {
    "id": 108,
    "word": "aircraft",
    "phonetic": "'єәkræft",
-   "meaning": "n. 航空器, 飞机；[机] 航空器",
+   "meaning": "n. 航空器, 飞机",
    "frq": 2
   },
   {
@@ -797,7 +797,7 @@
    "id": 114,
    "word": "invention",
    "phonetic": "in'venʃәn",
-   "meaning": "n. 发明, 创作能力, 虚构的故事；[经] 发明",
+   "meaning": "n. 发明, 创作能力, 虚构的故事",
    "frq": 2
   },
   {
@@ -818,21 +818,21 @@
    "id": 117,
    "word": "explorer",
    "phonetic": "ik'splɒ:rә",
-   "meaning": "n. 探险家, 探测者, 勘探器；[医] 探察器",
+   "meaning": "n. 探险家, 探测者, 勘探器；探察器",
    "frq": 3
   },
   {
    "id": 118,
    "word": "invent",
    "phonetic": "in'vent",
-   "meaning": "vt. 发明, 创作, 虚构；[机] 发明",
+   "meaning": "vt. 发明, 创作, 虚构",
    "frq": 2
   },
   {
    "id": 119,
    "word": "inventor",
    "phonetic": "in'ventә",
-   "meaning": "n. 发明家；[法] 发明人, 发明家, 创造者",
+   "meaning": "n. 发明家",
    "frq": 3
   },
   {
@@ -867,14 +867,14 @@
    "id": 124,
    "word": "custom",
    "phonetic": "'kʌstәm",
-   "meaning": "n. 习惯, 风俗, 海关；a. 定制的；[计] 定制",
+   "meaning": "n. 习惯, 风俗, 海关；a. 定制的",
    "frq": 2
   },
   {
    "id": 125,
    "word": "technology",
    "phonetic": "tek'nɒlәdʒi",
-   "meaning": "n. 技术, 工业技术, 术语；[医] 技术学, 工艺学",
+   "meaning": "n. 技术, 工业技术, 术语",
    "frq": 1
   },
   {
@@ -895,7 +895,7 @@
    "id": 128,
    "word": "population",
    "phonetic": "/,pɑpju'leʃən/",
-   "meaning": "n. 人口；[生物] 种群，[生物] 群体；全体居民",
+   "meaning": "n. 人口；种群；全体居民",
    "frq": 1
   },
   {
@@ -1000,7 +1000,7 @@
    "id": 143,
    "word": "attraction",
    "phonetic": "ә'trækʃәn",
-   "meaning": "n. 吸引, 吸引人的事物, 吸引力；[医] 吸引",
+   "meaning": "n. 吸引, 吸引人的事物, 吸引力",
    "frq": 2
   },
   {
@@ -1112,7 +1112,7 @@
    "id": 159,
    "word": "theft",
    "phonetic": "θeft",
-   "meaning": "n. 盗窃, 失窃, 盗窃罪；[法] 盗窃行为, 偷窃, 失窃",
+   "meaning": "n. 盗窃, 失窃, 盗窃罪",
    "frq": 2
   },
   {
@@ -1161,7 +1161,7 @@
    "id": 166,
    "word": "kidnap",
    "phonetic": "'kidnæp",
-   "meaning": "vt. 绑架, 诱拐, 拐骗；[法] 拐带, 诱拐, 绑架",
+   "meaning": "vt. 绑架, 诱拐, 拐骗",
    "frq": 3
   },
   {
@@ -1182,7 +1182,7 @@
    "id": 169,
    "word": "wealth",
    "phonetic": "welθ",
-   "meaning": "n. 财富, 资源, 财产；[经] 财富",
+   "meaning": "n. 财富, 资源, 财产",
    "frq": 2
   },
   {
@@ -1210,7 +1210,7 @@
    "id": 173,
    "word": "commit",
    "phonetic": "kә'mit",
-   "meaning": "vt. 委托(托付), 犯罪, 指派...作战；[法] 犯, 做, 把...交托给",
+   "meaning": "vt. 委托(托付), 犯罪, 指派...作战；犯, 做, 把...交托给",
    "frq": 2
   },
   {
@@ -1294,7 +1294,7 @@
    "id": 185,
    "word": "system",
    "phonetic": "'sistәm",
-   "meaning": "n. 系统, 体系, 制度；[计] 系统；体制",
+   "meaning": "n. 系统, 体系, 制度；体制",
    "frq": 1
   },
   {
@@ -1364,28 +1364,28 @@
    "id": 195,
    "word": "victim",
    "phonetic": "'viktim",
-   "meaning": "n. 受害人, 牺牲者, 牺牲品；[法] 受害人, 被害人, 遭难者",
+   "meaning": "n. 受害人, 牺牲者, 牺牲品",
    "frq": 2
   },
   {
    "id": 196,
    "word": "confirm",
    "phonetic": "kәn'fә:m",
-   "meaning": "vt. 证实, 确定, 批准；[计] 确认",
+   "meaning": "vt. 证实, 确定, 批准；确认",
    "frq": 1
   },
   {
    "id": 197,
    "word": "truth",
    "phonetic": "tru:θ",
-   "meaning": "n. 事实, 实情；[法] 真实, 真相, 事实",
+   "meaning": "n. 事实, 实情",
    "frq": 1
   },
   {
    "id": 198,
    "word": "guilty",
    "phonetic": "'gilti",
-   "meaning": "adj. a. 犯罪的, 有过失的, 自觉有错的；[法] 有罪的, 犯罪的, 自觉有罪的",
+   "meaning": "adj. a. 犯罪的, 有过失的, 自觉有错的",
    "frq": 2
   },
   {
@@ -1399,7 +1399,7 @@
    "id": 200,
    "word": "medium",
    "phonetic": "'mi:diәm",
-   "meaning": "n. 媒体, 方法, 媒介；a. 半生熟的, 中间的；[计] 媒体, 中",
+   "meaning": "n. 媒体, 方法, 媒介；a. 半生熟的, 中间的",
    "frq": 1
   },
   {
@@ -1511,14 +1511,14 @@
    "id": 216,
    "word": "tale",
    "phonetic": "teil",
-   "meaning": "n. 故事, 谎言, 谣言；[法] 虚语, 诽语, 谣言",
+   "meaning": "n. 故事, 谎言, 谣言",
    "frq": 2
   },
   {
    "id": 217,
    "word": "actor",
    "phonetic": "'æktә",
-   "meaning": "n. 男演员, 行动者；[医] 作用物, 反应物",
+   "meaning": "n. 男演员, 行动者；作用物, 反应物",
    "frq": 2
   },
   {
@@ -1552,7 +1552,7 @@
   {
    "id": 222,
    "word": "car park",
-   "meaning": "n. 公园；[交] 停车场；v. 停放",
+   "meaning": "n. 公园；停车场；v. 停放",
    "phonetic": "/kɑr/ /pɑrk/",
    "frq": 0
   },
@@ -1574,7 +1574,7 @@
    "id": 225,
    "word": "attractive",
    "phonetic": "ә'træktiv",
-   "meaning": "adj. a. 吸引人的, 有魅力的；[法] 有吸引力的, 有迷惑力的",
+   "meaning": "adj. a. 吸引人的, 有魅力的",
    "frq": 2
   },
   {
@@ -1616,7 +1616,7 @@
    "id": 231,
    "word": "appearance",
    "phonetic": "ә'piәrәns",
-   "meaning": "n. 出现, 露面, 外观；[计] 外观, 版面",
+   "meaning": "n. 出现, 露面, 外观",
    "frq": 2
   },
   {
@@ -1665,7 +1665,7 @@
    "id": 238,
    "word": "role",
    "phonetic": "rәul",
-   "meaning": "n. 角色, 职责, 任务；[医] 作用, 功用",
+   "meaning": "n. 角色, 职责, 任务；作用, 功用",
    "frq": 1
   },
   {
@@ -1707,7 +1707,7 @@
    "id": 244,
    "word": "loss",
    "phonetic": "lɒs",
-   "meaning": "n. 损失, 遗失, 失败；[化] 损失；损耗",
+   "meaning": "n. 损失, 遗失, 失败；损耗",
    "frq": 1
   },
   {
@@ -1728,7 +1728,7 @@
    "id": 247,
    "word": "script",
    "phonetic": "skript",
-   "meaning": "n. 手迹, 手稿, 正本；vt. 改编为演出本；[计] 手写体, 小型程序",
+   "meaning": "n. 手迹, 手稿, 正本；vt. 改编为演出本；手写体, 小型程序",
    "frq": 2
   },
   {
@@ -1749,7 +1749,7 @@
    "id": 250,
    "word": "industry",
    "phonetic": "'indәstri",
-   "meaning": "n. 勤劳, 工业, 企业；[经] 工业, 实业",
+   "meaning": "n. 勤劳, 工业, 企业",
    "frq": 1
   },
   {
@@ -1776,7 +1776,7 @@
   {
    "id": 254,
    "word": "music video",
-   "meaning": "n. [电子] 视频；录像，录像机；电视",
+   "meaning": "n. 视频；录像，录像机；电视",
    "phonetic": "/'mjuzɪk/ /'vɪdɪo/",
    "frq": 0
   },
@@ -1798,7 +1798,7 @@
    "id": 257,
    "word": "burglar",
    "phonetic": "'bә:glә",
-   "meaning": "n. 窃贼；[法] 夜盗, 窃贼, 盗窃者",
+   "meaning": "n. 窃贼",
    "frq": 3
   },
   {
@@ -1861,7 +1861,7 @@
    "id": 266,
    "word": "scene",
    "phonetic": "si:n",
-   "meaning": "n. 场, 情景, 镜头；[化] 现场",
+   "meaning": "n. 场, 情景, 镜头；现场",
    "frq": 1
   },
   {
@@ -1903,21 +1903,21 @@
    "id": 272,
    "word": "director",
    "phonetic": "di'rektә",
-   "meaning": "n. 主管, 导演, 董事；[计] 寻向偶极子；指挥仪",
+   "meaning": "n. 主管, 导演, 董事；寻向偶极子；指挥仪",
    "frq": 1
   },
   {
    "id": 273,
    "word": "horror",
    "phonetic": "'hɒrә",
-   "meaning": "n. 惊骇, 恐怖, 惨状；[医] 恐怖, 恐惧",
+   "meaning": "n. 惊骇, 恐怖, 惨状",
    "frq": 2
   },
   {
    "id": 274,
    "word": "murderer",
    "phonetic": "'mә:dәrә",
-   "meaning": "n. 凶手, 杀人者, 谋害者；[法] 谋杀犯, 凶手",
+   "meaning": "n. 凶手, 杀人者, 谋害者",
    "frq": 3
   },
   {
@@ -1987,7 +1987,7 @@
    "id": 284,
    "word": "up-to-date",
    "phonetic": "'ʌptә'deit",
-   "meaning": "adj. a. 直到现在的, 最近的, 现代化的；[化] 最新的",
+   "meaning": "adj. a. 直到现在的, 最近的, 现代化的；最新的",
    "frq": 0
   },
   {
@@ -2043,7 +2043,7 @@
    "id": 292,
    "word": "encourage",
    "phonetic": "in'kʌridʒ",
-   "meaning": "vt. 鼓励, 支持, 激励；[法] 怂恿, 煽动, 助长",
+   "meaning": "vt. 鼓励, 支持, 激励；怂恿, 煽动, 助长",
    "frq": 1
   },
   {
@@ -2057,7 +2057,7 @@
    "id": 294,
    "word": "literature",
    "phonetic": "'litәrәtʃә",
-   "meaning": "n. 文学, 文艺, 著作；[经] 广告, 商品介绍等文学",
+   "meaning": "n. 文学, 文艺, 著作",
    "frq": 2
   },
   {
@@ -2099,14 +2099,14 @@
    "id": 300,
    "word": "value",
    "phonetic": "'vælju:",
-   "meaning": "n. 价值, 价格, 购买力；vt. 评价, 估价, 重视；[计] 计算结果",
+   "meaning": "n. 价值, 价格, 购买力；vt. 评价, 估价, 重视",
    "frq": 1
   },
   {
    "id": 301,
    "word": "lasting",
    "phonetic": "/'læstɪŋ/",
-   "meaning": "adj. 持久的；永恒的；n. [纺] 厚实斜纹织物",
+   "meaning": "adj. 持久的；永恒的；n. 厚实斜纹织物",
    "frq": 3
   },
   {
@@ -2162,14 +2162,14 @@
    "id": 309,
    "word": "breath",
    "phonetic": "breθ",
-   "meaning": "n. 呼吸, 气息, 瞬间；[医] 呼气, 呵气, 口气",
+   "meaning": "n. 呼吸, 气息, 瞬间；呼气, 呵气, 口气",
    "frq": 2
   },
   {
    "id": 310,
    "word": "highly",
    "phonetic": "'haili",
-   "meaning": "adv. 非常, 非常赞许地；[电] 大大地",
+   "meaning": "adv. 非常, 非常赞许地；大大地",
    "frq": 1
   },
   {
@@ -2197,7 +2197,7 @@
    "id": 314,
    "word": "traditional",
    "phonetic": "trә'diʃәnl",
-   "meaning": "adj. a. 传统的, 惯例的；[经] 传统的, 惯例的",
+   "meaning": "adj. a. 传统的, 惯例的",
    "frq": 1
   },
   {
@@ -2218,7 +2218,7 @@
    "id": 317,
    "word": "control",
    "phonetic": "kәn'trәul",
-   "meaning": "n. 控制, 管理, 克制；vt. 控制, 操纵, 抑制；[计] 控制",
+   "meaning": "n. 控制, 管理, 克制；vt. 控制, 操纵, 抑制",
    "frq": 1
   },
   {
@@ -2260,21 +2260,21 @@
    "id": 323,
    "word": "common",
    "phonetic": "'kɒmәn",
-   "meaning": "adj. a. 通常的, 共同的, 通俗的；[计] 公用块",
+   "meaning": "adj. a. 通常的, 共同的, 通俗的；公用块",
    "frq": 1
   },
   {
    "id": 324,
    "word": "instrument",
    "phonetic": "'instrumәnt",
-   "meaning": "n. 工具, 手段, 仪器；[化] 仪器",
+   "meaning": "n. 工具, 手段, 仪器",
    "frq": 2
   },
   {
    "id": 325,
    "word": "central",
    "phonetic": "'sentrәl",
-   "meaning": "adj. a. 中央的, 重要的；[医] 中央的, 中心的, 中枢的",
+   "meaning": "adj. a. 中央的, 重要的",
    "frq": 1
   },
   {
@@ -2288,7 +2288,7 @@
    "id": 327,
    "word": "winner",
    "phonetic": "'winә",
-   "meaning": "n. 胜利者, 优胜者；[法] 取胜者",
+   "meaning": "n. 胜利者, 优胜者",
    "frq": 2
   },
   {
@@ -2302,7 +2302,7 @@
    "id": 329,
    "word": "boundary",
    "phonetic": "'baundri",
-   "meaning": "n. 边界, 分界线；[计] 边界",
+   "meaning": "n. 边界, 分界线",
    "frq": 2
   },
   {
@@ -2330,7 +2330,7 @@
    "id": 333,
    "word": "photography",
    "phonetic": "fә'tɒgrәfi",
-   "meaning": "n. 摄影, 摄影术；[化] 照相术",
+   "meaning": "n. 摄影, 摄影术；照相术",
    "frq": 2
   },
   {
@@ -2379,7 +2379,7 @@
    "id": 340,
    "word": "death",
    "phonetic": "deθ",
-   "meaning": "n. 死亡；[医] 死亡",
+   "meaning": "n. 死亡",
    "frq": 1
   },
   {
@@ -2393,7 +2393,7 @@
    "id": 342,
    "word": "cancer",
    "phonetic": "'kænsә",
-   "meaning": "n. 癌, 恶性肿瘤；[医] 癌",
+   "meaning": "n. 癌, 恶性肿瘤；癌",
    "frq": 2
   },
   {
@@ -2491,14 +2491,14 @@
    "id": 356,
    "word": "victory",
    "phonetic": "/'vɪktəri/",
-   "meaning": "n. 胜利, [罗神]胜利女神",
+   "meaning": "n. 胜利",
    "frq": 2
   },
   {
    "id": 357,
    "word": "symbol",
    "phonetic": "'simbl",
-   "meaning": "n. 符号, 象征, 代号；[计] 符号；码元",
+   "meaning": "n. 符号, 象征, 代号；码元",
    "frq": 2
   },
   {
@@ -2540,7 +2540,7 @@
    "id": 363,
    "word": "remain",
    "phonetic": "ri'mein",
-   "meaning": "vi. 保持, 逗留, 剩余；[法] 停留, 居住, 继续",
+   "meaning": "vi. 保持, 逗留, 剩余；停留, 居住, 继续",
    "frq": 1
   },
   {
@@ -2554,7 +2554,7 @@
    "id": 365,
    "word": "force",
    "phonetic": "fɒ:s",
-   "meaning": "n. 力量, 武力, 势力；vt. 强迫, 强夺, 推动；[计] 人工转移",
+   "meaning": "n. 力量, 武力, 势力；vt. 强迫, 强夺, 推动",
    "frq": 1
   },
   {
@@ -2603,7 +2603,7 @@
    "id": 372,
    "word": "national",
    "phonetic": "'næʃәnәl",
-   "meaning": "adj. a. 国家的, 国立的, 全国性的；[经] 全国性的, 国家的, 国民的",
+   "meaning": "adj. a. 国家的, 国立的, 全国性的",
    "frq": 1
   },
   {
@@ -2638,7 +2638,7 @@
    "id": 377,
    "word": "leader",
    "phonetic": "'li:dә",
-   "meaning": "n. 领导者, 社论, 指挥；[计] 前导字符",
+   "meaning": "n. 领导者, 社论, 指挥；前导字符",
    "frq": 1
   },
   {
@@ -2771,14 +2771,14 @@
    "id": 396,
    "word": "chemistry",
    "phonetic": "'kemistri",
-   "meaning": "n. 化学, 化学过程；[化] 化学",
+   "meaning": "n. 化学, 化学过程",
    "frq": 2
   },
   {
    "id": 397,
    "word": "dictionary",
    "phonetic": "'dikʃәnәri",
-   "meaning": "n. 字典, 词典；[计] 词典",
+   "meaning": "n. 字典, 词典",
    "frq": 2
   },
   {
@@ -2848,7 +2848,7 @@
    "id": 407,
    "word": "valuable",
    "phonetic": "'væljuәbl",
-   "meaning": "adj. a. 有价值的, 贵重的, 宝贵的；[经] 有价值的, 可估价的, 贵重的",
+   "meaning": "adj. a. 有价值的, 贵重的, 宝贵的",
    "frq": 2
   },
   {
@@ -2876,7 +2876,7 @@
    "id": 411,
    "word": "strict",
    "phonetic": "strikt",
-   "meaning": "adj. a. 严厉的, 绝对的, 详尽的；[法] 严格的, 精确的, 绝对的",
+   "meaning": "adj. a. 严厉的, 绝对的, 详尽的",
    "frq": 2
   },
   {
@@ -2946,7 +2946,7 @@
    "id": 421,
    "word": "choice",
    "phonetic": "tʃɒis",
-   "meaning": "n. 选择, 精选品, 选择权；a. 精选的, 挑三拣四的, 上等的；[计] DOS内部命令:在批处理文件中",
+   "meaning": "n. 选择, 精选品, 选择权；a. 精选的, 挑三拣四的, 上等的",
    "frq": 1
   },
   {
@@ -3044,7 +3044,7 @@
    "id": 435,
    "word": "suggest",
    "phonetic": "sәg'dʒest",
-   "meaning": "vt. 提议, 建议, 促成；[法] 建议, 提出, 提议",
+   "meaning": "vt. 提议, 建议, 促成",
    "frq": 1
   },
   {
@@ -3086,7 +3086,7 @@
    "id": 441,
    "word": "therapy",
    "phonetic": "'θerәpi",
-   "meaning": "n. 治疗；[医] 疗法, 治疗",
+   "meaning": "n. 治疗",
    "frq": 2
   },
   {
@@ -3114,7 +3114,7 @@
    "id": 445,
    "word": "personal",
    "phonetic": "'pә:snl",
-   "meaning": "adj. a. 私人的, 涉及隐私的, 有人性的；[医] 人的；个人的, 自身的",
+   "meaning": "adj. a. 私人的, 涉及隐私的, 有人性的；个人的, 自身的",
    "frq": 1
   },
   {
@@ -3135,14 +3135,14 @@
    "id": 448,
    "word": "relationship",
    "phonetic": "ri'leiʃәnʃip",
-   "meaning": "n. 关系, 关联；[医] 关系",
+   "meaning": "n. 关系, 关联",
    "frq": 1
   },
   {
    "id": 449,
    "word": "decision",
    "phonetic": "di'siʒәn",
-   "meaning": "n. 决定, 决心, 决断；[计] 判定",
+   "meaning": "n. 决定, 决心, 决断；判定",
    "frq": 1
   },
   {
@@ -3163,14 +3163,14 @@
    "id": 452,
    "word": "strength",
    "phonetic": "streŋθ",
-   "meaning": "n. 力量, 实力, 强度；[化] 强度",
+   "meaning": "n. 力量, 实力, 强度",
    "frq": 1
   },
   {
    "id": 453,
    "word": "require",
    "phonetic": "ri'kwaiә",
-   "meaning": "vt. 需要, 命令, 要求；[法] 需要, 要求, 命令",
+   "meaning": "vt. 需要, 命令, 要求",
    "frq": 1
   },
   {
@@ -3226,21 +3226,21 @@
    "id": 461,
    "word": "prefer",
    "phonetic": "pri'fә:",
-   "meaning": "vt. 宁可, 较喜欢, 提出；[法] 给予优先权, 优先偿还, 提出",
+   "meaning": "vt. 宁可, 较喜欢, 提出",
    "frq": 2
   },
   {
    "id": 462,
    "word": "wedding",
    "phonetic": "'wediŋ",
-   "meaning": "n. 婚礼, 结婚, 结婚周年纪念日；[法] 结婚, 婚礼, 结婚纪念日",
+   "meaning": "n. 婚礼, 结婚, 结婚周年纪念日",
    "frq": 2
   },
   {
    "id": 463,
    "word": "purity",
    "phonetic": "'pjuәrәti",
-   "meaning": "n. 纯净, 纯正, 纯粹；[化] 纯度",
+   "meaning": "n. 纯净, 纯正, 纯粹；纯度",
    "frq": 3
   },
   {
@@ -3268,7 +3268,7 @@
    "id": 467,
    "word": "characteristic",
    "phonetic": ".kærәktә'ristik",
-   "meaning": "n. 特性, 特征, 特色；a. 特性的, 特有的, 有特色的；[计] 阶",
+   "meaning": "n. 特性, 特征, 特色；a. 特性的, 特有的, 有特色的；阶",
    "frq": 2
   },
   {
@@ -3289,7 +3289,7 @@
    "id": 470,
    "word": "mood",
    "phonetic": "mu:d",
-   "meaning": "n. 心情, 气氛, 生气；[医] 心境",
+   "meaning": "n. 心情, 气氛, 生气；心境",
    "frq": 2
   },
   {
@@ -3331,14 +3331,14 @@
    "id": 476,
    "word": "position",
    "phonetic": "pә'ziʃәn",
-   "meaning": "n. 位置, 地位, 身分；vt. 安置, 决定...的位置；[计] 位置",
+   "meaning": "n. 位置, 地位, 身分；vt. 安置, 决定...的位置",
    "frq": 1
   },
   {
    "id": 477,
    "word": "monitor",
    "phonetic": "'mɒnitә",
-   "meaning": "n. 监督器, 级长, 监听员；v. 监视, 监听, 监督；[计] 监视器, 监视程序",
+   "meaning": "n. 监督器, 级长, 监听员；v. 监视, 监听, 监督",
    "frq": 2
   },
   {
@@ -3352,7 +3352,7 @@
    "id": 479,
    "word": "speech",
    "phonetic": "spi:tʃ",
-   "meaning": "n. 演讲, 说话, 谈话；[医] 言语, 语言",
+   "meaning": "n. 演讲, 说话, 谈话；言语, 语言",
    "frq": 1
   },
   {
@@ -3394,7 +3394,7 @@
    "id": 485,
    "word": "practical",
    "phonetic": "'præktikl",
-   "meaning": "adj. a. 实际的, 现实的, 实用性的；[法] 事实上的, 实际上的, 接近...的",
+   "meaning": "adj. a. 实际的, 现实的, 实用性的",
    "frq": 1
   },
   {
@@ -3408,7 +3408,7 @@
    "id": 487,
    "word": "powerful",
    "phonetic": "'pauәful",
-   "meaning": "adj. a. 有力的, 有权力的, 强大的；[机] 强力的",
+   "meaning": "adj. a. 有力的, 有权力的, 强大的",
    "frq": 2
   },
   {
@@ -3429,7 +3429,7 @@
    "id": 490,
    "word": "appear",
    "phonetic": "ә'piә",
-   "meaning": "vi. 出现, 显得, 来到；[法] 出庭, 到案, 出现",
+   "meaning": "vi. 出现, 显得, 来到",
    "frq": 1
   },
   {
@@ -3443,7 +3443,7 @@
    "id": 492,
    "word": "calendar",
    "phonetic": "/'kæləndɚ/",
-   "meaning": "n. 日历；[天] 历法；日程表",
+   "meaning": "n. 日历；历法；日程表",
    "frq": 2
   },
   {
@@ -3485,7 +3485,7 @@
    "id": 498,
    "word": "suitable",
    "phonetic": "'sju:tәbl",
-   "meaning": "adj. a. 适当的, 相配的；[法] 合适的, 适宜的, 适当的",
+   "meaning": "adj. a. 适当的, 相配的",
    "frq": 2
   },
   {
@@ -3513,7 +3513,7 @@
    "id": 502,
    "word": "surgeon",
    "phonetic": "'sә:dʒәn",
-   "meaning": "n. 外科医生, 军医, 船医；[医] 外科医师",
+   "meaning": "n. 外科医生, 军医, 船医",
    "frq": 2
   },
   {
@@ -3527,7 +3527,7 @@
    "id": 504,
    "word": "standard",
    "phonetic": "'stændәd",
-   "meaning": "n. 标准, 规格, 旗；a. 标准的, 合规格的；[计] 标准",
+   "meaning": "n. 标准, 规格, 旗；a. 标准的, 合规格的",
    "frq": 1
   },
   {
@@ -3541,7 +3541,7 @@
    "id": 506,
    "word": "attention",
    "phonetic": "ә'tenʃәn",
-   "meaning": "n. 注意, 注意力；[计] 引起注意信号",
+   "meaning": "n. 注意, 注意力",
    "frq": 1
   },
   {
@@ -3667,7 +3667,7 @@
    "id": 524,
    "word": "accountant",
    "phonetic": "ә'kauntәnt",
-   "meaning": "n. 会计人员, 会计师；[经] 会计师, 会计人员",
+   "meaning": "n. 会计人员, 会计师",
    "frq": 2
   },
   {
@@ -3702,7 +3702,7 @@
    "id": 529,
    "word": "grammar",
    "phonetic": "'græmә",
-   "meaning": "n. 语法学, 入门书；[计] 语法检查",
+   "meaning": "n. 语法学, 入门书",
    "frq": 2
   },
   {
@@ -3772,7 +3772,7 @@
    "id": 539,
    "word": "power",
    "phonetic": "'pauә",
-   "meaning": "n. 力, 体力, 力量；vt. 使...有力量, 供以动力, 激励；[计] 乘幂",
+   "meaning": "n. 力, 体力, 力量；vt. 使...有力量, 供以动力, 激励；乘幂",
    "frq": 1
   },
   {
@@ -3807,7 +3807,7 @@
    "id": 544,
    "word": "gas",
    "phonetic": "gæs",
-   "meaning": "n. 气体, 汽油, 瓦斯；[化] 气体；煤气",
+   "meaning": "n. 气体, 汽油, 瓦斯；煤气",
    "frq": 1
   },
   {
@@ -3877,14 +3877,14 @@
    "id": 554,
    "word": "pollute",
    "phonetic": "pә'lu:t",
-   "meaning": "vt. 污染, 弄脏, 玷污；[化] 污染",
+   "meaning": "vt. 污染, 弄脏, 玷污",
    "frq": 3
   },
   {
    "id": 555,
    "word": "display",
    "phonetic": "dis'plei",
-   "meaning": "n. 显示, 陈列, 炫耀；vt. 陈列, 显示, 表现；[计] 显示器",
+   "meaning": "n. 显示, 陈列, 炫耀；vt. 陈列, 显示, 表现",
    "frq": 2
   },
   {
@@ -3898,7 +3898,7 @@
    "id": 557,
    "word": "difference",
    "phonetic": "'difәrәns",
-   "meaning": "n. 不同, 差异；[计] 差分",
+   "meaning": "n. 不同, 差异；差分",
    "frq": 1
   },
   {
@@ -3919,7 +3919,7 @@
    "id": 560,
    "word": "resource",
    "phonetic": "ri'sɒ:s",
-   "meaning": "n. 资源, 财力, 办法；[计] 资源",
+   "meaning": "n. 资源, 财力, 办法",
    "frq": 1
   },
   {
@@ -3968,7 +3968,7 @@
    "id": 567,
    "word": "allow",
    "phonetic": "ә'lau",
-   "meaning": "vt. 允许, 同意给予, 承认；vi. 容许, 猜想；[计] 允许命令",
+   "meaning": "vt. 允许, 同意给予, 承认；vi. 容许, 猜想",
    "frq": 1
   },
   {
@@ -4010,7 +4010,7 @@
    "id": 573,
    "word": "reduce",
    "phonetic": "ri'dju:s",
-   "meaning": "vt. 减少, 分解, 降低；vi. 减少, 减肥, 缩小；[计] 缩小",
+   "meaning": "vt. 减少, 分解, 降低；vi. 减少, 减肥, 缩小",
    "frq": 1
   },
   {
@@ -4045,7 +4045,7 @@
    "id": 578,
    "word": "secretary",
    "phonetic": "'sekrәtәri",
-   "meaning": "n. 秘书, 书记, 大臣；[经] 秘书",
+   "meaning": "n. 秘书, 书记, 大臣",
    "frq": 1
   },
   {
@@ -4108,7 +4108,7 @@
    "id": 587,
    "word": "leaflet",
    "phonetic": "'li:flit",
-   "meaning": "n. 小叶, 传单；[医] 小叶",
+   "meaning": "n. 小叶, 传单",
    "frq": 2
   },
   {
@@ -4136,7 +4136,7 @@
    "id": 591,
    "word": "reader",
    "phonetic": "'ri:dә",
-   "meaning": "n. 读者, 读物, 文选；[计] 阅读程序；阅读器",
+   "meaning": "n. 读者, 读物, 文选；阅读程序；阅读器",
    "frq": 1
   },
   {
@@ -4171,7 +4171,7 @@
    "id": 596,
    "word": "treatment",
    "phonetic": "'tri:tmәnt",
-   "meaning": "n. 治疗, 待遇, 处理；[医] 疗法, 治疗；处理",
+   "meaning": "n. 治疗, 待遇, 处理；处理",
    "frq": 1
   },
   {
@@ -4199,7 +4199,7 @@
    "id": 600,
    "word": "mostly",
    "phonetic": "'mәustli",
-   "meaning": "adv. 大概, 大部分, 主要；[经] 大部份",
+   "meaning": "adv. 大概, 大部分, 主要",
    "frq": 2
   },
   {
@@ -4234,14 +4234,14 @@
    "id": 605,
    "word": "education",
    "phonetic": ".edju'keiʃәn",
-   "meaning": "n. 教育, 训练, 教育学；[医] 教育, 训练",
+   "meaning": "n. 教育, 训练, 教育学",
    "frq": 1
   },
   {
    "id": 606,
    "word": "basic",
    "phonetic": "'beisik",
-   "meaning": "n. 基本原理, 要素, 基本规律；a. 基本的, 碱性的；(计算机)BASIC语言",
+   "meaning": "n. 基本原理, 要素, 基本规律；a. 基本的, 碱性的；BASIC语言",
    "frq": 1
   },
   {
@@ -4276,21 +4276,21 @@
    "id": 611,
    "word": "survivor",
    "phonetic": "sә'vaivә",
-   "meaning": "n. 生还者, 幸存者；[法] 生还者, 生存者, 辛存者",
+   "meaning": "n. 生还者, 幸存者",
    "frq": 3
   },
   {
    "id": 612,
    "word": "operation",
    "phonetic": ".ɒpә'reiʃәn",
-   "meaning": "n. 操作, 动作, 手术；[计] 运算",
+   "meaning": "n. 操作, 动作, 手术；运算",
    "frq": 1
   },
   {
    "id": 613,
    "word": "disease",
    "phonetic": "/dɪ'ziz/",
-   "meaning": "n. 病，[医] 疾病；弊病；vt. 传染",
+   "meaning": "n. 病；弊病；vt. 传染",
    "frq": 1
   },
   {
@@ -4325,14 +4325,14 @@
    "id": 618,
    "word": "organization",
    "phonetic": ".ɒ:gәnai'zeiʃәn",
-   "meaning": "n. 组织, 结构, 团体；[医] 组织, 机构, 机化(血栓或坏死组织)",
+   "meaning": "n. 组织, 结构, 团体",
    "frq": 1
   },
   {
    "id": 619,
    "word": "charity",
    "phonetic": "'tʃæriti",
-   "meaning": "n. 慈悲, 博爱, 慈善团体；[法] 宽大, 宽恕, 慈善机关",
+   "meaning": "n. 慈悲, 博爱, 慈善团体",
    "frq": 2
   },
   {
@@ -4395,14 +4395,14 @@
    "id": 628,
    "word": "athlete",
    "phonetic": "'æθli:t",
-   "meaning": "n. 运动员, 运动选手；[医] 运动员",
+   "meaning": "n. 运动员, 运动选手",
    "frq": 3
   },
   {
    "id": 629,
    "word": "task",
    "phonetic": "tɑ:sk",
-   "meaning": "n. 工作, 任务, 作业；vt. 派给...工作, 使辛劳；[计] 任务",
+   "meaning": "n. 工作, 任务, 作业；vt. 派给...工作, 使辛劳",
    "frq": 1
   },
   {
@@ -4437,7 +4437,7 @@
    "id": 634,
    "word": "event",
    "phonetic": "i'vent",
-   "meaning": "n. 事件, 结果, 事情的进程；[计] 事件",
+   "meaning": "n. 事件, 结果, 事情的进程",
    "frq": 1
   },
   {
@@ -4451,7 +4451,7 @@
    "id": 636,
    "word": "disability",
    "phonetic": "disә'biliti",
-   "meaning": "n. 无力, 无能, 残疾；[医] 劳动能力丧失, 病废",
+   "meaning": "n. 无力, 无能, 残疾；劳动能力丧失, 病废",
    "frq": 2
   },
   {
@@ -4465,7 +4465,7 @@
    "id": 638,
    "word": "deaf",
    "phonetic": "def",
-   "meaning": "adj. a. 聋的；[医] 聋的",
+   "meaning": "adj. a. 聋的",
    "frq": 2
   },
   {
@@ -4563,7 +4563,7 @@
    "id": 652,
    "word": "manner",
    "phonetic": "'mænә",
-   "meaning": "n. 样子, 礼貌, 风格；[法] 方式, 方法, 样式",
+   "meaning": "n. 样子, 礼貌, 风格；方式, 方法, 样式",
    "frq": 2
   },
   {
@@ -4584,7 +4584,7 @@
    "id": 655,
    "word": "host",
    "phonetic": "hәust",
-   "meaning": "n. 主人, 旅馆老板, 节目主持人；vt. 当主人招待, 作...节目主持人；[计] 主机, 宿主机",
+   "meaning": "n. 主人, 旅馆老板, 节目主持人；vt. 当主人招待, 作...节目主持人；主机, 宿主机",
    "frq": 1
   },
   {
@@ -4598,7 +4598,7 @@
    "id": 657,
    "word": "conclusion",
    "phonetic": "kәn'klu:ʒәn",
-   "meaning": "n. 结论, 结尾, 推论；[法] 缔结, 结论, 推论",
+   "meaning": "n. 结论, 结尾, 推论",
    "frq": 1
   },
   {
@@ -4682,7 +4682,7 @@
    "id": 669,
    "word": "successful",
    "phonetic": "sәk'sesful",
-   "meaning": "adj. a. 成功的, 一帆风顺的, 顺利的；[经] 成功的",
+   "meaning": "adj. a. 成功的, 一帆风顺的, 顺利的",
    "frq": 1
   },
   {
@@ -4723,7 +4723,7 @@
   {
    "id": 675,
    "word": "by accident",
-   "meaning": "n. 事故；意外；[法] 意外事件",
+   "meaning": "n. 事故；意外",
    "phonetic": "/baɪ/ /'æksədənt/",
    "frq": 0
   },
@@ -4808,14 +4808,14 @@
    "id": 687,
    "word": "avoid",
    "phonetic": "ә'vɒid",
-   "meaning": "vt. 避免, 防止, 撤消；[法] 避免, 回避, 躲开",
+   "meaning": "vt. 避免, 防止, 撤消",
    "frq": 1
   },
   {
    "id": 688,
    "word": "conversation",
    "phonetic": ".kɒnvә'seiʃәn",
-   "meaning": "n. 会话, 说话, 交谈；[法] 交谈, 社交, 性交",
+   "meaning": "n. 会话, 说话, 交谈",
    "frq": 2
   },
   {
@@ -4920,7 +4920,7 @@
    "id": 703,
    "word": "classical",
    "phonetic": "'klæsikl",
-   "meaning": "adj. a. 古典的, 正统派的, 经典的；[医] 古典的；标准的, 典型的",
+   "meaning": "adj. a. 古典的, 正统派的, 经典的；标准的, 典型的",
    "frq": 2
   },
   {
@@ -4934,14 +4934,14 @@
    "id": 705,
    "word": "librarian",
    "phonetic": "lai'brєәriәn",
-   "meaning": "n. 图书馆员, 图书管理员；[计] 程序库管理程序；程序库生成程序",
+   "meaning": "n. 图书馆员, 图书管理员；程序库生成程序",
    "frq": 2
   },
   {
    "id": 706,
    "word": "advice",
    "phonetic": "әd'vais",
-   "meaning": "n. 忠告, 劝告, 意见；[经] 通知书, 通知, 建议",
+   "meaning": "n. 忠告, 劝告, 意见；通知书, 通知, 建议",
    "frq": 1
   },
   {
@@ -4997,7 +4997,7 @@
    "id": 714,
    "word": "series",
    "phonetic": "'siәri:z",
-   "meaning": "n. 串联, 序列, 连续；[计] 系列",
+   "meaning": "n. 串联, 序列, 连续；系列",
    "frq": 1
   },
   {
@@ -5053,7 +5053,7 @@
    "id": 722,
    "word": "unable",
    "phonetic": "ʌn'eibl",
-   "meaning": "adj. a. 不能的, 不会的；[法] 无能力的, 无资格的, 没有办法的",
+   "meaning": "adj. a. 不能的, 不会的；无能力的, 无资格的, 没有办法的",
    "frq": 2
   },
   {
@@ -5116,7 +5116,7 @@
    "id": 731,
    "word": "finger",
    "phonetic": "'fiŋgә",
-   "meaning": "n. 手指, 指状物, (手套的)手指部分；v. 用手指拨弄, 伸出；[计] 网络命令",
+   "meaning": "n. 手指, 指状物, (手套的)手指部分；v. 用手指拨弄, 伸出；网络命令",
    "frq": 1
   },
   {
@@ -5151,7 +5151,7 @@
    "id": 736,
    "word": "writer",
    "phonetic": "'raitә",
-   "meaning": "n. 作家, 撰稿者, 抄写员；[化] 记录器",
+   "meaning": "n. 作家, 撰稿者, 抄写员；记录器",
    "frq": 2
   },
   {
@@ -5186,7 +5186,7 @@
    "id": 741,
    "word": "cooking",
    "phonetic": "'kukiŋ",
-   "meaning": "n. 烹饪；[化] 熬炼；热炼",
+   "meaning": "n. 烹饪；熬炼；热炼",
    "frq": 2
   },
   {
@@ -5200,7 +5200,7 @@
    "id": 743,
    "word": "England",
    "phonetic": "'iŋglәnd",
-   "meaning": "n. 英格兰；[法] 英格兰, 英国",
+   "meaning": "n. 英格兰",
    "frq": 1
   },
   {
@@ -5221,7 +5221,7 @@
    "id": 746,
    "word": "dollar",
    "phonetic": "'dɒlә",
-   "meaning": "n. 美元, 元(加、澳等国货币单位)；[经] 纯经济的, 美元, 元",
+   "meaning": "n. 美元, 元(加、澳等国货币单位)",
    "frq": 1
   },
   {
@@ -5249,7 +5249,7 @@
    "id": 750,
    "word": "ruler",
    "phonetic": "'ru:lә",
-   "meaning": "n. 统治者, 管理者, 尺；n. 划线板；[计] 标尺",
+   "meaning": "n. 统治者, 管理者, 尺；n. 划线板；标尺",
    "frq": 2
   },
   {
@@ -5263,7 +5263,7 @@
    "id": 752,
    "word": "book",
    "phonetic": "buk",
-   "meaning": "n. 书, 书籍, 帐簿；v. 登记, 预订；[计] 工作簿",
+   "meaning": "n. 书, 书籍, 帐簿；v. 登记, 预订；工作簿",
    "frq": 1
   },
   {
@@ -5277,7 +5277,7 @@
    "id": 754,
    "word": "print",
    "phonetic": "print",
-   "meaning": "n. 打印, 版, 印刷物；v. 打印, 印刷, 铭记；[计] DOS外部命令:在打印机上打印文件, 可一边打印文件一边执行其他工作",
+   "meaning": "n. 打印, 版, 印刷物；v. 打印, 印刷, 铭记",
    "frq": 2
   },
   {
@@ -5312,7 +5312,7 @@
    "id": 759,
    "word": "passport",
    "phonetic": "'pæspɒ:t",
-   "meaning": "n. 护照, 手段, 通行证；[法] 通行证, 护照",
+   "meaning": "n. 护照, 手段, 通行证",
    "frq": 2
   },
   {
@@ -5340,7 +5340,7 @@
    "id": 763,
    "word": "play",
    "phonetic": "plei",
-   "meaning": "n. 游戏, 游玩, 玩笑；v. 玩, 游戏, 假装；[计] 播放",
+   "meaning": "n. 游戏, 游玩, 玩笑；v. 玩, 游戏, 假装；播放",
    "frq": 1
   },
   {
@@ -5368,7 +5368,7 @@
    "id": 767,
    "word": "lawn",
    "phonetic": "lɒ:n",
-   "meaning": "n. 草地, 草坪, 上等细麻布；[机] 细筛",
+   "meaning": "n. 草地, 草坪, 上等细麻布；细筛",
    "frq": 2
   },
   {
@@ -5473,7 +5473,7 @@
    "id": 782,
    "word": "icon",
    "phonetic": "'aikɒn",
-   "meaning": "n. 画像, 肖像, 偶像；[计] 像标, 图标",
+   "meaning": "n. 画像, 肖像, 偶像；像标, 图标",
    "frq": 3
   },
   {
@@ -5487,13 +5487,13 @@
    "id": 784,
    "word": "receive",
    "phonetic": "ri'si:v",
-   "meaning": "vt. 收到, 接到, 得到；vi. 收到, 会客；[计] 接收",
+   "meaning": "vt. 收到, 接到, 得到；vi. 收到, 会客；接收",
    "frq": 1
   },
   {
    "id": 785,
    "word": "word processing",
-   "meaning": "n. [计] 文字处理",
+   "meaning": "n. 文字处理",
    "phonetic": "/wɝd/ prәu'sesiŋ",
    "frq": 0
   },
@@ -5508,7 +5508,7 @@
    "id": 787,
    "word": "unit",
    "phonetic": "'ju:nit",
-   "meaning": "n. 单位, 分队, 部队；a. 单位的, 单元的；[计] 单元常数",
+   "meaning": "n. 单位, 分队, 部队；a. 单位的, 单元的",
    "frq": 1
   },
   {
@@ -5522,7 +5522,7 @@
    "id": 789,
    "word": "channel",
    "phonetic": "'tʃænәl",
-   "meaning": "n. 海峡, 航道, 频道；vt. 引导, 在...上挖沟, 形成河道；[计] 信道, 通道",
+   "meaning": "n. 海峡, 航道, 频道；vt. 引导, 在...上挖沟, 形成河道；信道, 通道",
    "frq": 2
   },
   {
@@ -5571,7 +5571,7 @@
    "id": 796,
    "word": "airport",
    "phonetic": "'єәpɒ:t",
-   "meaning": "n. 飞机场；[机] 航空站, 机场",
+   "meaning": "n. 飞机场",
    "frq": 2
   },
   {
@@ -5619,7 +5619,7 @@
   {
    "id": 803,
    "word": "on business",
-   "meaning": "n. 商业；[贸易] 生意；[贸易] 交易",
+   "meaning": "n. 商业；生意；交易",
    "phonetic": "/ɑn/ /ˈbɪznəs/",
    "frq": 0
   },
@@ -5627,7 +5627,7 @@
    "id": 804,
    "word": "business",
    "phonetic": "'biznis",
-   "meaning": "n. 生意, 事情, 业务；[经] 企业, 商业, 营业",
+   "meaning": "n. 生意, 事情, 业务；企业, 商业, 营业",
    "frq": 1
   },
   {
@@ -5641,7 +5641,7 @@
    "id": 806,
    "word": "view",
    "phonetic": "vju:",
-   "meaning": "n. 视野, 风景, 见解；vt. 看, 考虑, 视察；[计] 视图",
+   "meaning": "n. 视野, 风景, 见解；vt. 看, 考虑, 视察；视图",
    "frq": 1
   },
   {
@@ -5661,7 +5661,7 @@
   {
    "id": 809,
    "word": "theme park",
-   "meaning": "n. 公园；[交] 停车场；v. 停放",
+   "meaning": "n. 公园；停车场；v. 停放",
    "phonetic": "/θim/ /pɑrk/",
    "frq": 0
   },
@@ -5739,7 +5739,7 @@
    "id": 820,
    "word": "pie",
    "phonetic": "pai",
-   "meaning": "n. 馅饼, 财富, 总额；[计] 饼图",
+   "meaning": "n. 馅饼, 财富, 总额；饼图",
    "frq": 2
   },
   {
@@ -5774,14 +5774,14 @@
    "id": 825,
    "word": "character",
    "phonetic": "'kærәktә",
-   "meaning": "n. 个性, 字符, 人物；[计] 字符",
+   "meaning": "n. 个性, 字符, 人物",
    "frq": 1
   },
   {
    "id": 826,
    "word": "cartoon",
    "phonetic": "/kɑr'tun/",
-   "meaning": "n. 卡通片，[电影] 动画片；连环漫画；v. 为…画漫画",
+   "meaning": "n. 卡通片；连环漫画；v. 为…画漫画",
    "frq": 3
   },
   {
@@ -5865,7 +5865,7 @@
    "id": 838,
    "word": "primary",
    "phonetic": "'praimәri",
-   "meaning": "n. 最主要者, 原色；a. 主要的, 初期的, 根本的；[计] 初等量",
+   "meaning": "n. 最主要者, 原色；a. 主要的, 初期的, 根本的",
    "frq": 1
   },
   {
@@ -5886,21 +5886,21 @@
    "id": 841,
    "word": "condition",
    "phonetic": "kәn'diʃәn",
-   "meaning": "n. 情况, 条件；vt. 使健康, 以...为条件, 决定；[计] 条件",
+   "meaning": "n. 情况, 条件；vt. 使健康, 以...为条件, 决定",
    "frq": 1
   },
   {
    "id": 842,
    "word": "transport",
    "phonetic": "træns'pɒ:t",
-   "meaning": "n. 运输, 运输工具, 激动；vt. 传送, 运输, 流放；[计] 传送",
+   "meaning": "n. 运输, 运输工具, 激动；vt. 传送, 运输, 流放",
    "frq": 1
   },
   {
    "id": 843,
    "word": "environment",
    "phonetic": "in'vairәnmәnt",
-   "meaning": "n. 环境, 外界, 围绕；[计] 环境",
+   "meaning": "n. 环境, 外界, 围绕",
    "frq": 1
   },
   {
@@ -5977,7 +5977,7 @@
    "id": 854,
    "word": "situation",
    "phonetic": ".sitju'eiʃәn",
-   "meaning": "n. 情形, 境遇, 位置；[医] 情境, 处境",
+   "meaning": "n. 情形, 境遇, 位置；情境, 处境",
    "frq": 1
   },
   {
@@ -6005,14 +6005,14 @@
    "id": 858,
    "word": "factory",
    "phonetic": "'fæktәri",
-   "meaning": "n. 工厂, 产生地, 代理店；[经] 工厂, 代理店, 商行在国外的代理处",
+   "meaning": "n. 工厂, 产生地, 代理店",
    "frq": 2
   },
   {
    "id": 859,
    "word": "pollution",
    "phonetic": "pә'lu:ʃәn",
-   "meaning": "n. 污染, 玷污；[化] 污染",
+   "meaning": "n. 污染, 玷污",
    "frq": 2
   },
   {
@@ -6026,14 +6026,14 @@
    "id": 861,
    "word": "block",
    "phonetic": "blɒk",
-   "meaning": "n. 街区, 木块, 石块；vt. 阻塞, 封锁, 使成块状；[计] 块, 数据块",
+   "meaning": "n. 街区, 木块, 石块；vt. 阻塞, 封锁, 使成块状；块, 数据块",
    "frq": 2
   },
   {
    "id": 862,
    "word": "wife",
    "phonetic": "waif",
-   "meaning": "n. 妻子, 太太, 夫人；[法] 妻子, 已婚妇女",
+   "meaning": "n. 妻子, 太太, 夫人",
    "frq": 1
   },
   {
@@ -6110,21 +6110,21 @@
    "id": 873,
    "word": "toothache",
    "phonetic": "'tu:θeik",
-   "meaning": "n. 牙痛；[医] 牙痛",
+   "meaning": "n. 牙痛",
    "frq": 3
   },
   {
    "id": 874,
    "word": "headache",
    "phonetic": "'hedeik",
-   "meaning": "n. 头痛, 令人头痛之事；[医] 头痛",
+   "meaning": "n. 头痛, 令人头痛之事",
    "frq": 2
   },
   {
    "id": 875,
    "word": "weekday",
    "phonetic": "'wi:kdei",
-   "meaning": "n. 周日, 平日；[计] 工作日",
+   "meaning": "n. 周日, 平日；工作日",
    "frq": 3
   },
   {
@@ -6152,14 +6152,14 @@
    "id": 879,
    "word": "son",
    "phonetic": "sʌn",
-   "meaning": "n. 儿子, 女婿, 子孙；[法] 儿子, 女婿, 养子",
+   "meaning": "n. 儿子, 女婿, 子孙",
    "frq": 1
   },
   {
    "id": 880,
    "word": "daughter",
    "phonetic": "/'dɔtɚ/",
-   "meaning": "n. 女儿；[遗][农学] 子代；adj. 女儿的",
+   "meaning": "n. 女儿；子代；adj. 女儿的",
    "frq": 1
   },
   {
@@ -6187,7 +6187,7 @@
    "id": 884,
    "word": "towel",
    "phonetic": "/'taʊəl/",
-   "meaning": "n. 毛巾，手巾；[纸] 纸巾；v. 用毛巾擦",
+   "meaning": "n. 毛巾，手巾；纸巾；v. 用毛巾擦",
    "frq": 2
   },
   {
@@ -6306,7 +6306,7 @@
    "id": 901,
    "word": "nervous",
    "phonetic": "'nә:vәs",
-   "meaning": "adj. a. 神经紧张的, 不安的, 神经的；[医] 神经的；神经质的, 神经过敏的",
+   "meaning": "adj. a. 神经紧张的, 不安的, 神经的；神经质的, 神经过敏的",
    "frq": 2
   },
   {
@@ -6320,7 +6320,7 @@
    "id": 903,
    "word": "silent",
    "phonetic": "'sailәnt",
-   "meaning": "adj. a. 沉默的, 安静的, 无声的；[医] 静止的, 无症状的",
+   "meaning": "adj. a. 沉默的, 安静的, 无声的；静止的, 无症状的",
    "frq": 2
   },
   {
@@ -6348,7 +6348,7 @@
    "id": 907,
    "word": "direction",
    "phonetic": "di'rekʃәn",
-   "meaning": "n. 方向, 指导, 趋势；[计] 方向；流向",
+   "meaning": "n. 方向, 指导, 趋势；流向",
    "frq": 1
   },
   {
@@ -6446,7 +6446,7 @@
    "id": 921,
    "word": "accident",
    "phonetic": "'æksidәnt",
-   "meaning": "n. 意外事件, 机遇, 事故；[化] 意外事故；事故",
+   "meaning": "n. 意外事件, 机遇, 事故；事故",
    "frq": 1
   },
   {
@@ -6460,7 +6460,7 @@
    "id": 923,
    "word": "earthquake",
    "phonetic": "/'ɝθ'kwek/",
-   "meaning": "n. 地震, [喻]在震荡, 在变动",
+   "meaning": "n. 地震, 在震荡, 在变动",
    "frq": 3
   },
   {
@@ -6613,7 +6613,7 @@
   {
    "id": 945,
    "word": "a bit",
-   "meaning": "n. [计] 比特（二进位制信息单位）；少量；马嚼子",
+   "meaning": "n. 比特（二进位制信息单位）；少量；马嚼子",
    "phonetic": "/ə; e/ /bɪt/",
    "frq": 0
   },
@@ -6628,7 +6628,7 @@
    "id": 947,
    "word": "degree",
    "phonetic": "di'gri:",
-   "meaning": "n. 程度, 度数, 学位；[医] 度, 程度",
+   "meaning": "n. 程度, 度数, 学位",
    "frq": 1
   },
   {
@@ -6642,7 +6642,7 @@
    "id": 949,
    "word": "snowstorm",
    "phonetic": "'snәustɒ:m",
-   "meaning": "n. 暴风雪；[化] 雪暴",
+   "meaning": "n. 暴风雪；雪暴",
    "frq": 3
   },
   {
@@ -6705,7 +6705,7 @@
    "id": 958,
    "word": "temperature",
    "phonetic": "'temprәtʃә",
-   "meaning": "n. 温度, 发烧, 热度；[化] 温度",
+   "meaning": "n. 温度, 发烧, 热度",
    "frq": 2
   },
   {
@@ -6754,14 +6754,14 @@
    "id": 965,
    "word": "memory",
    "phonetic": "'memәri",
-   "meaning": "n. 记忆, 记忆力, 回忆；n. 内存；[计] 存储器, 内存, 查看内存实用程序",
+   "meaning": "n. 记忆, 记忆力, 回忆；n. 内存",
    "frq": 1
   },
   {
    "id": 966,
    "word": "butterfly",
    "phonetic": "'bʌtәflai",
-   "meaning": "n. 蝴蝶；[医] 蝶式棉块, 翼形皮癣, 纸蝶",
+   "meaning": "n. 蝴蝶；蝶式棉块, 翼形皮癣, 纸蝶",
    "frq": 3
   },
   {
@@ -6810,7 +6810,7 @@
    "id": 973,
    "word": "introduce",
    "phonetic": ".intrә'dju:s",
-   "meaning": "vt. 介绍, 引入, 采用；[法] 引进, 输入, 介绍",
+   "meaning": "vt. 介绍, 引入, 采用",
    "frq": 1
   },
   {
@@ -6824,7 +6824,7 @@
    "id": 975,
    "word": "address",
    "phonetic": "ә'dres",
-   "meaning": "n. 住址, 演说, 举止；vt. 发表(演说或讲话), 对付, 写地址；[计] 地址, 寻址",
+   "meaning": "n. 住址, 演说, 举止；vt. 发表(演说或讲话), 对付, 写地址",
    "frq": 2
   },
   {
@@ -6838,7 +6838,7 @@
    "id": 977,
    "word": "application",
    "phonetic": ".æpli'keiʃәn",
-   "meaning": "n. 应用, 申请, 志愿书；[计] 应用, 应用程序",
+   "meaning": "n. 应用, 申请, 志愿书",
    "frq": 1
   },
   {
@@ -6852,7 +6852,7 @@
    "id": 979,
    "word": "speaker",
    "phonetic": "'spi:kә",
-   "meaning": "n. 说话人, 讲演者, 发言人；[计] 扬声器",
+   "meaning": "n. 说话人, 讲演者, 发言人；扬声器",
    "frq": 1
   },
   {
@@ -6866,7 +6866,7 @@
    "id": 981,
    "word": "binoculars",
    "phonetic": "/bɪ'nɑkjəlɚz/",
-   "meaning": "n. [光] 双筒望远镜；[光] 双筒镜，[光] 双目镜",
+   "meaning": "n. 双筒望远镜",
    "frq": 3
   },
   {
@@ -6880,7 +6880,7 @@
    "id": 983,
    "word": "importance",
    "phonetic": "im'pɒ:tәns",
-   "meaning": "n. 重要, 重要性, 重要地位；[机] 重要, 重要性",
+   "meaning": "n. 重要, 重要性, 重要地位",
    "frq": 1
   },
   {
@@ -6929,7 +6929,7 @@
    "id": 990,
    "word": "government",
    "phonetic": "'gʌvәnmәnt",
-   "meaning": "n. 政府, 内阁；[经] 政府, 政治, 政体",
+   "meaning": "n. 政府, 内阁",
    "frq": 1
   },
   {
@@ -7041,14 +7041,14 @@
    "id": 1006,
    "word": "wetland",
    "phonetic": "'wetlænd",
-   "meaning": "n. 湿地, 沼泽地；[经] 湿地",
+   "meaning": "n. 湿地, 沼泽地",
    "frq": 3
   },
   {
    "id": 1007,
    "word": "nature",
    "phonetic": "'neitʃә",
-   "meaning": "n. 自然, 大自然, 本性；[医] 自然, 大自然；本性, 性能",
+   "meaning": "n. 自然, 大自然, 本性；本性, 性能",
    "frq": 1
   },
   {
@@ -7216,7 +7216,7 @@
    "id": 1031,
    "word": "insect",
    "phonetic": "'insekt",
-   "meaning": "n. 昆虫, 卑鄙的人；[医] 昆虫",
+   "meaning": "n. 昆虫, 卑鄙的人",
    "frq": 2
   },
   {
@@ -7244,7 +7244,7 @@
    "id": 1035,
    "word": "illness",
    "phonetic": "'ilnis",
-   "meaning": "n. 疾病, 恶意；[医] 病",
+   "meaning": "n. 疾病, 恶意；病",
    "frq": 2
   },
   {
@@ -7328,7 +7328,7 @@
    "id": 1047,
    "word": "quality",
    "phonetic": "/'kwɑləti/",
-   "meaning": "n. 质量，[统计] 品质；特性；才能",
+   "meaning": "n. 质量；特性；才能",
    "frq": 1
   },
   {
@@ -7356,7 +7356,7 @@
    "id": 1051,
    "word": "bat",
    "phonetic": "bæt",
-   "meaning": "n. 蝙蝠, 球棒；v. 用球棒打, 眨眼；[计] 成批",
+   "meaning": "n. 蝙蝠, 球棒；v. 用球棒打, 眨眼；成批",
    "frq": 2
   },
   {
@@ -7412,7 +7412,7 @@
    "id": 1059,
    "word": "action",
    "phonetic": "'ækʃәn",
-   "meaning": "n. 行动, 活动, 动作；vt. 对...起诉；[计] 方式",
+   "meaning": "n. 行动, 活动, 动作；vt. 对...起诉；方式",
    "frq": 1
   },
   {
@@ -7426,7 +7426,7 @@
    "id": 1061,
    "word": "danger",
    "phonetic": "'deindʒә",
-   "meaning": "n. 危险, 威胁；[法] 危险, 危险物, 危机",
+   "meaning": "n. 危险, 威胁",
    "frq": 1
   },
   {
@@ -7440,7 +7440,7 @@
    "id": 1063,
    "word": "result",
    "phonetic": "ri'zʌlt",
-   "meaning": "n. 结果, 成绩, 答案；vi. 产生, 结果, 致使；[计] 结果",
+   "meaning": "n. 结果, 成绩, 答案；vi. 产生, 结果, 致使",
    "frq": 1
   },
   {
@@ -7461,7 +7461,7 @@
    "id": 1066,
    "word": "serious",
    "phonetic": "'siәriәs",
-   "meaning": "adj. a. 严肃的, 认真的, 重要的；[电] 严重的",
+   "meaning": "adj. a. 严肃的, 认真的, 重要的；严重的",
    "frq": 1
   },
   {
@@ -7510,7 +7510,7 @@
    "id": 1073,
    "word": "zebra",
    "phonetic": "/'zɛbrə; 'zi-/",
-   "meaning": "n. [脊椎] 斑马；adj. 有斑纹的",
+   "meaning": "n. 斑马；adj. 有斑纹的",
    "frq": 3
   },
   {
@@ -7678,7 +7678,7 @@
    "id": 1097,
    "word": "certain",
    "phonetic": "'sә:tәn",
-   "meaning": "adj. a. 确定的, 某一个的, 必然的；[法] 确凿的, 无疑的, 可靠的",
+   "meaning": "adj. a. 确定的, 某一个的, 必然的；确凿的, 无疑的, 可靠的",
    "frq": 1
   },
   {
@@ -7727,7 +7727,7 @@
    "id": 1104,
    "word": "add",
    "phonetic": "æd",
-   "meaning": "vt. 增加, 添加, 附带说明；vi. 做加法, 积累而成, 增添；[计] 加法",
+   "meaning": "vt. 增加, 添加, 附带说明；vi. 做加法, 积累而成, 增添",
    "frq": 1
   },
   {
@@ -7741,7 +7741,7 @@
    "id": 1106,
    "word": "cream",
    "phonetic": "kri:m",
-   "meaning": "n. 乳酪, 奶油, 面霜；[医] 乳油, 乳皮；乳膏, 霜",
+   "meaning": "n. 乳酪, 奶油, 面霜；乳油, 乳皮；乳膏, 霜",
    "frq": 2
   },
   {
@@ -7769,14 +7769,14 @@
    "id": 1110,
    "word": "grape",
    "phonetic": "greip",
-   "meaning": "n. 葡萄, 葡萄树；[医] 葡萄",
+   "meaning": "n. 葡萄, 葡萄树",
    "frq": 3
   },
   {
    "id": 1111,
    "word": "sentence",
    "phonetic": "'sentәns",
-   "meaning": "n. 句子, 命题, 宣判；vt. 宣判, 判决；[计] 句子",
+   "meaning": "n. 句子, 命题, 宣判；vt. 宣判, 判决",
    "frq": 1
   },
   {
@@ -7832,14 +7832,14 @@
    "id": 1119,
    "word": "shelf",
    "phonetic": "ʃelf",
-   "meaning": "n. 架子, 搁板；[化] 架子",
+   "meaning": "n. 架子, 搁板",
    "frq": 2
   },
   {
    "id": 1120,
    "word": "ceiling",
    "phonetic": "'si:liŋ",
-   "meaning": "n. 天花板；[经] 顶点, 顶线, 上限",
+   "meaning": "n. 天花板；顶点, 顶线, 上限",
    "frq": 2
   },
   {
@@ -7965,7 +7965,7 @@
    "id": 1138,
    "word": "tape",
    "phonetic": "teip",
-   "meaning": "n. 带子, 录音带, 磁带；vt. 以带子绑起, 测量, 录音；[计] 带",
+   "meaning": "n. 带子, 录音带, 磁带；vt. 以带子绑起, 测量, 录音；带",
    "frq": 2
   },
   {
@@ -8007,7 +8007,7 @@
    "id": 1144,
    "word": "instruction",
    "phonetic": "in'strʌkʃәn",
-   "meaning": "n. 指令, 教导, 命令；[计] 指令",
+   "meaning": "n. 指令, 教导, 命令",
    "frq": 2
   },
   {
@@ -8098,14 +8098,14 @@
    "id": 1157,
    "word": "useless",
    "phonetic": "'ju:slis",
-   "meaning": "adj. a. 无用的, 无效的, 无益的；[机] 无用, 无价值, 无效",
+   "meaning": "adj. a. 无用的, 无效的, 无益的",
    "frq": 2
   },
   {
    "id": 1158,
    "word": "useful",
    "phonetic": "'ju:sful",
-   "meaning": "adj. a. 有用的, 有益的；[机] 有用的, 有效的",
+   "meaning": "adj. a. 有用的, 有益的",
    "frq": 1
   },
   {
@@ -8140,7 +8140,7 @@
    "id": 1163,
    "word": "support",
    "phonetic": "sә'pɒ:t",
-   "meaning": "n. 支持, 支撑, 援助；vt. 支援, 支撑, 帮助；[计] 后援",
+   "meaning": "n. 支持, 支撑, 援助；vt. 支援, 支撑, 帮助；后援",
    "frq": 1
   },
   {
@@ -8224,7 +8224,7 @@
    "id": 1175,
    "word": "Internet",
    "phonetic": "'intәnet",
-   "meaning": "n. [计] 因特网, 国际互连网, 网际网络",
+   "meaning": "n. 因特网, 国际互连网, 网际网络",
    "frq": 2
   },
   {
@@ -8238,7 +8238,7 @@
    "id": 1177,
    "word": "main",
    "phonetic": "mein",
-   "meaning": "n. 主要部分, 干线, 体力；a. 主要的, 重要的, 全力的；[计] 主群组",
+   "meaning": "n. 主要部分, 干线, 体力；a. 主要的, 重要的, 全力的；主群组",
    "frq": 1
   },
   {
@@ -8329,7 +8329,7 @@
    "id": 1190,
    "word": "ton",
    "phonetic": "tʌn",
-   "meaning": "n. 吨；[经] 吨",
+   "meaning": "n. 吨；吨",
    "frq": 2
   },
   {
@@ -8343,14 +8343,14 @@
    "id": 1192,
    "word": "president",
    "phonetic": "'prezidәnt",
-   "meaning": "n. 总统, 总裁, 董事长；[经] 总经理, 董事长, 总裁",
+   "meaning": "n. 总统, 总裁, 董事长",
    "frq": 1
   },
   {
    "id": 1193,
    "word": "coffee",
    "phonetic": "'kɒfi",
-   "meaning": "n. 咖啡, 咖啡色；[医] 咖啡, 咖啡豆",
+   "meaning": "n. 咖啡, 咖啡色",
    "frq": 2
   },
   {
@@ -8448,7 +8448,7 @@
    "id": 1207,
    "word": "physics",
    "phonetic": "'fiziks",
-   "meaning": "n. 物理学, 物理过程, 物理现象；[化] 物理；物理学",
+   "meaning": "n. 物理学, 物理过程, 物理现象；物理学",
    "frq": 2
   },
   {
@@ -8511,7 +8511,7 @@
    "id": 1216,
    "word": "chess",
    "phonetic": "tʃes",
-   "meaning": "n. 国际象棋；[建] 雀麦",
+   "meaning": "n. 国际象棋；雀麦",
    "frq": 3
   },
   {
@@ -8539,7 +8539,7 @@
    "id": 1220,
    "word": "baseball",
    "phonetic": "'beisbɒ:l",
-   "meaning": "n. 棒球；[计] 棒球系统",
+   "meaning": "n. 棒球",
    "frq": 3
   },
   {
@@ -8574,7 +8574,7 @@
    "id": 1225,
    "word": "discuss",
    "phonetic": "dis'kʌs",
-   "meaning": "vt. 讨论, 论述；[医] 讨论, 辩论",
+   "meaning": "vt. 讨论, 论述",
    "frq": 1
   },
   {
@@ -8588,14 +8588,14 @@
    "id": 1227,
    "word": "language",
    "phonetic": "'læŋgwidʒ",
-   "meaning": "n. 语言, 文字, 措辞；[计] 语言",
+   "meaning": "n. 语言, 文字, 措辞",
    "frq": 1
   },
   {
    "id": 1228,
    "word": "foreign",
    "phonetic": "'fɒ:rin",
-   "meaning": "adj. a. 外国的, 外交的, 外省的；[机] 外来的",
+   "meaning": "adj. a. 外国的, 外交的, 外省的；外来的",
    "frq": 1
   },
   {
@@ -8609,7 +8609,7 @@
    "id": 1230,
    "word": "mixed",
    "phonetic": "mikst",
-   "meaning": "adj. a. 混合的, 形形色色的, 弄糊涂的；[计] 混合的",
+   "meaning": "adj. a. 混合的, 形形色色的, 弄糊涂的",
    "frq": 2
   },
   {
@@ -8644,14 +8644,14 @@
    "id": 1235,
    "word": "vacation",
    "phonetic": "vei'keiʃәn",
-   "meaning": "n. 假期, 休假；[法] 假期, 停审期, 休庭期",
+   "meaning": "n. 假期, 休假",
    "frq": 2
   },
   {
    "id": 1236,
    "word": "cookie",
    "phonetic": "'kuki",
-   "meaning": "n. 饼干, 小甜点；[建] 糕点",
+   "meaning": "n. 饼干, 小甜点；糕点",
    "frq": 2
   },
   {
@@ -8665,7 +8665,7 @@
    "id": 1238,
    "word": "eraser",
    "phonetic": "/ɪ'resɚ/",
-   "meaning": "n. 橡皮；擦除器；[计] 清除器",
+   "meaning": "n. 橡皮；擦除器",
    "frq": 3
   },
   {
@@ -8686,14 +8686,14 @@
    "id": 1241,
    "word": "lorry",
    "phonetic": "/'lɔri/",
-   "meaning": "n. （英）卡车；[车辆] 货车；运料车",
+   "meaning": "n. （英）卡车；货车；运料车",
    "frq": 2
   },
   {
    "id": 1242,
    "word": "biscuit",
    "phonetic": "'biskit",
-   "meaning": "n. 饼干；[化] 素坯；饼干",
+   "meaning": "n. 饼干；素坯；饼干",
    "frq": 2
   },
   {
@@ -8707,7 +8707,7 @@
    "id": 1244,
    "word": "advertisement",
    "phonetic": ".ædvә'taizmәnt",
-   "meaning": "n. 广告, 启事, 广告宣传；[法] 广告, 公告, 告示",
+   "meaning": "n. 广告, 启事, 广告宣传",
    "frq": 2
   },
   {
@@ -8721,7 +8721,7 @@
    "id": 1246,
    "word": "weight",
    "phonetic": "weit",
-   "meaning": "n. 重, 重量, 体重；vt. 加重量于, 压迫, 使加权；[计] 粗细",
+   "meaning": "n. 重, 重量, 体重；vt. 加重量于, 压迫, 使加权；粗细",
    "frq": 1
   },
   {
@@ -8812,7 +8812,7 @@
    "id": 1259,
    "word": "competition",
    "phonetic": ".kɒmpi'tiʃәn",
-   "meaning": "n. 竞争, 竞赛；[经] 竞争, 竞销, 比赛",
+   "meaning": "n. 竞争, 竞赛",
    "frq": 1
   },
   {
@@ -8826,7 +8826,7 @@
    "id": 1261,
    "word": "height",
    "phonetic": "hait",
-   "meaning": "n. 高度, 海拔, 高地；[化] 高度",
+   "meaning": "n. 高度, 海拔, 高地",
    "frq": 2
   },
   {
@@ -8847,14 +8847,14 @@
    "id": 1264,
    "word": "choose",
    "phonetic": "tʃu:z",
-   "meaning": "vt. 选择, 宁愿, 欲；vi. 作出选择, 愿意；[计] 选取",
+   "meaning": "vt. 选择, 宁愿, 欲；vi. 作出选择, 愿意；选取",
    "frq": 1
   },
   {
    "id": 1265,
    "word": "personality",
    "phonetic": ".pә:sә'næliti",
-   "meaning": "n. 个性, 人格, (团体、地方、国家)特有特性；[医] 人格；个性",
+   "meaning": "n. 个性, 人格, (团体、地方、国家)特有特性；个性",
    "frq": 2
   },
   {
@@ -8889,7 +8889,7 @@
    "id": 1270,
    "word": "sense",
    "phonetic": "sens",
-   "meaning": "n. 感应, 感觉, 感官；vt. 感觉, 觉察, 检测；[计] 阅读",
+   "meaning": "n. 感应, 感觉, 感官；vt. 感觉, 觉察, 检测；阅读",
    "frq": 1
   },
   {
@@ -8994,7 +8994,7 @@
    "id": 1285,
    "word": "magazine",
    "phonetic": ".mægә'zi:n",
-   "meaning": "n. 杂志, 仓库, 弹盒；[计] 卡片箱, 介质装卸程序",
+   "meaning": "n. 杂志, 仓库, 弹盒；卡片箱, 介质装卸程序",
    "frq": 2
   },
   {
@@ -9050,7 +9050,7 @@
    "id": 1293,
    "word": "noisy",
    "phonetic": "'nɒizi",
-   "meaning": "adj. a. 嘈杂的, 喧闹的；[机] 噪声的, 嘈杂的",
+   "meaning": "adj. a. 嘈杂的, 喧闹的",
    "frq": 2
   },
   {
@@ -9106,7 +9106,7 @@
    "id": 1301,
    "word": "gram",
    "phonetic": "græm",
-   "meaning": "n. 克, 绿豆, 鹰嘴豆；[医] 克",
+   "meaning": "n. 克, 绿豆, 鹰嘴豆；克",
    "frq": 2
   },
   {
@@ -9197,7 +9197,7 @@
    "id": 1314,
    "word": "end",
    "phonetic": "end",
-   "meaning": "n. 结束, 终点, 目标；v. 结束, 终结, 终止；[计] 端",
+   "meaning": "n. 结束, 终点, 目标；v. 结束, 终结, 终止；端",
    "frq": 1
   },
   {
@@ -9421,7 +9421,7 @@
    "id": 1346,
    "word": "recommend",
    "phonetic": ".rekә'mend",
-   "meaning": "vt. 推荐, 介绍, 劝告；[经] 建议, 推荐",
+   "meaning": "vt. 推荐, 介绍, 劝告",
    "frq": 2
   },
   {
@@ -9491,7 +9491,7 @@
    "id": 1356,
    "word": "term",
    "phonetic": "tә:m",
-   "meaning": "n. 术语, 专有名词, 期限；vt. 称, 呼；[计] 检索词",
+   "meaning": "n. 术语, 专有名词, 期限；vt. 称, 呼；检索词",
    "frq": 1
   },
   {
@@ -9512,7 +9512,7 @@
    "id": 1359,
    "word": "camera",
    "phonetic": "'kæmәrә",
-   "meaning": "n. 照相机, 摄影机, 密谈室；[计] 摄影",
+   "meaning": "n. 照相机, 摄影机, 密谈室",
    "frq": 2
   },
   {
@@ -9526,7 +9526,7 @@
    "id": 1361,
    "word": "bin",
    "phonetic": "bin",
-   "meaning": "n. (贮存谷物等的)容器, 箱子；[计] 二进制, 商业信息网",
+   "meaning": "n. (贮存谷物等的)容器, 箱子；二进制, 商业信息网",
    "frq": 2
   },
   {
@@ -9547,14 +9547,14 @@
    "id": 1364,
    "word": "news",
    "phonetic": "nju:z",
-   "meaning": "n. 新闻, 消息, 报导；[法] 新闻, 消息, 新闻报导",
+   "meaning": "n. 新闻, 消息, 报导",
    "frq": 1
   },
   {
    "id": 1365,
    "word": "reporter",
    "phonetic": "ri'pɒ:tә",
-   "meaning": "n. 记者, 报告者；[化] 指示器",
+   "meaning": "n. 记者, 报告者；指示器",
    "frq": 2
   },
   {
@@ -9575,7 +9575,7 @@
    "id": 1368,
    "word": "moment",
    "phonetic": "'mәumәnt",
-   "meaning": "n. 片刻, 瞬间, 重要；[医] 片刻, 瞬间, 时机",
+   "meaning": "n. 片刻, 瞬间, 重要",
    "frq": 1
   },
   {
@@ -9596,7 +9596,7 @@
    "id": 1371,
    "word": "fireman",
    "phonetic": "'faiәmәn",
-   "meaning": "n. 救火队员, 消防队员；[机] 司炉",
+   "meaning": "n. 救火队员, 消防队员；司炉",
    "frq": 3
   },
   {
@@ -9624,7 +9624,7 @@
    "id": 1375,
    "word": "protect",
    "phonetic": "prә'tekt",
-   "meaning": "vt. 防卫, 保护, 警戒；[法] 庇护, 保护, 警戒",
+   "meaning": "vt. 防卫, 保护, 警戒",
    "frq": 1
   },
   {
@@ -9715,7 +9715,7 @@
    "id": 1388,
    "word": "able",
    "phonetic": "/'ebl/",
-   "meaning": "adj. 能；[经管] 有能力的；能干的",
+   "meaning": "adj. 能；有能力的；能干的",
    "frq": 1
   },
   {
@@ -9764,7 +9764,7 @@
    "id": 1395,
    "word": "ability",
    "phonetic": "ә'biliti",
-   "meaning": "n. 能力, 才干；[经] 能力, 才能",
+   "meaning": "n. 能力, 才干",
    "frq": 1
   },
   {
@@ -9806,7 +9806,7 @@
    "id": 1401,
    "word": "enter",
    "phonetic": "'entә",
-   "meaning": "vt. 进入, 参加, 开始；vi. 进去, 参加；[计] 输入, 回车",
+   "meaning": "vt. 进入, 参加, 开始；vi. 进去, 参加；输入, 回车",
    "frq": 1
   },
   {
@@ -9848,7 +9848,7 @@
    "id": 1407,
    "word": "province",
    "phonetic": "'prɒvins",
-   "meaning": "n. 省, 地方, 职权；[法] 省, 地方, 领域",
+   "meaning": "n. 省, 地方, 职权",
    "frq": 2
   },
   {
@@ -10058,7 +10058,7 @@
    "id": 1437,
    "word": "cycling",
    "phonetic": "'saikliŋ",
-   "meaning": "n. 骑脚踏车兜风, 骑脚踏车消遣；[机] 循环操作",
+   "meaning": "n. 骑脚踏车兜风, 骑脚踏车消遣；循环操作",
    "frq": 2
   },
   {
@@ -10247,7 +10247,7 @@
    "id": 1464,
    "word": "camel",
    "phonetic": "/'kæml/",
-   "meaning": "n. [畜牧][脊椎] 骆驼；打捞浮筒；工作作风官僚",
+   "meaning": "n. 骆驼；打捞浮筒；工作作风官僚",
    "frq": 3
   },
   {
@@ -10324,7 +10324,7 @@
    "id": 1475,
    "word": "pick",
    "phonetic": "pik",
-   "meaning": "n. 精选, 选择, 掘；v. 摘, 掘, 凿；[计] 拾取",
+   "meaning": "n. 精选, 选择, 掘；v. 摘, 掘, 凿；拾取",
    "frq": 1
   },
   {
@@ -10338,7 +10338,7 @@
    "id": 1477,
    "word": "weak",
    "phonetic": "wi:k",
-   "meaning": "adj. a. 不牢固的, 弱的, 虚弱的；[经] 疲软的",
+   "meaning": "adj. a. 不牢固的, 弱的, 虚弱的；疲软的",
    "frq": 2
   },
   {
@@ -10359,7 +10359,7 @@
    "id": 1480,
    "word": "search",
    "phonetic": "sә:tʃ",
-   "meaning": "n. 搜寻, 查究；v. 搜寻, 搜查, 探求；[计] 搜索, 路径检索程序",
+   "meaning": "n. 搜寻, 查究；v. 搜寻, 搜查, 探求；搜索, 路径检索程序",
    "frq": 2
   },
   {
@@ -10527,7 +10527,7 @@
    "id": 1504,
    "word": "birth",
    "phonetic": "bә:θ",
-   "meaning": "n. 出生, 起源；[医] 生产, 分娩",
+   "meaning": "n. 出生, 起源；生产, 分娩",
    "frq": 2
   },
   {
@@ -10555,7 +10555,7 @@
    "id": 1508,
    "word": "exit",
    "phonetic": "'eksit",
-   "meaning": "n. 出口, 退场, 离去；vi. 退出, 脱离, 去世；[计] 退出",
+   "meaning": "n. 出口, 退场, 离去；vi. 退出, 脱离, 去世",
    "frq": 2
   },
   {
@@ -10688,7 +10688,7 @@
    "id": 1527,
    "word": "bridge",
    "phonetic": "bridʒ",
-   "meaning": "n. 桥, 舰桥, 桥梁；vt. 架桥于, 跨越；[计] 桥, 网桥, 桥接器",
+   "meaning": "n. 桥, 舰桥, 桥梁；vt. 架桥于, 跨越；桥, 网桥, 桥接器",
    "frq": 2
   },
   {
@@ -10751,7 +10751,7 @@
    "id": 1536,
    "word": "dangerous",
    "phonetic": "'deindʒәrәs",
-   "meaning": "adj. a. 危险的；[法] 危险的, 危害的",
+   "meaning": "adj. a. 危险的",
    "frq": 2
   },
   {
@@ -10792,7 +10792,7 @@
   {
    "id": 1542,
    "word": "all day long",
-   "meaning": "n. 长时间；[语] 长音节；（服装的）长尺寸",
+   "meaning": "n. 长时间；长音节；（服装的）长尺寸",
    "phonetic": "/ɔl/ /de/ /lɔŋ/",
    "frq": 0
   },
@@ -10828,7 +10828,7 @@
    "id": 1547,
    "word": "kilometre",
    "phonetic": "/kɪ'lɔmɪtɚ/",
-   "meaning": "n. [计量] 公里；[计量] 千米",
+   "meaning": "n. 公里；千米",
    "frq": 2
   },
   {
@@ -10877,7 +10877,7 @@
    "id": 1554,
    "word": "path",
    "phonetic": "pɑ:θ",
-   "meaning": "n. 路径, 小路, 道路；[计] 路径；DOS内部命令:设定DOS读取程序的路径",
+   "meaning": "n. 路径, 小路, 道路",
    "frq": 1
   },
   {
@@ -11108,14 +11108,14 @@
    "id": 1587,
    "word": "jogging",
    "phonetic": "'dʒɒgiŋ",
-   "meaning": "n. 慢跑；[电] 轻摇",
+   "meaning": "n. 慢跑；轻摇",
    "frq": 3
   },
   {
    "id": 1588,
    "word": "local",
    "phonetic": "'lәukәl",
-   "meaning": "a. 地方性的, 当地的, 局部的；n. 当地居民, 本地新闻, 局部；[计] 本地的",
+   "meaning": "a. 地方性的, 当地的, 局部的；n. 当地居民, 本地新闻, 局部",
    "frq": 1
   },
   {
@@ -11227,7 +11227,7 @@
    "id": 1604,
    "word": "group",
    "phonetic": "gru:p",
-   "meaning": "n. 团体, 组, 团；v. 聚合, 成群；[计] 创建组",
+   "meaning": "n. 团体, 组, 团；v. 聚合, 成群；创建组",
    "frq": 1
   },
   {
@@ -11262,7 +11262,7 @@
    "id": 1609,
    "word": "information",
    "phonetic": ".infә'meiʃәn",
-   "meaning": "n. 消息, 知识, 通知；[计] 信息",
+   "meaning": "n. 消息, 知识, 通知；信息",
    "frq": 1
   },
   {
@@ -11318,7 +11318,7 @@
    "id": 1617,
    "word": "person",
    "phonetic": "'pә:sn",
-   "meaning": "n. 人, 人身, 人称；[法] 人, 法人, 人身",
+   "meaning": "n. 人, 人身, 人称",
    "frq": 1
   },
   {
@@ -11346,7 +11346,7 @@
    "id": 1621,
    "word": "station",
    "phonetic": "'steiʃәn",
-   "meaning": "n. 车站, 站, 局；vt. 安置, 配置, 驻扎；[计] 站",
+   "meaning": "n. 车站, 站, 局；vt. 安置, 配置, 驻扎；站",
    "frq": 1
   },
   {
@@ -11360,14 +11360,14 @@
    "id": 1623,
    "word": "postman",
    "phonetic": "'pәustmәn",
-   "meaning": "n. 邮递员；[法] 邮递员, 理财法庭的高级律师",
+   "meaning": "n. 邮递员",
    "frq": 3
   },
   {
    "id": 1624,
    "word": "policeman",
    "phonetic": "/pə'lismən/",
-   "meaning": "n. 警察，警员；[分化] 淀帚（橡皮头玻璃搅棒）",
+   "meaning": "n. 警察，警员；淀帚（橡皮头玻璃搅棒）",
    "frq": 2
   },
   {
@@ -11381,14 +11381,14 @@
    "id": 1626,
    "word": "office",
    "phonetic": "'ɒfis",
-   "meaning": "n. 办公室, 部, 公职；[化] 办公室",
+   "meaning": "n. 办公室, 部, 公职",
    "frq": 1
   },
   {
    "id": 1627,
    "word": "manager",
    "phonetic": "'mænidʒә",
-   "meaning": "n. 经理, 管理员, 管理器；[计] 管理器",
+   "meaning": "n. 经理, 管理员, 管理器",
    "frq": 1
   },
   {
@@ -11493,14 +11493,14 @@
    "id": 1642,
    "word": "skill",
    "phonetic": "'skil",
-   "meaning": "n. 技术, 技巧, 技能；[化] 技能",
+   "meaning": "n. 技术, 技巧, 技能",
    "frq": 1
   },
   {
    "id": 1643,
    "word": "community",
    "phonetic": "kә'mju:niti",
-   "meaning": "n. 社区, 公众, 共有；[经] 公众, 共有, 社会",
+   "meaning": "n. 社区, 公众, 共有",
    "frq": 1
   },
   {
@@ -11521,7 +11521,7 @@
    "id": 1646,
    "word": "neighbourhood",
    "phonetic": "'neibәhud",
-   "meaning": "n. 邻接, 周围, 附近一带；[计] 邻域",
+   "meaning": "n. 邻接, 周围, 附近一带；邻域",
    "frq": 2
   },
   {
@@ -11542,7 +11542,7 @@
    "id": 1649,
    "word": "visitor",
    "phonetic": "'vizitә",
-   "meaning": "n. 参观者, 游客, 访客；[法] 视察人, 检视人, 检查员",
+   "meaning": "n. 参观者, 游客, 访客；视察人, 检视人, 检查员",
    "frq": 2
   },
   {
@@ -11689,7 +11689,7 @@
    "id": 1670,
    "word": "video",
    "phonetic": "/'vɪdɪo/",
-   "meaning": "n. [电子] 视频；录像，录像机；电视",
+   "meaning": "n. 视频；录像，录像机；电视",
    "frq": 1
   },
   {
@@ -11710,7 +11710,7 @@
    "id": 1673,
    "word": "lamp",
    "phonetic": "læmp",
-   "meaning": "n. 灯；vt. 照亮；[计] 逻辑模拟分析系统",
+   "meaning": "n. 灯；vt. 照亮；逻辑模拟分析系统",
    "frq": 2
   },
   {
@@ -11745,7 +11745,7 @@
    "id": 1678,
    "word": "metre",
    "phonetic": "'mi:tә",
-   "meaning": "n. 公尺, 格律, 韵律；[医] 米, 公尺",
+   "meaning": "n. 公尺, 格律, 韵律",
    "frq": 2
   },
   {
@@ -11801,7 +11801,7 @@
    "id": 1686,
    "word": "sea",
    "phonetic": "si:",
-   "meaning": "n. 海, 海洋, 海浪；[法] 海, 海洋",
+   "meaning": "n. 海, 海洋, 海浪",
    "frq": 1
   },
   {
@@ -11878,7 +11878,7 @@
    "id": 1697,
    "word": "mile",
    "phonetic": "mail",
-   "meaning": "n. 英里, 很大距离；[机] 英里, 哩",
+   "meaning": "n. 英里, 很大距离",
    "frq": 1
   },
   {
@@ -11892,7 +11892,7 @@
    "id": 1699,
    "word": "country",
    "phonetic": "'kʌntri",
-   "meaning": "n. 国家, 乡村, 地区；a. 乡下的, 农村的；[计] DOS外部命令:用于设定国家代码, 包括日期时间及货币格式",
+   "meaning": "n. 国家, 乡村, 地区；a. 乡下的, 农村的",
    "frq": 1
   },
   {
@@ -11913,14 +11913,14 @@
    "id": 1702,
    "word": "Russia",
    "phonetic": "'rʌʃә",
-   "meaning": "n. 俄国, 俄罗斯；[法] 俄罗斯, 苏联",
+   "meaning": "n. 俄国, 俄罗斯",
    "frq": 2
   },
   {
    "id": 1703,
    "word": "Japan",
    "phonetic": "dʒә'pæn",
-   "meaning": "n. 日本；[化] 天然漆；大漆",
+   "meaning": "n. 日本；天然漆；大漆",
    "frq": 2
   },
   {
@@ -11941,7 +11941,7 @@
    "id": 1706,
    "word": "town",
    "phonetic": "taun",
-   "meaning": "n. 城镇, 市, 镇；[法] 城镇, 城市, 闹市",
+   "meaning": "n. 城镇, 市, 镇",
    "frq": 1
   },
   {
@@ -11976,7 +11976,7 @@
    "id": 1711,
    "word": "include",
    "phonetic": "in'klu:d",
-   "meaning": "vt. 包括, 把...算入, 包住；[计] DOS内部命令:在CONFIG.SYS文件的一个配置块中包含另一配置块的内容",
+   "meaning": "vt. 包括, 把...算入, 包住",
    "frq": 1
   },
   {
@@ -12116,14 +12116,14 @@
    "id": 1731,
    "word": "boot",
    "phonetic": "bu:t",
-   "meaning": "n. 长靴, 踢, 解雇；vt. 使穿靴, 踢, 解雇；[计] 引导, 自举",
+   "meaning": "n. 长靴, 踢, 解雇；vt. 使穿靴, 踢, 解雇；引导, 自举",
    "frq": 2
   },
   {
    "id": 1732,
    "word": "wool",
    "phonetic": "wul",
-   "meaning": "n. 羊毛, 毛织物, 毛线；[医] 羊毛, 绒毛, 棉[花]",
+   "meaning": "n. 羊毛, 毛织物, 毛线",
    "frq": 2
   },
   {
@@ -12200,7 +12200,7 @@
    "id": 1743,
    "word": "popular",
    "phonetic": "'pɒpjulә",
-   "meaning": "adj. a. 通俗的, 流行的, 受欢迎的；[经] 大众的, 通俗的, 普及的",
+   "meaning": "adj. a. 通俗的, 流行的, 受欢迎的",
    "frq": 1
   },
   {
@@ -12214,7 +12214,7 @@
    "id": 1745,
    "word": "trainer",
    "phonetic": "'treinә",
-   "meaning": "n. 训练员, 驯马师；[电] 列车器",
+   "meaning": "n. 训练员, 驯马师",
    "frq": 2
   },
   {
@@ -12312,7 +12312,7 @@
    "id": 1759,
    "word": "restaurant",
    "phonetic": "/ˈrɛstəˌrɑnt; ˈrɛstərənt; ˈrɛsˌtrɑnt/",
-   "meaning": "n. 餐馆；[经] 饭店",
+   "meaning": "n. 餐馆；饭店",
    "frq": 2
   },
   {
@@ -12354,7 +12354,7 @@
    "id": 1765,
    "word": "expensive",
    "phonetic": "ik'spensiv",
-   "meaning": "adj. a. 贵的, 奢华的, 费用浩大的；[经] 高价的, 昂贵的, 浪费的",
+   "meaning": "adj. a. 贵的, 奢华的, 费用浩大的",
    "frq": 2
   },
   {
@@ -12403,14 +12403,14 @@
    "id": 1772,
    "word": "area",
    "phonetic": "'єәriә",
-   "meaning": "n. 区域, 面积, 范围；[计] 区域",
+   "meaning": "n. 区域, 面积, 范围",
    "frq": 1
   },
   {
    "id": 1773,
    "word": "poor",
    "phonetic": "puә. pɒ:",
-   "meaning": "adj. a. 贫穷的, 贫乏的, 不幸的；[经] 低劣的, 不良的",
+   "meaning": "adj. a. 贫穷的, 贫乏的, 不幸的；低劣的, 不良的",
    "frq": 1
   },
   {
@@ -12564,14 +12564,14 @@
    "id": 1795,
    "word": "wallet",
    "phonetic": "'wɒlit",
-   "meaning": "n. 皮夹；[法] 皮包, 皮夹, 钱袋",
+   "meaning": "n. 皮夹",
    "frq": 2
   },
   {
    "id": 1796,
    "word": "money",
    "phonetic": "'mʌni",
-   "meaning": "n. 金钱, 一笔款, 财富；[经] 货币, 金钱, 财产",
+   "meaning": "n. 金钱, 一笔款, 财富",
    "frq": 1
   },
   {
@@ -12620,7 +12620,7 @@
    "id": 1803,
    "word": "energy",
    "phonetic": "'enәdʒi",
-   "meaning": "n. 精力, 精神, 活力；[化] 能；能量",
+   "meaning": "n. 精力, 精神, 活力；能；能量",
    "frq": 1
   },
   {
@@ -12648,7 +12648,7 @@
    "id": 1807,
    "word": "menu",
    "phonetic": "'menju:",
-   "meaning": "n. 菜单, (功能)选择单；[计] 菜单",
+   "meaning": "n. 菜单, (功能)选择单",
    "frq": 2
   },
   {
@@ -12732,7 +12732,7 @@
    "id": 1819,
    "word": "kilo",
    "phonetic": "'kilәu",
-   "meaning": "n. 千；[计] 千",
+   "meaning": "n. 千；千",
    "frq": 3
   },
   {
@@ -12830,7 +12830,7 @@
    "id": 1833,
    "word": "pear",
    "phonetic": "pєә",
-   "meaning": "n. 梨子, 梨树, 梨木；[机] 梨木",
+   "meaning": "n. 梨子, 梨树, 梨木",
    "frq": 3
   },
   {
@@ -12858,7 +12858,7 @@
    "id": 1837,
    "word": "health",
    "phonetic": "'helθ",
-   "meaning": "n. 健康, 卫生, 蓬勃；[医] 健康",
+   "meaning": "n. 健康, 卫生, 蓬勃",
    "frq": 1
   },
   {
@@ -12872,7 +12872,7 @@
    "id": 1839,
    "word": "meat",
    "phonetic": "mi:t",
-   "meaning": "n. 肉, 餐, 食物；[经] 肉类",
+   "meaning": "n. 肉, 餐, 食物；肉类",
    "frq": 2
   },
   {
@@ -12893,7 +12893,7 @@
    "id": 1842,
    "word": "carrot",
    "phonetic": "'kærәt",
-   "meaning": "n. 胡萝卜；[医] 胡萝卜",
+   "meaning": "n. 胡萝卜",
    "frq": 2
   },
   {
@@ -12921,7 +12921,7 @@
    "id": 1846,
    "word": "lemon",
    "phonetic": "'lemәn",
-   "meaning": "n. 柠檬, 柠檬树, 柠檬色；[医] 柠檬",
+   "meaning": "n. 柠檬, 柠檬树, 柠檬色",
    "frq": 2
   },
   {
@@ -12963,7 +12963,7 @@
    "id": 1852,
    "word": "packet",
    "phonetic": "'pækit",
-   "meaning": "n. 小包, 一批信件, 大量；vt. 打包, 装进小包；[计] 分组, 分组报文, 数据分组",
+   "meaning": "n. 小包, 一批信件, 大量；vt. 打包, 装进小包；分组, 分组报文, 数据分组",
    "frq": 2
   },
   {
@@ -12991,14 +12991,14 @@
    "id": 1856,
    "word": "important",
    "phonetic": "im'pɒ:tәnt",
-   "meaning": "adj. a. 重要的, 有地位的, 大量的；[计] 要点",
+   "meaning": "adj. a. 重要的, 有地位的, 大量的；要点",
    "frq": 1
   },
   {
    "id": 1857,
    "word": "different",
    "phonetic": "'difәrәnt",
-   "meaning": "adj. a. 不同的；[机] 差动, 微分的, 差速器",
+   "meaning": "adj. a. 不同的；差动, 微分的, 差速器",
    "frq": 1
   },
   {
@@ -13089,7 +13089,7 @@
    "id": 1870,
    "word": "question",
    "phonetic": "'kwestʃәn",
-   "meaning": "n. 问题, 询问；v. 询问, 审问, 怀疑；[计] 询问",
+   "meaning": "n. 问题, 询问；v. 询问, 审问, 怀疑",
    "frq": 1
   },
   {
@@ -13117,7 +13117,7 @@
    "id": 1874,
    "word": "if",
    "phonetic": "if",
-   "meaning": "conj. 如果, 是否, 无论何时；n. 条件；[计] DOS批处理命令:根据所测试的条件决定是否执行另一条命令",
+   "meaning": "conj. 如果, 是否, 无论何时；n. 条件",
    "frq": 1
   },
   {
@@ -13334,7 +13334,7 @@
    "id": 1905,
    "word": "world",
    "phonetic": "wә:ld",
-   "meaning": "n. 世界, 地球, 宇宙；[法] 世界, 地球, 世人",
+   "meaning": "n. 世界, 地球, 宇宙",
    "frq": 1
   },
   {
@@ -13411,7 +13411,7 @@
    "id": 1916,
    "word": "life",
    "phonetic": "laif",
-   "meaning": "n. 生活, 生命, 人生；[医] 生活, 生存, 生命",
+   "meaning": "n. 生活, 生命, 人生",
    "frq": 1
   },
   {
@@ -13516,7 +13516,7 @@
    "id": 1931,
    "word": "never",
    "phonetic": "'nevә",
-   "meaning": "adv. 从不, 决不, 不曾；[法] 永不, 决不, 从来没有",
+   "meaning": "adv. 从不, 决不, 不曾",
    "frq": 1
   },
   {
@@ -13537,14 +13537,14 @@
    "id": 1934,
    "word": "homework",
    "phonetic": "'hәumwә:k",
-   "meaning": "n. 家庭作业, 家里做的工作；[经] 家庭作业",
+   "meaning": "n. 家庭作业, 家里做的工作",
    "frq": 2
   },
   {
    "id": 1935,
    "word": "activity",
    "phonetic": "æk'tiviti",
-   "meaning": "n. 活动, 行动, 活跃；[计] 活动",
+   "meaning": "n. 活动, 行动, 活跃",
    "frq": 1
   },
   {
@@ -13824,7 +13824,7 @@
    "id": 1975,
    "word": "diary",
    "phonetic": "'daiәri",
-   "meaning": "n. 日记；[经] 日记簿",
+   "meaning": "n. 日记",
    "frq": 2
   },
   {
@@ -13901,7 +13901,7 @@
    "id": 1986,
    "word": "gate",
    "phonetic": "geit",
-   "meaning": "n. 门, 牌楼, 大门；vt. 装门于；[计] 门",
+   "meaning": "n. 门, 牌楼, 大门；vt. 装门于；门",
    "frq": 2
   },
   {
@@ -13929,21 +13929,21 @@
    "id": 1990,
    "word": "history",
    "phonetic": "'histәri",
-   "meaning": "n. 历史, 过去, 经历；[计] 历史记录",
+   "meaning": "n. 历史, 过去, 经历",
    "frq": 1
   },
   {
    "id": 1991,
    "word": "geography",
    "phonetic": "dʒi'ɒgrәfi",
-   "meaning": "n. 地理学, 地理；[医] 地理",
+   "meaning": "n. 地理学, 地理",
    "frq": 2
   },
   {
    "id": 1992,
    "word": "biology",
    "phonetic": "bai'ɒlәdʒi",
-   "meaning": "n. 生物学；[化] 生物；生物学",
+   "meaning": "n. 生物学；生物学",
    "frq": 2
   },
   {
@@ -14125,14 +14125,14 @@
    "id": 2018,
    "word": "member",
    "phonetic": "'membә",
-   "meaning": "n. 成员, 会员；[医] │肢, 肢体",
+   "meaning": "n. 成员, 会员；│肢, 肢体",
    "frq": 1
   },
   {
    "id": 2019,
    "word": "player",
    "phonetic": "'pleiә",
-   "meaning": "n. 竞赛者, 上场队员, 游戏者；[经] 交易者",
+   "meaning": "n. 竞赛者, 上场队员, 游戏者；交易者",
    "frq": 1
   },
   {
@@ -14146,7 +14146,7 @@
    "id": 2021,
    "word": "enjoy",
    "phonetic": "in'dʒɒi",
-   "meaning": "vt. 享受, 喜欢, 欣赏；[法] 享受, 享有, 获得某种利益",
+   "meaning": "vt. 享受, 喜欢, 欣赏",
    "frq": 1
   },
   {
@@ -14223,7 +14223,7 @@
    "id": 2032,
    "word": "everyone",
    "phonetic": "'evriwʌn",
-   "meaning": "pron. 每个人, 人人；[计] 系统中的一个组名",
+   "meaning": "pron. 每个人, 人人；系统中的一个组名",
    "frq": 1
   },
   {
@@ -14244,7 +14244,7 @@
    "id": 2035,
    "word": "cute",
    "phonetic": "kju:t",
-   "meaning": "adj. a. 可爱的, 聪明的, 伶俐的；[医] 品他病",
+   "meaning": "adj. a. 可爱的, 聪明的, 伶俐的；品他病",
    "frq": 3
   },
   {
