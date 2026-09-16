@@ -16,6 +16,10 @@ Page({
     catTabs: [],          // ★ 顶部分类标签（全部 + 各分类）
     studyingBanks: [],
     studyingExpanded: false,   // ★ 学习中词库默认收起，点头部展开
+    // ★ 直接开始：份数由用户选（不自作主张预分）
+    showPartPicker: false,
+    pickerBankId: '',
+    pickerWordCount: 0,
     // 导入导出
     showExportPanel: false,
     showImportPanel: false,
@@ -119,6 +123,32 @@ Page({
   },
 
   /** ★ 点击顶部分类标签：只看该分类的词库 */
+  /** ★ 份数选择器：确认 → 按用户选的份数建计划并进入第 1 份 */
+  onPartConfirm(e) {
+    const detail = (e && e.detail) || {}
+    const partCount = parseInt(detail.count) || 1
+    const bankId = this.data.pickerBankId
+    this.setData({ showPartPicker: false })
+    if (!bankId) return
+    const examEngine = require('../../services/examEngine')
+    wx.showLoading({ title: '创建学习计划...', mask: true })
+    examEngine.startBankDirectly(bankId, partCount).then((r) => {
+      wx.hideLoading()
+      if (!r.success) {
+        wx.showToast({ title: r.error || '无法开始', icon: 'none' })
+        return
+      }
+      wx.redirectTo({ url: '/' + wordBanks.getBankPkg(bankId) + '/pages/study/study?part=1' })
+    }).catch(() => {
+      wx.hideLoading()
+      wx.showToast({ title: '创建失败，请重试', icon: 'none' })
+    })
+  },
+
+  onPartPickerClose() {
+    this.setData({ showPartPicker: false })
+  },
+
   /** ★ 学习中词库：默认收起，点头部的展开/收起 */
   onToggleStudying() {
     this.setData({ studyingExpanded: !this.data.studyingExpanded })
@@ -145,16 +175,20 @@ Page({
           })
           return
         }
-        // 直接开始：全量词直接建计划（已认识的词自动排除）
+        // 直接开始：先让用户选分几份（已认识的词自动排除），确认后再建计划
         const examEngine = require('../../services/examEngine')
         wx.showLoading({ title: '准备词库...', mask: true })
-        examEngine.startBankDirectly(bankId).then((r) => {
+        examEngine.loadDirectWords(bankId).then((r) => {
           wx.hideLoading()
-          if (!r.success) {
-            wx.showToast({ title: r.error || '无法开始', icon: 'none' })
+          if (!r.success || !r.total) {
+            wx.showToast({ title: r.error || '没有可学的单词', icon: 'none' })
             return
           }
-          wx.redirectTo({ url: '/' + wordBanks.getBankPkg(bankId) + '/pages/study/study?part=1' })
+          this.setData({
+            showPartPicker: true,
+            pickerBankId: bankId,
+            pickerWordCount: r.total
+          })
         }).catch(() => {
           wx.hideLoading()
           wx.showToast({ title: '准备失败，请重试', icon: 'none' })

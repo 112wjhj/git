@@ -112,5 +112,15 @@
   </view>
 </view>
 
+<!-- ★ 直接开始：份数选择器（让用户自己分份） -->
+<part-picker show="{{showPartPicker}}"
+             word-count="{{pickerWordCount}}"
+             bank-id="{{pickerBankId}}"
+             title="分几份？"
+             desc="共 {{pickerWordCount}} 个单词待学，你想分成几份？"
+             confirm-text="开始学习"
+             bind:confirm="onPartConfirm"
+             bind:close="onPartPickerClose" />
+
 <!-- 学习伙伴悬浮按钮（全局） -->
 <coach-fab />

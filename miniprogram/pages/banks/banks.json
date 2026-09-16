@@ -3,6 +3,7 @@
   "navigationBarBackgroundColor": "#FFFFFF",
   "navigationBarTextStyle": "black",
   "usingComponents": {
-    "coach-fab": "/components/coach-fab/coach-fab"
+    "coach-fab": "/components/coach-fab/coach-fab",
+    "part-picker": "/components/part-picker/index"
   }
 }

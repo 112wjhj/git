@@ -927,10 +927,27 @@ function createExamPage(sharePath) {
   }
 }
 
-/** ★ 词库广场「直接开始」：跳过筛选测试，全量词直接建计划并进入第 1 份
+/** ★ 读取「直接开始」可用的词（排除已认识的），供份数选择器展示数量 */
+async function loadDirectWords(bankId) {
+  try {
+    const bank = await wordBanks.getBank(bankId)
+    const allWords = (bank && bank.words) || []
+    const existing = dataManager.getProgress(bankId) || {}
+    const words = allWords.filter(w => {
+      const wp = existing[w.id]
+      return !(wp && wp.known)
+    })
+    return { success: true, words: words, total: words.length }
+  } catch (e) {
+    return { success: false, error: (e && e.message) || String(e), words: [], total: 0 }
+  }
+}
+
+/** ★ 词库广场「直接开始」：跳过筛选测试建计划并进入第 1 份
  *  （学习时点「认识」或筛选时划过的词 wp.known = true，会自动排除，不再重复学）
+ *  ★ 份数由用户在选择器里决定，不再自动按 40 词/份预分
  */
-async function startBankDirectly(bankId) {
+async function startBankDirectly(bankId, partCount) {
   try {
     const bank = await wordBanks.getBank(bankId)
     const allWords = (bank && bank.words) || []
@@ -942,8 +959,9 @@ async function startBankDirectly(bankId) {
     })
     if (!words.length) return { success: false, error: '全部单词都已标记为认识' }
     const total = words.length
-    const partCount = Math.max(1, Math.min(Math.ceil(total / 40), 30))
-    const parts = dataManager.splitIntoParts(words, partCount, bankId, 'concentrate')
+    // ★ 份数用用户选的（缺省时收敛到词数，避免空份）
+    const want = Math.max(1, parseInt(partCount) || 1)
+    const parts = dataManager.splitIntoParts(words, Math.min(want, total), bankId, 'concentrate')
     const wordsWithPart = []
     parts.forEach(function (partWords, partIdx) {
       partWords.forEach(function (w) {
@@ -955,7 +973,7 @@ async function startBankDirectly(bankId) {
     })
     dataManager.saveStudyPlan({
       bankId: bankId, bankName: (bank && bank.name) || bankId, totalWords: total,
-      partCount: partCount, currentPart: 1, createdAt: Date.now(),
+      partCount: parts.length, currentPart: 1, createdAt: Date.now(),
       bankVersion: wordBanks.getBankVersion(bankId)
     })
     const existingProgress = dataManager.getProgress(bankId) || {}
@@ -970,10 +988,10 @@ async function startBankDirectly(bankId) {
     })
     dataManager.saveProgress(progress)
     dataManager.saveUnknownWords(wordsWithPart)
-    return { success: true, total: total, partCount: partCount }
+    return { success: true, total: total, partCount: parts.length }
   } catch (e) {
     return { success: false, error: (e && e.message) || String(e) }
   }
 }
 
-module.exports = { createExamPage: createExamPage, startBankDirectly: startBankDirectly }
+module.exports = { createExamPage: createExamPage, startBankDirectly: startBankDirectly, loadDirectWords: loadDirectWords }
