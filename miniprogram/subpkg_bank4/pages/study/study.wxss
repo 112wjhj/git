@@ -674,6 +674,12 @@
   margin-top: 28rpx; font-size: 25rpx; color: #4B5563; line-height: 1.85; text-align: left;
   background: #F6F7FB; border-radius: 24rpx; padding: 22rpx 26rpx; width: 100%; box-sizing: border-box;
 }
+/* ★ 例句来源角标（真题例句 / 词典原句）：卡片改版时丢了这个标签，现补回 */
+.fb-ex-label {
+  display: flex; align-items: center; gap: 8rpx;
+  font-size: 20rpx; font-weight: 600; color: #94A3B8; margin-bottom: 8rpx;
+}
+.fb-ex-label .dict-tag { margin-left: 0; }
 .fb-ex-en { display: block; }
 .fb-ex-zh { display: block; margin-top: 8rpx; font-size: 22rpx; color: #9CA3AF; }
 .fb-ex-toggle { margin-top: 10rpx; font-size: 22rpx; color: #4F46E5; }
@@ -806,6 +812,7 @@
   .fb-mean { font-size: 23px; margin-top: 12px; }
   .fb-ety { font-size: 11px; margin-top: 6px; }
   .fb-ex { font-size: 12.5px; padding: 11px 13px; border-radius: 12px; margin-top: 14px; }
+  .fb-ex-label { font-size: 10px; margin-bottom: 4px; }
   .fb-ex-zh, .fb-ex-toggle { font-size: 11px; }
   .fb-tools { gap: 8px; margin-top: 12px; }
   .fb-tool { font-size: 11px; border-radius: 10px; padding: 8px 2px; gap: 5px; }

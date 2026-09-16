@@ -31,6 +31,12 @@
       <view class="member-btn" bindtap="onOpenVip">
         {{vipBtnText}}
       </view>
+      <!-- ★ 同步会员状态：后台手工发放/改权益后，本地缓存最长 24h 才更新，这里可强制拉取 -->
+      <view class="member-sync {{syncingVip ? 'disabled' : ''}}" bindtap="onSyncVip">
+        <image class="icon-repl member-sync-ic" src="/images/icons/refresh.png" mode="aspectFit" />
+        <text>{{syncingVip ? '同步中...' : '同步会员状态'}}</text>
+      </view>
+      <text class="member-sync-hint">刚开通或后台调整过权益？点上方按钮立即刷新</text>
     </view>
   </view>
 

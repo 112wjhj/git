@@ -72,6 +72,7 @@ Page({
     exportBankName: '',
     // 会员中心
     vipLevel: 'free',
+    syncingVip: false,        // ★ 会员状态同步中（防连点）
     vipLabel: '免费用户',
     vipBtnText: '立即开通会员',
     memberActive: false,
@@ -165,6 +166,28 @@ Page({
       memberActive: memberActive,
       vipExpireText: expireText,
       bankUnlockList: bankList
+    })
+  },
+
+  /** ★ 同步会员状态：强制从云端拉取（绕开 24h 本地缓存），用于后台手工发放后立即生效 */
+  onSyncVip() {
+    if (this.data.syncingVip) return
+    var self = this
+    var membershipService = require('../../services/membershipService')
+    this.setData({ syncingVip: true })
+    membershipService.refreshFromCloud(true).then(function () {
+      // 刷新 app 全局会员态（各页读 getVipStatus 显示）
+      try { getApp().globalData.vipStatus = membershipService.getVipStatus() } catch (e) {}
+      self._loadVipStatus()
+      self.setData({ syncingVip: false })
+      var vs = membershipService.getVipStatus()
+      wx.showToast({
+        title: vs.level === 'monthly' ? '会员已生效' : (vs.level === 'lifetime' ? '永久会员' : '已同步'),
+        icon: 'none'
+      })
+    }).catch(function (e) {
+      self.setData({ syncingVip: false })
+      wx.showToast({ title: '同步失败，请检查网络', icon: 'none' })
     })
   },
 

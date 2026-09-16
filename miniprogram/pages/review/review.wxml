@@ -94,6 +94,8 @@
           <text class="fb-mean">{{currentWord.meaning}}</text>
           <text class="fb-ety" wx:if="{{etyText}}">{{etyText}}</text>
           <view class="fb-ex" wx:if="{{exampleEn}}">
+            <!-- ★ 例句来源角标（真题例句 / 词典原句）：卡片改版时丢掉，此处补回 -->
+            <view class="fb-ex-label">例句<text class="dict-tag">{{exampleFromBank ? '真题例句' : '词典原句'}}</text></view>
             <text class="fb-ex-en">{{exampleEn}}</text>
             <text class="fb-ex-zh" wx:if="{{exampleZhShown}}">{{exampleZh}}</text>
             <view class="fb-ex-toggle pressable" wx:elif="{{exampleZh}}" catchtap="onToggleExample">点击展开翻译</view>

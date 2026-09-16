@@ -599,3 +599,31 @@
   font-size: 32rpx;
   color: #CBD5E1;
 }
+
+/* ===== ★ 同步会员状态按钮（会员卡内，次级操作） ===== */
+.member-sync {
+  margin-top: 14rpx;
+  height: 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: var(--color-card);
+  border: 1.5rpx solid var(--color-border);
+  border-radius: 100rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.member-sync:active { background: var(--color-fill); }
+.member-sync.disabled { opacity: .55; }
+.member-sync-ic { width: 28rpx; height: 28rpx; opacity: .65; }
+.member-sync-hint {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: var(--color-text-hint);
+  text-align: center;
+  line-height: 1.5;
+}
+.theme-dark .member-sync { background: var(--color-fill); border-color: var(--color-border); color: var(--color-text-secondary); }

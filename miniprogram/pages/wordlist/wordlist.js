@@ -406,12 +406,62 @@ Page({
     this.setData({ partInfos: partInfos })
   },
 
+  /**
+   * ★ 统一口径的「已认识」列表（两套数据取并集）
+   *   1. 筛选/自测页标「认识」的词 → qb_filter_known_<bankId>（examEngine 写的）
+   *   2. 学习页「上滑 = 已认识」的词 → progress[词].known（study / review 页写的）
+   *   ★ 修复：原来这里只读第 1 种，所以"上滑标过的词在词表·已认识里根本看不到"。
+   */
+  _knownUnionList() {
+    var byId = {}
+    ;(this._allWords || []).forEach(function (w) { if (w && w.id) byId[w.id] = w })
+    try {
+      (dataManager.getUnknownWords(this._bankId) || []).forEach(function (w) {
+        if (w && w.id && !byId[w.id]) byId[w.id] = w
+      })
+    } catch (e) {}
+    var progress = {}
+    try { progress = dataManager.getProgress(this._bankId) || {} } catch (e) {}
+
+    var seen = {}
+    var out = []
+    // 1) 筛选页标「认识」的记录
+    ;(this._loadKnownRecord() || []).forEach(function (rec) {
+      if (!rec || !rec.word) return
+      var k = String(rec.word).toLowerCase()
+      if (seen[k]) return
+      seen[k] = true
+      out.push({
+        id: rec.id, word: rec.word,
+        phonetic: rec.phonetic || '', meaning: rec.meaning || '', t: rec.t || 0
+      })
+    })
+    // 2) 学习页上滑归入「我认识的词」的词
+    Object.keys(progress).forEach(function (wid) {
+      var wp = progress[wid]
+      if (!wp || !wp.known) return
+      var src = byId[wid] || null
+      var wd = (src && src.word) || ''
+      if (!wd) return
+      var k = String(wd).toLowerCase()
+      if (seen[k]) return
+      seen[k] = true
+      out.push({
+        id: wid, word: wd,
+        phonetic: (src && src.phonetic) || '',
+        meaning: (src && src.meaning) || '',
+        t: wp.modifiedAt || 0
+      })
+    })
+    out.sort(function (a, b) { return (b.t || 0) - (a.t || 0) })
+    return out
+  },
+
   /** 加载单词列表：part > 0 只加载该份，part = 0 加载全部份（"全部"模式） */
   _loadPart(part) {
-    // ★ 「已认识」筛选：列表来自 qb_filter_known_<bankId> 记录（筛选单词时点「认识」的词），
-    //   不走学习计划的 _allWords —— 这些词本来就没被加入计划
+    // ★ 「已认识」筛选：列表 = 筛选页记录 ∪ 学习页上滑归入的词（两套数据已打通）
     if (this.data.wlFilter === 'known') {
-      var recs = this._loadKnownRecord().slice().sort(function (a, b) { return (b.t || 0) - (a.t || 0) })
+      var recs = this._knownUnionList()
       var bankMap = this._wordMap || {}
       var kProgress = dataManager.getProgress()
       var kIdx = 0
@@ -483,7 +533,7 @@ Page({
     const rendered = words.slice(0, _LIST_PAGE)
     this.setData({
       wlPart: part, words: rendered, markedCount: markedCount,
-      knownCount: this._loadKnownRecord().length,   // ★ 「已认识」记录条数（chip 上显示）
+      knownCount: this._knownUnionList().length,    // ★ 与「已认识」筛选同口径（筛选页记录 ∪ 学习页上滑）
       scopeTotal: words.length
     })
     // ★ 音节划分模式开启时，为缺少音节数据的词补全

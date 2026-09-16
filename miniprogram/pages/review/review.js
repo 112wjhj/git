@@ -1086,8 +1086,17 @@ Page({
       if (wp) {
         wp.known = true
         wp.consecutivePass = (wp.consecutivePass || 0) + 1
-        dataManager.saveProgress(progress)
+      } else {
+        // ★ 同学习页：没有进度记录时也要真的把 known 写进去，
+        //   否则"提示已归入我认识的词"只是句空话（词表·已认识里找不到、下次还会出现）
+        progress[w.id] = {
+          stage: 0,
+          known: true,
+          knownAt: Date.now(),
+          consecutivePass: 1
+        }
       }
+      dataManager.saveProgress(progress)
     } catch (e) {}
     if (firstTime) wx.showToast({ title: '已归入我认识的词', icon: 'none', duration: 1200 })
     this._wordShowTime = Date.now()

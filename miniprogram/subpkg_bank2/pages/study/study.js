@@ -1092,8 +1092,19 @@ Page({
         if (wp) {
           wp.known = true
           wp.consecutivePass = (wp.consecutivePass || 0) + 1
-          dataManager.saveProgress(progress)
+        } else {
+          // ★ 修复：这个词还没有进度记录（第一遍刚看到就上滑）时，原来什么都不写 ——
+          //   表现为"提示说已归入我认识的词，其实没记住"：词表·已认识里找不到它、
+          //   下次学习它还会再出现。这里补建记录（与学习页标记、筛选页勾选一致）。
+          progress[w.id] = {
+            stage: 0,
+            part: this.data.part,
+            known: true,
+            knownAt: Date.now(),
+            consecutivePass: 1
+          }
         }
+        dataManager.saveProgress(progress)
       } catch (e) {}
       if (firstTime) wx.showToast({ title: '已归入我认识的词', icon: 'none', duration: 1200 })
       this._wordShowTime = Date.now()

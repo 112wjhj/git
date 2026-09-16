@@ -686,13 +686,23 @@ function createExamPage(sharePath) {
     try { wx.setStorageSync(this._knownKey(), JSON.stringify(list || [])) } catch (e) {}
   },
   /**
-   * ★ 单个词的「已认识」状态同步进记录（勾上→写入，取消→移除，幂等）
-   *   修复：词表勾选原来只存在内存 this._fullList 里，必须点「批量标记」确认才落盘，
-   *   勾到一半退出（返回上一页 / 切后台 / 被杀进程）就全丢了。现在每勾一个立刻落盘。
+   * ★ 单个词的「已认识」状态同步（勾上→写入，取消→移除，幂等）
+   *   1. 写筛选页自己的记录 qb_filter_known_<bankId>
+   *   2. ★ 同时写 progress[词].known —— 这是**学习页上滑「已认识」用的同一个字段**，
+   *      也是「我认识的词」列表的数据源。两边打通后，筛选页标的认识 =
+   *      学习页不再出现 = 词表「已认识」里能看到，不会再出现"两处对不上"。
+   *   3. 修复：原来勾选只存在内存 this._fullList 里，必须点「批量标记」确认才落盘，
+   *      勾到一半退出（返回上一页 / 切后台 / 被杀进程）就全丢了。现在每勾一个立刻落盘。
    */
   _syncKnownWord(word, on) {
     if (!word) return
     try {
+      // 先解析词对象（拿 id / 音标 / 释义）
+      var w = null
+      var list = this._words || []
+      for (var j = 0; j < list.length; j++) {
+        if (list[j] && list[j].word === word) { w = list[j]; break }
+      }
       var rec = this._loadKnownRecord()
       var key = String(word).toLowerCase()
       var idx = -1
@@ -700,24 +710,25 @@ function createExamPage(sharePath) {
         if (String((rec[i] && rec[i].word) || '').toLowerCase() === key) { idx = i; break }
       }
       if (on) {
-        if (idx >= 0) return          // 已在记录里 → 幂等返回
-        var w = null
-        var list = this._words || []
-        for (var j = 0; j < list.length; j++) {
-          if (list[j] && list[j].word === word) { w = list[j]; break }
+        if (idx < 0) {
+          rec.push({
+            id: (w && w.id) || word,
+            word: word,
+            phonetic: (w && w.phonetic) || '',
+            meaning: (w && w.meaning) || '',
+            t: Date.now()
+          })
+          this._saveKnownRecord(rec)
         }
-        rec.push({
-          id: (w && w.id) || word,
-          word: word,
-          phonetic: (w && w.phonetic) || '',
-          meaning: (w && w.meaning) || '',
-          t: Date.now()
-        })
-        this._saveKnownRecord(rec)
       } else {
-        if (idx < 0) return           // 本来就不在记录里
-        rec.splice(idx, 1)
-        this._saveKnownRecord(rec)
+        if (idx >= 0) {
+          rec.splice(idx, 1)
+          this._saveKnownRecord(rec)
+        }
+      }
+      // ★ 与「我认识的词」(progress[词].known) 打通
+      if (w && w.id) {
+        try { dataManager.updateWordProgress(w.id, { known: !!on }, this.data.bankId) } catch (e) {}
       }
     } catch (e) { console.warn('[exam] 同步「已认识」记录失败:', e && e.message) }
   },
