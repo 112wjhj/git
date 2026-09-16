@@ -37,3 +37,12 @@ rental-platform/
 
 # 工具临时目录（HTTPS 抓取脚本、CloudBase skills 克隆）
 .hermes-tmp/
+
+# ===== 大体积数据/临时文件（仅本地保留，不入库）=====
+# GitHub 单文件硬上限 100MB：relation_book_word.csv 有 106MB，入库会导致整个仓库无法推送
+# 这些是构建用的输入数据（scripts/buildPrimaryBank.js 读取），本地保留即可，需要时可重新获取
+_pep_tmp/
+_ecdict.csv
+archive/audit_report.json
+archive/meaning_mismatch_v2.json
+archive/meaning_mismatch_report.json
