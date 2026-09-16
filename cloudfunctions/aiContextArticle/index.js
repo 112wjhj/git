@@ -577,6 +577,13 @@ var systemPrompt = '你是一位资深的英语学习内容编辑，为「精读
     (genMode === 'beauty'
       ? '4. 巧妙融入，绝不生硬堆砌，流畅度和自然度第一；未使用的单词不必全部列出'
       : '4. 融入时自然优先，能融入多少就融入多少——生硬堆砌是绝对禁止的，宁缺毋滥；目标是在快速完成的前提下最大化覆盖'),
+    '',
+    '【★★ 不可突破的底线：把一件事讲清楚（高于单词覆盖与文采）】',
+    '- 动笔前先定好一句话故事（谁 + 在哪儿 + 想要什么 + 遇到什么麻烦 + 最后怎么样），全篇只讲这一件事。',
+    '- 判据：读完能用一句中文说出"发生了什么"；每一段都在推进这件事——不是为了塞词、不是为了抒情而存在的段落。',
+    '- 因果：每个转折和结局都要有前文交代过的原因，禁止凭空冒出人物、情绪、巧合或新的冲突；时间顺序顺着走，读者不需要回头猜。',
+    '- 禁止强行升华：不写格言、不写道理、不写总结陈词；结尾可以留余味，但余味必须来自"刚才那件事本身"，不是放之四海皆准的大道理。',
+    '- 标题必须能看出具体发生了什么（禁止 Reflections / A Meaningful Day 这类空泛标题）。',
     '5. 英文正文目标 300-500 词，结构完整、可独立阅读。★正文必须完整写进 content（与 sentences 逐句英文一致，两处都不得缩写或省略）——不要因为还要输出逐句数据就把正文写短，正文篇幅是第一要求',
     '6. 为后续完形填空和造句提供素材，选择核心单词作为出题重点',
     '',
@@ -637,7 +644,7 @@ var systemPrompt = '你是一位资深的英语学习内容编辑，为「精读
   userPrompt.push('  "grammarHighlights": [{"sentence": "英文句子", "grammar": "语法名称", "phrase": "句中该语法的具体搭配短语（必须原样摘抄自句子，如 must have studied / With the exam approaching），用于前端词组级高亮", "explanation": "用法说明", "example": "一个例句"}],')
   userPrompt.push('  "tenseHighlights": [{"sentence": "英文句子", "tense": "时态名称", "explanation": "使用场景", "example": "一个例句"}],')
   userPrompt.push('  "sentencePatterns": [{"sentence": "英文句子", "pattern": "句型名称", "structure": "结构公式", "analysis": "本句分析", "example": "一个例句"}],')
-  userPrompt.push('  "goldenLine": "结尾金句（一句直击情绪的英文，可分享可收藏）",')
+  userPrompt.push('  "goldenLine": "文末一句最有画面感的具体句子（写人/动作/物件/场景，不是格言、不是情绪总结，可分享可收藏）",')
   userPrompt.push('  "goldenLineZh": "金句的中文翻译（戳中情绪）"')
   userPrompt.push('}')
   userPrompt.push('')
@@ -648,7 +655,7 @@ var systemPrompt = '你是一位资深的英语学习内容编辑，为「精读
   userPrompt.push('   · 只为确实值得精讲的句子写 analysis（含语法点/固定搭配/长难句/精彩表达）；普通过渡句填空字符串""（不硬凑、不逐句都写，控制总长度避免拖慢生成）')
   userPrompt.push('- coreWords：15-20 个核心词库单词，标注常用度(frequency)、语法解释(reason：说明该词在句中的语法作用/时态/语境)、词性(pos)，综合常用度+语境适配+词性多样性选择')
   userPrompt.push('- usedWordsInArticle：文章中实际使用的所有词库单词（小写）')
-  userPrompt.push('- goldenLine：文章结尾一句话，浓缩全文情绪（如遗憾与和解），读者看了会想截图/收藏/分享')
+  userPrompt.push('- goldenLine：文末一句最有画面感的具体句子（写人/动作/物件/场景）——不是格言、不是感悟总结；读者看了会想截图/收藏/分享')
   userPrompt.push('- goldenLineZh：goldenLine 的中文翻译，同样要戳中情绪')
   userPrompt.push('只返回 JSON。')
 

@@ -1,0 +1,5728 @@
+[
+ {
+  "id": "xx_0001",
+  "word": "arm",
+  "phonetic": "ɑ:m",
+  "meaning": "n.臂, 支架, (美)武器",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0002",
+  "word": "bag",
+  "phonetic": "bæg",
+  "meaning": "n. 手提包、袋、猎获物、（俚）一瓶啤酒",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0003",
+  "word": "bear",
+  "phonetic": "beə",
+  "meaning": "v.承受, 负担, 承担；忍受；容忍n.熊",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0004",
+  "word": "bird",
+  "phonetic": "bɜ:d",
+  "meaning": "n.鸟",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0005",
+  "word": "black",
+  "phonetic": "blæk",
+  "meaning": "n.黑色a.黑色的",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0006",
+  "word": "blue",
+  "phonetic": "blu:",
+  "meaning": "n.蓝色a.蓝色的a.悲伤的；沮丧的",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0007",
+  "word": "body",
+  "phonetic": "ˈbɒdɪ",
+  "meaning": "n.身体",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0008",
+  "word": "book",
+  "phonetic": "bʊk",
+  "meaning": "n.书；本子v.预定, 定(房间、车票等)",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0009",
+  "word": "bread",
+  "phonetic": "bred",
+  "meaning": "n.面包",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0010",
+  "word": "brother",
+  "phonetic": "ˈbrʌðə",
+  "meaning": "n.兄；弟",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0011",
+  "word": "brown",
+  "phonetic": "braʊn",
+  "meaning": "n.褐色, 棕色a.褐色的, 棕色的",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0012",
+  "word": "cake",
+  "phonetic": "keɪk",
+  "meaning": "n.蛋糕, 糕点；饼",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0013",
+  "word": "cat",
+  "phonetic": "kæt",
+  "meaning": "n.猫",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0014",
+  "word": "crayon",
+  "phonetic": "ˈkreɪən",
+  "meaning": "n. 蜡笔，有色粉笔；v. 以蜡笔作画，用颜色粉笔画",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0015",
+  "word": "dog",
+  "phonetic": "dɒg",
+  "meaning": "n.狗",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0016",
+  "word": "duck",
+  "phonetic": "dʌk",
+  "meaning": "n.鸭子",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0017",
+  "word": "ear",
+  "phonetic": "ɪə",
+  "meaning": "n.耳朵.耳状物；听力, 听觉",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0018",
+  "word": "egg",
+  "phonetic": "eɡ",
+  "meaning": "n.蛋；卵",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0019",
+  "word": "eight",
+  "phonetic": "eɪt",
+  "meaning": "num.八",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0020",
+  "word": "elephant",
+  "phonetic": "ˈelɪfənt",
+  "meaning": "n.象",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0021",
+  "word": "eraser",
+  "phonetic": "ɪˈreɪzə",
+  "meaning": "n.橡皮擦；黑板擦",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0022",
+  "word": "eye",
+  "phonetic": "aɪ",
+  "meaning": "n.眼睛",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0023",
+  "word": "face",
+  "phonetic": "feɪs",
+  "meaning": "n.脸vt.面向；面对",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0024",
+  "word": "fish",
+  "phonetic": "fɪʃ",
+  "meaning": "n.鱼；鱼肉vi.钓鱼；捕鱼",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0025",
+  "word": "five",
+  "phonetic": "faɪv",
+  "meaning": "num.五",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0026",
+  "word": "foot",
+  "phonetic": "fʊt",
+  "meaning": "n. (复feet)[fʊt]n.足, 脚；英尺",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0027",
+  "word": "four",
+  "phonetic": "fɔ:",
+  "meaning": "num.四",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0028",
+  "word": "funny",
+  "phonetic": "ˈfʌnɪ",
+  "meaning": "adj. a.有趣的, 滑稽可笑的",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0029",
+  "word": "green",
+  "phonetic": "ɡri:n",
+  "meaning": "n. a.绿色的n.绿色",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0030",
+  "word": "hand",
+  "phonetic": "hænd",
+  "meaning": "n.手vt.交；递",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0031",
+  "word": "head",
+  "phonetic": "hed",
+  "meaning": "n.头；头脑v.前往",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0032",
+  "word": "juice",
+  "phonetic": "dʒu:s",
+  "meaning": "n.果汁",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0033",
+  "word": "leg",
+  "phonetic": "leɡ",
+  "meaning": "n.腿；腿脚；支柱",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0034",
+  "word": "milk",
+  "phonetic": "mɪlk",
+  "meaning": "n.牛奶vt.挤奶",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0035",
+  "word": "monkey",
+  "phonetic": "ˈmʌŋkɪ",
+  "meaning": "n.猴子",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0036",
+  "word": "mouth",
+  "phonetic": "maʊθ",
+  "meaning": "n.嘴, 口",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0037",
+  "word": "mum",
+  "phonetic": "mʌm",
+  "meaning": "n. 菊花, 沉默",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0038",
+  "word": "nine",
+  "phonetic": "naɪn",
+  "meaning": "num.九",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0039",
+  "word": "no",
+  "phonetic": "nəʊ",
+  "meaning": "ad.不, 不是a.没有, 无",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0040",
+  "word": "nose",
+  "phonetic": "nəʊz",
+  "meaning": "n.鼻子",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0041",
+  "word": "OK",
+  "phonetic": "əʊˈkeɪ",
+  "meaning": "ad.(口语)好, 对, 不错",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0042",
+  "word": "one",
+  "phonetic": "wʌn",
+  "meaning": "pron.一(个, 只...)",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0043",
+  "word": "orange",
+  "phonetic": "ˈɒrɪndʒ",
+  "meaning": "n.橘子, 橙子, 橘汁a.橘色的",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0044",
+  "word": "panda",
+  "phonetic": "ˈpændə",
+  "meaning": "n.熊猫",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0045",
+  "word": "pen",
+  "phonetic": "pen",
+  "meaning": "n.钢笔, 笔",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0046",
+  "word": "pencil",
+  "phonetic": "ˈpensl",
+  "meaning": "n.铅笔",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0047",
+  "word": "pencil box",
+  "phonetic": "ˈpensl bɒks",
+  "meaning": "铅笔盒",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0048",
+  "word": "pig",
+  "phonetic": "pɪɡ",
+  "meaning": "n.猪",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0049",
+  "word": "plate",
+  "phonetic": "pleɪt",
+  "meaning": "n.板；片；牌",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0050",
+  "word": "red",
+  "phonetic": "red",
+  "meaning": "n.红色a.红色的",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0051",
+  "word": "rice",
+  "phonetic": "raɪs",
+  "meaning": "n.稻米；米饭",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0052",
+  "word": "ruler",
+  "phonetic": "ˈru:lə",
+  "meaning": "n.统治者；直尺",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0053",
+  "word": "school",
+  "phonetic": "sku:l",
+  "meaning": "n.学校",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0054",
+  "word": "seven",
+  "phonetic": "ˈsevən",
+  "meaning": "num.七",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0055",
+  "word": "six",
+  "phonetic": "sɪks",
+  "meaning": "num.六",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0056",
+  "word": "ten",
+  "phonetic": "ten",
+  "meaning": "num.十",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0057",
+  "word": "three",
+  "phonetic": "θri:",
+  "meaning": "num.三",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0058",
+  "word": "tiger",
+  "phonetic": "ˈtaɪɡə",
+  "meaning": "n.老虎",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0059",
+  "word": "two",
+  "phonetic": "tu:",
+  "meaning": "num.二",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0060",
+  "word": "water",
+  "phonetic": "ˈwɔ:tə",
+  "meaning": "n.水v.浇水",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0061",
+  "word": "white",
+  "phonetic": "waɪt",
+  "meaning": "n. a.白色的n.白色",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0062",
+  "word": "yellow",
+  "phonetic": "ˈjeləʊ",
+  "meaning": "n. a.黄色的",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0063",
+  "word": "your",
+  "phonetic": "jɔ:(r)",
+  "meaning": "pron.你的；你们的",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0064",
+  "word": "zoo",
+  "phonetic": "zu:",
+  "meaning": "n.动物园",
+  "grade": "三上"
+ },
+ {
+  "id": "xx_0065",
+  "word": "and",
+  "phonetic": "ænd",
+  "meaning": "conj.和；又",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0066",
+  "word": "apple",
+  "phonetic": "ˈæpl",
+  "meaning": "n.苹果",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0067",
+  "word": "ball",
+  "phonetic": "bɔ:l",
+  "meaning": "n.球n.舞会",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0068",
+  "word": "banana",
+  "phonetic": "bəˈnɑ:nə",
+  "meaning": "n.香蕉",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0069",
+  "word": "beautiful",
+  "phonetic": "ˈbju:tɪfl",
+  "meaning": "adj. a.美, 美丽, 美观的",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0070",
+  "word": "big",
+  "phonetic": "bɪɡ",
+  "meaning": "adj. a.大的",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0071",
+  "word": "boat",
+  "phonetic": "bəʊt",
+  "meaning": "n.小船, 小舟",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0072",
+  "word": "box",
+  "phonetic": "bɒks",
+  "meaning": "n.盒子, 箱子",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0073",
+  "word": "boy",
+  "phonetic": "bɒɪ",
+  "meaning": "n.男孩",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0074",
+  "word": "buy",
+  "phonetic": "baɪ",
+  "meaning": "vt. (bought, bought)[baɪ]vt.买",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0075",
+  "word": "Canada",
+  "phonetic": "ˈkænədə",
+  "meaning": "n.加拿大",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0076",
+  "word": "cap",
+  "phonetic": "kæp",
+  "meaning": "n.帽子；(瓶子的)盖",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0077",
+  "word": "car",
+  "phonetic": "kɑ:(r)",
+  "meaning": "n.汽车, 小卧车",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0078",
+  "word": "chair",
+  "phonetic": "tʃeə",
+  "meaning": "n.椅子",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0079",
+  "word": "children",
+  "phonetic": "ˈtʃɪldrən",
+  "meaning": "n.(pl.)孩子,孩子们",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0080",
+  "word": "China",
+  "phonetic": "ˈtʃaɪnə",
+  "meaning": "n.中国",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0081",
+  "word": "dad",
+  "phonetic": "dæd",
+  "meaning": "n. (口)爸爸, 爹爹",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0082",
+  "word": "desk",
+  "phonetic": "desk",
+  "meaning": "n.书桌, 写字台",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0083",
+  "word": "eighteen",
+  "phonetic": "ˈeɪˈti:n",
+  "meaning": "num.十八",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0084",
+  "word": "eleven",
+  "phonetic": "ɪˈlevn",
+  "meaning": "num.十一",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0085",
+  "word": "family",
+  "phonetic": "ˈfæməlɪ",
+  "meaning": "n.家庭；家族；子女",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0086",
+  "word": "fat",
+  "phonetic": "fæt",
+  "meaning": "n.脂肪a.胖的；肥的",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0087",
+  "word": "father",
+  "phonetic": "ˈfɑ:ðə",
+  "meaning": "n.父亲",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0088",
+  "word": "fifteen",
+  "phonetic": "fɪfˈti:n",
+  "meaning": "num.十五",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0089",
+  "word": "fourteen",
+  "phonetic": "ˈfɔ:ˈti:n",
+  "meaning": "num.十四",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0090",
+  "word": "friend",
+  "phonetic": "frend",
+  "meaning": "n.朋友",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0091",
+  "word": "fruit",
+  "phonetic": "fru:t",
+  "meaning": "n.水果；果实",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0092",
+  "word": "giraffe",
+  "phonetic": "dʒəˈrɑ:f",
+  "meaning": "n. 长颈鹿",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0093",
+  "word": "girl",
+  "phonetic": "ɡɜ:l",
+  "meaning": "n.女孩",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0094",
+  "word": "grandfather",
+  "phonetic": "ˈɡrændˌfɑ:ðə",
+  "meaning": "n.祖父；外祖父",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0095",
+  "word": "grandma",
+  "phonetic": "ˈɡrænmɑ:",
+  "meaning": "n. 奶奶；外婆",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0096",
+  "word": "grandmother",
+  "phonetic": "ˈɡrændˌmʌðə",
+  "meaning": "n.祖母；外祖母",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0097",
+  "word": "grandpa",
+  "phonetic": "ˈɡrænpɑ:",
+  "meaning": "n. 爷爷；外公",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0098",
+  "word": "grape",
+  "phonetic": "ɡreɪp",
+  "meaning": "n.葡萄",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0099",
+  "word": "he",
+  "phonetic": "hi:",
+  "meaning": "pron.他",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0100",
+  "word": "in",
+  "phonetic": "ɪn",
+  "meaning": "prep.在...里ad.进",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0101",
+  "word": "kite",
+  "phonetic": "kaɪt",
+  "meaning": "n.风筝",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0102",
+  "word": "long",
+  "phonetic": "lɒŋ",
+  "meaning": "adj. a.长的, 远ad.长久",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0103",
+  "word": "man",
+  "phonetic": "mæn",
+  "meaning": "n. (复men)[mæn]n.成年男人；人类",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0104",
+  "word": "map",
+  "phonetic": "mæp",
+  "meaning": "n.地图",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0105",
+  "word": "mother",
+  "phonetic": "ˈmʌðə",
+  "meaning": "n.母亲",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0106",
+  "word": "new",
+  "phonetic": "nju:",
+  "meaning": "adj. a.新的；新鲜的",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0107",
+  "word": "nineteen",
+  "phonetic": "ˈnaɪnˈti:n",
+  "meaning": "num.十九",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0108",
+  "word": "on",
+  "phonetic": "ɒn",
+  "meaning": "prep.在...上(时), 关于ad.接通；进行下去；(电灯)开",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0109",
+  "word": "pear",
+  "phonetic": "peə",
+  "meaning": "n.梨子, 梨树",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0110",
+  "word": "pupil",
+  "phonetic": "ˈpju:pl",
+  "meaning": "n.(小)学生",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0111",
+  "word": "seventeen",
+  "phonetic": "ˈsevənˈti:n",
+  "meaning": "num.十七",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0112",
+  "word": "she",
+  "phonetic": "ʃi:",
+  "meaning": "pron.她",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0113",
+  "word": "short",
+  "phonetic": "ʃɔ:t",
+  "meaning": "adj. a.短的；矮的",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0114",
+  "word": "sister",
+  "phonetic": "ˈsɪstə(r)",
+  "meaning": "n.姐；妹",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0115",
+  "word": "sixteen",
+  "phonetic": "ˈsɪksˈti:n",
+  "meaning": "num.十六",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0116",
+  "word": "small",
+  "phonetic": "smɔ:l",
+  "meaning": "adj. a.小的, 少的",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0117",
+  "word": "so",
+  "phonetic": "səʊ",
+  "meaning": "ad.如此, 这么；非常；同样conj.因此, 所以",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0118",
+  "word": "strawberry",
+  "phonetic": "ˈstrɔ:bərɪ",
+  "meaning": "n. 草莓；草莓色",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0119",
+  "word": "student",
+  "phonetic": "ˈstju:dənt",
+  "meaning": "n.学生",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0120",
+  "word": "tail",
+  "phonetic": "teɪl",
+  "meaning": "n.(动物的)尾巴",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0121",
+  "word": "tall",
+  "phonetic": "tɔ:l",
+  "meaning": "adj. a.高的",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0122",
+  "word": "teacher",
+  "phonetic": "ˈti:tʃə",
+  "meaning": "n.教师, 教员",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0123",
+  "word": "thin",
+  "phonetic": "θɪn",
+  "meaning": "adj. a.薄的；瘦的；稀的",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0124",
+  "word": "thirteen",
+  "phonetic": "θɜ:ˈti:n",
+  "meaning": "num.十三",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0125",
+  "word": "today",
+  "phonetic": "təˈdeɪ",
+  "meaning": "ad.&n.今天；现在, 当前",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0126",
+  "word": "toy",
+  "phonetic": "tɒɪ",
+  "meaning": "n.玩具, 玩物",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0127",
+  "word": "twelve",
+  "phonetic": "twelv",
+  "meaning": "num.十二",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0128",
+  "word": "twenty",
+  "phonetic": "ˈtwentɪ",
+  "meaning": "num.二十",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0129",
+  "word": "UK",
+  "phonetic": "ju: ˈkeɪ",
+  "meaning": "abbr. 联合王国（United Kingdom）；n. 英国",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0130",
+  "word": "under",
+  "phonetic": "ˈʌndə",
+  "meaning": "ad.&prep.在...下面, 向...下面",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0131",
+  "word": "USA",
+  "phonetic": "ju: es ˈeɪ",
+  "meaning": "美国, 美利坚合众国, 美国陆军",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0132",
+  "word": "watermelon",
+  "phonetic": "ˈwɔ:təmelən",
+  "meaning": "n. 西瓜",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0133",
+  "word": "woman",
+  "phonetic": "ˈwumən",
+  "meaning": "n. (复women)[ˈwʊmən]n.妇女, 女人",
+  "grade": "三下"
+ },
+ {
+  "id": "xx_0134",
+  "word": "aunt",
+  "phonetic": "ɑ:nt",
+  "meaning": "n.伯母；舅母；婶",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0135",
+  "word": "baby brother",
+  "phonetic": "ˈbeɪbɪ ˈbrʌðə",
+  "meaning": "弟弟",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0136",
+  "word": "basketball",
+  "phonetic": "ˈbɑ:skɪtbɔ:l",
+  "meaning": "n.篮球",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0137",
+  "word": "bathroom",
+  "phonetic": "ˈbɑ:θru:m",
+  "meaning": "n. 浴室；厕所；盥洗室",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0138",
+  "word": "bed",
+  "phonetic": "bed",
+  "meaning": "n.床",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0139",
+  "word": "bedroom",
+  "phonetic": "ˈbedru:m",
+  "meaning": "n.寝室, 卧室",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0140",
+  "word": "beef",
+  "phonetic": "bi:f",
+  "meaning": "n.牛肉",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0141",
+  "word": "blackboard",
+  "phonetic": "ˈblækbɔ:d",
+  "meaning": "n.黑板",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0142",
+  "word": "bowl",
+  "phonetic": "bəʊl",
+  "meaning": "n.碗",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0143",
+  "word": "but",
+  "phonetic": "bʌt",
+  "meaning": "conj.但是, 可是prep.除了, 除......外",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0144",
+  "word": "candy",
+  "phonetic": "ˈkændɪ",
+  "meaning": "n.糖果",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0145",
+  "word": "chicken",
+  "phonetic": "ˈtʃɪkɪn",
+  "meaning": "n.鸡；鸡肉",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0146",
+  "word": "Chinese book",
+  "phonetic": "tʃaɪˈni:z buk",
+  "meaning": "语文书",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0147",
+  "word": "chopsticks",
+  "phonetic": "ˈtʃɒpstɪks",
+  "meaning": "n. 筷子",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0148",
+  "word": "classroom",
+  "phonetic": "ˈklɑ:sru:m",
+  "meaning": "n.教室",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0149",
+  "word": "clean",
+  "phonetic": "kli:n",
+  "meaning": "vt.弄干净, 擦干净a.清洁的, 干净的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0150",
+  "word": "computer",
+  "phonetic": "kəmˈpju:tə",
+  "meaning": "n.电子计算机",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0151",
+  "word": "cook",
+  "phonetic": "kuk",
+  "meaning": "n.炊事员, 厨师v.烹调, 做饭",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0152",
+  "word": "cousin",
+  "phonetic": "ˈkʌzn",
+  "meaning": "n.堂(表)兄弟, 堂(表)姐妹",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0153",
+  "word": "cute",
+  "phonetic": "kju:t",
+  "meaning": "adj.可爱的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0154",
+  "word": "dinner",
+  "phonetic": "ˈdɪnə",
+  "meaning": "n.正餐, 宴会",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0155",
+  "word": "doctor",
+  "phonetic": "ˈdɒktə",
+  "meaning": "n.医生, 大夫；博士",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0156",
+  "word": "door",
+  "phonetic": "dɔ:",
+  "meaning": "n.门",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0157",
+  "word": "driver",
+  "phonetic": "ˈdraɪvə",
+  "meaning": "n. 驾驶员；驱动程序；起子",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0158",
+  "word": "English book",
+  "phonetic": "ˈɪŋglɪʃ buk",
+  "meaning": "英语书",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0159",
+  "word": "fan",
+  "phonetic": "fæn",
+  "meaning": "n.(电影、运动等的)迷；热心的爱好者(支持者)n.风扇",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0160",
+  "word": "farmer",
+  "phonetic": "ˈfɑ:mə",
+  "meaning": "n.农民",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0161",
+  "word": "find",
+  "phonetic": "faɪnd",
+  "meaning": "vt. (found, found)vt.找到, 发现",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0162",
+  "word": "floor",
+  "phonetic": "flɔ:",
+  "meaning": "n.地面, 地板.(楼房的)层",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0163",
+  "word": "football player",
+  "phonetic": "ˈfutbɔ:l ˈpleɪə",
+  "meaning": "足球运动员",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0164",
+  "word": "fork",
+  "phonetic": "fɔ:k",
+  "meaning": "n.叉, 餐叉",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0165",
+  "word": "fridge",
+  "phonetic": "frɪdʒ",
+  "meaning": "n. 冰箱",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0166",
+  "word": "friendly",
+  "phonetic": "ˈfrendlɪ",
+  "meaning": "adj. a.友好的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0167",
+  "word": "glasses",
+  "phonetic": "ˈglɑ:sɪz",
+  "meaning": "n.眼镜",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0168",
+  "word": "hair",
+  "phonetic": "heə",
+  "meaning": "n.头发",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0169",
+  "word": "hat",
+  "phonetic": "hæt",
+  "meaning": "n.帽子",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0170",
+  "word": "help",
+  "phonetic": "help",
+  "meaning": "n./v.帮助",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0171",
+  "word": "help yourself",
+  "phonetic": "help jɔ:ˈself",
+  "meaning": "请自便；随便吃",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0172",
+  "word": "her",
+  "phonetic": "hɜ:",
+  "meaning": "pron.她(宾格)；她的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0173",
+  "word": "his",
+  "phonetic": "hɪz",
+  "meaning": "pron.他的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0174",
+  "word": "job",
+  "phonetic": "dʒɒb",
+  "meaning": "n.工作",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0175",
+  "word": "key",
+  "phonetic": "ki:",
+  "meaning": "n.钥匙；关键",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0176",
+  "word": "kitchen",
+  "phonetic": "ˈkɪtʃɪn",
+  "meaning": "n.厨房",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0177",
+  "word": "knife",
+  "phonetic": "naɪf",
+  "meaning": "n.刀",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0178",
+  "word": "light",
+  "phonetic": "laɪt",
+  "meaning": "n.光, 光亮；灯, 灯光vt.点(火), 点燃a.明亮的；轻的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0179",
+  "word": "little",
+  "phonetic": "ˈlɪtl",
+  "meaning": "n. (less, least)[ˈlɪt(ə)l]a.小的, 少的ad.很少地",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0180",
+  "word": "living room",
+  "phonetic": "ˈlɪvɪŋ ru:m",
+  "meaning": "客厅",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0181",
+  "word": "lost",
+  "phonetic": "lɒst",
+  "meaning": "adj. 失去的；丧失的；迷惑的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0182",
+  "word": "maths book",
+  "phonetic": "mæθs buk",
+  "meaning": "数学书",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0183",
+  "word": "near",
+  "phonetic": "nɪə",
+  "meaning": "adj. a.近的ad.附近, 邻近prep.在...附近, 靠近",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0184",
+  "word": "noodles",
+  "phonetic": "ˈnu:dlz",
+  "meaning": "面条",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0185",
+  "word": "notebook",
+  "phonetic": "ˈnəʊtbuk",
+  "meaning": "n.笔记簿",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0186",
+  "word": "nurse",
+  "phonetic": "nɜ:s",
+  "meaning": "n.护士；保姆；保育员",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0187",
+  "word": "or",
+  "phonetic": "ɔ:",
+  "meaning": "conj.或；就是；否则",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0188",
+  "word": "parents",
+  "phonetic": "ˈpeərənts",
+  "meaning": "父母",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0189",
+  "word": "pass",
+  "phonetic": "pɑ:s",
+  "meaning": "vt.传, 递；经过；通过",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0190",
+  "word": "people",
+  "phonetic": "ˈpi:pl",
+  "meaning": "n.人, 人们；人民",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0191",
+  "word": "phone",
+  "phonetic": "fəʊn",
+  "meaning": "n. 打电话n.电话, 电话机",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0192",
+  "word": "picture",
+  "phonetic": "ˈpɪktʃə",
+  "meaning": "n.图片, 画片, 照片",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0193",
+  "word": "puppy",
+  "phonetic": "ˈpʌpɪ",
+  "meaning": "n. 小狗, 小动物, 自负的年轻人",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0194",
+  "word": "quiet",
+  "phonetic": "ˈkwaɪət",
+  "meaning": "n. a.安静的；寂静的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0195",
+  "word": "ready",
+  "phonetic": "ˈredɪ",
+  "meaning": "n. a.准备好的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0196",
+  "word": "really",
+  "phonetic": "ˈrɪəlɪ",
+  "meaning": "ad.真正地；到底；确实",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0197",
+  "word": "right",
+  "phonetic": "raɪt",
+  "meaning": "n.权利a.对, 正确的ad.正确地, 恰恰",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0198",
+  "word": "schoolbag",
+  "phonetic": "ˈsku:lbæɡ",
+  "meaning": "n.书包",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0199",
+  "word": "shoe",
+  "phonetic": "ʃu:",
+  "meaning": "n.鞋",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0200",
+  "word": "so much",
+  "phonetic": "səʊ mʌtʃ",
+  "meaning": "这么多",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0201",
+  "word": "sofa",
+  "phonetic": "ˈsəʊfə",
+  "meaning": "n.(长)沙发",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0202",
+  "word": "soup",
+  "phonetic": "su:p",
+  "meaning": "n.汤",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0203",
+  "word": "spoon",
+  "phonetic": "spu:n",
+  "meaning": "n.匙, 调羹",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0204",
+  "word": "storybook",
+  "phonetic": "ˈstɔ:rɪbuk",
+  "meaning": "n. 故事书,小说",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0205",
+  "word": "strong",
+  "phonetic": "strɒŋ",
+  "meaning": "adj. a.强(壮)的；坚固的；强烈的",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0206",
+  "word": "study",
+  "phonetic": "ˈstʌdɪ",
+  "meaning": "v.学习；研究n.书房",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0207",
+  "word": "table",
+  "phonetic": "ˈteɪbl",
+  "meaning": "n.桌子, 表格",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0208",
+  "word": "teacher's desk",
+  "phonetic": "ˈti:tʃəz desk",
+  "meaning": "讲台",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0209",
+  "word": "them",
+  "phonetic": "ðəm",
+  "meaning": "pron.他/她/它们(宾格)",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0210",
+  "word": "try",
+  "phonetic": "traɪ",
+  "meaning": "v.试, 试图, 努力",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0211",
+  "word": "TV",
+  "phonetic": "ˌti:ˈvi:",
+  "meaning": "abbr. 电视（television）",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0212",
+  "word": "uncle",
+  "phonetic": "ˈʌŋkl",
+  "meaning": "n.叔, 伯, 舅",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0213",
+  "word": "vegetable",
+  "phonetic": "ˈvedʒtəbl",
+  "meaning": "n.蔬菜",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0214",
+  "word": "wall",
+  "phonetic": "wɔ:l",
+  "meaning": "n. 墙壁、围墙、似墙之物、用墙围住",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0215",
+  "word": "window",
+  "phonetic": "ˈwɪndəʊ",
+  "meaning": "n.窗户；计算机的窗",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0216",
+  "word": "wow",
+  "phonetic": "waʊ",
+  "meaning": "n.叫声,哄动一时的人物",
+  "grade": "四上"
+ },
+ {
+  "id": "xx_0217",
+  "word": "animal",
+  "phonetic": "ˈænɪməl",
+  "meaning": "n.动物",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0218",
+  "word": "art room",
+  "phonetic": "ɑ:t ru:m",
+  "meaning": "美术教室",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0219",
+  "word": "be careful",
+  "phonetic": "bi: ˈkeəfl",
+  "meaning": "小心",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0220",
+  "word": "breakfast",
+  "phonetic": "ˈbrekfəst",
+  "meaning": "n.早餐",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0221",
+  "word": "carrot",
+  "phonetic": "ˈkærət",
+  "meaning": "n.胡萝卜",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0222",
+  "word": "cheap",
+  "phonetic": "tʃi:p",
+  "meaning": "adj. a.便宜的, 贱",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0223",
+  "word": "class",
+  "phonetic": "klɑ:s",
+  "meaning": "n.(学校的)班；年级；课",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0224",
+  "word": "clothes",
+  "phonetic": "kləʊðz",
+  "meaning": "n.衣服；各种衣物",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0225",
+  "word": "cloudy",
+  "phonetic": "ˈklaʊdɪ",
+  "meaning": "adj. a.多云的, 阴天的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0226",
+  "word": "coat",
+  "phonetic": "kəʊt",
+  "meaning": "n.外套；涂层；表皮",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0227",
+  "word": "cold",
+  "phonetic": "kəʊld",
+  "meaning": "n. a.冷的, 寒的n.寒冷；感冒, 伤风",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0228",
+  "word": "come on",
+  "phonetic": "ˈkʌmˌɒn",
+  "meaning": "加油；快点",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0229",
+  "word": "computer room",
+  "phonetic": "kəmˈpju:tə ru:m",
+  "meaning": "计算机房",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0230",
+  "word": "cool",
+  "phonetic": "ku:l",
+  "meaning": "n. a.凉的, 凉爽的；酷",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0231",
+  "word": "cow",
+  "phonetic": "kaʊ",
+  "meaning": "n.母牛, 奶牛",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0232",
+  "word": "degree",
+  "phonetic": "dɪˈɡri:",
+  "meaning": "n.程度；学位",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0233",
+  "word": "dollar",
+  "phonetic": "ˈdɒlə",
+  "meaning": "n.元(美国、加拿大、澳大利亚等国货币单位)",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0234",
+  "word": "dress",
+  "phonetic": "dres",
+  "meaning": "n.女服, 连衣裙；(统指)服装；童装v.穿衣",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0235",
+  "word": "eat",
+  "phonetic": "i:t",
+  "meaning": "v. (ate, eaten)[iːt]v.吃",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0236",
+  "word": "eighty",
+  "phonetic": "ˈeɪtɪ",
+  "meaning": "num.八十",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0237",
+  "word": "English class",
+  "phonetic": "ˈɪŋglɪʃ klɑ:s",
+  "meaning": "英语课",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0238",
+  "word": "expensive",
+  "phonetic": "ɪkˈspensɪv",
+  "meaning": "adj. a.昂贵的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0239",
+  "word": "farm",
+  "phonetic": "fɑ:m",
+  "meaning": "n.农场；农庄",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0240",
+  "word": "first floor",
+  "phonetic": "fɜ:st flɔ:",
+  "meaning": "一楼",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0241",
+  "word": "fly",
+  "phonetic": "flaɪ",
+  "meaning": "n. (flew, flown)[flaɪ]vi.飞；飞行；飘动vt.放(风筝、飞机模型等)n.苍蝇",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0242",
+  "word": "forty",
+  "phonetic": "ˈfɔ:tɪ",
+  "meaning": "num.四十",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0243",
+  "word": "garden",
+  "phonetic": "ˈɡɑ:dn",
+  "meaning": "n.花园, 果园, 菜园",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0244",
+  "word": "get up",
+  "phonetic": "ɡet ʌp",
+  "meaning": "起床",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0245",
+  "word": "glove",
+  "phonetic": "ɡlʌv",
+  "meaning": "n.手套",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0246",
+  "word": "go home",
+  "phonetic": "ɡəʊ həʊm",
+  "meaning": "回家",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0247",
+  "word": "go to bed",
+  "phonetic": "ɡəʊ tu: bed",
+  "meaning": "上床睡觉",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0248",
+  "word": "go to school",
+  "phonetic": "ɡəʊ tu: sku:l",
+  "meaning": "去上学",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0249",
+  "word": "goat",
+  "phonetic": "ɡəʊt",
+  "meaning": "n.山羊",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0250",
+  "word": "green beans",
+  "phonetic": "ɡri:n bi:nz",
+  "meaning": "青豆",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0251",
+  "word": "hen",
+  "phonetic": "hen",
+  "meaning": "n. 母鸡；女人；雌禽",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0252",
+  "word": "homework",
+  "phonetic": "ˈhəʊmwɜ:k",
+  "meaning": "n.家庭作业",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0253",
+  "word": "horse",
+  "phonetic": "hɔ:s",
+  "meaning": "n.马",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0254",
+  "word": "hot",
+  "phonetic": "hɒt",
+  "meaning": "adj. a.热的；辣的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0255",
+  "word": "how about",
+  "phonetic": "haʊ əˈbaʊt",
+  "meaning": "……怎么样",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0256",
+  "word": "how much",
+  "phonetic": "haʊ mʌtʃ",
+  "meaning": "多少钱",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0257",
+  "word": "hurry up",
+  "phonetic": "ˈhʌrɪ ʌp",
+  "meaning": "快点",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0258",
+  "word": "jacket",
+  "phonetic": "ˈdʒækɪt",
+  "meaning": "n.短上衣；夹克",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0259",
+  "word": "just",
+  "phonetic": "dʒʌst",
+  "meaning": "ad.刚才；恰好；仅仅",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0260",
+  "word": "just a minute",
+  "phonetic": "dʒʌst ə ˈmɪnɪt",
+  "meaning": "稍等一会儿",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0261",
+  "word": "kid",
+  "phonetic": "kɪd",
+  "meaning": "n.小孩v.开玩笑",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0262",
+  "word": "library",
+  "phonetic": "ˈlaɪbrərɪ",
+  "meaning": "n.图书馆, 图书室",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0263",
+  "word": "London",
+  "phonetic": "ˈlʌndən",
+  "meaning": "n.伦敦",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0264",
+  "word": "love",
+  "phonetic": "lʌv",
+  "meaning": "n.&vt.爱；热爱；很喜欢",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0265",
+  "word": "lunch",
+  "phonetic": "lʌntʃ",
+  "meaning": "n.午餐, 午饭",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0266",
+  "word": "mine",
+  "phonetic": "maɪn",
+  "meaning": "n.矿藏, 矿山vt.开采(矿物)pron.我的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0267",
+  "word": "more",
+  "phonetic": "mɔ:(r)",
+  "meaning": "adv. 更多；此外；更大程度地",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0268",
+  "word": "Moscow",
+  "phonetic": "ˈmɒskəʊ",
+  "meaning": "n. 莫斯科（俄罗斯首都）",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0269",
+  "word": "music class",
+  "phonetic": "ˈmju:zɪk klɑ:s",
+  "meaning": "音乐课",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0270",
+  "word": "music room",
+  "phonetic": "ˈmju:zɪk ru:m",
+  "meaning": "音乐教室",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0271",
+  "word": "New York",
+  "phonetic": "ˈnju: ˈjɔ:k",
+  "meaning": "纽约",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0272",
+  "word": "next to",
+  "phonetic": "nekst tu:",
+  "meaning": "紧挨着；在……旁边",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0273",
+  "word": "nice",
+  "phonetic": "naɪs",
+  "meaning": "adj. a.令人愉快；好的, 漂亮的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0274",
+  "word": "now",
+  "phonetic": "naʊ",
+  "meaning": "ad.现在",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0275",
+  "word": "o'clock",
+  "phonetic": "əˈklɒk",
+  "meaning": "……点钟",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0276",
+  "word": "of course",
+  "phonetic": "ɒv kɔ:s",
+  "meaning": "当然",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0277",
+  "word": "outside",
+  "phonetic": "ˈaʊtˈsaɪd",
+  "meaning": "n.外面ad.在外面；向外面prep.在...外面",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0278",
+  "word": "over",
+  "phonetic": "ˈəʊvə(r)",
+  "meaning": "prep.在...上方, 越过, 遍及ad.翻倒",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0279",
+  "word": "pack",
+  "phonetic": "pæk",
+  "meaning": "n.包, 捆；(猎犬、野兽的)一群v.(为运输或储存而)打包",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0280",
+  "word": "pants",
+  "phonetic": "pænts",
+  "meaning": "n. 裤子, 长裤, 短衬裤",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0281",
+  "word": "PE class",
+  "phonetic": "pi: i: klɑ:s",
+  "meaning": "体育课",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0282",
+  "word": "playground",
+  "phonetic": "ˈpleɪgraʊnd",
+  "meaning": "n.操场, 运动场",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0283",
+  "word": "potato",
+  "phonetic": "pəˈteɪtəʊ",
+  "meaning": "n.土豆, 马铃薯",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0284",
+  "word": "pretty",
+  "phonetic": "ˈprɪtɪ",
+  "meaning": "adj. a.漂亮的, 俊俏的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0285",
+  "word": "rainy",
+  "phonetic": "ˈreɪnɪ",
+  "meaning": "adj. a.下雨的；多雨的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0286",
+  "word": "sale",
+  "phonetic": "seɪl",
+  "meaning": "n.卖, 出售",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0287",
+  "word": "scarf",
+  "phonetic": "skɑ:f",
+  "meaning": "n. 围巾；嵌接，嵌接处；头巾领巾",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0288",
+  "word": "second floor",
+  "phonetic": "ˈsekənd flɔ:",
+  "meaning": "二楼",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0289",
+  "word": "sheep",
+  "phonetic": "ʃi:p",
+  "meaning": "n. (复sheep)[ʃiːp]n.(绵)羊；羊皮；驯服者",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0290",
+  "word": "shirt",
+  "phonetic": "ʃɜ:t",
+  "meaning": "n.男衬衫",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0291",
+  "word": "shorts",
+  "phonetic": "ʃɔ:ts",
+  "meaning": "n. 短裤",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0292",
+  "word": "Singapore",
+  "phonetic": "sɪŋɡəˈpɔ:",
+  "meaning": "n.新加坡(东南亚国家)",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0293",
+  "word": "size",
+  "phonetic": "saɪz",
+  "meaning": "n.尺寸, 大小",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0294",
+  "word": "skirt",
+  "phonetic": "skɜ:t",
+  "meaning": "n.女裙",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0295",
+  "word": "snowy",
+  "phonetic": "ˈsnəʊɪ",
+  "meaning": "adj. 下雪的，多雪的；被雪覆盖的；洁白无瑕的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0296",
+  "word": "sock",
+  "phonetic": "sɒk",
+  "meaning": "n.短袜",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0297",
+  "word": "sunglasses",
+  "phonetic": "ˈsʌnɡlɑ:sɪs",
+  "meaning": "n.太阳眼镜, 墨镜",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0298",
+  "word": "sunny",
+  "phonetic": "ˈsʌnɪ",
+  "meaning": "adj. a.晴朗的；阳光充足的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0299",
+  "word": "sweater",
+  "phonetic": "ˈswetə",
+  "meaning": "n.厚运动衫, 毛衣",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0300",
+  "word": "Sydney",
+  "phonetic": "ˈsɪdnɪ",
+  "meaning": "n.悉尼(澳大利亚东南部港市,新南威尔士州首府)",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0301",
+  "word": "teacher's office",
+  "phonetic": "ˈti:tʃəs ˈɒfɪs",
+  "meaning": "教师办公室",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0302",
+  "word": "these",
+  "phonetic": "ði:z",
+  "meaning": "pron. a.&pron.这些",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0303",
+  "word": "thirty",
+  "phonetic": "ˈθɜ:tɪ",
+  "meaning": "num.三十",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0304",
+  "word": "those",
+  "phonetic": "ðəʊz",
+  "meaning": "pron. a.&pron.那些",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0305",
+  "word": "tomato",
+  "phonetic": "təˈmɑ:təʊ",
+  "meaning": "n.西红柿, 番茄",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0306",
+  "word": "too",
+  "phonetic": "tu:",
+  "meaning": "ad.也, 还, 又",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0307",
+  "word": "try on",
+  "phonetic": "traɪ ɒn",
+  "meaning": "试穿",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0308",
+  "word": "umbrella",
+  "phonetic": "ʌmˈbrelə",
+  "meaning": "n.雨伞",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0309",
+  "word": "us",
+  "phonetic": "əs",
+  "meaning": "pron. 我们",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0310",
+  "word": "wait",
+  "phonetic": "weɪt",
+  "meaning": "vi.等, 等候",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0311",
+  "word": "warm",
+  "phonetic": "wɔ:m",
+  "meaning": "adj. a.暖和的, 温暖的；热情的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0312",
+  "word": "way",
+  "phonetic": "weɪ",
+  "meaning": "n.路, 路线；方式, 手段",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0313",
+  "word": "weather",
+  "phonetic": "ˈweðə",
+  "meaning": "n.天气",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0314",
+  "word": "whose",
+  "phonetic": "hu:z",
+  "meaning": "pron.谁的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0315",
+  "word": "windy",
+  "phonetic": "ˈwɪndɪ",
+  "meaning": "adj. a.有风的, 多风的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0316",
+  "word": "world",
+  "phonetic": "wɜ:ld",
+  "meaning": "n.世界",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0317",
+  "word": "yours",
+  "phonetic": "jɔ:z",
+  "meaning": "pron.你的；你们的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0318",
+  "word": "yum",
+  "phonetic": "jʌm",
+  "meaning": "int.极好的,妙的,美味的,滋味好的",
+  "grade": "四下"
+ },
+ {
+  "id": "xx_0319",
+  "word": "above",
+  "phonetic": "əˈbʌv",
+  "meaning": "prep.在...上面a.上面的ad.在...之上",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0320",
+  "word": "any",
+  "phonetic": "ˈenɪ",
+  "meaning": "pron.任何的；(用于疑问句、否定句)一些；什么",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0321",
+  "word": "are not",
+  "phonetic": "ɑ: nɒt",
+  "meaning": "不是",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0322",
+  "word": "aren't",
+  "phonetic": "ɑ:nt",
+  "meaning": "不是",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0323",
+  "word": "at",
+  "phonetic": "æt",
+  "meaning": "prep.在(几点钟)；在(某处)",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0324",
+  "word": "behind",
+  "phonetic": "bɪˈhaɪnd",
+  "meaning": "prep.(表示位置)在...后面ad.在后面；向后",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0325",
+  "word": "beside",
+  "phonetic": "bɪˈsaɪd",
+  "meaning": "prep.在...旁边；靠近",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0326",
+  "word": "between",
+  "phonetic": "bɪˈtwi:n",
+  "meaning": "prep. 在…之间、在中间",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0327",
+  "word": "bike",
+  "phonetic": "baɪk",
+  "meaning": "n. 自行车",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0328",
+  "word": "boating",
+  "phonetic": "ˈbəʊtɪŋ",
+  "meaning": "n.划船(游玩), 泛舟",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0329",
+  "word": "bottle",
+  "phonetic": "ˈbɒtl",
+  "meaning": "n.瓶子",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0330",
+  "word": "bridge",
+  "phonetic": "brɪdʒ",
+  "meaning": "n.桥",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0331",
+  "word": "building",
+  "phonetic": "ˈbɪldɪŋ",
+  "meaning": "n.建筑物；房屋；大楼",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0332",
+  "word": "cartoon",
+  "phonetic": "kɑ:ˈtu:n",
+  "meaning": "n. 卡通片；连环漫画；v. 为…画漫画",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0333",
+  "word": "clever",
+  "phonetic": "ˈklevə",
+  "meaning": "adj. a.聪明的, 伶俐的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0334",
+  "word": "clock",
+  "phonetic": "klɒk",
+  "meaning": "n.钟",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0335",
+  "word": "cooking",
+  "phonetic": "ˈkukɪŋ",
+  "meaning": "n. 烹饪；熬炼；热炼",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0336",
+  "word": "dance",
+  "phonetic": "dɑ:ns",
+  "meaning": "n.&vi.跳舞",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0337",
+  "word": "day",
+  "phonetic": "deɪ",
+  "meaning": "n.(一)天, (一)日；白天",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0338",
+  "word": "Dear",
+  "phonetic": "dɪə",
+  "meaning": "int.(表示惊愕)哎呀!唷!a.亲爱的；贵的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0339",
+  "word": "delicious",
+  "phonetic": "dɪˈlɪʃəs",
+  "meaning": "adj. a.美味的, 可口的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0340",
+  "word": "dirty",
+  "phonetic": "ˈdɜ:tɪ",
+  "meaning": "adj. a.脏的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0341",
+  "word": "do",
+  "phonetic": "du:",
+  "meaning": "v. (did, done)[dʊ, duː]v.&aux.做",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0342",
+  "word": "do homework",
+  "phonetic": "du: ˈhəʊmwɜ:k",
+  "meaning": "做作业",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0343",
+  "word": "do kung fu",
+  "phonetic": "du: ˌkʌŋˈfu:",
+  "meaning": "练功夫",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0344",
+  "word": "draw",
+  "phonetic": "drɔ:",
+  "meaning": "vi. (drew, drawn)[drɔː]v.绘画；绘制；拉, 拖",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0345",
+  "word": "draw cartoons",
+  "phonetic": "drɔ: ka:ˈtu:nz",
+  "meaning": "画卡通画",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0346",
+  "word": "drink",
+  "phonetic": "drɪŋk",
+  "meaning": "n.饮料；喝酒",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0347",
+  "word": "email",
+  "phonetic": "ˈi:meɪl",
+  "meaning": "n.电子信函",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0348",
+  "word": "every",
+  "phonetic": "ˈevrɪ",
+  "meaning": "adj. a.每一, 每个的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0349",
+  "word": "everywhere",
+  "phonetic": "ˈevrɪweə",
+  "meaning": "ad.到处",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0350",
+  "word": "favourite",
+  "phonetic": "ˈfeɪvərɪt",
+  "meaning": "n. (美favorite)a.喜爱的n.特别喜爱的人(或物)",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0351",
+  "word": "finish",
+  "phonetic": "ˈfɪnɪʃ",
+  "meaning": "v.结束；做完",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0352",
+  "word": "flower",
+  "phonetic": "ˈflaʊə",
+  "meaning": "n.花",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0353",
+  "word": "food",
+  "phonetic": "fu:d",
+  "meaning": "n.食物, 食品",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0354",
+  "word": "forest",
+  "phonetic": "ˈfɒrɪst",
+  "meaning": "n.森林",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0355",
+  "word": "fresh",
+  "phonetic": "freʃ",
+  "meaning": "adj. a.新鲜的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0356",
+  "word": "Friday",
+  "phonetic": "ˈfraɪdeɪ",
+  "meaning": "n.星期五",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0357",
+  "word": "front",
+  "phonetic": "frʌnt",
+  "meaning": "n. a.前面的；前部的n.前面；前部",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0358",
+  "word": "go boating",
+  "phonetic": "ɡəʊ ˈbəʊtɪŋ",
+  "meaning": "去划船",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0359",
+  "word": "grandparent",
+  "phonetic": "ˈɡrændpeərənt",
+  "meaning": "n.祖父(母)；外祖父(母)",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0360",
+  "word": "hamburger",
+  "phonetic": "ˈhæmbɜ:ɡə",
+  "meaning": "n.汉堡包",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0361",
+  "word": "hard-working",
+  "phonetic": "hɑ:d ˈwɜ:kɪŋ",
+  "meaning": "勤勉的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0362",
+  "word": "healthy",
+  "phonetic": "ˈhelθɪ",
+  "meaning": "adj. a.健康的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0363",
+  "word": "helpful",
+  "phonetic": "ˈhelpful",
+  "meaning": "adj. a.有帮助的；有用的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0364",
+  "word": "high",
+  "phonetic": "haɪ",
+  "meaning": "n. a./ad.高的(地)",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0365",
+  "word": "hill",
+  "phonetic": "hɪl",
+  "meaning": "n.小山",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0366",
+  "word": "him",
+  "phonetic": "hɪm",
+  "meaning": "pron.他(宾格)",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0367",
+  "word": "house",
+  "phonetic": "haʊs",
+  "meaning": "n.房子",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0368",
+  "word": "ice cream",
+  "phonetic": "aɪs kri:m",
+  "meaning": "冰淇淋",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0369",
+  "word": "in front of",
+  "phonetic": "ɪn frʌnt ɒv",
+  "meaning": "在……前面",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0370",
+  "word": "kind",
+  "phonetic": "kaɪnd",
+  "meaning": "n.种类a.善良的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0371",
+  "word": "know",
+  "phonetic": "nəʊ",
+  "meaning": "v.知道；认识",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0372",
+  "word": "kung fu",
+  "phonetic": "ˌkʌŋˈfu:",
+  "meaning": "功夫",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0373",
+  "word": "lake",
+  "phonetic": "ˈleɪk",
+  "meaning": "n.湖",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0374",
+  "word": "learn",
+  "phonetic": "lɜ:n",
+  "meaning": "v.学；学会",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0375",
+  "word": "live",
+  "phonetic": "lɪv",
+  "meaning": "vi.生活；居住；活着a.活的, 活着的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0376",
+  "word": "lot",
+  "phonetic": "lɒt",
+  "meaning": "n.许多, 好些",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0377",
+  "word": "lots of",
+  "phonetic": "lɒts əv",
+  "meaning": "许多",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0378",
+  "word": "Monday",
+  "phonetic": "ˈmʌndeɪ",
+  "meaning": "n.星期一",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0379",
+  "word": "mountain",
+  "phonetic": "ˈmaʊntən",
+  "meaning": "n. 山",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0380",
+  "word": "mouse",
+  "phonetic": "maʊs",
+  "meaning": "n. (复mice)[maʊs]n.鼠, 耗子；鼠标",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0381",
+  "word": "move",
+  "phonetic": "mu:v",
+  "meaning": "v.移动, 搬动, 搬家",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0382",
+  "word": "Ms",
+  "phonetic": "mɪz",
+  "meaning": "Montserrat,蒙塞拉特岛; Military…",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0383",
+  "word": "nature",
+  "phonetic": "ˈneɪtʃə",
+  "meaning": "n.自然, 性质, 种类",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0384",
+  "word": "next",
+  "phonetic": "nekst",
+  "meaning": "n. a.下一个的, 紧挨着的, 隔壁的ad.随后",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0385",
+  "word": "no problem",
+  "phonetic": "nəʊ ˈprɒbləm",
+  "meaning": "没问题",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0386",
+  "word": "often",
+  "phonetic": "ˈɒfn",
+  "meaning": "ad.经常, 常常",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0387",
+  "word": "old",
+  "phonetic": "əʊld",
+  "meaning": "n. a.老的, 旧的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0388",
+  "word": "onion",
+  "phonetic": "ˈʌnjən",
+  "meaning": "n.洋葱；洋葱头",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0389",
+  "word": "our",
+  "phonetic": "ˈaʊə(r)",
+  "meaning": "pron.我们的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0390",
+  "word": "park",
+  "phonetic": "pɑ:k",
+  "meaning": "n.公园vt.停放(汽车)",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0391",
+  "word": "party",
+  "phonetic": "ˈpɑ:tɪ",
+  "meaning": "n.聚会, 晚会；党派",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0392",
+  "word": "photo",
+  "phonetic": "ˈfəʊtəʊ",
+  "meaning": "n. 照片",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0393",
+  "word": "ping-pong",
+  "phonetic": "ˈpɪŋpɒŋ",
+  "meaning": "n.乒乓球",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0394",
+  "word": "plant",
+  "phonetic": "plɑ:nt",
+  "meaning": "vt.种植, 播种n.植物",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0395",
+  "word": "play",
+  "phonetic": "pleɪ",
+  "meaning": "v.玩；打(球)；游戏",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0396",
+  "word": "play basketball",
+  "phonetic": "pleɪ ˈbɑ:skɪtbɔ:l",
+  "meaning": "打篮球",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0397",
+  "word": "play football",
+  "phonetic": "pleɪ ˈfutbɔ:l",
+  "meaning": "踢足球",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0398",
+  "word": "play ping-pong",
+  "phonetic": "pleɪ pɪŋ pɒŋ",
+  "meaning": "打乒乓球",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0399",
+  "word": "play sports",
+  "phonetic": "pleɪ spɔ:ts",
+  "meaning": "进行体育运动",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0400",
+  "word": "play the pipa",
+  "phonetic": "pleɪ ðə ˈpɪpa",
+  "meaning": "弹琵琶",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0401",
+  "word": "polite",
+  "phonetic": "pəˈlaɪt",
+  "meaning": "adj. a.有礼貌的, 有教养的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0402",
+  "word": "problem",
+  "phonetic": "ˈprɒbləm",
+  "meaning": "n.问题, 难题",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0403",
+  "word": "rabbit",
+  "phonetic": "ˈræbɪt",
+  "meaning": "n.兔, 家兔",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0404",
+  "word": "read",
+  "phonetic": "ri:d",
+  "meaning": "v. (read, read)[riːd]v.读；朗读",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0405",
+  "word": "read books",
+  "phonetic": "ri:d ˈbuks",
+  "meaning": "读书",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0406",
+  "word": "river",
+  "phonetic": "ˈrɪvə",
+  "meaning": "n.江；河；水道",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0407",
+  "word": "robot",
+  "phonetic": "ˈrəʊbɒt",
+  "meaning": "n.机器人",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0408",
+  "word": "salad",
+  "phonetic": "ˈsæləd",
+  "meaning": "n.色拉",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0409",
+  "word": "sandwich",
+  "phonetic": "ˈsænwɪtʃ",
+  "meaning": "n.三明治(夹心面包片)",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0410",
+  "word": "Saturday",
+  "phonetic": "ˈsætədeɪ",
+  "meaning": "n.星期六",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0411",
+  "word": "schedule",
+  "phonetic": "ˈʃedju:l",
+  "meaning": "n. 日程、安排、计划、编制目录",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0412",
+  "word": "send",
+  "phonetic": "send",
+  "meaning": "vt. (sent, sent)[send]v.打发, 派遣；送, 邮寄",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0413",
+  "word": "should",
+  "phonetic": "ʃud",
+  "meaning": "v.mod.应当, 应该, 会v.aux.会",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0414",
+  "word": "shy",
+  "phonetic": "ʃaɪ",
+  "meaning": "n. a.害羞的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0415",
+  "word": "sing",
+  "phonetic": "sɪŋ",
+  "meaning": "vi. (sang, sung)[siŋ]v.唱, 唱歌",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0416",
+  "word": "sing English songs",
+  "phonetic": "sɪŋ ˈɪŋɡlɪʃ ˈsɒŋz",
+  "meaning": "唱英文歌",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0417",
+  "word": "sometimes",
+  "phonetic": "ˈsʌmtaɪmz",
+  "meaning": "ad.有时",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0418",
+  "word": "song",
+  "phonetic": "sɒŋ",
+  "meaning": "n.歌唱；歌曲",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0419",
+  "word": "speak",
+  "phonetic": "spi:k",
+  "meaning": "vi. (spoke, spoken)[ˈspiːk]v.说, 讲；谈话；发言",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0420",
+  "word": "speak English",
+  "phonetic": "spi:k ˈɪŋglɪʃ",
+  "meaning": "说英语",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0421",
+  "word": "sport",
+  "phonetic": "spɔ:t",
+  "meaning": "n.体育运动, 锻炼；(复, 英)运动会",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0422",
+  "word": "strict",
+  "phonetic": "strɪkt",
+  "meaning": "adj. a.严格的, 严密的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0423",
+  "word": "Sunday",
+  "phonetic": "ˈsʌndeɪ",
+  "meaning": "n.星期日",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0424",
+  "word": "sweet",
+  "phonetic": "swi:t",
+  "meaning": "n.甜食；蜜饯；甜点",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0425",
+  "word": "swim",
+  "phonetic": "swɪm",
+  "meaning": "n. (swam, swum)[swɪm]vi.游泳, 游n.游泳",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0426",
+  "word": "tea",
+  "phonetic": "ti:",
+  "meaning": "n.茶；茶叶",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0427",
+  "word": "their",
+  "phonetic": "ðeə",
+  "meaning": "pron.他(她, 它)们的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0428",
+  "word": "there",
+  "phonetic": "ðeə",
+  "meaning": "int.那!你瞧!n.那里, 那儿ad.在那里, 往那里",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0429",
+  "word": "thirsty",
+  "phonetic": "ˈθɜ:stɪ",
+  "meaning": "adj. a.渴",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0430",
+  "word": "Thursday",
+  "phonetic": "ˈθɜ:zdeɪ",
+  "meaning": "n.星期四",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0431",
+  "word": "tired",
+  "phonetic": "ˈtaɪəd",
+  "meaning": "adj. a.疲劳的, 累的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0432",
+  "word": "tree",
+  "phonetic": "tri:",
+  "meaning": "n.树",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0433",
+  "word": "Tuesday",
+  "phonetic": "ˈtju:zdeɪ",
+  "meaning": "n.星期二",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0434",
+  "word": "village",
+  "phonetic": "ˈvɪlɪdʒ",
+  "meaning": "n.村庄, 乡村",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0435",
+  "word": "want",
+  "phonetic": "wɒnt",
+  "meaning": "vt.想, 想要, 需要",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0436",
+  "word": "wash",
+  "phonetic": "wɒʃ",
+  "meaning": "n. 洗、化妆水",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0437",
+  "word": "wash my clothes",
+  "phonetic": "wɒʃ maɪ kləʊðz",
+  "meaning": "洗我的衣服",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0438",
+  "word": "watch",
+  "phonetic": "wɒtʃ",
+  "meaning": "vt.观看, 注视；当心, 注意n.手表, 表",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0439",
+  "word": "watch TV",
+  "phonetic": "wɒtʃ ˌti:ˈvi:",
+  "meaning": "看电视",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0440",
+  "word": "water bottle",
+  "phonetic": "ˈwɔ:tə ˈbɒtl",
+  "meaning": "水瓶",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0441",
+  "word": "we will",
+  "phonetic": "wi: wɪl",
+  "meaning": "我们将",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0442",
+  "word": "we'll",
+  "phonetic": "wi:l",
+  "meaning": "我们将",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0443",
+  "word": "Wednesday",
+  "phonetic": "ˈwenzdeɪ",
+  "meaning": "n.星期三",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0444",
+  "word": "weekend",
+  "phonetic": "wi:kˈend",
+  "meaning": "n.周末",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0445",
+  "word": "will",
+  "phonetic": "wɪl",
+  "meaning": "n.意志, 遗嘱",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0446",
+  "word": "wonderful",
+  "phonetic": "ˈwʌndəful",
+  "meaning": "adj. a.美妙的, 精彩的；了不起的；太好了",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0447",
+  "word": "young",
+  "phonetic": "jʌŋ",
+  "meaning": "adj. a.年轻的",
+  "grade": "五上"
+ },
+ {
+  "id": "xx_0448",
+  "word": "a few",
+  "phonetic": "ə fju:",
+  "meaning": "一些",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0449",
+  "word": "a.m.",
+  "phonetic": "ˌeɪˈem",
+  "meaning": "上午",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0450",
+  "word": "after",
+  "phonetic": "ˈɑ:ftə",
+  "meaning": "ad.在后；后来prep.在...之后conj.在...以后",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0451",
+  "word": "all",
+  "phonetic": "ɔ:l",
+  "meaning": "ad.全部地a.全(部)；所有的；总",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0452",
+  "word": "also",
+  "phonetic": "ˈɔ:lsəʊ",
+  "meaning": "ad.也",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0453",
+  "word": "always",
+  "phonetic": "ˈɔ:lweɪz",
+  "meaning": "ad.总是；一直；永远",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0454",
+  "word": "American",
+  "phonetic": "əˈmerɪkən",
+  "meaning": "n. a.美国的；美国人的n.美国人",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0455",
+  "word": "anything",
+  "phonetic": "ˈenɪθɪŋ",
+  "meaning": "pron.什么事(物)；任何事(物)",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0456",
+  "word": "April",
+  "phonetic": "ˈeɪprəl",
+  "meaning": "n.4月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0457",
+  "word": "August",
+  "phonetic": "ˈɔ:ɡəst",
+  "meaning": "n.8月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0458",
+  "word": "autumn",
+  "phonetic": "ˈɔ:təm",
+  "meaning": "n.秋天, 秋季",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0459",
+  "word": "bamboo",
+  "phonetic": "bæmˈbu:",
+  "meaning": "n.竹子",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0460",
+  "word": "because",
+  "phonetic": "bɪˈkɒz",
+  "meaning": "conj.因为",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0461",
+  "word": "best",
+  "phonetic": "best",
+  "meaning": "n. 最好的人，最好的事物；最佳状态；adj. 最好的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0462",
+  "word": "bunny",
+  "phonetic": "ˈbʌnɪ",
+  "meaning": "n.小兔子(儿童对兔子的昵称)",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0463",
+  "word": "busy",
+  "phonetic": "ˈbɪzɪ",
+  "meaning": "adj. a.忙(碌)的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0464",
+  "word": "by",
+  "phonetic": "baɪ",
+  "meaning": "prep.在...旁；不迟于；被",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0465",
+  "word": "Canadian",
+  "phonetic": "kəˈneɪdɪən",
+  "meaning": "adj. a.加拿大的；加拿大人的n.加拿大人",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0466",
+  "word": "cave",
+  "phonetic": "keɪv",
+  "meaning": "n. 洞穴、使凹陷、使塌落、窑洞",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0467",
+  "word": "chocolate",
+  "phonetic": "ˈtʃɒklət",
+  "meaning": "n.巧克力",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0468",
+  "word": "Christmas",
+  "phonetic": "ˈkrɪsməs",
+  "meaning": "n.圣诞节",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0469",
+  "word": "clean my room",
+  "phonetic": "kli:n maɪ rum",
+  "meaning": "打扫我的房间",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0470",
+  "word": "climbing",
+  "phonetic": "ˈklaɪmɪŋ",
+  "meaning": "adj.攀登的,上升的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0471",
+  "word": "contest",
+  "phonetic": "ˈkɒntest",
+  "meaning": "n./v. 竞赛",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0472",
+  "word": "dancing",
+  "phonetic": "ˈdɑ:nsɪŋ",
+  "meaning": "n.舞蹈",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0473",
+  "word": "December",
+  "phonetic": "dɪˈsembə",
+  "meaning": "n.12月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0474",
+  "word": "diary",
+  "phonetic": "ˈdaɪərɪ",
+  "meaning": "n.日记；日记簿",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0475",
+  "word": "do morning exercises",
+  "phonetic": "du: ˈmɔ:nɪŋ ˈeksəsaɪzɪz",
+  "meaning": "做早操",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0476",
+  "word": "doing morning exercises",
+  "phonetic": "ˈdu:ɪŋ ˈmɔ:nɪŋ ˈeksəsaɪzɪz",
+  "meaning": "正在做早操",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0477",
+  "word": "drinking",
+  "phonetic": "ˈdrɪŋkɪŋ",
+  "meaning": "n.喝,喝酒",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0478",
+  "word": "each",
+  "phonetic": "i:tʃ",
+  "meaning": "adj. a.&pron.每人, 每个, 每件",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0479",
+  "word": "each other",
+  "phonetic": "i:tʃ ˈʌðə",
+  "meaning": "互相",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0480",
+  "word": "Easter",
+  "phonetic": "ˈi:stə",
+  "meaning": "n. 复活节",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0481",
+  "word": "eat breakfast",
+  "phonetic": "i:t ˈbrekfəst",
+  "meaning": "吃早饭",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0482",
+  "word": "eat dinner",
+  "phonetic": "i:t ˈdɪnə",
+  "meaning": "吃晚饭",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0483",
+  "word": "eating",
+  "phonetic": "ˈi:tɪŋ",
+  "meaning": "n.吃,食物",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0484",
+  "word": "eating lunch",
+  "phonetic": "ˈi:tɪŋ lʌntʃ",
+  "meaning": "正在吃午饭",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0485",
+  "word": "else",
+  "phonetic": "els",
+  "meaning": "ad.别的, 其他的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0486",
+  "word": "excited",
+  "phonetic": "ɪkˈsaɪtɪd",
+  "meaning": "兴奋的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0487",
+  "word": "exercise",
+  "phonetic": "ˈeksəsaɪz",
+  "meaning": "n.锻炼, 做操；练习, 习题vi.锻炼",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0488",
+  "word": "exhibition",
+  "phonetic": "ˌeksɪˈbɪʃən",
+  "meaning": "n.展览；展览会",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0489",
+  "word": "fall",
+  "phonetic": "fɔ:l",
+  "meaning": "n. 掉落、秋天",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0490",
+  "word": "February",
+  "phonetic": "ˈfebrʊərɪ",
+  "meaning": "n.2月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0491",
+  "word": "few",
+  "phonetic": "fju:",
+  "meaning": "pron.不多；少数；不多的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0492",
+  "word": "fifth",
+  "phonetic": "fɪfθ",
+  "meaning": "num.第五",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0493",
+  "word": "first",
+  "phonetic": "fɜ:st",
+  "meaning": "num.第一a.&ad.第一；首次；最初n.开始",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0494",
+  "word": "fool",
+  "phonetic": "fu:l",
+  "meaning": "n.傻子, 蠢人",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0495",
+  "word": "fourth",
+  "phonetic": "fɔ:θ",
+  "meaning": "num.第四",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0496",
+  "word": "fur",
+  "phonetic": "fɜ:",
+  "meaning": "n.毛皮；皮子",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0497",
+  "word": "game",
+  "phonetic": "ɡeɪm",
+  "meaning": "n.游戏；运动；比赛",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0498",
+  "word": "go for a walk",
+  "phonetic": "gəʊ fɔ: ə wɔ:k",
+  "meaning": "去散步",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0499",
+  "word": "go on a picnic",
+  "phonetic": "gəʊ ɒn ə ˈpɪknɪk",
+  "meaning": "去野餐",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0500",
+  "word": "go shopping",
+  "phonetic": "ɡəʊ ˈʃɒpɪŋ",
+  "meaning": "去购物",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0501",
+  "word": "go swimming",
+  "phonetic": "ɡəʊ ˈswɪmɪŋ",
+  "meaning": "去游泳",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0502",
+  "word": "good job",
+  "phonetic": "ɡud dʒɒb",
+  "meaning": "做得好",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0503",
+  "word": "have ... class",
+  "phonetic": "hæv klɑ:s",
+  "meaning": "上……课",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0504",
+  "word": "have a look",
+  "phonetic": "hæv ə lʊk",
+  "meaning": "看一看",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0505",
+  "word": "having ... class",
+  "phonetic": "ˈhævɪŋ klɑ:s",
+  "meaning": "正在上……课",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0506",
+  "word": "hers",
+  "phonetic": "hɜ:z",
+  "meaning": "pron. 她的（所有格）；n. (Hers)人名；(法)埃尔",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0507",
+  "word": "holiday",
+  "phonetic": "ˈhɒlədeɪ",
+  "meaning": "n.假日；节日",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0508",
+  "word": "island",
+  "phonetic": "ˈaɪlənd",
+  "meaning": "n.岛",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0509",
+  "word": "its",
+  "phonetic": "ɪts",
+  "meaning": "pron.它的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0510",
+  "word": "January",
+  "phonetic": "ˈdʒænjʊərɪ",
+  "meaning": "n.1月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0511",
+  "word": "July",
+  "phonetic": "dʒuˈlaɪ",
+  "meaning": "n.7月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0512",
+  "word": "jumping",
+  "phonetic": "ˈdʒʌmpɪŋ",
+  "meaning": "adj.跳跃的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0513",
+  "word": "June",
+  "phonetic": "dʒu:n",
+  "meaning": "n.6月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0514",
+  "word": "keep",
+  "phonetic": "ki:p",
+  "meaning": "v.保持；保留",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0515",
+  "word": "keep to the right",
+  "phonetic": "ki:p tu: ðə raɪt",
+  "meaning": "靠右走",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0516",
+  "word": "keep your desk clean",
+  "phonetic": "ki:p jʊər desk kli:n",
+  "meaning": "保持你的课桌干净",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0517",
+  "word": "kitten",
+  "phonetic": "ˈkɪtn",
+  "meaning": "n.小猫,小动物",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0518",
+  "word": "last",
+  "phonetic": "lɑ:st",
+  "meaning": "adj. a.最后的ad.最后v.持续",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0519",
+  "word": "late",
+  "phonetic": "leɪt",
+  "meaning": "adj. a./ad.迟的(地)；晚的(地)",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0520",
+  "word": "leaf",
+  "phonetic": "li:f",
+  "meaning": "n.叶子",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0521",
+  "word": "letter",
+  "phonetic": "ˈletə",
+  "meaning": "n.信；字母",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0522",
+  "word": "like",
+  "phonetic": "laɪk",
+  "meaning": "prep.像, 跟...一样vt.喜欢, 喜爱",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0523",
+  "word": "listening to music",
+  "phonetic": "ˈlɪsənɪŋ tu: ˈmju:zɪk",
+  "meaning": "正在听音乐",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0524",
+  "word": "look for",
+  "phonetic": "lʊk fɔ:",
+  "meaning": "寻找",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0525",
+  "word": "lovely",
+  "phonetic": "ˈlʌvlɪ",
+  "meaning": "adj. a.美好的, 可爱的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0526",
+  "word": "make a snowman",
+  "phonetic": "meɪk ə ˈsnəʊˌmæn",
+  "meaning": "堆雪人",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0527",
+  "word": "March",
+  "phonetic": "mɑ:tʃ",
+  "meaning": "n.3月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0528",
+  "word": "May",
+  "phonetic": "meɪ",
+  "meaning": "n.5月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0529",
+  "word": "meet",
+  "phonetic": "mi:t",
+  "meaning": "n. (met, met)[miːt]vt./n.遇见, 见到会；集会",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0530",
+  "word": "national",
+  "phonetic": "ˈnæʃənəl",
+  "meaning": "adj. a.国家的, 全国性的, 民族的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0531",
+  "word": "National Day",
+  "phonetic": "ˈnæʃənəl deɪ",
+  "meaning": "国庆日",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0532",
+  "word": "need",
+  "phonetic": "ni:d",
+  "meaning": "n.需要, 需求aux.&v.需要, 必须",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0533",
+  "word": "noise",
+  "phonetic": "nɒɪz",
+  "meaning": "n.声音, 噪声, 喧闹声",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0534",
+  "word": "November",
+  "phonetic": "nəʊˈvembə",
+  "meaning": "n.11月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0535",
+  "word": "October",
+  "phonetic": "ɒkˈtəʊbə",
+  "meaning": "n.10月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0536",
+  "word": "open",
+  "phonetic": "ˈəʊpən",
+  "meaning": "n. a.开着的, 开的vt.开, 打开",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0537",
+  "word": "other",
+  "phonetic": "ˈʌðə",
+  "meaning": "pron.别人, 别的东西a.别的, 另外的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0538",
+  "word": "ours",
+  "phonetic": "ˈaʊəz",
+  "meaning": "pron.我们的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0539",
+  "word": "p.m.",
+  "phonetic": "ˌpi:ˈem",
+  "meaning": "下午",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0540",
+  "word": "paint",
+  "phonetic": "peɪnt",
+  "meaning": "n.油漆vt.油漆, 粉刷, 绘画",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0541",
+  "word": "pick",
+  "phonetic": "pɪk",
+  "meaning": "v.拾起, 采集；挑选",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0542",
+  "word": "pick apples",
+  "phonetic": "pɪk ˈæplz",
+  "meaning": "摘苹果",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0543",
+  "word": "picnic",
+  "phonetic": "ˈpɪknɪk",
+  "meaning": "n.&v.野餐",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0544",
+  "word": "pink",
+  "phonetic": "pɪŋk",
+  "meaning": "n. a.粉红色的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0545",
+  "word": "playing",
+  "phonetic": "ˈpleɪɪŋ",
+  "meaning": "玩；演奏",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0546",
+  "word": "reading a book",
+  "phonetic": "ˈri:dɪŋ ə buk",
+  "meaning": "正在读书",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0547",
+  "word": "roll",
+  "phonetic": "rəʊl",
+  "meaning": "n. 滚动、卷",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0548",
+  "word": "RSVP",
+  "phonetic": "ˌɑ:resvi:ˈpi:",
+  "meaning": "Reply,if you please,请回复",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0549",
+  "word": "say",
+  "phonetic": "seɪ",
+  "meaning": "vt. (said, said)[seɪ]vt.说, 讲",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0550",
+  "word": "season",
+  "phonetic": "ˈsi:zn",
+  "meaning": "n.季；季节",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0551",
+  "word": "second",
+  "phonetic": "ˈsekənd",
+  "meaning": "n.秒num.第二a.第二的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0552",
+  "word": "September",
+  "phonetic": "sepˈtembə",
+  "meaning": "n.9月",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0553",
+  "word": "shop",
+  "phonetic": "ʃɒp",
+  "meaning": "vi.买东西n.商店, 车间",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0554",
+  "word": "show",
+  "phonetic": "ʃəʊ",
+  "meaning": "n.展示, 展览(会)；演出",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0555",
+  "word": "sleeping",
+  "phonetic": "ˈsli:pɪŋ",
+  "meaning": "n.睡眠",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0556",
+  "word": "snow",
+  "phonetic": "snəʊ",
+  "meaning": "n.雪vi.下雪",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0557",
+  "word": "snowman",
+  "phonetic": "ˈsnəʊmæn",
+  "meaning": "n. 雪人",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0558",
+  "word": "sound",
+  "phonetic": "saʊnd",
+  "meaning": "vi.听起来, 发出声音n.声音",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0559",
+  "word": "Spain",
+  "phonetic": "speɪn",
+  "meaning": "n. 西班牙",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0560",
+  "word": "Spanish",
+  "phonetic": "ˈspænɪʃ",
+  "meaning": "n. a.西班牙人的, 西班牙的, 西班牙语的n.西班牙语",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0561",
+  "word": "special",
+  "phonetic": "ˈspeʃəl",
+  "meaning": "n. a.特别的, 专门的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0562",
+  "word": "sports meet",
+  "phonetic": "spɔ:ts mi:t",
+  "meaning": "运动会",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0563",
+  "word": "spring",
+  "phonetic": "sprɪŋ",
+  "meaning": "n.春天, 春季n.泉水, 泉",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0564",
+  "word": "start",
+  "phonetic": "stɑ:t",
+  "meaning": "v.开始, 着手；出发",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0565",
+  "word": "still",
+  "phonetic": "stɪl",
+  "meaning": "n. a.不动的, 平静的ad.仍然, 还",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0566",
+  "word": "summer",
+  "phonetic": "ˈsʌmə",
+  "meaning": "n.夏天, 夏季",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0567",
+  "word": "sure",
+  "phonetic": "ʃʊə",
+  "meaning": "adj. a.确信, 肯定ad.(口语)的确, 一定",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0568",
+  "word": "sushi",
+  "phonetic": "ˈsu:ʃɪ",
+  "meaning": "寿司",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0569",
+  "word": "take",
+  "phonetic": "teɪk",
+  "meaning": "vt. (took, taken)[teɪk]vt.拿；拿走；做",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0570",
+  "word": "take a dancing class",
+  "phonetic": "teɪk ə ˈdɑ:nsɪŋ klɑ:s",
+  "meaning": "上舞蹈课",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0571",
+  "word": "take turns",
+  "phonetic": "teɪk ˈtɜ:nz",
+  "meaning": "轮流",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0572",
+  "word": "talk quietly",
+  "phonetic": "tɔ:k ˈkwaɪətlɪ",
+  "meaning": "小声说话",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0573",
+  "word": "teach",
+  "phonetic": "ti:tʃ",
+  "meaning": "vt. 教",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0574",
+  "word": "Thanksgiving",
+  "phonetic": "θæŋksˈɡɪvɪŋ",
+  "meaning": "n. 感谢",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0575",
+  "word": "the Great Wall",
+  "phonetic": "ðə ɡreɪt wɔ:l",
+  "meaning": "长城",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0576",
+  "word": "theirs",
+  "phonetic": "ðeəz",
+  "meaning": "pron.他(她, 它)们的",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0577",
+  "word": "thing",
+  "phonetic": "θɪŋ",
+  "meaning": "n.东西；(复)物品, 用品；事情, 事件",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0578",
+  "word": "third",
+  "phonetic": "θɜ:d",
+  "meaning": "num.第三",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0579",
+  "word": "thirtieth",
+  "phonetic": "ˈθɜ:tɪəθ",
+  "meaning": "num.第三十,三十分之一",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0580",
+  "word": "trip",
+  "phonetic": "trɪp",
+  "meaning": "n.旅行, 旅程",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0581",
+  "word": "turn",
+  "phonetic": "tɜ:n",
+  "meaning": "v.旋转, 翻转, 转变",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0582",
+  "word": "twelfth",
+  "phonetic": "twelfθ",
+  "meaning": "num.第十二",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0583",
+  "word": "twentieth",
+  "phonetic": "ˈtwentɪəθ",
+  "meaning": "num. vnum.第二十",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0584",
+  "word": "twenty-first",
+  "phonetic": "ˈtwenti: fɜ:st",
+  "meaning": "num.第二十一",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0585",
+  "word": "twenty-third",
+  "phonetic": "ˌtwentɪˈθɜ:d",
+  "meaning": "第二十三",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0586",
+  "word": "usually",
+  "phonetic": "ˈju:ʒʊəlɪ",
+  "meaning": "ad.通常, 经常",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0587",
+  "word": "vacation",
+  "phonetic": "vəˈkeɪʃn",
+  "meaning": "n. 假期、（房屋）搬出、休假、度假",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0588",
+  "word": "walk",
+  "phonetic": "wɔ:k",
+  "meaning": "n.&v.步行；散步",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0589",
+  "word": "when",
+  "phonetic": "wen",
+  "meaning": "conj.当...的时候ad.什么时候, 何时",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0590",
+  "word": "which",
+  "phonetic": "wɪtʃ",
+  "meaning": "pron.哪一个；哪些",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0591",
+  "word": "why",
+  "phonetic": "waɪ",
+  "meaning": "ad./int.为什么, 你难道不知道(表示反驳、不耐烦等)",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0592",
+  "word": "win",
+  "phonetic": "wɪn",
+  "meaning": "vt. (won, won)[wɪn]n.获胜, 赢得",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0593",
+  "word": "winter",
+  "phonetic": "ˈwɪntə",
+  "meaning": "n.冬天, 冬季",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0594",
+  "word": "work",
+  "phonetic": "wɜ:k",
+  "meaning": "n.工作, 劳动, 事情vi.工作；(机器、器官等)运转, 活动",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0595",
+  "word": "year",
+  "phonetic": "jɪə(r)",
+  "meaning": "n.年",
+  "grade": "五下"
+ },
+ {
+  "id": "xx_0596",
+  "word": "afraid",
+  "phonetic": "əˈfreɪd",
+  "meaning": "adj. a.害怕的；担心",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0597",
+  "word": "Alaska",
+  "phonetic": "əˈlæskə",
+  "meaning": "n.阿拉斯加州(美国州名)",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0598",
+  "word": "amazing",
+  "phonetic": "əˈmeɪzɪŋ",
+  "meaning": "adj. a.惊叹的；震惊的；令人惊讶的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0599",
+  "word": "angry",
+  "phonetic": "ˈæŋɡrɪ",
+  "meaning": "adj. a.生气的, 愤怒的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0600",
+  "word": "ant",
+  "phonetic": "ænt",
+  "meaning": "n. 蚂蚁",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0601",
+  "word": "ask",
+  "phonetic": "ɑ:sk",
+  "meaning": "v.问；请求, 要求；邀请",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0602",
+  "word": "attention",
+  "phonetic": "əˈtenʃən",
+  "meaning": "n.注意, 关心",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0603",
+  "word": "bad",
+  "phonetic": "bæd",
+  "meaning": "adj. (worse, worst)[bæd]a.坏的；有害的, 不利的；严重的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0604",
+  "word": "bookstore",
+  "phonetic": "ˈbukstɔ:",
+  "meaning": "n.书店",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0605",
+  "word": "breath",
+  "phonetic": "breθ",
+  "meaning": "n. 呼吸、气息、一口气、瞬间",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0606",
+  "word": "bus",
+  "phonetic": "bʌs",
+  "meaning": "n.公共汽车",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0607",
+  "word": "businessman",
+  "phonetic": "ˈbɪznɪsmæn",
+  "meaning": "n. (pl.businessmen)[ˈbɪznɪsmæn]n.商人(男)；男企业家",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0608",
+  "word": "Canberra",
+  "phonetic": "ˈkænbərə",
+  "meaning": "n.堪培拉(澳大利亚首都)",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0609",
+  "word": "chase",
+  "phonetic": "tʃeɪs",
+  "meaning": "v./n. 追逐",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0610",
+  "word": "cinema",
+  "phonetic": "ˈsɪnɪmə",
+  "meaning": "n.电影院；电影",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0611",
+  "word": "club",
+  "phonetic": "klʌb",
+  "meaning": "n.俱乐部；纸牌中的梅花",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0612",
+  "word": "coach",
+  "phonetic": "kəʊtʃ",
+  "meaning": "n.教练；长途汽车",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0613",
+  "word": "comic",
+  "phonetic": "ˈkɒmɪk",
+  "meaning": "n.滑稽演员",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0614",
+  "word": "comic book",
+  "phonetic": "ˈkɒmɪk buk",
+  "meaning": "漫画书",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0615",
+  "word": "count",
+  "phonetic": "kaʊnt",
+  "meaning": "vt.数, 点数",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0616",
+  "word": "count to ten",
+  "phonetic": "kaʊnt tu: ten",
+  "meaning": "数到十",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0617",
+  "word": "country",
+  "phonetic": "ˈkʌntrɪ",
+  "meaning": "n.国家；农村, 乡下",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0618",
+  "word": "crossing",
+  "phonetic": "ˈkrɒsɪŋ",
+  "meaning": "n.十字路口, 人行横道",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0619",
+  "word": "deep",
+  "phonetic": "di:p",
+  "meaning": "adj. a.深ad.深；深厚",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0620",
+  "word": "dictionary",
+  "phonetic": "ˈdɪkʃənərɪ",
+  "meaning": "n.词典, 字典",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0621",
+  "word": "down",
+  "phonetic": "daʊn",
+  "meaning": "prep.沿着, 沿...而下ad.向下",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0622",
+  "word": "early",
+  "phonetic": "ˈɜ:lɪ",
+  "meaning": "adj. a.早的ad.早地",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0623",
+  "word": "evening",
+  "phonetic": "ˈi:vnɪŋ",
+  "meaning": "n.傍晚, 晚上",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0624",
+  "word": "everyone",
+  "phonetic": "ˈevrɪwʌn",
+  "meaning": "pron.每人, 人人",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0625",
+  "word": "factory",
+  "phonetic": "ˈfækt(ə)rɪ",
+  "meaning": "n.工厂",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0626",
+  "word": "far",
+  "phonetic": "fɑ:",
+  "meaning": "adj. (farther, farthest或further, furthest)a.&ad.远的；远地",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0627",
+  "word": "fast",
+  "phonetic": "fɑ:st",
+  "meaning": "adj. a.快的, 迅速的；紧密的ad.快地, 迅速地；紧密地",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0628",
+  "word": "feature",
+  "phonetic": "ˈfi:tʃə",
+  "meaning": "n. 特征，特色；面貌",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0629",
+  "word": "feel",
+  "phonetic": "fi:l",
+  "meaning": "vt. (felt, felt)[fiːl]v.&link感觉, 觉得；摸, 触",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0630",
+  "word": "ferry",
+  "phonetic": "ˈferɪ",
+  "meaning": "n. 渡船；摆渡；渡口",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0631",
+  "word": "film",
+  "phonetic": "fɪlm",
+  "meaning": "n.电影；影片；胶卷",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0632",
+  "word": "fisherman",
+  "phonetic": "ˈfɪʃəmən",
+  "meaning": "n.渔民；钓鱼健身者",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0633",
+  "word": "follow",
+  "phonetic": "ˈfɒləʊ",
+  "meaning": "vt.跟随；仿效；跟得上",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0634",
+  "word": "gave",
+  "phonetic": "ɡeɪv",
+  "meaning": "vbl.give的过去式",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0635",
+  "word": "Germany",
+  "phonetic": "ˈdʒɜ:mənɪ",
+  "meaning": "n. 德国",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0636",
+  "word": "get",
+  "phonetic": "ɡet",
+  "meaning": "vt.成为；得到；到达",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0637",
+  "word": "get together",
+  "phonetic": "ɡet təˈɡeðə",
+  "meaning": "聚会",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0638",
+  "word": "goal",
+  "phonetic": "ɡəʊl",
+  "meaning": "n.目标；球门",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0639",
+  "word": "GPS",
+  "phonetic": "ˌdʒi: pi: ˈes",
+  "meaning": "全球定位系统",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0640",
+  "word": "grass",
+  "phonetic": "ɡrɑ:s",
+  "meaning": "n.草；草地",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0641",
+  "word": "gym",
+  "phonetic": "dʒɪm",
+  "meaning": "gymnasium 体育;n.体育馆,体操",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0642",
+  "word": "half",
+  "phonetic": "hɑ:f",
+  "meaning": "n./a./ad.一半",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0643",
+  "word": "happy",
+  "phonetic": "ˈhæpɪ",
+  "meaning": "adj. a.快乐的；幸福的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0644",
+  "word": "head teacher",
+  "phonetic": "hed ˈti:tʃə",
+  "meaning": "校长",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0645",
+  "word": "hear",
+  "phonetic": "hɪə",
+  "meaning": "v.听见；听说",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0646",
+  "word": "helmet",
+  "phonetic": "ˈhelmɪt",
+  "meaning": "n.头盔",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0647",
+  "word": "hiking",
+  "phonetic": "ˈhaɪkɪŋ",
+  "meaning": "n.徒步旅行",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0648",
+  "word": "hobby",
+  "phonetic": "ˈhɒbɪ",
+  "meaning": "n. 兴趣、嗜好、业余爱好",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0649",
+  "word": "hospital",
+  "phonetic": "ˈhɒspɪtl",
+  "meaning": "n.医院",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0650",
+  "word": "hurt",
+  "phonetic": "hɜ:t",
+  "meaning": "v.伤害；疼痛",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0651",
+  "word": "idea",
+  "phonetic": "aɪˈdɪə",
+  "meaning": "n.主意；想法",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0652",
+  "word": "if",
+  "phonetic": "ɪf",
+  "meaning": "conj.如果；是否",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0653",
+  "word": "ill",
+  "phonetic": "ɪl",
+  "meaning": "n. a.有病的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0654",
+  "word": "interesting",
+  "phonetic": "ˈɪntrəstɪŋ",
+  "meaning": "adj. a.有趣的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0655",
+  "word": "Italian",
+  "phonetic": "ɪˈtæljən",
+  "meaning": "adj. 意大利的；意大利文化的；意大利语的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0656",
+  "word": "jasmine",
+  "phonetic": "ˈdʒæzmɪn",
+  "meaning": "n.茉莉,素馨,淡黄色",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0657",
+  "word": "join",
+  "phonetic": "dʒɔɪn",
+  "meaning": "v.加入；参加",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0658",
+  "word": "left",
+  "phonetic": "left",
+  "meaning": "adj. a.左边的ad.向左n.左, 左边",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0659",
+  "word": "lesson",
+  "phonetic": "ˈlesn",
+  "meaning": "n.课；功课；教训",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0660",
+  "word": "mice",
+  "phonetic": "maɪs",
+  "meaning": "n.pl.老鼠",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0661",
+  "word": "Mid-Autumn Festival",
+  "phonetic": "mɪd ˈɔ:təm ˈfestɪvəl",
+  "meaning": "中秋节",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0662",
+  "word": "moon",
+  "phonetic": "mu:n",
+  "meaning": "n.月球；月光；月状物",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0663",
+  "word": "mooncake",
+  "phonetic": "ˈmu:nkeɪk",
+  "meaning": "n.月饼",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0664",
+  "word": "Mrs",
+  "phonetic": "ˈmɪsɪz",
+  "meaning": "Muzzle Reference Sight,炮口基…",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0665",
+  "word": "mud",
+  "phonetic": "mʌd",
+  "meaning": "v. 弄脏；用泥涂；n. 泥",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0666",
+  "word": "Munich",
+  "phonetic": "ˈmju:nɪk",
+  "meaning": "n.慕尼黑(德国城市,巴伐利亚州首府)",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0667",
+  "word": "museum",
+  "phonetic": "mju:ˈzɪəm",
+  "meaning": "n.博物馆, 博物院",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0668",
+  "word": "must",
+  "phonetic": "mʌst",
+  "meaning": "v.必须, 应当；必定是",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0669",
+  "word": "next week",
+  "phonetic": "nekst wi:k",
+  "meaning": "下周",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0670",
+  "word": "on foot",
+  "phonetic": "ɒn fut",
+  "meaning": "步行",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0671",
+  "word": "Papa Westray",
+  "phonetic": "ˈpɑ:pɑ: ˈwestreɪ",
+  "meaning": "帕帕韦斯特雷岛",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0672",
+  "word": "pay attention to",
+  "phonetic": "peɪ əˈtenʃən tu",
+  "meaning": "注意",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0673",
+  "word": "pen pal",
+  "phonetic": "pen pæl",
+  "meaning": "笔友",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0674",
+  "word": "pilot",
+  "phonetic": "ˈpaɪlət",
+  "meaning": "n.飞行员",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0675",
+  "word": "pizza",
+  "phonetic": "ˈpi:tsə",
+  "meaning": "n.比萨饼(一种涂有乳酪核番茄酱的意大利式有馅烘饼)",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0676",
+  "word": "plane",
+  "phonetic": "pleɪn",
+  "meaning": "n.飞机",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0677",
+  "word": "poem",
+  "phonetic": "ˈpəʊɪm",
+  "meaning": "n. 诗",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0678",
+  "word": "police officer",
+  "phonetic": "pəˈli:s ˈɒfɪsə",
+  "meaning": "警察",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0679",
+  "word": "post office",
+  "phonetic": "pəʊst ˈɒfɪs",
+  "meaning": "邮局",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0680",
+  "word": "postcard",
+  "phonetic": "ˈpəʊstkɑ:d",
+  "meaning": "n.明信片",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0681",
+  "word": "postman",
+  "phonetic": "ˈpəʊstmən",
+  "meaning": "n.邮递员",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0682",
+  "word": "price",
+  "phonetic": "praɪs",
+  "meaning": "n.价格, 价钱",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0683",
+  "word": "pull",
+  "phonetic": "pʊl",
+  "meaning": "vt. 拉, 拖n.拉力, 引力",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0684",
+  "word": "puzzle",
+  "phonetic": "ˈpʌzl",
+  "meaning": "n. 谜、使困惑",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0685",
+  "word": "quickly",
+  "phonetic": "ˈkwɪklɪ",
+  "meaning": "adv. 很快地",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0686",
+  "word": "reporter",
+  "phonetic": "rɪˈpɔ:tə",
+  "meaning": "n. 记者",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0687",
+  "word": "restaurant",
+  "phonetic": "ˈrestrɒnt",
+  "meaning": "n.饭馆, 饭店",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0688",
+  "word": "sad",
+  "phonetic": "sæd",
+  "meaning": "adj. a.(使人)悲伤的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0689",
+  "word": "science",
+  "phonetic": "ˈsaɪəns",
+  "meaning": "n.科学, 自然科学",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0690",
+  "word": "scientist",
+  "phonetic": "ˈsaɪəntɪst",
+  "meaning": "n.科学家",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0691",
+  "word": "Scotland",
+  "phonetic": "ˈskɒtlənd",
+  "meaning": "n. 苏格兰",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0692",
+  "word": "sea",
+  "phonetic": "si:",
+  "meaning": "n.海, 海洋",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0693",
+  "word": "secretary",
+  "phonetic": "ˈsekrətrɪ",
+  "meaning": "n.秘书；书记",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0694",
+  "word": "see a doctor",
+  "phonetic": "si: ə ˈdɒktə",
+  "meaning": "看病",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0695",
+  "word": "see a film",
+  "phonetic": "si: ə fɪlm",
+  "meaning": "看电影",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0696",
+  "word": "shall",
+  "phonetic": "ʃæl",
+  "meaning": "aux. 应；会；将",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0697",
+  "word": "share",
+  "phonetic": "ʃeə",
+  "meaning": "vt.分享, 共同使用",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0698",
+  "word": "ship",
+  "phonetic": "ʃɪp",
+  "meaning": "n.船, 轮船vi.用船装运",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0699",
+  "word": "sir",
+  "phonetic": "sɜ:",
+  "meaning": "n.先生；阁下",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0700",
+  "word": "sit",
+  "phonetic": "sɪt",
+  "meaning": "vi. (sat, sat)[sɪt]vi.坐",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0701",
+  "word": "sled",
+  "phonetic": "sled",
+  "meaning": "n.雪橇,摘棉",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0702",
+  "word": "slow",
+  "phonetic": "sləʊ",
+  "meaning": "ad.慢慢地, 缓慢地",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0703",
+  "word": "slow down",
+  "phonetic": "sləʊ daʊn",
+  "meaning": "慢下来",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0704",
+  "word": "space",
+  "phonetic": "speɪs",
+  "meaning": "n.空间",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0705",
+  "word": "stay",
+  "phonetic": "steɪ",
+  "meaning": "n.&vi.停留, 逗留, 呆",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0706",
+  "word": "stop",
+  "phonetic": "stɒp",
+  "meaning": "n.停；(停车)站v.停, 停止, 阻止",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0707",
+  "word": "straight",
+  "phonetic": "streɪt",
+  "meaning": "n. a.一直的, 直的ad.一直地, 直地",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0708",
+  "word": "street",
+  "phonetic": "stri:t",
+  "meaning": "n.街, 街道",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0709",
+  "word": "stuck",
+  "phonetic": "stʌk",
+  "meaning": "vbl.stick的过去式和过去分词",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0710",
+  "word": "studies",
+  "phonetic": "ˈstʌdɪz",
+  "meaning": "学习（study 的第三人称单数）",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0711",
+  "word": "subway",
+  "phonetic": "ˈsʌbweɪ",
+  "meaning": "n. 地道；地下铁路",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0712",
+  "word": "supermarket",
+  "phonetic": "ˈsu:pəmɑ:kɪt",
+  "meaning": "n.超级市场",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0713",
+  "word": "take a deep breath",
+  "phonetic": "teɪk ə di:p breθ",
+  "meaning": "深呼吸",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0714",
+  "word": "take a trip",
+  "phonetic": "teɪk ə trɪp",
+  "meaning": "去旅行",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0715",
+  "word": "taxi",
+  "phonetic": "ˈtæksɪ",
+  "meaning": "n.出租汽车",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0716",
+  "word": "tell",
+  "phonetic": "tel",
+  "meaning": "vt. (told, told)[tel]vt.告诉, 讲述",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0717",
+  "word": "together",
+  "phonetic": "təˈɡeðə",
+  "meaning": "ad.一起, 共同",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0718",
+  "word": "tomorrow",
+  "phonetic": "təˈmɒrəʊ",
+  "meaning": "ad.&n.明天",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0719",
+  "word": "tonight",
+  "phonetic": "təˈnaɪt",
+  "meaning": "ad.&n.今晚, 今夜",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0720",
+  "word": "traffic",
+  "phonetic": "ˈtræfɪk",
+  "meaning": "n.交通, 来往车辆",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0721",
+  "word": "traffic lights",
+  "phonetic": "ˈtræfɪk laɪts",
+  "meaning": "交通灯",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0722",
+  "word": "train",
+  "phonetic": "treɪn",
+  "meaning": "n.火车v.培训, 训练",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0723",
+  "word": "travel",
+  "phonetic": "ˈtrævl",
+  "meaning": "n.&vi.旅行",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0724",
+  "word": "type",
+  "phonetic": "ˈtaɪp",
+  "meaning": "vt.打字n.种类, 类型",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0725",
+  "word": "university",
+  "phonetic": "ˌju:nɪˈvɜ:sɪtɪ",
+  "meaning": "n.大学",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0726",
+  "word": "use",
+  "phonetic": "ju:s",
+  "meaning": "vt.利用, 使用, 应用n.[juːs]用法",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0727",
+  "word": "visit",
+  "phonetic": "ˈvɪzɪt",
+  "meaning": "n.&vt.参观, 访问, 拜访",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0728",
+  "word": "wear",
+  "phonetic": "weə",
+  "meaning": "n. (wore, worn)[weə(r)]v.穿, 戴",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0729",
+  "word": "well",
+  "phonetic": "wel",
+  "meaning": "n. (better, best)ad.好a.好的, 健康的int.好吧",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0730",
+  "word": "word",
+  "phonetic": "wɜ:d",
+  "meaning": "n.词, 单词；话",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0731",
+  "word": "word book",
+  "phonetic": "wɜ:d buk",
+  "meaning": "单词书",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0732",
+  "word": "worker",
+  "phonetic": "ˈwɜ:kə",
+  "meaning": "n.工人；工作者",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0733",
+  "word": "worried",
+  "phonetic": "ˈwʌrɪd",
+  "meaning": "adj. a.担心的, 烦恼的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0734",
+  "word": "worry",
+  "phonetic": "ˈwʌrɪ",
+  "meaning": "n.&v.烦恼, 担忧, 发怒",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0735",
+  "word": "wrong",
+  "phonetic": "rɒŋ",
+  "meaning": "adj. a.错误, 不正常, 有毛病的",
+  "grade": "六上"
+ },
+ {
+  "id": "xx_0736",
+  "word": "active",
+  "phonetic": "ˈæktɪv",
+  "meaning": "adj. a.积极的, 主动的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0737",
+  "word": "ago",
+  "phonetic": "əˈɡəʊ",
+  "meaning": "ad.以前",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0738",
+  "word": "ate",
+  "phonetic": "et",
+  "meaning": "vbl.吃 Automatic Test Equip…",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0739",
+  "word": "badminton",
+  "phonetic": "ˈbædmɪntən",
+  "meaning": "n. 羽毛球",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0740",
+  "word": "basket",
+  "phonetic": "bɑ:skɪt",
+  "meaning": "n.篮子",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0741",
+  "word": "beach",
+  "phonetic": "bi:tʃ",
+  "meaning": "n.海滨, 海滩",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0742",
+  "word": "become",
+  "phonetic": "bɪˈkʌm",
+  "meaning": "vi. (became, become)[bɪˈkʌm]v.变得；成为",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0743",
+  "word": "before",
+  "phonetic": "bɪˈfɔ:",
+  "meaning": "prep.在...以前；在...前面ad.以前conj.在...之前",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0744",
+  "word": "better",
+  "phonetic": "ˈbetə",
+  "meaning": "adj. (good, well的比较级)[ˈbetə(r)]a.&ad.更好的, 更好地；更, 更多n.较好的事物between[bɪˈtwiːn]prep.在(两者)之间；在...中间",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0745",
+  "word": "bigger",
+  "phonetic": "bɪgə",
+  "meaning": "adj.大的,长大的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0746",
+  "word": "both",
+  "phonetic": "bəʊθ",
+  "meaning": "adj. a.两；双pron.两者；双方",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0747",
+  "word": "bought",
+  "phonetic": "bɔ:t",
+  "meaning": "vbl.buy的过去式和过去分词adj.买来的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0748",
+  "word": "broken",
+  "phonetic": "ˈbrəʊkən",
+  "meaning": "adj. a.弄坏了的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0749",
+  "word": "camp",
+  "phonetic": "kæmp",
+  "meaning": "n.(夏令)营vi.野营, 宿营",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0750",
+  "word": "cheetah",
+  "phonetic": "ˈtʃi:tə",
+  "meaning": "n.印度豹(一种似豹的动物,产于南亚及非洲)",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0751",
+  "word": "cleaned",
+  "phonetic": "kli:nd",
+  "meaning": "打扫（clean 的过去式）",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0752",
+  "word": "could",
+  "phonetic": "kʊd",
+  "meaning": "v.(can的过去式)可以...；(表示许可或请求)可以..., 行",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0753",
+  "word": "countryside",
+  "phonetic": "ˈkʌntrɪsaɪd",
+  "meaning": "n.乡下, 农村",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0754",
+  "word": "cycling",
+  "phonetic": "ˈsaɪklɪŋ",
+  "meaning": "n.骑脚踏车兜风,骑脚踏车消遣",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0755",
+  "word": "different",
+  "phonetic": "ˈdɪfrənt",
+  "meaning": "adj. a.不同的, 有差异的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0756",
+  "word": "dining hall",
+  "phonetic": "ˈdaɪnɪŋ hɔ:l",
+  "meaning": "餐厅",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0757",
+  "word": "dinosaur",
+  "phonetic": "ˈdaɪnəsɔ:",
+  "meaning": "n. 恐龙；过时、落伍的人或事物",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0758",
+  "word": "drank",
+  "phonetic": "dræŋk",
+  "meaning": "vbl.drink的过去式",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0759",
+  "word": "dream",
+  "phonetic": "dri:m",
+  "meaning": "n. (dreamt, dreamt或-ed, -ed)[driːm]n.&vt.梦",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0760",
+  "word": "easy",
+  "phonetic": "ˈi:zɪ",
+  "meaning": "adj. a.容易的, 不费力的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0761",
+  "word": "enjoy",
+  "phonetic": "ɪnˈdʒɔɪ",
+  "meaning": "vt.欣赏；享受乐趣；喜欢",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0762",
+  "word": "faster",
+  "phonetic": "ˈfa:stə",
+  "meaning": "adj.更快的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0763",
+  "word": "fell",
+  "phonetic": "fel",
+  "meaning": "v. 砍倒（树等）；砍伐",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0764",
+  "word": "felt",
+  "phonetic": "felt",
+  "meaning": "n.毡,毡制品,(造纸用的)毛布",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0765",
+  "word": "fixed",
+  "phonetic": "fɪkst",
+  "meaning": "adj. a. 固定的, 不变的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0766",
+  "word": "gift",
+  "phonetic": "ɡɪft",
+  "meaning": "n.礼物；天赋",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0767",
+  "word": "go cycling",
+  "phonetic": "gəʊ ˈsaɪklɪŋ",
+  "meaning": "去骑车",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0768",
+  "word": "had",
+  "phonetic": "hæd",
+  "meaning": "vbl.have 的过去式和过去分词 conj.有",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0769",
+  "word": "had a cold",
+  "phonetic": "hæd ə kəʊld",
+  "meaning": "感冒了",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0770",
+  "word": "hall",
+  "phonetic": "hɔ:l",
+  "meaning": "n.大厅；走廊",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0771",
+  "word": "heavier",
+  "phonetic": "ˈhevɪə",
+  "meaning": "adj.沉重的,巨大的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0772",
+  "word": "hotel",
+  "phonetic": "həʊˈtel",
+  "meaning": "n.旅馆",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0773",
+  "word": "ice-skate",
+  "phonetic": "aɪs skeɪt",
+  "meaning": "滑冰",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0774",
+  "word": "Internet",
+  "phonetic": "ˈɪntənet",
+  "meaning": "n.互联网",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0775",
+  "word": "kilogram",
+  "phonetic": "ˈkɪləɡræm",
+  "meaning": "n.千克",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0776",
+  "word": "Labour Day",
+  "phonetic": "ˈleɪbə deɪ",
+  "meaning": "劳动节",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0777",
+  "word": "lamp",
+  "phonetic": "læmp",
+  "meaning": "n.灯",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0778",
+  "word": "laughed",
+  "phonetic": "ˈlɑ:ft",
+  "meaning": "笑（laugh 的过去式）",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0779",
+  "word": "licked",
+  "phonetic": "lɪkt",
+  "meaning": "舔（lick 的过去式）",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0780",
+  "word": "longer",
+  "phonetic": "ˈlɒŋɡə",
+  "meaning": "adv. 比较久",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0781",
+  "word": "look up",
+  "phonetic": "lʊk ʌp",
+  "meaning": "查阅",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0782",
+  "word": "loud",
+  "phonetic": "laʊd",
+  "meaning": "adj. a.大声的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0783",
+  "word": "lower",
+  "phonetic": "ˈləʊə",
+  "meaning": "adj. 较低的；v. 放下",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0784",
+  "word": "magazine",
+  "phonetic": "ˌmæɡəˈzi:n",
+  "meaning": "n.杂志",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0785",
+  "word": "meter",
+  "phonetic": "ˈmi:tə",
+  "meaning": "n. 计量器，计，表",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0786",
+  "word": "metre",
+  "phonetic": "ˈmi:tə",
+  "meaning": "n. (美meter)['mi:tə]n.米, 公尺",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0787",
+  "word": "mule",
+  "phonetic": "mju:l",
+  "meaning": "n.骡,倔强之人,顽固的人,杂交种动物",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0788",
+  "word": "nothing",
+  "phonetic": "ˈnʌθɪŋ",
+  "meaning": "n.没有东西, 没有什么",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0789",
+  "word": "off",
+  "phonetic": "ɒf",
+  "meaning": "prep.离开, 脱离, (走)开",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0790",
+  "word": "older",
+  "phonetic": "ˈəʊldər",
+  "meaning": "adj.年长的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0791",
+  "word": "part",
+  "phonetic": "pɑ:t",
+  "meaning": "n.部分；角色；部件",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0792",
+  "word": "race",
+  "phonetic": "reɪs",
+  "meaning": "n.种族, 民族v.(速度)竞赛, 比赛n.赛跑",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0793",
+  "word": "rode",
+  "phonetic": "rəʊd",
+  "meaning": "vbl.ride的过去式",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0794",
+  "word": "saw",
+  "phonetic": "sɔ:",
+  "meaning": "n. 锯子；v. 锯，锯开",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0795",
+  "word": "shadow",
+  "phonetic": "ˈʃædəʊ",
+  "meaning": "n. 阴影、影子、幽灵",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0796",
+  "word": "shorter",
+  "phonetic": "ˈʃɔ:tə",
+  "meaning": "更矮的；更短的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0797",
+  "word": "slept",
+  "phonetic": "slept",
+  "meaning": "vbl.sleep的过去式和过去分词",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0798",
+  "word": "smaller",
+  "phonetic": "sˈmɔ:lər",
+  "meaning": "更小的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0799",
+  "word": "smarter",
+  "phonetic": "sˈmɑ:tə",
+  "meaning": "更聪明的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0800",
+  "word": "star",
+  "phonetic": "stɑ:",
+  "meaning": "n.星, 恒星",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0801",
+  "word": "stayed",
+  "phonetic": "steɪd",
+  "meaning": "停留（stay 的过去式）",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0802",
+  "word": "stronger",
+  "phonetic": "strɒŋɡə",
+  "meaning": "adj.更强壮的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0803",
+  "word": "taller",
+  "phonetic": "tɔ:lə",
+  "meaning": "更高的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0804",
+  "word": "than",
+  "phonetic": "ðæn",
+  "meaning": "conj.比",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0805",
+  "word": "thinner",
+  "phonetic": "ˈθɪnə",
+  "meaning": "n.稀释剂",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0806",
+  "word": "thought",
+  "phonetic": "θɔ:t",
+  "meaning": "n.思考, 思想；念头",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0807",
+  "word": "till",
+  "phonetic": "tɪl",
+  "meaning": "conj.&prep.直到, 直到...为止",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0808",
+  "word": "took",
+  "phonetic": "tʊk",
+  "meaning": "vbl.take的过去式",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0809",
+  "word": "took pictures",
+  "phonetic": "tuk ˈpɪktʃəz",
+  "meaning": "拍照片",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0810",
+  "word": "Turpan",
+  "phonetic": "ˈtʊəˈpæn",
+  "meaning": "吐鲁番(旧译Turfan)",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0811",
+  "word": "washed",
+  "phonetic": "wɒʃt",
+  "meaning": "adj.洗过的",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0812",
+  "word": "watched",
+  "phonetic": "wɒtʃt",
+  "meaning": "看（watch 的过去式）",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0813",
+  "word": "went",
+  "phonetic": "went",
+  "meaning": "vbl.go的过去式",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0814",
+  "word": "went camping",
+  "phonetic": "went ˈkæmpɪŋ",
+  "meaning": "去野营",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0815",
+  "word": "went fishing",
+  "phonetic": "went ˈfɪʃɪŋ",
+  "meaning": "去钓鱼",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0816",
+  "word": "woke",
+  "phonetic": "wəʊk",
+  "meaning": "vbl.wake的过去式和过去分词",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0817",
+  "word": "yesterday",
+  "phonetic": "ˈjestədeɪ",
+  "meaning": "n.&ad.昨天",
+  "grade": "六下"
+ },
+ {
+  "id": "xx_0818",
+  "word": "younger",
+  "phonetic": "ˈjʌŋɡə",
+  "meaning": "n.年纪较小者",
+  "grade": "六下"
+ }
+]

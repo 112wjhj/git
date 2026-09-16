@@ -123,3 +123,17 @@
 .theme-dark .word-checkbox { border-color: var(--color-border); }
 .theme-dark .part-item { border-color: var(--color-border); }
 .theme-dark .part-item.active { border-color: var(--color-primary); }
+
+/* ===== 点释义全局遮蔽：遮蔽态显示 ·····（点任意释义切换全部） ===== */
+.word-meaning.masked {
+  color: #C3C8D4;
+  letter-spacing: 4rpx;
+  font-weight: 400;
+}
+
+/* 点释义遮蔽的可发现性提示（纯文案，非按钮） */
+.batch-hint {
+  margin-left: auto;
+  font-size: 20rpx;
+  color: #B6BCC9;
+}

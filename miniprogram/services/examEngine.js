@@ -624,8 +624,8 @@ function createExamPage(sharePath) {
 
   /** 揭示当前单词释义（仅在遮释义模式下生效） */
   onReveal() {
-    if (!this.data.hideMeaningMode) return
-    this.setData({ revealed: true })
+    // ★ 翻卡式筛选：点卡片切换正/背面（不再有遮蔽模式开关）
+    this.setData({ revealed: !this.data.revealed })
     this._updateCurrentExample()
   },
 
@@ -927,4 +927,53 @@ function createExamPage(sharePath) {
   }
 }
 
-module.exports = { createExamPage: createExamPage }
+/** ★ 词库广场「直接开始」：跳过筛选测试，全量词直接建计划并进入第 1 份
+ *  （学习时点「认识」或筛选时划过的词 wp.known = true，会自动排除，不再重复学）
+ */
+async function startBankDirectly(bankId) {
+  try {
+    const bank = await wordBanks.getBank(bankId)
+    const allWords = (bank && bank.words) || []
+    if (!allWords.length) return { success: false, error: '词库为空' }
+    const existing = dataManager.getProgress(bankId) || {}
+    const words = allWords.filter(w => {
+      const wp = existing[w.id]
+      return !(wp && wp.known)
+    })
+    if (!words.length) return { success: false, error: '全部单词都已标记为认识' }
+    const total = words.length
+    const partCount = Math.max(1, Math.min(Math.ceil(total / 40), 30))
+    const parts = dataManager.splitIntoParts(words, partCount, bankId, 'concentrate')
+    const wordsWithPart = []
+    parts.forEach(function (partWords, partIdx) {
+      partWords.forEach(function (w) {
+        wordsWithPart.push({
+          id: w.id, word: w.word, phonetic: w.phonetic, meaning: w.meaning,
+          frq: w.frq || 0, part: partIdx + 1
+        })
+      })
+    })
+    dataManager.saveStudyPlan({
+      bankId: bankId, bankName: (bank && bank.name) || bankId, totalWords: total,
+      partCount: partCount, currentPart: 1, createdAt: Date.now(),
+      bankVersion: wordBanks.getBankVersion(bankId)
+    })
+    const existingProgress = dataManager.getProgress(bankId) || {}
+    const progress = {}
+    wordsWithPart.forEach(function (w) {
+      if (existingProgress[w.id] && existingProgress[w.id].stage > 0) {
+        progress[w.id] = existingProgress[w.id]
+        progress[w.id].part = w.part
+      } else {
+        progress[w.id] = { wordId: w.id, part: w.part, stage: 0, nextReviewAt: 0, forgottenCount: 0 }
+      }
+    })
+    dataManager.saveProgress(progress)
+    dataManager.saveUnknownWords(wordsWithPart)
+    return { success: true, total: total, partCount: partCount }
+  } catch (e) {
+    return { success: false, error: (e && e.message) || String(e) }
+  }
+}
+
+module.exports = { createExamPage: createExamPage, startBankDirectly: startBankDirectly }

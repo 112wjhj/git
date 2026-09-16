@@ -1,9 +1,21 @@
 <view class="page {{themeClass}}" style="padding-bottom: {{tabBarPad}}px;">
 
-  <!-- ★ concept v4 ② 今日路线：顶部只留标题与齿轮（倒计时/总计时类信息一律不出现） -->
-  <view class="rt-top">
-    <text class="rt-title" bindtap="onTitleTap">七遍词</text>
-    <image class="icon-repl rt-gear" src="/images/icons/gear.png" mode="aspectFit" bindtap="onGoSettings" />
+  <!-- Header（精简） -->
+  <view class="header">
+    <text class="h-title" bindtap="onTitleTap">七遍词</text>
+    <view class="header-settings" bindtap="onGoSettings">
+      <image class="header-settings-icon" src="/images/icons/gear.png" mode="aspectFit" />
+    </view>
+  </view>
+
+  <!-- ★ 顶部通知区（AI短文复习提醒） -->
+  <view class="review-card pressable" hover-class="hv-press" wx:if="{{reviewReminder}}" bindtap="onGoReview">
+    <image class="icon-repl rc-icon" src="/images/icons/book.png" mode="aspectFit" />
+    <view class="rc-info">
+      <text class="rc-title">你有一篇文章需要复习</text>
+      <text class="rc-desc">{{reviewReminder.articleTitle}} · {{reviewReminder.words.length}} 个单词</text>
+    </view>
+    <text class="rc-btn">开始复习 →</text>
   </view>
 
   <!-- ======== 无学习计划：引导选择词库 ======== -->
@@ -20,120 +32,126 @@
     </view>
   </block>
 
-  <!-- ======== 已有学习计划：今日路线 ======== -->
+  <!-- ======== 已有学习计划 ======== -->
   <block wx:if="{{hasPlan}}">
 
-    <!-- ===== ★ 首页重设计 v2：一屏「今天」 ===== -->
-
-    <!-- 词库行 -->
-    <view class="ix-bank">
-      <view class="ix-bank-ico">{{currentBankIcon}}</view>
-      <view class="ix-bank-mid">
-        <text class="ix-bank-n">{{bankName}}</text>
-        <text class="ix-bank-s">{{bankCompleted ? '七遍已走完 · 掌握 ' + percent + '%' : '第 ' + currentPart + ' / ' + partCount + ' 份 · 掌握 ' + percent + '%'}}</text>
+    <!-- ★ 顶部词库切换器（替代横滑 chip 条） -->
+    <view class="bank-switcher">
+      <view class="bs-current pressable" hover-class="hv-press" bindtap="onSwitchBankMenu">
+        <text class="bs-icon">{{currentBankIcon}}</text>
+        <text class="bs-name">{{bankName}}</text>
+        <text class="bs-pct">{{percent}}%</text>
+        <text class="bs-wordlist" catchtap="onOpenWordList">词表 ›</text>
+        <view class="bs-badge" wx:if="{{totalDueCount > 0}}">{{totalDueCount}}</view>
+        <text class="bs-arrow">▾</text>
       </view>
-      <text class="ix-bank-lnk pressable" hover-class="hv-press" catchtap="onOpenWordList">词表 ›</text>
+      <view class="bs-add pressable" hover-class="hv-press" bindtap="onGoBanks">+</view>
     </view>
 
-    <!-- 今天主卡（全页唯一实心按钮在这里） -->
-    <view class="ix-today">
-      <text class="ix-eyebrow">今 天</text>
-
-      <!-- 已学完 -->
-      <block wx:if="{{bankCompleted}}">
-        <view class="ix-td-main">
-          <text class="ix-td-part">{{bankName}}</text>
-          <text class="ix-td-words">已学完</text>
+    <!-- ★ 主卡（方案A）：当前份 + 掌握度大数字 + 进度条 + 主按钮，四种状态 -->
+    <view class="main-card">
+      <!-- 状态1：学习中 -->
+      <block wx:if="{{!partLearned && !bankCompleted}}">
+        <view class="mc-head">
+          <text class="mc-title">第 <text class="mc-em">{{currentPart}}</text> 份</text>
+          <text class="mc-sub">共 {{partCount}} 份 · 本份 {{partWordCount}} 词</text>
         </view>
-        <text class="ix-td-desc">{{bankCompleteHint}}</text>
-        <view class="ix-go pressable" hover-class="hv-press" catchtap="onReviewMenu">自主复习 →</view>
-        <view class="ix-links">
-          <text class="ix-link" catchtap="onGoPractice">语境练习</text>
-          <text class="ix-link" catchtap="onOpenWordList">词表 ›</text>
+      </block>
+      <!-- 状态2：已完成可继续 -->
+      <block wx:elif="{{partLearned && nextPartAvailable && !bankCompleted}}">
+        <view class="mc-head">
+          <text class="mc-title">第 <text class="mc-em">{{currentPart}}</text> 份已完成</text>
+          <text class="mc-sub">可开始第 {{currentPart + 1}} 份</text>
+        </view>
+      </block>
+      <!-- 状态3：冷却中 -->
+      <block wx:elif="{{partLearned && !nextPartAvailable && !bankCompleted}}">
+        <view class="mc-head">
+          <text class="mc-title">第 <text class="mc-em">{{currentPart}}</text> 份已完成</text>
+          <text class="mc-sub">{{unlockCountdownText || '冷却中，稍后可继续下一份'}}</text>
+        </view>
+      </block>
+      <!-- 状态4：词库完成 -->
+      <block wx:elif="{{bankCompleted}}">
+        <view class="mc-head">
+          <text class="mc-title">{{bankName}} <text class="mc-em">已学完</text></text>
+          <text class="mc-sub">{{bankCompleteHint}}</text>
         </view>
       </block>
 
+      <!-- 次级操作行：速刷 / 自测 / 调整份数（位于标题与进度之间） -->
+      <view class="mc-minis" wx:if="{{!bankCompleted}}">
+        <view class="mc-mini pressable" hover-class="hv-press" wx:if="{{!partLearned || nextPartAvailable}}" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon-sm" src="/images/icons/bolt.png" mode="aspectFit" />速刷</view>
+        <view class="mc-mini pressable" hover-class="hv-press" wx:if="{{!bankCompleted}}" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}"><image class="btn-icon-sm" src="/images/icons/pen.png" mode="aspectFit" />自测</view>
+        <view class="mc-mini mc-mini-plain pressable" hover-class="hv-press" catchtap="onShowAdjustParts"><image class="btn-icon-sm" src="/images/icons/gear.png" mode="aspectFit" />调整份数</view>
+      </view>
+      <view class="mc-minis" wx:else>
+        <view class="mc-mini pressable" hover-class="hv-press" catchtap="onGoPractice"><image class="btn-icon-sm" src="/images/icons/target.png" mode="aspectFit" />语境练习</view>
+      </view>
+
+      <!-- 掌握度大数字 + 进度条（所有状态通用） -->
+      <view class="mc-stats">
+        <text class="mc-big">{{percent}}<text class="mc-big-pct">%</text></text>
+        <view class="mc-stats-info">
+          <text class="mc-stats-lbl">掌握度</text>
+          <text class="mc-stats-val">{{mastered}} / {{total}} 词</text>
+        </view>
+      </view>
+      <view class="mc-bar"><view class="mc-fill" style="width: {{percent}}%"></view></view>
+      <view class="mc-meta">
+        <text>已掌握 {{mastered}} 词</text>
+        <text>第 {{currentPart}}/{{partCount}} 份</text>
+      </view>
+
+      <!-- 主按钮（按状态变化） -->
+      <view class="mc-go pressable" hover-class="hv-press-deep" wx:if="{{!partLearned && !bankCompleted}}" catchtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">开始学习 →</view>
+      <view class="mc-go pressable" hover-class="hv-press-deep" wx:elif="{{partLearned && nextPartAvailable && !bankCompleted}}" catchtap="onNextPart">继续学习 →</view>
+      <view class="mc-go ghost pressable" hover-class="hv-press-deep" wx:elif="{{partLearned && !nextPartAvailable && !bankCompleted}}" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷巩固本份</view>
+      <view class="mc-go pressable" hover-class="hv-press-deep" wx:elif="{{bankCompleted}}" catchtap="onReviewMenu">自主复习 →</view>
+    </view>
+
+    <!-- ★ 待复习横带（四种状态） -->
+    <view class="review-band pressable" hover-class="hv-press" bindtap="onReviewMenu" wx:if="{{reviewTasks.length > 0 || currentMarkedCount > 0 || bankCompleted}}">
+      <image class="icon-repl rb-icon" src="/images/icons/refresh.png" mode="aspectFit" />
+      <block wx:if="{{reviewTasks.length > 0}}">
+        <view class="rb-info">
+          <text class="rb-title" wx:if="{{hasDueReview}}">待复习 {{duePartsCount}} 份</text>
+          <text class="rb-title" wx:else>暂无到期复习</text>
+          <text class="rb-desc">{{nextReviewTask.partLabel}} · {{nextReviewTask.stageLabel}}{{hasDueReview ? ' · ' + nextReviewTask.count + ' 词' : ' · 最近 ' + nextReviewTask.timeStr}}</text>
+        </view>
+        <text class="rb-action">{{hasDueReview ? '去复习 →' : '提前复习 →'}}</text>
+      </block>
+      <block wx:elif="{{currentMarkedCount > 0}}">
+        <view class="rb-info">
+          <text class="rb-title">暂无复习</text>
+          <text class="rb-desc">{{currentMarkedCount}} 个难词本单词待巩固</text>
+        </view>
+        <text class="rb-action">复习难词本 →</text>
+      </block>
       <block wx:else>
-        <view class="ix-td-main">
-          <text class="ix-td-part">第 {{partLearned ? currentPart + 1 : currentPart}} 份<text class="ix-td-of">/ 共 {{partCount}} 份</text></text>
-          <text class="ix-td-words">{{partWordCount}} 词</text>
+        <view class="rb-info">
+          <text class="rb-title">暂无复习</text>
+          <text class="rb-desc">七遍已学完 · 可自主选择其中一份复习</text>
         </view>
-        <!-- 份进度：一份一段（走过实心、当前高亮、未到灰）—— 替代原来的竖线路线 -->
-        <view class="ix-dots">
-          <block wx:for="{{partArray}}" wx:key="*this">
-            <view class="ix-dot {{item < currentPart - 1 ? 'done' : (item === currentPart - 1 ? (partLearned ? 'done' : 'now') : '')}}"></view>
-          </block>
-        </view>
-        <text class="ix-td-desc">{{routeDesc}}</text>
-        <view class="ix-go pressable" hover-class="hv-press" wx:if="{{!partLearned}}" catchtap="onStartTask" data-type="study" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">开始学习 →</view>
-        <view class="ix-go pressable" hover-class="hv-press" wx:elif="{{nextPartAvailable}}" catchtap="onNextPart">继续学习 →</view>
-        <view class="ix-go ghost pressable" hover-class="hv-press" wx:else catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷巩固</view>
-        <view class="ix-links">
-          <text class="ix-link" catchtap="onQuickBrush" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">速刷</text>
-          <text class="ix-link" catchtap="onSelfTest" data-part="{{currentPart}}" data-bankid="{{_currentBankId}}">自测</text>
-          <text class="ix-link" catchtap="onShowAdjustParts">调整份数</text>
-          <text class="ix-link" catchtap="onGoBanks">更多词库 ›</text>
-        </view>
+        <text class="rb-action">自主复习 →</text>
       </block>
     </view>
 
-    <!-- 解锁横条（窄，等就好） -->
-    <view class="ix-bar" wx:if="{{partLearned && !nextPartAvailable && !bankCompleted}}">
-      <view class="ix-bar-dial"></view>
-      <view class="ix-bar-mid">
-        <text class="ix-bar-t">下一份 · {{unlockCountdownText}}</text>
-        <text class="ix-bar-s">{{unlockHint}}</text>
+    <!-- ★ 学习轨道切换：顺序 / 乱序（乱序轨每份内部顺序每天重新打乱） -->
+    <view class="track-row">
+      <view class="tr-seg {{trackMode === 'seq' ? 'on' : ''}}" hover-class="hv-press" bindtap="onSwitchTrack" data-mode="seq">
+        <text class="tr-name">顺序轨</text>
+        <text class="tr-pct">{{trackSeqPercent}}%</text>
+      </view>
+      <view class="tr-seg {{trackMode === 'rnd' ? 'on' : ''}}" hover-class="hv-press" bindtap="onSwitchTrack" data-mode="rnd" bindlongpress="onLongPressTrack">
+        <text class="tr-name">乱序轨</text>
+        <text class="tr-pct">{{trackHasShuffle ? trackRndPercent + '%' : '开启'}}</text>
       </view>
     </view>
 
-    <!-- 复习横条（橙语义：该做的事最显眼） -->
-    <view class="ix-bar warn">
-      <view class="ix-bar-mid" catchtap="onToggleReviewExpand">
-        <text class="ix-bar-t" wx:if="{{hasDueReview}}">{{duePartsCount}} 份到期 · {{nextReviewTask.partLabel}} {{nextReviewTask.stageLabel}}</text>
-        <text class="ix-bar-t" wx:elif="{{currentMarkedCount > 0}}">{{currentMarkedCount}} 个难词本单词待巩固</text>
-        <text class="ix-bar-t" wx:else>暂无到期复习</text>
-        <text class="ix-bar-s">{{hasDueReview ? '先复习再学新词，记得更牢' : '没有到期任务时，先学新词就好'}}</text>
-      </view>
-      <text class="ix-bar-go pressable" hover-class="hv-press" catchtap="onReviewMenu">{{hasDueReview ? '去复习 →' : '提前复习 →'}}</text>
-      <text class="ix-bar-more" catchtap="onToggleReviewExpand">{{reviewExpanded ? '⌃' : '⌄'}}</text>
-    </view>
-    <view class="ix-revlist" wx:if="{{reviewExpanded}}">
-      <text class="ix-revitem" wx:for="{{reviewTasks}}" wx:key="key">{{item.partLabel}} · {{item.stageLabel}}（{{item.count}} 词）</text>
-      <text class="ix-revempty" wx:if="{{reviewTasks.length === 0}}">没有到期的份，去学新词吧</text>
-    </view>
-
-    <!-- 设置横条：轨道 + 切换词库（低频操作，压成一行） -->
-    <view class="ix-bar ghost">
-      <view class="ix-forks">
-        <text class="ix-fork {{trackMode === 'seq' ? 'on' : ''}}" catchtap="onSwitchTrack" data-mode="seq">顺序轨</text>
-        <text class="ix-fork {{trackMode === 'rnd' ? 'on' : ''}}" catchtap="onSwitchTrack" data-mode="rnd" bindlongpress="onLongPressTrack">乱序轨</text>
-      </view>
-      <text class="ix-bar-go pressable" hover-class="hv-press" catchtap="onSwitchBankMenu">切换词库 ▾</text>
-    </view>
-
-    <!-- AI 短文复习提醒 -->
-    <view class="ix-bar remind pressable" hover-class="hv-press" wx:if="{{reviewReminder}}" catchtap="onGoReview">
-      <text class="ix-bar-ico">📄</text>
-      <view class="ix-bar-mid">
-        <text class="ix-bar-t">你有一篇文章需要复习</text>
-        <text class="ix-bar-s">{{reviewReminder.articleTitle}} · {{reviewReminder.words.length}} 个单词</text>
-      </view>
-      <text class="ix-bar-go">去看看 ›</text>
-    </view>
-
-    <!-- 底栏：近七天火花（点开趋势图） -->
-    <view class="ix-foot">
-      <text class="ix-foot-h">近七天</text>
-      <view class="ix-spark" catchtap="onToggleTrend">
-        <view class="ix-sp-i {{item.hot ? 'hot' : ''}}" wx:for="{{sparkBars}}" wx:key="i" style="height: {{item.h}}%"></view>
-      </view>
-      <text class="ix-foot-n" wx:if="{{streakDays > 0}}">连续 {{streakDays}} 天</text>
-    </view>
-
-    <!-- 趋势图：点右下火花展开（弹窗打开时卸载 Canvas，防原生层穿透） -->
-    <view class="rt-trend" wx:if="{{showTrend && !showDebug && !showBankSwitch && !showAdjustParts && !showGuide && !showComplete}}">
-      <study-chart></study-chart>
-    </view>
+    <!-- ★ 学习趋势柱状图（7天/30天切换，Canvas 2D 绘制） -->
+    <!-- ★ 弹窗显示时隐藏 Canvas，防止原生组件层级穿透 -->
+    <study-chart wx:if="{{hasPlan && !showDebug && !showBankSwitch && !showAdjustParts && !showGuide && !showComplete}}"></study-chart>
 
   </block>
 
@@ -235,9 +253,6 @@
             bindtap="onSelectBank" data-bankid="{{item.bankId}}" data-bankname="{{item.plan.bankName}}">
         <text class="bss-name">{{item.plan.bankName || item.bankId}}</text>
         <text class="bss-check" wx:if="{{item.bankId === _currentBankId}}">✓</text>
-      </view>
-      <view class="bss-item" catchtap="onGoBanksFromSheet">
-        <text class="bss-name">＋ 选择新词库</text>
       </view>
       <view class="bss-cancel" bindtap="onCloseBankSwitch">取消</view>
     </view>

@@ -1,46 +1,27 @@
 <view class="page {{themeClass}}">
-  <!-- 顶部栏 -->
-  <view class="top-bar">
-    <view class="top-left">
-      <view class="btn-back" bindtap="onGoBack">
-        <text class="back-icon">←</text>
-        <text class="back-text">上一个</text>
-      </view>
-      <view class="btn-hidemean {{hideMeaningMode ? 'on' : ''}}" bindtap="onToggleHideMeaning">
-        <text>{{hideMeaningMode ? '遮释义' : '释义'}}</text>
-      </view>
+  <!-- 顶部：撤销 + 标题 + 词表 -->
+  <view class="exam-top">
+    <view class="exam-undo pressable" hover-class="hv-press" bindtap="onGoBack">
+      <image class="icon-repl exam-undo-ic" src="/images/icons/arrow-left.png" mode="aspectFit" />
     </view>
-    <view class="top-right">
-      <view class="btn-wordlist" bindtap="onOpenWordList">
-        <text class="wordlist-icon">📋</text>
-        <text class="wordlist-text">词表</text>
-      </view>
+    <text class="exam-title">筛选认识的词</text>
+    <view class="exam-wl pressable" hover-class="hv-press" bindtap="onOpenWordList">
+      <image class="icon-repl" src="/images/icons/book.png" mode="aspectFit" />
+      <text class="exam-wl-t">词表</text>
     </view>
   </view>
 
   <!-- ★ 跳过筛选，直接开始 -->
-  <view class="skip-bar" wx:if="{{!showResult && !showWordList}}">
-    <view class="skip-btn" bindtap="onSkipToStudy">
-      <text class="skip-icon">⚡</text>
-      <text class="skip-text">跳过筛选，直接开始</text>
-    </view>
-  </view>
+  <view class="exam-skip" bindtap="onSkipToStudy">跳过筛选，直接开始 ›</view>
 
   <!-- ★ 重新筛选（追加）模式提示 -->
-  <view wx:if="{{isAppend && !showResult && !showWordList}}" style="margin:8rpx 24rpx 0;padding:14rpx 18rpx;background:var(--color-primary-light);border:1rpx solid #C7D2FE;border-radius:12rpx;font-size:23rpx;color:var(--color-primary-dark);line-height:1.5;">
-    <text style="font-weight:600;">➕ 重新筛选模式：</text>仅显示尚未加入学习计划的单词，可把漏筛的后半段补进来。
-  </view>
+  <view wx:if="{{isAppend && !showResult && !showWordList}}" class="exam-append">➕ 重新筛选模式：仅显示尚未加入学习计划的单词，可把漏筛的后半段补进来</view>
 
-  <!-- 进度条 -->
-  <view class="progress-section">
-    <view class="progress-bar">
-      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
-    </view>
-    <text class="progress-text">{{wordIndex + 1}} / {{totalWords}}</text>
+  <!-- 进度 -->
+  <view class="exam-progress" wx:if="{{!showResult && !showWordList}}">
+    <view class="ep-bar"><view class="ep-fill" style="width: {{progressPercent}}%"></view></view>
+    <text class="ep-count">{{wordIndex + 1}} / {{totalWords}}</text>
   </view>
-
-  <!-- 标记激励文案（颜色按标记类型：认识浅绿/不认识浅灰） -->
-  <view wx:if="{{markText}}" style="text-align:center;padding:8rpx 24rpx;font-size:24rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{markType==='known'?'#10B981':(markType==='fuzzy'?'#F59E0B':'#9CA3AF')}};">{{markText}}</view>
 
   <!-- 音节拆分 WXS -->
   <wxs module="sy">
@@ -51,79 +32,54 @@
     module.exports = { split: split };
   </wxs>
 
-  <!-- 单词卡片 -->
-  <scroll-view class="card-area" scroll-y wx:if="{{!showResult && !showWordList}}">
-    <view class="card-area-inner">
-    <view class="word-card">
-      <view class="word-main" bindtap="onPlaySound">
-        <text class="word-text">{{currentWord.word}}</text>
-        <text class="word-sound">🔊</text>
-      </view>
-      <!-- 自然拼读音节划分 -->
-      <view class="word-syllables" wx:if="{{currentWord.syllables}}">
-        <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
-          <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
-          <text class="syl-dot" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
-        </block>
-      </view>
-      <view class="word-phonetic">{{currentWord.phonetic}}</view>
-
-      <!-- 遮释义模式 OFF：直接展示释义 -->
-      <view class="word-meaning" wx:if="{{!hideMeaningMode}}">{{currentWord.meaning}}</view>
-
-      <!-- 遮释义模式 ON：点击揭示 -->
-      <view class="meaning-reveal" wx:if="{{hideMeaningMode}}" bindtap="onReveal">
-        <block wx:if="{{revealed}}">
-          <view class="mr-content">
-            <text class="mr-label">释义</text>
-            <text class="mr-text">{{currentWord.meaning}}</text>
-            <view class="etymology-row" wx:if="{{currentWord.etymology}}">
-              <text class="ety-label">词根</text>
-              <text class="ety-text">{{currentWord.etymology.r}} · {{currentWord.etymology.m}}</text>
-            </view>
+  <!-- ===== 翻面卡片（与学习页一致：轻点翻面看释义） ===== -->
+  <view class="card-zone" wx:if="{{!showResult && !showWordList && currentWord}}">
+    <view class="exam-flashcard {{revealed ? 'flipped' : ''}}" bindtap="onReveal">
+      <view class="ef-inner">
+        <view class="ef-face ef-front">
+          <text class="ef-word">{{currentWord.word}}</text>
+          <view class="ef-pron" catchtap="onPlaySound">
+            <text class="ef-phon">{{currentWord.phonetic}}</text>
+            <image class="icon-repl ef-spk" src="/images/icons/speaker.png" mode="aspectFit" />
           </view>
-        </block>
-        <view class="mr-placeholder" wx:else>
-          <text class="mr-icon">👀</text>
-          <text class="mr-prompt">点击查看释义</text>
-          <text class="mr-hint">先自己回忆一下</text>
+          <view class="ef-syl" wx:if="{{currentWord.syllables}}">
+            <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
+              <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
+              <text class="syl-dot" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
+            </block>
+          </view>
+          <text class="ef-hint">轻点翻面看释义 · 认识就点「我认识」</text>
         </view>
-      </view>
-    </view>
-
-    <!-- 例句（公共例句库按需查询，遮释义模式下揭示后展示） -->
-    <view class="word-example" wx:if="{{(!hideMeaningMode || revealed) && exampleEn}}">
-      <text class="example-label">💬 例句</text>
-      <text class="example-en">{{exampleEn}}</text>
-      <text class="example-zh">{{exampleZh}}</text>
-    </view>
-    </view>
-  </scroll-view>
-
-  <!-- 底部操作按钮（固定悬浮，不被内容遮挡） -->
-  <view class="bottom-bar" wx:if="{{!showResult && !showWordList}}">
-    <view class="exam-actions">
-      <view class="btn-know" bindtap="onRemember">
-        <text class="btn-know-icon">✓</text>
-        <text>我认识</text>
-      </view>
-      <view class="btn-unknown" bindtap="onForgot">
-        <text class="btn-unknown-icon">—</text>
-        <text>不认识</text>
+        <view class="ef-face ef-back">
+          <text class="ef-tag">释义</text>
+          <text class="ef-mean">{{currentWord.meaning}}</text>
+          <view class="ef-ety" wx:if="{{currentWord.etymology}}">
+            <text class="ef-ety-l">词根</text>
+            <text class="ef-ety-t">{{currentWord.etymology.r}} · {{currentWord.etymology.m}}</text>
+          </view>
+          <view class="ef-ex" wx:if="{{exampleEn}}">
+            <text class="ef-ex-en">{{exampleEn}}</text>
+            <text class="ef-ex-zh" wx:if="{{exampleZh}}">{{exampleZh}}</text>
+          </view>
+          <text class="ef-hint">想起来了？点「我认识」跳过学习</text>
+        </view>
       </view>
     </view>
   </view>
 
+  <!-- 底部判断（不认识 | 我认识） -->
+  <view class="exam-actions" wx:if="{{!showResult && !showWordList && currentWord}}">
+    <view class="ea-no pressable" hover-class="hv-press" catchtap="onForgot">不认识</view>
+    <view class="ea-yes pressable" hover-class="hv-press-deep" catchtap="onRemember">我认识 ✓</view>
+  </view>
+
+
   <!-- 完成结果 -->
   <view class="result-area" wx:if="{{showResult}}">
     <view class="result-icon">🎯</view>
-    <view class="result-title">测试完成</view>
-    <view class="result-desc">
-      已认识 {{rememberedCount}} 个，剩余 {{forgottenCount}} 个需要学习
-    </view>
-    <view class="btn btn-primary btn-lg" bindtap="onShowPartPicker">
-      开始学习
-    </view>
+    <view class="result-title">筛选完成</view>
+    <view class="result-desc">已认识 {{rememberedCount}} 个，剩余 {{forgottenCount}} 个需要学习</view>
+    <view class="btn btn-primary btn-lg" bindtap="onShowPartPicker">开始学习</view>
   </view>
 
   <!-- 词表面板 -->
@@ -134,7 +90,6 @@
         <view class="wordlist-close" bindtap="onCloseWordList">✕</view>
       </view>
       <scroll-view class="wordlist-scroll" scroll-y enhanced show-scrollbar="{{false}}" bindscroll="onWordListScroll">
-        <!-- ★ 虚拟列表：顶部占位 + 可视窗口渲染 + 底部占位 -->
         <view style="height: {{wordListTopPad}}px;"></view>
         <view class="wordlist-item {{item.checked ? 'marked' : ''}}"
               wx:for="{{wordListRender}}" wx:for-item="item" wx:key="index"

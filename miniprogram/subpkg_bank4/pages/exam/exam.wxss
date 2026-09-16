@@ -762,3 +762,56 @@
   .bottom-bar { max-width: 720px; margin: 0 auto; }
   .card-area-inner { max-width: 720px; margin: 0 auto; }
 }
+
+
+/* ============================================
+   ★★ 方案A 翻面卡片改写（与学习页同一套语言）
+   ============================================ */
+.exam-top { display: flex; align-items: center; gap: 14rpx; padding: 20rpx 24rpx 6rpx; }
+.exam-undo { width: 60rpx; height: 60rpx; border-radius: 50%; background: var(--color-card); box-shadow: var(--shadow-card); display: flex; align-items: center; justify-content: center; }
+.exam-undo-ic { width: 30rpx; height: 30rpx; }
+.exam-title { font-size: var(--font-md); font-weight: 800; color: var(--color-text); flex: 1; text-align: center; }
+.exam-wl { display: flex; align-items: center; gap: 6rpx; font-size: var(--font-sm); color: var(--color-primary-dark); background: var(--color-primary-light); border-radius: 999rpx; padding: 8rpx 18rpx; }
+.exam-append { margin: 8rpx 24rpx 0; padding: 12rpx 16rpx; background: var(--color-primary-light); border: 1rpx solid #C7D2FE; border-radius: 12rpx; font-size: 22rpx; color: var(--color-primary-dark); line-height: 1.5; }
+.exam-progress { display: flex; align-items: center; gap: 14rpx; padding: 12rpx 24rpx 0; }
+.ep-bar { flex: 1; height: 6rpx; background: var(--color-divider); border-radius: 3rpx; overflow: hidden; }
+.ep-fill { height: 100%; background: linear-gradient(90deg, var(--color-primary), #818CF8); border-radius: 3rpx; transition: width .3s ease; }
+.ep-count { font-size: var(--font-xs); color: var(--color-text-hint); font-variant-numeric: tabular-nums; }
+.card-zone { flex: 1; display: flex; align-items: center; justify-content: center; perspective: 1200px; padding: 20rpx 40rpx; min-height: 0; }
+.exam-flashcard { width: 100%; max-width: 600rpx; height: 640rpx; position: relative; }
+.ef-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3,.8,.3,1); }
+.exam-flashcard.flipped .ef-inner { transform: rotateY(180deg); }
+.ef-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: var(--color-card); border-radius: 24rpx;
+  box-shadow: 0 18px 44px rgba(23,25,60,.12), 0 2px 8px rgba(23,25,60,.06);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 34rpx 30rpx; text-align: center; box-sizing: border-box;
+}
+.ef-back { transform: rotateY(180deg); justify-content: flex-start; padding-top: 40rpx; }
+.ef-word { font-size: 60rpx; font-weight: 700; color: var(--color-text); letter-spacing: 1rpx; }
+.ef-pron { display: flex; align-items: center; gap: 10rpx; margin-top: 14rpx; }
+.ef-phon { font-size: var(--font-md); color: var(--color-text-hint); font-style: italic; }
+.ef-spk { opacity: .6; }
+.ef-syl { margin-top: 8rpx; font-size: var(--font-md); }
+.syl-a { font-weight: 700; color: #334155; }
+.syl-b { font-weight: 700; color: var(--color-primary); }
+.syl-dot { opacity: .4; margin: 0 4rpx; }
+.ef-tag { font-size: 20rpx; color: #fff; background: var(--color-primary); border-radius: 8rpx; padding: 4rpx 16rpx; letter-spacing: 4rpx; }
+.ef-mean { font-size: 34rpx; font-weight: 700; color: var(--color-text); margin-top: 16rpx; line-height: 1.7; }
+.ef-ety { display: flex; align-items: center; gap: 10rpx; margin-top: 12rpx; }
+.ef-ety-l { font-size: 20rpx; color: #fff; background: #9CA3AF; border-radius: 6rpx; padding: 2rpx 10rpx; }
+.ef-ety-t { font-size: 22rpx; color: var(--color-text-secondary); }
+.ef-ex { margin-top: 20rpx; width: 100%; background: var(--color-bg); border-radius: 14rpx; padding: 16rpx 20rpx; box-sizing: border-box; }
+.ef-ex-en { display: block; font-size: var(--font-sm); color: var(--color-text-secondary); line-height: 1.9; font-style: italic; }
+.ef-ex-zh { display: block; font-size: var(--font-xs); color: var(--color-text-hint); margin-top: 6rpx; }
+.ef-hint { position: absolute; bottom: 20rpx; left: 0; right: 0; font-size: 20rpx; color: var(--color-text-placeholder); letter-spacing: 1rpx; }
+.exam-actions { display: flex; gap: 16rpx; padding: 16rpx 40rpx 10rpx; flex-shrink: 0; }
+.ea-no { flex: 0 0 40%; height: 96rpx; border-radius: 48rpx; display: flex; align-items: center; justify-content: center; background: var(--color-card); color: var(--color-text-secondary); font-size: 30rpx; font-weight: 700; border: 3rpx solid #E7E9F2; box-sizing: border-box; }
+.ea-yes { flex: 1; height: 96rpx; border-radius: 48rpx; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); color: #fff; font-size: 30rpx; font-weight: 800; letter-spacing: 3rpx; box-shadow: 0 10px 26px rgba(79,70,229,.35); box-sizing: border-box; }
+.exam-skip { text-align: center; font-size: var(--font-sm); color: var(--color-text-hint); padding: 0 24rpx 14rpx; flex-shrink: 0; }
+.exam-skip:active { color: var(--color-primary); }
+
+.theme-dark .ef-face { box-shadow: 0 18px 44px rgba(0,0,0,.4); }
+.theme-dark .ef-ex { background: var(--color-bg); }
+.theme-dark .ea-no { background: var(--color-card); border-color: var(--color-border); color: var(--color-text-secondary); }

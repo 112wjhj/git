@@ -21,6 +21,7 @@ const FILES = [
   'gaozhikao',  'gaozhikao_examples',
   'zhongkao',   'zhongkao_examples',
   'xiaoxue',    'xiaoxue_examples',
+  'xiaoxue_core', 'xiaoxue_core_examples',
   'pets3',
   'zhuanshengben','zhuanshengben_examples',
   'xuewei',     'xuewei_examples',

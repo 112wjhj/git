@@ -20,12 +20,18 @@
 
   <!-- ★ concept v4：卡片即物件（正面词 / 背面释义，左缘七个缺口 = 七遍进度，手势优先） -->
   <view class="deck-zone" wx:if="{{!showFinish && currentWord}}">
+          <block wx:if="{{chopShow}}">
+        <view class="shard s1"></view><view class="shard s2"></view><view class="shard s3"></view>
+        <view class="shard s4"></view><view class="shard s5"></view><view class="shard s6"></view>
+        <view class="shard s7"></view><view class="shard s8"></view>
+      </block>
+
     <view class="deck-under u2"></view>
     <view class="deck-under u1"></view>
 
     <!-- 作答飞出的结果章 -->
     <view class="fly-label {{flyShow ? 'show' : ''}}">
-      <text class="{{flyOk ? 'ok' : 'no'}}">{{flyOk ? '记住了' : '不熟'}}</text>
+      <text class="{{flyChop ? 'chop' : (flyOk ? 'ok' : 'no')}}">{{flyChop ? '已认识 ✓' : (flyOk ? '记住了' : '不熟')}}</text>
     </view>
 
     <view class="flashcard {{flipped ? 'flipped' : ''}}"
@@ -58,12 +64,13 @@
           <view class="fspk pressable" hover-class="hv-press" catchtap="onPlaySound">
             <image class="icon-repl fspk-icon" src="/images/icons/speaker.png" mode="aspectFit" />
           </view>
-          <text class="fhint">轻点翻面 · 左右滑动作答</text>
+          <text class="fhint">轻点翻面 · 上滑认识 · 左右滑作答</text>
         </view>
 
         <!-- ===== 背面：释义 + 例句 + 三个功能钮（翻面即现） ===== -->
         <view class="fc-face fc-back">
-          <view class="notch {{item.p ? 'passed' : ''}}" wx:for="{{notches}}" wx:key="i" style="margin-top: {{item.i * 88}}rpx"></view>
+          <!-- ★ 翻面后缺口应在右缘（实体卡翻面的物理直觉） -->
+          <view class="notch notch-r {{item.p ? 'passed' : ''}}" wx:for="{{notches}}" wx:key="i" style="margin-top: {{item.i * 88}}rpx"></view>
           <view class="prev-arrow pressable" hover-class="hv-press" catchtap="onPeekPrev">
             <image class="icon-repl prev-arrow-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />
           </view>

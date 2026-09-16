@@ -1,0 +1,686 @@
+{
+ "words": [
+  {
+   "word": "mum",
+   "meaning": "n. 菊花, 沉默"
+  },
+  {
+   "word": "pencil box",
+   "meaning": "铅笔盒"
+  },
+  {
+   "word": "grandpa",
+   "meaning": "n. 爷爷；外公"
+  },
+  {
+   "word": "baby brother",
+   "meaning": "弟弟"
+  },
+  {
+   "word": "Chinese book",
+   "meaning": "语文书"
+  },
+  {
+   "word": "English book",
+   "meaning": "英语书"
+  },
+  {
+   "word": "football player",
+   "meaning": "足球运动员"
+  },
+  {
+   "word": "glasses",
+   "meaning": "n.眼镜"
+  },
+  {
+   "word": "help yourself",
+   "meaning": "请自便；随便吃"
+  },
+  {
+   "word": "living room",
+   "meaning": "客厅"
+  },
+  {
+   "word": "maths book",
+   "meaning": "数学书"
+  },
+  {
+   "word": "noodles",
+   "meaning": "面条"
+  },
+  {
+   "word": "so much",
+   "meaning": "这么多"
+  },
+  {
+   "word": "storybook",
+   "meaning": "n. 故事书,小说"
+  },
+  {
+   "word": "teacher's desk",
+   "meaning": "讲台"
+  },
+  {
+   "word": "wow",
+   "meaning": "n.叫声,哄动一时的人物"
+  },
+  {
+   "word": "art room",
+   "meaning": "美术教室"
+  },
+  {
+   "word": "be careful",
+   "meaning": "小心"
+  },
+  {
+   "word": "come on",
+   "meaning": "加油；快点"
+  },
+  {
+   "word": "computer room",
+   "meaning": "计算机房"
+  },
+  {
+   "word": "English class",
+   "meaning": "英语课"
+  },
+  {
+   "word": "first floor",
+   "meaning": "一楼"
+  },
+  {
+   "word": "get up",
+   "meaning": "起床"
+  },
+  {
+   "word": "go home",
+   "meaning": "回家"
+  },
+  {
+   "word": "go to bed",
+   "meaning": "上床睡觉"
+  },
+  {
+   "word": "go to school",
+   "meaning": "去上学"
+  },
+  {
+   "word": "green beans",
+   "meaning": "青豆"
+  },
+  {
+   "word": "how about",
+   "meaning": "……怎么样"
+  },
+  {
+   "word": "how much",
+   "meaning": "多少钱"
+  },
+  {
+   "word": "hurry up",
+   "meaning": "快点"
+  },
+  {
+   "word": "just a minute",
+   "meaning": "稍等一会儿"
+  },
+  {
+   "word": "music class",
+   "meaning": "音乐课"
+  },
+  {
+   "word": "music room",
+   "meaning": "音乐教室"
+  },
+  {
+   "word": "New York",
+   "meaning": "纽约"
+  },
+  {
+   "word": "next to",
+   "meaning": "紧挨着；在……旁边"
+  },
+  {
+   "word": "o'clock",
+   "meaning": "……点钟"
+  },
+  {
+   "word": "of course",
+   "meaning": "当然"
+  },
+  {
+   "word": "PE class",
+   "meaning": "体育课"
+  },
+  {
+   "word": "second floor",
+   "meaning": "二楼"
+  },
+  {
+   "word": "Singapore",
+   "meaning": "n.新加坡(东南亚国家)"
+  },
+  {
+   "word": "teacher's office",
+   "meaning": "教师办公室"
+  },
+  {
+   "word": "try on",
+   "meaning": "试穿"
+  },
+  {
+   "word": "yum",
+   "meaning": "int.极好的,妙的,美味的,滋味好的"
+  },
+  {
+   "word": "are not",
+   "meaning": "不是"
+  },
+  {
+   "word": "aren't",
+   "meaning": "不是"
+  },
+  {
+   "word": "do homework",
+   "meaning": "做作业"
+  },
+  {
+   "word": "do kung fu",
+   "meaning": "练功夫"
+  },
+  {
+   "word": "draw cartoons",
+   "meaning": "画卡通画"
+  },
+  {
+   "word": "go boating",
+   "meaning": "去划船"
+  },
+  {
+   "word": "ice cream",
+   "meaning": "冰淇淋"
+  },
+  {
+   "word": "in front of",
+   "meaning": "在……前面"
+  },
+  {
+   "word": "kung fu",
+   "meaning": "功夫"
+  },
+  {
+   "word": "lots of",
+   "meaning": "许多"
+  },
+  {
+   "word": "Ms",
+   "meaning": "Montserrat,蒙塞拉特岛; Military…"
+  },
+  {
+   "word": "no problem",
+   "meaning": "没问题"
+  },
+  {
+   "word": "play basketball",
+   "meaning": "打篮球"
+  },
+  {
+   "word": "play football",
+   "meaning": "踢足球"
+  },
+  {
+   "word": "play ping-pong",
+   "meaning": "打乒乓球"
+  },
+  {
+   "word": "play sports",
+   "meaning": "进行体育运动"
+  },
+  {
+   "word": "play the pipa",
+   "meaning": "弹琵琶"
+  },
+  {
+   "word": "read books",
+   "meaning": "读书"
+  },
+  {
+   "word": "sing English songs",
+   "meaning": "唱英文歌"
+  },
+  {
+   "word": "speak English",
+   "meaning": "说英语"
+  },
+  {
+   "word": "wash my clothes",
+   "meaning": "洗我的衣服"
+  },
+  {
+   "word": "watch TV",
+   "meaning": "看电视"
+  },
+  {
+   "word": "water bottle",
+   "meaning": "水瓶"
+  },
+  {
+   "word": "we will",
+   "meaning": "我们将"
+  },
+  {
+   "word": "we'll",
+   "meaning": "我们将"
+  },
+  {
+   "word": "a few",
+   "meaning": "一些"
+  },
+  {
+   "word": "a.m.",
+   "meaning": "上午"
+  },
+  {
+   "word": "bunny",
+   "meaning": "n.小兔子(儿童对兔子的昵称)"
+  },
+  {
+   "word": "clean my room",
+   "meaning": "打扫我的房间"
+  },
+  {
+   "word": "climbing",
+   "meaning": "adj.攀登的,上升的"
+  },
+  {
+   "word": "dancing",
+   "meaning": "n.舞蹈"
+  },
+  {
+   "word": "do morning exercises",
+   "meaning": "做早操"
+  },
+  {
+   "word": "doing morning exercises",
+   "meaning": "正在做早操"
+  },
+  {
+   "word": "each other",
+   "meaning": "互相"
+  },
+  {
+   "word": "eat breakfast",
+   "meaning": "吃早饭"
+  },
+  {
+   "word": "eat dinner",
+   "meaning": "吃晚饭"
+  },
+  {
+   "word": "eating",
+   "meaning": "n.吃,食物"
+  },
+  {
+   "word": "eating lunch",
+   "meaning": "正在吃午饭"
+  },
+  {
+   "word": "go for a walk",
+   "meaning": "去散步"
+  },
+  {
+   "word": "go on a picnic",
+   "meaning": "去野餐"
+  },
+  {
+   "word": "go shopping",
+   "meaning": "去购物"
+  },
+  {
+   "word": "go swimming",
+   "meaning": "去游泳"
+  },
+  {
+   "word": "good job",
+   "meaning": "做得好"
+  },
+  {
+   "word": "have ... class",
+   "meaning": "上……课"
+  },
+  {
+   "word": "have a look",
+   "meaning": "看一看"
+  },
+  {
+   "word": "having ... class",
+   "meaning": "正在上……课"
+  },
+  {
+   "word": "jumping",
+   "meaning": "adj.跳跃的"
+  },
+  {
+   "word": "keep to the right",
+   "meaning": "靠右走"
+  },
+  {
+   "word": "keep your desk clean",
+   "meaning": "保持你的课桌干净"
+  },
+  {
+   "word": "listening to music",
+   "meaning": "正在听音乐"
+  },
+  {
+   "word": "look for",
+   "meaning": "寻找"
+  },
+  {
+   "word": "make a snowman",
+   "meaning": "堆雪人"
+  },
+  {
+   "word": "National Day",
+   "meaning": "国庆日"
+  },
+  {
+   "word": "p.m.",
+   "meaning": "下午"
+  },
+  {
+   "word": "pick apples",
+   "meaning": "摘苹果"
+  },
+  {
+   "word": "playing",
+   "meaning": "玩；演奏"
+  },
+  {
+   "word": "reading a book",
+   "meaning": "正在读书"
+  },
+  {
+   "word": "RSVP",
+   "meaning": "Reply,if you please,请回复"
+  },
+  {
+   "word": "sports meet",
+   "meaning": "运动会"
+  },
+  {
+   "word": "sushi",
+   "meaning": "寿司"
+  },
+  {
+   "word": "take a dancing class",
+   "meaning": "上舞蹈课"
+  },
+  {
+   "word": "take turns",
+   "meaning": "轮流"
+  },
+  {
+   "word": "talk quietly",
+   "meaning": "小声说话"
+  },
+  {
+   "word": "the Great Wall",
+   "meaning": "长城"
+  },
+  {
+   "word": "twenty-third",
+   "meaning": "第二十三"
+  },
+  {
+   "word": "Canberra",
+   "meaning": "n.堪培拉(澳大利亚首都)"
+  },
+  {
+   "word": "comic book",
+   "meaning": "漫画书"
+  },
+  {
+   "word": "count to ten",
+   "meaning": "数到十"
+  },
+  {
+   "word": "gave",
+   "meaning": "vbl.give的过去式"
+  },
+  {
+   "word": "get together",
+   "meaning": "聚会"
+  },
+  {
+   "word": "GPS",
+   "meaning": "全球定位系统"
+  },
+  {
+   "word": "head teacher",
+   "meaning": "校长"
+  },
+  {
+   "word": "hiking",
+   "meaning": "n.徒步旅行"
+  },
+  {
+   "word": "mice",
+   "meaning": "n.pl.老鼠"
+  },
+  {
+   "word": "Mid-Autumn Festival",
+   "meaning": "中秋节"
+  },
+  {
+   "word": "Mrs",
+   "meaning": "Muzzle Reference Sight,炮口基…"
+  },
+  {
+   "word": "Munich",
+   "meaning": "n.慕尼黑(德国城市,巴伐利亚州首府)"
+  },
+  {
+   "word": "next week",
+   "meaning": "下周"
+  },
+  {
+   "word": "on foot",
+   "meaning": "步行"
+  },
+  {
+   "word": "Papa Westray",
+   "meaning": "帕帕韦斯特雷岛"
+  },
+  {
+   "word": "pay attention to",
+   "meaning": "注意"
+  },
+  {
+   "word": "pen pal",
+   "meaning": "笔友"
+  },
+  {
+   "word": "police officer",
+   "meaning": "警察"
+  },
+  {
+   "word": "post office",
+   "meaning": "邮局"
+  },
+  {
+   "word": "see a doctor",
+   "meaning": "看病"
+  },
+  {
+   "word": "see a film",
+   "meaning": "看电影"
+  },
+  {
+   "word": "slow down",
+   "meaning": "慢下来"
+  },
+  {
+   "word": "stuck",
+   "meaning": "vbl.stick的过去式和过去分词"
+  },
+  {
+   "word": "take a deep breath",
+   "meaning": "深呼吸"
+  },
+  {
+   "word": "take a trip",
+   "meaning": "去旅行"
+  },
+  {
+   "word": "traffic lights",
+   "meaning": "交通灯"
+  },
+  {
+   "word": "word book",
+   "meaning": "单词书"
+  },
+  {
+   "word": "ate",
+   "meaning": "vbl.吃 Automatic Test Equip…"
+  },
+  {
+   "word": "bigger",
+   "meaning": "adj.大的,长大的"
+  },
+  {
+   "word": "bought",
+   "meaning": "vbl.buy的过去式和过去分词adj.买来的"
+  },
+  {
+   "word": "cleaned",
+   "meaning": "打扫（clean 的过去式）"
+  },
+  {
+   "word": "dining hall",
+   "meaning": "餐厅"
+  },
+  {
+   "word": "drank",
+   "meaning": "vbl.drink的过去式"
+  },
+  {
+   "word": "faster",
+   "meaning": "adj.更快的"
+  },
+  {
+   "word": "go cycling",
+   "meaning": "去骑车"
+  },
+  {
+   "word": "had",
+   "meaning": "vbl.have 的过去式和过去分词 conj.有"
+  },
+  {
+   "word": "had a cold",
+   "meaning": "感冒了"
+  },
+  {
+   "word": "heavier",
+   "meaning": "adj.沉重的,巨大的"
+  },
+  {
+   "word": "ice-skate",
+   "meaning": "滑冰"
+  },
+  {
+   "word": "Labour Day",
+   "meaning": "劳动节"
+  },
+  {
+   "word": "laughed",
+   "meaning": "笑（laugh 的过去式）"
+  },
+  {
+   "word": "licked",
+   "meaning": "舔（lick 的过去式）"
+  },
+  {
+   "word": "look up",
+   "meaning": "查阅"
+  },
+  {
+   "word": "older",
+   "meaning": "adj.年长的"
+  },
+  {
+   "word": "rode",
+   "meaning": "vbl.ride的过去式"
+  },
+  {
+   "word": "shorter",
+   "meaning": "更矮的；更短的"
+  },
+  {
+   "word": "slept",
+   "meaning": "vbl.sleep的过去式和过去分词"
+  },
+  {
+   "word": "smaller",
+   "meaning": "更小的"
+  },
+  {
+   "word": "smarter",
+   "meaning": "更聪明的"
+  },
+  {
+   "word": "stayed",
+   "meaning": "停留（stay 的过去式）"
+  },
+  {
+   "word": "taller",
+   "meaning": "更高的"
+  },
+  {
+   "word": "thinner",
+   "meaning": "n.稀释剂"
+  },
+  {
+   "word": "took",
+   "meaning": "vbl.take的过去式"
+  },
+  {
+   "word": "took pictures",
+   "meaning": "拍照片"
+  },
+  {
+   "word": "Turpan",
+   "meaning": "吐鲁番(旧译Turfan)"
+  },
+  {
+   "word": "washed",
+   "meaning": "adj.洗过的"
+  },
+  {
+   "word": "watched",
+   "meaning": "看（watch 的过去式）"
+  },
+  {
+   "word": "went",
+   "meaning": "vbl.go的过去式"
+  },
+  {
+   "word": "went camping",
+   "meaning": "去野营"
+  },
+  {
+   "word": "went fishing",
+   "meaning": "去钓鱼"
+  },
+  {
+   "word": "woke",
+   "meaning": "vbl.wake的过去式和过去分词"
+  },
+  {
+   "word": "younger",
+   "meaning": "n.年纪较小者"
+  }
+ ],
+ "batchWords": 10,
+ "maxWords": 150
+}

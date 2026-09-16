@@ -26,6 +26,7 @@
     <text class="batch-btn" bindtap="onSelectAll">全选</text>
     <text class="batch-divider">|</text>
     <text class="batch-btn" bindtap="onClearAll">清空</text>
+    <text class="batch-hint">点释义可遮蔽 / 显示</text>
   </view>
 
   <!-- 单词列表 -->
@@ -41,7 +42,7 @@
       <view class="word-item {{item.selected ? 'selected' : ''}}" wx:for="{{visibleList}}" wx:key="vIndex" bindtap="onToggleWord" data-vidx="{{item.vIndex}}" hover-class="word-item-hover">
         <view class="word-info">
           <text class="word-text">{{item.word}}<image wx:if="{{item.marked}}" class="icon-repl word-marked-ico" src="/images/icons/bookmark.png" mode="aspectFit" /><text class="frq-badge {{item.frqCls}}">{{item.frqText}}</text></text>
-          <text class="word-meaning">{{item.meaning}}</text>
+          <text class="word-meaning {{meaningsHidden ? 'masked' : ''}}" catchtap="onToggleMeanings">{{meaningsHidden ? '· · · · ·' : item.meaning}}</text>
         </view>
         <view class="word-pool-btn {{item.inPool ? 'active' : ''}}" wx:if="{{poolMode}}" catchtap="onTogglePool" data-vidx="{{item.vIndex}}">{{item.inPool ? '已入池' : '标未掌握'}}</view>
         <view class="word-checkbox {{item.selected ? 'checked' : ''}}">

@@ -74,8 +74,7 @@
   <!-- 双列词表（搜索时隐藏，显示搜索结果） -->
   <scroll-view class="wlist" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!quickMode && !searching && words.length > 0}}" bindscrolltolower="onMasteredScrollLower">
     <view class="w-row" wx:for="{{words}}" wx:for-item="w" wx:for-index="i" wx:key="idx">
-        <text class="w-idx">{{w.idx}}</text>
-      <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
+        <view class="w-word-col {{showWord ? '' : 'hide'}} {{!showMeaning ? 'full' : ''}}">
         <view class="w-word-wrap" bindtap="onExpand" data-idx="{{i}}" data-real-idx="{{w._realIdx}}" data-word="{{w.word}}">
       <!-- pin 为标记指示（点击切换用行右侧按钮）；全部模式下显示份标签 -->
       <image class="icon-repl w-mark" src="/images/icons/pin.png" mode="aspectFit" wx:if="{{w.marked}}" />
@@ -105,8 +104,8 @@
         </view>
       </view>
       <!-- ★ 行右侧按钮：已认识行显示「移出」（撤销记录），其余行为标记/取消标记 -->
-      <view class="w-mark-btn on" wx:if="{{w.known}}" catchtap="onRemoveKnown" data-idx="{{i}}">移出</view>
-      <view class="w-mark-btn {{w.marked ? 'on' : ''}}" wx:else catchtap="onToggleMarkRow" data-idx="{{i}}">{{w.marked ? '已标记' : '标记'}}</view>
+      <view class="w-mark-btn on" wx:if="{{w.known}}" catchtap="onRemoveKnown" data-idx="{{i}}">移出难词本</view>
+      <view class="w-mark-btn {{w.marked ? 'on' : ''}}" wx:else catchtap="onToggleMarkRow" data-idx="{{i}}">{{w.marked ? '已在难词本' : '加入难词本'}}</view>
     </view>
     <!-- ★ 加载进度脚标：分页渲染可见化（上滑到底自动追加下一页） -->
     <view class="w-foot" wx:if="{{scopeTotal > 0}}">

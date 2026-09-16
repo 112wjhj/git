@@ -31,7 +31,8 @@ Page({
     selectedCount: 0,
     poolMode: false,             // ★ 是否显示"标为语境未掌握"按钮（仅 practice 模式）
     safeAreaBottom: 0,
-    emptyHint: ''
+    emptyHint: '',
+    meaningsHidden: false        // ★ 点释义全局遮蔽/显示（true=全部隐藏，显示 ·····）
   },
 
   _allWords: [],
@@ -153,10 +154,16 @@ Page({
 
       var markedCount = self._countMarkedWords(self._bankId)
       tabList.push({ key: 'marked', label: '难词本', count: markedCount })
+
+      var knownCount = self._countKnownWords(self._bankId)
+      tabList.push({ key: 'known', label: '我认识的词', count: knownCount })
     } else {
       // 普通模式（AI短文）/ 语境练习场·跨词库模式：今日所学 + 各词库（词库 tab 展示该词库全部单词，已学在前）
       var todayCount2 = self._countTodayWords()
       tabList.push({ key: 'today', label: '今日所学', count: todayCount2 })
+
+      var knownAll = self._countKnownWords('')
+      tabList.push({ key: 'known', label: '我认识的词', count: knownAll })
 
       var plans = self._scopePlans('')
       plans.forEach(function (p) {
@@ -206,6 +213,57 @@ Page({
     return count
   },
 
+  _countKnownWords(bankId) {
+    var plans = this._scopePlans(bankId)
+    var count = 0
+    for (var i = 0; i < plans.length; i++) {
+      var progress = dataManager.getProgress(plans[i].bankId)
+      for (var wordId in progress) {
+        if (progress[wordId] && progress[wordId].known) count++
+      }
+    }
+    return count
+  },
+
+  /** ★ 我认识的词：学习页点「斩」归入的词（wp.known = true） */
+  _loadKnownWords(bankId) {
+    var self = this
+    var plans = this._scopePlans(bankId)
+    var words = []
+    plans.forEach(function (p) {
+      var bk = p.bankId
+      var progress = dataManager.getProgress(bk)
+      var wordMap = {}
+      try {
+        var bankObj = bankStorage.readBank(bk)
+        ;((bankObj && bankObj.words) || []).forEach(function (w) { wordMap[w.id] = w })
+      } catch (e) {}
+      try {
+        ;(dataManager.getUnknownWords(bk) || []).forEach(function (w) { if (!wordMap[w.id]) wordMap[w.id] = w })
+      } catch (e) {}
+      for (var wordId in progress) {
+        var wp = progress[wordId]
+        if (!wp || !wp.known) continue
+        var w = wordMap[wordId]
+        if (!w) continue
+        words.push({
+          word: w.word,
+          meaning: w.meaning || '',
+          phonetic: w.phonetic || '',
+          known: true,
+          selected: !!self._selectedSet[(w.word || '').toLowerCase()],
+          inPool: self._inPoolOf(bk, w.word),
+          frq: w.frq || 3,
+          sortTime: wp.firstStudyAt || 0,
+          _bank: bk
+        })
+      }
+    })
+    words.sort(function (a, b) { return b.sortTime - a.sortTime })
+    self._allWords = words
+    self._updateDisplay()
+  },
+
   _countBankLearned(bankId) {
     var progress = dataManager.getProgress(bankId)
     var count = 0
@@ -229,6 +287,8 @@ Page({
       this._loadAllBankWords(this._bankId)
     } else if (key === 'marked') {
       this._loadMarkedWords(this._mode === 'practice' && !this._multiPractice ? this._bankId : '')
+    } else if (key === 'known') {
+      this._loadKnownWords(this._mode === 'practice' && !this._multiPractice ? this._bankId : '')
     } else if (key.indexOf('bank_') === 0) {
       this._openBankTab(key.substring(5))
     }
@@ -504,6 +564,11 @@ Page({
   },
 
   // ====== 勾选 ======
+
+  /** ★ 点释义：全局切换 遮住/显示 所有单词的释义（不用去顶部找开关） */
+  onToggleMeanings() {
+    this.setData({ meaningsHidden: !this.data.meaningsHidden })
+  },
 
   onToggleWord(e) {
     // ★ 虚拟列表版：wxml 传 vidx（_filteredWords 真实下标）

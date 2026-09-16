@@ -15,6 +15,7 @@ Page({
     activeCat: 'all',     // ★ 当前选中的分类 key（'all'=全部）
     catTabs: [],          // ★ 顶部分类标签（全部 + 各分类）
     studyingBanks: [],
+    studyingExpanded: false,   // ★ 学习中词库默认收起，点头部展开
     // 导入导出
     showExportPanel: false,
     showImportPanel: false,
@@ -118,6 +119,11 @@ Page({
   },
 
   /** ★ 点击顶部分类标签：只看该分类的词库 */
+  /** ★ 学习中词库：默认收起，点头部的展开/收起 */
+  onToggleStudying() {
+    this.setData({ studyingExpanded: !this.data.studyingExpanded })
+  },
+
   onSelectCat(e) {
     const cat = e.currentTarget.dataset.cat || 'all'
     const displayGroups = cat === 'all'
@@ -129,8 +135,31 @@ Page({
   onSelectBank(e) {
     const bankId = e.currentTarget.dataset.bankid
     if (!bankId) return
-    wx.navigateTo({
-      url: '/' + wordBanks.getBankPkg(bankId) + '/pages/exam/exam?bankId=' + bankId
+    wx.showActionSheet({
+      itemList: ['直接开始学习', '先筛选认识的词'],
+      success: (res) => {
+        if (res.tapIndex === 1) {
+          // 先筛选：进入选词测试，不认识的词才进学习计划
+          wx.navigateTo({
+            url: '/' + wordBanks.getBankPkg(bankId) + '/pages/exam/exam?bankId=' + bankId
+          })
+          return
+        }
+        // 直接开始：全量词直接建计划（已认识的词自动排除）
+        const examEngine = require('../../services/examEngine')
+        wx.showLoading({ title: '准备词库...', mask: true })
+        examEngine.startBankDirectly(bankId).then((r) => {
+          wx.hideLoading()
+          if (!r.success) {
+            wx.showToast({ title: r.error || '无法开始', icon: 'none' })
+            return
+          }
+          wx.redirectTo({ url: '/' + wordBanks.getBankPkg(bankId) + '/pages/study/study?part=1' })
+        }).catch(() => {
+          wx.hideLoading()
+          wx.showToast({ title: '准备失败，请重试', icon: 'none' })
+        })
+      }
     })
   },
 

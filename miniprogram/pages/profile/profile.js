@@ -961,9 +961,6 @@ onExportBank() {
         ctx.stroke()
       }
 
-      // 未来：一整圈淡底
-      if (today > 0 && today < N) seg(today + 1, N, '#E9EBF2')
-
       // 已学 / 补签：连续的日子合并成一段真圆弧
       var runFrom = 0, runColor = ''
       for (var d = 1; d <= N; d++) {
@@ -978,19 +975,21 @@ onExportBank() {
       }
       if (runColor) seg(runFrom, N, runColor)
 
-      // 今天：弧上发光点
-      if (today > 0) {
-        var mid = -Math.PI / 2 + (today - 0.5) * 2 * Math.PI / N
-        var mx = cx + R * Math.cos(mid)
-        var my = cy + R * Math.sin(mid)
+      // 今天：本段弧加宽发光（不再画独立圆点）
+      if (today > 0 && byDay[today] && byDay[today].hasStudy) {
+        var ta0 = -Math.PI / 2 + (today - 1) * 2 * Math.PI / N
+        var ta1 = -Math.PI / 2 + today * 2 * Math.PI / N
         ctx.beginPath()
-        ctx.arc(mx, my, SW * 0.55, 0, Math.PI * 2)
-        ctx.fillStyle = '#4F46E5'
-        ctx.fill()
+        ctx.arc(cx, cy, R, ta0, ta1)
+        ctx.strokeStyle = 'rgba(79,70,229,0.22)'
+        ctx.lineWidth = SW + 10
+        ctx.lineCap = 'round'
+        ctx.stroke()
         ctx.beginPath()
-        ctx.arc(mx, my, SW * 0.55 + 3, 0, Math.PI * 2)
-        ctx.strokeStyle = 'rgba(79,70,229,.28)'
-        ctx.lineWidth = 3
+        ctx.arc(cx, cy, R, ta0, ta1)
+        ctx.strokeStyle = '#4F46E5'
+        ctx.lineWidth = SW + 2
+        ctx.lineCap = 'round'
         ctx.stroke()
       }
     })

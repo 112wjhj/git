@@ -2,7 +2,8 @@
 const dataManager = require('./dataManager')
 
 const BANK_META = [
-  { id: 'xiaoxue',       name: '小学核心词',   count: 2577, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
+  { id: 'xiaoxue_core',  name: '小学英语 · 核心词（不含词组）', count: 672, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
+  { id: 'xiaoxue',       name: '小学英语 · 人教版教材（三年级起点）', count: 818, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
   { id: 'yilin',         name: '译林牛津版初中英语', count: 2048, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
   { id: 'zhongkao',      name: '中考核心词',  count: 2016, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
   { id: 'gaokao',  name: '高考核心词', count: 3668, pkg: 'subpkg_bank2', cat: 'gaozhong' },
@@ -57,7 +58,7 @@ BANK_META.forEach(b => { PKG_MAP[b.id] = b.pkg })
 var BANK_VERSIONS = {
   'zhongkao': 2,
   'gaozhikao': 2,
-  'xiaoxue': 2,
+  'xiaoxue': 3,     // ★ 3：内容整体换成人教版教材词表（818），老缓存必须重下
   'b1': 2,
   'pets3': 2,
   'ky': 2,
@@ -65,7 +66,7 @@ var BANK_VERSIONS = {
 var BANK_NEW_WORDS = {
   'zhongkao': 400,
   'gaozhikao': 590,
-  'xiaoxue': 158,
+  'xiaoxue': 0,
   'b1': 159,
   'pets3': 31,
   'ky': 2183,
@@ -87,7 +88,7 @@ const FILE_MAP_KEY = 'qb_cloud_file_map'
 const BUCKET_TAG = '636c-cloud1-d8gj73kil262dd09a-1440357107'
 const ENV_ID = 'cloud1-d8gj73kil262dd09a'
 
-const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan', 'awl', 'bnc3000', 'oxford3000', 'coca20000', 'kydg', 'bswx']
+const ALL_BANK_IDS = ['_index', 'cet4', 'cet6', 'gaokao', 'ky', 'zhuanba', 'zhuansi', 'ielts', 'toefl', 'b1', 'b2', 'c1', 'c2', 'zhongkao', 'gaozhikao', 'zhuanshengben', 'xiaoxue', 'xiaoxue_core', 'xuewei', 'pets3', 'taoran', 'pte', 'yilin', 'quanya', 'liuxiaoyan', 'awl', 'bnc3000', 'oxford3000', 'coca20000', 'kydg', 'bswx']
 const EXAMPLE_BANK_IDS = ALL_BANK_IDS.filter(id => id !== '_index')
 // 公共例句文件 key（单独存储，多词库共享）
 const COMMON_EXAMPLES_KEY = '_common_examples'

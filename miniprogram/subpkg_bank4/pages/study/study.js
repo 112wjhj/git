@@ -291,8 +291,9 @@ Page({
     const shuffleTrack = dataManager.isCurrentTrackShuffle()
     const partWords = (words || []).filter(w => {
       if (w.part !== part) return false
+      const wp = progress && progress[w.id]
+      if (wp && wp.known) return false
       if (shuffleTrack) {
-        const wp = progress && progress[w.id]
         if (wp && wp.stage >= 2) return false
       }
       return true
@@ -1012,6 +1013,47 @@ Page({
     this.onRemember()
   },
 
+  /** ★ 上滑认识：卡片碎裂飞散 → 归入「我认识的词」（known 标记），随后照常推进 */
+  onChopWord() {
+    if (this._advancing) return
+    if (this._jumpFromCursor !== undefined) { this._restoreAfterJump(); return }
+    if (!this.data.currentWord) return
+    var self = this
+    this._advancing = true
+    this._flyChop = true
+    // 第一段：卡片上抛淡出（碎裂前摇）
+    this.setData({
+      chopShow: true,
+      dragStyle: 'transform: translateY(-560px) rotate(-9deg) scale(0.88); opacity: 0; transition: transform .5s ease-in, opacity .5s ease-in;'
+    })
+    setTimeout(function () {
+      // 第二段：清场 → 落库 → 推进下一个词
+      self.setData({ chopShow: false, dragStyle: '' })
+      self._commitChop()
+      self._advancing = false
+      self.onRemember()
+    }, 520)
+  },
+
+  /** 斩的落库：known 标记 + 连过计数（在飞出动画结束后执行） */
+  _commitChop() {
+    var w = this.data.currentWord
+    if (w && w.id) {
+      this._currentRating = 1
+      try {
+        var progress = dataManager.getProgress()
+        var wp = progress[w.id]
+        if (wp) {
+          wp.known = true
+          wp.consecutivePass = (wp.consecutivePass || 0) + 1
+          dataManager.saveProgress(progress)
+        }
+      } catch (e) {}
+      wx.showToast({ title: '已归入我认识的词', icon: 'none', duration: 1200 })
+      this._wordShowTime = Date.now()
+    }
+  },
+
   onRemember() {
     // ★ 修复（审计 UI域 G7）：防连点——快速双击会连跳两个词（中间词被跳过）
     if (this._advancing) return
@@ -1696,7 +1738,7 @@ Page({
   onCardTouchStart(e) {
     var t = e.touches && e.touches[0]
     if (!t) return
-    this._cardDrag = { x: t.clientX, dx: 0, active: true }
+    this._cardDrag = { x: t.clientX, y: t.clientY, dx: 0, dy: 0, active: true }
   },
 
   onCardTouchMove(e) {
@@ -1704,6 +1746,16 @@ Page({
     var t = e.touches && e.touches[0]
     if (!d || !d.active || !t) return
     d.dx = t.clientX - d.x
+    d.dy = t.clientY - d.y
+    var upDrag = d.dy < -8   // 上滑：进入"认识"手势
+    if (upDrag) {
+      // 上滑预览：轻微上移+缩小，暗示碎裂即将发生
+      var k = Math.min(-d.dy / 170, 1)
+      this.setData({
+        dragStyle: 'transform: translateY(' + d.dy + 'px) scale(' + (1 - k * 0.06) + '); opacity: ' + (1 - k * 0.35) + ';'
+      })
+      return
+    }
     this.setData({
       dragX: d.dx,
       dragRot: Math.round(d.dx / 11),
@@ -1719,9 +1771,10 @@ Page({
     this._cardDrag = null
     if (d.dx > 85) { this._suppressTap = true; this.onAnswerOk() }
     else if (d.dx < -85) { this._suppressTap = true; this.onAnswerNo() }
+    else if (d.dy < -85) { this._suppressTap = true; this.onChopWord() }
     // ★ 只有真的拖动过才回位：原来每次 touchend 都 setData 一次，
     //   会和紧随其后的"翻面"那次 setData 撞在一起，导致第一次点卡片看不到翻转
-    else if (d.dx !== 0) this.setData({ dragX: 0, dragRot: 0, dragOpacity: 1, dragStyle: '' })
+    else if (d.dx !== 0 || d.dy !== 0) this.setData({ dragX: 0, dragRot: 0, dragOpacity: 1, dragStyle: '' })
   },
 
   onAnswerOk() { this._flyOut(true) },
@@ -1731,15 +1784,19 @@ Page({
   _flyOut(ok) {
     if (this._advancing) return
     var self = this
+    var chop = this._flyChop === true
+    this._flyChop = false
     this.setData({
       flyShow: true,
       flyOk: ok,
+      flyChop: chop,
       dragX: ok ? 200 : -200,
       dragRot: ok ? 10 : -10,
       dragOpacity: 0,
       dragStyle: 'transform: translateX(' + (ok ? 200 : -200) + 'px) rotate(' + (ok ? 10 : -10) + 'deg); opacity: 0;'
     })
     setTimeout(function () {
+      if (chop) self._commitChop()
       if (ok) self.onRemember(); else self.onUnfamiliar()
     }, 240)
   },

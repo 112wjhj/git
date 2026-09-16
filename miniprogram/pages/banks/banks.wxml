@@ -10,19 +10,21 @@
     >{{item.label}}</view>
   </scroll-view>
 
-  <!-- 学习中词库 -->
+  <!-- 学习中词库（默认收起，点头部展开） -->
   <view class="section" wx:if="{{studyingBanks.length > 0}}">
-    <view class="section-header">
+    <view class="section-header" bindtap="onToggleStudying">
       <view class="section-title"><image class="section-icon" src="/images/icons/book.png" mode="aspectFit" />学习中</view>
-      <text class="section-count">{{studyingBanks.length}} 个</text>
-      <text class="refresh-btn" bindtap="onRefreshBanks"><image class="btn-icon" src="/images/icons/refresh.png" mode="aspectFit" />刷新</text>
+      <view class="section-side">
+        <text class="section-count">{{studyingBanks.length}} 个</text>
+        <text class="refresh-btn" catchtap="onRefreshBanks"><image class="btn-icon" src="/images/icons/refresh.png" mode="aspectFit" />刷新</text>
+        <text class="section-arrow {{studyingExpanded ? 'open' : ''}}">▾</text>
+      </view>
     </view>
-    <view class="bank-grid">
+    <view class="bank-grid" wx:if="{{studyingExpanded}}">
       <view
         class="bank-card-studying"
         wx:for="{{studyingBanks}}"
         wx:key="bankId"
-        style="border-color:{{item.color}}; background:{{item.bg}}"
         data-bankid="{{item.bankId}}"
         data-bankname="{{item.bankName}}"
         bindtap="onStudyingBankTap"

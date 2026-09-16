@@ -5,7 +5,28 @@
   "setting": {
     "minified": true,
     "enhance": true,
-    "es6": true
+    "es6": true,
+    "minifyWXML": true
   },
-  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "folder",
+        "value": "design-preview"
+      },
+      {
+        "type": "folder",
+        "value": ".tcb_deploy"
+      },
+      {
+        "type": "suffix",
+        "value": ".pyc"
+      }
+    ]
+  }
 }

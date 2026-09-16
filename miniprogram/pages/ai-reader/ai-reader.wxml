@@ -26,8 +26,9 @@
       </view>
       <!-- ★ 纯装饰的散落词卡：不可点选，点它=去选词（真正选词在选词页） -->
       <view class="co-pool" wx:if="{{poolWords.length > 0}}" style="height: {{poolHeight}}rpx;" bindtap="onOpenWordPicker">
-        <view class="co-chip"
+        <view class="co-chip {{selectedMap[item.word] ? 'in' : ''}}"
               wx:for="{{poolWords}}" wx:key="word"
+              catchtap="onTogglePoolWord" data-word="{{item.word}}"
               style="left: {{item.poolLeft}}rpx; top: {{item.poolTop}}rpx; width: {{item.poolW}}rpx; transform: rotate({{item.poolRot}}deg);">
           <view class="co-chip-in" style="animation-delay: {{item.poolDelay}}ms;">
             <text class="co-chip-w">{{item.word}}</text>
@@ -35,7 +36,7 @@
           </view>
         </view>
       </view>
-      <view class="pool-hint" wx:if="{{poolHint}}">点词卡进入选词页 · 勾选在选词页完成</view>
+      <view class="pool-hint" wx:if="{{poolHint}}">点词卡直接选入 · 「去选词」可精细勾选</view>
     </view>
 
     <!-- ===== ② 文体风格：分组胶囊（点分组 → 下方半框网格选具体文体） ===== -->

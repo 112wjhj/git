@@ -625,3 +625,67 @@
   background: var(--color-warning-light);
   border-color: var(--color-warning-light);
 }
+
+
+/* ============================================
+   ★★ 方案A 精简改写：降噪不减功能 ★★
+   （后置规则覆盖同名旧样式：序号移除、层级收敛、元素安静化）
+   ============================================ */
+.w-idx { display: none; }
+
+/* 顶栏：切换胶囊安静化 */
+.wordlist-page .tg, .tg {
+  font-size: 22rpx;
+  padding: 6rpx 18rpx;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border-radius: 999rpx;
+}
+.tg.on {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+  font-weight: 700;
+}
+
+/* 筛选行：段选择安静化，速刷/自测弱化 */
+.ft {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+}
+.ft.on {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+  font-weight: 700;
+}
+.ft-quick, .ft-test {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+/* 份 chips：小一号 */
+.pt {
+  font-size: 23rpx;
+  padding: 8rpx 20rpx;
+}
+.pt-frq { font-size: 18rpx; }
+
+/* 词行：更轻的分隔与留白 */
+.w-row { padding: 16rpx 0; border-bottom: 1rpx solid var(--color-divider); }
+.w-divider { background: var(--color-divider); }
+
+/* 标记按钮：安静文字化（已标记给琥珀浅底） */
+.w-mark-btn {
+  padding: 6rpx 16rpx;
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+}
+.w-mark-btn.on {
+  color: var(--color-warning-deep);
+  background: var(--color-warning-light);
+}
+
+/* 释义主行略加重、其余更淡——拉开层次 */
+.w-mean-primary { font-weight: 600; }
+.w-mean-rest { color: var(--color-text-hint); }

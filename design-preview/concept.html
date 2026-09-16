@@ -242,13 +242,13 @@
               <div class="fhint">轻点翻面 · 左右滑动作答</div>
             </div>
             <div class="fc-face fc-back">
-              <div class="notch passed" style="top:26px"></div>
-              <div class="notch passed" style="top:26px;margin-top:44px"></div>
-              <div class="notch" style="top:26px;margin-top:88px"></div>
-              <div class="notch" style="top:26px;margin-top:132px"></div>
-              <div class="notch" style="top:26px;margin-top:176px"></div>
-              <div class="notch" style="top:26px;margin-top:220px"></div>
-              <div class="notch" style="top:26px;margin-top:264px"></div>
+              <div class="notch passed" style="top:26px;left:auto;right:-8px"></div>
+              <div class="notch passed" style="top:26px;margin-top:44px;left:auto;right:-8px"></div>
+              <div class="notch" style="top:26px;margin-top:88px;left:auto;right:-8px"></div>
+              <div class="notch" style="top:26px;margin-top:132px;left:auto;right:-8px"></div>
+              <div class="notch" style="top:26px;margin-top:176px;left:auto;right:-8px"></div>
+              <div class="notch" style="top:26px;margin-top:220px;left:auto;right:-8px"></div>
+              <div class="notch" style="top:26px;margin-top:264px;left:auto;right:-8px"></div>
               <div class="prev-arrow" id="prevArrow2" title="回看上一个词"><svg><use href="#k-left"/></svg></div>
               <div class="fb-tag">背面</div>
               <div class="fb-mean" id="fcMean">adj. 坦率的</div>
@@ -519,7 +519,7 @@
 </div>
 
 <script>
-/* ===== ① 卡片交互 ===== */
+/* ===== ① 卡片交互（v4 修订：翻转在抬手瞬间判定，不依赖 click 事件） ===== */
 (function () {
   var fc = document.getElementById('fc');
   var inner = document.getElementById('fcInner');
@@ -532,13 +532,20 @@
     { w: 'bureau', mean: 'n. 局；处；五斗橱', ety: '词根：bureau- 台面、办公', ex: 'The weather <b>bureau</b> issued a warning before the storm reached the coast.' },
     { w: 'abacus', mean: 'n. 算盘', ety: '词根：ab- 离开 + -acus 持握', ex: 'She learned to use an <b>abacus</b> at the age of five, sliding the beads with surprising speed.' }
   ];
-  var idx = 0, flipped = false, dragging = false, startX = 0, dx = 0;
+  var idx = 0, flipped = false;
+  var downX = null, dx = 0, dragged = false, suppress = false;
+
   function render() {
     var d = WORDS[idx];
     document.getElementById('fcWord').textContent = d.w;
     document.getElementById('fcMean').textContent = d.mean;
     document.getElementById('fcEty').textContent = d.ety;
     document.getElementById('fcEx').innerHTML = d.ex;
+  }
+  function setFlip(v) {
+    flipped = v;
+    fc.classList.toggle('flipped', v);
+    actions.classList.toggle('show', v);
   }
   function reset(animateFly, ok) {
     if (animateFly) {
@@ -551,10 +558,9 @@
     fc.style.transform = 'translateX(' + (ok ? 320 : -320) + 'px) rotate(' + (ok ? 18 : -18) + 'deg)';
     fc.style.opacity = '0';
     setTimeout(function () {
-      flipped = false;
-      fc.classList.remove('flipped');
       idx = (idx + 1) % WORDS.length;
       render();
+      setFlip(false);
       fc.style.transition = 'none';
       fc.style.transform = 'translateX(' + (ok ? -320 : 320) + 'px)';
       requestAnimationFrame(function () {
@@ -564,41 +570,46 @@
           fc.style.opacity = '1';
         });
       });
-      actions.classList.remove('show');
     }, 320);
   }
-  fc.addEventListener('click', function () {
-    if (dragging) return;
-    flipped = !flipped;
-    fc.classList.toggle('flipped', flipped);
-    actions.classList.toggle('show', flipped);
-  });
-  document.getElementById('actOk').addEventListener('click', function () { reset(true, true); });
-  document.getElementById('actNo').addEventListener('click', function () { reset(true, false); });
+
   fc.addEventListener('pointerdown', function (e) {
-    dragging = true; startX = e.clientX; dx = 0;
-    fc.style.transition = 'none'; inner.style.transition = 'none';
+    if (e.target.closest('.prev-arrow')) return;
+    downX = e.clientX; dx = 0; dragged = false;
+    fc.style.transition = 'none';
+    inner.style.transition = 'none';
   });
   window.addEventListener('pointermove', function (e) {
-    if (!dragging) return;
-    dx = e.clientX - startX;
-    fc.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 22 + 'deg)';
+    if (downX === null) return;
+    dx = e.clientX - downX;
+    if (Math.abs(dx) > 8) dragged = true;
+    if (dragged) fc.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 22 + 'deg)';
   });
   window.addEventListener('pointerup', function () {
-    if (!dragging) return;
-    dragging = false;
-    if (dx > 85) reset(true, true);
-    else if (dx < -85) reset(true, false);
-    else { fc.style.transition = 'transform .3s'; fc.style.transform = 'translateX(0)'; }
+    if (downX === null) return;
+    downX = null;
+    if (dragged) {
+      suppress = true;
+      setTimeout(function () { suppress = false; }, 120);
+      if (dx > 85) reset(true, true);
+      else if (dx < -85) reset(true, false);
+      else { fc.style.transition = 'transform .3s'; fc.style.transform = 'translateX(0)'; }
+    } else {
+      fc.style.transition = ''; inner.style.transition = '';
+      setFlip(!flipped);
+    }
+  });
+  fc.addEventListener('click', function () {
+    if (suppress) { suppress = false; }
   });
 
-  /* 上一张回看（左上箭头） */
   var mask = document.getElementById('peekMask');
+  document.getElementById('prevArrow').addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  document.getElementById('prevArrow2').addEventListener('pointerdown', function (e) { e.stopPropagation(); });
   document.getElementById('prevArrow').addEventListener('click', function (e) { e.stopPropagation(); mask.classList.add('show'); });
   document.getElementById('prevArrow2').addEventListener('click', function (e) { e.stopPropagation(); mask.classList.add('show'); });
   mask.addEventListener('click', function () { mask.classList.remove('show'); });
 
-  /* ===== ④ 本月纯环（无数字：弧=学了，缺口=断了，橙弧=补签，发光=今天） ===== */
   var svg = document.getElementById('monthRing');
   var cx = 165, cy = 165, R = 122, N = 30, today = 26, SW = 16;
   var missed = { 3: true, 19: true };
@@ -611,19 +622,17 @@
     return 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
   }
   var html = '';
-  for (var d = 1; d <= N; d++) {
-    if (d > today) {
-      html += '<path d="' + arc(d) + '" stroke="#E9EBF2" stroke-width="' + SW + '" fill="none" stroke-linecap="round"/>';
-      continue;
-    }
-    if (missed[d] && !makeup[d]) continue;
-    var color = makeup[d] ? '#F59E0B' : (d === today ? '#4F46E5' : '#6366F1');
-    html += '<path d="' + arc(d) + '" stroke="' + color + '" stroke-width="' + SW + '" fill="none" stroke-linecap="round"/>';
-    if (d === today) {
-      var mid = (-90 + (d - 0.5) * 360 / N) * Math.PI / 180;
-      var mx = cx + R * Math.cos(mid), my = cy + R * Math.sin(mid);
-      html += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="12" fill="rgba(79,70,229,0.18)"/>';
-      html += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="6" fill="#4F46E5" stroke="#fff" stroke-width="2"/>';
+  /* v4 修订：只画已经过去的日子（1 号到今天），环随月份一天天长出来；
+     未来 = 不存在（不画灰色占位）；断了 = 缺口；今天 = 该段弧自身加宽发光 */
+  for (var d = 1; d <= today; d++) {
+    var isToday = (d === today);
+    if (missed[d] && !makeup[d] && !isToday) continue;  /* 断口 */
+    if (isToday) {
+      html += '<path d="' + arc(d) + '" stroke="rgba(79,70,229,0.22)" stroke-width="' + (SW + 10) + '" fill="none" stroke-linecap="round"/>';
+      html += '<path d="' + arc(d) + '" stroke="#4F46E5" stroke-width="' + (SW + 2) + '" fill="none" stroke-linecap="round"/>';
+    } else {
+      var color = makeup[d] ? '#F59E0B' : '#6366F1';
+      html += '<path d="' + arc(d) + '" stroke="' + color + '" stroke-width="' + SW + '" fill="none" stroke-linecap="round"/>';
     }
   }
   svg.innerHTML = html;

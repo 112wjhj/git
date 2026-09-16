@@ -1215,6 +1215,23 @@ Page({
    * ★★ 打开选词页面 ★★
    * 将完整已学单词列表和当前已选单词通过 globalData 传递
    */
+  /** ★ concept v4：点散落词卡直接选入/移出词篮（不再强制跳筛选页） */
+  onTogglePoolWord(e) {
+    var word = e.currentTarget.dataset.word
+    if (!word) return
+    var map = this.data.selectedMap || {}
+    if (map[word]) { delete map[word] } else { map[word] = true }
+    var count = Object.keys(map).filter(function (k) { return map[k] }).length
+    // ★ 词卡直选以 selectedMap 为准：清掉选词页回传缓存，避免生成时被旧缓存覆盖
+    this._selectedWordsCache = null
+    try { wx.setStorageSync('qb_ai_selected_words', []) } catch (e2) {}
+    this.setData({ selectedMap: map, selectedCount: count })
+    if (!wx.getStorageSync('ai_pool_hint_shown')) {
+      wx.setStorageSync('ai_pool_hint_shown', 1)
+      this.setData({ poolHint: false })
+    }
+  },
+
   onOpenWordPicker() {
     // ★ 进过一次选词页后，词池上的引导气泡永久消失
     if (!wx.getStorageSync('ai_pool_hint_shown')) {
