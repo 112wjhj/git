@@ -275,6 +275,8 @@
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-round);
   display: inline-block;
+  /* ★ 显式行高：否则 "✓" 这种符号的字形行框会把胶囊顶高，看着上面空一块 */
+  line-height: 1.5;
 }
 
 .quiz-hint.feedback.right {

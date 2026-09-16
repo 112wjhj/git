@@ -42,7 +42,8 @@
           bindtap="onFlipCard"
           bindtouchstart="onCardTouchStart"
           catchtouchmove="onCardTouchMove"
-          bindtouchend="onCardTouchEnd">
+          bindtouchend="onCardTouchEnd"
+          bindtouchcancel="onCardTouchEnd">
       <!-- ★ 上滑指示：纯琥珀光晕（无文字、无图标） -->
       <view class="chop-glow" style="opacity: {{swipeHint === 'chop' ? stampOpacity : 0}}; {{glowStyle}}"></view>
 

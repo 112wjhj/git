@@ -693,6 +693,9 @@ Page({
 
       let localIdx = saved.localIdx || 0
       let groupStart = saved.groupStart || 0
+      // ★ 加固：groupStart 也做边界检查（它和 localIdx 相加会得到 _cursor，
+      //   一旦越界，后续 _commitStudiedWords 会读到 undefined 而崩溃）
+      if (groupStart < 0 || groupStart >= this._allWords.length) groupStart = 0
 
       const phase = saved.phase
       let displayWords
@@ -1066,10 +1069,11 @@ Page({
     }, 170)
     // 第三段：清场 → 落库 → 推进
     setTimeout(function () {
-      self.setData({ chopShow: false, flyShow: false, flyChop: false, dragStyle: '' })
+      // ★ 顺序修正：先换词（旧卡仍处于透明态，不会闪回旧词），同一渲染批次末尾再清碎片与样式
       self._commitChop()
       self._advancing = false
       self.onRemember()
+      self.setData({ chopShow: false, flyShow: false, flyChop: false, dragStyle: '' })
     }, 720)
   },
 
@@ -1078,16 +1082,20 @@ Page({
     var w = this.data.currentWord
     if (w && w.id) {
       this._currentRating = 1
+      // ★ 只在"第一次"归入时提示：已在「我认识的词」里的词再上滑，静默推进即可
+      //   （卡片本身已给出"已认识 ✓"结果章，重复弹提示只会打扰）
+      var firstTime = true
       try {
         var progress = dataManager.getProgress()
         var wp = progress[w.id]
+        firstTime = !(wp && wp.known)
         if (wp) {
           wp.known = true
           wp.consecutivePass = (wp.consecutivePass || 0) + 1
           dataManager.saveProgress(progress)
         }
       } catch (e) {}
-      wx.showToast({ title: '已归入我认识的词', icon: 'none', duration: 1200 })
+      if (firstTime) wx.showToast({ title: '已归入我认识的词', icon: 'none', duration: 1200 })
       this._wordShowTime = Date.now()
     }
   },
@@ -1466,6 +1474,15 @@ Page({
     // ★ 修复：提交范围 = 真正学到的位置 _studyMax（而非 _cursor）
     //   _cursor 可能被 A-Z 跳转/后退影响，_studyMax 只在"记得"推进时更新（最可靠）
     var commitEnd = Math.max(this._studyMax, this._cursor)
+    // ★ 修复崩溃（Cannot read property 'id' of undefined）：
+    //   存档里的游标可能大于当前列表长度 —— 例如上次学到的位置之后，
+    //   有些词已被标记为「我认识的词」，loadWords 会把它们筛掉，列表就变短了。
+    //   越界后 this._allWords[i] 是 undefined，紧接着取 w.id 就抛异常。
+    if (commitEnd > this._allWords.length) {
+      console.warn('[study._commitStudiedWords] 游标越界已修正：commitEnd=', commitEnd,
+        'allWords=', this._allWords.length)
+      commitEnd = this._allWords.length
+    }
     if (commitEnd <= 0) return
     const progress = dataManager.getProgress()
     const now = Date.now()
@@ -1474,6 +1491,7 @@ Page({
     // 使用当前时间而非 _sessionStart：跨天续学时确保复习时间线从实际学习日算起
     for (let i = 0; i < commitEnd; i++) {
       const w = this._allWords[i]
+      if (!w || !w.id) continue   // ★ 第二道保险：空位/脏数据直接跳过，不让整页崩掉
       const wp = progress[w.id]
       if (!wp) {
         // 尚无进度条目 → 新建并直接设 stage=2
@@ -1755,7 +1773,12 @@ Page({
       obj.dragRot = 0
       obj.dragOpacity = 1
       obj.dragStyle = ''
+      // ★ 修复：换词时把手势残留也一并清掉（否则中断的上滑光晕 / 结果章会跟到下一个词）
+      obj.swipeHint = ''
+      obj.stampOpacity = 0
+      obj.glowStyle = ''
       obj.flyShow = false
+      obj.flyChop = false
     }
     obj.wordStageLabel = stage > 0 ? ('第 ' + stage + ' 遍') : '新词'
     var notches = []
@@ -1786,6 +1809,8 @@ Page({
     d.dx = t.clientX - d.x
     d.dy = t.clientY - d.y
     var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
+    // 手指刚按下、位移还很小：不刷 UI，避免起始几帧的无谓 setData
+    if (adx < 2 && ady < 2) return
 
     // ★ 上滑（纵向主导）→ 认识：整卡"往上 + 往后倒"
     //   上移(跟手) + 后退 translateZ(远离观察者) + 上缘后倒 rotateX(正角→上窄下宽)
@@ -1795,7 +1820,9 @@ Page({
         swipeHint: 'chop',
         stampOpacity: Math.min(k * 1.5, 1),
         glowStyle: 'transform: translateY(' + (-k * 130).toFixed(1) + 'px);',
-        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(' + (-k * 130).toFixed(1) + 'px) translateZ(' + (-k * 85).toFixed(1) + 'px) rotateX(' + (k * 26).toFixed(1) + 'deg) scale(' + (1 - k * 0.05).toFixed(3) + ');'
+        // ★ transition: none —— 拖拽中必须关掉 CSS 过渡，否则每帧都重新开始一段动画，
+        //   卡片永远追不上手指（看着"抖/卡在中间/只有两个角度"）。回弹时才在 end 里加过渡。
+        dragStyle: 'transition: none; transform-origin: center bottom; transform: perspective(1100px) translateY(' + (-k * 130).toFixed(1) + 'px) translateZ(' + (-k * 85).toFixed(1) + 'px) rotateX(' + (k * 26).toFixed(1) + 'deg) scale(' + (1 - k * 0.05).toFixed(3) + ');'
       })
       return
     }
@@ -1803,10 +1830,11 @@ Page({
     // ★ 左右滑 → 记住了(绿) / 不熟(灰)：只靠卡片光圈与位移反馈，不出现任何文字
     var p = Math.min(adx / 120, 1)
     var hint = d.dx > 24 ? 'ok' : (d.dx < -24 ? 'no' : '')
+    var rot = Math.max(-15, Math.min(15, d.dx / 24))   // 旋转跟手，但封顶 15°，翻页感更稳
     this.setData({
       swipeHint: hint,
       stampOpacity: 0,
-      dragStyle: 'transform: translateX(' + d.dx + 'px) rotate(' + (d.dx / 30).toFixed(2) + 'deg) scale(' + (1 - p * 0.025).toFixed(3) + '); opacity: ' + (1 - p * 0.1).toFixed(3) + ';'
+      dragStyle: 'transition: none; transform: translateX(' + d.dx.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 - p * 0.025).toFixed(3) + '); opacity: ' + (1 - p * 0.1).toFixed(3) + ';'
     })
   },
 
@@ -1832,12 +1860,17 @@ Page({
       this.setData({
         swipeHint: '',
         stampOpacity: 0,
+        glowStyle: '',
+        dragX: 0,
+        dragRot: 0,
+        dragOpacity: 1,
+        // 归位用「同一套变换 + 自己的过渡」：从当前手指位置平滑滑回，不再是瞬间跳回
         dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1); opacity: 1; transition: transform .46s cubic-bezier(.34,1.42,.5,1), opacity .26s ease;'
       })
       clearTimeout(this._snapTimer)
       this._snapTimer = setTimeout(function () { self.setData({ dragStyle: '' }) }, 470)
     } else {
-      this.setData({ swipeHint: '', stampOpacity: 0 })
+      this.setData({ swipeHint: '', stampOpacity: 0, glowStyle: '' })
     }
   },
 

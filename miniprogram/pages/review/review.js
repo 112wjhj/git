@@ -111,6 +111,8 @@ Page({
     this.setData({
       flipped: false, flyShow: false, flyOk: true, notches: [],
       wordStageLabel: '新词', etyText: '', dragX: 0, dragRot: 0, dragOpacity: 1,
+      // ★ 手势态（与学习页一致）：swipeHint 控制光圈语义色，stampOpacity/glowStyle 是上滑光晕
+      swipeHint: '', stampOpacity: 0, glowStyle: '', flyChop: false,
       peekShow: false, peekWord: {}
     })
     var origSetData = this.setData.bind(this)
@@ -908,7 +910,13 @@ Page({
       obj.dragX = 0
       obj.dragRot = 0
       obj.dragOpacity = 1
+      // ★ 修复：原来漏了 dragStyle —— 换词后卡片仍带着上一次拖拽的 transform，停在偏左/偏右的位置
+      obj.dragStyle = ''
+      obj.swipeHint = ''
+      obj.stampOpacity = 0
+      obj.glowStyle = ''
       obj.flyShow = false
+      obj.flyChop = false
     }
     obj.wordStageLabel = stage > 0 ? ('第 ' + stage + ' 遍') : '新词'
     var notches = []
@@ -927,11 +935,11 @@ Page({
     if (next && !this.data.revealed) { try { this.onReveal() } catch (e) {} }
   },
 
-  /** 拖拽作答：手势优先，按钮只是兜底 */
+  /** 拖拽作答：手势优先，按钮只是兜底（与学习页同一套手感：跟手 + 回弹 + 上滑） */
   onCardTouchStart(e) {
     var t = e.touches && e.touches[0]
     if (!t) return
-    this._cardDrag = { x: t.clientX, dx: 0, active: true }
+    this._cardDrag = { x: t.clientX, y: t.clientY, dx: 0, dy: 0, active: true }
   },
 
   onCardTouchMove(e) {
@@ -939,11 +947,34 @@ Page({
     var t = e.touches && e.touches[0]
     if (!d || !d.active || !t) return
     d.dx = t.clientX - d.x
+    d.dy = t.clientY - d.y
+    var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
+    if (adx < 2 && ady < 2) return
+
+    // ★ 上滑（纵向主导）→ 已认识（和学习页一致）
+    if (d.dy < -24 && ady > adx) {
+      var k = Math.min(-d.dy / 150, 1)
+      this.setData({
+        swipeHint: 'chop',
+        stampOpacity: Math.min(k * 1.5, 1),
+        glowStyle: 'transform: translateY(' + (-k * 130).toFixed(1) + 'px);',
+        // ★ transition:none：拖拽中必须关掉 CSS 过渡，否则卡片永远追不上手指（抖 / 卡中间 / 像只有两个角度）
+        dragStyle: 'transition: none; transform-origin: center bottom; transform: perspective(1100px) translateY(' + (-k * 130).toFixed(1) + 'px) translateZ(' + (-k * 85).toFixed(1) + 'px) rotateX(' + (k * 26).toFixed(1) + 'deg) scale(' + (1 - k * 0.05).toFixed(3) + ');'
+      })
+      return
+    }
+
+    // ★ 左右滑 → 记住了(绿) / 不熟(灰)
+    var p = Math.min(adx / 120, 1)
+    var rot = Math.max(-15, Math.min(15, d.dx / 24))
+    var op = Math.max(0.55, 1 - adx / 420)
     this.setData({
+      swipeHint: d.dx > 24 ? 'ok' : (d.dx < -24 ? 'no' : ''),
+      stampOpacity: 0,
       dragX: d.dx,
-      dragRot: Math.round(d.dx / 11),
-      dragOpacity: Math.max(0.55, 1 - Math.abs(d.dx) / 420),
-      dragStyle: 'transform: translateX(' + d.dx + 'px) rotate(' + Math.round(d.dx / 11) + 'deg); opacity: ' + Math.max(0.55, 1 - Math.abs(d.dx) / 420) + ';'
+      dragRot: Math.round(rot),
+      dragOpacity: op,
+      dragStyle: 'transition: none; transform: translateX(' + d.dx.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 - p * 0.025).toFixed(3) + '); opacity: ' + op.toFixed(3) + ';'
     })
   },
 
@@ -952,29 +983,89 @@ Page({
     if (!d || !d.active) return
     d.active = false
     this._cardDrag = null
-    if (d.dx > 85) { this._suppressTap = true; this.onAnswerOk() }
-    else if (d.dx < -85) { this._suppressTap = true; this.onAnswerNo() }
-    // ★ 未拖动就不 setData（避免盖掉紧随其后的翻面渲染）
-    else if (d.dx !== 0) this.setData({ dragX: 0, dragRot: 0, dragOpacity: 1, dragStyle: '' })
+    var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
+    var moved = adx > 2 || ady > 2
+
+    // 过阈值：按主导方向判定（横向/纵向互不干扰）
+    if (ady > adx) {
+      if (d.dy < -85) { this._suppressTap = true; this.onChopWord(); return }
+    } else {
+      if (d.dx > 85) { this._suppressTap = true; this.onAnswerOk(); return }
+      if (d.dx < -85) { this._suppressTap = true; this.onAnswerNo(); return }
+    }
+
+    // ★ 未过阈值（滑一半松手）→ 带回弹的自然归位（原来是瞬间跳回，看着像"卡住不动"）
+    if (moved) {
+      var self = this
+      this.setData({
+        swipeHint: '',
+        stampOpacity: 0,
+        glowStyle: '',
+        dragX: 0, dragRot: 0, dragOpacity: 1,
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1); opacity: 1; transition: transform .46s cubic-bezier(.34,1.42,.5,1), opacity .26s ease;'
+      })
+      clearTimeout(this._snapTimer)
+      this._snapTimer = setTimeout(function () { self.setData({ dragStyle: '' }) }, 470)
+    } else {
+      this.setData({ swipeHint: '', stampOpacity: 0, glowStyle: '' })
+    }
   },
 
   onAnswerOk() { this._flyOut(true) },
   onAnswerNo() { this._flyOut(false) },
 
+  /** ★ 上滑「已认识」：标记 known 后照常推进（与学习页一致；落库在飞出动画结束后） */
+  onChopWord() {
+    if (this._advancing) return
+    if (!this.data.currentWord) return
+    this._flyChop = true
+    this.onAnswerOk()
+  },
+
+  /** ★ 斩的落库：known 标记 + 连过计数（只在第一次归入时提示） */
+  _commitChop() {
+    var w = this.data.currentWord
+    if (!w || !w.id) return
+    // ★ 已在「我认识的词」里的词再上滑，静默推进即可（结果章已给出"已认识 ✓"反馈）
+    var firstTime = true
+    try {
+      var progress = dataManager.getProgress()
+      var wp = progress[w.id]
+      firstTime = !(wp && wp.known)
+      if (wp) {
+        wp.known = true
+        wp.consecutivePass = (wp.consecutivePass || 0) + 1
+        dataManager.saveProgress(progress)
+      }
+    } catch (e) {}
+    if (firstTime) wx.showToast({ title: '已归入我认识的词', icon: 'none', duration: 1200 })
+    this._wordShowTime = Date.now()
+  },
+
   /** 结果章飞出 → 再走原有逻辑（复用 onRemember/onUnfamiliar） */
   _flyOut(ok) {
     if (this._advancing) return
     var self = this
+    var chop = this._flyChop === true
+    this._flyChop = false
     this.setData({
       flyShow: true,
       flyOk: ok,
+      flyChop: chop,
+      swipeHint: '',
+      stampOpacity: 0,
+      glowStyle: '',
       dragX: ok ? 200 : -200,
       dragRot: ok ? 10 : -10,
-      dragOpacity: 0
+      dragOpacity: 0,
+      // ★ 原来只改了 dragX/dragRot（wxml 没用到这两个），卡片视觉上根本不动 →
+      //   换词后仍停在上一次拖拽的位置，这就是"滑到下一个词卡片还在左边"的原因
+      dragStyle: 'transform: translateX(' + (ok ? 380 : -380) + 'px) rotate(' + (ok ? 16 : -16) + 'deg) scale(.92); opacity: 0; transition: transform .38s cubic-bezier(.3,.6,.3,1), opacity .34s ease;'
     })
     setTimeout(function () {
+      if (chop) self._commitChop()
       if (ok) self.onRemember(); else self.onUnfamiliar()
-    }, 240)
+    }, 360)
   },
 
   /** 卡面左上箭头：只读回看上一个词（不重复计分） */

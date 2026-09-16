@@ -409,12 +409,15 @@ function saveProgress(p, bankId) {
     const wp = p[wordId]
     if (!wp) continue
     if (!wp.modifiedAt) {
-      // ★ 只有 stage>0 或有明确学习痕迹（firstStudyAt/lastReviewedAt）才设 modifiedAt
-      const hasStudyData = (wp.stage > 0) || wp.firstStudyAt || wp.lastReviewedAt
+      // ★ 只有 stage>0 / 有学习痕迹 / **被标记过（难词本 marked、我认识的词 known）** 才设 modifiedAt。
+      //   marked/known 也是用户主动操作，必须带上时间戳；否则词级合并会把它当"空条目"，
+      //   表现为"词表标记完，退出再进来标记就没了"。
+      const hasStudyData = (wp.stage > 0) || wp.firstStudyAt || wp.lastReviewedAt ||
+                           wp.marked || wp.known
       if (hasStudyData) {
-        wp.modifiedAt = wp.lastReviewedAt || wp.firstStudyAt || now
+        wp.modifiedAt = wp.lastReviewedAt || wp.firstStudyAt || wp.markedAt || now
       }
-      // stage=0 且无学习痕迹 → 不设 modifiedAt（保持 0）
+      // stage=0 且无任何痕迹 → 不设 modifiedAt（保持 0）
     }
   }
 
@@ -532,7 +535,9 @@ function getProgressLite(bankId) {
   const lite = {}
   for (const wid of Object.keys(prog)) {
     const wp = prog[wid]
-    if (wp && wp.stage > 0) {
+    // ★ 修复：原来只同步 stage>0 的词 → "只标记、还没开始学"（marked）和
+    //   "标为已认识"（known）的词永远上不了云，换设备或恢复后标记就没了。
+    if (wp && (wp.stage > 0 || wp.marked || wp.known)) {
       lite[wid] = {
         // 全名（兼容旧同步路径）
         stage: wp.stage,
@@ -541,13 +546,19 @@ function getProgressLite(bankId) {
         lastReviewedAt: wp.lastReviewedAt,
         part: wp.part,
         modifiedAt: wp.modifiedAt || 0,
+        // ★ 标记类字段必须一起带上（否则云端不知道这个词被标记过）
+        marked: wp.marked || false,
+        markedAt: wp.markedAt || 0,
+        known: wp.known || false,
         // ★ compact 短名（syncProgress 云函数优先使用）
         s: wp.stage,
         f: wp.firstStudyAt || 0,
         n: wp.nextReviewAt || 0,
         l: wp.lastReviewedAt || 0,
         p: wp.part,
-        m: wp.modifiedAt || 0
+        m: wp.modifiedAt || 0,
+        mk: wp.marked ? 1 : 0,
+        kn: wp.known ? 1 : 0
       }
     }
   }
@@ -709,7 +720,14 @@ function addHardWord(bankId, part, wordId, failCount) {
   const wp = progress[wordId]
   if (wp) {
     wp.marked = true
+    wp.markedAt = Date.now()
     if (failCount) wp.failCount = failCount
+    saveProgress(progress, id)
+  } else if (wordId) {
+    // ★ 修复：原来没有进度记录时直接静默返回 —— "标记"看起来生效了，其实一个字都没落盘，
+    //   退出小程序再进来标记就没了。这里与词表页/学习页保持一致：自动建记录。
+    progress[wordId] = { stage: 0, part: part, marked: true, markedAt: Date.now() }
+    if (failCount) progress[wordId].failCount = failCount
     saveProgress(progress, id)
   }
 }
@@ -2217,38 +2235,13 @@ function getStreakInfo(bankId) {
   const progress = getProgress(id)
   if (!progress) return { streakDays: 0, checkedInToday: false, todayWords: 0 }
 
-  // 收集所有学习日期和今日单词数
-  const studyDates = new Set()
+  // ★ 学习日期改用全局唯一口径（活动流水 ∪ 打卡记录 ∪ 补签 ∪ firstStudyAt 兜底）
+  //   原来这里用 firstStudyAt 反推，会被 _commitStudiedWords 的"超过 12 小时就刷新"打散，
+  //   导致"连续打卡 N 天"和记忆环上亮的天数对不上（同一个页面两套口径）。
+  const studyDates = getStudyDaySet()
   // ★ 修复（审计 数据安全域 S7）：todayWords 跨所有词库统计——原实现只统计当前词库，
   //   今日在 A 词库学满打卡后切到 B 词库会显示"今日 0 词"，与打卡成功矛盾
   let todayWords = getTodayLearnCount()
-
-  for (const wordId of Object.keys(progress)) {
-    const wp = progress[wordId]
-    if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
-      const d = new Date(wp.firstStudyAt)
-      const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-      studyDates.add(dateStr)
-    }
-  }
-
-  // 注入补签日期，使 streak 计算自然包含补签
-  try {
-    const makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
-    if (Array.isArray(makeupDays)) {
-      for (const day of makeupDays) {
-        studyDates.add(day)
-      }
-    }
-  } catch (e) { /* 静默降级 */ }
-
-  // ★ 注入显式打卡记录（新打卡系统）
-  try {
-    var checkinRecords = wx.getStorageSync(CHECKIN_RECORDS_KEY) || {}
-    for (var dateStr in checkinRecords) {
-      studyDates.add(dateStr)
-    }
-  } catch (e) {}
 
   // 计算连续打卡天数
   const dates = Array.from(studyDates).sort().reverse()
@@ -2548,36 +2541,72 @@ function getMonthStudyDates(bankId) {
 }
 
 /**
- * ★ 严格口径：只统计"真正学过"的日期（firstStudyAt）+ 补签日期
- *   与 getMonthStudyDates 的唯一区别是 **不含** qb_checkin_records 里的日子。
- *   原因：打卡记录里包含"打开过 App / 只复习未学新词"的日期，
- *   用它画记忆环会出现"我只学了两天、环却亮了大半个月"的错觉。
- *   用途：成长足迹 · 本月记忆环（展示口径）
- *   注意：补签/断签判定仍用 getMonthStudyDates（宽松口径），两者互不影响。
- * @param {string} [bankId]
- * @returns {Set<string>}
+ * ★★ 唯一口径：哪些日子"算学习/打卡了" ★★
+ *   记忆环（环上亮几段）、环心"连续打卡 N 天"、下面那行"本月学了 N 天"
+ *   三处**必须**共用这一个函数，否则必然出现数字打架。
+ *
+ *   满足任一即算这一天有学习：
+ *     1. 每日活动流水 qb_daily_activity 当天 new 或 review > 0
+ *        —— 事件发生时累加，永久保留当天真实活动量，不会漂移
+ *     2. 达标打卡记录 qb_checkin_records
+ *     3. 补签 qb_makeup_days
+ *     4. 词进度里的 firstStudyAt（兜底：活动流水上线前的老数据 / 换设备恢复）
+ *
+ *   ⚠️ 绝对不要单独用 firstStudyAt 反推历史日期：
+ *      _commitStudiedWords 在 firstStudyAt 超过 12 小时时会把它**刷成当天**，
+ *      所以"有 firstStudyAt 的日子"永远只有最近一两天 ——
+ *      这正是"环上只亮一个、圆心却显示连续打卡 3 天"的根因。
+ * @returns {Set<string>} "YYYY-MM-DD" 集合
  */
-function getStudyDatesStrict(bankId) {
-  const id = bankId || getCurrentBankId()
+function getStudyDaySet() {
   const set = new Set()
-  const progress = getProgress(id)
-  if (progress) {
-    for (const wordId of Object.keys(progress)) {
-      const wp = progress[wordId]
-      if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
-        const d = new Date(wp.firstStudyAt)
-        set.add(
-          `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-        )
-      }
-    }
+  const toDateStr = function (ts) {
+    const d = new Date(ts)
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
   }
+
+  // 1. 每日活动流水（最可靠：事件时累加，复习也不会把记录搬走）
+  try {
+    const act = wx.getStorageSync(DAILY_ACTIVITY_KEY) || {}
+    for (const day in act) {
+      const a = act[day]
+      if (a && ((a.new || 0) > 0 || (a.review || 0) > 0)) set.add(day)
+    }
+  } catch (e) { /* 静默降级 */ }
+
+  // 2. 达标打卡记录
+  try {
+    const records = wx.getStorageSync(CHECKIN_RECORDS_KEY) || {}
+    for (const day in records) {
+      if (records[day]) set.add(day)
+    }
+  } catch (e) { /* 静默降级 */ }
+
+  // 3. 补签日期
   try {
     const makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
     if (Array.isArray(makeupDays)) {
       for (const day of makeupDays) set.add(day)
     }
   } catch (e) { /* 静默降级 */ }
+
+  // 4. firstStudyAt 兜底（跨所有词库与轨道；Set 天然去重，不用担心重复统计）
+  try {
+    const ids = {}
+    const cur = getCurrentBankId()
+    if (cur) ids[cur] = true
+    const plans = getAllStudyPlans(true) || []
+    for (const p of plans) { if (p && p.bankId) ids[p.bankId] = true }
+    for (const bid of Object.keys(ids)) {
+      const progress = getProgress(bid)
+      if (!progress) continue
+      for (const wordId of Object.keys(progress)) {
+        const wp = progress[wordId]
+        if (wp && wp.firstStudyAt > 0) set.add(toDateStr(wp.firstStudyAt))
+      }
+    }
+  } catch (e) { /* 静默降级 */ }
+
   return set
 }
 
@@ -2837,7 +2866,7 @@ module.exports = {
   getUnknownWords, saveUnknownWords, enrichUnknownWords,
   getHardWords, getHardWordCount, isHardWord, addHardWord, removeHardWord,
   getTodayReviewedWords,
-  getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates, getStudyDatesStrict,
+  getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates, getStudyDaySet,
   getDailyGoal, setDailyGoal, getTodayLearnCount, getDailyStats, tryDailyCheckin, recordDailyActivity,
   getBank, saveBank,
   // ★ 精心排版词库列表（学习/导出时保持原序不 shuffle）

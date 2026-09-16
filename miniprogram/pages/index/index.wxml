@@ -96,10 +96,13 @@
         <text class="mc-big">{{percent}}<text class="mc-big-pct">%</text></text>
         <view class="mc-stats-info">
           <text class="mc-stats-lbl">掌握度</text>
-          <text class="mc-stats-val">{{mastered}} / {{total}} 词</text>
         </view>
       </view>
-      <view class="mc-bar"><view class="mc-fill" style="width: {{percent}}%"></view></view>
+      <!-- ★ 词数进度居中放在进度条里（原来挤在「掌握度」正下方，两者贴太近） -->
+      <view class="mc-bar">
+        <view class="mc-fill" style="width: {{percent}}%"></view>
+        <view class="mc-bar-num {{percent >= 50 ? 'lit' : ''}}">{{mastered}} / {{total}} 词</view>
+      </view>
       <view class="mc-meta">
         <text>已掌握 {{mastered}} 词 · 第 {{currentPart}}/{{partCount}} 份</text>
         <text class="mc-wordlist" catchtap="onOpenWordList">词表 ›</text>

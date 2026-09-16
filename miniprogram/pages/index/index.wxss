@@ -1398,11 +1398,21 @@
 .mc-big { font-size: 62rpx; font-weight: 700; color: #312E81; letter-spacing: -1rpx; }
 .mc-big-pct { font-size: 30rpx; font-weight: 600; color: var(--color-primary); }
 
-/* 进度条：圆头 + 端点圆点（可读性 + 精致感） */
+/* 进度条：圆头 + 端点圆点（可读性 + 精致感）
+   ★ 加高成扁药丸，让「词数进度」能居中显示在条内（原来数字挤在「掌握度」下面） */
 .mc-bar {
-  position: relative; margin-top: 16rpx; height: 16rpx;
+  position: relative; margin-top: 20rpx; height: 40rpx;
   background: #EEF1F7; border-radius: 99rpx; overflow: visible;
 }
+/* 条内居中的词数：填充没过半时压在浅色底上 → 灰字；
+   过半后压在靛蓝填充上 → 自动转白字（保证任何进度下都看得清） */
+.mc-bar-num {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 21rpx; font-weight: 700; letter-spacing: .5rpx;
+  color: #6B7280; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.mc-bar-num.lit { color: #fff; text-shadow: 0 1rpx 2rpx rgba(49, 46, 129, .38); }
 .mc-fill {
   position: relative; height: 100%; border-radius: 99rpx;
   background: linear-gradient(90deg, #6366F1 0%, #818CF8 100%);

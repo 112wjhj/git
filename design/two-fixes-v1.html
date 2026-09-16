@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两处 UI 修正 · 速刷音标/词性 · 自测胶囊</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 16px 40px; background: #F5F6FA; color: #1F2937;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  h1 { font-size: 19px; text-align: center; margin: 0 0 6px; }
+  .lead { text-align: center; font-size: 12.5px; color: #6B7280; margin-bottom: 24px; line-height: 1.7; }
+  .wrap { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+  .panel { width: 330px; background: #fff; border: 1px solid #EAECF4; border-radius: 16px; padding: 16px 18px 18px; }
+  .panel h2 { font-size: 14px; margin: 0 0 4px; }
+  .panel .why { font-size: 11.5px; color: #6B7280; line-height: 1.7; margin-bottom: 14px; }
+  .box { background: #F7F8FC; border: 1px dashed #DDE1EE; border-radius: 12px; padding: 16px 12px; margin-bottom: 12px; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; }
+  .tag.bad { background: #FEE2E2; color: #B91C1C; }
+  .tag.good { background: #DCFCE7; color: #15803D; }
+  .tag.fixed { background: #E0E7FF; color: #4338CA; }
+
+  /* ===== 速刷：单词区（rpx→px 按 2rpx=1px 折算） ===== */
+  .word-stage { text-align: center; }
+  .word { display: block; font-size: 44px; font-weight: 700; letter-spacing: 1px; line-height: 1.25; }
+  .pron-row { display: flex; justify-content: center; margin-top: 6px; }
+  .pron-row.old { align-items: center; gap: 8px; }
+  .pron-row.new { align-items: baseline; gap: 6px; }
+  .phon { font-size: 15px; color: #6B7280; font-style: italic; }
+  .phon.old { display: block; margin-bottom: 20px; }       /* ← 旧规则：这 20px 把音标顶高 */
+  .pos { font-size: 13px; color: #9CA3AF; }
+  .pos.old { margin-right: 3px; }
+  /* 画一条参考横线，方便看出是否在同一条线上 */
+  .pron-row { position: relative; }
+  .pron-row::after {
+    content: ''; position: absolute; left: 22%; right: 22%; bottom: -2px; height: 1px; background: #EF4444; opacity: .5;
+  }
+
+  /* ===== 自测：底部提示胶囊 ===== */
+  .footer { text-align: center; padding: 10px 0; }
+  .pill {
+    font-size: 13px; font-weight: 600; padding: 7px 15px; border-radius: 999px; display: inline-block;
+    color: #059669; background: #D1FAE5;
+  }
+  .pill.old { white-space: pre-line; }      /* ← 模拟 WXML <text> 保留换行的行为 */
+  .pill.new { line-height: 1.5; }
+  .hint-below { font-size: 11px; color: #9CA3AF; margin-top: 4px; }
+
+  .note { max-width: 700px; margin: 26px auto 0; background: #fff; border: 1px solid #EAECF4; border-radius: 14px; padding: 16px 18px; font-size: 12.5px; line-height: 1.9; color: #4B5563; }
+  .note h2 { font-size: 14px; margin: 0 0 10px; color: #1F2937; }
+  .note ol { margin: 0 0 12px; padding-left: 20px; }
+  .note code { background: #F3F4F8; border-radius: 5px; padding: 1px 5px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+  <h1>两处 UI 修正</h1>
+  <div class="lead">左＝改前，右＝改后。红线是"同一条横线"的参考位。</div>
+
+  <div class="wrap">
+    <!-- ===== 1. 速刷：音标 / 词性 ===== -->
+    <div class="panel">
+      <h2>① 速刷页 · 音标与词性</h2>
+      <div class="why">旧规则给音标留了 <code>display:block</code> + <code>margin-bottom:40rpx</code>，在 flex 行里用 <code>align-items:center</code> 居中时，那段下边距把音标整体顶高 → 和词性对不上一条线。</div>
+
+      <div class="box">
+        <span class="tag bad">改前</span>
+        <div class="word-stage">
+          <span class="word">abacus</span>
+          <div class="pron-row old">
+            <span class="phon old">/ˈæbəkəs/</span>
+            <span class="pos old">n.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <span class="tag good">改后</span>
+        <div class="word-stage">
+          <span class="word">abacus</span>
+          <div class="pron-row new">
+            <span class="phon">/ˈæbəkəs/</span>
+            <span class="pos">n.</span>
+          </div>
+        </div>
+      </div>
+      <div class="tag fixed">改了什么</div>
+      <div class="why" style="margin:0">删掉旧规则；新规则里 <code>display:inline; margin:0</code>，行内改 <code>align-items:baseline</code> —— 两者字号不同也踩着同一条基线。</div>
+    </div>
+
+    <!-- ===== 2. 自测：提示胶囊 ===== -->
+    <div class="panel">
+      <h2>② 自测页 · 「回答正确」胶囊</h2>
+      <div class="why">wxml 里文字写在了 <code>&lt;text&gt;</code> 的下一行，而 <code>&lt;text&gt;</code> 会保留换行 → 渲染成两行，第一行是空的，所以上半部空着、绿色没围住字。</div>
+
+      <div class="box">
+        <span class="tag bad">改前</span>
+        <div class="footer">
+          <span class="pill old">
+        ✓ 回答正确！
+          </span>
+          <div class="hint-below">点击此处继续 →</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <span class="tag good">改后</span>
+        <div class="footer">
+          <span class="pill new">✓ 回答正确！</span>
+          <div class="hint-below">点击此处继续 →</div>
+        </div>
+      </div>
+      <div class="tag fixed">改了什么</div>
+      <div class="why" style="margin:0">把文字挪到和标签同一行（换行没了）；另给胶囊固定 <code>line-height:1.5</code> —— 这样即使 "✓" 的字形行框偏高，也不会把胶囊顶出一块空白。</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <h2>改动清单</h2>
+    <ol>
+      <li><code>pages/quickbrush/quickbrush.wxss</code>：删掉旧的 <code>.quick-phonetic / .quick-pos</code> 规则（<code>display:block</code> + <code>margin-bottom:40rpx</code> 是错位根因）；改版段里补 <code>display:inline; margin:0</code>；<code>.pron-row</code> 由 <code>center</code> 改 <code>baseline</code>；平板段同步去掉多余的 <code>margin-bottom:20px</code>。</li>
+      <li><code>pages/quicktest/quicktest.wxml</code>：<code>&lt;text&gt;</code> 内容挪到标签同一行（对错两个分支都改）。</li>
+      <li><code>pages/quicktest/quicktest.wxss</code>：<code>.quiz-hint.feedback</code> 固定 <code>line-height:1.5</code>。</li>
+    </ol>
+    速刷页的 <code>pos</code> 是从释义里解析出来的（<code>parseMeaning</code> 剥掉 "n." "v." 这类前缀），所以数据本来就有、不用改 JS。
+  </div>
+</body>
+</html>

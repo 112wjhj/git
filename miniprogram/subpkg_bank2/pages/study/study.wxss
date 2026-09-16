@@ -618,7 +618,11 @@
 
 .flashcard {
   width: 600rpx; max-width: 100%; height: 740rpx; max-height: 100%;
-  position: relative; z-index: 3; transition: transform .3s, opacity .3s;
+  position: relative; z-index: 3;
+  /* ★ 只留透明度过渡：transform 绝不能有默认过渡 ——
+     拖拽时每帧都会重新开始一段 .3s 动画，卡片永远追不上手指（抖/卡中间/像只有两个角度）。
+     需要动画的地方（回弹、飞出）都各自在 dragStyle 里写了自己的 transition。 */
+  transition: opacity .3s;
 }
 .fc-inner {
   width: 100%; height: 100%; position: relative;

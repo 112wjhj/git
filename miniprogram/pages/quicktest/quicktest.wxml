@@ -66,9 +66,9 @@
     <!-- 底部提示 -->
     <view class="quiz-footer" bindtap="onSkipFeedback">
       <text class="quiz-hint" wx:if="{{!showFeedback}}">点击选项，查看对错</text>
-      <text class="quiz-hint feedback {{isCorrect ? 'right' : 'wrong'}}" wx:if="{{showFeedback}}">
-        {{isCorrect ? '✓ 回答正确！' : '✗ 正确答案是 ' + currentQ.meaning}}
-      </text>
+      <!-- ★ 内容必须和标签同一行：<text> 里的换行会被渲染出来，
+           导致胶囊"上面空了一行"、"绿色没围住文字" -->
+      <text class="quiz-hint feedback {{isCorrect ? 'right' : 'wrong'}}" wx:if="{{showFeedback}}">{{isCorrect ? '✓ 回答正确！' : '✗ 正确答案是 ' + currentQ.meaning}}</text>
       <text class="quiz-skip-hint" wx:if="{{showFeedback}}">点击此处继续 →</text>
     </view>
   </view>

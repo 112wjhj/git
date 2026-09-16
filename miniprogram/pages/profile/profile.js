@@ -733,19 +733,12 @@ onExportBank() {
       bankList.push(bankItem)
     }
 
-    // 注入补签日期
+    // ★ 唯一口径：活动流水 ∪ 打卡记录 ∪ 补签 ∪ firstStudyAt 兜底
+    //   原来这里只注入"补签 + 打卡记录"，漏了活动流水；而上面主循环里的 firstStudyAt
+    //   会被 _commitStudiedWords 每日刷新 → 结果就是"环亮 1 个、圆心却显示连续打卡 3 天"
     try {
-      const makeupDays = wx.getStorageSync('qb_makeup_days') || []
-      if (Array.isArray(makeupDays)) {
-        for (const day of makeupDays) allStudyDates.add(day)
-      }
+      dataManager.getStudyDaySet().forEach(function (day) { allStudyDates.add(day) })
     } catch (e) { /* 静默降级 */ }
-
-    // ★ 注入显式打卡记录（新打卡系统）
-    try {
-      const checkinRecords = wx.getStorageSync('qb_checkin_records') || {}
-      for (const dateStr in checkinRecords) allStudyDates.add(dateStr)
-    } catch (e) {}
 
     const dates = Array.from(allStudyDates).sort().reverse()
     let streakDays = 0
@@ -819,9 +812,9 @@ onExportBank() {
    * @returns {{ year: number, month: number, days: Array }}
    */
   buildCalendarData(year, month) {
-    // ★ 修复：记忆环用"严格口径"——只有真正学过（firstStudyAt）和补签的日子才亮，
-    //   不再把"打开过 App 的打卡记录"算进来（否则会出现"只学两天、环亮半个月"）
-    const studyDates = dataManager.getStudyDatesStrict()
+    // ★ 唯一口径：环上亮几段、环心连续天数、下面那行数字，三处共用同一份数据
+    //   （dataManager.getStudyDaySet = 活动流水 ∪ 打卡记录 ∪ 补签 ∪ firstStudyAt 兜底）
+    const studyDates = dataManager.getStudyDaySet()
     const now = new Date()
     const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 
@@ -876,10 +869,11 @@ onExportBank() {
   },
 
   /**
-   * ★ concept v4：记忆环 = 一圈真圆环（conic-gradient 按角度切分）
-   *   - 连续学过的日子合并成一段色 → 视觉上是一条完整纯色环
-   *   - 漏签那天不产生色段 → 环上就是真断口；补签那段橙色；未来一段淡底
-   *   - 今天只由弧上的发光点表达（环本身保持同一个颜色）
+   * ★ 记忆环 = 一圈真圆环（conic-gradient 按角度切分，当月天数 = 段数）
+   *   - 环是连续的一条纯色圆环，内部按 1~30/31 号均分；学过的那天亮、没学的不亮
+   *   - 补签段橙色；还没到的日子用更淡的底色
+   *   - 今天不再单独画蓝点（用户明确不要），环保持一条纯色
+   *   - 数据来源 = dataManager.getStudyDaySet()，与环心连续天数、下面那行数字**同源**
    */
   _updateRing() {
     var days = (this.data.calendarData && this.data.calendarData.days) || []
@@ -909,7 +903,13 @@ onExportBank() {
       var a1 = d * step
       stops.push(color + ' ' + a0.toFixed(2) + 'deg ' + (a1 + (d < N ? OVER : 0)).toFixed(2) + 'deg')
     }
-    var grad = 'conic-gradient(from -90deg, ' + stops.join(', ') + ')'
+    // ★★ 必须从 12 点方向起画 ★★
+    //   conic-gradient 的 0deg **本身就是 12 点**、角度顺时针增长。
+    //   原来写 `from -90deg`（按 canvas 的"0deg = 3 点"类推，多减了 90°）→
+    //   整圈从 9 点方向开始画；而点击反算日期（onRingTap 的 atan2+90）是以 12 点为 0°。
+    //   两边差了 90°：30 天的月份正好错开 7.5 天 —— 这就是
+    //   "亮着的那段点出来说要补签 / 暗着的那段点出来说已打卡"的根因。
+    var grad = 'conic-gradient(' + stops.join(', ') + ')'
     var patch = {}
     if (grad !== this.data.ringGradient) patch.ringGradient = grad
     // ★ 这一行数字与环用同一份数据算，保证"环上亮几段 = 学了几天"
@@ -918,82 +918,12 @@ onExportBank() {
   },
 
   /**
-   * ★ concept v4：用 Canvas 2D 直接画记忆环（真圆弧，不是拼接）
-   *   - 连续学过的日子合并成一段 ctx.arc → 视觉上是一条完整的纯色环
-   *   - 漏签那天不画 → 真断口；补签那段橙色；未来是一整圈淡底；今天在弧上画一个发光点
+   * ★ 已删除旧的 Canvas 版画法 `_drawRing()`（死代码，且是"蓝点"的另一处来源）
+   *   它靠 `#ringCanvas` 节点绘制，但 wxml 里早已没有这个 canvas，
+   *   所以它一直静默失效、没人发现 —— 这也是"改了 100 次都没改好"的一部分原因：
+   *   文件里同时留着两套画法（Canvas 一套、conic-gradient 一套）。
+   *   现在只保留下面 _updateRing() 的 conic-gradient 一套，改起来不会再打架。
    */
-  _drawRing() {
-    var self = this
-    var days = (this.data.calendarData && this.data.calendarData.days) || []
-    if (!days.length) return
-    wx.createSelectorQuery().select('#ringCanvas').fields({ node: true, size: true }).exec(function (res) {
-      var info = res && res[0]
-      if (!info || !info.node || !info.width) return
-      var canvas = info.node
-      var ctx = canvas.getContext('2d')
-      var dpr = 2
-      try { dpr = wx.getSystemInfoSync().pixelRatio || 2 } catch (e) {}
-      var W = info.width, H = info.height
-      canvas.width = W * dpr
-      canvas.height = H * dpr
-      ctx.scale(dpr, dpr)
-      ctx.clearRect(0, 0, W, H)
-
-      var N = self.data.ringTotal || 30
-      var cx = W / 2, cy = H / 2
-      var SW = W * 0.047                 // 弧粗（560rpx 环 ≈ 26rpx）
-      var R = cx - SW / 2 - 1            // 外缘留 1px
-
-      // 按"日"取数据（days 数组含前置占位格，不能按下标取）
-      var byDay = {}
-      days.forEach(function (d) { if (!d.isPlaceholder) byDay[d.day] = d })
-      var today = 0
-      for (var k = 1; k <= N; k++) { if (byDay[k] && byDay[k].isToday) { today = k; break } }
-
-      function seg(from, to, color) {
-        var a0 = -Math.PI / 2 + (from - 1) * 2 * Math.PI / N
-        var a1 = -Math.PI / 2 + to * 2 * Math.PI / N
-        ctx.beginPath()
-        ctx.arc(cx, cy, R, a0, a1)
-        ctx.strokeStyle = color
-        ctx.lineWidth = SW
-        ctx.lineCap = 'butt'
-        ctx.stroke()
-      }
-
-      // 已学 / 补签：连续的日子合并成一段真圆弧
-      var runFrom = 0, runColor = ''
-      for (var d = 1; d <= N; d++) {
-        var it = byDay[d]
-        var color = ''
-        if (it && (it.hasStudy || it.isMakeup)) color = it.isMakeup ? '#F59E0B' : '#6366F1'
-        if (color !== runColor) {
-          if (runColor) seg(runFrom, d - 1, runColor)
-          runFrom = d
-          runColor = color
-        }
-      }
-      if (runColor) seg(runFrom, N, runColor)
-
-      // 今天：本段弧加宽发光（不再画独立圆点）
-      if (today > 0 && byDay[today] && byDay[today].hasStudy) {
-        var ta0 = -Math.PI / 2 + (today - 1) * 2 * Math.PI / N
-        var ta1 = -Math.PI / 2 + today * 2 * Math.PI / N
-        ctx.beginPath()
-        ctx.arc(cx, cy, R, ta0, ta1)
-        ctx.strokeStyle = 'rgba(79,70,229,0.22)'
-        ctx.lineWidth = SW + 10
-        ctx.lineCap = 'round'
-        ctx.stroke()
-        ctx.beginPath()
-        ctx.arc(cx, cy, R, ta0, ta1)
-        ctx.strokeStyle = '#4F46E5'
-        ctx.lineWidth = SW + 2
-        ctx.lineCap = 'round'
-        ctx.stroke()
-      }
-    })
-  },
 
   /** 上个月 */
   onPrevMonth() {
@@ -1154,31 +1084,50 @@ onExportBank() {
    */
   onRingTap(e) {
     var self = this
-    var x = e && e.detail ? e.detail.x : undefined
-    var y = e && e.detail ? e.detail.y : undefined
-    if (x === undefined || y === undefined) return
-    wx.createSelectorQuery().select('.rw-ring').boundingClientRect(function (rect) {
-      if (!rect || !rect.width) return
-      var cx = rect.left + rect.width / 2
-      var cy = rect.top + rect.height / 2
-      var dx = x - cx
-      var dy = y - cy
-      var r = Math.sqrt(dx * dx + dy * dy)
-      var outer = rect.width / 2
-      var thick = 26 * (rect.width / 560)      // 环厚 26rpx 换算成 px（560rpx 环宽）
-      // 只认落在"环带"上的点击；环心那块有自己的点击（打开打卡详情）
-      if (r > outer + 8 || r < outer - thick - 8) {
-        self.onOpenStreakDetail()
-        return
-      }
-      var N = self.data.ringTotal || 30
-      var ang = Math.atan2(dy, dx) * 180 / Math.PI + 90   // 12 点方向 = 0°
-      if (ang < 0) ang += 360
-      var day = Math.floor(ang / (360 / N)) + 1
-      if (day < 1) day = 1
-      if (day > N) day = N
-      self._showRingDay(day)
-    }).exec()
+    // ★ 坐标系必须对齐（这是"点环上没反应"的直接原因）：
+    //   boundingClientRect 给的是**视口**坐标，而 e.detail.x/y 是**页面**坐标（含滚动偏移）。
+    //   两者混用 → 页面只要滚动过一点，算出的半径就落到环带外，被当成"点了环心"。
+    //   这里优先用触摸点 clientX/clientY（与 rect 同一坐标系）；拿不到时再用 detail 减掉滚动量。
+    var t = (e && ((e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]))) || null
+    var hasClient = !!(t && typeof t.clientX === 'number')
+    var fallbackX = e && e.detail ? e.detail.x : undefined
+    var fallbackY = e && e.detail ? e.detail.y : undefined
+    if (!hasClient && (fallbackX === undefined || fallbackY === undefined)) return
+    wx.createSelectorQuery()
+      .select('.rw-ring').boundingClientRect()
+      .selectViewport().scrollOffset()
+      .exec(function (res) {
+        var rect = res && res[0]
+        var off = (res && res[1]) || { scrollLeft: 0, scrollTop: 0 }
+        if (!rect || !rect.width) return
+        var x, y
+        if (hasClient) {
+          x = t.clientX
+          y = t.clientY
+        } else {
+          x = fallbackX - (off.scrollLeft || 0)
+          y = fallbackY - (off.scrollTop || 0)
+        }
+        var cx = rect.left + rect.width / 2
+        var cy = rect.top + rect.height / 2
+        var dx = x - cx
+        var dy = y - cy
+        var r = Math.sqrt(dx * dx + dy * dy)
+        var outer = rect.width / 2
+        var thick = 26 * (rect.width / 560)      // 环厚 26rpx 换算成 px（560rpx 环宽）
+        // 环带以外（含环心区域）→ 打开打卡详情弹层
+        if (r > outer + 8 || r < outer - thick - 8) {
+          self.onOpenStreakDetail()
+          return
+        }
+        var N = self.data.ringTotal || 30
+        var ang = Math.atan2(dy, dx) * 180 / Math.PI + 90   // 12 点方向 = 0°
+        if (ang < 0) ang += 360
+        var day = Math.floor(ang / (360 / N)) + 1
+        if (day < 1) day = 1
+        if (day > N) day = N
+        self._showRingDay(day)
+      })
   },
 
   /** 环上某一天的详情 / 补签 */

@@ -82,18 +82,10 @@
   letter-spacing: 4rpx;
   margin-bottom: 12rpx;
 }
-.quick-phonetic {
-  display: block;
-  font-size: 28rpx;
-  color: #9CA3AF;
-  font-style: italic;
-  margin-bottom: 40rpx;
-}
-.quick-pos {
-  font-size: 24rpx;
-  color: #9CA3AF;
-  margin-right: 6rpx;
-}
+/* ★ 已删除这两条旧规则（.quick-phonetic / .quick-pos）：
+   它们给音标留了 display:block + margin-bottom:40rpx，
+   在 .pron-row 的 flex 里会把音标整体顶高，和词性对不上一条横线。
+   现行样式统一在文件下方「方案A 改版」段里定义。 */
 .quick-primary {
   font-size: 34rpx;
   font-weight: 700;
@@ -163,7 +155,7 @@
   .quick-progress { font-size: 13px; }
   .quick-card { max-width: 640px; margin: 0 auto; padding: 32px 28px; }
   .quick-word { font-size: 42px; }
-  .quick-phonetic { font-size: 15px; margin-bottom: 20px; }
+  .quick-phonetic { font-size: 15px; }
   .quick-pos { font-size: 13px; }
   .quick-primary { font-size: 19px; }
   .quick-rest { font-size: 16px; }
@@ -222,9 +214,10 @@
 .word-text { font-size: 88rpx; font-weight: 700; color: var(--color-text); letter-spacing: 2rpx; line-height: 1.25; word-break: break-word; display: block; }
 .word-text.sz-mid { font-size: 72rpx; }
 .word-text.sz-long { font-size: 58rpx; }
-.pron-row { display: flex; align-items: center; justify-content: center; gap: 16rpx; margin-top: 12rpx; }
-.quick-phonetic { font-size: var(--font-md); color: var(--color-text-secondary); font-style: italic; }
-.quick-pos { font-size: var(--font-sm); color: var(--color-text-hint); }
+/* ★ 音标 + 词性：同一条横线（baseline 对齐，两者字号不同也踩着同一条基线） */
+.pron-row { display: flex; align-items: baseline; justify-content: center; gap: 12rpx; margin-top: 12rpx; }
+.quick-phonetic { display: inline; margin: 0; font-size: var(--font-md); color: var(--color-text-secondary); font-style: italic; }
+.quick-pos { display: inline; margin: 0; font-size: var(--font-sm); color: var(--color-text-hint); }
 .quick-meaning { margin-top: var(--space-lg); padding: var(--space-lg); background: var(--color-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
 .quick-primary { display: block; font-size: 32rpx; font-weight: 600; color: var(--color-text); line-height: 1.8; }
 .quick-rest { display: block; font-size: 26rpx; color: var(--color-text-secondary); line-height: 1.8; margin-top: 4rpx; }

@@ -36,15 +36,19 @@
     <view class="deck-under u1"></view>
 
     <view class="fly-label {{flyShow ? 'show' : ''}}">
-      <text class="{{flyOk ? 'ok' : 'no'}}">{{flyOk ? '记住了' : '不熟'}}</text>
+      <text class="{{flyChop ? 'chop' : (flyOk ? 'ok' : 'no')}}">{{flyChop ? '已认识 ✓' : (flyOk ? '记住了' : '不熟')}}</text>
     </view>
 
-    <view class="flashcard {{flipped ? 'flipped' : ''}}"
+    <!-- ★ 手势与学习页对齐：跟手拖拽（catch 住 move，页面不再抢手势）+ 上滑已认识 -->
+    <view class="flashcard {{flipped ? 'flipped' : ''}} {{swipeHint ? 'sw-' + swipeHint : ''}}"
           style="{{dragStyle}}"
           bindtap="onFlipCard"
           bindtouchstart="onCardTouchStart"
-          bindtouchmove="onCardTouchMove"
-          bindtouchend="onCardTouchEnd">
+          catchtouchmove="onCardTouchMove"
+          bindtouchend="onCardTouchEnd"
+          bindtouchcancel="onCardTouchEnd">
+      <!-- ★ 上滑指示：纯琥珀光晕（与学习页一致） -->
+      <view class="chop-glow" style="opacity: {{swipeHint === 'chop' ? stampOpacity : 0}}; {{glowStyle}}"></view>
 
       <view class="fc-inner">
         <!-- ===== 正面：词 ===== -->
@@ -69,7 +73,7 @@
           <view class="fspk pressable" hover-class="hv-press" catchtap="onPlaySound">
             <image class="icon-repl fspk-icon" src="/images/icons/speaker.png" mode="aspectFit" />
           </view>
-          <text class="fhint">轻点翻面 · 左右滑动作答</text>
+          <text class="fhint">轻点翻面 · 左滑不熟 · 右滑记住了 · 上滑已认识</text>
         </view>
 
         <!-- ===== 背面：释义 + 例句 + 三个功能钮 ===== -->

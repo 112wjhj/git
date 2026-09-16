@@ -15,12 +15,9 @@
     <view class="rw-ring">
       <!-- ★ 一圈真圆环：按当月天数均分成 N 段（1~30/31 号），每段 = 一天；打卡了亮、没打卡是暗底 -->
       <view class="rw-pie" style="background: {{ringGradient}}" catchtap="onRingTap"></view>
-      <!-- 今天：弧上的发光点 -->
-      <block wx:for="{{calendarData.days}}" wx:key="index">
-        <view class="rw-seg" wx:if="{{item.isToday}}" style="transform: rotate({{(item.day - 0.5) * 360 / ringTotal}}deg);">
-          <view class="rw-glow"></view>
-        </view>
-      </block>
+      <!-- ★ 删掉「今天发光点」那层：它就是环下方那个蓝点，
+           而且它是一个 560×560 的透明方块层、还带 rotate —— 会盖在环带上把点击全部吃掉，
+           所以才出现"点环上任意一天没反应、只有点环心才有反应"。 -->
       <view class="rw-hole"></view>
       <view class="rw-center pressable" hover-class="hv-press" catchtap="onOpenStreakDetail">
         <view class="rw-center-row">

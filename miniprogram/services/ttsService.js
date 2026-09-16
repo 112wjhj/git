@@ -169,6 +169,8 @@ function _playFromURL(word, url, seq) {
 function _playFromLocalPath(word, localPath, seq) {
   return new Promise(resolve => {
     if (!localPath) { resolve(false); return }
+    // ★ 开发者工具：USER_DATA_PATH 是 http://usr/... 虚拟路径，解码必失败 → 直接跳过走网络
+    if (IS_DEVTOOLS) { resolve(false); return }
     try {
       const ctx = _getAudioCtx()
       let settled = false
@@ -762,14 +764,25 @@ const LOCAL_CACHE_MAX_MB = 80  // 本地音频缓存上限（MB），超出后�
 const CACHE_DIR = wx.env.USER_DATA_PATH + '/ttsCache/'
 const LOCAL_DOWNLOAD_CONCURRENCY = 3  // 本地音频下载并发上限（避免网络风暴）
 
+/**
+ * ★ 开发者工具判定：工具里 wx.env.USER_DATA_PATH 是虚拟网络路径（http://usr/...），
+ *   InnerAudioContext 无法从它解码播放（报 Unable to decode audio data，
+ *   且工具的文件服务对该路径返回 500）。所以工具里整体停用本地文件缓存，
+ *   走网络链路；真机 USER_DATA_PATH 是真实文件路径，本地秒播照常生效。
+ */
+const IS_DEVTOOLS = (function () {
+  try { return String((wx.env && wx.env.USER_DATA_PATH) || '').indexOf('http') === 0 } catch (e) { return false }
+})()
+
 /** 生成 word 对应的本地缓存文件路径（文件名净化：统一小写 + 非字母数字转下划线） */
 function _getLocalPath(word) {
   const safeName = String(word).toLowerCase().replace(/[^a-z0-9]/g, '_')
   return CACHE_DIR + safeName + '.mp3'
 }
 
-/** 检查 word 的本地音频文件是否存在 */
+/** 检查 word 的本地音频文件是否存在（开发者工具里一律视为不存在，见 IS_DEVTOOLS） */
 function _localExists(word) {
+  if (IS_DEVTOOLS) return false
   try {
     wx.getFileSystemManager().accessSync(_getLocalPath(word))
     return true
@@ -829,6 +842,8 @@ function _saveLocalAudio(word, tempURL) {
         resolve(false)
         return
       }
+      // ★ 开发者工具：落盘也没法播放（http://usr 虚拟路径），直接跳过，省一次下载
+      if (IS_DEVTOOLS) { resolve(false); return }
       const fs = wx.getFileSystemManager()
       // 目录可能不存在，先确保创建
       try {
@@ -856,32 +871,7 @@ function _saveLocalAudio(word, tempURL) {
             // 落盘成功后做一次 LRU 清理，保证总量不超上限
             _cleanupLocalLRU()
             resolve(true)
-          } catch (e) {
-            // ★ 开发者工具：tempFilePath 形如 http://tmp/xxxx.mp3（虚拟网络路径），
-            //   copyFileSync 报 no such file or directory → 改为取字节流自己写盘。
-            //   真机 tempFilePath 是本地路径，不会走到这里。
-            if (String(res.tempFilePath || '').indexOf('http') === 0) {
-              wx.request({
-                url: res.tempFilePath,
-                responseType: 'arraybuffer',
-                success: r2 => {
-                  try {
-                    if (!r2 || r2.statusCode !== 200 || !r2.data) throw new Error('响应异常 statusCode=' + (r2 && r2.statusCode))
-                    fs.writeFileSync(filePath, r2.data)
-                    _cleanupLocalLRU()
-                    resolve(true)
-                  } catch (e3) {
-                    console.warn('[TTS] 本地音频落盘失败(devtools):', word, e3 && (e3.errMsg || e3.message))
-                    resolve(false)
-                  }
-                },
-                fail: e3 => {
-                  console.warn('[TTS] 本地音频落盘失败(devtools):', word, e3 && (e3.errMsg || e3.message))
-                  resolve(false)
-                }
-              })
-              return
-            }
+          }           catch (e) {
             console.warn('[TTS] 本地音频落盘失败:', word, e && (e.errMsg || e.message))
             resolve(false)
           }
@@ -933,6 +923,7 @@ function _notifyLocalDownload(word, ok) {
 /** 入队一个本地音频下载任务（fire-and-forget，不阻塞调用方） */
 function _enqueueLocalDownload(word, tempURL) {
   if (!word || !tempURL || typeof tempURL !== 'string' || !tempURL.startsWith('http')) return
+  if (IS_DEVTOOLS) return   // 工具里不落盘，省去排队与计数（真机照常）
   if (_localDownloading.has(word)) return  // 已在下载队列中
   if (_localExists(word)) return  // 已有本地文件则跳过
   _localDownloading.add(word)

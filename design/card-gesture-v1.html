@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡片滑动手感对比 · 旧 vs 新</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 28px 16px 40px; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #F5F6FA; color: #1F2937;
+  }
+  h1 { font-size: 20px; margin: 0 0 6px; text-align: center; }
+  .sub { text-align: center; font-size: 12.5px; color: #6B7280; margin-bottom: 22px; line-height: 1.7; }
+  .sub b { color: #4F46E5; }
+
+  .stage { display: flex; gap: 18px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .col { width: 300px; }
+  .col-head {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 13px; font-weight: 700; padding: 7px 0; border-radius: 10px; margin-bottom: 12px;
+  }
+  .col-head.old { background: #FEE2E2; color: #B91C1C; }
+  .col-head.new { background: #DCFCE7; color: #15803D; }
+
+  /* 手机屏：卡片绝对居中的舞台 */
+  .phone {
+    position: relative; height: 470px; border-radius: 22px; overflow: hidden;
+    background: linear-gradient(180deg, #EEF0FA 0%, rgba(0,0,0,0) 180px), #F7F8FC;
+    border: 1px solid #E6E8F2; display: flex; align-items: center; justify-content: center;
+    touch-action: none;
+  }
+  .hairline { position: absolute; top: 14px; left: 16px; right: 16px; height: 3px; border-radius: 2px; background: #E3E5F0; }
+  .hairline i { position: absolute; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #4F46E5; box-shadow: 0 0 0 4px rgba(79,70,229,.15); }
+  .meta { position: absolute; top: 26px; left: 16px; right: 16px; display: flex; justify-content: space-between; font-size: 11px; color: #9CA3AF; }
+
+  .under { position: absolute; width: 268px; height: 340px; border-radius: 22px; background: #EDEEF5; }
+  .under.u1 { transform: translate(7px, 9px) rotate(2.4deg); }
+  .under.u2 { transform: translate(-6px, 16px) rotate(-2.8deg); background: #E4E7F0; }
+
+  .card {
+    position: relative; z-index: 3; width: 268px; height: 340px; border-radius: 22px;
+    background: #fff; cursor: grab; user-select: none;
+    box-shadow: 0 18px 40px rgba(23,25,60,.14), 0 2px 8px rgba(23,25,60,.06);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 26px 22px; text-align: center;
+  }
+  .card.dragging { cursor: grabbing; }
+  /* ★ 旧版的核心问题：transform 有默认过渡 → 拖拽时每帧都重启一段 .3s 动画，卡片永远追不上手指 */
+  .card.old { transition: transform .3s, opacity .3s; }
+
+  .card .word { font-family: Georgia, "Times New Roman", serif; font-size: 32px; font-weight: 800; letter-spacing: 1px; }
+  .card .phon { font-size: 13px; color: #9CA3AF; margin-top: 8px; }
+  .card .mean { font-size: 15px; color: #4F46E5; font-weight: 600; margin-top: 14px; }
+  .card .hint { position: absolute; bottom: 16px; left: 0; right: 0; font-size: 10.5px; color: #C0C4D0; }
+
+  /* 手势态光圈 */
+  .card.sw-ok   { box-shadow: 0 0 0 4px rgba(16,185,129,.55), 0 16px 34px rgba(16,185,129,.18); }
+  .card.sw-no   { box-shadow: 0 0 0 4px rgba(107,114,128,.38), 0 16px 34px rgba(15,23,42,.1); }
+  .card.sw-chop { box-shadow: 0 0 0 4px rgba(245,158,11,.55), 0 16px 34px rgba(245,158,11,.2); }
+
+  /* 上滑光晕（纯琥珀，无文字） */
+  .glow {
+    position: absolute; left: 50%; top: 50%; z-index: 8; width: 296px; height: 340px; margin: -170px 0 0 -148px;
+    border-radius: 50%; pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(251,191,36,.42) 0%, rgba(251,191,36,.18) 46%, rgba(251,191,36,0) 74%);
+  }
+
+  /* 结果章 */
+  .fly { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .25s; z-index: 5; }
+  .fly.show { opacity: 1; }
+  .fly span { font-size: 22px; font-weight: 800; letter-spacing: 5px; padding: 12px 26px; border-radius: 16px; }
+  .fly .ok { color: #059669; background: rgba(16,185,129,.12); }
+  .fly .no { color: #6B7280; background: rgba(107,114,128,.12); }
+  .fly .chop { color: #B45309; background: rgba(254,243,199,.92); }
+
+  .btns { display: flex; gap: 8px; margin-top: 14px; }
+  .btns button {
+    flex: 1; padding: 9px 0; font-size: 12.5px; font-weight: 700; border-radius: 10px; cursor: pointer;
+    border: 1px solid #DDE1EE; background: #fff; color: #4B5563;
+  }
+  .btns button.primary { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+  .btns button:active { transform: scale(.97); }
+
+  .note { margin-top: 10px; font-size: 11.5px; color: #6B7280; line-height: 1.75; min-height: 74px; background: #fff; border: 1px solid #EAECF4; border-radius: 12px; padding: 10px 12px; }
+  .note b { color: #1F2937; }
+  .note .bad { color: #B91C1C; font-weight: 700; }
+  .note .good { color: #15803D; font-weight: 700; }
+
+  .tips { max-width: 640px; margin: 26px auto 0; font-size: 12.5px; color: #4B5563; line-height: 1.9; background: #fff; border: 1px solid #EAECF4; border-radius: 14px; padding: 16px 18px; }
+  .tips h2 { font-size: 14px; margin: 0 0 10px; }
+  .tips code { background: #F3F4F8; border-radius: 5px; padding: 1px 5px; font-size: 11.5px; }
+  .tips ol { margin: 0; padding-left: 20px; }
+  .tips li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <h1>卡片滑动手感：旧版 vs 新版</h1>
+  <div class="sub">两边的判定阈值、位移公式<b>完全一样</b>（85px 过阈值 / 旋转 = dx÷24 封顶 15°）。<br>唯一差别是左边带默认过渡、右边拖拽时关掉过渡 —— 直接拖就能感觉出来。</div>
+
+  <div class="stage">
+    <!-- ============ 左：旧 ============ -->
+    <div class="col">
+      <div class="col-head old">旧版 · 复习页</div>
+      <div class="phone" id="stageOld">
+        <div class="hairline"></div>
+        <div class="meta"><span>第 3 遍 · 复习</span><span>7 / 24</span></div>
+        <div class="under u2"></div><div class="under u1"></div>
+        <div class="glow" id="glowOld"></div>
+        <div class="fly" id="flyOld"><span class="ok" id="flyTextOld">记住了</span></div>
+        <div class="card old" id="cardOld">
+          <div class="word" id="wordOld">coherent</div>
+          <div class="phon">/koʊˈhɪrənt/</div>
+          <div class="hint">拖一下试试（右边拖同样距离）</div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="primary" data-act="commit-ok" data-side="old">右滑提交</button>
+        <button data-act="next" data-side="old">下一个词</button>
+      </div>
+      <div class="note" id="noteOld">拖到一半松手 → 卡片<b>回到中间</b>。慢速拖动时最明显：<span class="bad">卡片一路滞后、一跳一跳</span>，像只有两个角度。</div>
+    </div>
+
+    <!-- ============ 右：新 ============ -->
+    <div class="col">
+      <div class="col-head new">新版 · 复习页 = 学习页</div>
+      <div class="phone" id="stageNew">
+        <div class="hairline"></div>
+        <div class="meta"><span>第 3 遍 · 复习</span><span>7 / 24</span></div>
+        <div class="under u2"></div><div class="under u1"></div>
+        <div class="glow" id="glowNew"></div>
+        <div class="fly" id="flyNew"><span class="ok" id="flyTextNew">记住了</span></div>
+        <div class="card" id="cardNew">
+          <div class="word" id="wordNew">coherent</div>
+          <div class="phon">/koʊˈhɪrənt/</div>
+          <div class="hint">轻点翻面 · 左右滑 · 上滑已认识</div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="primary" data-act="commit-ok" data-side="new">右滑提交</button>
+        <button data-act="next" data-side="new">下一个词</button>
+      </div>
+      <div class="note" id="noteNew">拖到一半松手 → <b>弹簧式滑回</b>（.46s 回弹）。手指在哪，卡片就在哪，慢速拖也跟手。</div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h2>四个问题分别是怎么修的</h2>
+    <ol>
+      <li><b>抖动 / 不跟手 / 像只有两个角度</b>：<code>.flashcard</code> 上原本挂着 <code>transition: transform .3s</code>。拖拽时每帧都在改 <code>transform</code>，于是每帧都重新开始一段 .3s 动画 —— 卡片永远在追上一帧的手指位置，慢拖时就表现为抖动和"卡在中间"。现在拖拽期间 inline 写 <code>transition: none</code>，只有回弹和飞出才给过渡。</li>
+      <li><b>滑到下一个词还停在左边</b>：复习页 <code>_withCardState</code> 漏了 <code>obj.dragStyle = ''</code>（学习页有），换词时卡片仍带着上一次拖拽的 transform；另外 <code>_flyOut</code> 只改了 <code>dragX/dragRot</code>（wxml 根本没用到），所以连飞出都没动。两处都补上了。</li>
+      <li><b>复习页上滑失效</b>：复习页的触摸逻辑只记 <code>dx</code>、不记 <code>dy</code>，也从没绑上滑判定 —— 现在补成和学习页一致的 <code>dy &lt; -85</code> → 已认识（琥珀光晕 + 结果章"已认识 ✓"）。</li>
+      <li><b>顺带加固</b>：两页都绑了 <code>bindtouchcancel</code>（系统手势/弹窗打断时也走收尾），并把卡片 move 事件从 <code>bind</code> 改成 <code>catch</code>，页面不再抢手势。</li>
+    </ol>
+  </div>
+
+<script>
+/* ===== 与小程序里完全相同的判定阈值 ===== */
+var THRESHOLD = 85      // px：过阈值才作答
+var VERT_MIN  = 24      // px：纵向触发上滑
+var CARD_W = 268, CARD_H = 340
+
+function makeCard(side) {
+  var card    = document.getElementById(side === 'old' ? 'cardOld' : 'cardNew')
+  var glow    = document.getElementById(side === 'old' ? 'glowOld' : 'glowNew')
+  var fly     = document.getElementById(side === 'old' ? 'flyOld' : 'flyNew')
+  var flyText = document.getElementById(side === 'old' ? 'flyTextOld' : 'flyTextNew')
+  var word    = document.getElementById(side === 'old' ? 'wordOld' : 'wordNew')
+  var note    = document.getElementById(side === 'old' ? 'noteOld' : 'noteNew')
+  var isOld = side === 'old'
+
+  var drag = null, snapTimer = null, locked = false
+  var WORDS = [
+    ['coherent', '/koʊˈhɪrənt/'], ['fabricate', '/ˈfæbrɪkeɪt/'], ['dilemma', '/dɪˈlemə/'],
+    ['notorious', '/noʊˈtɔːriəs/'], ['vivid', '/ˈvɪvɪd/'], ['scope', '/skoʊp/']
+  ]
+  var wi = 0
+
+  /* ---- 旧版：带默认过渡，只跟 dx，松手直接清 inline（靠 .3s 过渡滑回） ---- */
+  function oldMove(dx) {
+    card.style.transform = 'translateX(' + dx.toFixed(1) + 'px) rotate(' + Math.round(dx / 11) + 'deg)'
+    card.style.opacity = Math.max(0.55, 1 - Math.abs(dx) / 420).toFixed(3)
+  }
+  /* ---- 新版：拖拽期间 transition:none，dx+dy 都跟手，旋转封顶 15° ---- */
+  function newMove(dx, dy) {
+    var adx = Math.abs(dx), ady = Math.abs(dy)
+    if (dy < -VERT_MIN && ady > adx) {                       // 上滑 → 已认识
+      var k = Math.min(-dy / 150, 1)
+      glow.style.opacity = Math.min(k * 1.5, 1).toFixed(2)
+      glow.style.transform = 'translateY(' + (-k * 130).toFixed(1) + 'px)'
+      card.className = 'card sw-chop'
+      card.style.transform = 'translateY(' + (-k * 130).toFixed(1) + 'px) rotateX(' + (k * 26).toFixed(1) + 'deg) scale(' + (1 - k * 0.05).toFixed(3) + ')'
+      card.style.opacity = '1'
+      return
+    }
+    glow.style.opacity = 0
+    var p = Math.min(adx / 120, 1)
+    var rot = Math.max(-15, Math.min(15, dx / 24))
+    card.className = 'card ' + (dx > 24 ? 'sw-ok' : (dx < -24 ? 'sw-no' : ''))
+    card.style.transform = 'translateX(' + dx.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 - p * 0.025).toFixed(3) + ')'
+    card.style.opacity = Math.max(0.55, 1 - adx / 420).toFixed(3)
+  }
+
+  function onDown(e) {
+    if (locked) return
+    var pt = e.touches ? e.touches[0] : e
+    drag = { x: pt.clientX, y: pt.clientY, dx: 0, dy: 0 }
+    card.classList.add('dragging')
+    if (!isOld) card.style.transition = 'none'   // ★ 关键：拖拽期间关掉过渡
+    clearTimeout(snapTimer)
+  }
+  function onMove(e) {
+    if (!drag) return
+    var pt = e.touches ? e.touches[0] : e
+    drag.dx = pt.clientX - drag.x
+    drag.dy = pt.clientY - drag.y
+    if (isOld) oldMove(drag.dx)                  // 旧版不认纵向手势
+    else newMove(drag.dx, drag.dy)
+    if (e.cancelable) e.preventDefault()
+  }
+  function onUp() {
+    if (!drag) return
+    var d = drag; drag = null
+    card.classList.remove('dragging')
+    var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
+    var vertical = !isOld && ady > adx
+
+    if (vertical && d.dy < -THRESHOLD) { commit('chop'); return }         // 仅新版支持上滑
+    if (!vertical && d.dx > THRESHOLD) { commit('ok'); return }
+    if (!vertical && d.dx < -THRESHOLD) { commit('no'); return }
+    if (adx < 2 && ady < 2) return
+
+    /* 未过阈值 → 归位 */
+    if (isOld) {
+      // 旧：清掉 inline，交给 .3s 的默认过渡（看着像"卡了一下再回去"）
+      card.style.transform = ''
+      card.style.opacity = ''
+      card.className = 'card old'
+    } else {
+      // 新：显式给一个回弹过渡，从手指位置平滑滑回
+      card.style.transition = 'transform .46s cubic-bezier(.34,1.42,.5,1), opacity .26s ease'
+      card.style.transform = 'translateX(0) rotate(0deg) scale(1)'
+      card.style.opacity = '1'
+      glow.style.opacity = 0
+      card.className = 'card'
+      snapTimer = setTimeout(function () { card.style.transition = '' }, 470)
+    }
+  }
+
+  /* 过阈值作答：旧版"飞出"其实没动（_flyOut 只改了没用到的 dragX） */
+  function commit(kind) {
+    var ok = kind !== 'no'
+    locked = true
+    flyText.className = kind === 'chop' ? 'chop' : (ok ? 'ok' : 'no')
+    flyText.textContent = kind === 'chop' ? '已认识 ✓' : (ok ? '记住了' : '不熟')
+    fly.classList.add('show')
+
+    if (isOld) {
+      // ★ 复刻旧 bug：视觉上什么都不做，卡片就停在松手时的位置
+      note.innerHTML = '提交了，但卡片<b>没有任何飞出动作</b>，就停在松手的位置 —— 点「下一个词」看结果。'
+    } else {
+      card.style.transition = 'transform .38s cubic-bezier(.3,.6,.3,1), opacity .34s ease'
+      card.style.transform = 'translateX(' + (ok ? 380 : -380) + 'px) rotate(' + (ok ? 16 : -16) + 'deg) scale(.92)'
+      card.style.opacity = '0'
+      note.innerHTML = kind === 'chop'
+        ? '上滑已认识：琥珀光晕 → 结果章「已认识 ✓」→ 落库 known。<b>旧版这里完全没反应</b>（复习页原来不认纵向手势）。'
+        : '卡片飞出画面，下一张从<b>正中间</b>开始。'
+    }
+    setTimeout(next, 520)
+  }
+
+  /* 换词：旧版不复位位置（就是"滑到下一个单词还停在左边"），新版复位 */
+  function next() {
+    fly.classList.remove('show')
+    glow.style.opacity = 0
+    wi = (wi + 1) % WORDS.length
+    word.textContent = WORDS[wi][0]
+    var phon = card.querySelector('.phon')
+    if (phon) phon.textContent = WORDS[wi][1]
+    locked = false
+
+    if (isOld) {
+      // ★ 保留 inline transform（旧 _withCardState 漏了 dragStyle 复位）
+      card.style.transition = 'transform .3s, opacity .3s'
+      card.style.opacity = '1'
+      if (!card.style.transform) card.style.transform = 'translateX(40px) rotate(4deg)'
+      note.innerHTML = '<span class="bad">卡片停在偏左的位置</span>，下一个词就斜着出现在那儿 —— 这就是你看到的"不会回到中间"。'
+    } else {
+      card.style.transition = 'none'
+      card.style.transform = 'translateX(0) rotate(0deg) scale(1)'
+      card.style.opacity = '1'
+      card.className = 'card'
+      note.innerHTML = '换词时清了 <code>dragStyle</code> 与手势残留，新词<b>从正中间</b>开始。'
+    }
+  }
+
+  card.addEventListener('mousedown', onDown)
+  card.addEventListener('touchstart', onDown, { passive: true })
+  window.addEventListener('mousemove', onMove)
+  window.addEventListener('touchmove', onMove, { passive: false })
+  window.addEventListener('mouseup', onUp)
+  window.addEventListener('touchend', onUp)
+
+  document.querySelectorAll('[data-side="' + side + '"]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var act = b.getAttribute('data-act')
+      if (act === 'next') { if (!locked) next() }
+      else if (act === 'commit-ok') { if (!locked) commit('ok') }
+      else if (act === 'commit-chop') { if (!locked) commit('chop') }
+    })
+  })
+}
+
+makeCard('old')
+makeCard('new')
+</script>
+</body>
+</html>

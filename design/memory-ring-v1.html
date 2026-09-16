@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆环 · 改前 / 改后 对照</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 16px 40px; background: #F5F6FA; color: #1F2937;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  h1 { font-size: 19px; text-align: center; margin: 0 0 6px; }
+  .lead { text-align: center; font-size: 12.5px; color: #6B7280; line-height: 1.75; margin-bottom: 22px; }
+  .lead b { color: #4F46E5; }
+
+  .wrap { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+  .panel { width: 348px; background: #fff; border: 1px solid #EAECF4; border-radius: 16px; padding: 16px 18px 20px; }
+  .head { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; padding: 7px 0; border-radius: 10px; margin-bottom: 14px; }
+  .head.old { background: #FEE2E2; color: #B91C1C; }
+  .head.new { background: #DCFCE7; color: #15803D; }
+
+  .eyebrow { text-align: center; font-size: 11.5px; letter-spacing: 3px; color: #9CA3AF; }
+  .nav { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 6px; }
+  .nav .m { font-size: 16px; font-weight: 800; }
+  .nav .b { font-size: 18px; color: #B6BCC9; }
+
+  .ring-wrap { display: flex; justify-content: center; margin-top: 12px; }
+  .ring { width: 280px; height: 280px; position: relative; border-radius: 50%; cursor: pointer; }
+  .pie { position: absolute; inset: 0; border-radius: 50%; }
+  .hole {
+    position: absolute; left: 50%; top: 50%; width: 254px; height: 254px; border-radius: 50%;
+    transform: translate(-50%, -50%); background: #fff;
+    pointer-events: none;                       /* ★ 改后：挖空层不拦点击 */
+  }
+  .hole.old-size { width: 210px; height: 210px; pointer-events: auto; }  /* ✗ 改前：又拦点击、尺寸又不匹配 */
+  .seg-overlay {
+    position: absolute; left: 0; top: 0; width: 280px; height: 280px;
+    transform: rotate(186deg);                  /* 9/16 → (16-0.5)*360/30 ≈ 186° */
+  }
+  .blue-dot {
+    position: absolute; left: 50%; top: 2px; width: 13px; height: 13px; border-radius: 50%;
+    transform: translateX(-50%); background: #4F46E5;
+    box-shadow: 0 0 0 5px rgba(79,70,229,.16), 0 0 11px rgba(79,70,229,.55);
+  }
+  .center {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 200px; text-align: center; cursor: pointer;
+  }
+  .center .row { display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .center .fire { font-size: 17px; }
+  .center .num { font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -1px; }
+  .center .unit { font-size: 13px; color: #9CA3AF; font-weight: 600; }
+  .center .lb { display: block; font-size: 11px; color: #9CA3AF; letter-spacing: 2px; margin-top: 8px; }
+
+  .monthline { text-align: center; font-size: 11.5px; color: #6B7280; margin-top: 15px; }
+  .monthline .hl { color: #F59E0B; font-weight: 700; }
+
+  .note { margin-top: 12px; font-size: 11.5px; line-height: 1.8; background: #F8F9FC; border: 1px solid #EAECF4; border-radius: 12px; padding: 10px 12px; color: #4B5563; min-height: 104px; }
+  .note .bad { color: #B91C1C; font-weight: 700; }
+  .note .good { color: #15803D; font-weight: 700; }
+
+  .sheet { margin-top: 12px; border-radius: 12px; padding: 12px 14px; font-size: 12.5px; background: #EEF2FF; border: 1px solid #D9DFFB; display: none; }
+  .sheet.show { display: block; }
+  .sheet .t { font-weight: 700; margin-bottom: 4px; }
+  .sheet .d { color: #4B5563; }
+  .sheet .btn { margin-top: 8px; display: inline-block; padding: 5px 14px; border-radius: 999px; background: #4F46E5; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  .tips { max-width: 760px; margin: 26px auto 0; background: #fff; border: 1px solid #EAECF4; border-radius: 14px; padding: 16px 18px; font-size: 12.5px; line-height: 1.95; color: #4B5563; }
+  .tips h2 { font-size: 14px; margin: 0 0 10px; color: #1F2937; }
+  .tips ol { margin: 0 0 12px; padding-left: 20px; }
+  .tips li { margin-bottom: 7px; }
+  .tips code { background: #F3F4F8; border-radius: 5px; padding: 1px 5px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+  <h1>记忆环 · 改前 vs 改后</h1>
+  <div class="lead">
+    环的几何两版完全一样（当月天数 N 份均分、起始 12 点、<b>0.15° 咬合</b>）。<br>
+    <b>请在左右两个环上各点一下</b>，感受"点环上任意一天"这件事的差别。
+  </div>
+
+  <div class="wrap" id="stage"></div>
+
+  <div class="tips">
+    <h2>为什么改了 100 次都没好：三个问题叠在一起</h2>
+    <ol>
+      <li><b>文件里有两套画法。</b>一套是 Canvas（<code>_drawRing</code>，靠 <code>#ringCanvas</code> 节点），一套是 <code>conic-gradient</code>（<code>_updateRing</code>）。wxml 里早就没有那个 canvas 了，Canvas 那套一直<b>静默失效</b>，但它里面还在画"今天的发光点" —— 改一处、另一处没动，手感就像"怎么改都没用"。现已删除死代码，只留一套。</li>
+      <li><b>日期有四个来源，环用错了那个。</b>环原来靠 <code>firstStudyAt</code> 反推日期，而 <code>_commitStudiedWords</code> 会在它超过 12 小时时把它<b>刷成当天</b>，所以"有 firstStudyAt 的日子"永远只剩最近一两天：<span class="bad">环亮 1 个</span>；而环心的连续天数走的是另一套（打卡记录），是 <span class="good">3 天</span> —— 两个数字天生对不上。现在环 / 环心 / 下面那行统一走 <code>getStudyDaySet()</code>：活动流水 ∪ 打卡记录 ∪ 补签 ∪ firstStudyAt 兜底。</li>
+      <li><b>一个透明层把点击全吃了。</b>"今天发光点"那层是 280×280 的透明方块 + <code>rotate</code>，盖在环带上且没绑事件 —— 点环等于点在它身上，所以<span class="bad">点环上没反应</span>。另外挖空层 <code>.rw-hole</code> 也拦点击，宽屏下它的尺寸还与环厚对不上（280−210=35px 厚，判定只认 13px）。三处都修了。</li>
+      <li><b>画的方向和点算的方向差了 90°（最坑的一个）。</b><code>conic-gradient</code> 的 <code>0deg</code> <b>本身就是 12 点方向</b>，代码却写了 <code>from -90deg</code>（大概按 canvas 的"0deg = 3 点"类推，多减了 90°）→ 整圈从 <b>9 点方向</b>开始画；而点击反算日期是以 12 点为 0°。两边差 90°，30 天的月份正好错开 <b>7.5 天</b>：<span class="bad">亮着的那段点出来说要补签、暗着的那段点出来说已打卡</span>。已改为默认起点，30/30 段严格对应。</li>
+    </ol>
+    <b>所以：难吗？</b> 需求本身不难（分 N 份 → 查日历 → 亮/不亮）。难的是这些历史叠加物。现在死代码清了、口径统一了、遮挡层删了，以后要调只有一个地方可改。
+  </div>
+
+<script>
+/* ===== 与小程序完全相同的参数 ===== */
+var N = 30                 // 2026 年 9 月 = 30 天
+var OVER = 0.15            // 相邻段咬合角度
+var C = { on: '#6366F1', makeup: '#F59E0B', off: '#E6E8F1', future: '#F1F2F7' }
+var TODAY = 16
+
+/* 改后：真的学过的日子（活动流水 ∪ 打卡 ∪ 补签） */
+var NEW_DAYS = { 14: 'makeup', 15: 'on', 16: 'on' }
+/* 改前：firstStudyAt 被每日刷新后只剩今天一个 */
+var OLD_DAYS = { 16: 'on' }
+
+function buildStops(dayMap, startDeg) {
+  var step = 360 / N, stops = []
+  for (var d = 1; d <= N; d++) {
+    var kind = dayMap[d]
+    var color = C.off
+    if (kind === 'makeup') color = C.makeup
+    else if (kind === 'on') color = C.on
+    else if (d > TODAY) color = C.future
+    var a0 = (d - 1) * step
+    var a1 = d * step
+    stops.push(color + ' ' + a0.toFixed(2) + 'deg ' + (a1 + (d < N ? OVER : 0)).toFixed(2) + 'deg')
+  }
+  /* ★ conic-gradient 的 0deg 本身就是 12 点方向。
+     改前一版写的是 from -90deg（整圈从 9 点开始画），与点击反算的 12 点基准差 90°。 */
+  var from = startDeg ? ('from ' + startDeg + 'deg, ') : ''
+  return 'conic-gradient(' + from + stops.join(', ') + ')'
+}
+
+function renderPanel(side) {
+  var isOld = side === 'old'
+  var dayMap = isOld ? OLD_DAYS : NEW_DAYS
+  var studied = 0
+  for (var k in dayMap) { if (dayMap[k] === 'on' || dayMap[k] === 'makeup') studied++ }
+  var streak = 0
+  for (var d = TODAY; d >= 1; d--) { if (dayMap[d]) streak++; else break }
+
+  return '' +
+  '<div class="panel">' +
+    '<div class="head ' + (isOld ? 'old' : 'new') + '">' + (isOld ? '改前（线上现状）' : '改后') + '</div>' +
+    '<div class="eyebrow">记 忆 环</div>' +
+    '<div class="nav"><span class="b">‹</span><span class="m">9 月</span><span class="b">›</span></div>' +
+    '<div class="ring-wrap">' +
+      '<div class="ring" data-side="' + side + '">' +
+        '<div class="pie" style="background: ' + buildStops(dayMap, isOld ? -90 : 0) + '"></div>' +
+        /* 改前那层"今天发光点"本来是吃点击的（本次已修）。预览里让它不拦点击，
+           好让你先把"日期错位 8 天"这个更隐蔽的问题看清楚。 */
+        (isOld ? '<div class="seg-overlay" style="pointer-events:none"><div class="blue-dot"></div></div>' : '') +
+        '<div class="hole" style="pointer-events:none;' + (isOld ? 'width:210px;height:210px' : '') + '"></div>' +
+        '<div class="center" data-center="' + side + '">' +
+          '<div class="row"><span class="fire">🔥</span><span class="num">' + streak + '</span><span class="unit">天</span></div>' +
+          '<span class="lb">连续打卡</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="monthline">9 月 · 学了 <span class="hl">' + studied + '</span> 天 · 补签 ' + (isOld ? 0 : 1) + ' · 点环上任一天看详情</div>' +
+    '<div class="note" data-note="' + side + '">' +
+      (isOld
+        ? '环心写 <span class="bad">连续打卡 3 天</span>，环上只亮 <span class="bad">1 段</span>，下面又写"学了 1 天" —— 三套口径。环下方那个蓝点就是"今天发光点"（那层同时还会吃掉环上的点击）。<br><b>点环带试试：</b>报出来的日期会比你看的那一段<b>晚约 8 天</b>（整圈是从 9 点方向开始画的）。'
+        : '三处数字现在同源：<span class="good">环亮 3 段 · 连续 3 天 · 学了 3 天</span>（9/14 是补签，橙色）。蓝点已删除。<br><b>点环带任意一段试试：点到哪一段就报哪一天 ✓</b>') +
+    '</div>' +
+    '<div class="sheet" data-sheet="' + side + '"></div>' +
+  '</div>'
+}
+
+function bindPanel(side) {
+  var isOld = side === 'old'
+  var dayMap = isOld ? OLD_DAYS : NEW_DAYS
+  var ring = document.querySelector('.ring[data-side="' + side + '"]')
+  // ★ 事件挂在 .pie 上（和小程序一样挂在环本体上，不是挂在外层容器）——
+  //   这样"改前"那层透明覆盖物才能真的把点击吃掉，复现出"点环没反应"
+  var pie = ring.querySelector('.pie')
+  var note = document.querySelector('[data-note="' + side + '"]')
+  var sheet = document.querySelector('[data-sheet="' + side + '"]')
+
+  /* ★ 与小程序 onRingTap 完全同款判定：clientX/clientY（视口坐标）配 getBoundingClientRect */
+  pie.addEventListener('click', function (e) {
+    var rect = ring.getBoundingClientRect()
+    var dx = e.clientX - (rect.left + rect.width / 2)
+    var dy = e.clientY - (rect.top + rect.height / 2)
+    var r = Math.sqrt(dx * dx + dy * dy)
+    var outer = rect.width / 2
+    var thick = 26 * (rect.width / 560)
+    if (r > outer + 8 || r < outer - thick - 8) {
+      note.innerHTML = '点到的是<b>环心或环外</b> → 打开打卡详情弹层（这条改前也是好的 ✓）'
+      return
+    }
+    var ang = Math.atan2(dy, dx) * 180 / Math.PI + 90     // 12 点方向 = 0°
+    if (ang < 0) ang += 360
+    var day = Math.floor(ang / (360 / N)) + 1
+    if (day < 1) day = 1
+    if (day > N) day = N
+    showDay(day)
+  })
+
+  function showDay(day) {
+    var kind = dayMap[day]
+    var label = '9 月 ' + day + ' 日'
+    sheet.className = 'sheet show'
+    sheet.innerHTML = '<div class="t">' + label + '</div><div class="d" data-msg></div>'
+    var msg = sheet.querySelector('[data-msg]')
+    if (day > TODAY) {
+      msg.textContent = '还没到这一天'
+    } else if (kind === 'makeup') {
+      msg.textContent = '✓ 已补签'
+    } else if (kind === 'on') {
+      msg.textContent = '✓ 已打卡'
+    } else {
+      msg.textContent = '这天没有打卡记录，要补签吗？'
+      var btn = document.createElement('span')
+      btn.className = 'btn'
+      btn.textContent = '补签'
+      btn.onclick = function () {
+        dayMap[day] = 'makeup'
+        msg.textContent = '✓ 补签成功（环上这一段会变橙）'
+        btn.remove()
+      }
+      sheet.appendChild(btn)
+    }
+  }
+
+  document.querySelector('.center[data-center="' + side + '"]').addEventListener('click', function (e) {
+    e.stopPropagation()
+    note.innerHTML = '点到<b>环心</b> → 打开打卡详情弹层（改前也只有这里能点）'
+  })
+}
+
+;(function draw() {
+  document.getElementById('stage').innerHTML = renderPanel('old') + renderPanel('new')
+  bindPanel('old')
+  bindPanel('new')
+})()
+</script>
+</body>
+</html>

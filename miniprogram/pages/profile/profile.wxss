@@ -1050,30 +1050,17 @@
 .rw-ring { width: 560rpx; height: 560rpx; position: relative; }
 /* 环本体：conic-gradient 上色，中心用同底色圆挖空 → 一条真圆环 */
 .rw-pie { position: absolute; left: 0; top: 0; width: 560rpx; height: 560rpx; border-radius: 50%; }
-.rw-seg { position: absolute; left: 0; top: 0; width: 560rpx; height: 560rpx; }
-/* ★ 方形端头（不要圆角）：相邻两天首尾相接后形成"一条纯色环"，看不出分段 */
-.rw-seg-bar {
-  position: absolute; left: 50%; top: 4rpx; height: 26rpx; border-radius: 0;
-  transform: translateX(-50%); background: transparent;
-}
-.rw-seg-bar.on { background: #6366F1; }
-.rw-seg-bar.makeup { background: #F59E0B; }
-/* 今天与其它已学日同色 —— 环是"一个纯色"，今天的差异只由弧上的发光点表达 */
-.rw-seg-bar.today { background: #6366F1; }
-.rw-seg-bar.future { background: #E9EBF2; }
-.rw-seg-bar.none { background: transparent; }
-
-/* 今天：弧上发光点 */
-.rw-glow {
-  position: absolute; left: 50%; top: 4rpx; width: 26rpx; height: 26rpx; border-radius: 50%;
-  transform: translateX(-50%); background: #4F46E5;
-  box-shadow: 0 0 0 10rpx rgba(79, 70, 229, .16), 0 0 22rpx rgba(79, 70, 229, .55);
-}
+/* ★ 已删除「今天发光点」的全部样式（.rw-seg / .rw-glow / .rw-seg-bar 系列）：
+   它就是环下方那个蓝点；而且它是 560×560 的透明方块层 + rotate，
+   盖在环带上会把点击统统吃掉 —— 这就是"点环上任意一天没反应"的元凶。
+   今天的状态改由环心数字表达，环保持一条纯色。 */
 
 /* 环心挖空（盖住内侧，形成"环"）+ 环心数字 */
 .rw-hole {
   position: absolute; left: 50%; top: 50%; width: 508rpx; height: 508rpx; border-radius: 50%;
   transform: translate(-50%, -50%); background: var(--color-bg);
+  /* ★ 挖空层不能拦点击：它盖到半径 254rpx，会吃掉环带内半圈的点击 */
+  pointer-events: none;
 }
 .rw-center {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -1112,10 +1099,7 @@
 .theme-dark .rw-hole { background: var(--color-bg); }
 .theme-dark .rw-eyebrow, .theme-dark .rw-center-lb, .theme-dark .rw-unit { color: var(--color-text-hint); }
 .theme-dark .rw-num, .theme-dark .rw-nav-title { color: var(--color-text); }
-.theme-dark .rw-seg-bar.on { background: #8B93F8; }
-.theme-dark .rw-seg-bar.today { background: #A5B4FC; }
-.theme-dark .rw-seg-bar.future { background: #2B2C34; }
-.theme-dark .rw-glow { background: #A5B4FC; box-shadow: 0 0 0 10rpx rgba(139, 147, 248, .16), 0 0 22rpx rgba(139, 147, 248, .5); }
+/* ★ 原来这里的 .rw-seg-bar / .rw-glow 夜间规则随「今天发光点」一起删除 */
 .theme-dark .rw-cell { background: var(--color-card); }
 .theme-dark .rw-cell-b { color: var(--color-text); }
 .theme-dark .rw-cell-s { color: var(--color-text-hint); }
@@ -1131,10 +1115,10 @@
   .rw-nav-btn { font-size: 18px; }
   .rw-ring-wrap { margin-top: 9px; }
   .rw-ring { width: 280px; height: 280px; }
-  .rw-seg { width: 280px; height: 280px; }
-  .rw-seg-bar { top: 2px; height: 13px; border-radius: 6.5px; }
-  .rw-glow { top: 2px; width: 13px; height: 13px; box-shadow: 0 0 0 5px rgba(79, 70, 229, .16), 0 0 11px rgba(79, 70, 229, .55); }
-  .rw-hole { width: 210px; height: 210px; }
+  /* ★ 环厚必须和点击判定的 26rpx 对齐：280 - 26 = 254。
+     原来写 210 → 环带在宽屏上被画成 35px 厚，而点击判定只认 13px 厚，
+     两只手对不上：点环带内半圈会被当成"点了环心"。 */
+  .rw-hole { width: 254px; height: 254px; }
   .rw-center { width: 200px; }
   .rw-fire { width: 17px; height: 17px; }
   .rw-fire-emoji { font-size: 17px; }

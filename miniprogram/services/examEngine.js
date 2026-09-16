@@ -512,13 +512,20 @@ function createExamPage(sharePath) {
         answeredSet.add(typeof h.word === 'string' ? h.word : (h.word.word || ''))
       }
     }
+    // ★ 已认识的词要预勾上：勾选进度落盘后重新进来，要能接着往下勾
+    const knownSet = new Set()
+    try {
+      const rec = this._loadKnownRecord()
+      for (const r of rec) { if (r && r.word) knownSet.add(r.word) }
+    } catch (e) {}
     // ★ 全量列表只放 JS 层（this._fullList），不进 data——避免 setData 传输/渲染 1.2 万条
     const fullList = words.map((w, i) => ({
       index: i,
       word: w.word,
       meaning: w.meaning,
       answered: answeredSet.has(w.word),
-      checked: answeredSet.has(w.word) && !unknownSet.has(w.word),
+      // 「已认识」记录里的词优先勾上（与「批量标记」的结果口径一致）
+      checked: knownSet.has(w.word) || (answeredSet.has(w.word) && !unknownSet.has(w.word)),
     }))
     this._fullList = fullList
     this._fullWordList = fullList
@@ -556,12 +563,16 @@ function createExamPage(sharePath) {
     this.setData({ showWordList: false })
   },
 
-  /** ★ 勾选切换：更新 JS 层全量数据 + 渲染窗口对应行（虚拟列表下只更新可视行） */
+  /** ★ 勾选切换：更新 JS 层全量数据 + 渲染窗口对应行（虚拟列表下只更新可视行）
+   *   ★ 修复：每次勾选都立刻把该词同步进「已认识」记录。
+   *     原来勾选只存在内存里，必须点「批量标记」确认才落盘 —— 勾到一半退出去就全丢。 */
   onToggleWord(e) {
     const idx = Number(e.currentTarget.dataset.index)
     const item = this._fullList[idx]
     if (!item) return
     item.checked = !item.checked
+    // 单词级立即落盘（幂等）：中途退出 / 切后台 / 被杀进程都不会丢
+    this._syncKnownWord(item.word, item.checked)
     const li = this.data.wordListRender.findIndex(x => x.index === idx)
     if (li >= 0) {
       this.setData({ ['wordListRender[' + li + '].checked']: item.checked })
@@ -673,6 +684,42 @@ function createExamPage(sharePath) {
   },
   _saveKnownRecord(list) {
     try { wx.setStorageSync(this._knownKey(), JSON.stringify(list || [])) } catch (e) {}
+  },
+  /**
+   * ★ 单个词的「已认识」状态同步进记录（勾上→写入，取消→移除，幂等）
+   *   修复：词表勾选原来只存在内存 this._fullList 里，必须点「批量标记」确认才落盘，
+   *   勾到一半退出（返回上一页 / 切后台 / 被杀进程）就全丢了。现在每勾一个立刻落盘。
+   */
+  _syncKnownWord(word, on) {
+    if (!word) return
+    try {
+      var rec = this._loadKnownRecord()
+      var key = String(word).toLowerCase()
+      var idx = -1
+      for (var i = 0; i < rec.length; i++) {
+        if (String((rec[i] && rec[i].word) || '').toLowerCase() === key) { idx = i; break }
+      }
+      if (on) {
+        if (idx >= 0) return          // 已在记录里 → 幂等返回
+        var w = null
+        var list = this._words || []
+        for (var j = 0; j < list.length; j++) {
+          if (list[j] && list[j].word === word) { w = list[j]; break }
+        }
+        rec.push({
+          id: (w && w.id) || word,
+          word: word,
+          phonetic: (w && w.phonetic) || '',
+          meaning: (w && w.meaning) || '',
+          t: Date.now()
+        })
+        this._saveKnownRecord(rec)
+      } else {
+        if (idx < 0) return           // 本来就不在记录里
+        rec.splice(idx, 1)
+        this._saveKnownRecord(rec)
+      }
+    } catch (e) { console.warn('[exam] 同步「已认识」记录失败:', e && e.message) }
   },
   /** 本次筛选里被标为「认识」的词（含词表批量标记的结果，都记在 _history 里） */
   _collectSessionKnown() {

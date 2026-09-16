@@ -197,7 +197,10 @@ function _logTopSizes(data, label) {
 }
 
 /** ★ 备份瘦身（只影响备份副本，不改本地数据）
- *  1. qb_progress_*：去掉"无任何学习痕迹"的空条目（stage=0 且从未学过），恢复后自然回到未学状态，零数据损失
+ *  1. qb_progress_*：去掉"无任何学习痕迹"的空条目（stage=0 且从未学过、也从未标记过），
+ *     恢复后自然回到未学状态。
+ *     ⚠️ 但 marked（难词本标记）/ known（我认识的词）是用户**主动标记**的数据，必须保留 ——
+ *        这里曾经漏掉这两项，导致"只标记、还没开始学"的词在备份/恢复后标记消失。
  *  2. qb_unknown_words_*：去掉可从词库缓存恢复的详情字段（phonetic/meaning），
  *     保留 id/word/part/frq 等学习字段；恢复时/学习流中从 qb_bank_* 缓存补全
  */
@@ -209,7 +212,8 @@ function _slimForBackup(data) {
       for (var wid in data[k]) {
         var wp = data[k][wid]
         if (!wp) continue
-        var hasTrace = wp.stage > 0 || wp.firstStudyAt || wp.lastReviewedAt || wp.modifiedAt || wp.forgottenCount
+        var hasTrace = wp.stage > 0 || wp.firstStudyAt || wp.lastReviewedAt || wp.modifiedAt ||
+                       wp.forgottenCount || wp.marked || wp.known || wp.markedAt
         if (hasTrace) slim[wid] = wp
       }
       data[k] = slim

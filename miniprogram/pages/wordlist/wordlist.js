@@ -210,7 +210,9 @@ Page({
           hasMore: parsed.hasMore,
           pos: parsed.pos,
           open: false,
-          marked: false,
+          // ★ 修复：原来写死 false —— 在「已掌握」列表里标记后，退出再进来又显示成未标记
+          //   （标记其实还在 progress 里），此时再点一下反而会把标记取消掉。
+          marked: !!(progress[w.id] && progress[w.id].marked),
           id: w.id,
           letter: ((w.word || '')[0] || '').toUpperCase()
         }
@@ -411,6 +413,7 @@ Page({
     if (this.data.wlFilter === 'known') {
       var recs = this._loadKnownRecord().slice().sort(function (a, b) { return (b.t || 0) - (a.t || 0) })
       var bankMap = this._wordMap || {}
+      var kProgress = dataManager.getProgress()
       var kIdx = 0
       var items = recs.map(function (rec) {
         var src = bankMap[rec.id] || null
@@ -423,7 +426,9 @@ Page({
           syllables: (src && src.syllables) || '',
           frq: (src && src.frq) || 0,
           primary: parsed.primary, rest: parsed.rest, hasMore: parsed.hasMore, pos: parsed.pos,
-          open: false, marked: false, id: rec.id, part: 0, letter: '', known: true, knownAt: rec.t || 0
+          // ★ 修复：原来写死 false（同「已掌握」列表），重新进入会把真实标记显示成未标记
+          open: false, marked: !!(kProgress[rec.id] && kProgress[rec.id].marked),
+          id: rec.id, part: 0, letter: '', known: true, knownAt: rec.t || 0
         }
       })
       this._scopeWords = items
@@ -754,7 +759,7 @@ Page({
           primary: parsed.primary,
           rest: parsed.rest,
           pos: parsed.pos,
-          marked: false
+          marked: !!(progress[w.id] && progress[w.id].marked)   // ★ 同上：恢复真实标记
         }
       })
     } else {
