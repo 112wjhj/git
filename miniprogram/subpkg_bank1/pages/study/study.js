@@ -1046,12 +1046,13 @@ Page({
     if (!this.data.currentWord) return
     var self = this
     this._advancing = true
-    // 第一段：继续向后翻卷（翻到临界，蓄势）
+    // 第一段：继续"往上 + 往后倒"，翻到临界蓄势
     this.setData({
       swipeHint: '',
       stampOpacity: 0,
+      glowStyle: '',
       chopShow: false,
-      dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-46px) rotateX(34deg) scale(0.97); transition: transform .18s cubic-bezier(.2,.9,.3,1);'
+      dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-150px) translateZ(-100px) rotateX(36deg) scale(0.94); transition: transform .18s cubic-bezier(.2,.9,.3,1);'
     })
     // 第二段：击碎——白光一闪 + 卡片崩解为 14 片 + 结果章
     setTimeout(function () {
@@ -1060,7 +1061,7 @@ Page({
         flyShow: true,
         flyOk: true,
         flyChop: true,
-        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-64px) rotateX(52deg) scale(0.9); opacity: 0; transition: transform .16s ease-out, opacity .1s ease-out;'
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-210px) translateZ(-140px) rotateX(58deg) scale(0.84); opacity: 0; transition: transform .16s ease-out, opacity .1s ease-out;'
       })
     }, 170)
     // 第三段：清场 → 落库 → 推进
@@ -1786,14 +1787,15 @@ Page({
     d.dy = t.clientY - d.y
     var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
 
-    // ★ 上滑（纵向主导）→ 认识：以底边为轴向后翻卷（真卡片翻页感：上窄下宽）
-    //   底边固定、上缘向后倒，透视下上缘变窄；琥珀箭头跟手浮现（无文字）
+    // ★ 上滑（纵向主导）→ 认识：整卡"往上 + 往后倒"
+    //   上移(跟手) + 后退 translateZ(远离观察者) + 上缘后倒 rotateX(正角→上窄下宽)
     if (d.dy < -24 && ady > adx) {
       var k = Math.min(-d.dy / 150, 1)
       this.setData({
         swipeHint: 'chop',
         stampOpacity: Math.min(k * 1.5, 1),
-        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(' + (d.dy * 0.3).toFixed(1) + 'px) rotateX(' + (k * 22).toFixed(1) + 'deg) scale(' + (1 - k * 0.03).toFixed(3) + ');'
+        glowStyle: 'transform: translateY(' + (-k * 130).toFixed(1) + 'px);',
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(' + (-k * 130).toFixed(1) + 'px) translateZ(' + (-k * 85).toFixed(1) + 'px) rotateX(' + (k * 26).toFixed(1) + 'deg) scale(' + (1 - k * 0.05).toFixed(3) + ');'
       })
       return
     }

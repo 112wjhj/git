@@ -44,7 +44,7 @@
           catchtouchmove="onCardTouchMove"
           bindtouchend="onCardTouchEnd">
       <!-- ★ 上滑指示：纯琥珀光晕（无文字、无图标） -->
-      <view class="chop-glow" style="opacity: {{swipeHint === 'chop' ? stampOpacity : 0}}"></view>
+      <view class="chop-glow" style="opacity: {{swipeHint === 'chop' ? stampOpacity : 0}}; {{glowStyle}}"></view>
 
       <view class="fc-inner">
         <!-- ===== 正面：词 ===== -->

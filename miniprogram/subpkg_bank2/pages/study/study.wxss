@@ -1052,7 +1052,7 @@
 /* 碎裂瞬间的白光（卡片被击碎的一闪） */
 .shatter-flash {
   position: absolute; left: 50%; top: 50%; z-index: 11;
-  width: 520rpx; height: 640rpx; margin: -320rpx 0 0 -260rpx;
+  width: 520rpx; height: 640rpx; margin: -490rpx 0 0 -260rpx;
   border-radius: 40rpx; pointer-events: none;
   background: radial-gradient(ellipse at center, rgba(255,255,255,.95) 0%, rgba(199,210,254,.55) 45%, rgba(199,210,254,0) 72%);
   animation: shatterFlash .42s ease-out forwards;
@@ -1074,10 +1074,10 @@
   animation: shardBurst .82s cubic-bezier(.16, .84, .32, 1) forwards;
 }
 @keyframes shardBurst {
-  0%   { opacity: 0; transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy))) rotate(0deg) scale(1.02); }
-  7%   { opacity: 1; transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy))) rotate(0deg) scale(1); }
-  24%  { opacity: 1; transform: translate(calc(-50% + var(--ox) + var(--dx) * 0.42), calc(-50% + var(--oy) + var(--dy) * 0.42)) rotate(calc(var(--rot) * 0.3)) scale(1); }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--ox) + var(--dx)), calc(-50% + var(--oy) + var(--dy) + 100rpx)) rotate(var(--rot)) scale(.78); }
+  0%   { opacity: 0; transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy) - 170rpx)) rotate(0deg) scale(1.02); }
+  7%   { opacity: 1; transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy) - 170rpx)) rotate(0deg) scale(1); }
+  24%  { opacity: 1; transform: translate(calc(-50% + var(--ox) + var(--dx) * 0.42), calc(-50% + var(--oy) - 170rpx + var(--dy) * 0.42)) rotate(calc(var(--rot) * 0.3)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--ox) + var(--dx)), calc(-50% + var(--oy) - 170rpx + var(--dy) + 100rpx)) rotate(var(--rot)) scale(.78); }
 }
 /* 尺寸错落，才像"碎"而不是"烟花" */
 .shard:nth-child(4n)   { width: 30rpx; height: 44rpx; }
