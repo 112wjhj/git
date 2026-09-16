@@ -81,14 +81,7 @@
           <view class="fspk pressable" hover-class="hv-press" catchtap="onPlaySound">
             <image class="icon-repl fspk-icon" src="/images/icons/speaker.png" mode="aspectFit" />
           </view>
-          <view class="fhint">
-            <text class="fh-tap">轻点卡片翻面看释义</text>
-            <view class="fh-row">
-              <text class="fh-g">← 左滑 · 不熟</text>
-              <text class="fh-g">右滑 · 记住了 →</text>
-            </view>
-            <text class="fh-up">↑ 上滑 · 已认识（以后不再出现）</text>
-          </view>
+          <text class="fhint">轻点翻面看释义</text>
         </view>
 
         <!-- ===== 背面：释义 + 例句 + 三个功能钮 ===== -->
