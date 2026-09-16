@@ -113,8 +113,20 @@ Page({
       wordStageLabel: '新词', etyText: '', dragX: 0, dragRot: 0, dragOpacity: 1,
       // ★ 手势态（与学习页一致）：swipeHint 控制光圈语义色，stampOpacity/glowStyle 是上滑光晕
       swipeHint: '', stampOpacity: 0, glowStyle: '', flyChop: false,
-      peekShow: false, peekWord: {}
+      chopShow: false,            // ★ 上滑碎裂：碎片迸散开关（与学习页一致）
+      peekShow: false, peekWord: {},
+      showGestureGuide: false     // ★ 手势引导弹窗
     })
+    // ★ 手势引导：未设置"不再提示"时先展示（点"知道了"本次会话不再打扰）
+    try {
+      var neverGuide = wx.getStorageSync('qb_study_gesture_never')
+      var shownThisSession = false
+      try { shownThisSession = !!getApp().globalData._gestureGuideShown } catch (e0) {}
+      if (!neverGuide && !shownThisSession) {
+        this.setData({ showGestureGuide: true })
+        try { getApp().globalData._gestureGuideShown = true } catch (e1) {}
+      }
+    } catch (e) {}
     var origSetData = this.setData.bind(this)
     this.setData = (obj, cb) => {
       if (obj && obj.currentWord) this._withCardState(obj)
@@ -1015,11 +1027,50 @@ Page({
   onAnswerNo() { this._flyOut(false) },
 
   /** ★ 上滑「已认识」：标记 known 后照常推进（与学习页一致；落库在飞出动画结束后） */
+  /** ★ 上滑认识：卡片"往上+往后倒"翻卷 → 白光击碎为 14 片 → 归入我认识的词（与学习页完全一致） */
   onChopWord() {
     if (this._advancing) return
     if (!this.data.currentWord) return
-    this._flyChop = true
-    this.onAnswerOk()
+    var self = this
+    this._advancing = true
+    // ★ 不再设置 _flyChop：它只在 _flyOut 里被读取，若残留会让"下一次普通滑动"误触发 _commitChop，
+    //   把下一个词错误标记为已认识（碎裂流程自己在第三段调 _commitChop，不需要这个标记）
+    // 第一段：继续"往上 + 往后倒"，翻到临界蓄势
+    this.setData({
+      swipeHint: '',
+      stampOpacity: 0,
+      glowStyle: '',
+      chopShow: false,
+      dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-150px) translateZ(-100px) rotateX(36deg) scale(0.94); transition: transform .18s cubic-bezier(.2,.9,.3,1);'
+    })
+    // 第二段：击碎——白光一闪 + 卡片崩解为 14 片 + 结果章
+    setTimeout(function () {
+      self.setData({
+        chopShow: true,
+        flyShow: true,
+        flyOk: true,
+        flyChop: true,
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-210px) translateZ(-140px) rotateX(58deg) scale(0.84); opacity: 0; transition: transform .16s ease-out, opacity .1s ease-out;'
+      })
+    }, 170)
+    // 第三段：先换词（旧卡仍透明不闪回），同一渲染批次末尾再清碎片与样式
+    setTimeout(function () {
+      self._commitChop()
+      self._advancing = false
+      self.onRemember()
+      self.setData({ chopShow: false, flyShow: false, flyChop: false, dragStyle: '' })
+    }, 720)
+  },
+
+  /** ★ 手势引导：知道了（本次会话不再打扰） */
+  onGuideKnow() {
+    this.setData({ showGestureGuide: false })
+  },
+
+  /** ★ 手势引导：以后不再提示（永久关闭） */
+  onGuideNever() {
+    this.setData({ showGestureGuide: false })
+    try { wx.setStorageSync('qb_study_gesture_never', 1) } catch (e) {}
   },
 
   /** ★ 斩的落库：known 标记 + 连过计数（只在第一次归入时提示） */

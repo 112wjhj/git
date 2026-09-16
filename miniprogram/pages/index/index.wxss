@@ -1125,7 +1125,9 @@
   border-radius: 999rpx;
 }
 .mc-wordlist:active { background: var(--color-primary-light); }
-.mc-bar { margin-top: 14rpx; height: 12rpx; background: var(--color-divider); border-radius: 6rpx; overflow: hidden; }
+/* ★ 注意：下面这组是旧定义，真正的样式在文件末尾（进度条：圆头+端点圆点+条内词数）。
+   这里同步成一样的尺寸，避免两处不一致误导后续修改。 */
+.mc-bar { margin-top: 20rpx; height: 40rpx; background: var(--color-divider); border-radius: 99rpx; overflow: hidden; }
 .mc-fill { height: 100%; background: linear-gradient(90deg, var(--color-primary) 0%, #818CF8 100%); border-radius: 6rpx; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
 .mc-meta { display: flex; justify-content: space-between; margin-top: 10rpx; font-size: 20rpx; color: var(--color-text-hint); }
 .mc-minis { display: flex; align-items: center; gap: 12rpx; margin-top: 16rpx; flex-wrap: wrap; }
@@ -1448,6 +1450,8 @@
 .theme-dark .main-card::before { background: linear-gradient(90deg, #8B93F8 0%, #6E76E0 52%, #2B2C34 100%); }
 .theme-dark .mc-big { color: #C7D2FE; }
 .theme-dark .mc-bar { background: #2B2C34; }
+.theme-dark .mc-bar-num { color: #9CA3AF; }
+.theme-dark .mc-bar-num.lit { color: #fff; }
 .theme-dark .mc-fill::after { background: #1A1B21; border-color: #8B93F8; }
 .theme-dark .mc-mini { background: var(--color-fill); border-color: var(--color-border); }
 .theme-dark .rb-ic { background: rgba(251, 191, 36, .16); }
@@ -1462,3 +1466,12 @@
 .bs-current { gap: 14rpx; }
 .bs-arrow { margin-left: 4rpx; }
 .theme-dark .mc-wordlist { color: #A5B4FC; }
+
+/* ===== ★ 平板 / 宽屏（≥768px）：进度条与条内词数单独覆盖 =====
+   必须放在**文件最末尾**：媒体查询不增加权重，本文件里 rpx 定义在它后面，
+   同权重时后写的生效 —— 放前面会被上面的 rpx 定义盖掉（iPad / 模拟器宽窗口会出现超大药丸）。 */
+@media (min-width: 768px) {
+  .mc-bar { margin-top: 11px; height: 22px; border-radius: 11px; }
+  .mc-bar-num { font-size: 11px; letter-spacing: 0; }
+  .mc-fill::after { width: 14px; height: 14px; border-width: 3px; right: -7px; }
+}

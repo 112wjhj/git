@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页进度条 · 改前 / 改后</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 16px 40px; background: #F5F6FA; color: #1F2937;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  h1 { font-size: 19px; text-align: center; margin: 0 0 6px; }
+  .lead { text-align: center; font-size: 12.5px; color: #6B7280; line-height: 1.75; margin-bottom: 8px; }
+  .ctrl { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 22px; font-size: 12.5px; color: #4B5563; }
+  .ctrl input { width: 220px; }
+  .ctrl b { min-width: 74px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  .wrap { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 330px; }
+  .head { text-align: center; font-size: 12.5px; font-weight: 700; padding: 7px 0; border-radius: 10px; margin-bottom: 12px; }
+  .head.old { background: #FEE2E2; color: #B91C1C; }
+  .head.new { background: #DCFCE7; color: #15803D; }
+
+  /* 主卡（按小程序 375pt 宽度近似：rpx ÷ 2 = px） */
+  .card {
+    background: #fff; border-radius: 14px; padding: 18px 16px;
+    box-shadow: 0 6px 20px rgba(23,25,60,.07); border: 1px solid #EDEFF6;
+  }
+  .mc-title { font-size: 16px; font-weight: 700; }
+  .mc-em { color: #4F46E5; }
+  .mc-sub { font-size: 12px; color: #6B7280; margin-left: 6px; }
+
+  .mc-stats { display: flex; align-items: baseline; gap: 7px; margin-top: 9px; }
+  .mc-big { font-size: 31px; font-weight: 700; color: #312E81; line-height: 1; }
+  .mc-big-pct { font-size: 15px; font-weight: 600; color: #4F46E5; }
+  .mc-stats-info { display: flex; flex-direction: column; gap: 2px; }
+  .mc-stats-lbl { font-size: 10px; color: #9CA3AF; }
+  .mc-stats-val { font-size: 13px; font-weight: 700; color: #6B7280; }
+
+  /* 进度条 */
+  .mc-bar { position: relative; background: #EEF1F7; border-radius: 99px; overflow: visible; }
+  .mc-bar.old { margin-top: 7px; height: 8px; }
+  .mc-bar.new { margin-top: 10px; height: 20px; }
+  .mc-fill {
+    position: relative; height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, #6366F1 0%, #818CF8 100%);
+    box-shadow: 0 0 6px rgba(99,102,241,.3);
+    transition: width .35s cubic-bezier(.4,0,.2,1);
+  }
+  .mc-fill::after {
+    content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+    width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid #6366F1;
+  }
+  .mc-bar.old .mc-fill::after { width: 12px; height: 12px; right: -6px; }
+  .mc-bar-num {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .25px; color: #6B7280;
+    font-variant-numeric: tabular-nums; pointer-events: none;
+  }
+  .mc-bar-num.lit { color: #fff; text-shadow: 0 1px 1px rgba(49,46,129,.38); }
+  .mc-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; font-size: 10px; color: #9CA3AF; }
+
+  .note { margin-top: 12px; font-size: 11.5px; line-height: 1.8; color: #4B5563; background: #F8F9FC; border: 1px solid #EAECF4; border-radius: 12px; padding: 10px 12px; }
+  .note b { color: #1F2937; }
+  .tips { max-width: 720px; margin: 24px auto 0; background: #fff; border: 1px solid #EAECF4; border-radius: 14px; padding: 16px 18px; font-size: 12.5px; line-height: 1.95; color: #4B5563; }
+  .tips h2 { font-size: 14px; margin: 0 0 10px; color: #1F2937; }
+  .tips code { background: #F3F4F8; border-radius: 5px; padding: 1px 5px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+  <h1>首页主卡 · 词数进度位置调整</h1>
+  <div class="lead">拖动滑块改变掌握度，看数字在两种底色的自动切换。</div>
+  <div class="ctrl">
+    <span>掌握度</span><input id="pct" type="range" min="0" max="100" value="0"><b id="pctTxt">0%（0 / 672 词）</b>
+  </div>
+
+  <div class="wrap">
+    <div class="col">
+      <div class="head old">改前：数字挤在「掌握度」下面</div>
+      <div class="card">
+        <div class="mc-title">第 <span class="mc-em">2</span> 份<span class="mc-sub">共 10 份 · 本份 68 词</span></div>
+        <div class="mc-stats">
+          <span class="mc-big">0<span class="mc-big-pct">%</span></span>
+          <span class="mc-stats-info">
+            <span class="mc-stats-lbl">掌握度</span>
+            <span class="mc-stats-val" id="oldVal">0 / 672 词</span>
+          </span>
+        </div>
+        <div class="mc-bar old"><div class="mc-fill" id="oldFill" style="width:0%"></div></div>
+        <div class="mc-meta"><span>已掌握 0 词 · 第 2/10 份</span><span>词表 ›</span></div>
+      </div>
+      <div class="note">数字和「掌握度」上下紧挨着，视线要来回跳；进度条细，数字和条没有关系。</div>
+    </div>
+
+    <div class="col">
+      <div class="head new">改后：数字居中在进度条里</div>
+      <div class="card">
+        <div class="mc-title">第 <span class="mc-em">2</span> 份<span class="mc-sub">共 10 份 · 本份 68 词</span></div>
+        <div class="mc-stats">
+          <span class="mc-big">0<span class="mc-big-pct">%</span></span>
+          <span class="mc-stats-info"><span class="mc-stats-lbl">掌握度</span></span>
+        </div>
+        <div class="mc-bar new">
+          <div class="mc-fill" id="newFill" style="width:0%"></div>
+          <div class="mc-bar-num" id="newNum">0 / 672 词</div>
+        </div>
+        <div class="mc-meta"><span>已掌握 0 词 · 第 2/10 份</span><span>词表 ›</span></div>
+      </div>
+      <div class="note">数字正好在<b>条的中间</b>，且与「掌握度」分开。<br>
+        填充不到一半 → <b>灰字</b>（压在浅底上）；过半 → <b>自动转白字</b>（压在靛蓝上），任何进度都看得清。</div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h2>改了什么</h2>
+    <ul style="margin:0;padding-left:18px">
+      <li><code>index.wxml</code>：<code>0 / 672 词</code> 从 <code>.mc-stats-info</code>（掌握度下方）移出，放进 <code>.mc-bar</code> 内居中；并加 <code>{{percent >= 50 ? 'lit' : ''}}</code> 控制底色切换。</li>
+      <li><code>index.wxss</code>：进度条 16rpx → <b>40rpx</b>（变成扁药丸，容得下数字）；新增 <code>.mc-bar-num</code>（绝对定位居中）与 <code>.lit</code>（白字 + 轻投影）；夜间模式同步。</li>
+      <li><b>顺手补了一个坑</b>：这个文件里「平板适配」的媒体查询写在前面、rpx 定义写在后面，同权重时后面的生效 —— 于是宽屏下尺寸被 rpx 定义盖掉（iPad / 模拟器宽窗口会看到超大药丸）。已在<b>文件末尾</b>补一段 <code>@media (min-width: 768px)</code> 覆盖它。</li>
+    </ul>
+  </div>
+
+<script>
+  var pct = document.getElementById('pct')
+  function render() {
+    var v = Number(pct.value)
+    var mastered = Math.round(672 * v / 100)
+    document.getElementById('pctTxt').textContent = v + '%（' + mastered + ' / 672 词）'
+    document.getElementById('oldFill').style.width = v + '%'
+    document.getElementById('newFill').style.width = v + '%'
+    document.getElementById('oldVal').textContent = mastered + ' / 672 词'
+    var num = document.getElementById('newNum')
+    num.textContent = mastered + ' / 672 词'
+    num.className = 'mc-bar-num' + (v >= 50 ? ' lit' : '')
+  }
+  pct.addEventListener('input', render)
+  render()
+</script>
+</body>
+</html>

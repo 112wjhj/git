@@ -1809,19 +1809,16 @@ Page({
     d.dx = t.clientX - d.x
     d.dy = t.clientY - d.y
     var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
-    // 手指刚按下、位移还很小：不刷 UI，避免起始几帧的无谓 setData
     if (adx < 2 && ady < 2) return
 
-    // ★ 上滑（纵向主导）→ 认识：整卡"往上 + 往后倒"
-    //   上移(跟手) + 后退 translateZ(远离观察者) + 上缘后倒 rotateX(正角→上窄下宽)
+    // ★ 上滑（纵向主导）→ 已认识：整卡"往上 + 往后倒"（上移 + translateZ 后退 + 上缘后倒时上窄下宽）
     if (d.dy < -24 && ady > adx) {
       var k = Math.min(-d.dy / 150, 1)
       this.setData({
         swipeHint: 'chop',
         stampOpacity: Math.min(k * 1.5, 1),
         glowStyle: 'transform: translateY(' + (-k * 130).toFixed(1) + 'px);',
-        // ★ transition: none —— 拖拽中必须关掉 CSS 过渡，否则每帧都重新开始一段动画，
-        //   卡片永远追不上手指（看着"抖/卡在中间/只有两个角度"）。回弹时才在 end 里加过渡。
+        // ★ transition:none：拖拽中必须关掉 CSS 过渡，否则卡片永远追不上手指（抖 / 卡中间 / 像只有两个角度）
         dragStyle: 'transition: none; transform-origin: center bottom; transform: perspective(1100px) translateY(' + (-k * 130).toFixed(1) + 'px) translateZ(' + (-k * 85).toFixed(1) + 'px) rotateX(' + (k * 26).toFixed(1) + 'deg) scale(' + (1 - k * 0.05).toFixed(3) + ');'
       })
       return
@@ -1829,12 +1826,15 @@ Page({
 
     // ★ 左右滑 → 记住了(绿) / 不熟(灰)：只靠卡片光圈与位移反馈，不出现任何文字
     var p = Math.min(adx / 120, 1)
-    var hint = d.dx > 24 ? 'ok' : (d.dx < -24 ? 'no' : '')
-    var rot = Math.max(-15, Math.min(15, d.dx / 24))   // 旋转跟手，但封顶 15°，翻页感更稳
+    var rot = Math.max(-15, Math.min(15, d.dx / 24))
+    var op = Math.max(0.55, 1 - adx / 420)
     this.setData({
-      swipeHint: hint,
+      swipeHint: d.dx > 24 ? 'ok' : (d.dx < -24 ? 'no' : ''),
       stampOpacity: 0,
-      dragStyle: 'transition: none; transform: translateX(' + d.dx.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 - p * 0.025).toFixed(3) + '); opacity: ' + (1 - p * 0.1).toFixed(3) + ';'
+      dragX: d.dx,
+      dragRot: Math.round(rot),
+      dragOpacity: op,
+      dragStyle: 'transition: none; transform: translateX(' + d.dx.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 - p * 0.025).toFixed(3) + '); opacity: ' + op.toFixed(3) + ';'
     })
   },
 
@@ -1854,17 +1854,14 @@ Page({
       if (d.dx < -85) { this._suppressTap = true; this.onAnswerNo(); return }
     }
 
-    // 未过阈值（滑一半松手）→ 带回弹的自然归位
+    // ★ 未过阈值（滑一半松手）→ 带回弹的自然归位
     if (moved) {
       var self = this
       this.setData({
         swipeHint: '',
         stampOpacity: 0,
         glowStyle: '',
-        dragX: 0,
-        dragRot: 0,
-        dragOpacity: 1,
-        // 归位用「同一套变换 + 自己的过渡」：从当前手指位置平滑滑回，不再是瞬间跳回
+        dragX: 0, dragRot: 0, dragOpacity: 1,
         dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1); opacity: 1; transition: transform .46s cubic-bezier(.34,1.42,.5,1), opacity .26s ease;'
       })
       clearTimeout(this._snapTimer)
@@ -1889,6 +1886,7 @@ Page({
       flyChop: chop,
       swipeHint: '',
       stampOpacity: 0,
+      glowStyle: '',
       dragX: ok ? 200 : -200,
       dragRot: ok ? 10 : -10,
       dragOpacity: 0,
