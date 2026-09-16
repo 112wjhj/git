@@ -1038,21 +1038,15 @@
    ★★ 动画精修 v2：上滑翻卷 / 纯色指示 / 卡片碎裂 ★★
    ============================================ */
 
-/* 上滑指示：纯琥珀箭头，不带文字 */
-.up-hint {
-  position: absolute; left: 50%; top: 50%; z-index: 9;
-  width: 140rpx; height: 140rpx; border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(254, 243, 199, .96);
-  border: 4rpx solid rgba(245, 158, 11, .45);
-  box-shadow: 0 14rpx 36rpx rgba(245, 158, 11, .3);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-}
-.up-hint-ic {
-  width: 58rpx; height: 58rpx;
-  transform: rotate(90deg);   /* ← 转成 ↑ */
-  opacity: .85;
+/* 上滑指示：纯琥珀光晕（无文字、无图标）——跟手渐显 */
+.chop-glow {
+  position: absolute; left: 50%; top: 50%; z-index: 8;
+  width: 660rpx; height: 740rpx; margin: -370rpx 0 0 -330rpx;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at center,
+    rgba(251, 191, 36, .42) 0%,
+    rgba(251, 191, 36, .18) 46%,
+    rgba(251, 191, 36, 0) 74%);
 }
 
 /* 碎裂瞬间的白光（卡片被击碎的一闪） */
@@ -1106,5 +1100,5 @@
 .shard.s13 { --ox: 60rpx;   --oy: 175rpx;  --dx: 55rpx;   --dy: 140rpx;  --rot: -130deg; animation-delay: .024s; }
 .shard.s14 { --ox: 125rpx;  --oy: 155rpx;  --dx: 105rpx;  --dy: 125rpx;  --rot: 200deg;  animation-delay: .046s; }
 
-.theme-dark .up-hint { background: rgba(251, 191, 36, .2); border-color: rgba(251, 191, 36, .5); }
+.theme-dark .chop-glow { background: radial-gradient(ellipse at center, rgba(251, 191, 36, .34) 0%, rgba(251, 191, 36, .14) 46%, rgba(251, 191, 36, 0) 74%); }
 .theme-dark .shard { background: linear-gradient(135deg, #3A3B48 0%, #2B2C34 100%); border-color: #45465A; }

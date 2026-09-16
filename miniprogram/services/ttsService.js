@@ -851,11 +851,37 @@ function _saveLocalAudio(word, tempURL) {
             return
           }
           try {
+            // 真机：tempFilePath 是本地文件路径，直接拷进 USER_DATA_PATH（最省一次 IO）
             fs.copyFileSync(res.tempFilePath, filePath)
             // 落盘成功后做一次 LRU 清理，保证总量不超上限
             _cleanupLocalLRU()
             resolve(true)
           } catch (e) {
+            // ★ 开发者工具：tempFilePath 形如 http://tmp/xxxx.mp3（虚拟网络路径），
+            //   copyFileSync 报 no such file or directory → 改为取字节流自己写盘。
+            //   真机 tempFilePath 是本地路径，不会走到这里。
+            if (String(res.tempFilePath || '').indexOf('http') === 0) {
+              wx.request({
+                url: res.tempFilePath,
+                responseType: 'arraybuffer',
+                success: r2 => {
+                  try {
+                    if (!r2 || r2.statusCode !== 200 || !r2.data) throw new Error('响应异常 statusCode=' + (r2 && r2.statusCode))
+                    fs.writeFileSync(filePath, r2.data)
+                    _cleanupLocalLRU()
+                    resolve(true)
+                  } catch (e3) {
+                    console.warn('[TTS] 本地音频落盘失败(devtools):', word, e3 && (e3.errMsg || e3.message))
+                    resolve(false)
+                  }
+                },
+                fail: e3 => {
+                  console.warn('[TTS] 本地音频落盘失败(devtools):', word, e3 && (e3.errMsg || e3.message))
+                  resolve(false)
+                }
+              })
+              return
+            }
             console.warn('[TTS] 本地音频落盘失败:', word, e && (e.errMsg || e.message))
             resolve(false)
           }

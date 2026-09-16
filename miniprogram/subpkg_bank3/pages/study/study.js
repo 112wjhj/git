@@ -1051,7 +1051,7 @@ Page({
       swipeHint: '',
       stampOpacity: 0,
       chopShow: false,
-      dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-46px) rotateX(-34deg) scale(0.97); transition: transform .18s cubic-bezier(.2,.9,.3,1);'
+      dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-46px) rotateX(34deg) scale(0.97); transition: transform .18s cubic-bezier(.2,.9,.3,1);'
     })
     // 第二段：击碎——白光一闪 + 卡片崩解为 14 片 + 结果章
     setTimeout(function () {
@@ -1060,7 +1060,7 @@ Page({
         flyShow: true,
         flyOk: true,
         flyChop: true,
-        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-64px) rotateX(-52deg) scale(0.9); opacity: 0; transition: transform .16s ease-out, opacity .1s ease-out;'
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-64px) rotateX(52deg) scale(0.9); opacity: 0; transition: transform .16s ease-out, opacity .1s ease-out;'
       })
     }, 170)
     // 第三段：清场 → 落库 → 推进
@@ -1793,7 +1793,7 @@ Page({
       this.setData({
         swipeHint: 'chop',
         stampOpacity: Math.min(k * 1.5, 1),
-        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(' + (d.dy * 0.3).toFixed(1) + 'px) rotateX(' + (-k * 22).toFixed(1) + 'deg) scale(' + (1 - k * 0.03).toFixed(3) + ');'
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(' + (d.dy * 0.3).toFixed(1) + 'px) rotateX(' + (k * 22).toFixed(1) + 'deg) scale(' + (1 - k * 0.03).toFixed(3) + ');'
       })
       return
     }

@@ -43,10 +43,8 @@
           bindtouchstart="onCardTouchStart"
           catchtouchmove="onCardTouchMove"
           bindtouchend="onCardTouchEnd">
-      <!-- ★ 上滑指示：纯琥珀箭头（无文字） -->
-      <view class="up-hint {{swipeHint === 'chop' ? 'show' : ''}}" style="opacity: {{stampOpacity}}">
-        <image class="up-hint-ic" src="/images/icons/arrow-left.png" mode="aspectFit" />
-      </view>
+      <!-- ★ 上滑指示：纯琥珀光晕（无文字、无图标） -->
+      <view class="chop-glow" style="opacity: {{swipeHint === 'chop' ? stampOpacity : 0}}"></view>
 
       <view class="fc-inner">
         <!-- ===== 正面：词 ===== -->
