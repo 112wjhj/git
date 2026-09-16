@@ -55,6 +55,7 @@
         <view class="mc-head">
           <text class="mc-title">第 <text class="mc-em">{{currentPart}}</text> 份</text>
           <text class="mc-sub">共 {{partCount}} 份 · 本份 {{partWordCount}} 词</text>
+          <text class="mc-chip">待学</text>
         </view>
       </block>
       <!-- 状态2：已完成可继续 -->
@@ -62,6 +63,7 @@
         <view class="mc-head">
           <text class="mc-title">第 <text class="mc-em">{{currentPart}}</text> 份已完成</text>
           <text class="mc-sub">可开始第 {{currentPart + 1}} 份</text>
+          <text class="mc-chip done">已完成</text>
         </view>
       </block>
       <!-- 状态3：冷却中 -->
@@ -69,6 +71,7 @@
         <view class="mc-head">
           <text class="mc-title">第 <text class="mc-em">{{currentPart}}</text> 份已完成</text>
           <text class="mc-sub">{{unlockCountdownText || '冷却中，稍后可继续下一份'}}</text>
+          <text class="mc-chip cool">冷却中</text>
         </view>
       </block>
       <!-- 状态4：词库完成 -->
@@ -76,6 +79,7 @@
         <view class="mc-head">
           <text class="mc-title">{{bankName}} <text class="mc-em">已学完</text></text>
           <text class="mc-sub">{{bankCompleteHint}}</text>
+          <text class="mc-chip done">已学完</text>
         </view>
       </block>
 
@@ -112,7 +116,7 @@
 
     <!-- ★ 待复习横带（四种状态） -->
     <view class="review-band pressable" hover-class="hv-press" bindtap="onReviewMenu" wx:if="{{reviewTasks.length > 0 || currentMarkedCount > 0 || bankCompleted}}">
-      <image class="icon-repl rb-icon" src="/images/icons/refresh.png" mode="aspectFit" />
+      <view class="rb-ic"><image class="icon-repl rb-icon-img" src="/images/icons/refresh.png" mode="aspectFit" /></view>
       <block wx:if="{{reviewTasks.length > 0}}">
         <view class="rb-info">
           <text class="rb-title" wx:if="{{hasDueReview}}">待复习 {{duePartsCount}} 份</text>

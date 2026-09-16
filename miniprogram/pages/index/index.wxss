@@ -1364,3 +1364,82 @@
 /* ===== 词库行：掌握度 + 词表入口（方案A 现状对齐） ===== */
 .bs-pct { font-size: 24rpx; color: var(--color-text-hint); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 .bs-wordlist { font-size: 24rpx; font-weight: 600; color: var(--color-primary-dark); flex-shrink: 0; }
+
+
+/* ============================================
+   ★★ 首页美化 v2：克制 · 数字当主角 ★★
+   （追加在末尾以覆盖同名旧规则）
+   ============================================ */
+.main-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1rpx solid #EDF0F7;
+  box-shadow: 0 2rpx 4rpx rgba(15, 23, 42, .03), 0 12rpx 28rpx rgba(15, 23, 42, .06);
+  overflow: hidden;
+}
+/* 顶部 3px 进度色带：全卡唯一的彩色宣言 */
+.main-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 6rpx;
+  background: linear-gradient(90deg, #4F46E5 0%, #818CF8 52%, #C7D2FE 100%);
+}
+
+/* 状态胶囊 */
+.mc-chip {
+  margin-left: auto;
+  font-size: 22rpx; font-weight: 700;
+  color: var(--color-primary-dark); background: var(--color-primary-light);
+  border-radius: 999rpx; padding: 5rpx 16rpx;
+}
+.mc-chip.done { color: var(--color-success-dark); background: var(--color-success-light); }
+.mc-chip.cool { color: var(--color-warning-deep); background: var(--color-warning-light); }
+
+/* 掌握度：数字是主角，中文标签退居其后 */
+.mc-big { font-size: 62rpx; font-weight: 700; color: #312E81; letter-spacing: -1rpx; }
+.mc-big-pct { font-size: 30rpx; font-weight: 600; color: var(--color-primary); }
+
+/* 进度条：圆头 + 端点圆点（可读性 + 精致感） */
+.mc-bar {
+  position: relative; margin-top: 16rpx; height: 16rpx;
+  background: #EEF1F7; border-radius: 99rpx; overflow: visible;
+}
+.mc-fill {
+  position: relative; height: 100%; border-radius: 99rpx;
+  background: linear-gradient(90deg, #6366F1 0%, #818CF8 100%);
+  box-shadow: 0 0 12rpx rgba(99, 102, 241, .3);
+  transition: width .5s cubic-bezier(.4, 0, .2, 1);
+}
+.mc-fill::after {
+  content: ''; position: absolute; right: -12rpx; top: 50%;
+  transform: translateY(-50%); width: 24rpx; height: 24rpx;
+  border-radius: 50%; background: #fff; border: 6rpx solid #6366F1;
+  box-shadow: 0 2rpx 8rpx rgba(79, 70, 229, .3); box-sizing: border-box;
+}
+
+/* 次级操作：更安静 */
+.mc-mini { background: #F8FAFC; border-color: #EEF2F7; border-radius: 12rpx; }
+
+/* 主按钮：略高、圆角加大 */
+.mc-go { height: 96rpx; border-radius: 48rpx; box-shadow: 0 8rpx 22rpx rgba(79, 70, 229, .32); }
+
+/* 复习条：琥珀图标底（语义色点题） */
+.rb-ic {
+  width: 64rpx; height: 64rpx; border-radius: 20rpx;
+  background: #FEF3C7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.rb-icon-img { width: 32rpx; height: 32rpx; filter: hue-rotate(150deg) saturate(1.6) brightness(.92); }
+.rb-action { color: var(--color-warning-deep); background: var(--color-warning-light); }
+
+/* 轨道小卡 */
+.tr-seg { background: #fff; border: 1rpx solid #F1F5F9; border-radius: 16rpx; }
+
+/* ===== 夜间模式 ===== */
+.theme-dark .main-card { background: var(--color-card); border-color: var(--color-border); }
+.theme-dark .main-card::before { background: linear-gradient(90deg, #8B93F8 0%, #6E76E0 52%, #2B2C34 100%); }
+.theme-dark .mc-big { color: #C7D2FE; }
+.theme-dark .mc-bar { background: #2B2C34; }
+.theme-dark .mc-fill::after { background: #1A1B21; border-color: #8B93F8; }
+.theme-dark .mc-mini { background: var(--color-fill); border-color: var(--color-border); }
+.theme-dark .rb-ic { background: rgba(251, 191, 36, .16); }
+.theme-dark .rb-icon-img { filter: hue-rotate(150deg) saturate(1.4) brightness(1.2); }
+.theme-dark .tr-seg { background: var(--color-card); border-color: var(--color-border); }

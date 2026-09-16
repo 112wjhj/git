@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首页演示 v2 · 恢复版现状 vs 克制美化</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#14161C; font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; padding:40px 24px 80px; color:#E5E7EB; }
+  .page-title { text-align:center; font-size:24px; font-weight:800; color:#F3F4F8; letter-spacing:2px; }
+  .page-sub { text-align:center; font-size:13px; color:#8B93A7; margin:8px 0 34px; line-height:1.9; }
+  .page-sub b { color:#A5B4FC; }
+  .row { display:flex; gap:30px; justify-content:center; flex-wrap:wrap; align-items:flex-start; }
+  .col { display:flex; flex-direction:column; align-items:center; }
+  .col-label { font-size:13px; font-weight:700; color:#C7CBD9; margin-bottom:12px; letter-spacing:1px; }
+  .col-rec { color:#A5B4FC; }
+  .phone { width:375px; height:800px; border-radius:40px; background:#000; padding:10px; box-shadow:0 0 0 1px #2A2D38, 0 30px 60px rgba(0,0,0,.5); flex-shrink:0; }
+  .screen { width:100%; height:100%; border-radius:32px; overflow:hidden; position:relative; display:flex; flex-direction:column; background:#F3F4F8; color:#111827; }
+  .ico { width:18px; height:18px; flex-shrink:0; }
+
+  /* ============ 现状：恢复版方案A（忠实还原） ============ */
+  .a-head { display:flex; align-items:center; justify-content:space-between; padding:25px 20px 3px; }
+  .a-title { font-size:21px; font-weight:700; letter-spacing:2px; }
+  .a-bank { display:flex; align-items:center; gap:5px; margin:3px 16px 0; padding:4px 2px; }
+  .a-bank .ic { font-size:14px; }
+  .a-bank .nm { font-size:14px; font-weight:700; }
+  .a-bank .pc { font-size:12px; color:#6B7280; }
+  .a-bank .wl { font-size:12px; font-weight:600; color:#4338CA; }
+  .a-bank .ar { font-size:12px; color:#9CA3AF; margin-left:auto; }
+  .a-card { margin:8px 16px 0; background:#fff; border-radius:12px; border:1px solid #E2E8F0; box-shadow:0 1px 2px rgba(0,0,0,.04), 0 1px 1px rgba(0,0,0,.02); padding:14px 15px 13px; }
+  .a-head2 { display:flex; align-items:center; gap:7px; }
+  .a-t1 { font-size:16px; font-weight:700; }
+  .a-t1 em { font-style:normal; color:#4F46E5; }
+  .a-t2 { font-size:12px; color:#4B5563; }
+  .a-minis { display:flex; align-items:center; gap:6px; margin-top:8px; }
+  .a-mini { display:flex; align-items:center; gap:3px; font-size:12px; font-weight:600; color:#4B5563; background:#fff; border:1px solid #F1F5F9; border-radius:6px; padding:5px 10px; }
+  .a-mini.p { margin-left:auto; color:#6B7280; border-color:transparent; background:transparent; }
+  .a-stats { display:flex; align-items:baseline; gap:7px; margin-top:9px; }
+  .a-big { font-size:31px; font-weight:700; color:#4338CA; line-height:1; }
+  .a-big small { font-size:15px; }
+  .a-si { display:flex; flex-direction:column; }
+  .a-sl { font-size:10px; color:#6B7280; }
+  .a-sv { font-size:13px; font-weight:700; color:#4B5563; }
+  .a-bar { margin-top:7px; height:6px; background:#F1F5F9; border-radius:3px; overflow:hidden; }
+  .a-fill { width:43%; height:100%; background:linear-gradient(90deg,#6366F1,#818CF8); border-radius:3px; }
+  .a-meta { display:flex; justify-content:space-between; margin-top:5px; font-size:10px; color:#6B7280; }
+  .a-go { margin-top:9px; height:43px; border-radius:24px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; letter-spacing:2px; box-shadow:0 4px 12px rgba(79,70,229,.32); }
+  .a-rev { margin:7px 16px 0; display:flex; align-items:center; gap:7px; padding:8px 11px; background:#fff; border-radius:9px; box-shadow:0 1px 2px rgba(0,0,0,.02), 0 1px 1px rgba(0,0,0,.02); }
+  .a-rev .ic { opacity:.6; }
+  .a-rev .t { font-size:13.5px; font-weight:700; }
+  .a-rev .d { font-size:10.5px; color:#6B7280; margin-top:1px; }
+  .a-rev .go { margin-left:auto; font-size:12.5px; font-weight:700; color:#4338CA; background:#EDE9FE; border-radius:99px; padding:5px 11px; }
+  .a-tr { display:flex; gap:7px; margin:7px 16px 0; }
+  .a-seg { flex:1; display:flex; justify-content:space-between; align-items:center; padding:6px 11px; background:#fff; border-radius:7px; box-shadow:0 1px 2px rgba(0,0,0,.02), 0 1px 1px rgba(0,0,0,.02); font-size:12.5px; color:#4B5563; }
+  .a-seg.on { background:#EDE9FE; border:1px solid #DDD6FE; }
+  .a-seg.on .n { color:#4338CA; font-weight:700; }
+  .a-foot { margin-top:auto; padding:10px 20px 18px; display:flex; align-items:center; gap:9px; font-size:10.5px; color:#6B7280; }
+  .a-sp { display:flex; align-items:flex-end; gap:3px; height:20px; flex:1; }
+  .a-sp i { width:6px; border-radius:2px 2px 0 0; background:#C7D2FE; }
+  .a-sp i.h { background:#4F46E5; }
+
+  /* ============ 美化版 v2：克制 ============ */
+  .b-head { display:flex; align-items:center; justify-content:space-between; padding:25px 20px 3px; }
+  .b-title { font-size:21px; font-weight:700; letter-spacing:2px; color:#0F172A; }
+  .b-bank { display:flex; align-items:center; gap:6px; margin:3px 16px 0; padding:4px 2px; }
+  .b-bank .nm { font-size:14px; font-weight:700; color:#0F172A; }
+  .b-bank .pc { font-size:12px; color:#64748B; font-variant-numeric:tabular-nums; }
+  .b-bank .wl { font-size:12px; font-weight:600; color:#4338CA; }
+  .b-bank .ar { font-size:12px; color:#94A3B8; margin-left:auto; }
+
+  .b-card { position:relative; margin:10px 16px 0; background:#fff; border-radius:16px; border:1px solid #EDF0F7;
+    box-shadow:0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(15,23,42,.06); padding:16px 17px 15px; overflow:hidden; }
+  .b-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg,#4F46E5 0%,#818CF8 43%,#E7E9F2 43%,#E7E9F2 100%); }
+
+  .b-row1 { display:flex; align-items:baseline; gap:7px; }
+  .b-part { font-size:15px; font-weight:700; color:#0F172A; }
+  .b-part em { font-style:normal; color:#4F46E5; }
+  .b-of { font-size:12px; color:#94A3B8; font-variant-numeric:tabular-nums; }
+  .b-chip { margin-left:auto; font-size:11.5px; font-weight:700; color:#4338CA; background:#EEF2FF; border-radius:99px; padding:4px 10px; font-variant-numeric:tabular-nums; }
+
+  /* 掌握度：数字是主角（不是中文） */
+  .b-hero { display:flex; align-items:flex-end; gap:10px; margin-top:13px; }
+  .b-num { font-size:38px; font-weight:700; line-height:1; color:#1E1B4B; font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+  .b-num span { font-size:19px; font-weight:600; color:#6366F1; margin-left:1px; }
+  .b-hero-lb { display:flex; flex-direction:column; gap:1px; padding-bottom:3px; }
+  .b-hero-lb i { font-style:normal; font-size:10.5px; color:#94A3B8; letter-spacing:1px; }
+  .b-hero-lb b { font-size:13px; font-weight:600; color:#475569; font-variant-numeric:tabular-nums; }
+
+  /* 进度条：回归（细、圆头、带端点光） */
+  .b-bar { position:relative; margin-top:11px; height:8px; background:#EEF1F7; border-radius:99px; }
+  .b-bar-fill { position:absolute; left:0; top:0; bottom:0; width:43%; border-radius:99px;
+    background:linear-gradient(90deg,#6366F1,#818CF8); box-shadow:0 0 8px rgba(99,102,241,.35); }
+  .b-bar-dot { position:absolute; top:50%; left:43%; transform:translate(-50%,-50%); width:13px; height:13px; border-radius:50%; background:#fff; border:3px solid #6366F1; box-shadow:0 2px 6px rgba(79,70,229,.3); }
+  .b-meta { display:flex; justify-content:space-between; margin-top:7px; font-size:10.5px; color:#94A3B8; font-variant-numeric:tabular-nums; }
+
+  .b-minis { display:flex; align-items:center; gap:7px; margin-top:12px; }
+  .b-mini { display:flex; align-items:center; gap:4px; font-size:12px; font-weight:600; color:#475569; background:#F8FAFC; border:1px solid #EEF2F7; border-radius:8px; padding:6px 11px; }
+  .b-mini.p { margin-left:auto; color:#94A3B8; background:transparent; border-color:transparent; }
+
+  .b-go { margin-top:13px; height:50px; border-radius:25px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; letter-spacing:3px;
+    box-shadow:0 8px 22px rgba(79,70,229,.32); }
+
+  .b-rev { margin:10px 16px 0; display:flex; align-items:center; gap:10px; padding:11px 13px; background:#fff; border-radius:13px;
+    border:1px solid #FDF2E3; box-shadow:0 1px 3px rgba(15,23,42,.03); }
+  .b-rev .ic { width:32px; height:32px; border-radius:10px; background:#FEF3C7; display:flex; align-items:center; justify-content:center; color:#B45309; flex-shrink:0; }
+  .b-rev .t { font-size:13px; font-weight:700; color:#0F172A; }
+  .b-rev .d { font-size:10.5px; color:#94A3B8; margin-top:1px; }
+  .b-rev .go { margin-left:auto; font-size:12px; font-weight:700; color:#B45309; background:#FEF3C7; border-radius:99px; padding:6px 13px; }
+
+  .b-tr { display:flex; gap:7px; margin:10px 16px 0; }
+  .b-seg { flex:1; display:flex; justify-content:space-between; align-items:center; padding:7px 12px; background:#fff; border-radius:9px; border:1px solid #F1F5F9; font-size:12.5px; color:#64748B; }
+  .b-seg.on { background:#EEF2FF; border-color:#DDD6FE; }
+  .b-seg.on .n { color:#4338CA; font-weight:700; }
+
+  .b-foot { margin-top:auto; padding:10px 16px 18px; }
+  .b-foot-c { background:#fff; border-radius:13px; border:1px solid #F1F5F9; padding:11px 13px; }
+  .b-foot-h { display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:700; color:#475569; }
+  .b-foot-h span { font-weight:500; font-size:10.5px; color:#94A3B8; }
+  .b-sp { display:flex; align-items:flex-end; gap:5px; height:30px; margin-top:9px; }
+  .b-sp i { flex:1; border-radius:3px 3px 0 0; background:#E0E7FF; }
+  .b-sp i.h { background:linear-gradient(180deg,#818CF8,#6366F1); }
+  .b-sp-x { display:flex; gap:5px; margin-top:5px; }
+  .b-sp-x i { flex:1; text-align:center; font-size:8.5px; color:#C0C4D0; font-style:normal; }
+
+  .note { width:375px; border-radius:32px; background:#1B1E27; box-shadow:0 0 0 1px #2A2D38; padding:24px 22px; flex-shrink:0; }
+  .note h4 { font-size:14px; font-weight:800; color:#F3F4F8; margin-bottom:12px; }
+  .note h5 { font-size:12.5px; font-weight:700; color:#A5B4FC; margin:14px 0 6px; }
+  .note li, .note p { font-size:12px; line-height:1.95; color:#9AA1B5; }
+  .note ul { padding-left:16px; }
+  .note b { color:#C7CBD9; }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="e-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="e-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="e-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="e-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+</svg>
+
+<div class="page-title">首页演示 v2 · 恢复版现状 vs 克制美化</div>
+<div class="page-sub">左边是<b>刚恢复的方案 A 真页面</b>（忠实还原）。右边在你三条反馈上重做：<br>① 中文不放大 ② 百分比当主角 ③ 进度条回归——整体<b>克制</b>，不再有违和感。</div>
+
+<div class="row">
+  <!-- ============ 现状 ============ -->
+  <div class="col">
+    <div class="col-label">现状（恢复版 · 当前代码）</div>
+    <div class="phone"><div class="screen">
+      <div class="a-head"><span class="a-title">七遍词</span><svg class="ico" style="color:#94A3B8"><use href="#e-gear"/></svg></div>
+      <div class="a-bank"><span class="ic">📖</span><span class="nm">高考核心词</span><span class="pc">43%</span><span class="wl">词表 ›</span><span class="ar">切换 ▾</span></div>
+      <div class="a-card">
+        <div class="a-head2"><span class="a-t1">第 <em>4</em> 份</span><span class="a-t2">共 10 份 · 本份 48 词</span></div>
+        <div class="a-minis">
+          <span class="a-mini"><svg class="ico" style="width:12px;height:12px;color:#6366F1"><use href="#e-bolt"/></svg>速刷</span>
+          <span class="a-mini"><svg class="ico" style="width:12px;height:12px;color:#6366F1"><use href="#e-pen"/></svg>自测</span>
+          <span class="a-mini p">⚙ 调整份数</span>
+        </div>
+        <div class="a-stats"><span class="a-big">43<small>%</small></span><span class="a-si"><i class="a-sl">掌握度</i><b class="a-sv">210 / 488 词</b></span></div>
+        <div class="a-bar"><div class="a-fill"></div></div>
+        <div class="a-meta"><span>已掌握 210 词</span><span>第 4/10 份</span></div>
+        <div class="a-go">开始学习 →</div>
+      </div>
+      <div class="a-rev">
+        <svg class="ico" style="color:#6366F1"><use href="#e-refresh"/></svg>
+        <div><div class="t">2 份待复习 · 共 96 词</div><div class="d">第 9 份 · 第 3 遍</div></div>
+        <span class="go">去复习 →</span>
+      </div>
+      <div class="a-tr">
+        <div class="a-seg on"><span class="n">顺序轨</span><span>43%</span></div>
+        <div class="a-seg"><span>乱序轨</span><span>开启</span></div>
+      </div>
+      <div class="a-foot"><span>近七天</span>
+        <div class="a-sp"><i style="height:40%"></i><i style="height:65%"></i><i class="h" style="height:100%"></i><i style="height:55%"></i><i style="height:75%"></i><i class="h" style="height:90%"></i><i style="height:48%"></i></div>
+        <span>🔥 26</span>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ============ 美化 v2 ============ -->
+  <div class="col">
+    <div class="col-label col-rec">美化 v2 · 克制（数字当主角）</div>
+    <div class="phone"><div class="screen">
+      <div class="b-head"><span class="b-title">七遍词</span><svg class="ico" style="color:#94A3B8"><use href="#e-gear"/></svg></div>
+      <div class="b-bank"><span class="nm">📖 高考核心词</span><span class="pc">43%</span><span class="wl">词表 ›</span><span class="ar">切换 ▾</span></div>
+
+      <div class="b-card">
+        <div class="b-row1">
+          <span class="b-part">第 <em>4</em> 份</span>
+          <span class="b-of">共 10 份 · 48 词</span>
+          <span class="b-chip">本份待学</span>
+        </div>
+
+        <div class="b-hero">
+          <span class="b-num">43<span>%</span></span>
+          <span class="b-hero-lb"><i>掌握度</i><b>210 / 488 词</b></span>
+        </div>
+
+        <div class="b-bar"><div class="b-bar-fill"></div><div class="b-bar-dot"></div></div>
+        <div class="b-meta"><span>已掌握 210 词</span><span>第 4 / 10 份</span></div>
+
+        <div class="b-minis">
+          <span class="b-mini"><svg class="ico" style="width:12px;height:12px;color:#6366F1"><use href="#e-bolt"/></svg>速刷</span>
+          <span class="b-mini"><svg class="ico" style="width:12px;height:12px;color:#6366F1"><use href="#e-pen"/></svg>自测</span>
+          <span class="b-mini p">调整份数</span>
+        </div>
+
+        <div class="b-go">开始学习 →</div>
+      </div>
+
+      <div class="b-rev">
+        <span class="ic"><svg class="ico"><use href="#e-refresh"/></svg></span>
+        <div><div class="t">复习 · 32 词到期</div><div class="d">第 9 份 · 第 3 遍</div></div>
+        <span class="go">去复习 →</span>
+      </div>
+
+      <div class="b-tr">
+        <div class="b-seg on"><span class="n">顺序轨</span><span>43%</span></div>
+        <div class="b-seg"><span>乱序轨</span><span>开启</span></div>
+      </div>
+
+      <div class="b-foot">
+        <div class="b-foot-c">
+          <div class="b-foot-h">近七天<span>连续 🔥 26 天</span></div>
+          <div class="b-sp"><i style="height:40%"></i><i style="height:65%"></i><i class="h" style="height:100%"></i><i style="height:55%"></i><i style="height:75%"></i><i class="h" style="height:90%"></i><i style="height:48%"></i></div>
+          <div class="b-sp-x"><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>今</i></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ============ 说明 ============ -->
+  <div class="col">
+    <div class="note">
+      <h4>美化 v2 只做 6 件事</h4>
+      <ul>
+        <li><b>中文不放大</b>：「第 4 份」15px（和现状一致），主角换成 <b>43%</b> 大数字——学英语的 app，数字才是通用语言</li>
+        <li><b>进度条回归</b>：8px 圆头 + 渐变填充 + <b>端点圆点</b>（可读性更强，也更精致）</li>
+        <li><b>卡片顶部一条 3px 进度色带</b>：用一条线替代整卡渐变，极克制</li>
+        <li><b>「本份待学」小胶囊</b>：把状态说清楚（原来只有"共 10 份 · 48 词"）</li>
+        <li><b>复习条加琥珀图标底</b>：语义色点题，其余保持白</li>
+        <li><b>七天图加星期刻度</b>：知道哪天是哪天</li>
+      </ul>
+      <h5>为什么这版不违和</h5>
+      <p>上一版的问题是<b>混了语言</b>：衬线大字 + 站点路线 + 渐变卡，三套词汇打架。这版全用同一套：无衬线 + 圆角矩形 + 靛蓝单色系，字重克制。</p>
+      <h5>功能一个不少</h5>
+      <p>速刷/自测/调整份数/词表/切换/轨道/近七天/复习——全部保留，只是重排与美化。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

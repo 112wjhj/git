@@ -309,7 +309,10 @@ Component({
         const isToday = (i === isTodayIdx)
         const showLabel = range === 7 ? true : (i % 5 === 0 || isToday)
         if (showLabel) {
-          const dateLabel = this._formatDateLabel(p.data.dateStr)
+          // ★ 7 天视图显示星期（今天显示"今天"），30 天仍显示日期
+          const dateLabel = (range === 7)
+            ? (isToday ? '今天' : this._formatWeekday(p.data.dateStr))
+            : this._formatDateLabel(p.data.dateStr)
           ctx.fillStyle = isToday ? pal.today : pal.label
           ctx.font = isToday ? 'bold 9px sans-serif' : '9px sans-serif'
           ctx.textAlign = 'center'
@@ -342,6 +345,14 @@ Component({
         ctx.fill()
         ctx.stroke()
       }
+    },
+
+    /** "2026-07-18" → "五"（星期几） */
+    _formatWeekday(dateStr) {
+      const parts = (dateStr || '').split('-')
+      if (parts.length < 3) return ''
+      const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]))
+      return '日一二三四五六'[d.getDay()] || ''
     },
 
     /** "2026-07-18" → "7/18" */
