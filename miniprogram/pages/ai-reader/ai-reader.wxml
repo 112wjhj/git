@@ -1,35 +1,12 @@
 <view class="page {{themeClass}}" style="padding-bottom: {{totalLearned > 0 ? tabBarPad + 130 : tabBarPad}}px;">
 
-  <!-- ===== 1. 状态区（方案：三大格压成一行小字，首屏让位给生成流程） ===== -->
-  <view class="status-strip">
-    <text class="ss-text">已学 <text class="ss-num">{{totalLearned}}</text> 词 · 掌握 <text class="ss-num">{{masteredCount}}</text> 词</text>
-    <text class="ss-pro {{isPro ? 'in' : (freeUsedToday ? '' : 'free')}}">{{isPro ? '会员 · 无限生成' : (freeUsedToday ? '今日免费篇已用完' : '今日可免费生成')}}</text>
-  </view>
-
-  <!-- ===== 语境练习场入口 ===== -->
-  <view class="practice-entry" bindtap="onGoPractice">
-    <view class="pe-icon-wrap">
-      <image class="btn-icon pe-icon" src="/images/icons/target.png" mode="aspectFit" />
+  <!-- ★ concept v4 收集：页头（只留标题；语境练习场/历史文章 均已下移到下方独立入口） -->
+  <view class="co-top">
+    <view class="co-titlerow">
+      <text class="co-title">选词</text>
+      <text class="co-stat">已学 {{totalLearned}} · 掌握 {{masteredCount}}</text>
+      <text class="co-pro {{isPro ? 'in' : (freeUsedToday ? '' : 'free')}}">{{isPro ? '会员 · 无限生成' : (freeUsedToday ? '今日免费篇已用完' : '今日可免费生成')}}</text>
     </view>
-    <view class="pe-info">
-      <view class="pe-title-row">
-        <text class="pe-title">语境练习场</text>
-        <text class="pe-vip-tag">会员</text>
-      </view>
-      <text class="pe-desc">5 步学习流：短文 → 精读 → 完形 → 造句 → 对话</text>
-      <view class="pe-steps">
-        <view class="pe-step-dot active"></view>
-        <view class="pe-step-line"></view>
-        <view class="pe-step-dot"></view>
-        <view class="pe-step-line"></view>
-        <view class="pe-step-dot"></view>
-        <view class="pe-step-line"></view>
-        <view class="pe-step-dot"></view>
-        <view class="pe-step-line"></view>
-        <view class="pe-step-dot"></view>
-      </view>
-    </view>
-    <text class="pe-arrow">›</text>
   </view>
 
   <!-- ===== 空状态 ===== -->
@@ -41,73 +18,43 @@
 
   <block wx:if="{{totalLearned > 0}}">
 
-    <!-- ===== 2. 选择单词（今日所学标签 + 更多入口） ===== -->
-    <view class="section">
-      <view class="section-title">选择单词{{selectedCount > 0 ? ' · 已选 ' + selectedCount : ''}}</view>
-
-      <!-- 今日所学单词标签 -->
-      <view class="today-words" wx:if="{{todayWords.length > 0}}">
-        <view class="word-tag {{selectedMap[item.word] ? 'selected' : ''}}"
-              wx:for="{{todayWords}}" wx:key="word"
-              data-word="{{item.word}}"
-              bindtap="onToggleTodayWord">
-          <text>{{item.word}}</text>
-        </view>
-        <!-- 更多入口（跳转完整选词页） -->
-        <view class="word-tag more-entry" bindtap="onOpenWordPicker">
-          <text>更多 ›</text>
+    <!-- ===== ① 选词：散落悬浮词卡（点一下入篮）+ 词篮 ===== -->
+    <view class="co-pool-wrap">
+      <view class="co-pool-head">
+        <text class="co-pool-t">选词</text>
+        <text class="co-pool-go pressable" hover-class="hv-press" bindtap="onOpenWordPicker">去选词 ›</text>
+      </view>
+      <!-- ★ 纯装饰的散落词卡：不可点选，点它=去选词（真正选词在选词页） -->
+      <view class="co-pool" wx:if="{{poolWords.length > 0}}" style="height: {{poolHeight}}rpx;" bindtap="onOpenWordPicker">
+        <view class="co-chip"
+              wx:for="{{poolWords}}" wx:key="word"
+              style="left: {{item.poolLeft}}rpx; top: {{item.poolTop}}rpx; width: {{item.poolW}}rpx; transform: rotate({{item.poolRot}}deg);">
+          <view class="co-chip-in" style="animation-delay: {{item.poolDelay}}ms;">
+            <text class="co-chip-w">{{item.word}}</text>
+            <text class="co-chip-m" wx:if="{{item.meaning}}">{{item.meaning}}</text>
+          </view>
         </view>
       </view>
-
-      <!-- 空状态 -->
-      <view class="today-empty" wx:else>
-        <text class="today-empty-text">今天还没有学习单词</text>
-        <view class="word-tag more-entry" bindtap="onOpenWordPicker">
-          <text>选择其他单词 ›</text>
-        </view>
-      </view>
-
-      <!-- ★ 生成按钮已改为吸底常驻栏（generate-dock），任何位置都能一键生成 -->
+      <view class="pool-hint" wx:if="{{poolHint}}">点词卡进入选词页 · 勾选在选词页完成</view>
     </view>
 
-    <!-- ===== 4. 「笔灵」风格 + 语法选择 ===== -->
-    <view class="section">
-      <view class="section-title">文体风格</view>
-
-      <!-- ★ 「笔灵」智能风格匹配提示 -->
-      <view class="genre-match-hint" wx:if="{{showGenreMatch && autoGenreMatch}}">
-        <image class="genre-match-icon" src="/images/icons/sparkle.png" mode="aspectFit" />
-        <view class="genre-match-text">
-          <text class="genre-match-title">「笔灵」已根据你的单词，自动匹配了【{{autoGenreMatch.genreLabel}}】风格</text>
-          <text class="genre-match-detail" wx:if="{{autoGenreMatch.hitKeywords.length > 0}}">命中关键词：{{autoGenreMatch.hitKeywords}}</text>
-        </view>
-      </view>
-
-      <scroll-view class="genre-scroll" scroll-x enhanced show-scrollbar="{{false}}">
-        <!-- ★ 推荐（系统智能匹配，默认选中，所有用户可用） -->
-        <view class="genre-card genre-recommend {{selectedGenre === 'biling' ? 'active' : ''}}" bindtap="onGenreSelect" data-key="biling">
-          <image class="genre-emoji" src="/images/icons/sparkle.png" mode="aspectFit" />
-          <text class="genre-label">推荐</text>
-        </view>
-        <!-- 手动选择风格：分组卡片(故事星球) + 特殊风格平铺(漫威/人生体验/考研/雅思) -->
+    <!-- ===== ② 文体风格：分组胶囊（点分组 → 下方半框网格选具体文体） ===== -->
+    <view class="co-style">
+      <view class="co-style-t">② 文体风格</view>
+      <view class="co-style-row">
+        <text class="co-pill {{selectedGenre === 'biling' ? 'on' : ''}}" bindtap="onGenreSelect" data-key="biling">✨ 推荐</text>
         <block wx:for="{{selectorItems}}" wx:key="key">
-          <view wx:if="{{item.type === 'group'}}" class="genre-group-card {{selectedGroupKey === item.group.key ? 'active' : ''}}"
-                bindtap="onToggleGenreGroup" data-key="{{item.group.key}}">
-            <text class="genre-group-emoji">{{item.group.emoji}}</text>
-            <text class="genre-group-label">{{item.group.label}}</text>
-            <text class="genre-group-chevron">{{expandedGroup === item.group.key ? '▴' : '▾'}}</text>
-          </view>
-          <view wx:else class="genre-card {{selectedGenre === item.genre.key ? 'active' : ''}} {{item.genre.vipOnly ? 'genre-vip' : ''}} {{item.genre.vipOnly && !isGenreVip ? 'locked' : ''}} {{item.genre.hot ? 'genre-hot' : ''}}"
-                bindtap="onGenreSelect" data-key="{{item.genre.key}}">
-            <!-- ★ 有自定义图标的风格用图片（如蜘蛛侠红蜘蛛，emoji 只有黑色），否则用 emoji -->
-            <image class="genre-emoji" wx:if="{{item.genre.iconImg}}" src="{{item.genre.iconImg}}" mode="aspectFit" />
-            <text class="genre-emoji" wx:else>{{item.genre.emoji}}</text>
-            <text class="genre-label">{{item.genre.label}}</text>
-            <text class="genre-vip-tag" wx:if="{{item.genre.vipOnly}}">VIP</text>
-            <text class="genre-hot-tag" wx:if="{{item.genre.hot}}">热门</text>
-          </view>
+          <text wx:if="{{item.type === 'group'}}"
+                class="co-pill grp {{selectedGroupKey === item.group.key ? 'on' : ''}}"
+                bindtap="onToggleGenreGroup" data-key="{{item.group.key}}">{{item.group.label}} {{expandedGroup === item.group.key ? '▴' : '▾'}}</text>
+          <text wx:else
+                class="co-pill {{selectedGenre === item.genre.key ? 'on' : ''}} {{item.genre.vipOnly && !isGenreVip ? 'locked' : ''}}"
+                bindtap="onGenreSelect" data-key="{{item.genre.key}}">{{item.genre.label}}{{item.genre.vipOnly ? ' · VIP' : ''}}{{item.genre.hot ? ' · 热门' : ''}}</text>
         </block>
-      </scroll-view>
+      </view>
+      <view class="co-match" wx:if="{{showGenreMatch && autoGenreMatch}}">
+        <text>「笔灵」已按你的单词匹配【{{autoGenreMatch.genreLabel}}】<text wx:if="{{autoGenreMatch.hitKeywords.length > 0}}"> · 命中 {{autoGenreMatch.hitKeywords}}</text></text>
+      </view>
 
       <!-- ★ 故事星球面板：点「故事星球」后下方弹出，仿漫威选角色，图标网格选具体文体 -->
       <view class="story-panel" wx:if="{{expandedGroup === 'story'}}">
@@ -200,13 +147,51 @@
       </view>
     </view>
 
-    <!-- ===== 5. 文章展示 ===== -->
-    <view class="article-section animate-fadeIn" wx:if="{{showArticle && article}}" id="article-section">
+    <!-- ===== ★ 语境练习场（付费主功能）：放在语法句型下方 ===== -->
+    <view class="ctx-entry pressable" hover-class="hv-press" bindtap="onGoPractice">
+      <text class="ctx-ico">🎯</text>
+      <view class="ctx-mid">
+        <view class="ctx-title-row">
+          <text class="ctx-t">语境练习场</text>
+          <text class="ctx-tag">会员主功能</text>
+        </view>
+        <text class="ctx-d">用刚学的词造句 · 补全 · 对话</text>
+      </view>
+      <text class="ctx-arrow">›</text>
+    </view>
+
+    <!-- ===== ★ 历史文章入口（语法句型下方） ===== -->
+    <view class="art-entries">
+      <view class="art-entry pressable" hover-class="hv-press" bindtap="onOpenArticleList">
+        <text class="art-entry-ico">📚</text>
+        <view class="art-entry-mid">
+          <text class="art-entry-t">历史文章</text>
+          <text class="art-entry-d">生成过的短文都在这里 · 点进去选一篇</text>
+        </view>
+        <text class="art-entry-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- ★ concept v4 ③(b)：本页只负责"生成"，不再显示正文 -->
+    <view class="gen-done pressable" hover-class="hv-press" wx:if="{{article}}" catchtap="onOpenReadPage">
+      <view class="gd-title">{{article.title}}</view>
+      <view class="gd-sub">已生成{{usedWordCount > 0 ? ' · 用了 ' + usedWordCount + ' 个已学词' : ''}} · 点这里去读书页</view>
+      <view catchtap="noop">
+        <button class="gd-share" open-type="share">分享给朋友</button>
+      </view>
+    </view>
+
+    <!-- ===== 5. 文章展示（已停用：正文统一在「纸质阅读」页阅读；保留节点供后续清理） ===== -->
+    <view class="article-section animate-fadeIn" wx:if="{{false}}" id="article-section">
       <view class="article-genre-tag" wx:if="{{articleGenre}}">
         <text>{{articleGenre.label}}</text>
       </view>
       <text class="ai-gen-tag">AI生成</text>
-      <view class="article-title">{{article.title}}</view>
+      <view class="article-title" bindtap="onOpenReadPage">{{article.title}}</view>
+      <!-- ★ concept v4 ③：进「纸质阅读」页（纸面排版 + 朗读全文） -->
+      <view class="article-read-entry pressable" hover-class="hv-press" catchtap="onOpenReadPage">
+        <text>纸质阅读 · 朗读全文 ›</text>
+      </view>
 
       <!-- ★ 「笔灵」匹配依据（可折叠） -->
       <view class="biling-basis" wx:if="{{autoGenreMatch}}" bindtap="onToggleBiling">
@@ -361,35 +346,6 @@
       </view>
     </view>
 
-
-    <!-- ===== 7. 历史记录 & 收藏 ===== -->
-    <view class="section" wx:if="{{history.length > 0 || favoriteCount > 0}}">
-      <view class="section-title-row">
-        <text class="section-title">最近一篇</text>
-        <view class="section-links">
-          <text class="section-link" bindtap="onOpenFavorites">我的收藏</text>
-          <text class="section-link" bindtap="onOpenAiCenter">全部记录 · AI 中心 →</text>
-        </view>
-      </view>
-      <view class="history-list">
-        <view class="history-item" wx:for="{{displayHistory}}" wx:key="date" data-index="{{index}}" bindtap="onHistoryTap">
-          <image class="history-cover" src="{{item.coverImage}}" mode="aspectFill" wx:if="{{item.coverImage}}"></image>
-          <view class="history-info">
-            <text class="history-genre-chip" wx:if="{{item.genre}}">{{item.genre}}</text>
-            <text class="history-title ellipsis">{{item.title}}</text>
-            <text class="history-meta">{{item.dateText}}</text>
-          </view>
-          <view class="history-fav-btn" catch:tap="onToggleHistoryFav" data-index="{{index}}" data-title="{{item.title}}">
-            <text>{{item.isFavorited ? '❤️' : '♡'}}</text>
-          </view>
-          <text class="history-arrow">→</text>
-        </view>
-      </view>
-      <view class="history-toggle" wx:if="{{hiddenHistoryCount > 0}}" bindtap="onToggleHistory">
-        <text>{{historyExpanded ? '收起' : '展开更多 (' + hiddenHistoryCount + '篇)'}}</text>
-        <text class="toggle-arrow {{historyExpanded ? 'up' : ''}}">▾</text>
-      </view>
-    </view>
 
   </block>
 
@@ -549,6 +505,7 @@
   <view class="generate-dock" wx:if="{{totalLearned > 0}}" style="bottom: {{tabBarPad + 10}}px;">
     <view class="gd-smart pressable" hover-class="hv-press" bindtap="onSmartGenerate">
       <image class="icon-repl gd-smart-icon" src="/images/icons/sparkle.png" mode="aspectFit" />
+      <text class="gd-smart-t">智能选词生成</text>
     </view>
     <view class="gd-main pressable {{generating ? 'disabled' : ''}}" hover-class="hv-press-deep" hover-stay-time="80" bindtap="onGenerate">
       <image class="icon-repl gd-icon" wx:if="{{!isPaidUser && !freeUsedToday}}" src="/images/icons/gift.png" mode="aspectFit" />

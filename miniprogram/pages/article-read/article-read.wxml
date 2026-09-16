@@ -1,0 +1,56 @@
+<view class="page {{themeClass}}">
+
+  <block wx:if="{{article}}">
+
+    <!-- 页眉：文体标签 + 标题（衬线，像书页） -->
+    <view class="rd-head">
+      <text class="rd-genre" wx:if="{{genreLabel}}">{{genreLabel}}</text>
+      <text class="rd-title">{{article.title}}</text>
+      <text class="rd-hint">{{highlightMode ? '点单词标亮 / 取消 · 再点「标亮中」退出' : '点段落看译文 · 目标词带下划线'}}</text>
+      <!-- ★ 工具条：标亮 + 收藏（与 AI 短文页共用同一份数据） -->
+      <view class="rd-tools">
+        <view class="rd-tool {{highlightMode ? 'on' : ''}} pressable" hover-class="hv-press" bindtap="onToggleHighlight">
+          <text class="rd-tool-dot"></text><text>{{highlightMode ? '标亮中' : '标亮'}}</text>
+        </view>
+        <view class="rd-tool {{isFavorited ? 'on' : ''}} pressable" hover-class="hv-press" bindtap="onToggleFav">
+          <text>{{isFavorited ? '已收藏' : '收藏'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 正文：纸面排版；正在朗读的段落底部有墨线 -->
+    <block wx:for="{{article.paragraphs}}" wx:key="index">
+      <view class="rd-p {{readPara === index ? 'rd-reading' : ''}}"
+            id="apara-{{index}}" data-idx="{{index}}" bindtap="onTapPara">
+        <view class="rd-text">
+          <block wx:for="{{item.words}}" wx:for-item="w" wx:for-index="wi" wx:key="wi">
+            <text class="rd-w {{w.isInputWord ? 'input-word' : ''}} {{highlightedWords[w.word] ? 'rd-hl' : ''}}"
+                  data-word="{{w.word}}" data-idx="{{index}}" catch:tap="onWordTap">{{w.text}}</text><text>{{w.space}}</text>
+          </block>
+        </view>
+        <view class="rd-zh" wx:if="{{item.showZh}}">{{item.zh}}</view>
+      </view>
+    </block>
+
+    <!-- 金句 -->
+    <view class="rd-golden" wx:if="{{golden}}">
+      <view class="rd-golden-line"></view>
+      <text class="rd-golden-text">{{golden}}</text>
+      <text class="rd-golden-zh" wx:if="{{goldenZh}}">{{goldenZh}}</text>
+    </view>
+
+    <view class="rd-end">— 全文完 —</view>
+
+    <!-- ★ 朗读（放在正文流里，保证一定可见；原来用 fixed 吸底，实测没显示出来） -->
+    <view class="rd-read-wrap">
+      <view class="rd-btn {{reading ? 'reading' : ''}} pressable" hover-class="hv-press-deep" bindtap="onToggleRead">
+        <text wx:if="{{!reading}}">朗读全文</text>
+        <text wx:else>停止朗读 · {{readIdx}}/{{readTotal}}</text>
+      </view>
+      <!-- 复制全文：仅开发版显示 -->
+      <view class="rd-btn-ghost pressable" hover-class="hv-press" wx:if="{{canCopy}}" bindtap="onCopy">复制全文</view>
+    </view>
+
+  </block>
+
+</view>

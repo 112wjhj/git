@@ -155,9 +155,27 @@ Page({
     showSentencePaywall: false,
     showDetailPaywall: false,
     currentBankId: '',
+    // ★ concept v4「卡片即物件」：翻面 / 七遍缺口 / 拖拽 / 只读回看
+    flipped: false,
+    flyShow: false,
+    flyOk: true,
+    notches: [],
+    wordStageLabel: '新词',
+    etyText: '',
+    dragX: 0,
+    dragRot: 0,
+    dragOpacity: 1,
+    peekShow: false,
+    peekWord: {},
   },
 
   _allWords: [],
+  // ★ concept v4 卡片运行时状态
+  _cardWordId: '',
+  _cardWord: null,
+  _previousWord: null,
+  _cardDrag: null,
+  _suppressTap: false,
   _cursor: 0,
   _groupStart: 0,
   _displayWords: [],
@@ -176,6 +194,13 @@ Page({
   SAVE_KEY: '',
 
   onLoad(options) {
+    // ★ concept v4：包装 setData —— 只要这一笔在换词，就自动注入卡片态
+    //   （七遍缺口 / 阶段文案 / 词根文案 / 翻面复位），避免在 7 处换词代码里重复插入同一段计算
+    var origSetData = this.setData.bind(this)
+    this.setData = (obj, cb) => {
+      if (obj && obj.currentWord) this._withCardState(obj)
+      return origSetData(obj, cb)
+    }
         console.log('===== [study debug] onLoad 开始 =====')
     console.log('[study debug] options:', JSON.stringify(options))
     const part = parseInt(options.part || '1')
@@ -1460,10 +1485,11 @@ Page({
     this._commitStudiedWords()
 
     // ★ 用显式 bankId 读取，避免无参 getStudyPlan() 依赖 _currentBankId 同步问题导致返回 null、
-    //   进而漏写完成锚点（冷却锚缺失 → 旧逻辑兜底出错误锚点 → 永远差一点、永久卡死）
+    //   进而漏写 lastStudyTime（冷却锚缺失 → getLastStudyTime 兜底返回 now-20h → 永远差一点、永久卡死）
     const plan = dataManager.getStudyPlan(this.data.currentBankId) || dataManager.getStudyPlan()
     if (!plan) return
-    // ★ 修复（审计 核心问题2）：记录"本份学完时间"供 20h 冷却判定（reviewCalc.getLastStudyTime 优先读取）
+    // ★ 修复（审计 核心问题2）：记录"本份学完时间"供 20h 冷却判定（reviewCalc.getLastStudyTime 优先读取），
+    //   否则冷却锚定 plan.createdAt，第 2 份起学完立即解锁
     try {
       const doneAt = Date.now()
       plan.lastStudyTime = doneAt
@@ -1627,6 +1653,118 @@ Page({
     const wp = progress[word.id]
     return !wp || (wp.stage === 0 && !wp.marked)
   },
+
+  /* ==================== ★ concept v4：卡片即物件 ==================== */
+
+  /** 换词时注入卡片态：七遍缺口（左缘 7 个点）、阶段文案、词根文案，并复位翻面与拖拽 */
+  _withCardState(obj) {
+    var w = obj.currentWord
+    if (!w || !w.id) return obj
+    var stage = 0
+    try {
+      var wp = dataManager.getProgress()[w.id]
+      stage = (wp && wp.stage) ? Math.min(7, wp.stage) : 0
+    } catch (e) {}
+    if (w.id !== this._cardWordId) {
+      // 换词：把上一个词留作"只读回看"，并把卡片复位到正面
+      this._previousWord = this._cardWord
+      this._cardWord = { word: w.word, meaning: w.meaning }
+      this._cardWordId = w.id
+      obj.flipped = false
+      obj.dragX = 0
+      obj.dragRot = 0
+      obj.dragOpacity = 1
+      obj.dragStyle = ''
+      obj.flyShow = false
+    }
+    obj.wordStageLabel = stage > 0 ? ('第 ' + stage + ' 遍') : '新词'
+    var notches = []
+    for (var i = 0; i < 7; i++) notches.push({ i: i, p: i < stage })
+    obj.notches = notches
+    var ety = w.etymology
+    obj.etyText = ety ? ('词根：' + ety.r + (ety.m ? ' · ' + ety.m : '')) : ''
+    return obj
+  },
+
+  /** 点卡片翻面（释义与三个功能钮在背面） */
+  onFlipCard() {
+    if (this._suppressTap) { this._suppressTap = false; return }
+    this.setData({ flipped: !this.data.flipped })
+  },
+
+  /** 拖拽作答：手势优先，按钮只是兜底 */
+  onCardTouchStart(e) {
+    var t = e.touches && e.touches[0]
+    if (!t) return
+    this._cardDrag = { x: t.clientX, dx: 0, active: true }
+  },
+
+  onCardTouchMove(e) {
+    var d = this._cardDrag
+    var t = e.touches && e.touches[0]
+    if (!d || !d.active || !t) return
+    d.dx = t.clientX - d.x
+    this.setData({
+      dragX: d.dx,
+      dragRot: Math.round(d.dx / 11),
+      dragOpacity: Math.max(0.55, 1 - Math.abs(d.dx) / 420),
+      dragStyle: 'transform: translateX(' + d.dx + 'px) rotate(' + Math.round(d.dx / 11) + 'deg); opacity: ' + Math.max(0.55, 1 - Math.abs(d.dx) / 420) + ';'
+    })
+  },
+
+  onCardTouchEnd() {
+    var d = this._cardDrag
+    if (!d || !d.active) return
+    d.active = false
+    this._cardDrag = null
+    if (d.dx > 85) { this._suppressTap = true; this.onAnswerOk() }
+    else if (d.dx < -85) { this._suppressTap = true; this.onAnswerNo() }
+    // ★ 只有真的拖动过才回位：原来每次 touchend 都 setData 一次，
+    //   会和紧随其后的"翻面"那次 setData 撞在一起，导致第一次点卡片看不到翻转
+    else if (d.dx !== 0) this.setData({ dragX: 0, dragRot: 0, dragOpacity: 1, dragStyle: '' })
+  },
+
+  onAnswerOk() { this._flyOut(true) },
+  onAnswerNo() { this._flyOut(false) },
+
+  /** 结果章飞出 → 再走原有逻辑（复用 onRemember/onUnfamiliar，不重复实现） */
+  _flyOut(ok) {
+    if (this._advancing) return
+    var self = this
+    this.setData({
+      flyShow: true,
+      flyOk: ok,
+      dragX: ok ? 200 : -200,
+      dragRot: ok ? 10 : -10,
+      dragOpacity: 0,
+      dragStyle: 'transform: translateX(' + (ok ? 200 : -200) + 'px) rotate(' + (ok ? 10 : -10) + 'deg); opacity: 0;'
+    })
+    setTimeout(function () {
+      if (ok) self.onRemember(); else self.onUnfamiliar()
+    }, 240)
+  },
+
+  /** 卡面左上箭头：只读回看上一个词（不重复计分） */
+  onPeekPrev() {
+    var prev = this._previousWord
+    if (!prev) {
+      var all = this._allWords || []
+      var cur = this.data.currentWord
+      for (var i = 0; i < all.length; i++) {
+        if (cur && all[i].id === cur.id && i > 0) { prev = all[i - 1]; break }
+      }
+    }
+    if (!prev || !prev.word) {
+      wx.showToast({ title: '已经是第一个词', icon: 'none' })
+      return
+    }
+    this.setData({ peekShow: true, peekWord: { word: prev.word, meaning: prev.meaning || '' } })
+  },
+
+  onClosePeek() { this.setData({ peekShow: false }) },
+
+  /** 阻止冒泡用的空方法（选词弹窗与回看浮层都在用，此前一直未定义） */
+  noop() {},
 
   onShowMeaning: function () {
     this.setData({ showMeaning: true })

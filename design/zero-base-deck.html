@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七遍词 · 从零开始的全新设计</title>
+<style>
+:root{
+  --paper:#F5F2EA; --card:#FFFDF9; --ink:#191813; --ink2:#57544A; --ink3:#8F8B7E;
+  --rule:#E6E0D2; --rule2:#EFEAE0;
+  --accent:#C8452E; --accent-soft:#F7E8E3;
+  --jade:#2F7A62; --amber:#A9761F;
+  --night:#141310; --night-card:#1F1E19;
+  --serif:Georgia,"Times New Roman","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#E7E3D9;color:var(--ink);line-height:1.75;padding:38px 18px 70px}
+.slide{max-width:1080px;margin:0 auto 26px;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(25,24,19,.09);padding:54px 56px;position:relative;overflow:hidden}
+.snum{position:absolute;top:24px;right:32px;font-family:var(--serif);font-size:13px;color:var(--ink3);letter-spacing:.1em}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+h1{font-size:44px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+h2{font-size:30px;line-height:1.3;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+h3{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:9px}
+.sub{color:var(--ink2);font-size:15px;margin-top:10px;max-width:720px}
+.rule{height:1px;background:var(--rule);margin:26px 0}
+.small{font-size:13px}.muted{color:var(--ink2)}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.serif{font-family:var(--serif)}
+
+/* 封面 */
+.cover{background:linear-gradient(160deg,#191813 0%,#2A2820 60%,#3B3227 100%);color:#F5F2EA;padding:76px 56px 62px}
+.cover .kicker{color:#E0A08C}
+.cover h1{font-size:50px;color:#FBF9F4}
+.cover h1 em{font-family:var(--serif);font-style:italic;color:#EDB9A6}
+.cover .sub{color:rgba(245,242,234,.72)}
+.cover-meta{display:flex;gap:40px;flex-wrap:wrap;margin-top:42px;padding-top:24px;border-top:1px solid rgba(245,242,234,.18)}
+.cover-meta div{font-size:12.5px;color:rgba(245,242,234,.6)}
+.cover-meta b{display:block;font-family:var(--serif);font-size:24px;color:#FBF9F4;font-weight:700}
+.seven{display:inline-flex;gap:5px;align-items:center;vertical-align:middle}
+.seven i{width:7px;height:7px;border-radius:50%;background:var(--rule);display:block}
+.seven i.d{background:var(--ink)}
+.seven i.n{background:var(--accent)}
+.cover .seven i{background:rgba(245,242,234,.25)}
+.cover .seven i.d{background:#EDB9A6}
+.cover .seven i.n{background:#C8452E}
+
+/* 栅格 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:19px 21px}
+.card.paper{background:var(--paper);border-color:var(--rule2)}
+.card h3{margin-bottom:7px}
+.card p,.card li{font-size:14px;color:var(--ink2)}
+ul{list-style:none}
+ul.dots li{position:relative;padding-left:17px;margin-bottom:9px;font-size:14.5px;color:var(--ink2)}
+ul.dots li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75}
+ul.dots li b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.1em;color:var(--ink3);font-weight:700;padding:9px 12px;border-bottom:1px solid var(--rule)}
+td{padding:11px 12px;border-bottom:1px solid var(--rule2);color:var(--ink2);vertical-align:top}
+td b{color:var(--ink)}
+tr:last-child td{border-bottom:none}
+
+/* 色板 */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sw{border-radius:9px;overflow:hidden;border:1px solid var(--rule)}
+.sw .chip{height:56px}
+.sw .meta{padding:9px 10px;font-size:11px;line-height:1.5}
+.sw .meta b{display:block;font-size:12.5px;color:var(--ink)}
+.sw .meta span{color:var(--ink3)}
+
+/* 排版示例 */
+.typerow{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule2)}
+.typerow .demo{font-family:var(--serif);font-weight:700;color:var(--ink);min-width:210px}
+.typerow .use{font-size:12.5px;color:var(--ink3)}
+
+/* 手机 */
+.mock{display:flex;justify-content:center}
+.phone{width:306px;background:#191813;border-radius:38px;padding:8px;box-shadow:0 20px 44px rgba(25,24,19,.22)}
+.screen{background:var(--paper);border-radius:31px;height:612px;overflow:hidden;display:flex;flex-direction:column}
+.ph-status{height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:var(--serif);font-size:10px;color:var(--ink3)}
+.ph-head{padding:4px 18px 12px}
+.ph-body{padding:0 15px 15px;flex:1;overflow:hidden;display:flex;flex-direction:column}
+.ph-tab{height:48px;background:var(--card);border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-around;font-size:9.5px;color:var(--ink3)}
+.ph-tab .on{color:var(--ink);font-weight:800}
+.m-eyebrow{font-family:var(--serif);font-size:10.5px;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase}
+.m-title{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.m-bignum{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.m-num{font-family:var(--serif);font-weight:700}
+.m-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-txt{font-size:11.5px;color:var(--ink2)}
+.m-hint{font-size:10.5px;color:var(--ink3)}
+.m-block{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:11px}
+.m-block.plain{background:transparent;border:none;border-top:1px solid var(--rule);border-radius:0;padding:12px 0 0}
+.m-btn{display:block;text-align:center;background:var(--ink);color:var(--card);font-size:12.5px;font-weight:700;border-radius:9px;padding:12px 0;letter-spacing:.02em}
+.m-btn.line{background:transparent;color:var(--ink);border:1px solid var(--rule);font-weight:600}
+.m-btn.accent{background:var(--accent)}
+.m-hero{font-family:var(--serif);font-size:34px;font-weight:700;text-align:center;letter-spacing:-.02em;line-height:1.1}
+.m-phon{text-align:center;font-size:11px;color:var(--ink3);margin-top:5px}
+.m-syl{text-align:center;font-size:12.5px;font-family:var(--serif);color:var(--ink3);margin-top:4px}
+.m-syl b{color:var(--accent)}
+.m-mean{font-size:15px;font-weight:700;text-align:center;margin-top:16px}
+.m-mean span{display:block;font-size:11.5px;color:var(--ink3);font-weight:400;margin-top:4px}
+.m-hair{height:1px;background:var(--rule);margin:14px 0}
+.m-bar{height:5px;background:var(--rule);border-radius:3px;overflow:hidden}
+.m-bar i{display:block;height:100%;background:var(--ink)}
+.m-bar.acc i{background:var(--accent)}
+.m-ghost{display:flex;gap:7px}
+.m-ghost div{flex:1;text-align:center;font-size:10.5px;color:var(--ink2);border:1px solid var(--rule);border-radius:8px;padding:7px 0}
+.m-chips{display:flex;gap:6px;flex-wrap:wrap}
+.m-chip{font-size:10.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--ink2)}
+.m-chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+.m-ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 0 46%,var(--rule) 46% 100%)}
+.m-ring i{width:70px;height:70px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-size:15px;font-weight:700;font-style:normal}
+.m-dots{display:flex;gap:6px;justify-content:center}
+.m-dots i{width:9px;height:9px;border-radius:50%;background:var(--rule);display:block}
+.m-dots i.d{background:var(--ink)}
+.m-dots i.n{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.m-foot{display:flex;gap:8px;align-items:center;margin-top:auto}
+.m-round{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:14px;color:var(--ink2)}
+.m-art{font-family:var(--serif);font-size:12.5px;line-height:1.95;color:var(--ink)}
+.m-art u{text-decoration:none;border-bottom:1px solid var(--accent);color:var(--accent)}
+.m-trans{font-size:11px;color:var(--ink3);font-style:normal;margin-top:3px;line-height:1.8}
+.m-cols{display:flex;align-items:flex-end;gap:5px;height:46px}
+.m-cols i{flex:1;background:var(--rule);border-radius:2px;display:block}
+.m-cols i.hi{background:var(--ink)}
+
+/* 结论 */
+.take{margin-top:30px;background:var(--paper);border-left:2px solid var(--accent);border-radius:0 9px 9px 0;padding:15px 20px;font-size:14.5px;color:var(--ink2)}
+.take b{color:var(--ink)}
+.night-demo{background:var(--night);border-radius:12px;padding:22px 24px;color:#EDEAE0;margin-top:6px}
+.night-demo .m-block{background:var(--night-card);border-color:#332F26;color:#EDEAE0}
+.night-demo .m-btn{background:#EDEAE0;color:#191813}
+.night-demo .m-txt{color:#A9A498}
+.night-demo .m-hint{color:#7E7A6E}
+@media print{body{background:#fff;padding:0}.slide{box-shadow:none;border-radius:0;margin:0;page-break-after:always;padding:36px 30px}.cover{padding:56px 30px}}
+</style>
+</head>
+<body>
+
+<!-- 01 封面 -->
+<section class="slide cover">
+  <div class="kicker">Redesign from zero</div>
+  <h1>如果从零开始，<br>我会做一个<em>像书</em>的单词本</h1>
+  <p class="sub">不再有卡片堆叠、彩色徽章和 emoji。取而代之的是：纸、墨、一根朱砂红的线，以及把「七遍」这个产品内核第一次真正画出来的进度语言。</p>
+  <div class="cover-meta">
+    <div><b>纸与墨</b>暖白纸面 + 墨黑正文</div>
+    <div><b>一个</b>强调色（朱砂）</div>
+    <div><b>七遍</b>成为可见的界面母题</div>
+    <div><b>2026.09.15</b>方案稿</div>
+  </div>
+</section>
+
+<!-- 02 设计语言 -->
+<section class="slide">
+  <div class="snum">02 / 09</div>
+  <div class="kicker">Design language</div>
+  <h2>纸与墨：把"学习的安静感"做成视觉</h2>
+  <p class="sub">背单词是长期、安静、需要专注的事。所以底色用暖白的纸，文字用墨黑，只留一根朱砂红的线做强调 —— 整个界面不许有第二个抢注意力的颜色。</p>
+  <div class="rule"></div>
+  <div class="swatches" style="margin-bottom:26px">
+    <div class="sw"><div class="chip" style="background:#F5F2EA"></div><div class="meta"><b>纸</b><span>#F5F2EA<br>页面底色</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFDF9"></div><div class="meta"><b>卡纸</b><span>#FFFDF9<br>可写区 / 卡片</span></div></div>
+    <div class="sw"><div class="chip" style="background:#191813"></div><div class="meta"><b>墨</b><span>#191813<br>正文 · 主按钮</span></div></div>
+    <div class="sw"><div class="chip" style="background:#C8452E"></div><div class="meta"><b>朱砂</b><span>#C8452E<br>唯一强调色</span></div></div>
+  </div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#57544A"></div><div class="meta"><b>墨 · 次</b><span>#57544A</span></div></div>
+    <div class="sw"><div class="chip" style="background:#8F8B7E"></div><div class="meta"><b>墨 · 弱</b><span>#8F8B7E</span></div></div>
+    <div class="sw"><div class="chip" style="background:#E6E0D2"></div><div class="meta"><b>界线</b><span>#E6E0D2</span></div></div>
+    <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#141310 60%,#2F7A62)"></div><div class="meta"><b>夜读</b><span>#141310 / 青玉 #2F7A62</span></div></div>
+  </div>
+
+  <div class="rule"></div>
+  <div class="grid2">
+    <div>
+      <h3>字体：英文用衬线，中文用黑体的"反差"</h3>
+      <p class="small muted" style="margin-bottom:12px">要背的词几乎都是英文 —— 那就让它们享受<b>衬线体</b>的待遇：像印在词典上的词头。中文界面文字保持无衬线，形成清晰的角色分工。</p>
+      <div class="typerow"><span class="demo" style="font-size:26px">abandon</span><span class="use">词头 / 单词卡 42~56px</span></div>
+      <div class="typerow"><span class="demo" style="font-size:22px">12</span><span class="use">数字与统计 24~40px</span></div>
+      <div class="typerow"><span class="demo" style="font-size:15px;font-family:var(--sans)">继续学习</span><span class="use">界面文字 / 按钮</span></div>
+      <div class="typerow" style="border-bottom:none"><span class="demo" style="font-size:13px;font-family:var(--sans);color:var(--ink2)">第 3 份 · 高考词库</span><span class="use">辅助信息</span></div>
+    </div>
+    <div>
+      <h3>四条硬规则（其余自由）</h3>
+      <ul class="dots">
+        <li><b>细线代替卡片。</b>优先用 1px 界线分隔区域，只有"可以被操作的一块"才允许有卡片底色。</li>
+        <li><b>不用阴影表达层级。</b>层级靠留白与线；弹层才用一层很淡的投影。</li>
+        <li><b>一个强调色。</b>朱砂红只出现在"当前这一步 / 最该点的那个动作"上，绝不用于装饰。</li>
+        <li><b>不用 emoji，也不做彩色徽章。</b>状态用文字 + 一个小圆点表达。</li>
+      </ul>
+      <div class="card paper" style="margin-top:14px">
+        <h3 style="color:var(--accent)">为什么不是继续用靛蓝？</h3>
+        <p>靛蓝是"科技产品"的默认色，满屏紫色渐变会让背单词像在用一个工具。换成纸+墨+朱砂后，产品从"工具"变成"本子"，用户的心理预期会从"完成任务"变成"读一页书"—— 对长期坚持更有利。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 母题 -->
+<section class="slide">
+  <div class="snum">03 / 09</div>
+  <div class="kicker">Core motif</div>
+  <h2>母题：把「七遍」第一次画出来</h2>
+  <p class="sub">你的产品叫七遍词，复习机制是七遍时间轴（30 分钟 → 12 小时 → 36 小时 → 84 小时 → 168 小时……）。但现在的界面上，用户<b>看不到"这是第几遍"</b>。这是整个产品最有辨识度的一点，应该成为界面的核心图形。</p>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>形态一：七个点（词级）</h3>
+      <p class="m-hint" style="margin:10px 0 12px">实心＝已过，朱砂＝当前，空＝未到。</p>
+      <div class="seven" style="gap:8px"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></div>
+      <p class="small muted" style="margin-top:12px">用在每个单词卡的顶部：一眼知道这个词到第几遍了、还有几遍。</p>
+    </div>
+    <div class="card">
+      <h3>形态二：七段细线（份级）</h3>
+      <p class="m-hint" style="margin:10px 0 12px">一段＝一遍，走完七段即毕业。</p>
+      <div style="display:flex;gap:4px">
+        <i style="flex:1;height:4px;background:var(--ink);display:block"></i>
+        <i style="flex:1;height:4px;background:var(--ink);display:block"></i>
+        <i style="flex:1;height:4px;background:var(--ink);display:block"></i>
+        <i style="flex:1;height:4px;background:var(--accent);display:block"></i>
+        <i style="flex:1;height:4px;background:var(--rule);display:block"></i>
+        <i style="flex:1;height:4px;background:var(--rule);display:block"></i>
+        <i style="flex:1;height:4px;background:var(--rule);display:block"></i>
+      </div>
+      <p class="small muted" style="margin-top:14px">用在首页与完成页：代替现在含糊的"62%"，直接说"这一份走到第 4 遍"。</p>
+    </div>
+    <div class="card">
+      <h3>形态三：同心弧（成长页）</h3>
+      <p class="m-hint" style="margin:12px 0">七条弧逐层向外，把"积累"做成一种仪式感。</p>
+      <div style="display:grid;place-items:center;padding:4px 0 2px">
+        <div class="m-ring" style="width:76px;height:76px"><i style="width:62px;height:62px;font-size:13px">5 / 7</i></div>
+      </div>
+      <p class="small muted" style="margin-top:10px">成长足迹的顶部数字用它，替代 emoji 火焰。</p>
+    </div>
+  </div>
+  <div class="take">
+    <b>为什么这比"好看"更重要：</b>有了统一的七遍图形，首页、学习、复习、成长四个页面就<b>共用同一套进度语言</b>，用户在任何一页都能立刻定位"我在七遍的哪一段"。这同时解决了现在"同一个进度有四张脸"的问题。
+  </div>
+</section>
+
+<!-- 04 首页 -->
+<section class="slide">
+  <div class="snum">04 / 09</div>
+  <div class="kicker">Page 1 / 5 · Home</div>
+  <h2>首页：一页纸上的"今天"</h2>
+  <div class="split" style="margin-top:24px">
+    <div>
+      <ul class="dots">
+        <li><b>顶部只留日期与书名号。</b>不再放设置齿轮和词库 emoji —— 词库选择降级为标题旁的一个小字，点开才展开。</li>
+        <li><b>主体是一个数字，不是一张卡。</b>用衬线大字「62」+ "第 4 遍 / 共 7 遍"的七段线，这比进度条更有叙述感。</li>
+        <li><b>主操作只有一个：</b>墨黑实心按钮「继续学习」。速刷、自测、调份数改成一行细线文字。</li>
+        <li><b>待复习独立成一段</b>，只说一句话："今晚 8 点前，有 24 个词要过第 2 遍"——把时间讲清楚，而不是只给数量。</li>
+        <li><b>趋势不给图表，给一句话：</b>"近七天比上周多记了 86 个词"，配一行极简柱。</li>
+        <li><b>顺序 / 乱序</b>做成两个文字页签 + 各自的七段线，不再做成开关。</li>
+      </ul>
+      <div class="card paper" style="margin-top:16px">
+        <h3>与现在的最大区别</h3>
+        <p>现在首页是"信息面板"：五块同等权重的卡片并列。改成"纸页"后，一屏只有一个主角（今天的量），其余全部退到细线与小字里。</p>
+      </div>
+    </div>
+    <div class="mock"><div class="phone"><div class="screen">
+      <div class="ph-status"><span>9:41</span><span>七遍词</span></div>
+      <div class="ph-head">
+        <div class="m-eyebrow">9月15日 · 星期二</div>
+        <div class="m-title" style="margin-top:3px">今天，继续第 3 份</div>
+        <div class="m-hint" style="margin-top:3px">高考词库 · 100 词 · 换词库</div>
+      </div>
+      <div class="ph-body">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <div class="m-bignum">62</div>
+            <div class="m-hint" style="margin-top:4px">已掌握 · 共 100 词</div>
+          </div>
+          <div style="text-align:right">
+            <div class="m-eyebrow">第 4 遍</div>
+            <div class="m-hint">共 7 遍</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;margin-bottom:16px">
+          <i style="flex:1;height:4px;background:var(--ink);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--ink);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--ink);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--accent);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--rule);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--rule);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--rule);display:block;border-radius:2px"></i>
+        </div>
+        <div class="m-btn">继续学习</div>
+        <div class="m-ghost" style="margin-top:9px"><div>速刷</div><div>自测</div><div>份数</div></div>
+
+        <div class="m-block plain">
+          <div class="m-row">
+            <div>
+              <div style="font-size:12.5px;font-weight:700">今晚 8 点前</div>
+              <div class="m-hint" style="margin-top:3px">24 个词要过第 2 遍</div>
+            </div>
+            <div style="text-align:right"><div class="m-num" style="font-size:19px">24</div></div>
+          </div>
+          <div class="m-bar acc" style="margin-top:11px"><i style="width:40%"></i></div>
+        </div>
+
+        <div class="m-block plain">
+          <div class="m-row" style="margin-bottom:8px">
+            <div class="m-hint">近七天</div>
+            <div class="m-hint">比上周多记 86 个词</div>
+          </div>
+          <div class="m-cols">
+            <i style="height:34%"></i><i style="height:52%"></i><i style="height:40%"></i>
+            <i class="hi" style="height:70%"></i><i class="hi" style="height:58%"></i>
+            <i class="hi" style="height:88%"></i><i class="hi" style="height:64%"></i>
+          </div>
+        </div>
+
+        <div class="m-block plain" style="margin-bottom:0">
+          <div class="m-row">
+            <div>
+              <div class="m-eyebrow" style="color:var(--accent)">顺序</div>
+              <div class="m-hint" style="margin-top:2px">第 4 遍 · 62%</div>
+            </div>
+            <div>
+              <div class="m-eyebrow">乱序</div>
+              <div class="m-hint" style="margin-top:2px">第 1 遍 · 15%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ph-tab"><span class="on">今天</span><span>短文</span><span>足迹</span></div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- 05 学习 -->
+<section class="slide">
+  <div class="snum">05 / 09</div>
+  <div class="kicker">Page 2 / 5 · Study</div>
+  <h2>学习新单词：一张白纸，一个词</h2>
+  <div class="split" style="margin-top:24px">
+    <div>
+      <ul class="dots">
+        <li><b>卡片消失，只剩纸。</b>整个屏幕就是一张纸，单词居中 —— 去掉卡片边框后，"一个词"这件事才真正被放大。</li>
+        <li><b>单词用衬线体，42~56px 自适应。</b>像词典词头一样被"印"在纸上，而不是被塞进一个容器里。</li>
+        <li><b>音节用朱砂标记重音音节</b>（ab·<b style="color:var(--accent)">an</b>·don），只用强调色的深浅，不再引入第二套颜色。</li>
+        <li><b>顶部七点指示器</b>：明确告诉你这个词是第几遍。学到第 5 遍时，用户会自然产生"快毕业了"的感觉。</li>
+        <li><b>释义默认不显示，用一行极淡的提示占位</b>，点击后原地浮现（不改变布局高度，翻词不跳动）。</li>
+        <li><b>底部两个按钮承担全部判断：</b>左「还想再看」细线描边，右「记住了」墨黑实心。不需要第三个按钮，也不再用绿色。</li>
+        <li><b>词根、易混词、更多例句</b>收到一条"展开更多"的细线下面，默认不出现。</li>
+      </ul>
+    </div>
+    <div class="mock"><div class="phone"><div class="screen">
+      <div class="ph-status"><span>3 / 100</span><span class="seven" style="gap:5px;transform:scale(.85)"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><i></i></span></div>
+      <div class="ph-body" style="padding-top:6px">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 4px">
+          <div class="m-eyebrow">核心高频 · 第 4 遍</div>
+          <div class="m-hero" style="margin-top:14px">abandon</div>
+          <div class="m-phon">/əˈbændən/ &nbsp; 听 →</div>
+          <div class="m-syl">ab · <b>an</b> · don</div>
+          <div class="m-hair" style="width:70%;margin:22px 0 0"></div>
+          <div class="m-mean" style="margin-top:18px">抛弃；离弃<span>点击显示完整释义</span></div>
+          <div class="m-hair" style="width:70%;margin:22px 0 0"></div>
+          <div class="m-txt" style="font-family:var(--serif);font-size:11.5px;text-align:center;margin-top:14px;line-height:1.8">
+            She <b style="color:var(--accent)">abandoned</b> the car in the snow.
+          </div>
+        </div>
+        <div style="text-align:center;margin-bottom:11px">
+          <span class="m-hint" style="border-bottom:1px solid var(--rule);padding-bottom:2px">词根 · 易混词 · 更多例句</span>
+        </div>
+        <div class="m-foot">
+          <div class="m-round" style="width:36px;height:36px;flex:0 0 36px">↺</div>
+          <div class="m-btn line" style="flex:1;padding:11px 0">还想再看</div>
+          <div class="m-btn" style="flex:1.3;padding:11px 0">记住了</div>
+        </div>
+      </div>
+      <div class="ph-tab"><span>今天</span><span>短文</span><span>足迹</span></div>
+    </div></div></div>
+  </div>
+  <div class="take"><b>一句话：</b>把屏幕还给那个词。整页只有"词 + 意思 + 两个判断"三件事，其余全部推迟到用户主动要的时候再出现。</div>
+</section>
+
+<!-- 06 复习 -->
+<section class="slide">
+  <div class="snum">06 / 09</div>
+  <div class="kicker">Page 3 / 5 · Review</div>
+  <h2>复习旧单词：让"等"也有意义</h2>
+  <div class="split" style="margin-top:24px">
+    <div>
+      <ul class="dots">
+        <li><b>复习页不再是"另一个学习页"。</b>它的心理活动是"来对答案"，所以先给一段<b>等待 / 到期</b>的画面，而不是直接甩词。</li>
+        <li><b>倒计时用同心弧填补</b>：环内是剩余时间，环随时间推进，一圈走完就是到点，配 3 秒呼吸。现在这个环只是装饰。</li>
+        <li><b>提前复习是次级动作</b>（细线按钮），因为过早复习会浪费一次遗忘曲线的机会 —— 界面也应该暗示这一点。</li>
+        <li><b>到点后进入卡片：</b>仍用同一张"纸"，但强调色变为<b>青玉绿</b>（#2F7A62）—— 一眼分清"在学新词"还是"在复习旧词"，而不用看标题。</li>
+        <li><b>单词下方加一条"上次你没记住"的提示</b>，把复习变成一个有针对性的动作，而不是重复劳动。</li>
+        <li><b>完成页给时间承诺：</b>"今晚 21:30 再见，5 个词"——七遍的节奏感第一次被讲清楚。</li>
+      </ul>
+    </div>
+    <div class="mock"><div class="phone"><div class="screen">
+      <div class="ph-status"><span>6 / 24</span><span style="color:var(--jade);font-weight:700">复习 · 第 2 遍</span></div>
+      <div class="ph-body" style="padding-top:6px">
+        <div style="flex:1;display:grid;place-items:center;text-align:center">
+          <div>
+            <div class="m-ring" style="margin:0 auto"><i>12:30</i></div>
+            <div style="font-size:13px;font-weight:800;margin-top:14px">距离下次复习</div>
+            <div class="m-hint" style="margin-top:4px">到点后我会提醒你，现在复习会浪费一次记忆周期</div>
+          </div>
+        </div>
+        <div class="m-btn line" style="margin-bottom:11px">提前复习</div>
+        <div class="m-block plain" style="border-top:1px solid var(--rule)">
+          <div class="m-eyebrow" style="color:var(--jade)">本次要过</div>
+          <div class="m-txt" style="margin-top:4px">24 个词 · 约 6 分钟 · 完成后下一遍在今晚 21:30</div>
+        </div>
+      </div>
+      <div class="ph-tab"><span>今天</span><span>短文</span><span>足迹</span></div>
+    </div></div>
+    <div style="margin-top:16px;width:100%">
+      <div class="card" style="border-color:rgba(47,122,98,.35);background:rgba(47,122,98,.04)">
+        <div class="m-eyebrow" style="color:var(--jade)">到点之后的卡片（同一张纸，强调色换成青玉）</div>
+        <div class="m-hero" style="font-size:26px;margin-top:12px">harvest</div>
+        <div class="m-phon">/ˈhɑːvɪst/ &nbsp; 听 →</div>
+        <div class="m-mean" style="margin-top:14px;font-size:14px">收获；收割<span>上次标记为「还没记住」</span></div>
+        <div class="m-foot" style="margin-top:16px">
+          <div class="m-round" style="width:36px;height:36px;flex:0 0 36px">↺</div>
+          <div class="m-btn line" style="flex:1;padding:10px 0">还是没记住</div>
+          <div class="m-btn" style="flex:1.3;padding:10px 0;background:var(--jade)">记住了</div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 AI短文 -->
+<section class="slide">
+  <div class="snum">07 / 09</div>
+  <div class="kicker">Page 4 / 5 · Reader</div>
+  <h2>AI短文：做成一份"可以读的报纸"</h2>
+  <div class="split" style="margin-top:24px">
+    <div>
+      <ul class="dots">
+        <li><b>三步走，一次只出现一步。</b>①选词 ②文体 ③生成；顶部一条细线步骤条，永远知道自己在哪。</li>
+        <li><b>选词用"今天的词"直接给出</b>（默认全选），而不是让用户从列表里挑 —— 减少一次决策。</li>
+        <li><b>文体是一列文字选项</b>，不是彩色卡片流。选中的那项加朱砂小点，不用横向滚动、不用网格。</li>
+        <li><b>正文按"读"来排版</b>：衬线体、行高 1.95、段间距宽、两端对齐。这是全 App 唯一"读"的场景，值得给它书的排版。</li>
+        <li><b>译文不是弹层，是行内淡灰小字</b>，想读就读、不读就不看，永不遮挡正文。</li>
+        <li><b>目标词在正文里带朱砂下划线</b>，点一下词义就地展开 —— 阅读不中断。</li>
+        <li><b>金句、用词统计、语法清单收到文末一条细线下面</b>，默认收起。</li>
+      </ul>
+    </div>
+    <div class="mock"><div class="phone"><div class="screen">
+      <div class="ph-status"><span>短文</span><span class="m-hint">9月15日 · 悬疑推理</span></div>
+      <div class="ph-body" style="padding-top:4px">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px">
+          <i style="flex:1;height:2px;background:var(--ink);display:block"></i>
+          <i style="flex:1;height:2px;background:var(--ink);display:block"></i>
+          <i style="flex:1;height:2px;background:var(--rule);display:block"></i>
+        </div>
+        <div class="m-hint" style="margin-bottom:10px">① 选词 · ② 文体 · ③ 生成</div>
+        <div class="m-chips" style="margin-bottom:14px">
+          <span class="m-chip on">abandon</span><span class="m-chip on">accurate</span>
+          <span class="m-chip on">curious</span><span class="m-chip on">decline</span>
+          <span class="m-chip on">evident</span><span class="m-chip on">fragile</span>
+        </div>
+        <div class="m-block" style="flex:1;overflow:hidden">
+          <div class="m-eyebrow" style="margin-bottom:8px">悬疑推理 · 今日 6 词</div>
+          <div class="m-art">
+            The house had been <u>abandon</u>ed for years. It was
+            <u>evident</u> that no one had lived here since the <u>decline</u>
+            of the old town.
+          </div>
+          <div class="m-trans">这栋房子已经荒废多年。显然，自小镇衰败以来，这里就没住过人了。</div>
+          <div class="m-art" style="margin-top:12px">
+            A <u>curious</u> sound came from the <u>fragile</u> floor above.
+          </div>
+          <div class="m-trans">楼上脆弱的木地板传来一阵奇怪的声响。</div>
+        </div>
+        <div style="text-align:center;margin:10px 0">
+          <span class="m-hint" style="border-bottom:1px solid var(--rule);padding-bottom:2px">金句 · 用词统计 · 语法清单</span>
+        </div>
+        <div class="m-btn accent">朗读全文</div>
+      </div>
+      <div class="ph-tab"><span>今天</span><span class="on">短文</span><span>足迹</span></div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- 08 成长足迹 -->
+<section class="slide">
+  <div class="snum">08 / 09</div>
+  <div class="kicker">Page 5 / 5 · Growth</div>
+  <h2>成长足迹：一本"读书日志"</h2>
+  <div class="split" style="margin-top:24px">
+    <div>
+      <ul class="dots">
+        <li><b>没有火焰 emoji，也没有彩色进度条。</b>连续天数用衬线大数字 + 同心弧表达，安静但有分量。</li>
+        <li><b>打卡是一次"落笔"：</b>按钮写成"记下今天"，按下后数字从 11 变 12 并有一圈很淡的扩散 —— 一秒钟的仪式感，不需要撒花动画。</li>
+        <li><b>词库进度用细线 + 文字百分比</b>，十个词库就是十行，像目录一样排下去，不做彩色图标块。</li>
+        <li><b>七遍分布是这一页的灵魂：</b>一条横向堆叠线告诉你"哪些词在第 1 遍、哪些已毕业"—— 这是现在完全没有的信息。</li>
+        <li><b>日历作为展开面板</b>，点顶部卡片滑出，不占首屏。</li>
+        <li><b>名言不带卡片和引号装饰</b>，就是纸页底部一行小字 —— 克制本身就是设计。</li>
+      </ul>
+    </div>
+    <div class="mock"><div class="phone"><div class="screen">
+      <div class="ph-status"><span>成长足迹</span><span class="m-hint">9月15日</span></div>
+      <div class="ph-head">
+        <div class="m-title">已经坚持 12 天</div>
+        <div class="m-hint" style="margin-top:3px">最长一次 21 天 · 今天还没记</div>
+      </div>
+      <div class="ph-body" style="padding-top:2px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div>
+            <div class="m-bignum">1,240</div>
+            <div class="m-hint" style="margin-top:3px">累计记住的词</div>
+          </div>
+          <div class="m-ring"><i>5 / 7</i></div>
+        </div>
+        <div style="display:flex;gap:4px;margin-bottom:6px">
+          <i style="flex:1;height:4px;background:var(--ink);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--ink);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--ink);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--accent);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--rule);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--rule);display:block;border-radius:2px"></i>
+          <i style="flex:1;height:4px;background:var(--rule);display:block;border-radius:2px"></i>
+        </div>
+        <div class="m-hint" style="margin-bottom:14px">平均每个词走到第 4 遍</div>
+
+        <div class="m-btn" style="margin-bottom:14px">记下今天</div>
+
+        <div class="m-block plain">
+          <div class="m-row" style="margin-bottom:9px"><div class="m-eyebrow">七遍分布</div><div class="m-hint">毕业 412 词</div></div>
+          <div style="display:flex;height:6px;border-radius:3px;overflow:hidden;margin-bottom:8px">
+            <i style="flex:33;background:var(--ink);display:block"></i>
+            <i style="flex:22;background:#6E6A5D;display:block"></i>
+            <i style="flex:18;background:#9A9587;display:block"></i>
+            <i style="flex:15;background:var(--accent);display:block"></i>
+            <i style="flex:12;background:var(--rule);display:block"></i>
+          </div>
+          <div class="m-hint">第 1~3 遍 612 词 · 第 4~6 遍 216 词 · 毕业 412 词</div>
+        </div>
+
+        <div class="m-block plain">
+          <div class="m-eyebrow" style="margin-bottom:9px">词库进度</div>
+          <div class="m-row" style="margin-bottom:4px"><div style="font-size:11.5px;font-weight:700">高考词库</div><div class="m-hint">第 4 遍 · 62%</div></div>
+          <div class="m-bar" style="margin-bottom:11px"><i style="width:62%"></i></div>
+          <div class="m-row" style="margin-bottom:4px"><div style="font-size:11.5px;font-weight:700">四级词库</div><div class="m-hint">第 1 遍 · 31%</div></div>
+          <div class="m-bar"><i style="width:31%"></i></div>
+        </div>
+
+        <div class="m-hint" style="text-align:center;margin-top:12px;font-family:var(--serif)">每天七个瞬间，单词自然留下。</div>
+      </div>
+      <div class="ph-tab"><span>今天</span><span>短文</span><span class="on">足迹</span></div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- 09 夜读与落地 -->
+<section class="slide">
+  <div class="snum">09 / 09</div>
+  <div class="kicker">Night mode & rollout</div>
+  <h2>夜读模式，与怎么落地</h2>
+  <div class="rule"></div>
+  <div class="grid2" style="margin-bottom:26px">
+    <div>
+      <h3>夜读：不是"反色"，是换纸</h3>
+      <p class="small muted">深色下不用黑色，用<b>暖墨</b>（#141310）；纸面换成同样偏暖的 #1F1E19，避免冷灰带来的"医院感"。强调色改为低饱和的陶土红，白色文字降到 #EDEAE0 以免刺眼。</p>
+      <div class="night-demo">
+        <div class="m-eyebrow" style="color:#A9A498">9月15日 · 星期二</div>
+        <div class="m-title" style="color:#F5F2EA;margin-top:4px">今天，继续第 3 份</div>
+        <div class="m-bignum" style="color:#F5F2EA;margin-top:14px">62</div>
+        <div class="m-txt" style="margin-top:4px">已掌握 · 共 100 词</div>
+        <div class="m-btn" style="margin-top:14px">继续学习</div>
+      </div>
+    </div>
+    <div>
+      <h3>落地顺序（四步，每步都能独立上线）</h3>
+      <table>
+        <thead><tr><th style="width:22%">步骤</th><th>做什么</th></tr></thead>
+        <tbody>
+          <tr><td><b>一</b></td><td>建 <span class="mono">styles/ink.wxss</span>：上表全部颜色、字体、七遍图形做成变量与 3 个基础类</td></tr>
+          <tr><td><b>二</b></td><td>先改<b>学习页</b>（收益最直接、结构最简单），用真机验证"一张纸一个词"是否成立</td></tr>
+          <tr><td><b>三</b></td><td>学习页定稿后抽组件（paper / seven-dots / outcome），复习、首页复用</td></tr>
+          <tr><td><b>四</b></td><td>最后做短文与足迹；短文页涉及路由调整，单独灰度</td></tr>
+        </tbody>
+      </table>
+      <div class="card paper" style="margin-top:16px">
+        <h3>这套方案的风险，我先说</h3>
+        <ul class="dots">
+          <li><b>中文衬线在部分安卓机缺失</b>：所以衬线只用于英文单词与数字，中文一律无衬线，避免字体回退变丑。</li>
+          <li><b>去掉彩色反馈会降低"游戏感"</b>：如果你的核心用户依赖即时奖励，可在完成页保留一次克制的庆祝（一圈朱砂扩散），但不要撒花。</li>
+          <li><b>纸色偏暖，在部分低端屏会偏黄</b>：建议把纸色做成可调（冷/暖），或直接把 #F5F2EA 调成 #F6F4EF 降低暖度。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="take">
+    <b>这套设计想说的只有一句：</b>七遍词不是"任务清单"，是一本会陪你七遍的书。所以配色像纸墨、进度像书页编号、节奏像书的章节 —— 而"七遍"这个别人抄不走的东西，第一次变成了界面本身。
+  </div>
+</section>
+
+</body>
+</html>

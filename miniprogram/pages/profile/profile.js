@@ -15,6 +15,19 @@ const storageCleaner = require('../../utils/storageCleaner')  // ★ 统一存�
 let debugTapCount = 0
 let debugTapTimer = null
 
+/**
+ * ★ concept v4：记忆环"连续弧"参数
+ *   环心半径 263rpx（环外径 560rpx、弧粗 26rpx），每段弧长 = 2πR / 当月天数
+ *   相邻两天都学过时，两段弧首尾相接 → 看起来就是一整条连起来的弧；漏签那天没有弧 → 真正的断口
+ */
+const RING_R = 263
+function ringFields(year, month) {
+  const days = new Date(year, month, 0).getDate()
+  // +4rpx 让相邻两天的弧互相咬合，配合方形端头 → 视觉上是一条完整的纯色环（无接缝、无"一节一节"）
+  const arc = 2 * Math.PI * RING_R / days + 4
+  return { ringTotal: days, ringArc: Math.round(arc * 10) / 10 }
+}
+
 Page({
   data: {
     totalWords: 0,
@@ -44,6 +57,10 @@ Page({
     calendarData: null,
     calendarYear: 0,
     calendarMonth: 0,
+    ringTotal: 30,   // 当月天数（决定每段弧的夹角）
+    ringArc: 55,     // 每段弧长（rpx），与 ringTotal 配套
+    ringMonthDays: 0, // ★ 环上亮着的天数（与环同一份数据算，保证数字和环一致）
+    ringGradient: '', // ★ 环本体（conic-gradient，按天均分 N 段）
     // ★ 日历折叠（已并入打卡弹层，保留字段防旧缓存引用）
     calPopupOpen: false,
     calExpanded: false,   // ★ 弹层内日历默认收起
@@ -780,8 +797,10 @@ onExportBank() {
       todayLearnCount: dataManager.getTodayLearnCount(),
       makeupInfo,
       calendarData, calendarYear: calYear, calendarMonth: calMonth,
+      ...ringFields(calYear, calMonth),
       greetingText: checkedInToday ? '今日已打卡，继续保持' : '今日还未打卡，去学一组吧'
     })
+    this._scheduleRingDraw()   // ★ 环改用 Canvas 绘制，数据更新后重绘
     } catch (e) {
       // ★ 防御：computeStats 异常不再静默——控制台打印堆栈 + 页面提示，避免"成长足迹空白但不知道原因"
       console.error('[profile] computeStats 异常:', e && (e.stack || e.message || e))
@@ -800,7 +819,9 @@ onExportBank() {
    * @returns {{ year: number, month: number, days: Array }}
    */
   buildCalendarData(year, month) {
-    const studyDates = dataManager.getMonthStudyDates()
+    // ★ 修复：记忆环用"严格口径"——只有真正学过（firstStudyAt）和补签的日子才亮，
+    //   不再把"打开过 App 的打卡记录"算进来（否则会出现"只学两天、环亮半个月"）
+    const studyDates = dataManager.getStudyDatesStrict()
     const now = new Date()
     const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 
@@ -847,6 +868,134 @@ onExportBank() {
     }
   },
 
+  /** 延迟重绘环（setData 后画布可能还没挂载，延一帧更稳） */
+  _scheduleRingDraw() {
+    var self = this
+    if (this._ringTimer) clearTimeout(this._ringTimer)
+    this._ringTimer = setTimeout(function () { self._updateRing() }, 60)
+  },
+
+  /**
+   * ★ concept v4：记忆环 = 一圈真圆环（conic-gradient 按角度切分）
+   *   - 连续学过的日子合并成一段色 → 视觉上是一条完整纯色环
+   *   - 漏签那天不产生色段 → 环上就是真断口；补签那段橙色；未来一段淡底
+   *   - 今天只由弧上的发光点表达（环本身保持同一个颜色）
+   */
+  _updateRing() {
+    var days = (this.data.calendarData && this.data.calendarData.days) || []
+    if (!days.length) return
+    var N = this.data.ringTotal || 30
+    var byDay = {}
+    var studied = 0
+    days.forEach(function (d) {
+      if (d.isPlaceholder) return
+      byDay[d.day] = d
+      if (d.hasStudy || d.isMakeup) studied++
+    })
+    // ★ 环按"当月天数"均分成 N 份（30 天就 30 份、31 天就 31 份），每份 = 一号到 N 号：
+    //   一天一段、段与段紧挨着（不留缝），只靠颜色区分：打卡亮 / 补签橙 / 没打卡暗底 / 还没到更淡
+    var step = 360 / N
+    var OVER = 0.15   // 相邻两段之间"咬合"0.15° → 保证画面没有一丝缝，也不会有抗锯齿白线
+    var stops = []
+    for (var d = 1; d <= N; d++) {
+      var it = byDay[d]
+      var color = '#E6E8F1'                                  // 未打卡：按下去（暗）
+      if (it) {
+        if (it.isMakeup) color = '#F59E0B'                   // 补签：橙
+        else if (it.hasStudy) color = '#6366F1'              // 已打卡：亮
+        else if (it.isFuture) color = '#F1F2F7'              // 还没到的日子：更淡
+      }
+      var a0 = (d - 1) * step
+      var a1 = d * step
+      stops.push(color + ' ' + a0.toFixed(2) + 'deg ' + (a1 + (d < N ? OVER : 0)).toFixed(2) + 'deg')
+    }
+    var grad = 'conic-gradient(from -90deg, ' + stops.join(', ') + ')'
+    var patch = {}
+    if (grad !== this.data.ringGradient) patch.ringGradient = grad
+    // ★ 这一行数字与环用同一份数据算，保证"环上亮几段 = 学了几天"
+    if (studied !== this.data.ringMonthDays) patch.ringMonthDays = studied
+    if (Object.keys(patch).length) this.setData(patch)
+  },
+
+  /**
+   * ★ concept v4：用 Canvas 2D 直接画记忆环（真圆弧，不是拼接）
+   *   - 连续学过的日子合并成一段 ctx.arc → 视觉上是一条完整的纯色环
+   *   - 漏签那天不画 → 真断口；补签那段橙色；未来是一整圈淡底；今天在弧上画一个发光点
+   */
+  _drawRing() {
+    var self = this
+    var days = (this.data.calendarData && this.data.calendarData.days) || []
+    if (!days.length) return
+    wx.createSelectorQuery().select('#ringCanvas').fields({ node: true, size: true }).exec(function (res) {
+      var info = res && res[0]
+      if (!info || !info.node || !info.width) return
+      var canvas = info.node
+      var ctx = canvas.getContext('2d')
+      var dpr = 2
+      try { dpr = wx.getSystemInfoSync().pixelRatio || 2 } catch (e) {}
+      var W = info.width, H = info.height
+      canvas.width = W * dpr
+      canvas.height = H * dpr
+      ctx.scale(dpr, dpr)
+      ctx.clearRect(0, 0, W, H)
+
+      var N = self.data.ringTotal || 30
+      var cx = W / 2, cy = H / 2
+      var SW = W * 0.047                 // 弧粗（560rpx 环 ≈ 26rpx）
+      var R = cx - SW / 2 - 1            // 外缘留 1px
+
+      // 按"日"取数据（days 数组含前置占位格，不能按下标取）
+      var byDay = {}
+      days.forEach(function (d) { if (!d.isPlaceholder) byDay[d.day] = d })
+      var today = 0
+      for (var k = 1; k <= N; k++) { if (byDay[k] && byDay[k].isToday) { today = k; break } }
+
+      function seg(from, to, color) {
+        var a0 = -Math.PI / 2 + (from - 1) * 2 * Math.PI / N
+        var a1 = -Math.PI / 2 + to * 2 * Math.PI / N
+        ctx.beginPath()
+        ctx.arc(cx, cy, R, a0, a1)
+        ctx.strokeStyle = color
+        ctx.lineWidth = SW
+        ctx.lineCap = 'butt'
+        ctx.stroke()
+      }
+
+      // 未来：一整圈淡底
+      if (today > 0 && today < N) seg(today + 1, N, '#E9EBF2')
+
+      // 已学 / 补签：连续的日子合并成一段真圆弧
+      var runFrom = 0, runColor = ''
+      for (var d = 1; d <= N; d++) {
+        var it = byDay[d]
+        var color = ''
+        if (it && (it.hasStudy || it.isMakeup)) color = it.isMakeup ? '#F59E0B' : '#6366F1'
+        if (color !== runColor) {
+          if (runColor) seg(runFrom, d - 1, runColor)
+          runFrom = d
+          runColor = color
+        }
+      }
+      if (runColor) seg(runFrom, N, runColor)
+
+      // 今天：弧上发光点
+      if (today > 0) {
+        var mid = -Math.PI / 2 + (today - 0.5) * 2 * Math.PI / N
+        var mx = cx + R * Math.cos(mid)
+        var my = cy + R * Math.sin(mid)
+        ctx.beginPath()
+        ctx.arc(mx, my, SW * 0.55, 0, Math.PI * 2)
+        ctx.fillStyle = '#4F46E5'
+        ctx.fill()
+        ctx.beginPath()
+        ctx.arc(mx, my, SW * 0.55 + 3, 0, Math.PI * 2)
+        ctx.strokeStyle = 'rgba(79,70,229,.28)'
+        ctx.lineWidth = 3
+        ctx.stroke()
+      }
+    })
+  },
+
   /** 上个月 */
   onPrevMonth() {
     let { calendarYear, calendarMonth } = this.data
@@ -856,7 +1005,9 @@ onExportBank() {
       calendarYear--
     }
     const calendarData = this.buildCalendarData(calendarYear, calendarMonth)
-    this.setData({ calendarData, calendarYear, calendarMonth })
+    // ★ 修复：切月必须同步 ringTotal / ringArc，否则弧的夹角与缺口位置仍按上个月算
+    this.setData({ calendarData, calendarYear, calendarMonth, ...ringFields(calendarYear, calendarMonth) })
+    this._scheduleRingDraw()
   },
 
   /** 下个月（不能超过当前月） */
@@ -876,7 +1027,9 @@ onExportBank() {
     calendarMonth = nextM
     calendarYear = nextYear
     const calendarData = this.buildCalendarData(calendarYear, calendarMonth)
-    this.setData({ calendarData, calendarYear, calendarMonth })
+    // ★ 修复：切月必须同步 ringTotal / ringArc（同 onPrevMonth）
+    this.setData({ calendarData, calendarYear, calendarMonth, ...ringFields(calendarYear, calendarMonth) })
+    this._scheduleRingDraw()
   },
 
   /* ======== 结业推荐 ======== */
@@ -988,6 +1141,86 @@ onExportBank() {
       return
     }
     wx.switchTab({ url: '/pages/index/index' })
+  },
+
+  /** ★ 月环圆点：点任意一天 → 打开打卡详情弹层（含当月日历与补签） */
+  onRingDayTap() {
+    this.onOpenStreakDetail()
+  },
+
+  /**
+   * ★ 点环上任意一天 → 看这一天详情（原来的问题：只有点环心才有反应，点环本身没绑事件）
+   *   用点击坐标反算角度 → 落在第几段 = 当月几号
+   *   已打卡：弹一句状态；缺卡：直接问要不要补签
+   */
+  onRingTap(e) {
+    var self = this
+    var x = e && e.detail ? e.detail.x : undefined
+    var y = e && e.detail ? e.detail.y : undefined
+    if (x === undefined || y === undefined) return
+    wx.createSelectorQuery().select('.rw-ring').boundingClientRect(function (rect) {
+      if (!rect || !rect.width) return
+      var cx = rect.left + rect.width / 2
+      var cy = rect.top + rect.height / 2
+      var dx = x - cx
+      var dy = y - cy
+      var r = Math.sqrt(dx * dx + dy * dy)
+      var outer = rect.width / 2
+      var thick = 26 * (rect.width / 560)      // 环厚 26rpx 换算成 px（560rpx 环宽）
+      // 只认落在"环带"上的点击；环心那块有自己的点击（打开打卡详情）
+      if (r > outer + 8 || r < outer - thick - 8) {
+        self.onOpenStreakDetail()
+        return
+      }
+      var N = self.data.ringTotal || 30
+      var ang = Math.atan2(dy, dx) * 180 / Math.PI + 90   // 12 点方向 = 0°
+      if (ang < 0) ang += 360
+      var day = Math.floor(ang / (360 / N)) + 1
+      if (day < 1) day = 1
+      if (day > N) day = N
+      self._showRingDay(day)
+    }).exec()
+  },
+
+  /** 环上某一天的详情 / 补签 */
+  _showRingDay(day) {
+    var self = this
+    var year = this.data.calendarYear
+    var month = this.data.calendarMonth
+    var days = (this.data.calendarData && this.data.calendarData.days) || []
+    var it = null
+    for (var i = 0; i < days.length; i++) {
+      if (!days[i].isPlaceholder && days[i].day === day) { it = days[i]; break }
+    }
+    if (!it) return
+    var label = month + ' 月 ' + day + ' 日'
+    if (day > 31) return
+    if (it.isFuture) {
+      wx.showToast({ title: label + '还没到', icon: 'none' })
+      return
+    }
+    if (it.hasStudy || it.isMakeup) {
+      wx.showModal({ title: label, content: it.isMakeup ? '✓ 已补签' : '✓ 已打卡', showCancel: false, confirmText: '知道了' })
+      return
+    }
+    var dateStr = year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0')
+    wx.showModal({
+      title: label,
+      content: '这天没有打卡记录，要补签吗？',
+      confirmText: '补签',
+      cancelText: '算了',
+      success: function (res) {
+        if (!res.confirm) return
+        var r = dataManager.doMakeup(dateStr)
+        if (r && r.success) {
+          wx.showToast({ title: '补签成功', icon: 'success' })
+          self.computeStats()
+          self._scheduleRingDraw()
+        } else {
+          wx.showToast({ title: (r && r.message) || '补签失败', icon: 'none' })
+        }
+      }
+    })
   },
 
   /** 搭子弹层关闭：刷新顶部胶囊的搭子连续天数 */

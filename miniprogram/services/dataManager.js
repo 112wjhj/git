@@ -2547,6 +2547,40 @@ function getMonthStudyDates(bankId) {
   return studyDates
 }
 
+/**
+ * ★ 严格口径：只统计"真正学过"的日期（firstStudyAt）+ 补签日期
+ *   与 getMonthStudyDates 的唯一区别是 **不含** qb_checkin_records 里的日子。
+ *   原因：打卡记录里包含"打开过 App / 只复习未学新词"的日期，
+ *   用它画记忆环会出现"我只学了两天、环却亮了大半个月"的错觉。
+ *   用途：成长足迹 · 本月记忆环（展示口径）
+ *   注意：补签/断签判定仍用 getMonthStudyDates（宽松口径），两者互不影响。
+ * @param {string} [bankId]
+ * @returns {Set<string>}
+ */
+function getStudyDatesStrict(bankId) {
+  const id = bankId || getCurrentBankId()
+  const set = new Set()
+  const progress = getProgress(id)
+  if (progress) {
+    for (const wordId of Object.keys(progress)) {
+      const wp = progress[wordId]
+      if (wp && wp.firstStudyAt && wp.firstStudyAt > 0) {
+        const d = new Date(wp.firstStudyAt)
+        set.add(
+          `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+        )
+      }
+    }
+  }
+  try {
+    const makeupDays = wx.getStorageSync(KEYS.MAKEUP_DAYS) || []
+    if (Array.isArray(makeupDays)) {
+      for (const day of makeupDays) set.add(day)
+    }
+  } catch (e) { /* 静默降级 */ }
+  return set
+}
+
 // ===== 词库名称兼容迁移（xiaoxue ↔ zhongkao）=====
 const NAME_FIX_KEY = 'qb_name_fix_v1'
 
@@ -2803,7 +2837,7 @@ module.exports = {
   getUnknownWords, saveUnknownWords, enrichUnknownWords,
   getHardWords, getHardWordCount, isHardWord, addHardWord, removeHardWord,
   getTodayReviewedWords,
-  getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates,
+  getStreakInfo, getMakeupInfo, doMakeup, getMonthStudyDates, getStudyDatesStrict,
   getDailyGoal, setDailyGoal, getTodayLearnCount, getDailyStats, tryDailyCheckin, recordDailyActivity,
   getBank, saveBank,
   // ★ 精心排版词库列表（学习/导出时保持原序不 shuffle）

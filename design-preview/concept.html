@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>从零概念稿 v2 · 卡片即物件 / 今日路线图 / 收集与铸页 / 记忆螺线</title>
+<title>从零概念稿 v4 · 定稿共识版</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:#14161C; font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; padding:40px 24px 80px; color:#E5E7EB; }
@@ -50,6 +50,13 @@
   .fc-face.fc-back { transform:rotateY(180deg); justify-content:flex-start; padding-top:34px; }
   .notch { position:absolute; left:-8px; width:16px; height:16px; border-radius:50%; background:#F6F7FB; border:1.5px solid #E7E9F2; }
   .notch.passed { background:#4F46E5; border-color:#4F46E5; }
+  .prev-arrow {
+    position:absolute; top:12px; left:12px; width:28px; height:28px; border-radius:50%;
+    background:#F3F4F8; color:#6B7280; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; z-index:4;
+  }
+  .prev-arrow svg { width:13px; height:13px; }
+  .prev-arrow:active { background:#E7E9F2; }
   .fc-front .fw { font-size:54px; font-weight:700; color:#111827; letter-spacing:1px; }
   .fc-front .fph { font-size:15px; color:#9CA3AF; font-style:italic; margin-top:10px; }
   .fc-front .fspk { margin-top:14px; width:30px; height:30px; border-radius:50%; background:#F1F2F8; display:flex; align-items:center; justify-content:center; color:#6366F1; }
@@ -63,13 +70,6 @@
   .fb-tool { flex:1; display:flex; align-items:center; justify-content:center; gap:5px; font-size:11px; font-weight:600; color:#475569; background:#F3F4F8; border-radius:10px; padding:8px 2px; cursor:pointer; }
   .fb-tool svg { width:12px; height:12px; color:#6366F1; }
   .fc-back .fb-hint { position:absolute; bottom:12px; left:0; right:0; font-size:10px; color:#C0C4D0; }
-  .prev-chip {
-    position:absolute; top:12px; left:14px; z-index:6;
-    font-size:10.5px; color:#6B7280; background:rgba(255,255,255,.92);
-    border:1px solid #E7E9F2; border-radius:99px; padding:5px 12px; cursor:pointer;
-    display:flex; align-items:center; gap:5px; box-shadow:0 2px 8px rgba(23,25,60,.08);
-  }
-  .prev-chip b { color:#4F46E5; }
   .fly-label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; opacity:0; transition:opacity .25s; z-index:5; }
   .fly-label.show { opacity:1; }
   .fly-label span { font-size:22px; font-weight:800; letter-spacing:6px; padding:12px 26px; border-radius:16px; }
@@ -80,7 +80,6 @@
   .act-no, .act-ok { height:56px; border-radius:28px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:16px; font-weight:700; cursor:pointer; }
   .act-no { flex:0 0 38%; background:#fff; color:#6B7280; border:1.5px solid #E7E9F2; }
   .act-ok { flex:1; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; box-shadow:0 8px 20px rgba(79,70,229,.35); letter-spacing:3px; }
-  /* 上一张回看浮层 */
   .peek-mask { position:absolute; inset:0; background:rgba(20,22,30,.55); z-index:20; display:none; align-items:center; justify-content:center; }
   .peek-mask.show { display:flex; }
   .peek-card { width:76%; background:#fff; border-radius:20px; padding:26px 22px 20px; text-align:center; position:relative; }
@@ -90,24 +89,23 @@
   .peek-tip { font-size:10.5px; color:#9CA3AF; margin-top:14px; }
 
   /* ================= ② 路线图 ================= */
-  .rt-top { padding:18px 22px 4px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+  .rt-top { padding:16px 22px 2px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
   .rt-title { font-size:16px; font-weight:800; }
-  .rt-bankline { padding:0 22px 4px; font-size:12px; color:#6B7280; display:flex; align-items:center; gap:6px; }
+  .rt-bankline { padding:2px 22px 2px; font-size:12px; color:#6B7280; display:flex; align-items:center; gap:6px; }
   .rt-bankline .sep { color:#D5D9E4; }
   .rt-bankline .lnk { color:#4F46E5; font-weight:600; }
-  .rt-body { flex:1; position:relative; padding:12px 26px 16px 64px; }
-  .rt-line { position:absolute; left:33px; top:6px; bottom:20px; width:4px; border-radius:2px;
+  .rt-body { flex:1; position:relative; padding:12px 26px 14px 64px; }
+  .rt-line { position:absolute; left:33px; top:6px; bottom:18px; width:4px; border-radius:2px;
     background:linear-gradient(180deg,#4F46E5 0%,#6366F1 42%,#A5B4FC 72%,#E7E9F2 72%); box-shadow:0 0 12px rgba(99,102,241,.35); }
-  .fork { display:flex; gap:6px; margin-bottom:16px; }
+  .fork { display:flex; gap:6px; margin-bottom:14px; }
   .fork span { font-size:10.5px; padding:4px 11px; border-radius:99px; background:#fff; color:#6B7280; border:1px solid #E7E9F2; }
   .fork span.on { background:#4F46E5; color:#fff; border-color:#4F46E5; font-weight:700; }
-  .station { position:relative; margin-bottom:22px; }
+  .station { position:relative; margin-bottom:20px; }
   .station .node { position:absolute; left:-40px; top:2px; width:18px; height:18px; border-radius:50%; background:#fff; border:3px solid #E7E9F2; box-sizing:border-box; }
   .station.here .node { background:#4F46E5; border-color:#C7D2FE; box-shadow:0 0 0 6px rgba(79,70,229,.15); }
   .station.done .node { background:#4F46E5; border-color:#4F46E5; }
   .station.gate .node { background:#fff; border:3px dashed #C7CBD9; }
-  .st-here { font-size:10px; color:#4F46E5; letter-spacing:2px; font-weight:700; }
-  .st-name { font-size:15px; font-weight:800; margin-top:2px; }
+  .st-name { font-size:15px; font-weight:800; }
   .st-sub { font-size:11px; color:#6B7280; margin-top:3px; line-height:1.6; }
   .st-card { margin-top:9px; background:#fff; border-radius:16px; padding:13px 15px; box-shadow:0 6px 18px rgba(23,25,60,.07); }
   .st-go { display:inline-block; margin-top:9px; font-size:12.5px; font-weight:700; color:#fff; background:linear-gradient(135deg,#6366F1,#4F46E5); border-radius:99px; padding:7px 20px; letter-spacing:2px; }
@@ -122,20 +120,20 @@
   .st-rev-main b { font-size:13px; }
   .st-rev-main span { font-size:11px; color:#4F46E5; font-weight:700; }
   .st-rev-list { margin-top:8px; padding-top:8px; border-top:1px dashed #EEF0F6; font-size:11px; color:#6B7280; line-height:1.9; }
-  .rt-foot { display:flex; justify-content:space-between; align-items:center; padding:0 26px 22px; flex-shrink:0; font-size:11px; color:#9CA3AF; }
+  .rt-foot { display:flex; justify-content:space-between; align-items:center; padding:0 26px 20px; flex-shrink:0; font-size:11px; color:#9CA3AF; }
   .spark { display:flex; align-items:flex-end; gap:3px; height:22px; }
   .spark i { width:6px; border-radius:2px 2px 0 0; background:#C7D2FE; }
   .spark i.hot { background:#4F46E5; }
 
   /* ================= ③ 收集 / 铸页 ================= */
-  .co-top { padding:18px 22px 8px; }
+  .co-top { padding:16px 22px 6px; }
+  .co-titlerow { display:flex; align-items:center; }
   .co-title { font-size:16px; font-weight:800; }
-  .co-src { display:flex; gap:7px; margin-top:10px; }
-  .co-src span { font-size:11px; padding:6px 13px; border-radius:99px; background:#fff; color:#6B7280; border:1px solid #E7E9F2; }
-  .co-src span.on { background:#4F46E5; color:#fff; border-color:#4F46E5; font-weight:700; }
-  .co-sub { font-size:11px; color:#9CA3AF; margin-top:9px; display:flex; justify-content:space-between; }
+  .co-ctx { margin-left:auto; font-size:11px; color:#4F46E5; font-weight:700; }
+  .co-sub { font-size:11px; color:#9CA3AF; margin-top:9px; display:flex; justify-content:space-between; align-items:center; }
   .co-sub .shuffle { color:#6366F1; font-weight:600; }
-  .co-pool { flex:1; position:relative; padding:10px 20px; }
+  .add-plus { display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 5px; border-radius:10px; border:1px solid #C7D2FE; color:#6366F1; font-size:12px; font-weight:700; cursor:pointer; vertical-align:-5px; }
+  .co-pool { flex:1; position:relative; padding:10px 20px; min-height:120px; }
   .chip { position:absolute; padding:9px 16px; background:#fff; border-radius:12px; font-size:13.5px; font-weight:600; color:#374151; box-shadow:0 3px 10px rgba(23,25,60,.08); cursor:grab; }
   .chip.in { background:#4F46E5; color:#fff; }
   .chip small { display:block; font-size:9.5px; font-weight:400; opacity:.65; margin-top:1px; }
@@ -143,16 +141,22 @@
   .co-basket-t { font-size:11px; color:#4F46E5; font-weight:700; letter-spacing:1px; }
   .co-basket-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
   .co-basket-chips .bchip { background:#4F46E5; color:#fff; border-radius:10px; padding:7px 13px; font-size:12.5px; font-weight:600; box-shadow:none; }
-  .co-biling { margin:0 20px 14px; text-align:center; font-size:12.5px; color:#6366F1; background:rgba(99,102,241,.08); border-radius:12px; padding:10px; flex-shrink:0; }
-  .add-plus { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; border:1.5px solid #6366F1; color:#6366F1; font-size:14px; font-weight:700; vertical-align:-6px; cursor:pointer; }
-  .co-style { margin:0 20px 12px; flex-shrink:0; }
+  .co-style { margin:0 20px 10px; flex-shrink:0; }
   .co-style-t { font-size:10.5px; color:#9CA3AF; letter-spacing:1px; margin-bottom:8px; }
   .co-style-row { display:flex; flex-wrap:wrap; gap:7px; }
-  .co-style-row span { font-size:12px; padding:7px 14px; border-radius:99px; background:#fff; color:#6B7280; border:1px solid #E7E9F2; }
+  .co-style-row span { font-size:12px; padding:7px 14px; border-radius:99px; background:#fff; color:#6B7280; border:1px solid #E7E9F2; cursor:pointer; }
   .co-style-row span.on { background:#4F46E5; color:#fff; border-color:#4F46E5; font-weight:700; }
+  .co-style-row span.grp::after { content:' ▾'; opacity:.6; }
+  .story-panel { margin:0 20px 10px; border:1.5px solid rgba(99,102,241,.35); border-radius:16px; background:linear-gradient(135deg, rgba(99,102,241,.07), rgba(168,85,247,.05)); padding:14px; flex-shrink:0; box-shadow:0 8px 24px rgba(23,25,60,.10); }
+  .story-panel-t { font-size:11px; font-weight:700; color:#4338CA; margin-bottom:10px; }
+  .story-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .story-sub { text-align:center; padding:10px 4px; border:1.5px solid #E7E9F2; border-radius:12px; background:#fff; font-size:11px; color:#475569; cursor:pointer; }
+  .story-sub em { font-style:normal; font-size:18px; display:block; margin-bottom:3px; }
+  .story-sub.on { border-color:#6366F1; background:#EDE9FE; color:#4338CA; font-weight:700; }
   .forge-top { padding:16px 22px 6px; display:flex; justify-content:space-between; align-items:center; }
   .forge-weather { font-size:11px; color:#8B93A7; }
   .forge-weather b { color:#A5B4FC; }
+  .forge-lnk { font-size:11px; color:#4F46E5; font-weight:600; }
   .paper { flex:1; margin:6px 18px 16px; background:#FFFDF8; border-radius:14px; padding:22px 22px; box-shadow:0 10px 30px rgba(23,25,60,.10); position:relative; overflow:hidden; color:#292524; }
   .paper .stars { position:absolute; inset:0 0 auto 0; height:90px; background-image:radial-gradient(#C7D2FE 1px, transparent 1.4px); background-size:26px 22px; opacity:.7; }
   .paper .p-genre { font-size:10px; letter-spacing:2px; color:#B45309; border:1px solid #E5D5B0; border-radius:4px; padding:2px 8px; }
@@ -163,23 +167,30 @@
   @keyframes inkmove { from { width:34%; } to { width:72%; } }
   .paper .p-pen { position:absolute; bottom:14px; right:16px; font-size:10.5px; color:#A8A29E; }
   .forge-actions { display:flex; gap:10px; padding:0 18px 16px; flex-shrink:0; }
-  .fa-ghost { flex:0 0 40%; height:48px; border-radius:24px; background:#fff; border:1.5px dashed #C7CBD9; display:flex; align-items:center; justify-content:center; font-size:12.5px; color:#6B7280; }
+  .fa-ghost { flex:0 0 40%; height:48px; border-radius:24px; background:#fff; border:1.5px solid #E7E9F2; display:flex; align-items:center; justify-content:center; font-size:13px; color:#475569; }
   .fa-main { flex:1; height:48px; border-radius:24px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; letter-spacing:2px; box-shadow:0 8px 20px rgba(79,70,229,.35); }
 
-  /* ================= ④ 记忆螺线 ================= */
-  .rw-top { padding:20px 22px 0; text-align:center; }
+  /* ================= ④ 月环 ================= */
+  .rw-top { padding:18px 22px 0; text-align:center; }
   .rw-year { font-size:11px; letter-spacing:3px; color:#9CA3AF; }
-  .rw-ring-wrap { display:flex; justify-content:center; padding:2px 0 0; }
-  .rw-center { text-align:center; margin-top:-104px; margin-bottom:52px; }
-  .rw-num { font-size:42px; font-weight:800; color:#111827; line-height:1; }
-  .rw-num-lb { font-size:11px; color:#9CA3AF; letter-spacing:2px; margin-top:6px; }
-  .rw-legend { display:flex; justify-content:center; gap:16px; font-size:10.5px; color:#9CA3AF; margin-bottom:10px; }
-  .rw-legend i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
-  .rw-notes { padding:4px 26px; }
-  .rw-note { display:flex; align-items:center; gap:10px; padding:12px 4px; border-bottom:1px solid #EEF0F6; font-size:13px; }
-  .rw-note:last-child { border-bottom:none; }
-  .rw-note b { margin-left:auto; font-size:14px; }
-  .rw-quote { text-align:center; font-size:11px; color:#C0C4D0; margin-top:12px; letter-spacing:2px; }
+  .rw-nav { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:8px; font-size:14px; font-weight:800; color:#111827; }
+  .rw-nav span { color:#B6BCC9; cursor:pointer; font-weight:400; font-size:16px; }
+  .rw-ring-wrap { display:flex; justify-content:center; position:relative; }
+  .rw-center-abs { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+  .rw-center-row { display:flex; align-items:baseline; justify-content:center; gap:5px; }
+  .rw-num { font-size:46px; font-weight:700; color:#111827; line-height:1; }
+  .rw-unit { font-size:14px; color:#9CA3AF; font-weight:600; }
+  .rw-num-lb { font-size:11px; color:#9CA3AF; letter-spacing:2px; margin-top:7px; }
+  .rw-monthline { text-align:center; font-size:11.5px; color:#6B7280; margin:2px 0 14px; }
+  .rw-monthline b { color:#F59E0B; }
+  .rw-cells { display:flex; gap:8px; padding:0 22px; margin-bottom:12px; }
+  .rw-cell { flex:1; background:#fff; border-radius:14px; padding:11px 6px; text-align:center; box-shadow:0 2px 8px rgba(23,25,60,.05); cursor:pointer; }
+  .rw-cell b { display:block; font-size:15px; color:#111827; }
+  .rw-cell span { font-size:10px; color:#9CA3AF; }
+  .rw-rec { margin:0 22px; background:linear-gradient(135deg,#fff,#F4F3FF); border:1px solid #E4E2FB; border-radius:14px; padding:11px 15px; display:flex; align-items:center; gap:9px; font-size:12.5px; }
+  .rw-rec b { color:#4F46E5; }
+  .rw-rec span { margin-left:auto; color:#4F46E5; font-weight:700; }
+  .rw-quote { text-align:center; font-size:11px; color:#C0C4D0; margin-top:14px; letter-spacing:2px; }
   .ico { width:18px; height:18px; flex-shrink:0; }
 </style>
 </head>
@@ -192,15 +203,16 @@
   <symbol id="k-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
   <symbol id="k-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
   <symbol id="k-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="k-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></symbol>
 </svg>
 
-<div class="page-title">从零概念稿 v2 · 按你的反馈修订</div>
-<div class="page-sub">主线不变：<b>七遍是一段路，卡片是一个物件，数据是一处风景</b>。<br>v2 修订：卡片的"上一张"与背面功能钮 · 路线的道岔/次要动作/复习摘要 · 收集页的来源切换 · 记忆之环改为<b>螺线</b></div>
-<div class="v2tag"><span>v2 · 反馈修订版</span></div>
+<div class="page-title">从零概念稿 v4 · 定稿共识版</div>
+<div class="page-sub">v4 落定：卡片左上箭头回看 · 首页文案全直白 · 短文默认难词本+分组半框+大白话按钮 · 足迹页<b>纯环+断口+环心数字</b></div>
+<div class="v2tag"><span>v4 · 定稿共识 · 卡片区可交互</span></div>
 
 <!-- ==================== ① 卡片 ==================== -->
-<div class="sec-title"><span>①</span>背单词 · 卡片即物件</div>
-<div class="sec-desc">v2 新增：<b>牌堆</b>——当前卡就叠在一叠牌上，左上角"上一张"可回看（带结果章，只读）；<br>翻到背面后底部多一排<b>功能钮</b>：难词本 / AI 造句 / 单词详解——词"打开"了，功能才出现。</div>
+<div class="sec-title"><span>①</span>背单词 · 卡片即物件（定稿）</div>
+<div class="sec-desc">v4：左上角"← 上一个"小箭头替代文字章（点开只读回看，结果章在浮层里）；背面功能钮保留。<b>卡片区可交互</b>。</div>
 <div class="row">
   <div class="col">
     <div class="col-label">交互 Demo（点卡片翻面 · 拖拽作答）</div>
@@ -223,10 +235,11 @@
               <div class="notch" style="top:26px;margin-top:176px"></div>
               <div class="notch" style="top:26px;margin-top:220px"></div>
               <div class="notch" style="top:26px;margin-top:264px"></div>
+              <div class="prev-arrow" id="prevArrow" title="回看上一个词"><svg><use href="#k-left"/></svg></div>
               <div class="fw" id="fcWord">candid</div>
               <div class="fph">/ˈkændɪd/ · adj.</div>
               <div class="fspk"><svg class="ico"><use href="#k-vol"/></svg></div>
-              <div class="fhint">轻点翻面 · 拖拽滑动作答</div>
+              <div class="fhint">轻点翻面 · 左右滑动作答</div>
             </div>
             <div class="fc-face fc-back">
               <div class="notch passed" style="top:26px"></div>
@@ -236,6 +249,7 @@
               <div class="notch" style="top:26px;margin-top:176px"></div>
               <div class="notch" style="top:26px;margin-top:220px"></div>
               <div class="notch" style="top:26px;margin-top:264px"></div>
+              <div class="prev-arrow" id="prevArrow2" title="回看上一个词"><svg><use href="#k-left"/></svg></div>
               <div class="fb-tag">背面</div>
               <div class="fb-mean" id="fcMean">adj. 坦率的</div>
               <div class="fb-ety" id="fcEty">词根：cand- 白、发光（坦白如光）</div>
@@ -249,7 +263,6 @@
             </div>
           </div>
         </div>
-        <div class="prev-chip" id="prevChip">← 上一张：<b>bureau</b> · 已记住</div>
       </div>
       <div class="st-actions" id="stActions">
         <div class="act-no" id="actNo">不熟</div>
@@ -268,23 +281,24 @@
   </div>
   <div class="col">
     <div class="note">
-      <h4>v2 对上一轮反馈的回答</h4>
-      <h5>"上一个词怎么看？"</h5>
-      <p>当前卡就<b>叠在一叠牌上</b>（身后两张是牌堆）。左上角常驻一枚"← 上一张"章，点开是只读回看：带结果章（已记住/不熟），不重复计分。再往前翻，章上变成"← 前 2 张"。回看是"翻旧牌"，不是"重学"。</p>
-      <h5>"AI 造句 / 详解 / 难词本没了？"</h5>
-      <p>没删，<b>搬进了背面</b>：翻面 = 把这个词"打开"，打开之后底部才亮出三个功能钮。逻辑是——功能属于"已打开的词"，不属于流程。正 learning 面保持纯净，背面承担一切深究。</p>
-      <h5>趋势与权衡</h5>
-      <p>所有功能都在，但按"使用频率"分层：高频动作（翻面、滑动作答）是手势；中频（难词本/造句/详解）在背面一排；低频（设置、切换范围）不在这页。这不是砍功能，是<b>给功能排出物理层次</b>。</p>
+      <h4>v4 定稿项</h4>
+      <ul>
+        <li>左上角"←"小箭头 = 回看上一个词（只读，结果章在浮层里）——替代 v3 的文字章</li>
+        <li>背面功能钮：难词本 / AI 造句 / 详解，翻面即现</li>
+        <li>缺口 = 七遍进度，过一遍封一个口</li>
+        <li>手势优先：翻面点卡片，作答左右滑；按钮只是兜底</li>
+      </ul>
+      <h5>这一页已定稿，可直接进入落地排期</h5>
     </div>
   </div>
 </div>
 
 <!-- ==================== ② 路线图 ==================== -->
-<div class="sec-title"><span>②</span>首页 · 今日路线图</div>
-<div class="sec-desc">v2 新增：路线起点的<b>道岔</b>（顺序轨/乱序轨，轨道在此分岔）；"你在这里"站卡底部带<b>次要动作行</b>（速刷/自测/调整/词表）；<br>复习小站改为<b>摘要行</b>——"3 份到期 · 96 词"点开才展开列表，多少份都不挤。路加了辉光，站牌卡片化。</div>
+<div class="sec-title"><span>②</span>首页 · 今日路线（文案全直白）</div>
+<div class="sec-desc">v4：骨架保留、比喻只留在图形里——"你在这里"删掉（发光点自明）、"闸门"→<b>下一份 · 6 小时后解锁</b>、<br>"复习小站"→<b>复习</b>、"出发"→<b>开始学习</b>、速刷/自测去掉"本份"。每个字都能直接念出来。</div>
 <div class="row">
   <div class="col">
-    <div class="col-label">今日路线（v2）</div>
+    <div class="col-label">今日路线（v4）</div>
     <div class="phone"><div class="screen">
       <div class="rt-top">
         <span class="rt-title">七遍词</span>
@@ -293,24 +307,23 @@
       <div class="rt-bankline">📖 高考核心词 · 43% <span class="sep">·</span> <span class="lnk">词表 ›</span> <span style="margin-left:auto;color:#4F46E5">切换 ▾</span></div>
       <div class="rt-body">
         <div class="rt-line"></div>
-        <div class="fork"><span class="on">顺序轨</span><span>乱序轨</span><span style="border:none;background:transparent;color:#B6BCC0;">轨道在此分岔</span></div>
+        <div class="fork"><span class="on">顺序轨</span><span>乱序轨</span></div>
         <div class="station done">
           <div class="node"></div>
           <div class="st-name" style="font-size:13px;color:#4F46E5;">第 3 份 · 已完成 ✓</div>
         </div>
         <div class="station here">
           <div class="node"></div>
-          <div class="st-here">你在这里</div>
           <div class="st-name">第 4 份 · 48 词</div>
           <div class="st-card">
             <div class="st-sub" style="margin:0;">5 分钟学新词 + 2 分钟微复习，这站走完今天就通了。</div>
-            <span class="st-go">出发 →</span>
-            <div class="st-links"><span><b>速刷</b>本份</span><span><b>自测</b>本份</span><span>⚙ 调整份数</span><span>更多 ›</span></div>
+            <span class="st-go">开始学习 →</span>
+            <div class="st-links"><span><b>速刷</b></span><span><b>自测</b></span><span>⚙ 调整份数</span><span>更多 ›</span></div>
           </div>
         </div>
         <div class="station gate">
           <div class="node"></div>
-          <div class="st-name" style="font-size:14px;color:#475569;">下一份的闸门</div>
+          <div class="st-name" style="font-size:14px;color:#475569;">下一份 · 6 小时后解锁</div>
           <div class="gate-ring">
             <svg width="50" height="50" viewBox="0 0 52 52">
               <circle cx="26" cy="26" r="22" fill="none" stroke="#E7E9F2" stroke-width="5"/>
@@ -318,12 +331,12 @@
                       stroke-dasharray="138.2" stroke-dashoffset="46" transform="rotate(-90 26 26)"/>
               <text x="26" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">6h</text>
             </svg>
-            <div><div class="gr-num">还差 6 小时</div><div class="gr-lb">记忆正在沉淀，到点自动开闸</div></div>
+            <div><div class="gr-num">还差 6 小时</div><div class="gr-lb">到点自动解锁，不用等在这</div></div>
           </div>
         </div>
         <div class="station" style="margin-bottom:0;">
           <div class="node"></div>
-          <div class="st-name" style="font-size:14px;color:#475569;">复习小站</div>
+          <div class="st-name" style="font-size:14px;color:#475569;">复习</div>
           <div class="st-rev" style="margin-top:8px;">
             <div class="st-rev-main"><b>3 份到期 · 共 96 词</b><span>展开 ›</span></div>
             <div class="st-rev-list">第 9 份 · 第 3 遍（30 词）<br>第 10 份 · 第 5 遍（42 词）<br>第 2 份 · 第 7 遍 · 自主巩固（24 词）</div>
@@ -331,56 +344,70 @@
         </div>
       </div>
       <div class="rt-foot">
-        <span>走完站点，打卡钟亮 · 🔥26</span>
+        <span>今日打卡 · 🔥26 天</span>
         <div class="spark"><i style="height:40%"></i><i style="height:65%"></i><i class="hot" style="height:100%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:90%"></i><i style="height:48%"></i></div>
       </div>
     </div></div>
   </div>
   <div class="col">
     <div class="note">
-      <h4>v2 对上一轮反馈的回答</h4>
-      <h5>"美观度不够"</h5>
-      <p>路线主色加了辉光、节点重绘、站牌卡片化、间距重排——概念稿的"草图感"是刻意的，落地时会按正式稿标准重绘。</p>
-      <h5>"复习份数多会挤"</h5>
-      <p>复习站改成<b>摘要行</b>："3 份到期 · 共 96 词 ›"，展开才见列表。10 份到期也只是一行字。</p>
-      <h5>"速刷/自测/调整/词表/顺序乱序没了"</h5>
-      <p>都在，只是<b>降级到它们该在的位置</b>：速刷/自测/调整 = "你在这里"站卡的次要动作行（学完当前份前也能用）；顺序/乱序 = <b>路线起点的道岔</b>——两条轨本来就是路线的分岔，语义正好；词表挂在词库行。原则：<b>不删功能，只按频率排位置</b>。</p>
+      <h4>v4 直白化对照</h4>
+      <ul>
+        <li>"你在这里" → 删除（发光节点即所在位置）</li>
+        <li>"下一份的闸门" → <b>"下一份 · 6 小时后解锁"</b></li>
+        <li>"复习小站" → <b>"复习"</b></li>
+        <li>"今日打卡钟" → <b>"今日打卡"</b>（收进底栏）</li>
+        <li>"出发 →" → <b>"开始学习 →"</b></li>
+        <li>"速刷本份 / 自测本份" → <b>"速刷 / 自测"</b></li>
+      </ul>
+      <h5>功能一个不少</h5>
+      <p>速刷/自测/调整份数在站卡次要动作行；道岔=顺序/乱序；词表在词库行；复习列表点开即展。</p>
     </div>
   </div>
 </div>
 
 <!-- ==================== ③ AI 短文 ==================== -->
 <div class="sec-title"><span>③</span>AI 短文 · 收集 → 铸页</div>
-<div class="sec-desc">v2 新增：收集页顶部<b>来源切换</b>——今天的词 / 难词本 / 全部词库，加"换一批"；<br>铸页完成后底部常驻"换张纸重写 / 收藏这张纸"，阅读始终是独立的一张纸。</div>
+<div class="sec-desc">v4：默认来源<b>难词本</b>（记住上次选择）；＋号缩小到与文字同重；<br>文体改分组胶囊——点"故事星球"弹<b>悬浮半框</b>选具体文体（图中已展开）；按钮大白话：<b>重新生成 / 收藏</b>。</div>
 <div class="row">
   <div class="col">
-    <div class="col-label">第一幕 · 收集（v2）</div>
+    <div class="col-label">收集（含展开的故事星球半框）</div>
     <div class="phone"><div class="screen">
       <div class="co-top">
-        <div style="display:flex;align-items:center;">
-          <div class="co-title">收集今天的词</div>
-          <span style="margin-left:auto;font-size:11px;color:#4F46E5;font-weight:700;">语境练习场 ›</span>
+        <div class="co-titlerow">
+          <div class="co-title">选词</div>
+          <span class="co-ctx">语境练习场 ›</span>
         </div>
-        <div class="co-sub" style="margin-top:10px;"><span>来源 · 今天的词 ▾ &nbsp;·&nbsp; 点词入篮（3~15 个）</span><span><span class="shuffle">↻ 换一批</span>&nbsp; <span class="add-plus">＋</span></span></div>
+        <div class="co-sub"><span>来源 · <b style="color:#4F46E5">难词本</b> ▾（3~15 个效果最好）</span><span><span class="shuffle">↻ 换一批</span>&nbsp; <span class="add-plus">＋</span></span></div>
       </div>
       <div class="co-pool">
-        <span class="chip in" style="top:6px;left:20px;transform:rotate(-3deg)">abacus<small>n. 算盘</small></span>
-        <span class="chip" style="top:64px;left:120px;transform:rotate(2deg)">candid<small>adj. 坦率的</small></span>
-        <span class="chip in" style="top:10px;right:24px;transform:rotate(3deg)">bureau<small>n. 局；处</small></span>
-        <span class="chip" style="top:118px;left:52px;transform:rotate(-2deg)">fabricate<small>v. 编造</small></span>
-        <span class="chip in" style="top:132px;right:40px;transform:rotate(-4deg)">dilemma<small>n. 困境</small></span>
-        <span class="chip" style="top:186px;left:110px;transform:rotate(2deg)">eloquent<small>adj. 雄辩的</small></span>
+        <span class="chip in" style="top:2px;left:20px;transform:rotate(-3deg)">abacus<small>n. 算盘</small></span>
+        <span class="chip in" style="top:8px;right:26px;transform:rotate(3deg)">bureau<small>n. 局；处</small></span>
+        <span class="chip" style="top:66px;left:110px;transform:rotate(-2deg)">fabricate<small>v. 编造</small></span>
+      </div>
+      <div class="co-style">
+        <div class="co-style-t">文体</div>
+        <div class="co-style-row">
+          <span class="on">✨ 推荐</span><span class="grp">故事星球</span><span class="grp">漫威英雄</span><span class="grp">人生体验</span><span>真题风</span><span>雅思</span>
+        </div>
+      </div>
+      <div class="story-panel">
+        <div class="story-panel-t">故事星球 · 选一个具体文体（不选则自动匹配）</div>
+        <div class="story-grid">
+          <div class="story-sub on"><em>🌌</em>科幻</div>
+          <div class="story-sub"><em>🕵</em>悬疑</div>
+          <div class="story-sub"><em>✈</em>旅行</div>
+          <div class="story-sub"><em>🌅</em>抒情</div>
+          <div class="story-sub"><em>💼</em>商业</div>
+          <div class="story-sub"><em>🏫</em>校园</div>
+          <div class="story-sub"><em>🏰</em>历史</div>
+          <div class="story-sub"><em>🍀</em>日常</div>
+        </div>
       </div>
       <div class="co-basket">
         <div class="co-basket-t">词篮 · 3</div>
         <div class="co-basket-chips">
           <span class="bchip">abacus</span><span class="bchip">bureau</span><span class="bchip">dilemma</span>
-        </div>
-      </div>
-      <div class="co-style">
-        <div class="co-style-t">文体 · 天气（选定后生成时生效）</div>
-        <div class="co-style-row">
-          <span class="on">✨ 推荐</span><span>🌌 科幻</span><span>🕵 悬疑</span><span>✈ 旅行</span><span>📝 真题风</span><span>💼 商业</span>
         </div>
       </div>
       <div class="forge-actions" style="padding:0 20px 16px;">
@@ -390,11 +417,11 @@
     </div></div>
   </div>
   <div class="col">
-    <div class="col-label">第二幕 · 铸页</div>
+    <div class="col-label">铸页（按钮大白话）</div>
     <div class="phone"><div class="screen">
       <div class="forge-top">
-        <div style="font-size:15px;font-weight:800;">一张新的纸</div>
-        <div class="forge-weather">天气 · <b>故事星球 · 科幻</b>（换 ▾）</div>
+        <div style="font-size:14px;font-weight:800;">文体：故事星球 · 科幻 <span style="font-weight:400;font-size:11px;color:#8B93A7">换 ▾</span></div>
+        <span class="forge-lnk">我的文章 ›</span>
       </div>
       <div class="paper">
         <div class="stars"></div>
@@ -403,59 +430,91 @@
         <div class="p-line">In the year 2157, Mara worked in a <b>bureau</b> of forgotten things, where every <b>abacus</b> still remembered the hands that used it.</div>
         <div class="p-line">One evening she faced a <b>dilemma</b>: sell the last bookstore, or keep it <b>candidly</b> alive…</div>
         <div class="ink"></div>
-        <div class="p-pen">✍ 朗读中 · 墨线跟随</div>
+        <div class="p-pen">朗读中 · 墨线跟随</div>
       </div>
       <div class="forge-actions">
-        <div class="fa-ghost">换张纸重写</div>
-        <div class="fa-main">收藏这张纸</div>
+        <div class="fa-ghost">重新生成</div>
+        <div class="fa-main">收藏</div>
       </div>
     </div></div>
   </div>
 </div>
 
-<!-- ==================== ④ 记忆螺线 ==================== -->
-<div class="sec-title"><span>④</span>成长足迹 · 本月记忆环</div>
-<div class="sec-desc">按你的方案重做：只看<b style="color:#F3F4F8">当前一个月</b>。圆环上每个点 = 一天（1 号在正上方，顺时针排到月底）；<br>亮 = 学了 · 暗 = 断了 · <b style="color:#F59E0B">橙 = 补签</b> · 发光 = 今天。环心是连续天数；左右箭头切换月份回看。</div>
+<!-- ==================== ④ 月环 ==================== -->
+<div class="sec-title"><span>④</span>成长足迹 · 本月记忆环（纯环）</div>
+<div class="sec-desc">v4：环上<b>无任何数字</b>——学了 = 亮弧，断了 = <b>环直接断开</b>，补签 = 橙弧，今天 = 弧上发光点；<br><b>26 天进环心</b>（不再压环）；"出勤"改"这个月学了 24 天"；注脚压成一行三格。</div>
 <div class="row">
   <div class="col">
-    <div class="col-label">9 月 · 记忆环（1 号在正上方，今日 26 号）</div>
+    <div class="col-label">9 月 · 记忆环</div>
     <div class="phone"><div class="screen">
-      <div class="rw-top"><div class="rw-year">2 0 2 6 · 记 忆 螺 线</div></div>
+      <div class="rw-top">
+        <div class="rw-year">记 忆 环</div>
+        <div class="rw-nav"><span>‹</span> 9 月 <span>›</span></div>
+      </div>
       <div class="rw-ring-wrap">
-        <div style="position:relative;">
-          <div class="rw-monthnav"><span>‹</span><b>9 月</b><span>›</span></div>
-          <svg id="monthRing" width="330" height="330" viewBox="0 0 330 330"></svg>
+        <svg id="monthRing" width="330" height="330" viewBox="0 0 330 330"></svg>
+        <div class="rw-center-abs">
+          <div class="rw-center-row"><svg class="ico" style="color:#EA580C;width:20px;height:20px;align-self:center;"><use href="#k-fire"/></svg><span class="rw-num">26</span><span class="rw-unit">天</span></div>
+          <div class="rw-num-lb">连续打卡</div>
         </div>
       </div>
-      <div class="rw-legend">
-        <span><i style="background:#6366F1"></i>学了</span>
-        <span><i style="background:#D8DCE8"></i>断了</span>
-        <span><i style="background:#F59E0B"></i>补签</span>
-        <span><i style="background:#4F46E5"></i>今天</span>
+      <div class="rw-monthline">这个月学了 <b>24</b> 天 · 补签 1 · 点空缺处可补</div>
+      <div class="rw-cells">
+        <div class="rw-cell"><b>12 词</b><span>待复习</span></div>
+        <div class="rw-cell"><b>0 天</b><span>搭子打卡</span></div>
+        <div class="rw-cell"><b>报告</b><span>AI 学习报告</span></div>
       </div>
-      <div class="rw-center">
-        <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
-          <svg class="ico" style="color:#EA580C;width:22px;height:22px;"><use href="#k-fire"/></svg>
-          <div class="rw-num" style="font-size:40px;">26</div>
-          <span style="font-size:13px;color:#9CA3AF;font-weight:600;">天</span>
-        </div>
-        <div class="rw-num-lb">连续打卡 · 本月出勤 24/26 · 补签 1</div>
-      </div>
-      <div class="rw-notes">
-        <div class="rw-note"><svg class="ico" style="color:#EA580C"><use href="#k-fire"/></svg>当前连续<b>26 天</b>（尾巴发光段）</div>
-        <div class="rw-note"><svg class="ico" style="color:#6366F1"><use href="#k-check"/></svg>今日待复习<b>12 词</b></div>
-        <div class="rw-note"><svg class="ico" style="color:#6366F1"><use href="#k-pen"/></svg>下一本推荐<b>四级核心词</b></div>
-      </div>
-      <div class="rw-quote">点环上任意一天：看当天详情 · 断了的那天可补签</div>
+      <div class="rw-rec">📘 下一本推荐<b>四级核心词</b><span>去看看 ›</span></div>
+      <div class="rw-quote">哪天断了，环就缺一块——补上它</div>
     </div></div>
   </div>
   <div class="col">
     <div class="note">
-      <h4>按你的方案重做：只看当前月</h4>
-      <p>一个环 = 一个月（1 号在正上方，顺时针走到月底）。<b>每个点就是一天</b>：亮靛蓝=学了，暗灰=断了，<b>橙=补签</b>（点上有日期数字），发光=今天。未来的日子是空心小点。</p>
-      <h5>读法与交互</h5>
-      <p>环心 = 连续天数 + 本月出勤。左右箭头切换月份回看过去；<b>点断掉的那天直接补签</b>（消费补签额度，点变橙）。打卡日历不再需要单独入口——月环本身就是日历。</p>
+      <h4>v4 纯环设计</h4>
+      <ul>
+        <li><b>无数字</b>：环上不标日期，纯粹的形状语言</li>
+        <li><b>断口</b>：没学的那天，环直接缺一块——比变暗更直观</li>
+        <li><b>橙弧 = 补签</b>：点空缺处即补，补完变橙</li>
+        <li><b>发光点 = 今天</b>：环走到哪，光就到哪</li>
+        <li>环心：🔥 26 天 连续打卡（居中，不遮环）</li>
+        <li>下方一行：这个月学了 24 天 · 补签 1（不出现"出勤"）</li>
+      </ul>
+      <h5>注脚一行三格</h5>
+      <p>待复习 / 搭子打卡 / AI 报告横排，点击各自跳转；推荐下一本单独细条。</p>
     </div>
+  </div>
+</div>
+
+<!-- ==================== ⑤ 功能清点 ==================== -->
+<div class="sec-title"><span>⑤</span>功能清点 · 旧入口 → 新去处</div>
+<div class="sec-desc">自查表：新设计里每个被收起的旧功能都有明确去处，<b style="color:#F3F4F8">不允许"找不到入口"的功能存在</b>。</div>
+<div class="row">
+  <div class="note" style="width:764px;">
+    <h4>背单词 · 卡片</h4>
+    <ul>
+      <li>难词本 / AI 造句 / 单词详解 → 翻面后<b>背面功能钮</b></li>
+      <li>上一个词 → 左上角"←"箭头（只读回看）；发音 → 卡面喇叭</li>
+      <li>顶部倒计时/总计时/收起钮 → 刻意移除（顶部只有行程发丝线）</li>
+    </ul>
+    <h4>首页 · 路线</h4>
+    <ul>
+      <li>速刷 / 自测 / 调整份数 → 站卡次要动作行；顺序/乱序 → 起点道岔；词表 → 词库行</li>
+      <li>趋势 7/30 天 → 右下火花点开展开；到期列表 → 复习站摘要展开；回归横幅/提醒订阅 → 打卡站条件卡片</li>
+      <li>词库切换 → 顶部"切换 ▾"半屏弹层</li>
+    </ul>
+    <h4>AI 短文 · 收集/铸页</h4>
+    <ul>
+      <li>来源 → "来源 · 难词本 ▾"下拉（默认难词本，记住上次选择）；完整选词 → ＋进选词页</li>
+      <li>文体 → 分组胶囊，故事星球/漫威/人生体验点开<b>悬浮半框</b>网格选具体文体</li>
+      <li>生成/免费额度/分享解锁 → "免费生成一篇 →"按钮态切换；重新生成 / 收藏 → 铸页底部两钮</li>
+      <li>最近一篇 / 历史 → 右上"<b>我的文章 ›</b>"；语境练习场 → 收集页右上角</li>
+    </ul>
+    <h4>成长足迹 · 月环</h4>
+    <ul>
+      <li>打卡日历 → 月环本体（点空缺日 = 补签）；连续天数 → 环心</li>
+      <li>待复习 / 搭子 / 报告 → 环下一行三格；推荐词库 → 细条卡；每日目标 → 点环心</li>
+      <li>切换月份 → ‹ 9 月 › 箭头</li>
+    </ul>
   </div>
 </div>
 
@@ -474,7 +533,6 @@
     { w: 'abacus', mean: 'n. 算盘', ety: '词根：ab- 离开 + -acus 持握', ex: 'She learned to use an <b>abacus</b> at the age of five, sliding the beads with surprising speed.' }
   ];
   var idx = 0, flipped = false, dragging = false, startX = 0, dx = 0;
-
   function render() {
     var d = WORDS[idx];
     document.getElementById('fcWord').textContent = d.w;
@@ -534,82 +592,42 @@
     else { fc.style.transition = 'transform .3s'; fc.style.transform = 'translateX(0)'; }
   });
 
-  /* 上一张回看 */
+  /* 上一张回看（左上箭头） */
   var mask = document.getElementById('peekMask');
-  document.getElementById('prevChip').addEventListener('click', function (e) {
-    e.stopPropagation();
-    mask.classList.add('show');
-  });
+  document.getElementById('prevArrow').addEventListener('click', function (e) { e.stopPropagation(); mask.classList.add('show'); });
+  document.getElementById('prevArrow2').addEventListener('click', function (e) { e.stopPropagation(); mask.classList.add('show'); });
   mask.addEventListener('click', function () { mask.classList.remove('show'); });
 
-  /* ===== ④ 本月记忆环 ===== */
-  var svgm = document.getElementById('monthRing');
-  var cx = 165, cy = 165, R = 128, N = 30, today = 26;
+  /* ===== ④ 本月纯环（无数字：弧=学了，缺口=断了，橙弧=补签，发光=今天） ===== */
+  var svg = document.getElementById('monthRing');
+  var cx = 165, cy = 165, R = 122, N = 30, today = 26, SW = 16;
   var missed = { 3: true, 19: true };
   var makeup = { 8: true };
-  var html = '<circle cx="165" cy="165" r="156" fill="none" stroke="#EEF0F6" stroke-width="1.5"/>';
-  for (var d = 1; d <= N; d++) {
-    var ang = -Math.PI / 2 + (d - 1) / N * 2 * Math.PI;
-    var x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
-    if (d > today) {
-      html += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3" fill="none" stroke="#E0E3EC" stroke-width="1.5"/>';
-      continue;
-    }
-    if (d === today) {
-      html += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="14" fill="rgba(79,70,229,0.14)"/>';
-      html += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="#4F46E5" stroke="#fff" stroke-width="2.5"/>';
-      html += '<text x="' + x.toFixed(1) + '" y="' + (y - 18).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#4F46E5">今天</text>';
-      continue;
-    }
-    var fill = '#6366F1', r = 6;
-    if (missed[d]) { fill = '#D8DCE8'; r = 5.5; }
-    if (makeup[d]) { fill = '#F59E0B'; r = 6; }
-    html += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + fill + '"/>';
-    html += '<text x="' + x.toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="' +
-            (makeup[d] ? 6.5 : 7.5) + '" font-weight="700" fill="#fff">' + d + '</text>';
+  function arc(d) {
+    var a0 = (-90 + (d - 1) * 360 / N + 1.2) * Math.PI / 180;
+    var a1 = (-90 + d * 360 / N - 1.2) * Math.PI / 180;
+    var x0 = cx + R * Math.cos(a0), y0 = cy + R * Math.sin(a0);
+    var x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
+    return 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
   }
-  // 月份导航下的刻度提示（1 号位置标注）
-  html += '<text x="165" y="12" text-anchor="middle" font-size="10" fill="#B6BCC9">1</text>';
-  svgm.innerHTML = html;
+  var html = '';
+  for (var d = 1; d <= N; d++) {
+    if (d > today) {
+      html += '<path d="' + arc(d) + '" stroke="#E9EBF2" stroke-width="' + SW + '" fill="none" stroke-linecap="round"/>';
+      continue;
+    }
+    if (missed[d] && !makeup[d]) continue;
+    var color = makeup[d] ? '#F59E0B' : (d === today ? '#4F46E5' : '#6366F1');
+    html += '<path d="' + arc(d) + '" stroke="' + color + '" stroke-width="' + SW + '" fill="none" stroke-linecap="round"/>';
+    if (d === today) {
+      var mid = (-90 + (d - 0.5) * 360 / N) * Math.PI / 180;
+      var mx = cx + R * Math.cos(mid), my = cy + R * Math.sin(mid);
+      html += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="12" fill="rgba(79,70,229,0.18)"/>';
+      html += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="6" fill="#4F46E5" stroke="#fff" stroke-width="2"/>';
+    }
+  }
+  svg.innerHTML = html;
 })();
 </script>
-
-<!-- ==================== ⑤ 功能清点 ==================== -->
-<div class="sec-title"><span>⑤</span>功能清点 · 旧入口 → 新去处</div>
-<div class="sec-desc">按你的要求自查：新设计里每个被收起的旧功能去了哪里。落地时此表随版本核对，<b style="color:#F3F4F8">不允许"找不到入口"的功能存在</b>。</div>
-<div class="row">
-  <div class="note" style="width:764px;">
-    <h4>背单词 · 卡片</h4>
-    <ul>
-      <li>难词本 / AI 造句 / 单词详解 → <b>翻面后的背面功能钮</b>（词打开了功能才出现）</li>
-      <li>发音 → 卡面喇叭图标（保留）；上一个词 → 左上角"← 上一张"回看章</li>
-      <li>顶部倒计时/总计时/收起钮 → <b>刻意移除</b>，顶部只有一根发丝行程线（计时在结束时汇报）</li>
-      <li>速刷/自测 → 不属于单卡流程，留在首页路线站卡</li>
-    </ul>
-    <h4>首页 · 路线</h4>
-    <ul>
-      <li>速刷本份 / 自测本份 / 调整份数 → "你在这里"站卡<b>次要动作行</b></li>
-      <li>顺序轨 / 乱序轨 → 路线起点<b>道岔</b>；词表 → 词库行"词表 ›"</li>
-      <li>学习趋势 7/30 天 → 右下角火花，<b>点开展开大图</b>（落地时实现）</li>
-      <li>复习到期列表 → 复习小站摘要行，点开展开；回归横幅/提醒订阅 → 打卡钟站点下的条件卡片</li>
-      <li>词库切换 → 顶部"切换 ▾"半屏弹层（同现版）</li>
-    </ul>
-    <h4>AI 短文 · 收集/铸页</h4>
-    <ul>
-      <li>选来源 → 顶部"来源 · 今天的词 ▾"下拉（不再平铺 4 个 Tab）；换词库挑词 → <b>＋</b> 进选词页</li>
-      <li>文体风格 → <b>文体·天气</b>胶囊行；生成/免费额度/分享解锁 → "免费生成一篇 →"按钮态切换</li>
-      <li>最近一篇 / 历史 → <b>纸夹</b>（铸页顶部入口，落地时加：所有写过的纸都收在纸夹里）</li>
-      <li>语境练习场 → 收集页右上角"语境练习场 ›"</li>
-    </ul>
-    <h4>成长足迹 · 月环</h4>
-    <ul>
-      <li>打卡日历 → <b>月环本体</b>（点日期看详情；断点日期可补签，补签额度在环心下方）</li>
-      <li>连续打卡/待复习/推荐词库 → 环下三行注脚；学习报告 → 注脚行展开</li>
-      <li>搭子打卡 → 注脚行（落地时保留入口）；每日目标设置 → 点环心弹出</li>
-      <li>切换月份 → 环上方 ‹ › ；更早的月份逐月回看</li>
-    </ul>
-  </div>
-</div>
-
 </body>
 </html>

@@ -1533,3 +1533,251 @@
   font-weight: 700;
   letter-spacing: 4rpx;
 }
+
+/* ==================================================================
+   ★ concept v4 复习页：与学习页同一套卡片（蓝色族，不用橙色）
+     换算 rpx = px × 2；平板断点用 concept 原值
+   ================================================================== */
+
+/* 顶部：行程发丝线 */
+.st-top { padding: 36rpx 44rpx 0; flex-shrink: 0; }
+.st-hairline { height: 6rpx; background: #E7E9F2; border-radius: 4rpx; position: relative; }
+.st-dot {
+  position: absolute; top: 50%; width: 18rpx; height: 18rpx; border-radius: 50%;
+  background: #4F46E5; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 8rpx rgba(79, 70, 229, .15); transition: left .35s ease;
+}
+.st-meta { display: flex; justify-content: space-between; font-size: 22rpx; color: #9CA3AF; margin-top: 14rpx; }
+
+/* 卡组区 */
+.deck-zone {
+  flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+  perspective: 1200px; padding: 0 52rpx; min-height: 0;
+}
+.deck-under {
+  position: absolute; width: 600rpx; height: 740rpx; max-height: 100%;
+  border-radius: 44rpx; background: #EDEEF5; box-shadow: 0 12rpx 36rpx rgba(23, 25, 60, .08);
+}
+.deck-under.u1 { transform: translate(14rpx, 18rpx) rotate(2.4deg); }
+.deck-under.u2 { transform: translate(-12rpx, 32rpx) rotate(-2.8deg); background: #E4E7F0; }
+
+.flashcard {
+  width: 600rpx; max-width: 100%; height: 740rpx; max-height: 100%;
+  position: relative; z-index: 3; transition: transform .3s, opacity .3s;
+}
+.fc-inner {
+  width: 100%; height: 100%; position: relative;
+  transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, .8, .3, 1);
+}
+.flashcard.flipped .fc-inner { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: #fff; border-radius: 44rpx;
+  box-shadow: 0 36rpx 80rpx rgba(23, 25, 60, .14), 0 4rpx 16rpx rgba(23, 25, 60, .06);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 60rpx 52rpx 44rpx;
+  /* ★ 不能 overflow:hidden —— 左缘七缺口骑在卡片边缘上 */
+}
+.fc-face.fc-front { justify-content: center; }
+.fc-face.fc-back { transform: rotateY(180deg); justify-content: flex-start; padding-top: 68rpx; }
+
+/* 左缘七个缺口 = 七遍进度 */
+.notch {
+  position: absolute; left: -16rpx; top: 52rpx; width: 32rpx; height: 32rpx; border-radius: 50%;
+  background: #F3F4F8; border: 3rpx solid #E7E9F2; box-sizing: border-box;
+}
+.notch.passed { background: #4F46E5; border-color: #4F46E5; }
+
+/* 回看上一个词 */
+.prev-arrow {
+  position: absolute; top: 24rpx; left: 24rpx; width: 56rpx; height: 56rpx; border-radius: 50%;
+  background: #F3F4F8; display: flex; align-items: center; justify-content: center; z-index: 4;
+}
+.prev-arrow-icon { width: 26rpx; height: 26rpx; opacity: .55; }
+
+/* 正面 */
+.fw { font-size: 108rpx; font-weight: 700; color: #111827; letter-spacing: 2rpx; line-height: 1.15; }
+.fw-mid { font-size: 92rpx; }
+.fw-long { font-size: 76rpx; }
+.fph { font-size: 30rpx; color: #9CA3AF; font-style: italic; margin-top: 20rpx; }
+.fspk {
+  margin-top: 28rpx; width: 60rpx; height: 60rpx; border-radius: 50%; background: #F1F2F8;
+  display: flex; align-items: center; justify-content: center;
+}
+.fspk-icon { width: 30rpx; height: 30rpx; }
+.fhint { position: absolute; bottom: 36rpx; left: 0; right: 0; font-size: 21rpx; color: #C0C4D0; letter-spacing: 2rpx; }
+
+/* 背面 */
+.fb-tag { font-size: 20rpx; color: #fff; background: #4F46E5; border-radius: 12rpx; padding: 6rpx 20rpx; letter-spacing: 4rpx; }
+.fb-mean { font-size: 46rpx; font-weight: 700; color: #111827; margin-top: 24rpx; }
+.fb-ety { font-size: 22rpx; color: #9CA3AF; margin-top: 12rpx; }
+.fb-ex {
+  margin-top: 28rpx; font-size: 25rpx; color: #4B5563; line-height: 1.85; text-align: left;
+  background: #F6F7FB; border-radius: 24rpx; padding: 22rpx 26rpx; width: 100%; box-sizing: border-box;
+}
+.fb-ex-en { display: block; }
+.fb-ex-zh { display: block; margin-top: 8rpx; font-size: 22rpx; color: #9CA3AF; }
+.fb-ex-toggle { margin-top: 10rpx; font-size: 22rpx; color: #4F46E5; }
+.fb-tools { display: flex; gap: 16rpx; margin-top: 24rpx; width: 100%; }
+.fb-tool {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 10rpx;
+  font-size: 22rpx; font-weight: 600; color: #475569; background: #F3F4F8;
+  border-radius: 20rpx; padding: 16rpx 4rpx;
+}
+.fb-tool.on { background: #EDE9FE; color: #4338CA; }
+.fb-tool-icon { width: 24rpx; height: 24rpx; }
+.fb-hint { position: absolute; bottom: 24rpx; left: 0; right: 0; font-size: 20rpx; color: #C0C4D0; }
+
+/* 拖拽飞出结果章 */
+.fly-label {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; opacity: 0; transition: opacity .25s; z-index: 5;
+}
+.fly-label.show { opacity: 1; }
+.fly-label .ok, .fly-label .no {
+  font-size: 44rpx; font-weight: 800; letter-spacing: 12rpx; padding: 24rpx 52rpx; border-radius: 32rpx;
+}
+.fly-label .ok { color: #059669; background: rgba(16, 185, 129, .12); }
+.fly-label .no { color: #6B7280; background: rgba(107, 114, 128, .12); }
+
+/* 作答区（翻面后出现） */
+.st-actions {
+  height: 208rpx; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  gap: 28rpx; padding: 0 52rpx; opacity: 0; transform: translateY(28rpx); transition: all .35s;
+}
+.st-actions.show { opacity: 1; transform: none; }
+.act-no {
+  flex: 0 0 38%; height: 112rpx; border-radius: 56rpx; display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx; font-weight: 700; background: #fff; color: #6B7280;
+  border: 3rpx solid #E7E9F2; box-sizing: border-box;
+}
+.act-ok {
+  flex: 1; height: 112rpx; border-radius: 56rpx; display: flex; align-items: center; justify-content: center;
+  gap: 16rpx; font-size: 32rpx; font-weight: 700; color: #fff; letter-spacing: 6rpx;
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+  box-shadow: 0 16rpx 40rpx rgba(79, 70, 229, .35);
+}
+.act-ok-icon { width: 30rpx; height: 30rpx; }
+
+/* 等待区：环内显示剩余时间（蓝） */
+.wt-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 60rpx 80rpx; }
+.wt-dial {
+  width: 240rpx; height: 240rpx; border-radius: 50%; box-sizing: border-box;
+  border: 14rpx solid #E9EBF2; border-top-color: #4F46E5;
+  display: flex; align-items: center; justify-content: center;
+}
+.wt-time { font-size: 44rpx; font-weight: 700; color: #111827; letter-spacing: 2rpx; }
+.wt-title { font-size: 30rpx; font-weight: 800; margin-top: 32rpx; }
+.wt-sub { font-size: 22rpx; color: #9CA3AF; margin-top: 12rpx; line-height: 1.7; text-align: center; }
+.wt-early {
+  margin-top: 36rpx; font-size: 26rpx; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #6366F1, #4F46E5); border-radius: 999rpx; padding: 20rpx 64rpx;
+  box-shadow: 0 12rpx 28rpx rgba(79, 70, 229, .3);
+}
+.wt-back { margin-top: 24rpx; font-size: 24rpx; color: #9CA3AF; }
+
+/* 回看浮层（只读） */
+.peek-mask {
+  position: fixed; inset: 0; background: rgba(20, 22, 30, .55); z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+}
+.peek-card {
+  width: 76%; background: #fff; border-radius: 40rpx; padding: 52rpx 44rpx 40rpx;
+  text-align: center; position: relative;
+}
+.peek-stamp {
+  position: absolute; top: -24rpx; right: -20rpx; font-size: 22rpx; font-weight: 800;
+  color: #059669; background: #D1FAE5; border-radius: 999rpx; padding: 10rpx 24rpx; letter-spacing: 4rpx;
+}
+.pw { display: block; font-size: 68rpx; font-weight: 700; color: #111827; }
+.pm { display: block; font-size: 32rpx; color: #4B5563; margin-top: 16rpx; }
+.peek-tip { display: block; font-size: 21rpx; color: #9CA3AF; margin-top: 28rpx; }
+
+/* --- 频度小点 / 音节着色 / 易混词（与学习页同一套克制处理） --- */
+.fw-frq { display: flex; align-items: center; gap: 8rpx; margin-bottom: 14rpx; }
+.fw-frq-dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: #C7CBD9; }
+.fw-frq-dot.frq-1 { background: #4F46E5; }
+.fw-frq-dot.frq-2 { background: #A5B4FC; }
+.fw-frq-dot.frq-3 { background: #C7CBD9; }
+.fw-frq text { font-size: 20rpx; color: #9CA3AF; letter-spacing: 2rpx; }
+.fph-syl { margin-top: 10rpx; font-size: 26rpx; font-family: Georgia, 'Times New Roman', serif; }
+.fph-syl .syl-a { color: #4F46E5; }
+.fph-syl .syl-b { color: #A5B4FC; }
+.fph-syl .syl-sep { color: #C7CBD9; margin: 0 6rpx; }
+.fb-cf { margin-top: 18rpx; padding-top: 14rpx; border-top: 1rpx solid #F1F2F8; width: 100%; text-align: left; }
+.fb-cf-label { font-size: 20rpx; color: #9CA3AF; letter-spacing: 2rpx; margin-right: 12rpx; }
+.fb-cf-item { font-size: 22rpx; color: #6B7280; margin-right: 18rpx; }
+.fb-cf-brief { color: #B6BCC9; }
+.theme-dark .fw-frq text, .theme-dark .fb-cf-label { color: var(--color-text-hint); }
+.theme-dark .fb-cf { border-top-color: var(--color-divider); }
+.theme-dark .fb-cf-item { color: var(--color-text-secondary); }
+.theme-dark .fph-syl .syl-a { color: #8B93F8; }
+.theme-dark .fph-syl .syl-b { color: #4F46E5; }
+@media (min-width: 768px) {
+  .fw-frq { margin-bottom: 7px; }
+  .fw-frq-dot { width: 6px; height: 6px; }
+  .fw-frq text { font-size: 10px; }
+  .fph-syl { font-size: 13px; margin-top: 5px; }
+  .fb-cf { margin-top: 9px; padding-top: 7px; }
+  .fb-cf-label { font-size: 10px; }
+  .fb-cf-item { font-size: 11px; }
+}
+
+/* 夜间模式 */
+.theme-dark .st-hairline { background: #3A3B44; }
+.theme-dark .st-dot { box-shadow: 0 0 0 8rpx rgba(139, 147, 248, .18); }
+.theme-dark .st-meta { color: var(--color-text-hint); }
+.theme-dark .deck-under { background: #2B2C34; }
+.theme-dark .deck-under.u2 { background: #33343D; }
+.theme-dark .prev-arrow { background: #33343D; }
+.theme-dark .notch { background: #26272F; border-color: #3A3B44; }
+.theme-dark .notch.passed { background: #8B93F8; border-color: #8B93F8; }
+.theme-dark .act-no { background: #26272F; color: var(--color-text-hint); border-color: #3A3B44; }
+.theme-dark .peek-card { background: #26272F; }
+.theme-dark .pw { color: var(--color-text); }
+.theme-dark .pm { color: var(--color-text-secondary); }
+.theme-dark .wt-dial { border-color: var(--color-border); border-top-color: #8B93F8; }
+.theme-dark .wt-time, .theme-dark .wt-title { color: var(--color-text); }
+
+/* 平板（≥768px）：直接用 concept 的 px 原值 */
+@media (min-width: 768px) {
+  .st-top { padding: 18px 22px 0; }
+  .st-hairline { height: 3px; border-radius: 2px; }
+  .st-dot { width: 9px; height: 9px; box-shadow: 0 0 0 4px rgba(79, 70, 229, .15); }
+  .st-meta { font-size: 11px; margin-top: 7px; }
+  .deck-zone { padding: 0 26px; }
+  .deck-under, .flashcard { width: 300px; height: 370px; }
+  .deck-under { border-radius: 22px; }
+  .deck-under.u1 { transform: translate(7px, 9px) rotate(2.4deg); }
+  .deck-under.u2 { transform: translate(-6px, 16px) rotate(-2.8deg); }
+  .fc-face { border-radius: 22px; padding: 30px 26px 22px; }
+  .fc-face.fc-back { padding-top: 34px; }
+  .notch { width: 16px; height: 16px; left: -8px; top: 26px; border-width: 1.5px; }
+  .prev-arrow { width: 28px; height: 28px; top: 12px; left: 12px; }
+  .prev-arrow-icon { width: 13px; height: 13px; }
+  .fw { font-size: 54px; } .fw-mid { font-size: 46px; } .fw-long { font-size: 38px; }
+  .fph { font-size: 15px; margin-top: 10px; }
+  .fspk { width: 30px; height: 30px; margin-top: 14px; }
+  .fspk-icon { width: 15px; height: 15px; }
+  .fhint { font-size: 10.5px; bottom: 18px; }
+  .fb-tag { font-size: 10px; padding: 3px 10px; border-radius: 6px; letter-spacing: 2px; }
+  .fb-mean { font-size: 23px; margin-top: 12px; }
+  .fb-ety { font-size: 11px; margin-top: 6px; }
+  .fb-ex { font-size: 12.5px; padding: 11px 13px; border-radius: 12px; margin-top: 14px; }
+  .fb-ex-zh, .fb-ex-toggle { font-size: 11px; }
+  .fb-tools { gap: 8px; margin-top: 12px; }
+  .fb-tool { font-size: 11px; border-radius: 10px; padding: 8px 2px; gap: 5px; }
+  .fb-tool-icon { width: 12px; height: 12px; }
+  .fb-hint { font-size: 10px; bottom: 12px; }
+  .fly-label .ok, .fly-label .no { font-size: 22px; letter-spacing: 6px; padding: 12px 26px; border-radius: 16px; }
+  .st-actions { height: 104px; gap: 14px; padding: 0 26px; }
+  .act-no, .act-ok { height: 56px; border-radius: 28px; font-size: 16px; }
+  .act-ok-icon { width: 15px; height: 15px; }
+  .peek-card { border-radius: 20px; padding: 26px 22px 20px; }
+  .pw { font-size: 34px; } .pm { font-size: 16px; } .peek-tip { font-size: 10.5px; }
+  .wt-zone { padding: 0 30px 40px; }
+  .wt-dial { width: 120px; height: 120px; border-width: 7px; }
+  .wt-time { font-size: 22px; } .wt-title { font-size: 15px; margin-top: 16px; }
+  .wt-sub { font-size: 11px; } .wt-early { font-size: 13px; padding: 10px 32px; margin-top: 18px; }
+  .wt-back { font-size: 12px; margin-top: 12px; }
+}

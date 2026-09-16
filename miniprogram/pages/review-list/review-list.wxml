@@ -1,111 +1,74 @@
 <view class="page {{themeClass}}" style="padding-bottom: {{tabBarPad}}px;">
 
-  <!-- 顶部总览栏 -->
-  <view class="overview-bar" wx:if="{{!isEmpty}}">
-    <view class="ov-left">
-      <text class="ov-title">复习任务</text>
-      <text class="ov-sub" wx:if="{{totalDueCount > 0}}">{{totalDueCount}} 份待复习 · 共 {{totalWords}} 词</text>
-      <text class="ov-sub" wx:else>暂无到期任务，下方为即将到期</text>
-    </view>
-    <text class="ov-bank" wx:if="{{bankName}}">{{bankName}}</text>
-  </view>
-
-  <!-- ★ 标记词入口：独立于复习任务（词库已学完、无复习任务也能用） -->
-  <view class="marked-entries" wx:if="{{markedCount > 0}}">
-    <!-- 复习难词本（点击弹出选份/排序配置） -->
-    <view class="marked-entry" bindtap="onMarkedReview">
-      <image class="icon-repl me-icon" src="/images/icons/pin.png" mode="aspectFit" />
-      <text class="me-text">复习难词本</text>
-      <text class="me-count">共{{markedCount}}个</text>
-      <text class="me-arrow">›</text>
-    </view>
-
-    <!-- 难词本组成词本：重新走完整 7 遍复习 -->
-    <view class="marked-entry marked-bank-entry" bindtap="onMarkedBankStart">
-      <image class="icon-repl me-icon" src="/images/icons/refresh.png" mode="aspectFit" />
-      <text class="me-text">难词本组成词本 · 重新 7 遍</text>
-      <text class="me-count">第1遍重新开始</text>
-      <text class="me-arrow">›</text>
+  <!-- ★ concept v4：顶部一条行程发丝线 + 概览（原"顶部总览栏"） -->
+  <view class="rl-top" wx:if="{{!isEmpty}}">
+    <view class="rl-hair"></view>
+    <view class="rl-meta">
+      <text wx:if="{{totalDueCount > 0}}">{{totalDueCount}} 份待复习 · 共 {{totalWords}} 词</text>
+      <text wx:else>暂无到期 · 下面是要等的</text>
+      <text class="rl-bank" wx:if="{{bankName}}">{{bankName}}</text>
     </view>
   </view>
 
-  <!-- ★ 自主复习：已学满七遍的份，不再统一定时调度，任选一份随时复习 -->
-  <view class="free-panel" wx:if="{{freeParts.length > 0}}">
-    <view class="free-head">
-      <text class="free-title">自主复习</text>
-      <text class="free-sub">已学满七遍 · 不限时间，任选一份巩固（共{{freeTotal}}词）</text>
+  <!-- ★ 难词本入口（细卡两条，独立于复习任务） -->
+  <view class="rl-sec" wx:if="{{markedCount > 0}}">
+    <view class="rl-item pressable" hover-class="hv-press" bindtap="onMarkedReview">
+      <image class="icon-repl rl-ic" src="/images/icons/pin.png" mode="aspectFit" />
+      <view class="rl-body">
+        <text class="rl-name">复习难词本</text>
+        <text class="rl-sub">共 {{markedCount}} 个 · 可以先选份与顺序</text>
+      </view>
+      <text class="rl-arrow">›</text>
     </view>
-    <view class="free-part-grid">
-      <view class="free-part"
+    <view class="rl-item pressable" hover-class="hv-press" bindtap="onMarkedBankStart">
+      <image class="icon-repl rl-ic" src="/images/icons/refresh.png" mode="aspectFit" />
+      <view class="rl-body">
+        <text class="rl-name">难词本组成词本</text>
+        <text class="rl-sub">从第 1 遍重新走完整 7 遍</text>
+      </view>
+      <text class="rl-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ★ 自主复习：胶囊（已学满七遍，不限时间，任选一份） -->
+  <view class="rl-sec" wx:if="{{freeParts.length > 0}}">
+    <text class="rl-sec-t">自主复习 · 已学满七遍，任选一份巩固（共 {{freeTotal}} 词）</text>
+    <view class="rl-pills">
+      <text class="rl-pill pressable" hover-class="hv-press"
             wx:for="{{freeParts}}" wx:key="part"
-            data-part="{{item.part}}" bindtap="onFreePartTap"
-            hover-class="free-part-hover" hover-stay-time="60">
-        <text class="free-part-name">第 {{item.part}} 份</text>
-        <text class="free-part-count">{{item.count}} 词</text>
+            data-part="{{item.part}}" bindtap="onFreePartTap">第 {{item.part}} 份 · {{item.count}} 词</text>
+    </view>
+  </view>
+
+  <!-- ★ 复习任务：一份一条（左侧发丝线 + 节点，右侧去复习） -->
+  <view class="rl-sec" wx:if="{{!isEmpty}}">
+    <text class="rl-sec-t">选一份开始复习</text>
+    <view class="rl-line-wrap">
+      <view class="rl-line"></view>
+      <view class="rl-task pressable" hover-class="hv-press"
+            wx:for="{{cards}}" wx:key="key"
+            data-key="{{item.key}}" bindtap="onCardTap">
+        <view class="rl-node {{item.passed ? 'on' : (item.isReviewed ? 'done' : 'off')}}"></view>
+        <view class="rl-task-row">
+          <text class="rl-task-name">第 {{item.part}} 份 · {{item.label}}</text>
+          <text class="rl-task-count">{{item.count}} 词</text>
+        </view>
+        <text class="rl-task-sub" wx:if="{{item.passed}}">已到期 · 现在可以复习 · 约 {{item.estMinutes}} 分钟</text>
+        <text class="rl-task-sub" wx:elif="{{item.isReviewed}}">本次已完成 · 约 {{item.estMinutes}} 分钟</text>
+        <text class="rl-task-sub" wx:else>{{item.timeStr}} · 约 {{item.estMinutes}} 分钟</text>
+        <view class="rl-bar"><view class="rl-bar-i" style="width: {{item.progress}}%"></view></view>
+        <text class="rl-go" wx:if="{{item.passed}}">去复习 →</text>
+        <text class="rl-go-wait" wx:else>{{item.isReviewed ? '本次已完成' : '还没到点'}}</text>
       </view>
     </view>
   </view>
 
-  <!-- 卡片列表 -->
-  <view class="card-list" wx:if="{{!isEmpty}}">
-    <view
-      class="r-card {{item.passed ? 'due' : 'reviewed'}}"
-      wx:for="{{cards}}"
-      wx:key="key"
-      data-key="{{item.key}}"
-      bindtap="onCardTap"
-      hover-class="r-card-hover"
-      hover-stay-time="80"
-    >
-      <!-- 左侧色条（仅未复习时显示） -->
-      <view class="r-card-stripe" wx:if="{{item.passed}}"></view>
-
-      <!-- 顶部行：份数标题 + 状态标签 -->
-      <view class="r-card-header">
-        <view class="r-card-title-wrap">
-          <text class="r-card-title">第 {{item.part}} 份</text>
-          <text class="r-card-stage">{{item.label}}</text>
-        </view>
-        <view class="r-tag {{item.isReviewed ? 'tag-done' : 'tag-due'}}">
-          <text class="r-tag-dot" wx:if="{{!item.isReviewed}}"></text>
-          <text class="r-tag-text">{{item.isReviewed ? '已复习' : '未复习'}}</text>
-        </view>
-      </view>
-
-      <!-- 中部：进度信息 + 进度条 -->
-      <view class="r-card-mid">
-        <view class="r-card-progress-info">
-          <text class="r-progress-text">{{item.count}} 词</text>
-          <text class="r-progress-sep">·</text>
-          <text class="r-progress-time">⏱ 预计 {{item.estMinutes}} 分钟</text>
-          <text class="r-progress-time" wx:if="{{!item.passed}}"> · {{item.timeStr}}</text>
-        </view>
-        <view class="r-progress-bar">
-          <view class="r-progress-fill {{item.passed ? 'fill-due' : 'fill-done'}}"
-                style="width: {{item.progress}}%"></view>
-        </view>
-      </view>
-
-      <!-- 底部行：状态描述 + 箭头 -->
-      <view class="r-card-foot">
-        <text class="r-foot-hint {{item.passed ? 'hint-due' : 'hint-done'}}">
-          {{item.passed ? '现在可以复习' : '已完成本次复习'}}
-        </text>
-        <text class="r-foot-arrow">›</text>
-      </view>
-    </view>
-
-  </view>
-
-  <!-- 空状态卡片 -->
-  <view class="empty-card" wx:if="{{isEmpty}}">
-    <view class="empty-illustration">
-      <text class="empty-emoji">🎉</text>
-      <view class="empty-ring"></view>
-    </view>
-    <text class="empty-title">全部复习完成！</text>
-    <text class="empty-desc">继续保持，记忆正在巩固中</text>
-    <view class="empty-btn" bindtap="onGoBack">返回首页</view>
+  <!-- 空态：无 emoji -->
+  <view class="rl-empty" wx:if="{{isEmpty}}">
+    <view class="rl-empty-dial"></view>
+    <text class="rl-empty-t">全部复习完成</text>
+    <text class="rl-empty-d">记忆正在巩固中，明天再见</text>
+    <text class="rl-empty-btn pressable" hover-class="hv-press" bindtap="onGoBack">返回首页</text>
   </view>
 
   <!-- ★ 难词本组成词本：份数选择 -->

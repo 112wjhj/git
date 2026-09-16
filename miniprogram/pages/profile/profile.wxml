@@ -1,65 +1,66 @@
 <view class="page {{themeClass}}" style="padding-bottom: {{tabBarPad}}px;">
 
-  <!-- ===== 顶部问候区 ===== -->
-  <view class="greeting">
-    <text class="greeting-date">{{greetingDate}}</text>
-    <text class="greeting-text">{{greetingText}}</text>
-  </view>
-
-  <!-- ===== 打卡主卡：连续天数 + 今日状态一眼可见（点卡看详情弹层） ===== -->
-  <view class="checkin-hero pressable" hover-class="hv-press" bindtap="onOpenStreakDetail">
-    <view class="ch-fire">
-      <text class="ch-fire-emoji">🔥</text>
-    </view>
-    <view class="ch-info">
-      <view class="ch-num-row">
-        <text class="ch-num">{{streakDays}}</text>
-        <text class="ch-unit">天</text>
-      </view>
-      <text class="ch-label">连续打卡</text>
-    </view>
-    <view class="ch-right">
-      <view class="ch-today {{checkedInToday ? 'ok' : 'go'}}" catchtap="onTodayTap">
-        {{checkedInToday ? '今日已打卡 ✓' : '去打卡'}}
-      </view>
-      <text class="ch-right-sub" wx:if="{{!checkedInToday}}">学一组就打卡</text>
+  <!-- ★ concept v4：顶部是月份导航（"今日已打卡"这类状态播报已全部删除） -->
+  <view class="rw-top">
+    <text class="rw-eyebrow">记 忆 环</text>
+    <view class="rw-nav">
+      <text class="rw-nav-btn pressable" hover-class="hv-press" catchtap="onPrevMonth">‹</text>
+      <text class="rw-nav-title">{{calendarMonth}} 月</text>
+      <text class="rw-nav-btn pressable" hover-class="hv-press" catchtap="onNextMonth">›</text>
     </view>
   </view>
 
-  <!-- ===== 打卡搭子横条 ===== -->
-  <view class="duo-band pressable" hover-class="hv-press" bindtap="onGoTeam">
-    <image class="icon-repl db-icon" src="/images/icons/team.png" mode="aspectFit" />
-    <text class="db-title">打卡搭子</text>
-    <text class="db-desc">{{hasTeam ? '搭子连续 ' + (teamStreak || 0) + ' 天' : '未组队 · 找个搭子一起坚持'}}</text>
-    <text class="db-action">{{hasTeam ? '查看 ›' : '去组队 ›'}}</text>
+  <!-- ===== 本月记忆环：Canvas 2D 画真圆弧（一段 ctx.arc，不是拼接）+ 环心连续天数 ===== -->
+  <view class="rw-ring-wrap">
+    <view class="rw-ring">
+      <!-- ★ 一圈真圆环：按当月天数均分成 N 段（1~30/31 号），每段 = 一天；打卡了亮、没打卡是暗底 -->
+      <view class="rw-pie" style="background: {{ringGradient}}" catchtap="onRingTap"></view>
+      <!-- 今天：弧上的发光点 -->
+      <block wx:for="{{calendarData.days}}" wx:key="index">
+        <view class="rw-seg" wx:if="{{item.isToday}}" style="transform: rotate({{(item.day - 0.5) * 360 / ringTotal}}deg);">
+          <view class="rw-glow"></view>
+        </view>
+      </block>
+      <view class="rw-hole"></view>
+      <view class="rw-center pressable" hover-class="hv-press" catchtap="onOpenStreakDetail">
+        <view class="rw-center-row">
+          <text class="rw-fire-emoji">🔥</text>
+          <text class="rw-num">{{streakDays}}</text>
+          <text class="rw-unit">天</text>
+        </view>
+        <text class="rw-center-lb">连续打卡</text>
+      </view>
+    </view>
+  </view>
+  <view class="rw-monthline">{{calendarMonth}} 月 · 学了 <text class="hl">{{ringMonthDays}}</text> 天 · 补签 {{makeupInfo.makeupCountThisMonth || 0}} · 点环上任一天看详情</view>
+
+  <!-- ===== 注脚一行三格：待复习 / 搭子打卡 / AI 学习报告 ===== -->
+  <view class="rw-cells">
+    <view class="rw-cell pressable" hover-class="hv-press" catchtap="onGoReviewList">
+      <text class="rw-cell-b">{{dueReviewCount}} 词</text><text class="rw-cell-s">待复习</text>
+    </view>
+    <view class="rw-cell pressable" hover-class="hv-press" bindtap="onGoTeam">
+      <text class="rw-cell-b">{{hasTeam ? teamStreak + ' 天' : '未组队'}}</text><text class="rw-cell-s">搭子打卡</text>
+    </view>
+    <view class="rw-cell pressable" hover-class="hv-press" bindtap="onGoReport">
+      <text class="rw-cell-b">报告</text><text class="rw-cell-s">AI 学习报告</text>
+    </view>
   </view>
 
-  <!-- ===== 成长推荐：AI 学习报告 + 个性化推荐 ===== -->
-  <view class="rec-card" bindtap="onGoReport">
-    <view class="rec-main">
-      <image class="btn-icon rec-icon" src="/images/icons/chart.png" mode="aspectFit" />
-      <view class="rec-text">
-        <text class="rec-title">成长推荐</text>
-        <text class="rec-desc">AI 学习报告 · 本月学习总结</text>
-      </view>
-      <text class="rec-arrow">›</text>
+  <!-- ===== 下一本推荐（进度并进这一条；「成长推荐」由上面的 AI 学习报告涵盖，不再单列） ===== -->
+  <view class="rw-rec pressable" hover-class="hv-press" wx:if="{{recCard}}" catchtap="onGoSuggestedBank" data-bankid="{{recCard.suggestedBankId}}">
+    <image class="btn-icon rw-rec-ic" src="/images/icons/library.png" mode="aspectFit" />
+    <view class="rw-rec-body">
+      <text class="rw-rec-name">下一本推荐 · {{recCard.suggestedBankName}}</text>
+      <text class="rw-rec-sub">{{recCard.suggestedCount}} 词 · 未开始</text>
     </view>
-    <view class="rec-tips" wx:if="{{dueReviewCount > 0 || recCard}}">
-      <view class="rec-tip" wx:if="{{dueReviewCount > 0}}" catchtap="onGoReviewList">
-        <text class="rec-tip-text">{{dueReviewCount}} 个单词待复习</text>
-        <text class="rec-tip-action">去复习 ›</text>
-      </view>
-      <view class="rec-tip" wx:if="{{recCard}}" catchtap="onGoSuggestedBank" data-bankid="{{recCard.suggestedBankId}}">
-        <text class="rec-tip-text">推荐下一本「{{recCard.suggestedBankName}}」{{recCard.suggestedCount}}词</text>
-        <text class="rec-tip-action">去看看 ›</text>
-      </view>
-    </view>
+    <text class="rw-rec-go">去看看 ›</text>
   </view>
 
   <!-- ★「当前学习词库」卡片和「N 个单词等待复习」提示已移除（与下方全部词库进度/成长推荐重复） -->
 
-  <!-- 所有词库列表 -->
-  <view class="section" wx:if="{{bankList.length > 0}}">
+  <!-- ★「全部词库进度」按需求移除（进度信息不在此页体现） -->
+  <view class="section" wx:if="{{false}}">
     <view class="section-title"><image class="btn-icon" src="/images/icons/library.png" mode="aspectFit" />全部词库进度</view>
     <view class="bank-list">
       <view

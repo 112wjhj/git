@@ -1,31 +1,13 @@
 <view class="page {{themeClass}}">
-    <view class="top-info-area {{topHidden ? 'top-info-hidden' : ''}}">
-  <!-- ★ 状态带（方案A）：阶段一行 + 进度一行，信息收敛 -->
-  <view class="status-band">
-    <view class="status-row">
-      <view class="status-left">
-        <text class="stage-chip">{{phaseLabel}}</text>
-        <text class="stage-name">{{stageTitle}}</text>
-      </view>
-      <view class="status-right">
-        <view class="cd-row">
-          <image class="icon-repl cd-icon" src="/images/icons/clock.png" mode="aspectFit" />
-          <text class="cd-text">{{countdownText}}</text>
-        </view>
-        <text class="total-text">总 {{totalTimeText}}</text>
-      </view>
+  <!-- ★ concept v4 定稿：顶部只有一条"行程发丝线"，倒计时/总计时/收起钮刻意移除 -->
+  <view class="st-top">
+    <view class="st-hairline">
+      <view class="st-dot" style="left: {{globalProgress}}%"></view>
     </view>
-    <view class="prow">
-      <view class="pbar"><view class="pfill" style="width: {{globalProgress}}%"></view></view>
-      <text class="pcount">{{wordIndex}}/{{localTotal}}</text>
-      <view class="top-toggle pressable" hover-class="hv-press" bindtap="onToggleTopHide">
-        <image class="icon-repl toggle-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />
-      </view>
+    <view class="st-meta">
+      <text>{{wordStageLabel}} · {{phaseLabel}}</text>
+      <text>{{wordIndex + 1}} / {{localTotal}}</text>
     </view>
-  </view>
-  </view>
-  <view class="top-restore-btn pressable" hover-class="hv-press" bindtap="onToggleTopHide" wx:if="{{topHidden}}">
-    <image class="icon-repl toggle-icon toggle-up" src="/images/icons/arrow-left.png" mode="aspectFit" />
   </view>
 
 <wxs module="sy">
@@ -36,109 +18,112 @@
     module.exports = { split: split };
   </wxs>
 
-  <!-- 单词卡片 -->
-  <scroll-view class="card-area" scroll-y wx:if="{{!showFinish}}">
-    <view class="card-area-inner" wx:if="{{currentWord}}">
-    <view class="word-stage word-swap {{swapDir === 'prev' ? 'word-swap-prev' : 'word-swap-next'}}" wx:for="{{[currentWord]}}" wx:key="id">
-      <!-- ★ 频度徽章（词上方小徽章） -->
-      <view class="frq-chip frq-{{currentWord.frq}}" wx:if="{{currentWord.frq}}">
-        {{currentWord.frq === 1 ? '高频' : currentWord.frq === 2 ? '中频' : '低频'}}
-      </view>
-      <view class="word-main pressable" hover-class="word-press" bindtap="onPlaySound">
-        <text class="word-text {{currentWord.word.length > 11 ? 'sz-long' : (currentWord.word.length > 8 ? 'sz-mid' : '')}}">{{currentWord.word}}</text>
-        <image class="icon-repl word-sound-icon" src="/images/icons/speaker.png" mode="aspectFit" />
-      </view>
-      <!-- ★ 音标 + 音节划分：同一行（左音标、右音节） -->
-      <view class="pron-row">
-        <view class="word-phonetic">{{currentWord.phonetic}}</view>
-        <view class="word-syllables" wx:if="{{currentWord.syllables}}">
-          <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
-            <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
-            <text class="syl-dot" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
-          </block>
-        </view>
-      </view>
-      <!-- 释义隐藏开关 -->
-      <view wx:if="{{showMeaning}}" class="meaning-card meaning-swap-in">
-        <view class="word-meaning">{{currentWord.meaning}}</view>
-        <!-- ★ 词根：灰色小字一行（弱化，不抢释义） -->
-        <view class="etymology-row" wx:if="{{currentWord.etymology}}">
-          <text class="ety-label">词根</text>
-          <text class="ety-text">{{currentWord.etymology.r}}{{currentWord.etymology.m ? ' · ' + currentWord.etymology.m : ''}}</text>
-        </view>
-        <!-- ★ 例句：默认英文一行，点击展开中文翻译 -->
-        <view class="word-example" wx:if="{{exampleEn}}" bindtap="onToggleExample">
-          <view class="example-label"><image class="icon-repl example-icon" src="/images/icons/chat.png" mode="aspectFit" />例句<text class="dict-tag">{{exampleFromBank ? '真题例句' : '词典原句'}}</text></view>
-          <text class="example-en">{{exampleEn}}</text>
-          <text class="example-zh" wx:if="{{exampleZhShown}}">{{exampleZh}}</text>
-          <text class="example-toggle" wx:else>{{exampleZh ? '点击展开翻译' : ''}}</text>
-        </view>
-        <!-- ★ 相似词小标签（例句后独立区，视线看完例句再辨析，不挤词根） -->
-        <view class="cf-tags" wx:if="{{confusables.length > 0}}">
-          <text class="cf-label">易混词</text>
-          <block wx:for="{{confusables}}" wx:key="word">
-            <text class="cf-tag"><text class="cf-tag-word">{{item.word}}</text> <text class="cf-tag-brief">{{item.brief}}</text></text>
-            <text class="cf-tag-sep" wx:if="{{index < confusables.length - 1}}"> </text>
-          </block>
-        </view>
-      </view>
-      <view wx:else class="meaning-hidden pressable" hover-class="hv-press" bindtap="onShowMeaning">
-        <text class="meaning-hint-text">点击显示释义</text>
-        <!-- ★ 已删除"释义虚化预览"：mask-image 在部分机型失效导致释义直接泄露，用户反馈"遮住了还露一行字" -->
-      </view>
-    </view>
-    </view>
-  </scroll-view>
+  <!-- ★ concept v4：卡片即物件（正面词 / 背面释义，左缘七个缺口 = 七遍进度，手势优先） -->
+  <view class="deck-zone" wx:if="{{!showFinish && currentWord}}">
+    <view class="deck-under u2"></view>
+    <view class="deck-under u1"></view>
 
-  <!-- ★ 激励文案（一行小字，贴近操作区） -->
-  <text class="study-tip" wx:if="{{studyTip && !showFinish}}">{{studyTip}}</text>
+    <!-- 作答飞出的结果章 -->
+    <view class="fly-label {{flyShow ? 'show' : ''}}">
+      <text class="{{flyOk ? 'ok' : 'no'}}">{{flyOk ? '记住了' : '不熟'}}</text>
+    </view>
 
-  <!-- ★ 工具条（方案A）：难词本 / AI 造句 / 单词详解 收敛为一行 -->
-  <view class="tools-row" wx:if="{{!showFinish}}">
-    <view class="tool {{currentWord.marked ? 'on' : ''}} pressable" hover-class="hv-press" bindtap="onToggleMark">
-      <image class="icon-repl tool-icon" src="/images/icons/tag.png" mode="aspectFit" />
-      <text class="tool-label">难词本</text>
-    </view>
-    <block wx:if="{{!isArticleVip}}">
-      <view class="tool locked pressable" wx:if="{{!aiBtnHidden}}" hover-class="hv-press" bindtap="onLockedAiBtnTap">
-        <view class="tool-inner">
-          <image class="icon-repl tool-icon" src="/images/icons/lock.png" mode="aspectFit" />
-          <text class="tool-label">AI 造句</text>
+    <view class="flashcard {{flipped ? 'flipped' : ''}}"
+          style="{{dragStyle}}"
+          bindtap="onFlipCard"
+          bindtouchstart="onCardTouchStart"
+          bindtouchmove="onCardTouchMove"
+          bindtouchend="onCardTouchEnd">
+
+      <view class="fc-inner">
+        <!-- ===== 正面：词 ===== -->
+        <view class="fc-face fc-front">
+          <view class="notch {{item.p ? 'passed' : ''}}" wx:for="{{notches}}" wx:key="i" style="margin-top: {{item.i * 88}}rpx"></view>
+          <view class="prev-arrow pressable" hover-class="hv-press" catchtap="onPeekPrev">
+            <image class="icon-repl prev-arrow-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />
+          </view>
+          <view class="fw-frq" wx:if="{{currentWord.frq}}">
+            <view class="fw-frq-dot frq-{{currentWord.frq}}"></view>
+            <text>{{currentWord.frq === 1 ? '高频' : currentWord.frq === 2 ? '中频' : '低频'}}</text>
+          </view>
+          <text class="fw {{currentWord.word.length > 11 ? 'fw-long' : (currentWord.word.length > 8 ? 'fw-mid' : '')}}">{{currentWord.word}}</text>
+          <text class="fph" wx:if="{{currentWord.phonetic}}">{{currentWord.phonetic}}</text>
+          <!-- 音节着色：两级靛蓝，衬线 -->
+          <view class="fph-syl" wx:if="{{currentWord.syllables}}">
+            <block wx:for="{{sy.split(currentWord.syllables)}}" wx:for-item="part" wx:for-index="idx" wx:key="idx">
+              <text class="syl-{{idx % 2 === 0 ? 'a' : 'b'}}">{{part}}</text>
+              <text class="syl-sep" wx:if="{{idx < sy.split(currentWord.syllables).length - 1}}">·</text>
+            </block>
+          </view>
+          <view class="fspk pressable" hover-class="hv-press" catchtap="onPlaySound">
+            <image class="icon-repl fspk-icon" src="/images/icons/speaker.png" mode="aspectFit" />
+          </view>
+          <text class="fhint">轻点翻面 · 左右滑动作答</text>
         </view>
-        <view class="tool-x" catchtap="onHideAiBtn">✕</view>
+
+        <!-- ===== 背面：释义 + 例句 + 三个功能钮（翻面即现） ===== -->
+        <view class="fc-face fc-back">
+          <view class="notch {{item.p ? 'passed' : ''}}" wx:for="{{notches}}" wx:key="i" style="margin-top: {{item.i * 88}}rpx"></view>
+          <view class="prev-arrow pressable" hover-class="hv-press" catchtap="onPeekPrev">
+            <image class="icon-repl prev-arrow-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />
+          </view>
+          <text class="fb-tag">背面</text>
+          <text class="fb-mean">{{currentWord.meaning}}</text>
+          <text class="fb-ety" wx:if="{{etyText}}">{{etyText}}</text>
+          <view class="fb-ex" wx:if="{{exampleEn}}">
+            <text class="fb-ex-en">{{exampleEn}}</text>
+            <text class="fb-ex-zh" wx:if="{{exampleZhShown}}">{{exampleZh}}</text>
+            <view class="fb-ex-toggle pressable" wx:elif="{{exampleZh}}" catchtap="onToggleExample">点击展开翻译</view>
+          </view>
+          <!-- 易混词：一条细线下方一行小字（不做彩色标签） -->
+          <view class="fb-cf" wx:if="{{confusables.length > 0}}">
+            <text class="fb-cf-label">易混</text>
+            <text class="fb-cf-item" wx:for="{{confusables}}" wx:key="word">{{item.word}}<text class="fb-cf-brief" wx:if="{{item.brief}}"> {{item.brief}}</text></text>
+          </view>
+          <view class="fb-tools">
+            <view class="fb-tool {{currentWord.marked ? 'on' : ''}} pressable" hover-class="hv-press" catchtap="onToggleMark">
+              <image class="icon-repl fb-tool-icon" src="/images/icons/tag.png" mode="aspectFit" />
+              <text>难词本</text>
+            </view>
+            <view class="fb-tool pressable" wx:if="{{!isArticleVip}}" hover-class="hv-press" catchtap="onLockedAiBtnTap">
+              <image class="icon-repl fb-tool-icon" src="/images/icons/lock.png" mode="aspectFit" />
+              <text>AI 造句</text>
+            </view>
+            <view class="fb-tool pressable" wx:else hover-class="hv-press" catchtap="onMarkForSentence">
+              <image class="icon-repl fb-tool-icon" src="/images/icons/pen.png" mode="aspectFit" />
+              <text>{{aiSentenceWords.length > 0 ? '造句 · ' + aiSentenceWords.length : 'AI 造句'}}</text>
+            </view>
+            <!-- ★ 补回"生成"入口（原在工具条上，搬进卡背后丢了） -->
+            <view class="fb-tool fb-tool-go pressable" wx:if="{{aiSentenceWords.length > 0}}" hover-class="hv-press" catchtap="onOpenSentenceSelect">
+              <text>生成 {{aiSentenceWords.length}} 词</text>
+            </view>
+            <view class="fb-tool {{detailMarked ? 'on' : ''}} pressable" hover-class="hv-press" catchtap="onMarkForDetail">
+              <image class="icon-repl fb-tool-icon" src="/images/icons/book.png" mode="aspectFit" />
+              <text>详解{{detailMarkedCount > 0 ? ' · ' + detailMarkedCount : ''}}</text>
+            </view>
+          </view>
+          <text class="fb-hint">拖拽作答 · 或点下方按钮</text>
+        </view>
       </view>
-      <view class="tool tool-mini pressable" wx:else hover-class="hv-press" catchtap="onShowAiBtn">
-        <image class="icon-repl tool-icon" src="/images/icons/lock.png" mode="aspectFit" />
-      </view>
-    </block>
-    <view class="tool tool-split {{aiSentenceWords.length > 0 ? 'ready' : ''}}" wx:else>
-      <view class="ts-main pressable" hover-class="hv-press" bindtap="onMarkForSentence">
-        <image class="icon-repl tool-icon" src="/images/icons/pen.png" mode="aspectFit" />
-        <text class="tool-label">{{aiSentenceWords.length > 0 ? '造句' : 'AI 造句'}}</text>
-      </view>
-      <view class="ts-gen" wx:if="{{aiSentenceWords.length > 0}}" catchtap="onOpenSentenceSelect">
-        <text class="ts-gen-num">{{aiSentenceWords.length}}</text>生成
-      </view>
-    </view>
-    <view class="tool {{detailMarked ? 'on' : ''}} pressable" hover-class="hv-press" bindtap="onMarkForDetail">
-      <image class="icon-repl tool-icon" src="/images/icons/book.png" mode="aspectFit" />
-      <text class="tool-label">单词详解{{detailMarkedCount > 0 ? ' · ' + detailMarkedCount : ''}}</text>
     </view>
   </view>
 
-  <!-- 底部操作按钮：上一个 + 两段式结果控件（不熟 | 记住了） -->
-  <view class="bottom-bar" wx:if="{{!showFinish}}">
-    <view class="study-actions">
-      <view class="btn-prev pressable" hover-class="hv-press" bindtap="onPrevious">
-        <image class="icon-repl btn-prev-icon" src="/images/icons/arrow-left.png" mode="aspectFit" />
-      </view>
-      <view class="btn-outcome-split pressable" hover-class="hv-press-deep" hover-stay-time="80">
-        <view class="bos-no" catchtap="onUnfamiliar">不熟</view>
-        <view class="bos-yes" catchtap="onRemember">
-          记住了
-          <image class="icon-repl btn-check-icon" src="/images/icons/check.png" mode="aspectFit" />
-        </view>
-      </view>
+  <!-- ★ concept v4：作答区——翻面后才出现；按钮只是兜底，手势优先（上一个词改为卡面左上箭头回看） -->
+  <view class="st-actions {{flipped ? 'show' : ''}}" wx:if="{{!showFinish}}">
+    <view class="act-no pressable" hover-class="hv-press" catchtap="onAnswerNo">不熟</view>
+    <view class="act-ok pressable" hover-class="hv-press-deep" catchtap="onAnswerOk">
+      <text>记住了</text>
+      <image class="icon-repl act-ok-icon" src="/images/icons/check.png" mode="aspectFit" />
+    </view>
+  </view>
+
+  <!-- ★ 回看上一个词（只读，不重复计分） -->
+  <view class="peek-mask" wx:if="{{peekShow}}" bindtap="onClosePeek">
+    <view class="peek-card" catchtap="noop">
+      <text class="peek-stamp">已看过</text>
+      <text class="pw">{{peekWord.word}}</text>
+      <text class="pm">{{peekWord.meaning}}</text>
+      <text class="peek-tip">回看只读，不重复计分 · 点任意处返回</text>
     </view>
   </view>
 

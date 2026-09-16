@@ -34,6 +34,8 @@ Page({
     selectedMap: {},               // { word: true }
     selectedCount: 0,
     todayWords: [],                // 今日所学单词（倒序，含 word + firstStudyAt）
+    poolWords: [],                 // ★ 装饰词池（8 个中等长度词 + 散落布局坐标，不参与选择）
+    poolHeight: 0,                 // ★ 词池容器高度（rpx，按散落布局算出来）
     currentBankId: '',             // 当前词库ID（paywall 词库解锁用）
 
     // ===== 风格选择 =====
@@ -958,6 +960,32 @@ Page({
     return str.length > maxLen ? str.slice(0, maxLen) + '...' : str
   },
 
+  /** ★ concept v4 ③：进入「纸质阅读」页（纸面排版 + 标亮/收藏/朗读/复制全文，独立页面）
+   *   文章对象通过 storage 传递，避免 URL 长度限制
+   *   opts（可选，直接调用时传）：{ article, genre, fav } */
+  onOpenReadPage(opts) {
+    var article = (opts && opts.article) || this.data.article
+    if (!article || !article.paragraphs || !article.paragraphs.length) {
+      wx.showToast({ title: '还没有可阅读的文章', icon: 'none' })
+      return
+    }
+    var genre = (opts && opts.genre) || this.data.articleGenre || null
+    var fav = (opts && opts.fav !== undefined) ? !!opts.fav : !!this.data.isFavorited
+    try {
+      // 先清掉上一次的，避免读到旧文章
+      wx.removeStorageSync('qb_reading_article')
+      wx.setStorageSync('qb_reading_article', {
+        article: article,
+        // ★ 收藏需要"原始文章"（prepared 里没有 content/sentences，直接存会变 undefined）
+        rawArticle: this._rawArticle || article,
+        genre: genre,
+        isFavorited: fav,
+        canCopy: !!this.data.canCopyArticle   // ★ 复制全文仅开发版可用，随文章一起带过去
+      })
+    } catch (e) {}
+    wx.navigateTo({ url: '/pages/article-read/article-read' })
+  },
+
   /** ★ 从普通视图进入全屏阅读器（仅蜘蛛侠风格） */
   onOpenReaderFromView() {
     var genre = this.data.articleGenre || null
@@ -993,6 +1021,8 @@ Page({
       }
     }
     todayList.sort(function (a, b) { return (b.firstStudyAt || 0) - (a.firstStudyAt || 0) })
+    // ★ concept 定稿词池：散落悬浮词卡（位置/旋转/错峰动效在这里算好，wxml 只负责渲染）
+    var laidPool = this._layoutPool(todayList)
 
     // ★ 免费用户按钮状态：今日免费额度是否已用（决定"免费生成一篇" vs "分享解锁更多"）
     var freeUsedToday = false
@@ -1015,7 +1045,10 @@ Page({
       // ★ 保留用户已选词（不再无条件清空！之前生成成功后 _initData 会把 selectedMap 重置为空，导致二次生成"至少需要3个单词"）
       selectedMap: this.data.selectedMap || {},
       selectedCount: this.data.selectedCount || 0,
-      todayWords: todayList,        // ★ 今日所学单词（倒序）
+      todayWords: todayList,        // ★ 今日所学单词（完整列表，供词篮使用）
+      poolWords: laidPool.list,     // ★ 装饰词池（8 个中等长度词，带散落布局坐标）
+      poolHeight: laidPool.height,  // ★ 词池容器高度（按行数算出来）
+      poolHint: !wx.getStorageSync('ai_pool_hint_shown'),  // ★ 首次提示：点词卡=去选词页
       currentBankId: dataManager.getCurrentBankId() || ''  // ★ paywall 词库解锁用
     })
 
@@ -1031,6 +1064,79 @@ Page({
     }
 
     this._refreshHistory()
+  },
+
+  /** 简易确定性散列：同一个词每次得到同一个数 → 布局不会来回跳 */
+  _poolSeed(str) {
+    var h = 2166136261
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i)
+      h = (h * 16777619) >>> 0
+    }
+    return h
+  },
+
+  /** 显示宽度：中文/全角按 2 个字宽算，用于估算词卡宽度 */
+  _dispWidth(s) {
+    var w = 0
+    for (var i = 0; i < (s || '').length; i++) {
+      w += (s.charCodeAt(i) > 0x2e80 ? 2 : 1)
+    }
+    return w
+  },
+
+  /**
+   * ★ concept 定稿「词池」排版：散落悬浮的词卡
+   * 规则：不排成整齐网格 —— 行内间距随机、每行行首随机缩进 ±42rpx、
+   *       每张卡垂直抖动 ±11rpx、随机微旋转 -4°~+4°、宽度随词/释义长度变化。
+   * 确定性：用词本身做种子，同一批词每次渲染位置完全一致（不会跳动）。
+   * @returns {{ list: Array, height: number }} list 每项多出 poolLeft/poolTop/poolRot/poolW/poolDelay
+   */
+  _layoutPool(list) {
+    var out = []
+    if (!list || !list.length) return { list: out, height: 0 }
+    // ★ 这里只是"装饰"：只挑 8 个长度适中（4~9 个字母）的词摆出来，
+    //   不做任何选择交互 —— 真正的选词在「选词页」（更多单词 ›）
+    var medium = (list || []).filter(function (w) {
+      var pure = String(w.word || '').replace(/[^a-zA-Z]/g, '')
+      return pure.length >= 4 && pure.length <= 9
+    })
+    if (!medium.length) medium = list.slice()
+    list = medium.slice(0, 6)   // ★ 压缩：6 个就够撑起装饰
+    var maxW = 662      // rpx：750 - 页面左右各 44 内边距
+    var rowH = 104      // ★ 压缩后的行高基准（原来 124）
+    var x = 0
+    var row = 0
+    var maxH = 0
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i]
+      var word = it.word || ''
+      var meaning = it.meaning || ''
+      var seed = this._poolSeed(word + '#' + i)
+      // 词卡宽度：按"词长 / 释义长度"估算（词 15rpx·字、释义 10rpx·字，含内边距 56rpx）
+      var cw = 48 + Math.max(this._dispWidth(word) * 15, this._dispWidth(meaning) * 10)
+      cw = Math.max(140, Math.min(300, Math.round(cw)))
+      // 放不下 → 换行（行首随机缩进，制造不规则）
+      if (x > 0 && x + cw > maxW) {
+        x = Math.floor(seed % 42)
+        row++
+      }
+      var item = {
+        word: it.word,
+        meaning: it.meaning,
+        stage: it.stage,
+        firstStudyAt: it.firstStudyAt,
+        poolLeft: x,
+        poolTop: row * rowH + (Math.floor((seed >> 3) % 22) - 11),   // ±11rpx 垂直抖动
+        poolRot: ((seed >> 5) % 9) - 4,                              // -4°~+4°
+        poolW: cw,
+        poolDelay: (seed >> 7) % 2600                                // 浮动动画错峰 0~2.6s
+      }
+      out.push(item)
+      x += cw + 14 + Math.floor((seed >> 9) % 14)                    // 词间距也随机
+      if (item.poolTop + rowH > maxH) maxH = item.poolTop + rowH
+    }
+    return { list: out, height: maxH + 4 }
   },
 
   /**
@@ -1110,6 +1216,11 @@ Page({
    * 将完整已学单词列表和当前已选单词通过 globalData 传递
    */
   onOpenWordPicker() {
+    // ★ 进过一次选词页后，词池上的引导气泡永久消失
+    if (!wx.getStorageSync('ai_pool_hint_shown')) {
+      wx.setStorageSync('ai_pool_hint_shown', 1)
+      this.setData({ poolHint: false })
+    }
     var app = getApp()
     // 构建完整单词列表（含音标、释义、长词标记）
     var allWords = (this._allLearnedWords || []).map(function (w) {
@@ -1584,9 +1695,10 @@ Page({
           aiArticleService.addGenreToCollection(genreKey)
         }
         this._initData()
+        // ★ 本页不再内联展示正文，改为滚到"生成完成卡"（点它进纸质阅读页）
         setTimeout(function () {
-          wx.pageScrollTo({ selector: '#article-section', duration: 300 })
-        }, 100)
+          wx.pageScrollTo({ selector: '.gen-done', offsetTop: -120, duration: 300 })
+        }, 150)
 
         // ★ "漫威英雄"风格：自动进入全屏阅读器（角色主题背景 + 沉浸阅读，方便截图分享）
         var genreKey2 = res.data.genre ? res.data.genre.key : ''
@@ -1857,6 +1969,11 @@ Page({
     wx.navigateTo({ url: '/pages/favorites/favorites' })
   },
 
+  /** ★ concept v4：打开「历史文章」选择页（先选文章 → 再进纸质阅读页） */
+  onOpenArticleList() {
+    wx.navigateTo({ url: '/pages/article-list/article-list' })
+  },
+
   /** ★ 改进11：打开收藏的短文（收藏数据含 title/genre/article） */
   _openFavoriteArticle(favItem) {
     if (!favItem || !favItem.article) return
@@ -1924,9 +2041,12 @@ Page({
       isFavorited: this._checkIsFavorited(detail)
     })
     this._loadHighlights(prepared.title)
-    setTimeout(function () {
-      wx.pageScrollTo({ selector: '#article-section', duration: 300 })
-    }, 100)
+    // ★ concept v4 ③(a)：历史文章直接进纸质阅读页（本页不再展示正文，故不需要滚动定位）
+    this.onOpenReadPage({
+      article: prepared,
+      genre: data.genre,
+      fav: this._checkIsFavorited(detail)
+    })
   },
 
   // ===== 文章交互 =====

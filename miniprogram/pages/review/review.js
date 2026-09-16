@@ -107,6 +107,17 @@ Page({
   _wordShowTime: 0,       // ★ 软信号：当前词显示时刻
 
   onLoad(options) {
+    // ★ concept v4：卡片态默认值 + 包装 setData（换词时自动注入"七遍缺口 / 词根文案"并复位翻面）
+    this.setData({
+      flipped: false, flyShow: false, flyOk: true, notches: [],
+      wordStageLabel: '新词', etyText: '', dragX: 0, dragRot: 0, dragOpacity: 1,
+      peekShow: false, peekWord: {}
+    })
+    var origSetData = this.setData.bind(this)
+    this.setData = (obj, cb) => {
+      if (obj && obj.currentWord) this._withCardState(obj)
+      return origSetData(obj, cb)
+    }
     console.log('===== [review debug] onLoad 开始 =====')
         console.log('[review debug] options:', JSON.stringify(options))
 
@@ -877,6 +888,109 @@ Page({
     const w = this.data.currentWord
     if (w) ttsService.playWord(w.word, { throttle: true, showError: true })
   },
+
+  /* ==================== ★ concept v4：卡片即物件 ==================== */
+
+  /** 换词时注入卡片态：七遍缺口（左缘 7 个点）、阶段文案、词根文案，并复位翻面与拖拽 */
+  _withCardState(obj) {
+    var w = obj.currentWord
+    if (!w || !w.id) return obj
+    var stage = 0
+    try {
+      var wp = dataManager.getProgress()[w.id]
+      stage = (wp && wp.stage) ? Math.min(7, wp.stage) : 0
+    } catch (e) {}
+    if (w.id !== this._cardWordId) {
+      this._previousWord = this._cardWord
+      this._cardWord = { word: w.word, meaning: w.meaning }
+      this._cardWordId = w.id
+      obj.flipped = false
+      obj.dragX = 0
+      obj.dragRot = 0
+      obj.dragOpacity = 1
+      obj.flyShow = false
+    }
+    obj.wordStageLabel = stage > 0 ? ('第 ' + stage + ' 遍') : '新词'
+    var notches = []
+    for (var i = 0; i < 7; i++) notches.push({ i: i, p: i < stage })
+    obj.notches = notches
+    var ety = w.etymology
+    obj.etyText = ety ? ('词根：' + ety.r + (ety.m ? ' · ' + ety.m : '')) : ''
+    return obj
+  },
+
+  /** 点卡片翻面；翻到背面视为"看了释义"（沿用原 onReveal，保证复习统计口径不变） */
+  onFlipCard() {
+    if (this._suppressTap) { this._suppressTap = false; return }
+    var next = !this.data.flipped
+    this.setData({ flipped: next })
+    if (next && !this.data.revealed) { try { this.onReveal() } catch (e) {} }
+  },
+
+  /** 拖拽作答：手势优先，按钮只是兜底 */
+  onCardTouchStart(e) {
+    var t = e.touches && e.touches[0]
+    if (!t) return
+    this._cardDrag = { x: t.clientX, dx: 0, active: true }
+  },
+
+  onCardTouchMove(e) {
+    var d = this._cardDrag
+    var t = e.touches && e.touches[0]
+    if (!d || !d.active || !t) return
+    d.dx = t.clientX - d.x
+    this.setData({
+      dragX: d.dx,
+      dragRot: Math.round(d.dx / 11),
+      dragOpacity: Math.max(0.55, 1 - Math.abs(d.dx) / 420),
+      dragStyle: 'transform: translateX(' + d.dx + 'px) rotate(' + Math.round(d.dx / 11) + 'deg); opacity: ' + Math.max(0.55, 1 - Math.abs(d.dx) / 420) + ';'
+    })
+  },
+
+  onCardTouchEnd() {
+    var d = this._cardDrag
+    if (!d || !d.active) return
+    d.active = false
+    this._cardDrag = null
+    if (d.dx > 85) { this._suppressTap = true; this.onAnswerOk() }
+    else if (d.dx < -85) { this._suppressTap = true; this.onAnswerNo() }
+    // ★ 未拖动就不 setData（避免盖掉紧随其后的翻面渲染）
+    else if (d.dx !== 0) this.setData({ dragX: 0, dragRot: 0, dragOpacity: 1, dragStyle: '' })
+  },
+
+  onAnswerOk() { this._flyOut(true) },
+  onAnswerNo() { this._flyOut(false) },
+
+  /** 结果章飞出 → 再走原有逻辑（复用 onRemember/onUnfamiliar） */
+  _flyOut(ok) {
+    if (this._advancing) return
+    var self = this
+    this.setData({
+      flyShow: true,
+      flyOk: ok,
+      dragX: ok ? 200 : -200,
+      dragRot: ok ? 10 : -10,
+      dragOpacity: 0
+    })
+    setTimeout(function () {
+      if (ok) self.onRemember(); else self.onUnfamiliar()
+    }, 240)
+  },
+
+  /** 卡面左上箭头：只读回看上一个词（不重复计分） */
+  onPeekPrev() {
+    var prev = this._previousWord
+    if (!prev || !prev.word) {
+      wx.showToast({ title: '已经是第一个词', icon: 'none' })
+      return
+    }
+    this.setData({ peekShow: true, peekWord: { word: prev.word, meaning: prev.meaning || '' } })
+  },
+
+  onClosePeek() { this.setData({ peekShow: false }) },
+
+  /** 阻止冒泡用的空方法（原 catchtap="noop" 引用但未定义） */
+  noop() {},
 
   onReveal() { this.setData({ revealed: true }) },
 

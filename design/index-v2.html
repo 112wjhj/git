@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页 · 重新设计 v2</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 26px 16px 70px; background: #EEF0F7; color: #292524;
+    font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  h3.sec { align-self: flex-start; max-width: 900px; margin: 6px 0 -6px; font-size: 15px; }
+  h3.sec span { color: #6B7280; font-weight: 400; font-size: 13px; }
+  .tip { max-width: 900px; font-size: 13px; line-height: 1.8; color: #6B7280; }
+  .tip b { color: #4F46E5; }
+  .tip li { margin-bottom: 3px; }
+  .row { display: flex; gap: 26px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .col-label { font-size: 12px; font-weight: 700; color: #374151; }
+  .col-label span { font-weight: 400; color: #9CA3AF; }
+
+  .phone { width: 375px; height: 700px; background: #F7F8FC; border-radius: 38px; border: 9px solid #14161F;
+    box-shadow: 0 26px 70px rgba(23,25,60,.22); overflow: hidden; position: relative; }
+  .screen { height: 100%; overflow-y: auto; padding: 14px 20px 120px; }
+  .screen::-webkit-scrollbar { width: 0; }
+
+  /* 顶部 */
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .top-t { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+  .top-gear { font-size: 17px; color: #9CA3AF; }
+
+  /* 词库状态行 */
+  .bank { display: flex; align-items: center; margin-top: 12px; }
+  .bank-ico { width: 30px; height: 30px; border-radius: 9px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .bank-mid { flex: 1; margin-left: 9px; min-width: 0; }
+  .bank-n { font-size: 13.5px; font-weight: 700; }
+  .bank-s { font-size: 10.5px; color: #9CA3AF; margin-top: 2px; }
+  .bank-lnk { font-size: 11.5px; color: #4F46E5; font-weight: 700; }
+
+  /* 今天主卡 */
+  .today { margin-top: 14px; background: #fff; border-radius: 20px; padding: 18px 17px 15px;
+    box-shadow: 0 14px 34px rgba(23,25,60,.10); border: 1px solid #EDEFF6; }
+  .td-eyebrow { font-size: 11px; letter-spacing: 2px; color: #9CA3AF; font-weight: 700; }
+  .td-main { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 7px; }
+  .td-part { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
+  .td-part span { font-size: 14px; font-weight: 600; color: #9CA3AF; margin-left: 6px; }
+  .td-words { font-size: 11.5px; color: #6B7280; background: #F3F4F8; border-radius: 999px; padding: 4px 9px; }
+  /* 份进度点条（七遍母题：一份一站，走过的实心） */
+  .dots { display: flex; gap: 4px; margin-top: 13px; align-items: center; }
+  .dot { flex: 1; height: 5px; border-radius: 3px; background: #E6E8F1; }
+  .dot.done { background: #6366F1; }
+  .dot.now { background: #4F46E5; box-shadow: 0 0 0 3px rgba(79,70,229,.15); }
+  .td-desc { display: block; margin-top: 12px; font-size: 11.5px; line-height: 1.7; color: #6B7280; }
+  .td-go { margin-top: 13px; height: 50px; border-radius: 25px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg,#6366F1,#4F46E5); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 1px;
+    box-shadow: 0 10px 24px rgba(79,70,229,.30); }
+  .td-links { display: flex; margin-top: 13px; }
+  .td-link { flex: 1; text-align: center; font-size: 11.5px; color: #6B7280; font-weight: 600; }
+
+  /* 窄横条：解锁 / 复习 / 设置 */
+  .bar { display: flex; align-items: center; margin-top: 10px; padding: 12px 14px; border-radius: 15px;
+    background: #fff; border: 1px solid #EDEFF6; }
+  .bar-ico { font-size: 14px; margin-right: 9px; }
+  .bar-mid { flex: 1; min-width: 0; }
+  .bar-t { font-size: 12.5px; font-weight: 700; }
+  .bar-s { font-size: 10.5px; color: #9CA3AF; margin-top: 2px; }
+  .bar-go { font-size: 11.5px; font-weight: 700; color: #4F46E5; }
+  .bar.review { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.28); }
+  .bar.review .bar-t { color: #B45309; }
+  .bar.review .bar-go { color: #B45309; }
+  .bar.ghost { background: transparent; border-style: dashed; }
+  /* 小圆环（解锁倒计时） */
+  .dial { width: 30px; height: 30px; margin-right: 4px; }
+
+  /* 底部火花 */
+  .foot { display: flex; align-items: center; margin-top: 16px; padding: 0 4px; }
+  .foot-h { font-size: 11px; color: #9CA3AF; letter-spacing: 1px; }
+  .spark { flex: 1; display: flex; align-items: flex-end; gap: 5px; height: 34px; margin-left: 12px; }
+  .spark i { flex: 1; border-radius: 3px 3px 2px 2px; background: #DDE1EC; }
+  .spark i.hot { background: #6366F1; }
+
+  /* 旧版对照 */
+  .old { width: 375px; height: 700px; background: #F7F8FC; border-radius: 38px; border: 9px solid #14161F; overflow: hidden; position: relative; }
+  .old .screen { padding: 14px 20px 60px; }
+  .o-line { position: absolute; left: 34px; top: 96px; bottom: 120px; width: 2px; background: #E7E9F2; }
+  .o-st { position: relative; padding-left: 26px; margin-bottom: 14px; }
+  .o-node { position: absolute; left: -5px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid #C7D2FE; }
+  .o-name { font-size: 12.5px; font-weight: 700; }
+  .o-card { margin-top: 7px; background: #fff; border: 1px solid #EDEFF6; border-radius: 13px; padding: 12px 13px; }
+  .o-sub { font-size: 11px; color: #6B7280; line-height: 1.6; }
+  .o-go { display: block; margin-top: 10px; height: 38px; border-radius: 19px; background: linear-gradient(135deg,#6366F1,#4F46E5); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .o-links { display: flex; justify-content: space-between; margin-top: 9px; font-size: 11px; color: #6B7280; }
+  .o-foot { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; align-items: center; }
+</style>
+</head>
+<body>
+
+<h3 class="sec">首页 · 重新设计 <span>（左：新版 / 右：现在这版，同样是"今日路线"的信息量）</span></h3>
+<div class="tip">
+  <ul>
+    <li><b>核心判断：</b>现在这版把"路线"画成了<b>一条竖线 + 4 个站</b>，每个站都是一张小卡 + 一排小字链接 —— 信息没错，但<b>一屏放不下、每块权重都一样</b>，所以看着累（右侧就是它：往下滚还有"下一份""复习"两站）。</li>
+    <li><b>新版保留全部信息，但换成卡片层级：</b>一张<b>「今天」主卡</b>（第几份 · 几个词 · 一句话 · <b>唯一一个实心按钮</b>）+ 三条<b>窄横条</b>（解锁 / 复习 / 设置）。整页 90% 一屏看完，只有主卡是"主角"。</li>
+    <li><b>路线感不丢：</b>竖线换成<b>份进度条</b>（走过实心、当前高亮、未到灰）—— 一份一段，一眼看出"我在第几份、还剩几份"，比竖着滚一条线更好读。</li>
+    <li><b>颜色开始有语义：</b>复习是<b>橙</b>（该做的事，最显眼）、解锁是灰虚线（等就好）、词库/轨道入口<b>压成一行小字</b>（低频操作不抢镜）。</li>
+  </ul>
+</div>
+
+<div class="row">
+
+  <!-- ============ 新版 ============ -->
+  <div class="col">
+    <div class="col-label">新版 <span>· 一屏「今天」</span></div>
+    <div class="phone"><div class="screen">
+
+      <div class="top"><div class="top-t">七遍词</div><div class="top-gear">⚙</div></div>
+
+      <div class="bank">
+        <div class="bank-ico">📖</div>
+        <div class="bank-mid">
+          <div class="bank-n">考研核心词</div>
+          <div class="bank-s">第 3 / 10 份 · 掌握 42%</div>
+        </div>
+        <div class="bank-lnk">词表 ›</div>
+      </div>
+
+      <div class="today">
+        <div class="td-eyebrow">今 天</div>
+        <div class="td-main">
+          <div class="td-part">第 3 份<span>/ 共 10 份</span></div>
+          <div class="td-words">25 词</div>
+        </div>
+        <div class="dots">
+          <i class="dot done"></i><i class="dot done"></i><i class="dot now"></i>
+          <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+          <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        </div>
+        <span class="td-desc">5 分钟学新词 + 2 分钟微复习，这站走完今天就通了。</span>
+        <div class="td-go">开始学习 →</div>
+        <div class="td-links"><span class="td-link">速刷</span><span class="td-link">自测</span><span class="td-link">调整份数</span><span class="td-link">更多词库</span></div>
+      </div>
+
+      <div class="bar">
+        <svg class="dial" viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="22" fill="none" stroke="#E7E9F2" stroke-width="5"/>
+          <circle cx="26" cy="26" r="22" fill="none" stroke="#818CF8" stroke-width="5" stroke-linecap="round"
+                  stroke-dasharray="138.2" stroke-dashoffset="46" transform="rotate(-90 26 26)"/>
+        </svg>
+        <div class="bar-mid">
+          <div class="bar-t">下一份 · 今天 22:30 解锁</div>
+          <div class="bar-s">还差 6 小时 · 到点自动解锁，不用等在这</div>
+        </div>
+      </div>
+
+      <div class="bar review">
+        <span class="bar-ico">📌</span>
+        <div class="bar-mid">
+          <div class="bar-t">3 份到期 · 第 2 份 第 1 遍</div>
+          <div class="bar-s">先复习再学新词，记得更牢</div>
+        </div>
+        <span class="bar-go">去复习 →</span>
+      </div>
+
+      <div class="bar ghost">
+        <span class="bar-ico">⇄</span>
+        <div class="bar-mid"><div class="bar-t">顺序轨</div><div class="bar-s">切换词库 · 更换轨道</div></div>
+        <span class="bar-go">切换 ▾</span>
+      </div>
+
+      <div class="foot">
+        <span class="foot-h">近七天</span>
+        <div class="spark"><i style="height:40%"></i><i style="height:65%"></i><i class="hot" style="height:100%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:90%"></i><i style="height:48%"></i></div>
+      </div>
+
+    </div></div>
+  </div>
+
+  <!-- ============ 现版对照 ============ -->
+  <div class="col">
+    <div class="col-label">现在这版 <span>· 竖线 + 4 个站（要往下滚）</span></div>
+    <div class="old"><div class="screen">
+      <div class="top"><div class="top-t">七遍词</div><div class="top-gear">⚙</div></div>
+      <div class="bank"><div class="bank-mid"><div class="bank-n">考研核心词 · 42%</div></div><div class="bank-lnk">词表 ›</div><span class="bank-lnk" style="margin-left:10px">切换 ▾</span></div>
+      <div class="o-line"></div>
+
+      <div class="o-st" style="margin-top:22px">
+        <i class="o-node"></i>
+        <div class="o-name" style="color:#9CA3AF">第 2 份 · 已完成 ✓</div>
+      </div>
+
+      <div class="o-st">
+        <i class="o-node" style="border-color:#4F46E5"></i>
+        <div class="o-name">第 3 份 · 25 词</div>
+        <div class="o-card">
+          <div class="o-sub">5 分钟学新词 + 2 分钟微复习，这站走完今天就通了。</div>
+          <div class="o-go">开始学习 →</div>
+          <div class="o-links"><span>速刷</span><span>自测</span><span>调整份数</span><span>更多词库 ›</span></div>
+        </div>
+      </div>
+
+      <div class="o-st">
+        <i class="o-node"></i>
+        <div class="o-name" style="color:#9CA3AF">下一份 · 22:30 解锁</div>
+        <div class="o-card" style="display:flex;align-items:center">
+          <svg class="dial" viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="#E7E9F2" stroke-width="5"/><circle cx="26" cy="26" r="22" fill="none" stroke="#818CF8" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="46" transform="rotate(-90 26 26)"/></svg>
+          <div><div class="o-sub" style="font-weight:700;color:#374151">还差 6 小时</div><div class="o-sub">到点自动解锁，不用等在这</div></div>
+        </div>
+      </div>
+
+      <div class="o-st">
+        <i class="o-node"></i>
+        <div class="o-name">复习</div>
+        <div class="o-card">
+          <div class="o-sub" style="display:flex;justify-content:space-between">3 份到期 · 第 2 份 第 1 遍 <span>展开 ⌄</span></div>
+          <div class="o-go" style="background:#fff;color:#4F46E5;border:1.5px solid #C7D2FE;box-shadow:none">去复习 →</div>
+        </div>
+      </div>
+
+      <div class="o-foot">
+        <span class="foot-h">近七天</span>
+        <div class="spark"><i style="height:40%"></i><i style="height:65%"></i><i class="hot" style="height:100%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:90%"></i><i style="height:48%"></i></div>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

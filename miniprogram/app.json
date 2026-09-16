@@ -1,6 +1,8 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/article-read/article-read",
+    "pages/article-list/article-list",
     "pages/banks/banks",
     "pages/profile/profile",
     "pages/settings/settings",

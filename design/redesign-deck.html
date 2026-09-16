@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七遍词 · 五个核心页面视觉改版方案</title>
+<style>
+:root{
+  --primary:#6366F1; --primary-dark:#4F46E5; --primary-light:#EDE9FE;
+  --success:#10B981; --success-light:#D1FAE5;
+  --warning:#FB923C; --warning-light:#FEF3C7;
+  --danger:#EF4444;  --danger-light:#FEE2E2;
+  --bg:#F3F4F8; --card:#FFFFFF;
+  --text:#111827; --text2:#4B5563; --hint:#6B7280; --border:#E2E8F0; --divider:#F1F5F9;
+  --ink:#0B0C10;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px;
+  --sh1:0 1px 2px rgba(17,24,39,.04), 0 2px 8px rgba(17,24,39,.04);
+  --sh2:0 6px 20px rgba(17,24,39,.07);
+  --sh3:0 16px 40px rgba(17,24,39,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:#E9EBF2; color:var(--text); line-height:1.7; padding:40px 20px 80px;
+}
+.slide{
+  max-width:1120px; margin:0 auto 28px; background:var(--card); border-radius:var(--r-xl);
+  box-shadow:var(--sh2); padding:56px 60px; position:relative; overflow:hidden;
+}
+.snum{
+  position:absolute; top:26px; right:34px; font-size:13px; font-weight:700;
+  letter-spacing:.14em; color:var(--hint); opacity:.55;
+}
+.kicker{font-size:13px; font-weight:700; letter-spacing:.16em; color:var(--primary); margin-bottom:10px}
+h1{font-size:42px; line-height:1.28; font-weight:800; letter-spacing:-.01em}
+h2{font-size:30px; line-height:1.35; font-weight:800; letter-spacing:-.01em; margin-bottom:8px}
+h3{font-size:17px; font-weight:700; margin-bottom:10px}
+.sub{color:var(--hint); font-size:15px; margin-top:10px}
+.rule{height:1px; background:var(--divider); margin:28px 0}
+.muted{color:var(--text2)}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px}
+
+/* 封面 */
+.cover{
+  background:linear-gradient(135deg,#4F46E5 0%,#6366F1 46%,#8B5CF6 100%);
+  color:#fff; padding:78px 60px 66px;
+}
+.cover .kicker{color:rgba(255,255,255,.75)}
+.cover h1{font-size:52px}
+.cover .sub{color:rgba(255,255,255,.82); font-size:16px; max-width:640px}
+.cover-meta{display:flex; gap:36px; flex-wrap:wrap; margin-top:44px; padding-top:26px; border-top:1px solid rgba(255,255,255,.22)}
+.cover-meta div{font-size:13px; color:rgba(255,255,255,.7)}
+.cover-meta b{display:block; font-size:22px; color:#fff; font-weight:800; margin-bottom:2px}
+
+/* 通用栅格 */
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:32px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.split{display:grid; grid-template-columns:1.02fr .98fr; gap:44px; align-items:start}
+
+/* 卡片 */
+.card{background:var(--card); border:1px solid var(--border); border-radius:var(--r-lg); padding:20px 22px}
+.card.flat{border:none; background:var(--bg)}
+.card h3{margin-bottom:8px}
+.card p, .card li{font-size:14px; color:var(--text2)}
+
+/* 列表 */
+ul{list-style:none}
+ul.dots li{position:relative; padding-left:18px; margin-bottom:9px; font-size:14.5px; color:var(--text2)}
+ul.dots li::before{content:""; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:50%; background:var(--primary); opacity:.55}
+ul.dots.warn li::before{background:var(--warning); opacity:.9}
+ul.dots.ok li::before{background:var(--success); opacity:.9}
+ul.dots li b{color:var(--text); font-weight:700}
+
+/* 问题块 */
+.problem{background:#FFFBF7; border:1px solid #FDE6D5; border-radius:var(--r-md); padding:16px 18px; margin-bottom:14px}
+.problem .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; color:#C2410C; background:#FFF1E6; border-radius:4px; padding:2px 7px; margin-bottom:8px}
+.problem p{font-size:14px; color:#7C3D12}
+.problem .ev{display:block; margin-top:7px; font-size:12px; color:#B08968}
+
+/* 表格 */
+table{width:100%; border-collapse:collapse; font-size:13.5px}
+th{text-align:left; font-size:12px; letter-spacing:.06em; color:var(--hint); font-weight:700; padding:10px 12px; border-bottom:1px solid var(--border); background:#FAFBFD}
+td{padding:11px 12px; border-bottom:1px solid var(--divider); color:var(--text2); vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--text)}
+
+/* 色板 */
+.swatches{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.sw{border-radius:var(--r-md); overflow:hidden; border:1px solid var(--border)}
+.sw .chip{height:52px}
+.sw .meta{padding:9px 11px; font-size:11.5px; line-height:1.45}
+.sw .meta b{display:block; font-size:12.5px; color:var(--text)}
+.sw .meta span{color:var(--hint)}
+
+/* 尺度条 */
+.scale{display:flex; align-items:flex-end; gap:14px; margin-top:10px}
+.scale .step{text-align:center; font-size:11px; color:var(--hint)}
+.scale .bar{background:linear-gradient(180deg,#A5B4FC,var(--primary)); border-radius:4px 4px 0 0; margin-bottom:6px}
+.radii{display:flex; gap:14px; align-items:flex-end}
+.radii .r{width:56px; height:56px; background:var(--primary-light); border:1.5px solid #C7D2FE; text-align:center; font-size:10.5px; color:var(--primary-dark); line-height:56px; font-weight:700}
+.shadows{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.shadows .s{height:74px; border-radius:var(--r-lg); background:#fff; border:1px solid var(--divider); display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; font-size:11.5px; color:var(--hint)}
+
+/* 手机线框 */
+.mock{display:flex; justify-content:center; gap:22px; flex-wrap:wrap}
+.phone{
+  width:312px; background:#0B0C10; border-radius:40px; padding:9px; box-shadow:var(--sh3);
+}
+.phone .screen{background:var(--bg); border-radius:32px; height:618px; overflow:hidden; position:relative; display:flex; flex-direction:column}
+.ph-status{height:26px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; font-size:10px; color:#9AA0AE; letter-spacing:.04em}
+.ph-head{padding:6px 18px 12px; display:flex; align-items:center; justify-content:space-between}
+.ph-title{font-size:17px; font-weight:800; letter-spacing:-.01em}
+.ph-body{padding:0 14px 14px; flex:1; overflow:hidden}
+.ph-tab{height:52px; background:#fff; border-top:1px solid var(--divider); display:flex; align-items:center; justify-content:space-around; font-size:9.5px; color:#9AA0AE}
+.ph-tab .on{color:var(--primary); font-weight:700}
+
+/* 线框内元素 */
+.m-card{background:#fff; border-radius:16px; padding:14px; box-shadow:var(--sh1); margin-bottom:12px}
+.m-card.tight{padding:12px 14px}
+.m-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.m-lbl{font-size:10.5px; color:var(--hint); letter-spacing:.04em; font-weight:600}
+.m-big{font-size:27px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+.m-txt{font-size:11.5px; color:var(--text2)}
+.m-bar{height:8px; background:#EDEFF4; border-radius:999px; overflow:hidden; margin-top:9px}
+.m-bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--primary),#818CF8)}
+.m-bar.warn i{background:linear-gradient(90deg,var(--warning),#FDBA74)}
+.m-bar.ok i{background:linear-gradient(90deg,var(--success),#34D399)}
+.m-btn{display:block; text-align:center; background:var(--primary); color:#fff; font-size:12.5px; font-weight:700; border-radius:12px; padding:11px 0; box-shadow:0 4px 12px rgba(99,102,241,.28)}
+.m-btn.ghost{background:#fff; color:var(--text2); border:1px solid var(--border); box-shadow:none; font-weight:600}
+.m-btn.warn{background:var(--warning); box-shadow:0 4px 12px rgba(251,146,60,.28)}
+.m-btn.ok{background:var(--success); box-shadow:0 4px 12px rgba(16,185,129,.26)}
+.m-ghosts{display:flex; gap:7px; margin-top:9px}
+.m-ghost{flex:1; text-align:center; font-size:10.5px; color:var(--text2); background:#F6F7FB; border-radius:9px; padding:7px 0}
+.m-chips{display:flex; gap:6px; flex-wrap:wrap}
+.m-chip{font-size:10.5px; padding:5px 10px; border-radius:999px; background:#fff; border:1px solid var(--border); color:var(--text2)}
+.m-chip.on{background:var(--primary); border-color:var(--primary); color:#fff; font-weight:700}
+.m-chip.warn{background:var(--warning-light); border-color:#FBD5AE; color:#B45309}
+.m-chip.ok{background:var(--success-light); border-color:#A7E8CD; color:#047857}
+.m-seg{display:flex; background:#EAECF3; border-radius:11px; padding:3px; font-size:11px}
+.m-seg span{flex:1; text-align:center; padding:6px 0; border-radius:8px; color:var(--hint); font-weight:600}
+.m-seg .on{background:#fff; color:var(--primary); font-weight:800; box-shadow:var(--sh1)}
+.m-ring{
+  width:66px; height:66px; border-radius:50%; display:grid; place-items:center;
+  background:conic-gradient(var(--primary) 0 62%, #E9ECF4 62% 100%);
+}
+.m-ring i{width:52px; height:52px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:13px; font-weight:800; font-style:normal; color:var(--primary)}
+.m-ring.amber{background:conic-gradient(var(--warning) 0 40%, #E9ECF4 40% 100%)}
+.m-ring.amber i{color:#C2410C; font-size:12px}
+.m-ring.breath{box-shadow:0 0 0 0 rgba(99,102,241,.30)}
+.m-word{font-size:32px; font-weight:800; letter-spacing:-.03em; text-align:center; margin:6px 0 2px}
+.m-phon{text-align:center; font-size:11px; color:var(--hint)}
+.m-syl{text-align:center; font-size:12px; font-weight:700; letter-spacing:.02em}
+.m-syl b{color:var(--primary-dark)}
+.m-syl span{color:#A5B4FC}
+.m-reveal{border:1.5px dashed #D8DCE8; border-radius:12px; padding:16px 0; text-align:center; font-size:11.5px; color:var(--hint); margin-top:12px}
+.m-line{height:9px; border-radius:999px; background:#EDEFF4; margin:7px 0}
+.m-line.s{width:62%} .m-line.m{width:84%}
+.m-foot{display:flex; gap:8px; align-items:center}
+.m-round{width:38px; height:38px; border-radius:50%; flex:0 0 38px; background:#F2F3F8; display:grid; place-items:center; font-size:14px; color:var(--text2); font-weight:700}
+.m-note{font-size:10.5px; color:var(--hint); text-align:center; margin-top:8px}
+
+/* 结论条 */
+.takeaway{margin-top:34px; background:var(--bg); border-left:3px solid var(--primary); border-radius:0 var(--r-md) var(--r-md) 0; padding:16px 20px; font-size:14.5px; color:var(--text2)}
+.takeaway b{color:var(--text)}
+
+/* 路线图 */
+.route{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:8px}
+.route .p{border:1px solid var(--border); border-radius:var(--r-lg); padding:18px; background:#fff}
+.route .p .ph{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--primary); margin-bottom:7px}
+.route .p h3{font-size:14.5px; margin-bottom:7px}
+.route .p li{font-size:12.5px; color:var(--text2); margin-bottom:5px}
+.risk{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
+
+/* 打印 */
+@media print{
+  body{background:#fff; padding:0}
+  .slide{box-shadow:none; border-radius:0; margin:0; page-break-after:always; padding:40px 34px}
+  .cover{padding:60px 34px}
+}
+</style>
+</head>
+<body>
+
+<!-- 01 封面 -->
+<section class="slide cover">
+  <div class="kicker">VISUAL REDESIGN PROPOSAL</div>
+  <h1>七遍词 · 五个核心页面<br>视觉改版方案</h1>
+  <p class="sub">首页 / AI短文 / 成长足迹 / 学习新单词 / 复习旧单词 —— 从「各页各写一套」收敛到「一套设计系统 + 组件复用」。</p>
+  <div class="cover-meta">
+    <div><b>5</b>个页面重排</div>
+    <div><b>10</b>项设计债</div>
+    <div><b>8 处</b>重复样式（含 bank1-4）收敛为 1 处</div>
+    <div><b>2026.09.15</b>方案稿</div>
+  </div>
+</section>
+
+<!-- 02 诊断 -->
+<section class="slide">
+  <div class="snum">02 / 11</div>
+  <div class="kicker">DIAGNOSIS</div>
+  <h2>先看清问题：10 项可验证的设计债</h2>
+  <p class="sub">以下每一条都能在代码里指出具体位置 —— 不是审美主观判断。</p>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th style="width:26%">问题</th><th style="width:37%">现状（实测）</th><th>影响</th></tr></thead>
+    <tbody>
+      <tr><td><b>两套紫混用</b></td><td class="mono">#8B5CF6 与品牌色 #6366F1 出现在同一句渐变里<br>index.wxss:168,706 / profile.wxss:764</td><td>同一屏出现两个"不同的紫"，观感廉价</td></tr>
+      <tr><td><b>进度条 4+ 种实现</b></td><td>首页横条 12rpx、学习页 1 套、复习页 2 套（含三色渐变）、成长页颜色来自数据</td><td>同一个"进度"概念，四张脸</td></tr>
+      <tr><td><b>圆角 14 种</b></td><td class="mono">3/4/5/6/12/14/15/16/18/20/24/28/44/46/48rpx</td><td>token 设了 5 级，页面普遍绕过直接写 16</td></tr>
+      <tr><td><b>阴影硬编码</b></td><td>index.wxss 16 处 box-shadow，约 11 处手写 rgba</td><td>层次感不统一，深色模式下阴影全失效</td></tr>
+      <tr><td><b>字号 26 种</b></td><td class="mono">19/21/25/34/46/54/92/120rpx… 远超 token 的 6 级</td><td>没有排版节奏，界面"忽大忽小"</td></tr>
+      <tr><td><b>emoji 当图标</b></td><td>首页 5 处、AI短文 13 处、成长足迹 7 处、学习 7 处、复习 9 处</td><td>跨机型渲染不一致，风格幼稚</td></tr>
+      <tr><td><b>同功能各页重写</b></td><td class="mono">review.wxss 里 .sc-title 重复定义 4~5 次；单词卡在 study/review 各一份；.wd-* 三处</td><td>改一处要改 8 处，必然走形</td></tr>
+      <tr><td><b>文案口径不一</b></td><td>学习页「不熟」vs 复习页「没印象」</td><td>用户以为两个按钮含义不同</td></tr>
+      <tr><td><b>深色模式补丁化</b></td><td>首页仅 ~15 条覆盖，AI短文 40+ 条且自带一套皮肤主题</td><td>暗色下部分页面"半黑半白"</td></tr>
+      <tr><td><b>TabBar 自成体系</b></td><td>自己写死 #9CA3AF / #6366F1 / #EF4444 + 自建暗色变量</td><td>导航与页面脱节，换色要改两处</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 03 根因 -->
+<section class="slide">
+  <div class="snum">03 / 11</div>
+  <div class="kicker">ROOT CAUSE</div>
+  <h2>为什么"不好看"：三个根因</h2>
+  <p class="sub">不是缺一个好看的主色，而是缺"约束"。</p>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>① 有设计系统，但只被部分使用</h3>
+      <p><span class="mono">styles/theme.wxss</span> 已经定义了完整的色彩/字号/间距/圆角/阴影 token，但页面大量绕过变量直接硬编码。<b>规则存在，却没有约束力。</b></p>
+    </div>
+    <div class="card">
+      <h3>② 没有组件层，只有页面层</h3>
+      <p>单词卡、进度条、两段式按钮、工具条、状态带在 study / review 各写一份；bank1-4 的 study.wxss <b>逐字节相同</b>。同一份样式存在 8 个副本。</p>
+    </div>
+    <div class="card">
+      <h3>③ 视觉噪声过载</h3>
+      <p>emoji 图标 + 彩色背景块 + 描边卡片 + 多套渐变同时出现，每张卡片都在抢注意力，<b>没有"安静的区域"</b>，所以显得乱而不显得美。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <b>结论：</b>这五页的改版不该从"换个好看的颜色"开始，而应该从<b>重建约束</b>开始 —— 一个 token 来源、一层共享组件、一套图标。约束建立后，页面自然变干净，之后每一轮细节打磨都不会再走形。
+  </div>
+</section>
+
+<!-- 04 设计系统 -->
+<section class="slide">
+  <div class="snum">04 / 11</div>
+  <div class="kicker">DESIGN SYSTEM v2</div>
+  <h2>一套设计系统：把选择变少，把一致性变多</h2>
+  <p class="sub">保留你已有的品牌色与"中性高级灰 + 靛蓝点缀"的定位，只做收敛与补全。</p>
+  <div class="rule"></div>
+
+  <h3>色彩：1 个品牌色 + 3 个语义色 + 5 级中性（其余全部删除）</h3>
+  <div class="swatches" style="margin:14px 0 26px">
+    <div class="sw"><div class="chip" style="background:#6366F1"></div><div class="meta"><b>品牌 靛蓝</b><span>#6366F1<br>主操作 / 选中 / 焦点</span></div></div>
+    <div class="sw"><div class="chip" style="background:#10B981"></div><div class="meta"><b>成功 绿</b><span>#10B981<br>记住了 / 已毕业</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FB923C"></div><div class="meta"><b>警示 橙</b><span>#FB923C<br>不熟 / 待复习</span></div></div>
+    <div class="sw"><div class="chip" style="background:#EF4444"></div><div class="meta"><b>危险 红</b><span>#EF4444<br>仅用于删除/失败</span></div></div>
+  </div>
+  <div class="swatches" style="margin-bottom:26px">
+    <div class="sw"><div class="chip" style="background:#111827"></div><div class="meta"><b>文字 主</b><span>#111827</span></div></div>
+    <div class="sw"><div class="chip" style="background:#4B5563"></div><div class="meta"><b>文字 次</b><span>#4B5563</span></div></div>
+    <div class="sw"><div class="chip" style="background:#6B7280"></div><div class="meta"><b>文字 弱</b><span>#6B7280</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F3F4F8"></div><div class="meta"><b>页面底</b><span>#F3F4F8 / 卡片 #FFF</span></div></div>
+  </div>
+  <p class="small muted"><b>要删除的：</b><span class="mono">#8B5CF6 #3B82F6 #FF6B35 #FF4757 #4CAF50 #1e3a5f</span> 及 20 余个手写灰值 —— 语义并入上表，色相不再新增。</p>
+
+  <div class="rule"></div>
+  <div class="grid2">
+    <div>
+      <h3>字号：8 级（含 1 级"单词展示"专用）</h3>
+      <div class="scale">
+        <div class="step"><div class="bar" style="width:22px;height:14px"></div>20<br>微</div>
+        <div class="step"><div class="bar" style="width:22px;height:18px"></div>22<br>注</div>
+        <div class="step"><div class="bar" style="width:22px;height:24px"></div>26<br>辅</div>
+        <div class="step"><div class="bar" style="width:22px;height:30px"></div>30<br>正文</div>
+        <div class="step"><div class="bar" style="width:22px;height:36px"></div>36<br>小标题</div>
+        <div class="step"><div class="bar" style="width:22px;height:44px"></div>44<br>标题</div>
+        <div class="step"><div class="bar" style="width:22px;height:56px"></div>56<br>大数字</div>
+        <div class="step"><div class="bar" style="width:22px;height:70px"></div>72-92<br>单词</div>
+      </div>
+      <p class="small muted" style="margin-top:12px">删掉 19/21/25/34/46/54/120 这类"随手值"。<b>单词</b>独占一档（72~92rpx 随长度自适应），因为它不是文本而是"主角"。</p>
+    </div>
+    <div>
+      <h3>间距 8 级 · 圆角 5 级 · 阴影 3 级</h3>
+      <p class="small muted" style="margin-bottom:10px">间距：<span class="mono">8 / 12 / 16 / 20 / 24 / 32 / 40 / 48rpx</span> —— 卡内 20、卡间 24、区块间 32。</p>
+      <div class="radii" style="margin-bottom:16px">
+        <div class="r" style="border-radius:8px">8</div>
+        <div class="r" style="border-radius:12px">12</div>
+        <div class="r" style="border-radius:16px">16</div>
+        <div class="r" style="border-radius:24px">24</div>
+        <div class="r" style="border-radius:999px;line-height:52px;font-size:9.5px">999</div>
+      </div>
+      <div class="shadows">
+        <div class="s" style="box-shadow:var(--sh1)">L1 卡片</div>
+        <div class="s" style="box-shadow:var(--sh2)">L2 悬浮</div>
+        <div class="s" style="box-shadow:var(--sh3)">L3 弹层</div>
+      </div>
+      <p class="small muted" style="margin-top:12px">阴影只保留 3 个变量，深色模式统一改为"边框 + 更暗的底"表达层级，不再依赖阴影。</p>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <b>动效只留 3 条规则：</b>入场 200ms ease-out（位移 ≤12rpx）· 状态切换 180ms · 按压缩放 0.97（沿用现有 <span class="mono">.pressable</span>）。低配机（perfMonitor 判定的 low 档）自动降级为无位移。
+  </div>
+</section>
+
+<!-- 05 组件层 -->
+<section class="slide">
+  <div class="snum">05 / 11</div>
+  <div class="kicker">COMPONENT LAYER</div>
+  <h2>加一层组件：改一处，生效八处</h2>
+  <p class="sub">这是让界面"持续好看"的关键 —— 把重复的样式变成唯一的组件。</p>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h3>progress-bar</h3><p>替换首页横条 / 学习页 / 复习页两套 / 成长页四套进度实现，只暴露 <span class="mono">percent · tone · height</span>。</p></div>
+    <div class="card"><h3>word-card</h3><p>学习 + 复习共用的单词卡（频度、发音、音节、释义揭示、例句、折叠区），外观差异由 <span class="mono">tone</span> 决定。</p></div>
+    <div class="card"><h3>outcome-actions</h3><p>「不熟 / 记住了」两段式按钮统一为组件，文案与配色只在一处定义。</p></div>
+    <div class="card"><h3>status-band</h3><p>学习 / 复习顶部的进度带（第 x/N、返回、隐藏）统一为一套。</p></div>
+    <div class="card"><h3>section-card</h3><p>统一卡片：白底 + 圆角 16 + L1 阴影 + 内边距 20，替代各页五花八门的卡片写法。</p></div>
+    <div class="card flat"><h3>收益</h3><p>study 与 review 的样式副本从 <b>8 份</b>（bank1-4 × 2）降到 <b>1 份</b>；后续任何调整一次生效，不再出现"改了学习页忘了复习页"。</p></div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><h3>图标：直接用现成的，不引入新资源</h3><p>项目已有 <span class="mono">styles/iconfont.wxss</span>（Lucide 图标字体，<span class="mono">currentColor</span> 跟随文字色）。把 41 处 emoji 全部换成它，<b>零新增体积</b>，且深浅色自动适配。</p></div>
+    <div class="card"><h3>emoji 只保留在"情感时刻"</h3><p>完成庆祝、连续打卡等场景允许保留 1~2 个，且固定为同一套（或全部去掉）。<b>图标位置不许出现 emoji</b>，这是"看起来专业"的最低门槛。</p></div>
+  </div>
+</section>
+
+<!-- 06 首页 -->
+<section class="slide">
+  <div class="snum">06 / 11</div>
+  <div class="kicker">PAGE 1 / 5</div>
+  <h2>首页：从"信息面板"变成"今天的一个人物"</h2>
+  <div class="split" style="margin-top:26px">
+    <div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>主卡同时承载 4 种状态 + 掌握度大数字 + 横进度条，焦点分散；下面又并排复习条、轨道切换、趋势图，一屏 5 个同等权重的块。<span class="ev">index.wxml:50-149</span></p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>标题栏只有「七遍词」四个字，没有"今天"的信息量；齿轮图标用 PNG，而完成庆祝、时钟、关闭按钮用 emoji，三套图标体系并存。<span class="ev">index.wxml:4-9, 198-235</span></p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>掌握度用横条（12rpx）表达，和"今天完成了多少"混在一起；"62%"这个数字在视觉上完全没有存在感。</p>
+      </div>
+      <h3 style="margin-top:22px">改版要点</h3>
+      <ul class="dots ok">
+        <li><b>顶部加一句日期问候</b>，把"今天"变成有温度的入口，同时承载词库切换。</li>
+        <li><b>掌握度改用圆环</b>（conic-gradient），数字成为唯一的视觉焦点，横条只负责"本份进度"。</li>
+        <li><b>主操作唯一</b>：一个大按钮「继续学习」，速刷/自测/份数收成一行 ghost 按钮。</li>
+        <li><b>待复习独立成卡</b>，用橙色警示语义 + 右侧箭头，和"新词学习"在颜色上彻底分开。</li>
+        <li><b>轨道切换改分段控件</b>，两条轨各带一根 mini 进度，一眼看出"顺序 60% / 乱序 15%"。</li>
+        <li><b>趋势图卡化</b>，压掉多余网格线，只保留柱与基线。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="phone"><div class="screen">
+        <div class="ph-status"><span>9:41</span><span>•••</span></div>
+        <div class="ph-head">
+          <div>
+            <div class="m-lbl">9月15日 · 周二</div>
+            <div class="ph-title">今天，继续第 3 份</div>
+          </div>
+          <div class="m-round">⚙</div>
+        </div>
+        <div class="ph-body">
+          <div class="m-card tight" style="display:flex;align-items:center;gap:10px">
+            <div class="m-round" style="width:26px;height:26px;flex:0 0 26px;background:var(--primary-light);color:var(--primary-dark);font-size:9px">英</div>
+            <div style="flex:1"><div style="font-size:11.5px;font-weight:700">高考词库</div><div class="m-txt" style="font-size:10px">还有 24 词待复习</div></div>
+            <div class="m-txt" style="font-size:14px">▾</div>
+          </div>
+
+          <div class="m-card" style="padding:16px">
+            <div class="m-row">
+              <div>
+                <div class="m-lbl">掌握度</div>
+                <div class="m-big">62<span style="font-size:14px">%</span></div>
+                <div class="m-txt" style="margin-top:2px">第 3 份 · 62 / 100 词</div>
+              </div>
+              <div class="m-ring"><i>62%</i></div>
+            </div>
+            <div class="m-bar" style="margin-top:12px"><i style="width:62%"></i></div>
+            <div class="m-btn" style="margin-top:13px">继续学习</div>
+            <div class="m-ghosts"><div class="m-ghost">速刷</div><div class="m-ghost">自测</div><div class="m-ghost">份数</div></div>
+          </div>
+
+          <div class="m-card tight" style="display:flex;align-items:center;gap:10px;background:#FFF9F4;box-shadow:none;border:1px solid #FDE6D5">
+            <div class="m-round" style="width:26px;height:26px;flex:0 0 26px;background:var(--warning-light);color:#C2410C;font-size:11px">↺</div>
+            <div style="flex:1"><div style="font-size:11.5px;font-weight:700">待复习 24 词</div><div class="m-txt" style="font-size:10px">约 6 分钟</div></div>
+            <div style="font-size:10.5px;font-weight:700;color:#C2410C">开始 →</div>
+          </div>
+
+          <div class="m-card tight">
+            <div class="m-row" style="margin-bottom:8px"><div class="m-lbl">近 7 天</div><div class="m-txt" style="font-size:10px">+86 词</div></div>
+            <div style="display:flex;align-items:flex-end;gap:5px;height:44px">
+              <i style="flex:1;height:38%;background:#DDE1EC;border-radius:3px;display:block"></i>
+              <i style="flex:1;height:56%;background:#DDE1EC;border-radius:3px;display:block"></i>
+              <i style="flex:1;height:44%;background:#DDE1EC;border-radius:3px;display:block"></i>
+              <i style="flex:1;height:72%;background:#C7CBF5;border-radius:3px;display:block"></i>
+              <i style="flex:1;height:60%;background:#C7CBF5;border-radius:3px;display:block"></i>
+              <i style="flex:1;height:88%;background:var(--primary);border-radius:3px;display:block"></i>
+              <i style="flex:1;height:66%;background:var(--primary);border-radius:3px;display:block"></i>
+            </div>
+          </div>
+
+          <div class="m-card tight">
+            <div class="m-seg"><span class="on">顺序 60%</span><span>乱序 15%</span></div>
+          </div>
+        </div>
+        <div class="ph-tab"><span class="on">首页</span><span>AI短文</span><span>成长足迹</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="takeaway"><b>一句话：</b>把"今天要做什么"压缩成<b>一个圆环 + 一个按钮</b>，其余全部降级为辅助信息 —— 首屏第一眼只有一个焦点。</div>
+</section>
+
+<!-- 07 AI短文 -->
+<section class="slide">
+  <div class="snum">07 / 11</div>
+  <div class="kicker">PAGE 2 / 5</div>
+  <h2>AI短文：把 10 个区块收成一条"三步走"</h2>
+  <div class="split" style="margin-top:26px">
+    <div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>选词、文体风格、语法句型、文章、金句、用词统计、成就图鉴、历史记录、收藏、朗读全部堆在一页（566 行 wxml、66KB wxss），用户要滚动很久才知道该点哪里。<span class="ev">ai-reader.wxml:4-392</span></p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>文体风格是横向卡片流 + 3 套网格（剧本 / 漫威角色 / 生活剧本），横向滚动疲劳，且与"语法句型"是两个折叠面板互相打架。<span class="ev">ai-reader.wxml:74-157</span></p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>字号出现 19rpx / 21rpx 等随手值；深色模式在本页写了 40+ 条补丁，还自带一整套 <span class="mono">.fs-*</span> 皮肤主题，是全局最不一致的一页。</p>
+      </div>
+      <h3 style="margin-top:22px">改版要点</h3>
+      <ul class="dots ok">
+        <li><b>三步走流程</b>：① 选词 → ② 文体 + 语法（一行 chips + 「更多」）→ ③ 生成。步骤条常驻顶部，永远知道自己在第几步。</li>
+        <li><b>文体改 2 列网格</b>并默认折叠，推荐项置顶高亮 —— 不再横向滚。</li>
+        <li><b>阅读排版优先</b>：正文 32rpx / 行高 1.8 / 段间距 16rpx，译文改为<b>行内淡显</b>而不是弹层，减少遮挡。</li>
+        <li><b>金句 / 用词统计 / 语法清单收进底部折叠区</b>，默认全收起，正文不再被打断。</li>
+        <li><b>历史与收藏迁到「我的短文」二级页</b>，首页只留最近 3 条。</li>
+        <li><b>全屏沉浸阅读器保留</b>（这是本页最大亮点），但改用统一 token，不再自带一套色。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="phone"><div class="screen">
+        <div class="ph-status"><span>9:41</span><span>•••</span></div>
+        <div class="ph-head"><div class="ph-title">AI 短文</div><div class="m-round">⋯</div></div>
+        <div class="ph-body">
+          <div style="display:flex;align-items:center;gap:0;margin-bottom:12px">
+            <div style="flex:1;text-align:center"><div style="width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;font-size:10px;font-weight:700;line-height:20px;margin:0 auto">1</div><div style="font-size:9.5px;color:var(--primary);font-weight:700;margin-top:3px">选词</div></div>
+            <div style="height:2px;background:#E9ECF4;flex:.6"></div>
+            <div style="flex:1;text-align:center"><div style="width:20px;height:20px;border-radius:50%;background:var(--primary-light);color:var(--primary-dark);font-size:10px;font-weight:700;line-height:20px;margin:0 auto">2</div><div style="font-size:9.5px;color:var(--hint);margin-top:3px">文体</div></div>
+            <div style="height:2px;background:#E9ECF4;flex:.6"></div>
+            <div style="flex:1;text-align:center"><div style="width:20px;height:20px;border-radius:50%;background:#F2F3F8;color:#9AA0AE;font-size:10px;font-weight:700;line-height:20px;margin:0 auto">3</div><div style="font-size:9.5px;color:var(--hint);margin-top:3px">生成</div></div>
+          </div>
+
+          <div class="m-card tight">
+            <div class="m-row" style="margin-bottom:9px"><div class="m-lbl">① 今天要用的词</div><div class="m-txt" style="font-size:10px;color:var(--primary)">已选 6 / 8</div></div>
+            <div class="m-chips">
+              <span class="m-chip on">abandon</span><span class="m-chip on">accurate</span>
+              <span class="m-chip on">curious</span><span class="m-chip on">decline</span>
+              <span class="m-chip on">evident</span><span class="m-chip on">fragile</span>
+              <span class="m-chip">harvest</span><span class="m-chip">intense</span>
+            </div>
+          </div>
+
+          <div class="m-card tight">
+            <div class="m-row" style="margin-bottom:9px"><div class="m-lbl">② 文体风格</div><div class="m-txt" style="font-size:10px">推荐 3 · 更多 ⌄</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <div style="border:1.5px solid var(--primary);background:var(--primary-light);border-radius:10px;padding:8px;font-size:10.5px;font-weight:700;color:var(--primary-dark)">悬疑推理</div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:8px;font-size:10.5px;color:var(--text2)">科技新闻</div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:8px;font-size:10.5px;color:var(--text2)">日常对话</div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:8px;font-size:10.5px;color:var(--text2)">旅行随笔</div>
+            </div>
+          </div>
+
+          <div class="m-card tight" style="background:#FAFBFD;box-shadow:none;border:1px solid var(--divider)">
+            <div class="m-row"><div class="m-lbl">③ 语法句型</div><div class="m-txt" style="font-size:10px">被动语态 ⌄</div></div>
+          </div>
+
+          <div class="m-note">— 生成后 —</div>
+
+          <div class="m-card tight">
+            <div class="m-lbl" style="margin-bottom:6px">悬疑推理 · 6 个目标词全部命中</div>
+            <div class="m-line"></div><div class="m-line m"></div><div class="m-line s"></div>
+          </div>
+
+          <div class="m-btn">生成短文</div>
+        </div>
+        <div class="ph-tab"><span>首页</span><span class="on">AI短文</span><span>成长足迹</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="takeaway"><b>一句话：</b>这一页的目标不是"放得下更多"，而是<b>让用户永远只面对当前这一步</b> —— 正文之外的都默认收起、或搬到二级页。</div>
+</section>
+
+<!-- 08 成长足迹 -->
+<section class="slide">
+  <div class="snum">08 / 11</div>
+  <div class="kicker">PAGE 3 / 5</div>
+  <h2>成长足迹：把"数据罗列"变成"一次自我确认"</h2>
+  <div class="split" style="margin-top:26px">
+    <div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>连续天数用 emoji 🔥 表达（<span class="mono">profile.wxml:12,23</span>），数字字号 54rpx 是随手值；打卡详情面板藏了一个日历网格，但入口不明显。</p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>词库列表每行用数据里的 <span class="mono">item.bg / item.color</span> 上色，一屏出现 6 种以上色相，进度条颜色也是数据决定的 —— 颜色失去了语义。</p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>打卡卡 / 搭子条 / 成长推荐 / 词库进度 / 完成推荐 / 底部名言，六块纵向堆叠，全部同等权重，用户看不出"最该做的一件事"。</p>
+      </div>
+      <h3 style="margin-top:22px">改版要点</h3>
+      <ul class="dots ok">
+        <li><b>顶部一张「成长卡」</b>：连续天数用细圆环 + 大数字（替代 🔥），下面一行三个指标（累计词数 / 已毕业库 / 本周新增）。</li>
+        <li><b>打卡按钮进卡内</b>，状态二值化：未打卡=实心主按钮，已打卡=描边 + 对勾图标。</li>
+        <li><b>日历并入成长卡展开面板</b>（保留下滑手势），不再单独占一屏。</li>
+        <li><b>进度条统一组件</b>，词库色相收敛为品牌色 + 语义色，用图标 chip 取代彩色背景块。</li>
+        <li><b>推荐合并为一条 suggestion banner</b>（图标 + 一句话 + 一个按钮），替换三按钮卡。</li>
+        <li><b>底部名言克制化</b>：引号装饰 + 12rpx 留白，不用卡片包裹。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="phone"><div class="screen">
+        <div class="ph-status"><span>9:41</span><span>•••</span></div>
+        <div class="ph-head"><div><div class="m-lbl">成长足迹</div><div class="ph-title">你好，同学</div></div><div class="m-round">⋯</div></div>
+        <div class="ph-body">
+          <div class="m-card" style="padding:16px">
+            <div class="m-row" style="align-items:flex-start">
+              <div>
+                <div class="m-lbl">连续打卡</div>
+                <div class="m-big">12<span style="font-size:14px"> 天</span></div>
+                <div class="m-txt" style="margin-top:2px">最长 21 天 · 今天还没打卡</div>
+              </div>
+              <div class="m-ring"><i>12</i></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:13px">
+              <div style="flex:1;background:#F6F7FB;border-radius:10px;padding:8px 9px"><div style="font-size:13.5px;font-weight:800">1,240</div><div class="m-txt" style="font-size:9.5px">累计词数</div></div>
+              <div style="flex:1;background:#F6F7FB;border-radius:10px;padding:8px 9px"><div style="font-size:13.5px;font-weight:800">3</div><div class="m-txt" style="font-size:9.5px">已毕业库</div></div>
+              <div style="flex:1;background:#F6F7FB;border-radius:10px;padding:8px 9px"><div style="font-size:13.5px;font-weight:800">+86</div><div class="m-txt" style="font-size:9.5px">本周新增</div></div>
+            </div>
+            <div class="m-btn" style="margin-top:12px">今日打卡</div>
+            <div class="m-note">点开卡片可看打卡日历</div>
+          </div>
+
+          <div class="m-card tight" style="display:flex;align-items:center;gap:10px">
+            <div class="m-round" style="width:26px;height:26px;flex:0 0 26px;background:var(--primary-light);color:var(--primary-dark);font-size:11px">✦</div>
+            <div style="flex:1"><div style="font-size:11.5px;font-weight:700">高考词库还有 24 词待复习</div><div class="m-txt" style="font-size:10px">先清掉它们，再学新词</div></div>
+            <div style="font-size:10.5px;font-weight:700;color:var(--primary)">去复习</div>
+          </div>
+
+          <div class="m-card tight">
+            <div class="m-row" style="margin-bottom:9px"><div class="m-lbl">词库进度</div><div class="m-txt" style="font-size:10px">全部 10 个 ⌄</div></div>
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:11px">
+              <div class="m-round" style="width:26px;height:26px;flex:0 0 26px;background:var(--primary-light);color:var(--primary-dark);font-size:9.5px;font-weight:800">高</div>
+              <div style="flex:1">
+                <div class="m-row" style="margin-bottom:5px"><div style="font-size:11px;font-weight:700">高考词库</div><div class="m-txt" style="font-size:10px">62%</div></div>
+                <div class="m-bar" style="margin-top:0"><i style="width:62%"></i></div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:9px">
+              <div class="m-round" style="width:26px;height:26px;flex:0 0 26px;background:var(--success-light);color:#047857;font-size:9.5px;font-weight:800">四</div>
+              <div style="flex:1">
+                <div class="m-row" style="margin-bottom:5px"><div style="font-size:11px;font-weight:700">四级词库</div><div class="m-txt" style="font-size:10px">31%</div></div>
+                <div class="m-bar ok" style="margin-top:0"><i style="width:31%"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:center;font-size:10.5px;color:var(--hint);padding:4px 18px 0;line-height:1.7">
+            <span style="font-size:18px;color:#D8DCE8;line-height:1">「</span><br>每天七个瞬间，单词自然留下。
+          </div>
+        </div>
+        <div class="ph-tab"><span>首页</span><span>AI短文</span><span class="on">成长足迹</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="takeaway"><b>一句话：</b>这一页要让用户"看到自己在变好" —— 用一个圆环 + 三个指标讲清进步，用一条 banner 告诉他下一步做什么，其余数据降噪。</div>
+</section>
+
+<!-- 09 学习新单词 -->
+<section class="slide">
+  <div class="snum">09 / 11</div>
+  <div class="kicker">PAGE 4 / 5</div>
+  <h2>学习新单词：一张卡只讲一件事</h2>
+  <div class="split" style="margin-top:26px">
+    <div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>单词卡上同时有频度徽章、发音、音标、双色音节、释义、词根、例句、易混词，全部平铺 —— 学新词时最不需要看到的"词根/易混"占了同等视觉权重。<span class="ev">study.wxml:40-91</span></p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>音节着色用了硬编码 <span class="mono">#1e3a5f</span>（深蓝黑）配品牌色，是页内自创的第三套颜色；顶部状态带还叠了阶段 chip、倒计时、进度条、隐藏按钮。</p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>底部「不熟 / 记住了」是灰色两段控件，"记住了"（应当有正向反馈）和"不熟"视觉权重完全相同；同页还有：复习页把它写成「没印象」，口径不一。</p>
+      </div>
+      <h3 style="margin-top:22px">改版要点</h3>
+      <ul class="dots ok">
+        <li><b>头部极简</b>：一根进度条 + 右上角「3 / 100」，其余（阶段名、倒计时）改为进度条下方一行小字。</li>
+        <li><b>单词区固定三件事</b>：单词（72~92rpx 自适应）、音标 + 发音键、音节双色（只用品牌色 + 浅主色）。</li>
+        <li><b>释义揭示高度稳定</b>：揭示区用等高占位 + 180ms 上滑淡入，不用虚线框，翻词时卡不跳动。</li>
+        <li><b>词根 / 例句 / 易混收进卡内折叠</b>，默认只露例句一行 —— 需要时再展开。</li>
+        <li><b>底部三键定权重</b>：左「不熟」（橙描边）、右「记住了」（绿实心）、中间圆形「上一个」，拇指区明确且语义有颜色。</li>
+        <li><b>工具条改 ghost 行</b>（难词本 / AI 造句 / 详解），用 iconfont 图标，去掉 emoji。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="phone"><div class="screen">
+        <div class="ph-status"><span>9:41</span><span>•••</span></div>
+        <div class="ph-head" style="padding-bottom:10px">
+          <div style="flex:1">
+            <div class="m-bar" style="margin-top:0"><i style="width:62%"></i></div>
+            <div class="m-row" style="margin-top:6px"><div class="m-txt" style="font-size:10px">第 3 份 · 核心高频</div><div class="m-txt" style="font-size:10px;font-weight:700">62 / 100</div></div>
+          </div>
+        </div>
+        <div class="ph-body" style="display:flex;flex-direction:column">
+          <div class="m-card" style="padding:18px 16px;flex:1">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--warning);display:block"></span>
+              <span style="font-size:10px;color:var(--hint)">高频词</span>
+            </div>
+            <div class="m-word">abandon</div>
+            <div class="m-phon">/əˈbændən/ &nbsp;·&nbsp; 🔊</div>
+            <div class="m-syl" style="margin-top:5px"><span>ab</span><b>an</b><span>don</span></div>
+
+            <div class="m-reveal" style="border-style:solid;border-color:var(--divider);background:#FAFBFD;color:var(--text2)">
+              点击显示释义
+            </div>
+
+            <div style="margin-top:13px;padding-top:12px;border-top:1px solid var(--divider)">
+              <div style="font-size:11px;color:var(--text2);line-height:1.7">She <b style="color:var(--primary-dark)">abandoned</b> her car in the snow.</div>
+              <div class="m-row" style="margin-top:11px">
+                <div class="m-txt" style="font-size:10.5px">⌄ 词根 / 易混词 / 更多例句</div>
+                <div class="m-txt" style="font-size:10.5px">DICT</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-ghosts" style="margin-bottom:11px">
+            <div class="m-ghost">☆ 难词本</div>
+            <div class="m-ghost">✎ AI 造句</div>
+            <div class="m-ghost">☰ 单词详解</div>
+          </div>
+
+          <div class="m-foot">
+            <div class="m-round">↺</div>
+            <div class="m-btn ghost" style="flex:1;color:#C2410C;border-color:#FBD5AE;background:#FFF9F4">不熟</div>
+            <div class="m-btn ok" style="flex:1.35">记住了</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="takeaway"><b>一句话：</b>学习页的竞争力在"注意力顺序" —— 一次只让用户处理一个信息层级，折叠不是隐藏内容，而是<b>按时机分批交付</b>。</div>
+</section>
+
+<!-- 10 复习旧单词 -->
+<section class="slide">
+  <div class="snum">10 / 11</div>
+  <div class="kicker">PAGE 5 / 5</div>
+  <h2>复习旧单词：与学习页共用组件，只换"情绪色"</h2>
+  <div class="split" style="margin-top:26px">
+    <div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>单词卡结构与学习页几乎相同，却是两份独立样式（<span class="mono">review.wxss 49KB</span>，其中 .sc-title 等重复定义 4~5 次），改一处必然漏一处。<span class="ev">review.wxss:153-1211</span></p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>倒计时圆环（waiting-ring）是纯装饰——有环无进度，"还要等多久"这句话没有被图形化；等待态和主流程是两套视觉。</p>
+      </div>
+      <div class="problem">
+        <span class="tag">当前问题</span>
+        <p>结果按钮写「没印象」，学习页写「不熟」；完成面板堆了 🌿🎉🔥 多个 emoji，且没有告诉用户"下次什么时候再见"。</p>
+      </div>
+      <h3 style="margin-top:22px">改版要点</h3>
+      <ul class="dots ok">
+        <li><b>组件与学习页完全共用</b>（word-card / outcome-actions / status-band / tools-row），<b>差异只在强调色</b>：学习=靛蓝，复习=橙色 —— 一眼分出"在学"还是"在复习"。</li>
+        <li><b>等待圆环改为真实进度</b>：环内显示剩余时间，环随时间推进，配 3s 呼吸动画；下方「提前复习」为次级按钮。</li>
+        <li><b>文案统一</b>：「不熟 / 记住了」两页一致（不再一处「没印象」一处「不熟」）。</li>
+        <li><b>释义翻转</b>保留，时长压到 180ms，与组件内其它动效同节拍。</li>
+        <li><b>完成面板给出下次复习时间</b>（"下次：今天 21:30 · 5 个词"），把"七遍"的节奏感讲出来，替代 emoji 堆叠。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="phone"><div class="screen">
+        <div class="ph-status"><span>9:41</span><span>•••</span></div>
+        <div class="ph-head" style="padding-bottom:10px">
+          <div style="flex:1">
+            <div class="m-bar warn" style="margin-top:0"><i style="width:25%"></i></div>
+            <div class="m-row" style="margin-top:6px"><div class="m-txt" style="font-size:10px">复习 · 第 2 遍</div><div class="m-txt" style="font-size:10px;font-weight:700">6 / 24</div></div>
+          </div>
+        </div>
+        <div class="ph-body" style="display:flex;flex-direction:column;justify-content:center">
+          <div style="text-align:center;margin-bottom:18px">
+            <div class="m-ring amber breath" style="width:96px;height:96px;margin:0 auto"><i style="width:78px;height:78px;font-size:15px">12:30</i></div>
+            <div style="font-size:11.5px;font-weight:700;margin-top:11px">距离下次复习</div>
+            <div class="m-txt" style="font-size:10.5px">到点后会自动提醒你</div>
+            <div class="m-btn ghost" style="margin-top:13px">提前复习</div>
+          </div>
+          <div class="m-card tight" style="margin-bottom:0;background:#FFF9F4;box-shadow:none;border:1px solid #FDE6D5">
+            <div class="m-lbl" style="color:#C2410C">本次复习</div>
+            <div class="m-txt" style="font-size:11px;margin-top:3px">24 个词 · 预计 6 分钟 · 完成后下次复习在今晚</div>
+          </div>
+        </div>
+        <div class="ph-tab"><span>首页</span><span>AI短文</span><span>成长足迹</span></div>
+      </div></div>
+      <div style="width:100%;margin-top:18px" class="m-card tight">
+        <div class="m-lbl" style="margin-bottom:7px">复习中的单词卡（与学习页同一组件，仅强调色为橙）</div>
+        <div style="font-size:20px;font-weight:800;text-align:center;margin:8px 0 2px">harvest</div>
+        <div class="m-phon">/ˈhɑːvɪst/ · 🔊</div>
+        <div class="m-reveal" style="margin-top:9px;border-color:#FBD5AE;background:#FFF9F4;color:#C2410C">点击显示释义</div>
+        <div class="m-foot" style="margin-top:11px">
+          <div class="m-round">↺</div>
+          <div class="m-btn ghost" style="flex:1;color:#C2410C;border-color:#FBD5AE;background:#FFF9F4">不熟</div>
+          <div class="m-btn warn" style="flex:1.35">记住了</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="takeaway"><b>一句话：</b>复习页不应该是"另一个学习页"。共用组件保证结构一致，橙色作为"复习时段"的情绪色，让用户在时间轴上分得清这两个阶段。</div>
+</section>
+
+<!-- 11 路线 -->
+<section class="slide">
+  <div class="snum">11 / 11</div>
+  <div class="kicker">ROLLOUT</div>
+  <h2>怎么落地：先立约束，再逐页重排</h2>
+  <p class="sub">顺序很重要 —— 先有 token 和组件，重排页面才不会返工。</p>
+  <div class="rule"></div>
+  <div class="route">
+    <div class="p">
+      <div class="ph">P0 · 最优先</div>
+      <h3>立 token 单一来源</h3>
+      <ul><li>新建 <span class="mono">styles/tokens.wxss</span></li><li>色/字号/间距/圆角/阴影收敛到 8 级以内</li><li>脚本扫描并替换硬编码色值</li></ul>
+      <p class="small muted" style="margin-top:9px">收益最大、风险最低，且不影响任何交互。</p>
+    </div>
+    <div class="p">
+      <div class="ph">P1</div>
+      <h3>抽 5 个共享组件</h3>
+      <ul><li>progress-bar / word-card / outcome-actions / status-band / section-card</li><li>study &amp; review &amp; bank1-4 全部复用</li></ul>
+      <p class="small muted" style="margin-top:9px">8 份样式副本收敛为 1 份。</p>
+    </div>
+    <div class="p">
+      <div class="ph">P2</div>
+      <h3>逐页重排</h3>
+      <ul><li>先学习 / 复习（结构最像、改动可控）</li><li>再首页</li><li>再成长足迹</li><li>最后 AI短文拆三步走</li></ul>
+      <p class="small muted" style="margin-top:9px">每页独立上线，可随时叫停。</p>
+    </div>
+    <div class="p">
+      <div class="ph">P3</div>
+      <h3>收尾与统一</h3>
+      <ul><li>emoji → iconfont 全量替换</li><li>删除各页手写深色补丁，改走变量</li><li>动效统一到 3 条规则</li></ul>
+      <p class="small muted" style="margin-top:9px">TabBar 也接入 token。</p>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div class="card"><h3>两个风险，先说清楚</h3>
+      <ul class="dots warn">
+        <li><b>bank1-4 是逐字节副本</b>：分包 study/exam 各 4 份，任何样式改动都要×4，且分享路径已硬编码到 bank1。建议改为共享分包或模板生成，否则永远会漏改。</li>
+        <li><b>AI短文拆页会影响路由与历史记录</b>：历史/收藏迁到二级页时，旧数据与入口需保留兼容，建议放最后做，并单独灰度。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>为什么这样排</h3>
+      <ul class="dots">
+        <li>你现在最大的问题不是"缺一个漂亮的页面"，而是<b>同一件事有 8 个实现</b> —— 所以先解决"唯一来源"，任何视觉改动才会长期有效。</li>
+        <li>P0 + P1 做完，即使暂时不重排页面，界面也会因为颜色/间距/圆角统一而明显变干净。</li>
+        <li>P2 每页可独立上线，随时根据用户反馈叫停，不用一次性大改。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

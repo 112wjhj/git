@@ -974,3 +974,181 @@
 .rec-tip { display: flex; align-items: center; justify-content: space-between; }
 .rec-tip-text { font-size: var(--font-xs); color: var(--color-text-secondary); }
 .rec-tip-action { font-size: var(--font-xs); font-weight: 600; color: var(--color-primary); }
+
+/* ===== ★ 本月记忆环（纯环 + 断口 + 环心连续天数） ===== */
+.ring-card {
+  margin: var(--space-md) var(--space-md) 0;
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+}
+.ring-nav { display: flex; align-items: center; justify-content: center; gap: 40rpx; }
+.ring-nav-btn { font-size: 34rpx; color: var(--color-text-hint); padding: 4rpx 18rpx; line-height: 1; }
+.ring-nav-title { font-size: var(--font-md); font-weight: 800; color: var(--color-text); }
+.ring-wrap { position: relative; width: 440rpx; height: 440rpx; margin: 10rpx auto 0; }
+.ring-dot-wrap { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.ring-dot { position: absolute; left: -10rpx; top: -10rpx; width: 20rpx; height: 20rpx; border-radius: 50%; transform: translateY(-182rpx); }
+.ring-dot.on { background: #6366F1; }
+.ring-dot.makeup { background: #F59E0B; }
+.ring-dot.missed { width: 10rpx; height: 10rpx; left: -5rpx; top: -5rpx; background: #E9EBF2; }
+.ring-dot.future { width: 10rpx; height: 10rpx; left: -5rpx; top: -5rpx; background: transparent; border: 1.5rpx solid #E0E3EC; }
+.ring-dot.today {
+  width: 30rpx; height: 30rpx; left: -15rpx; top: -15rpx;
+  background: #4F46E5; border: 4rpx solid #fff;
+  box-shadow: 0 0 0 8rpx rgba(79, 70, 229, 0.16), 0 0 20rpx rgba(79, 70, 229, 0.4);
+}
+.ring-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+.ring-center-row { display: flex; align-items: baseline; justify-content: center; gap: 6rpx; }
+.ring-fire { width: 34rpx; height: 34rpx; align-self: center; }
+.ring-num { font-size: 72rpx; font-weight: 700; color: var(--color-text); line-height: 1; font-variant-numeric: tabular-nums; }
+.ring-unit { font-size: var(--font-sm); color: var(--color-text-hint); font-weight: 600; }
+.ring-center-lb { font-size: var(--font-xs); color: var(--color-text-hint); letter-spacing: 2rpx; margin-top: 8rpx; }
+.ring-monthline { text-align: center; font-size: var(--font-sm); color: var(--color-text-secondary); margin-top: var(--space-sm); }
+.ring-monthline .hl { color: var(--color-primary-dark); font-weight: 700; }
+
+/* ===== 注脚一行三格 ===== */
+.mini-cells { display: flex; gap: var(--space-sm); padding: var(--space-md) var(--space-md) 0; }
+.mcell {
+  flex: 1;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-md) 6rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.mcell-b { font-size: 28rpx; font-weight: 700; color: var(--color-text); }
+.mcell-s { font-size: 20rpx; color: var(--color-text-hint); }
+
+/* ===== 夜间模式：月环 ===== */
+.theme-dark .ring-card { background: var(--color-card); }
+.theme-dark .ring-dot.on { background: #8B93F8; }
+.theme-dark .ring-dot.missed { background: #2B2C34; }
+.theme-dark .ring-dot.future { border-color: #2B2C34; }
+.theme-dark .ring-dot.today { background: #8B93F8; border-color: #26272F; box-shadow: 0 0 0 8rpx rgba(139, 147, 248, 0.14), 0 0 20rpx rgba(139, 147, 248, 0.35); }
+.theme-dark .ring-num { color: var(--color-text); }
+.theme-dark .mcell { background: var(--color-card); }
+
+/* ==================================================================
+   ★ concept v4 成长足迹 · 记忆环改「连续弧」
+     相邻连学日的两段弧首尾相接 → 视觉上是一整条连起来的弧；
+     漏签那天没有弧 → 真正的断口；补签整段橙；今天在弧上带发光点。
+   ================================================================== */
+
+/* 顶部：月份导航（替代原"今日已打卡"问候） */
+.rw-top { padding: 40rpx 44rpx 0; text-align: center; }
+.rw-eyebrow { font-size: 22rpx; letter-spacing: 6rpx; color: #9CA3AF; }
+.rw-nav { display: flex; align-items: center; justify-content: center; gap: 40rpx; margin-top: 16rpx; }
+.rw-nav-title { font-size: 32rpx; font-weight: 800; }
+.rw-nav-btn { font-size: 36rpx; color: #B6BCC9; padding: 0 16rpx; }
+
+/* 记忆环本体（Canvas 直接画圆弧） */
+.rw-ring-wrap { display: flex; justify-content: center; margin-top: 18rpx; }
+.rw-ring { width: 560rpx; height: 560rpx; position: relative; }
+/* 环本体：conic-gradient 上色，中心用同底色圆挖空 → 一条真圆环 */
+.rw-pie { position: absolute; left: 0; top: 0; width: 560rpx; height: 560rpx; border-radius: 50%; }
+.rw-seg { position: absolute; left: 0; top: 0; width: 560rpx; height: 560rpx; }
+/* ★ 方形端头（不要圆角）：相邻两天首尾相接后形成"一条纯色环"，看不出分段 */
+.rw-seg-bar {
+  position: absolute; left: 50%; top: 4rpx; height: 26rpx; border-radius: 0;
+  transform: translateX(-50%); background: transparent;
+}
+.rw-seg-bar.on { background: #6366F1; }
+.rw-seg-bar.makeup { background: #F59E0B; }
+/* 今天与其它已学日同色 —— 环是"一个纯色"，今天的差异只由弧上的发光点表达 */
+.rw-seg-bar.today { background: #6366F1; }
+.rw-seg-bar.future { background: #E9EBF2; }
+.rw-seg-bar.none { background: transparent; }
+
+/* 今天：弧上发光点 */
+.rw-glow {
+  position: absolute; left: 50%; top: 4rpx; width: 26rpx; height: 26rpx; border-radius: 50%;
+  transform: translateX(-50%); background: #4F46E5;
+  box-shadow: 0 0 0 10rpx rgba(79, 70, 229, .16), 0 0 22rpx rgba(79, 70, 229, .55);
+}
+
+/* 环心挖空（盖住内侧，形成"环"）+ 环心数字 */
+.rw-hole {
+  position: absolute; left: 50%; top: 50%; width: 508rpx; height: 508rpx; border-radius: 50%;
+  transform: translate(-50%, -50%); background: var(--color-bg);
+}
+.rw-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 400rpx; text-align: center;
+}
+.rw-center-row { display: flex; align-items: center; justify-content: center; gap: 10rpx; }
+.rw-fire { width: 34rpx; height: 34rpx; }
+.rw-fire-emoji { font-size: 34rpx; line-height: 1; }
+.rw-num { font-size: 96rpx; font-weight: 700; line-height: 1; letter-spacing: -2rpx; }
+.rw-unit { font-size: 26rpx; color: #9CA3AF; font-weight: 600; }
+.rw-center-lb { display: block; font-size: 22rpx; color: #9CA3AF; letter-spacing: 4rpx; margin-top: 16rpx; }
+.rw-monthline { text-align: center; font-size: 23rpx; color: #6B7280; margin-top: 30rpx; }
+.rw-monthline .hl { color: #F59E0B; font-weight: 700; }
+
+/* 注脚一行三格 */
+.rw-cells { display: flex; gap: 16rpx; padding: 36rpx 44rpx 0; }
+.rw-cell {
+  flex: 1; background: #fff; border-radius: 28rpx; padding: 22rpx 10rpx; text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(23, 25, 60, .05);
+}
+.rw-cell-b { display: block; font-size: 30rpx; font-weight: 800; }
+.rw-cell-s { display: block; font-size: 20rpx; color: #9CA3AF; margin-top: 6rpx; }
+
+/* 下一本推荐（进度并进这一条） */
+.rw-rec {
+  margin: 22rpx 44rpx 0; padding: 22rpx 26rpx; display: flex; align-items: center; gap: 18rpx;
+  background: linear-gradient(135deg, #fff, #F4F3FF); border: 1rpx solid #E4E2FB; border-radius: 28rpx;
+}
+.rw-rec-ic { width: 40rpx; height: 40rpx; }
+.rw-rec-body { flex: 1; display: flex; flex-direction: column; }
+.rw-rec-name { font-size: 26rpx; font-weight: 700; }
+.rw-rec-sub { font-size: 21rpx; color: #9CA3AF; margin-top: 4rpx; }
+.rw-rec-go { font-size: 23rpx; color: #4F46E5; font-weight: 700; }
+
+/* 夜间模式 */
+.theme-dark .rw-hole { background: var(--color-bg); }
+.theme-dark .rw-eyebrow, .theme-dark .rw-center-lb, .theme-dark .rw-unit { color: var(--color-text-hint); }
+.theme-dark .rw-num, .theme-dark .rw-nav-title { color: var(--color-text); }
+.theme-dark .rw-seg-bar.on { background: #8B93F8; }
+.theme-dark .rw-seg-bar.today { background: #A5B4FC; }
+.theme-dark .rw-seg-bar.future { background: #2B2C34; }
+.theme-dark .rw-glow { background: #A5B4FC; box-shadow: 0 0 0 10rpx rgba(139, 147, 248, .16), 0 0 22rpx rgba(139, 147, 248, .5); }
+.theme-dark .rw-cell { background: var(--color-card); }
+.theme-dark .rw-cell-b { color: var(--color-text); }
+.theme-dark .rw-cell-s { color: var(--color-text-hint); }
+.theme-dark .rw-rec { background: var(--color-card); border-color: var(--color-border); }
+.theme-dark .rw-rec-name { color: var(--color-text); }
+
+/* 平板（≥768px）：按 concept 原值缩放 */
+@media (min-width: 768px) {
+  .rw-top { padding: 20px 22px 0; }
+  .rw-eyebrow { font-size: 11px; letter-spacing: 3px; }
+  .rw-nav { gap: 20px; margin-top: 8px; }
+  .rw-nav-title { font-size: 16px; }
+  .rw-nav-btn { font-size: 18px; }
+  .rw-ring-wrap { margin-top: 9px; }
+  .rw-ring { width: 280px; height: 280px; }
+  .rw-seg { width: 280px; height: 280px; }
+  .rw-seg-bar { top: 2px; height: 13px; border-radius: 6.5px; }
+  .rw-glow { top: 2px; width: 13px; height: 13px; box-shadow: 0 0 0 5px rgba(79, 70, 229, .16), 0 0 11px rgba(79, 70, 229, .55); }
+  .rw-hole { width: 210px; height: 210px; }
+  .rw-center { width: 200px; }
+  .rw-fire { width: 17px; height: 17px; }
+  .rw-fire-emoji { font-size: 17px; }
+  .rw-num { font-size: 48px; }
+  .rw-unit { font-size: 13px; }
+  .rw-center-lb { font-size: 11px; margin-top: 8px; }
+  .rw-monthline { font-size: 11.5px; margin-top: 15px; }
+  .rw-cells { gap: 8px; padding: 18px 22px 0; }
+  .rw-cell { border-radius: 14px; padding: 11px 5px; }
+  .rw-cell-b { font-size: 15px; }
+  .rw-cell-s { font-size: 10px; }
+  .rw-rec { margin: 11px 22px 0; padding: 11px 13px; gap: 9px; border-radius: 14px; }
+  .rw-rec-ic { width: 20px; height: 20px; }
+  .rw-rec-name { font-size: 13px; }
+  .rw-rec-sub { font-size: 10.5px; }
+  .rw-rec-go { font-size: 11.5px; }
+}

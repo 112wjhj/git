@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>七遍词 · 全部页面概念稿 v1（延续 v4 定稿风格）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#14161C; font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; padding:40px 24px 80px; color:#E5E7EB; }
+  .page-title { text-align:center; font-size:24px; font-weight:800; color:#F3F4F8; letter-spacing:2px; }
+  .page-sub { text-align:center; font-size:13px; color:#8B93A7; margin:8px 0 10px; line-height:1.8; }
+  .page-sub b { color:#A5B4FC; }
+  .v2tag { text-align:center; margin-bottom:34px; }
+  .v2tag span { font-size:11px; color:#A5B4FC; border:1px solid #3E4254; border-radius:99px; padding:4px 14px; letter-spacing:1px; }
+  .sec-title { text-align:center; font-size:19px; font-weight:800; color:#F3F4F8; margin:60px 0 6px; }
+  .sec-title span { color:#818CF8; margin-right:8px; }
+  .sec-desc { text-align:center; font-size:12.5px; color:#8B93A7; margin-bottom:26px; line-height:1.9; max-width:900px; margin-left:auto; margin-right:auto; }
+  .sec-desc b { color:#C7CBD9; }
+  .row { display:flex; gap:26px; justify-content:center; flex-wrap:wrap; align-items:flex-start; }
+  .col { display:flex; flex-direction:column; align-items:center; }
+  .col-label { font-size:13px; font-weight:700; color:#C7CBD9; margin-bottom:12px; letter-spacing:1px; }
+  .phone { width:340px; height:724px; border-radius:38px; background:#000; padding:9px; box-shadow:0 0 0 1px #2A2D38, 0 30px 60px rgba(0,0,0,.5); flex-shrink:0; }
+  .screen { width:100%; height:100%; border-radius:31px; overflow:hidden; position:relative; display:flex; flex-direction:column; background:#F6F7FB; color:#111827; user-select:none; }
+  .phone.mini { width:300px; height:640px; }
+  .note { width:340px; border-radius:24px; background:#1B1E27; box-shadow:0 0 0 1px #2A2D38; padding:22px 20px; flex-shrink:0; }
+  .note h4 { font-size:14px; font-weight:800; color:#F3F4F8; margin-bottom:11px; }
+  .note h5 { font-size:12.5px; font-weight:700; color:#A5B4FC; margin:13px 0 6px; }
+  .note p, .note li { font-size:12px; line-height:1.9; color:#9AA1B5; }
+  .note ul { padding-left:16px; }
+  .note b { color:#C7CBD9; }
+  .ico { width:17px; height:17px; flex-shrink:0; }
+
+  /* ============ 通用页头 / 发丝线 ============ */
+  .tt { padding:16px 22px 2px; display:flex; justify-content:space-between; align-items:center; }
+  .tt-t { font-size:16px; font-weight:800; }
+  .hair { padding:14px 22px 0; }
+  .hair-line { height:3px; background:#E7E9F2; border-radius:2px; position:relative; }
+  .hair-line .dot { position:absolute; left:42%; top:50%; transform:translate(-50%,-50%); width:9px; height:9px; border-radius:50%; background:#4F46E5; box-shadow:0 0 0 4px rgba(79,70,229,.15); }
+  .hair-meta { display:flex; justify-content:space-between; font-size:11px; color:#9CA3AF; margin-top:7px; }
+  .sheet-h { font-size:12px; font-weight:700; color:#4338CA; padding:0 0 10px; }
+
+  /* ============ ① 收集 ============ */
+  .co-top { padding:16px 22px 6px; }
+  .co-titlerow { display:flex; align-items:center; }
+  .co-title { font-size:16px; font-weight:800; }
+  .co-ctx { margin-left:auto; font-size:11px; color:#4F46E5; font-weight:700; }
+  .co-sub { font-size:11px; color:#9CA3AF; margin-top:9px; display:flex; justify-content:space-between; align-items:center; }
+  .co-sub .shuffle { color:#6366F1; font-weight:600; }
+  .add-plus { display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 5px; border-radius:10px; border:1px solid #C7D2FE; color:#6366F1; font-size:12px; font-weight:700; vertical-align:-5px; }
+  .co-pool { flex:1; position:relative; padding:10px 20px; min-height:110px; }
+  .chip { position:absolute; padding:8px 14px; background:#fff; border-radius:12px; font-size:13px; font-weight:600; color:#374151; box-shadow:0 3px 10px rgba(23,25,60,.08); }
+  .chip.in { background:#4F46E5; color:#fff; }
+  .chip small { display:block; font-size:9.5px; font-weight:400; opacity:.65; margin-top:1px; }
+  .co-basket { margin:0 20px 12px; border:2px dashed #C7D2FE; border-radius:18px; padding:12px 16px 10px; background:rgba(99,102,241,.05); flex-shrink:0; }
+  .co-basket-t { font-size:11px; color:#4F46E5; font-weight:700; letter-spacing:1px; }
+  .co-basket-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
+  .bchip { background:#4F46E5; color:#fff; border-radius:10px; padding:6px 12px; font-size:12px; font-weight:600; }
+  .co-style { margin:0 20px 10px; flex-shrink:0; }
+  .co-style-t { font-size:10.5px; color:#9CA3AF; letter-spacing:1px; margin-bottom:8px; }
+  .co-style-row { display:flex; flex-wrap:wrap; gap:7px; }
+  .co-style-row span { font-size:12px; padding:7px 14px; border-radius:99px; background:#fff; color:#6B7280; border:1px solid #E7E9F2; }
+  .co-style-row span.on { background:#4F46E5; color:#fff; border-color:#4F46E5; font-weight:700; }
+  .co-style-row span.grp::after { content:' ▾'; opacity:.6; }
+  .story-panel { margin:0 20px 10px; border:1.5px solid rgba(99,102,241,.35); border-radius:16px; background:linear-gradient(135deg, rgba(99,102,241,.07), rgba(168,85,247,.05)); padding:13px; flex-shrink:0; box-shadow:0 8px 24px rgba(23,25,60,.10); }
+  .story-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .story-sub { text-align:center; padding:9px 3px; border:1.5px solid #E7E9F2; border-radius:12px; background:#fff; font-size:11px; color:#475569; }
+  .story-sub em { font-style:normal; font-size:17px; display:block; margin-bottom:2px; }
+  .story-sub.on { border-color:#6366F1; background:#EDE9FE; color:#4338CA; font-weight:700; }
+  .forge-actions { display:flex; gap:10px; padding:0 18px 16px; flex-shrink:0; }
+  .fa-ghost { flex:0 0 40%; height:46px; border-radius:23px; background:#fff; border:1.5px solid #E7E9F2; display:flex; align-items:center; justify-content:center; font-size:13px; color:#475569; }
+  .fa-main { flex:1; height:46px; border-radius:23px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; letter-spacing:2px; box-shadow:0 8px 20px rgba(79,70,229,.35); }
+
+  /* ============ ② 铸页 ============ */
+  .paper { flex:1; margin:6px 18px 16px; background:#FFFDF8; border-radius:14px; padding:20px; box-shadow:0 10px 30px rgba(23,25,60,.10); position:relative; overflow:hidden; color:#292524; }
+  .paper .stars { position:absolute; inset:0 0 auto 0; height:80px; background-image:radial-gradient(#C7D2FE 1px, transparent 1.4px); background-size:26px 22px; opacity:.7; }
+  .p-genre { font-size:10px; letter-spacing:2px; color:#B45309; border:1px solid #E5D5B0; border-radius:4px; padding:2px 8px; }
+  .p-title { font-size:20px; font-weight:800; margin-top:9px; font-family:Georgia,'Noto Serif SC',serif; }
+  .p-line { font-size:13px; line-height:2; margin-top:11px; color:#44403C; }
+  .p-line b { color:#4F46E5; border-bottom:2px solid #A5B4FC; font-weight:700; }
+  .p-meta { position:absolute; bottom:12px; right:14px; font-size:10px; color:#A8A29E; }
+  .ink { height:2px; background:linear-gradient(90deg,#4F46E5,#818CF8); border-radius:2px; margin-top:12px; animation:inkmove 3.2s ease-in-out infinite alternate; }
+  @keyframes inkmove { from { width:34%; } to { width:72%; } }
+
+  /* ============ ③ 纯环 ============ */
+  .rw-top { padding:16px 22px 0; text-align:center; }
+  .rw-year { font-size:11px; letter-spacing:3px; color:#9CA3AF; }
+  .rw-nav { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:7px; font-size:14px; font-weight:800; }
+  .rw-nav span { color:#B6BCC9; font-weight:400; font-size:16px; }
+  .rw-ring-wrap { display:flex; justify-content:center; position:relative; margin-top:4px; }
+  .rw-center-abs { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+  .rw-center-row { display:flex; align-items:baseline; justify-content:center; gap:5px; }
+  .rw-num { font-size:44px; font-weight:700; line-height:1; }
+  .rw-unit { font-size:13px; color:#9CA3AF; font-weight:600; }
+  .rw-num-lb { font-size:11px; color:#9CA3AF; letter-spacing:2px; margin-top:6px; }
+  .rw-monthline { text-align:center; font-size:11.5px; color:#6B7280; margin:0 0 12px; }
+  .rw-monthline b { color:#F59E0B; }
+  .rw-cells { display:flex; gap:8px; padding:0 22px; margin-bottom:10px; }
+  .rw-cell { flex:1; background:#fff; border-radius:14px; padding:10px 6px; text-align:center; box-shadow:0 2px 8px rgba(23,25,60,.05); }
+  .rw-cell b { display:block; font-size:14px; }
+  .rw-cell span { font-size:10px; color:#9CA3AF; }
+  .rw-rec { margin:0 22px; background:linear-gradient(135deg,#fff,#F4F3FF); border:1px solid #E4E2FB; border-radius:14px; padding:10px 14px; display:flex; align-items:center; gap:9px; font-size:12.5px; }
+  .rw-rec b { color:#4F46E5; }
+  .rw-rec span { margin-left:auto; color:#4F46E5; font-weight:700; }
+  .rw-quote { text-align:center; font-size:11px; color:#C0C4D0; margin-top:12px; letter-spacing:2px; }
+  .rw-diff { font-size:10.5px; color:#9CA3AF; text-align:center; margin-top:2px; }
+
+  /* ============ ④ 复习 ============ */
+  .band { padding:14px 22px 6px; flex-shrink:0; }
+  .band-line { height:5px; background:#E7E9F2; border-radius:3px; overflow:hidden; }
+  .band-line i { display:block; height:100%; background:linear-gradient(90deg,#6366F1,#818CF8); }
+  .band-meta { display:flex; justify-content:space-between; font-size:11px; color:#9CA3AF; margin-top:7px; }
+  .wait-zone { flex:1; display:grid; place-items:center; text-align:center; padding:0 30px; }
+  .wait-title { font-size:13.5px; font-weight:800; margin-top:14px; }
+  .wait-sub { font-size:11px; color:#9CA3AF; margin-top:4px; line-height:1.7; }
+  .btn-line { margin-top:14px; display:inline-block; font-size:13px; font-weight:600; color:#475569; border:1.5px solid #E7E9F2; border-radius:999px; padding:9px 26px; background:#fff; }
+  .st-actions { display:flex; align-items:center; justify-content:center; gap:14px; padding:14px 26px 18px; flex-shrink:0; }
+  .act-no { flex:0 0 38%; height:52px; border-radius:26px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; background:#fff; color:#6B7280; border:1.5px solid #E7E9F2; }
+  .act-ok { flex:1; height:52px; border-radius:26px; display:flex; align-items:center; justify-content:center; gap:7px; font-size:15px; font-weight:700; color:#fff; letter-spacing:2px; background:linear-gradient(135deg,#6366F1,#4F46E5); box-shadow:0 8px 20px rgba(79,70,229,.35); }
+  .flashcard { width:100%; max-width:280px; margin:0 auto; background:#fff; border-radius:22px; box-shadow:0 18px 40px rgba(23,25,60,.14); padding:26px 22px 20px; position:relative; }
+  .notch { position:absolute; left:-8px; width:16px; height:16px; border-radius:50%; background:#F6F7FB; border:1.5px solid #E7E9F2; }
+  .notch.passed { background:#4F46E5; border-color:#4F46E5; }
+  .fc-word { font-size:40px; font-weight:700; text-align:center; letter-spacing:1px; }
+  .fc-ph { font-size:13px; color:#9CA3AF; font-style:italic; text-align:center; margin-top:8px; }
+  .fc-mean { font-size:19px; font-weight:700; text-align:center; margin-top:14px; }
+  .fc-tip { font-size:11px; color:#9CA3AF; text-align:center; margin-top:8px; }
+
+  /* ============ ⑤ 其余页面（小稿） ============ */
+  .mini-head { font-size:13px; font-weight:800; padding:14px 18px 8px; }
+  .mini-body { flex:1; padding:0 18px 14px; }
+  .blk { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 2px 8px rgba(23,25,60,.05); margin-bottom:9px; }
+  .blk-t { font-size:11px; color:#9CA3AF; letter-spacing:1px; margin-bottom:6px; }
+  .blk v { display:block; font-size:12.5px; }
+  .list-item { display:flex; align-items:center; gap:9px; padding:10px 0; border-bottom:1px solid #F1F2F8; }
+  .list-item:last-child { border-bottom:none; }
+  .li-dot { width:26px; height:26px; border-radius:50%; background:#EDE9FE; color:#4338CA; font-size:10px; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+  .li-name { font-size:12.5px; font-weight:700; }
+  .li-sub { font-size:10px; color:#9CA3AF; }
+  .li-right { margin-left:auto; font-size:11px; color:#4F46E5; font-weight:700; }
+  .segments { display:flex; gap:6px; }
+  .segments span { flex:1; text-align:center; font-size:11px; padding:7px 0; border-radius:9px; background:#fff; color:#6B7280; border:1px solid #E7E9F2; }
+  .segments span.on { background:#4F46E5; color:#fff; border-color:#4F46E5; font-weight:700; }
+  .pill-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:6px 12px; border-radius:999px; background:#fff; border:1px solid #E7E9F2; color:#6B7280; }
+  .pill.on { background:#4F46E5; border-color:#4F46E5; color:#fff; font-weight:700; }
+  .num-row { display:flex; gap:8px; }
+  .num-cell { flex:1; background:#fff; border-radius:12px; padding:10px 8px; text-align:center; box-shadow:0 2px 8px rgba(23,25,60,.05); }
+  .num-cell b { display:block; font-size:17px; }
+  .num-cell span { font-size:10px; color:#9CA3AF; }
+  .cta { height:44px; border-radius:22px; background:linear-gradient(135deg,#6366F1,#4F46E5); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13.5px; font-weight:700; letter-spacing:2px; margin-top:10px; box-shadow:0 8px 20px rgba(79,70,229,.3); }
+  .cta.ghost { background:#fff; color:#475569; border:1.5px solid #E7E9F2; box-shadow:none; }
+</style>
+</head>
+<body>
+
+<div class="page-title">全部页面概念稿 v1</div>
+<div class="page-sub">延续 v4 定稿风格：<b>行程发丝线 · 纯环断口 · 胶囊 · 半屏弹层 · 文案全直白</b><br>本稿修正：成长足迹改为<b>连成一整段的纯环</b>（不是一天一个点）；顶部为 <b>‹ 9 月 ›</b> 月份导航，不再出现"今日已打卡"</div>
+<div class="v2tag"><span>AI短文 · 成长足迹 · 复习 · 其余页面</span></div>
+
+<!-- ==================== 设计语言复核 ==================== -->
+<div class="sec-title"><span>0</span>先把两条铁律钉死</div>
+<div class="sec-desc">
+  ① <b>环是一整条弧</b>：学了的天连成连续的一段，只有<b>漏签的那天才断开</b>；补签整段变橙；今天在弧上有一个发光点。<br>
+  ② <b>文案全直白</b>：界面上不出现"打卡钟""闸门""小站""你在这里"，也不出现"今日已打卡"这类状态播报 —— 状态用图形说。
+</div>
+
+<!-- ==================== ① 收集 ==================== -->
+<div class="sec-title"><span>①</span>AI 短文 · 收集</div>
+<div class="sec-desc">默认来源<b>难词本</b>（记住上次选择）· ＋号与文字同重 · 文体分组胶囊点开是<b>悬浮半框</b>（图中已展开）· 底部大白话按钮</div>
+<div class="row">
+  <div class="col">
+    <div class="col-label">收集（故事星球半框已展开）</div>
+    <div class="phone"><div class="screen">
+      <div class="co-top">
+        <div class="co-titlerow">
+          <div class="co-title">选词</div>
+          <span class="co-ctx">语境练习场 ›</span>
+        </div>
+        <div class="co-sub"><span>来源 · <b style="color:#4F46E5">难词本</b> ▾（3~15 个效果最好）</span><span><span class="shuffle">↻ 换一批</span>&nbsp; <span class="add-plus">＋</span></span></div>
+      </div>
+      <div class="co-pool">
+        <span class="chip in" style="top:2px;left:20px;transform:rotate(-3deg)">abacus<small>n. 算盘</small></span>
+        <span class="chip in" style="top:8px;right:26px;transform:rotate(3deg)">bureau<small>n. 局；处</small></span>
+        <span class="chip" style="top:64px;left:104px;transform:rotate(-2deg)">fabricate<small>v. 编造</small></span>
+      </div>
+      <div class="co-style">
+        <div class="co-style-t">文体</div>
+        <div class="co-style-row">
+          <span class="on">✨ 推荐</span><span class="grp">故事星球</span><span class="grp">漫威英雄</span><span class="grp">人生体验</span><span>真题风</span><span>雅思</span>
+        </div>
+      </div>
+      <div class="story-panel">
+        <div class="sheet-h">故事星球 · 选一个具体文体（不选则自动匹配）</div>
+        <div class="story-grid">
+          <div class="story-sub on"><em>🌌</em>科幻</div>
+          <div class="story-sub"><em>🕵</em>悬疑</div>
+          <div class="story-sub"><em>✈</em>旅行</div>
+          <div class="story-sub"><em>🌅</em>抒情</div>
+          <div class="story-sub"><em>💼</em>商业</div>
+          <div class="story-sub"><em>🏫</em>校园</div>
+          <div class="story-sub"><em>🏰</em>历史</div>
+          <div class="story-sub"><em>🍀</em>日常</div>
+        </div>
+      </div>
+      <div class="co-basket">
+        <div class="co-basket-t">词篮 · 3</div>
+        <div class="co-basket-chips"><span class="bchip">abacus</span><span class="bchip">bureau</span><span class="bchip">dilemma</span></div>
+      </div>
+      <div class="forge-actions">
+        <div class="fa-ghost"><svg class="ico" style="color:#6366F1"><use href="#k-pen"/></svg> 笔灵配词</div>
+        <div class="fa-main">免费生成一篇 →</div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="note">
+      <h4>这一屏改了什么</h4>
+      <ul>
+        <li>来源默认 <b>难词本</b>，并记住上次选择；完整选词走 <b>＋</b></li>
+        <li>文体从"卡片流"改成 <b>分组胶囊</b>：故事星球 / 漫威英雄 / 人生体验点开是<b>悬浮半框</b>网格</li>
+        <li>词篮做成虚线筐，词从上方的词池拖进来</li>
+        <li>底部两钮大白话：<b>笔灵配词</b> / <b>免费生成一篇 →</b></li>
+      </ul>
+      <h5>入口都在（自查）</h5>
+      <p>语境练习场 → 右上角；历史文章 → 铸页右上"我的文章 ›"；最近一篇 → 同上。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ② 铸页 ==================== -->
+<div class="sec-title"><span>②</span>AI 短文 · 铸页</div>
+<div class="sec-desc">纸张 + 目标词下划线 · 朗读时<b>墨线跟随</b> · 底部两钮：<b>重新生成 / 收藏</b></div>
+<div class="row">
+  <div class="col">
+    <div class="col-label">铸页（朗读中）</div>
+    <div class="phone"><div class="screen">
+      <div class="tt">
+        <div style="font-size:14px;font-weight:800;">文体：故事星球 · 科幻 <span style="font-weight:400;font-size:11px;color:#8B93A7">换 ▾</span></div>
+        <span style="font-size:11px;color:#4F46E5;font-weight:600;">我的文章 ›</span>
+      </div>
+      <div class="paper">
+        <div class="stars"></div>
+        <span class="p-genre">科幻 · 每日推荐</span>
+        <div class="p-title">The Last Bookstore</div>
+        <div class="p-line">In the year 2157, Mara worked in a <b>bureau</b> of forgotten things, where every <b>abacus</b> still remembered the hands that used it.</div>
+        <div class="p-line">One evening she faced a <b>dilemma</b>: sell the last bookstore, or keep it <b>candidly</b> alive, and let the <b>fabricate</b>d stories live one more night.</div>
+        <div class="ink"></div>
+        <div class="p-meta">朗读中 · 墨线跟随</div>
+      </div>
+      <div class="forge-actions">
+        <div class="fa-ghost">重新生成</div>
+        <div class="fa-main">收藏</div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="note">
+      <h4>要点</h4>
+      <ul>
+        <li>正文用<b>衬线</b>排版、行高 2.0；目标词朱砂/靛蓝下划线，点一下就查</li>
+        <li>朗读时纸面底部一条<b>墨线</b>从左往右走，读完这一段就换行</li>
+        <li>金句 / 用词统计 / 语法清单 → 收进纸面下方<b>一条细线</b>，默认收起</li>
+        <li>生成中：按钮变"生成中…"，纸面用骨架线占位，不弹全屏 loading</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ③ 纯环（修正） ==================== -->
+<div class="sec-title"><span>③</span>成长足迹 · 本月记忆环（<span style="color:#F87171">已按你的要求修正</span>）</div>
+<div class="sec-desc">
+  <b>环是连起来的一整条弧</b>：1~2 日连成一段、4~7 日连成一段、9~18 日连成一段、20~26 日连成一段；<br>
+  只有 <b>3 日、19 日漏签</b>才真正断开；<b>8 日补签 → 整段橙</b>；<b>今天（26 日）在弧上是一个发光点</b>；环心是 26 天，不再压环。
+</div>
+<div class="row">
+  <div class="col">
+    <div class="col-label">9 月 · 记忆环</div>
+    <div class="phone"><div class="screen">
+      <div class="rw-top">
+        <div class="rw-year">记 忆 环</div>
+        <div class="rw-nav"><span>‹</span> 9 月 <span>›</span></div>
+      </div>
+      <div class="rw-ring-wrap">
+        <svg id="monthRing" width="300" height="300" viewBox="0 0 300 300"></svg>
+        <div class="rw-center-abs">
+          <div class="rw-center-row"><svg class="ico" style="color:#EA580C;width:19px;height:19px;align-self:center;"><use href="#k-fire"/></svg><span class="rw-num">26</span><span class="rw-unit">天</span></div>
+          <div class="rw-num-lb">连续打卡</div>
+        </div>
+      </div>
+      <div class="rw-monthline">这个月学了 <b>24</b> 天 · 补签 1 · 点空缺处可补</div>
+      <div class="rw-cells">
+        <div class="rw-cell"><b>12 词</b><span>待复习</span></div>
+        <div class="rw-cell"><b>0 天</b><span>搭子打卡</span></div>
+        <div class="rw-cell"><b>报告</b><span>AI 学习报告</span></div>
+      </div>
+      <div class="rw-rec">📘 下一本推荐<b>四级核心词</b><span>去看看 ›</span></div>
+      <div class="rw-diff">（进度就放在这一条里：四级核心词 · 还没开始）</div>
+      <div class="rw-quote">哪天断了，环就缺一块——补上它</div>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="note">
+      <h4>v1 修正项</h4>
+      <ul>
+        <li><b>环连起来画</b>：连续学过的日子合并成一条 path，不再逐日切开</li>
+        <li>断口只出现在<b>真正漏签</b>的那天（3 日、19 日）</li>
+        <li><b>橙弧 = 补签</b>：8 日补过，整段橙</li>
+        <li><b>发光点 = 今天</b>：26 日在弧上，带一圈柔光</li>
+        <li>顶部是 <b>‹ 9 月 ›</b> 月份导航 + "记忆环"，<b>不再出现"今日已打卡"</b></li>
+      </ul>
+      <h5>下方模块（按你说的合并）</h5>
+      <p><b>一行三格</b>：待复习 / 搭子打卡 / AI 学习报告 —— 原本的"成长推荐"由 <b>AI 学习报告</b> 涵盖，不再单列；<b>进度</b>并进"下一本推荐"那一条细卡。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ④ 复习 ==================== -->
+<div class="sec-title"><span>④</span>复习旧单词</div>
+<div class="sec-desc">与学习页共用同一张卡（左缘七缺口），差异只在强调色与"等待"表达</div>
+<div class="row">
+  <div class="col">
+    <div class="col-label">未到点：等待</div>
+    <div class="phone"><div class="screen">
+      <div class="band">
+        <div class="band-line"><i style="width:25%"></i></div>
+        <div class="band-meta"><span>复习 · 第 2 遍</span><span>6 / 24</span></div>
+      </div>
+      <div class="wait-zone">
+        <div>
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#E9EBF2" stroke-width="10"/>
+            <path d="M60 10 A50 50 0 0 1 103 76" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
+            <text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">12:30</text>
+          </svg>
+          <div class="wait-title">距离下次复习</div>
+          <div class="wait-sub">现在复习会浪费一次记忆周期<br>到点我会提醒你</div>
+          <div class="btn-line">提前复习</div>
+        </div>
+      </div>
+      <div style="padding:0 22px 18px;">
+        <div class="blk" style="margin:0;"><div class="blk-t">本次要过</div><v>24 个词 · 约 6 分钟 · 完成后下一遍在今晚 21:30</v></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="col-label">到点后：卡片（强调色换橙）</div>
+    <div class="phone"><div class="screen">
+      <div class="band">
+        <div class="band-line"><i style="width:25%;background:linear-gradient(90deg,#F59E0B,#FBBF24)"></i></div>
+        <div class="band-meta"><span>复习 · 第 2 遍</span><span>6 / 24</span></div>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;padding:0 20px;">
+        <div class="flashcard">
+          <div class="notch passed" style="top:26px"></div>
+          <div class="notch passed" style="top:70px"></div>
+          <div class="notch" style="top:114px"></div>
+          <div class="notch" style="top:158px"></div>
+          <div class="notch" style="top:202px"></div>
+          <div class="fc-word">harvest</div>
+          <div class="fc-ph">/ˈhɑːvɪst/ · v. &amp; n.</div>
+          <div class="fc-mean">收获；收割</div>
+          <div class="fc-tip">上次标记为「不熟」</div>
+        </div>
+      </div>
+      <div class="st-actions">
+        <div class="act-no" style="color:#B45309;border-color:#FBD5AE;background:#FFF9F4;">还是没记住</div>
+        <div class="act-ok" style="background:linear-gradient(135deg,#F59E0B,#D97706);box-shadow:0 8px 20px rgba(245,158,11,.32)">记住了</div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="note">
+      <h4>复习页要点</h4>
+      <ul>
+        <li>未到点先给"等"的画面：环＋剩余时间＋<b>提前复习</b>（次级）</li>
+        <li>到点后同一张卡，<b>强调色换橙</b>：一眼分清"在学"还是"在复习"</li>
+        <li>卡上方给一句<b>上次的结果</b>（"上次标记为不熟"），复习才有针对性</li>
+        <li>文案与学习页统一：<b>不熟 / 记住了</b>（不再一处"没印象"一处"不熟"）</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ⑤ 其余页面 ==================== -->
+<div class="sec-title"><span>⑤</span>其余页面（同风格小稿）</div>
+<div class="sec-desc">词表 · 选词 · 成长报告 · 设置 · 速刷/自测 —— 全部沿用同一套语言：发丝线、细卡、胶囊、底部大白话按钮</div>
+<div class="row">
+
+  <div class="col">
+    <div class="col-label">词表</div>
+    <div class="phone mini"><div class="screen">
+      <div class="tt"><div class="tt-t">高考核心词 · 词表</div><svg class="ico" style="color:#9CA3AF"><use href="#k-gear"/></svg></div>
+      <div style="padding:4px 18px 10px;" class="pill-row">
+        <span class="pill on">全部 1200</span><span class="pill">已掌握 743</span><span class="pill">难词本 12</span>
+      </div>
+      <div class="mini-body">
+        <div class="blk" style="padding:8px 12px;">
+          <div class="list-item"><div class="li-dot">A</div><div><div class="li-name">abandon</div><div class="li-sub">v. 抛弃；离弃</div></div><div class="li-right">第4遍</div></div>
+          <div class="list-item"><div class="li-dot">A</div><div><div class="li-name">accurate</div><div class="li-sub">adj. 精确的</div></div><div class="li-right">第6遍</div></div>
+          <div class="list-item"><div class="li-dot">C</div><div><div class="li-name">candid</div><div class="li-sub">adj. 坦率的</div></div><div class="li-right">新词</div></div>
+          <div class="list-item"><div class="li-dot">H</div><div><div class="li-name">harvest</div><div class="li-sub">n. 收获；收割</div></div><div class="li-right">第2遍</div></div>
+        </div>
+        <div class="cta ghost">导出 / 打印本份</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="col-label">选词（＋ 进来的完整选词）</div>
+    <div class="phone mini"><div class="screen">
+      <div class="tt"><div class="tt-t">选词</div><span style="font-size:12px;color:#4F46E5;font-weight:700;">完成</span></div>
+      <div class="mini-body">
+        <div class="blk"><div class="blk-t">来源</div>
+          <div class="segments" style="margin-top:4px;"><span class="on">难词本</span><span>本份</span><span>本词库</span></div>
+        </div>
+        <div class="blk" style="padding:8px 12px;">
+          <div class="list-item"><div class="li-dot">✓</div><div><div class="li-name">abacus</div><div class="li-sub">n. 算盘</div></div></div>
+          <div class="list-item"><div class="li-dot">✓</div><div><div class="li-name">bureau</div><div class="li-sub">n. 局；处</div></div></div>
+          <div class="list-item"><div class="li-dot" style="background:#F1F2F8;color:#9CA3AF;">＋</div><div><div class="li-name">fabricate</div><div class="li-sub">v. 编造</div></div></div>
+        </div>
+        <div class="blk"><div class="blk-t">已选 2 / 15</div><v>还可以再选 13 个</v></div>
+        <div class="cta">放入词篮</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="col-label">成长报告（AI 学习报告）</div>
+    <div class="phone mini"><div class="screen">
+      <div class="tt"><div class="tt-t">AI 学习报告</div><span style="font-size:11px;color:#9CA3AF;">9 月 1–15 日</span></div>
+      <div class="mini-body">
+        <div class="blk"><div class="blk-t">本月</div>
+          <div class="num-row" style="margin-top:6px;">
+            <div class="num-cell" style="box-shadow:none;background:#F6F7FB;"><b>24</b><span>学习天数</span></div>
+            <div class="num-cell" style="box-shadow:none;background:#F6F7FB;"><b>412</b><span>记住的词</span></div>
+            <div class="num-cell" style="box-shadow:none;background:#F6F7FB;"><b>86%</b><span>记得率</span></div>
+          </div>
+        </div>
+        <div class="blk"><div class="blk-t">七遍分布</div>
+          <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0;">
+            <i style="flex:33;background:#4F46E5;display:block"></i>
+            <i style="flex:22;background:#818CF8;display:block"></i>
+            <i style="flex:18;background:#C7D2FE;display:block"></i>
+            <i style="flex:12;background:#E9EBF2;display:block"></i>
+          </div>
+          <v style="font-size:11px;color:#6B7280;">第1~3遍 612 · 第4~6遍 216 · 毕业 412</v>
+        </div>
+        <div class="blk"><div class="blk-t">报告说什么</div><v style="line-height:1.8">你在下午 3 点记得最牢；<b style="color:#4F46E5">decline / evident</b> 这两个词连续 3 次不熟，建议去短文里用一次。</v></div>
+        <div class="cta ghost">生成分享海报</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="col-label">设置</div>
+    <div class="phone mini"><div class="screen">
+      <div class="tt"><div class="tt-t">设置</div></div>
+      <div class="mini-body">
+        <div class="blk" style="padding:8px 12px;">
+          <div class="list-item"><div><div class="li-name">夜间模式</div><div class="li-sub">暖墨，不刺眼</div></div><div class="li-right">开</div></div>
+          <div class="list-item"><div><div class="li-name">预载发音</div><div class="li-sub">听过的词本地秒播</div></div><div class="li-right">›</div></div>
+          <div class="list-item"><div><div class="li-name">复习提醒</div><div class="li-sub">每天 21:30</div></div><div class="li-right">›</div></div>
+          <div class="list-item"><div><div class="li-name">更新日志</div><div class="li-sub">v2.0.18</div></div><div class="li-right">›</div></div>
+          <div class="list-item"><div><div class="li-name">反馈</div><div class="li-sub">释义有问题点这里</div></div><div class="li-right">›</div></div>
+        </div>
+        <div class="cta ghost">云端备份与恢复</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="col-label">速刷 / 自测</div>
+    <div class="phone mini"><div class="screen">
+      <div class="band">
+        <div class="band-line"><i style="width:40%"></i></div>
+        <div class="band-meta"><span>速刷 · 第 3 份</span><span>12 / 30</span></div>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:0 20px;">
+        <div class="flashcard" style="max-width:250px;padding:22px 18px;">
+          <div class="fc-word" style="font-size:34px;">candid</div>
+          <div class="fc-ph">/ˈkændɪd/</div>
+          <div class="fc-mean">adj. 坦率的</div>
+        </div>
+      </div>
+      <div class="st-actions" style="padding:10px 22px 16px;">
+        <div class="act-no" style="height:46px;font-size:14px;">还不认识</div>
+        <div class="act-ok" style="height:46px;font-size:14px;">认识</div>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ==================== 落地 ==================== -->
+<div class="sec-title"><span>⑥</span>落地顺序</div>
+<div class="row">
+  <div class="note" style="width:900px;">
+    <h4>四步，每步独立可上线</h4>
+    <ul>
+      <li><b>第一步（已完成）：</b>学习页卡片（左缘七缺口 · 翻面 · 拖拽作答 · 只读回看）→ bank1~4 已同步</li>
+      <li><b>第二步（已完成）：</b>首页今日路线（发丝线 · 站卡 · 解锁环 · 复习站 · 底栏火花）</li>
+      <li><b>第三步（本稿待确认）：</b>AI 短文收集/铸页 · 成长足迹纯环 · 复习页</li>
+      <li><b>第四步：</b>词表 / 选词 / 报告 / 设置 / 速刷自测（小稿已出，确认后统一实现）</li>
+    </ul>
+    <h5>需要你确认的三件事</h5>
+    <p>① 学习卡片要不要把<b>音节着色 / 频度徽章 / 易混词</b>加回卡背？<br>
+       ② AI 短文的<b>语法句型</b>选择留在收集页还是挪进"更多"？<br>
+       ③ 成长足迹下方是否就按本稿：<b>一行三格（待复习/搭子/AI报告）+ 下一本推荐（带进度）</b>？</p>
+  </div>
+</div>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="k-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="k-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="k-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+</svg>
+
+<script>
+/* ===== 本月记忆环：连成一整段的纯环（关键修正） =====
+   连续学过的日子合并为一条 path；漏签的日子不画 → 形成真正的断口；
+   补签整段变橙；今天在弧上点一个发光点 + 柔光。 */
+(function () {
+  var svg = document.getElementById('monthRing');
+  var cx = 150, cy = 150, R = 116, N = 30, today = 26, SW = 15;
+  var missed = { 3: true, 19: true };     // 漏签 → 断口
+  var makeup = { 8: true };               // 补签 → 橙弧
+
+  function pt(day, r) {
+    var a = (-90 + (day - 0.5) * 360 / N) * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  }
+  function arcPath(from, to) {            // 一条连续弧：从 from 日到 to 日（含）
+    var a0 = (-90 + (from - 1) * 360 / N) * Math.PI / 180;
+    var a1 = (-90 + to * 360 / N) * Math.PI / 180;
+    var x0 = cx + R * Math.cos(a0), y0 = cy + R * Math.sin(a0);
+    var x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
+    var large = (a1 - a0) > Math.PI ? 1 : 0;
+    return 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
+  }
+
+  var html = '';
+  // 未来日子：浅灰细底环（整段）
+  html += '<path d="' + arcPath(today + 1, N) + '" stroke="#E9EBF2" stroke-width="' + SW + '" fill="none" stroke-linecap="round"/>';
+
+  // 把"已学/补签"的日子按连续性聚成段（漏签日切断）
+  var runs = [], cur = null;
+  for (var d = 1; d <= today; d++) {
+    if (missed[d] && !makeup[d]) { cur = null; continue; }
+    if (!cur) { cur = { from: d, to: d, makeup: !!makeup[d] }; runs.push(cur); }
+    else { cur.to = d; }
+  }
+  runs.forEach(function (r) {
+    var color = r.makeup ? '#F59E0B' : '#6366F1';
+    html += '<path d="' + arcPath(r.from, r.to) + '" stroke="' + color + '" stroke-width="' + SW +
+            '" fill="none" stroke-linecap="round"/>';
+  });
+
+  // 今天：弧上发光点
+  var t = pt(today, R);
+  html += '<circle cx="' + t[0].toFixed(1) + '" cy="' + t[1].toFixed(1) + '" r="13" fill="rgba(79,70,229,0.18)"/>';
+  html += '<circle cx="' + t[0].toFixed(1) + '" cy="' + t[1].toFixed(1) + '" r="6.5" fill="#4F46E5" stroke="#fff" stroke-width="2"/>';
+  svg.innerHTML = html;
+})();
+</script>
+</body>
+</html>

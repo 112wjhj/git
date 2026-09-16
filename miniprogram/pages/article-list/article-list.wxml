@@ -1,0 +1,78 @@
+<!-- ★ 选择文章（concept v4）：先在这里选，再进「纸质阅读」页 -->
+<view class="page">
+
+  <!-- 页头 -->
+  <view class="al-head">
+    <view class="al-back pressable" hover-class="hv-press" bindtap="onBack">
+      <text class="al-back-arrow">‹</text>
+    </view>
+    <text class="al-title">选择文章</text>
+    <text class="al-sub">共 {{history.length + favorites.length}} 篇</text>
+  </view>
+
+  <!-- 分段：历史 / 收藏 -->
+  <view class="al-tabs">
+    <view class="al-tab {{tab === 'history' ? 'on' : ''}}" bindtap="onSwitchTab" data-tab="history">
+      <text>历史文章 {{history.length}}</text>
+    </view>
+    <view class="al-tab {{tab === 'favorite' ? 'on' : ''}}" bindtap="onSwitchTab" data-tab="favorite">
+      <text>我的收藏 {{favorites.length}}</text>
+    </view>
+  </view>
+
+  <!-- 历史文章 -->
+  <block wx:if="{{tab === 'history'}}">
+    <view class="al-empty" wx:if="{{history.length === 0}}">
+      <text class="al-empty-ico">📚</text>
+      <text class="al-empty-t">还没有生成过短文</text>
+      <text class="al-empty-d">回到 AI 短文页选几个词，生成第一篇试试</text>
+    </view>
+    <view class="al-list" wx:else>
+      <view class="al-item pressable" hover-class="hv-press"
+            wx:for="{{history}}" wx:key="date"
+            data-index="{{item._idx}}" bindtap="onTapHistory">
+        <view class="al-item-mid">
+          <view class="al-item-top">
+            <text class="al-genre" wx:if="{{item.genre}}">{{item.genre}}</text>
+            <text class="al-fav" wx:if="{{item.isFavorited}}">已收藏</text>
+          </view>
+          <text class="al-item-title ellipsis">{{item.title}}</text>
+          <text class="al-item-meta">{{item.dateText}}</text>
+        </view>
+        <text class="al-item-arrow">›</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 我的收藏 -->
+  <block wx:else>
+    <view class="al-empty" wx:if="{{favorites.length === 0}}">
+      <text class="al-empty-ico">📌</text>
+      <text class="al-empty-t">还没有收藏</text>
+      <text class="al-empty-d">在阅读页点「收藏」，文章会出现在这里</text>
+    </view>
+    <view class="al-list" wx:else>
+      <view class="al-item pressable" hover-class="hv-press"
+            wx:for="{{favorites}}" wx:key="title"
+            data-index="{{index}}" bindtap="onTapFavorite">
+        <view class="al-item-mid">
+          <view class="al-item-top">
+            <text class="al-genre" wx:if="{{item.genre}}">{{item.genre}}</text>
+          </view>
+          <text class="al-item-title ellipsis">{{item.title}}</text>
+          <text class="al-item-preview ellipsis" wx:if="{{item.preview}}">{{item.preview}}</text>
+          <text class="al-item-meta">{{item.dateText}}</text>
+        </view>
+        <text class="al-item-arrow">›</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 底部：我的收藏页 + AI 学习中心 -->
+  <view class="al-foot">
+    <text class="al-foot-link" bindtap="onOpenFavorites">收藏管理</text>
+    <text class="al-foot-dot">·</text>
+    <text class="al-foot-link" bindtap="onOpenAiCenter">AI 学习中心 ›</text>
+  </view>
+
+</view>

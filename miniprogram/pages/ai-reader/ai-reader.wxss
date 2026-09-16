@@ -431,13 +431,13 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
-  padding: 16rpx 0;
+  padding: 10rpx 0;
 }
 
 .grammar-header-title {
-  font-size: var(--font-md);
-  font-weight: 700;
-  color: var(--color-text);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
   flex: 1;
 }
 
@@ -2932,3 +2932,295 @@
   color: #B45309;
   text-align: center;
 }
+
+/* ==================================================================
+   ★ concept v4 ③ AI短文 · 收集（页头 + 词池/词篮 + 文体分组胶囊）
+     rpx = px × 2；平板断点用 concept 原值
+   ================================================================== */
+
+/* 页头 */
+.co-top { padding: 32rpx 44rpx 10rpx; }
+.co-titlerow { display: flex; align-items: center; }
+.co-title { font-size: 36rpx; font-weight: 800; }
+.co-ctx { margin-left: auto; font-size: 23rpx; color: #4F46E5; font-weight: 700; }
+.co-ctx2 { margin-left: 24rpx; font-size: 23rpx; color: #6B7280; font-weight: 600; }
+
+/* ★ 生成完成卡：本页不显示正文，点它去纸质阅读页 */
+.gen-done {
+  margin: 24rpx 44rpx 0; padding: 30rpx 32rpx; border-radius: 28rpx;
+  background: #FFFDF8; border: 1rpx solid #EDE7DA; box-shadow: 0 12rpx 36rpx rgba(23, 25, 60, .07);
+}
+.gd-title { font-family: Georgia, 'Times New Roman', serif; font-size: 38rpx; font-weight: 800; color: #292524; }
+.gd-sub { display: block; margin-top: 10rpx; font-size: 22rpx; color: #A8A29E; }
+.gd-go {
+  display: inline-block; margin-top: 20rpx; font-size: 24rpx; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #6366F1, #4F46E5); border-radius: 999rpx; padding: 14rpx 32rpx;
+}
+.theme-dark .gen-done { background: #1F1E19; border-color: #332F26; }
+.theme-dark .gd-title { color: #F5F2EA; }
+.co-sub { display: flex; justify-content: space-between; align-items: center; margin-top: 14rpx; font-size: 22rpx; color: #9CA3AF; }
+.co-pro.free { color: #059669; font-weight: 700; }
+.co-pro.in { color: #4F46E5; font-weight: 700; }
+
+/* ① 词池 + 词篮 */
+.co-pool-wrap { padding: 18rpx 44rpx 0; }
+.co-pool-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.co-pool-t { font-size: 26rpx; font-weight: 800; }
+.co-pool-go { font-size: 24rpx; font-weight: 700; color: #4F46E5; }
+.co-pool-n { font-size: 21rpx; color: #9CA3AF; }
+/* ★ concept 定稿：词池 = 散落悬浮的词卡（绝对定位 + 微旋转 + 立体阴影 + 错峰浮动）
+   位置/旋转/宽度由 JS 用"词本身做种子"算好，保证同一批词每次位置一致、不跳动 */
+.co-pool { position: relative; }
+.co-chip {
+  position: absolute; box-sizing: border-box; padding: 11rpx 16rpx;
+  background: #fff; border-radius: 18rpx;
+  box-shadow: 0 6rpx 16rpx rgba(23, 25, 60, .12), 0 2rpx 4rpx rgba(23, 25, 60, .07);
+  transition: box-shadow .22s ease, background .22s ease;
+}
+.co-chip.in {
+  background: #4F46E5;
+  box-shadow: 0 14rpx 30rpx rgba(79, 70, 229, .34), 0 3rpx 8rpx rgba(79, 70, 229, .18);
+}
+/* 内层只做上下浮动 → 不和外层的 rotate 打架 */
+.co-chip-in { animation: chipFloat 4.6s ease-in-out infinite alternate; }
+@keyframes chipFloat { from { transform: translateY(-4rpx); } to { transform: translateY(5rpx); } }
+.co-chip-w { display: block; font-size: 25rpx; font-weight: 700; color: #374151; letter-spacing: .5rpx; }
+.co-chip.in .co-chip-w { color: #fff; }
+.co-chip-m {
+  display: block; margin-top: 1rpx; font-size: 18rpx; color: #9CA3AF;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.co-chip.in .co-chip-m { color: rgba(255, 255, 255, .74); }
+.co-pool-more {
+  margin-top: 16rpx; height: 64rpx; border-radius: 32rpx; border: 2rpx dashed #C7D2FE;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; font-weight: 700; color: #4F46E5;
+}
+
+/* ★ 语境练习场（付费主功能）：语法句型下方的入口行（版式与「历史文章」一致，用靛蓝底标出付费属性） */
+.ctx-entry {
+  margin: 20rpx 44rpx 0; padding: 24rpx 28rpx; border-radius: 26rpx;
+  display: flex; align-items: center;
+  background: rgba(79, 70, 229, .07); border: 1rpx solid rgba(79, 70, 229, .22);
+}
+.ctx-ico { font-size: 34rpx; margin-right: 20rpx; }
+.ctx-mid { flex: 1; min-width: 0; }
+.ctx-title-row { display: flex; align-items: center; }
+.ctx-t { font-size: 29rpx; font-weight: 700; color: #3F35C7; }
+.ctx-tag {
+  margin-left: 12rpx; padding: 3rpx 12rpx; border-radius: 999rpx;
+  background: #4F46E5; color: #fff; font-size: 17rpx; font-weight: 700;
+}
+.ctx-d { display: block; margin-top: 6rpx; font-size: 21rpx; color: #7C8AE0; }
+.ctx-arrow { font-size: 34rpx; color: #A5B4FC; margin-left: 14rpx; }
+
+/* ★ 文章入口（历史文章 / 励志文章） */
+.art-entries { margin: 22rpx 44rpx 0; }
+.art-entry {
+  display: flex; align-items: center; padding: 26rpx 28rpx; margin-bottom: 16rpx;
+  background: #fff; border-radius: 26rpx; border: 1rpx solid #EEF0F6;
+  box-shadow: 0 8rpx 22rpx rgba(23, 25, 60, .06);
+}
+.art-entry-ico { font-size: 34rpx; margin-right: 20rpx; }
+.art-entry-mid { flex: 1; min-width: 0; }
+.art-entry-t { display: block; font-size: 29rpx; font-weight: 700; color: #1F2937; }
+.art-entry-d { display: block; margin-top: 6rpx; font-size: 21rpx; color: #9CA3AF; }
+.art-entry-arrow { font-size: 34rpx; color: #C7CBD6; margin-left: 14rpx; }
+
+/* ★ 最近一篇：一条横条 */
+.latest-bar {
+  margin: 6rpx 44rpx 0; padding: 22rpx 26rpx; border-radius: 22rpx;
+  display: flex; align-items: center;
+  background: rgba(99, 102, 241, .06); border: 1rpx solid rgba(99, 102, 241, .18);
+}
+.lb-tag {
+  flex: 0 0 auto; margin-right: 16rpx; padding: 4rpx 12rpx; border-radius: 8rpx;
+  background: #4F46E5; color: #fff; font-size: 18rpx; font-weight: 700;
+}
+.lb-title { flex: 1; min-width: 0; font-size: 25rpx; font-weight: 600; color: #374151; }
+.lb-meta { flex: 0 0 auto; margin-left: 14rpx; font-size: 20rpx; color: #9CA3AF; }
+.lb-arrow { flex: 0 0 auto; margin-left: 10rpx; font-size: 30rpx; color: #818CF8; }
+.co-basket {
+  margin-top: 20rpx; padding: 18rpx 22rpx; border: 2rpx dashed #C7D2FE; border-radius: 24rpx;
+  background: rgba(99, 102, 241, .05);
+}
+.co-basket-t { display: block; font-size: 21rpx; color: #4F46E5; font-weight: 700; letter-spacing: 2rpx; }
+.co-basket-chips { display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 14rpx; }
+.bchip { background: #4F46E5; color: #fff; border-radius: 16rpx; padding: 10rpx 20rpx; font-size: 24rpx; font-weight: 600; }
+
+/* ② 文体分组胶囊 */
+.co-style { padding: 34rpx 44rpx 0; }
+.co-style-t { font-size: 22rpx; color: #9CA3AF; letter-spacing: 2rpx; margin-bottom: 16rpx; }
+.co-style-row { display: flex; flex-wrap: wrap; gap: 14rpx; }
+.co-pill {
+  font-size: 24rpx; padding: 14rpx 26rpx; border-radius: 999rpx;
+  background: #fff; color: #6B7280; border: 1rpx solid #E7E9F2;
+}
+.co-pill.on { background: #4F46E5; color: #fff; border-color: #4F46E5; font-weight: 700; }
+.co-pill.locked { opacity: .55; }
+.co-match { margin-top: 16rpx; font-size: 21rpx; color: #6B7280; line-height: 1.7; }
+
+/* 三个文体面板（故事星球/漫威/人生体验）统一成"悬浮半框"观感 —— 只换皮，不动结构与绑定 */
+.story-panel, .marvel-roles, .life-panel {
+  margin: 22rpx 44rpx 0;
+  border: 3rpx solid rgba(99, 102, 241, .35);
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, rgba(99, 102, 241, .07), rgba(168, 85, 247, .05));
+  padding: 24rpx;
+  box-shadow: 0 16rpx 44rpx rgba(23, 25, 60, .10);
+}
+
+/* 吸底两钮：笔灵配词（虚线幽灵）+ 主按钮 */
+.gd-smart { flex: 0 0 auto; padding: 0 30rpx; gap: 10rpx; }
+.gd-smart-t { font-size: 23rpx; color: #475569; font-weight: 600; white-space: nowrap; }
+
+/* ==================================================================
+   ★ concept v4 ③ 铸页：纸张排版（只换皮，不动结构与绑定）
+     正文衬线 + 行高 2.0；目标词（.input-word）下划线，点一下就查；
+     正在朗读的段落底部有一条"墨线"（纯 CSS 动画，零 JS）。
+   ================================================================== */
+.article-section { padding: 0 44rpx; }
+.article-container {
+  background: #FFFDF8; border-radius: 28rpx; padding: 36rpx 34rpx 26rpx;
+  box-shadow: 0 20rpx 60rpx rgba(23, 25, 60, .10); overflow: hidden;
+}
+.article-title {
+  font-family: Georgia, 'Times New Roman', serif; font-size: 44rpx; font-weight: 800;
+  color: #292524; margin-top: 12rpx; letter-spacing: -1rpx;
+}
+/* ★ concept v4 ③：进入纸质阅读页的入口 */
+.article-read-entry {
+  display: inline-block; margin-top: 18rpx; font-size: 24rpx; font-weight: 700; color: #4F46E5;
+  border: 1rpx solid #C7D2FE; border-radius: 999rpx; padding: 12rpx 28rpx;
+}
+.theme-dark .article-read-entry { color: #A5B4FC; border-color: #4F46E5; }
+@media (min-width: 768px) {
+  .article-read-entry { margin-top: 9px; font-size: 12px; padding: 6px 14px; }
+}
+.paragraph {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: 30rpx; line-height: 2; color: #44403C;
+}
+.sentence-zh { font-size: 24rpx; line-height: 1.8; color: #A8A29E; margin-top: 6rpx; }
+.sentence-hint { font-size: 20rpx; color: #C0C4D0; }
+
+/* 目标词：靛蓝 + 下划线（不用底色块，保持纸面干净） */
+.input-word { color: #4F46E5; border-bottom: 3rpx solid #A5B4FC; font-weight: 700; }
+
+/* 正在朗读的段落：底部墨线 */
+.para-reading { background: transparent !important; position: relative; }
+.para-reading::after {
+  content: ''; position: absolute; left: 0; bottom: -8rpx; height: 3rpx; border-radius: 2rpx;
+  background: linear-gradient(90deg, #4F46E5, #818CF8);
+  animation: inkline 3.2s ease-in-out infinite alternate;
+}
+@keyframes inkline { from { width: 32%; opacity: .45; } to { width: 100%; opacity: 1; } }
+
+/* 「译」按钮收敛成一个小字，不抢正文 */
+.translate-btn { font-size: 20rpx; color: #C7CBD9; }
+
+/* 文末三块（金句 / 用词统计 / 朗读）收在细线之下，弱化 */
+.article-golden { border-top: 1rpx solid #F1F2F8; padding-top: 22rpx; margin-top: 28rpx; }
+.stats-toggle, .read-bar { border-top: 1rpx solid #F1F2F8; }
+.stats-word { font-size: 22rpx; color: #8C887C; }
+
+/* 夜间：纸面换成暖墨纸，正文提亮 */
+.theme-dark .article-container { background: #1F1E19; box-shadow: none; border: 1rpx solid #332F26; }
+.theme-dark .article-title { color: #F5F2EA; }
+.theme-dark .paragraph { color: #DADCE4; }
+.theme-dark .sentence-zh { color: #7E7A6E; }
+.theme-dark .input-word { color: #A5B4FC; border-bottom-color: #4F46E5; }
+.theme-dark .translate-btn { color: #5A574C; }
+.theme-dark .article-golden, .theme-dark .stats-toggle, .theme-dark .read-bar { border-top-color: #332F26; }
+
+/* 平板（≥768px） */
+@media (min-width: 768px) {
+  .article-section { padding: 0 22px; }
+  .article-container { border-radius: 14px; padding: 18px 17px 13px; }
+  .article-title { font-size: 22px; margin-top: 6px; }
+  .paragraph { font-size: 15px; line-height: 2; }
+  .sentence-zh { font-size: 12px; }
+  .input-word { border-bottom-width: 1.5px; }
+  .article-golden { padding-top: 11px; margin-top: 14px; }
+}
+
+/* 夜间模式 */
+.theme-dark .co-chip { background: var(--color-card); border: 1rpx solid var(--color-border); box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, .32); }
+.theme-dark .co-chip-w { color: var(--color-text); }
+.theme-dark .co-chip-m { color: var(--color-text-hint); }
+.theme-dark .co-chip.in { background: var(--color-primary); border-color: var(--color-primary); box-shadow: 0 14rpx 30rpx rgba(79, 70, 229, .34); }
+.theme-dark .co-chip.in .co-chip-w { color: #fff; }
+.theme-dark .co-pool-more { border-color: rgba(139, 147, 248, .5); color: var(--color-primary); }
+.theme-dark .art-entry { background: var(--color-card); border-color: var(--color-border); box-shadow: none; }
+.theme-dark .art-entry-t { color: var(--color-text); }
+.theme-dark .art-entry-d { color: var(--color-text-hint); }
+.theme-dark .ctx-entry { background: rgba(99, 102, 241, .12); border-color: rgba(139, 147, 248, .3); }
+.theme-dark .ctx-t { color: #A5B4FC; }
+.theme-dark .ctx-d { color: #7C84C8; }
+.theme-dark .co-basket { border-color: rgba(139, 147, 248, .5); background: rgba(99, 102, 241, .10); }
+.theme-dark .co-title { color: var(--color-text); }
+.theme-dark .co-sub, .theme-dark .co-pool-n, .theme-dark .co-style-t { color: var(--color-text-hint); }
+.theme-dark .co-pool-t { color: var(--color-text); }
+.theme-dark .co-pill { background: var(--color-card); border-color: var(--color-border); color: var(--color-text-secondary); }
+.theme-dark .co-pill.on { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.theme-dark .gd-smart { background: var(--color-card); border-color: var(--color-border); }
+.theme-dark .gd-smart-t { color: var(--color-text-secondary); }
+.theme-dark .story-panel, .theme-dark .marvel-roles, .theme-dark .life-panel { border-color: rgba(139, 147, 248, .4); }
+
+/* 平板（≥768px） */
+@media (min-width: 768px) {
+  .co-top { padding: 16px 22px 5px; }
+  .co-title { font-size: 18px; }
+  .co-ctx { font-size: 11.5px; }
+  .co-sub { font-size: 11px; margin-top: 7px; }
+  .co-pool-wrap { padding: 9px 22px 0; }
+  .co-pool-head { margin-bottom: 8px; }
+  .co-pool-t { font-size: 13px; }
+  .co-pool-go { font-size: 12px; }
+  /* 词池改为散落悬浮卡：位置/宽度由 JS 按 rpx 算（rpx 随屏宽缩放），这里不再改内边距，避免几何错位 */
+  .co-pool-more { margin-top: 8px; height: 32px; border-radius: 16px; font-size: 12px; }
+  .ctx-entry { margin: 10px 22px 0; padding: 12px 14px; border-radius: 13px; }
+  .ctx-t { font-size: 14.5px; }
+  .ctx-d { font-size: 10.5px; }
+  .art-entries { margin: 11px 22px 0; }
+  .art-entry { padding: 13px 14px; border-radius: 13px; margin-bottom: 8px; }
+  .art-entry-t { font-size: 14.5px; }
+  .art-entry-d { font-size: 10.5px; }
+  .co-basket { margin-top: 10px; padding: 9px 11px; border-radius: 12px; }
+  .co-basket-t { font-size: 10.5px; }
+  .co-basket-chips { gap: 7px; margin-top: 7px; }
+  .bchip { padding: 5px 10px; border-radius: 8px; font-size: 12px; }
+  .co-style { padding: 17px 22px 0; }
+  .co-style-t { font-size: 11px; margin-bottom: 8px; }
+  .co-style-row { gap: 7px; }
+  .co-pill { font-size: 12px; padding: 7px 13px; }
+  .co-match { font-size: 10.5px; }
+  .story-panel, .marvel-roles, .life-panel { margin: 11px 22px 0; padding: 12px; border-radius: 14px; }
+  .gd-smart { padding: 0 15px; }
+  .gd-smart-t { font-size: 11.5px; }
+}
+
+
+/* ===== v4 修订：顶部合并行 + 会员态胶囊 + 词池引导气泡 + 分享按钮 ===== */
+.co-titlerow { display: flex; align-items: center; }
+.co-stat { font-size: 22rpx; color: var(--color-text-hint); margin-left: 16rpx; }
+.co-pro {
+  margin-left: auto;
+  font-size: 22rpx; font-weight: 700;
+  color: var(--color-text-hint); background: var(--color-fill);
+  border-radius: 999rpx; padding: 6rpx 18rpx;
+}
+.co-pro.in { color: var(--color-primary-dark); background: var(--color-primary-light); }
+.co-pro.free { color: var(--color-warning-deep); background: var(--color-warning-light); }
+.pool-hint {
+  position: absolute; right: 16rpx; bottom: 6rpx; z-index: 3;
+  font-size: 20rpx; color: #fff; background: rgba(30, 35, 55, 0.78);
+  border-radius: 10rpx; padding: 8rpx 14rpx;
+}
+.gd-share {
+  margin: 0; padding: 12rpx 30rpx; line-height: 1;
+  background: #fff; color: #475569; font-size: 24rpx; font-weight: 600;
+  border: 1.5rpx solid #E7E9F2; border-radius: 999rpx;
+}
+.gd-share::after { border: none; }
+/* ===== 语法句型收起态减重 ===== */

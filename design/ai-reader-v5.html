@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 短文页 · 改版 v6（装饰词池 / 练习场常驻）</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 26px 16px 60px; background: #EEF0F7; color: #292524;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  h3.sec { align-self: flex-start; max-width: 420px; margin: 6px 0 -4px; font-size: 14px; color: #111827; }
+  h3.sec span { color: #6B7280; font-weight: 400; }
+  .tip { max-width: 420px; font-size: 13px; line-height: 1.75; color: #6B7280; }
+  .tip b { color: #4F46E5; }
+  .tip li { margin-bottom: 4px; }
+
+  /* ===== 手机壳 ===== */
+  .phone {
+    width: 375px; height: 780px; background: #FFF; border-radius: 38px;
+    box-shadow: 0 26px 70px rgba(23,25,60,.22); overflow: hidden; position: relative;
+    border: 9px solid #14161F;
+  }
+  .screen { height: 100%; overflow-y: auto; background: #F7F8FC; padding-bottom: 190px; }
+  .screen::-webkit-scrollbar { width: 0; }
+
+  /* 页头 */
+  .co-top { padding: 16px 22px 5px; }
+  .co-title { font-size: 18px; font-weight: 800; }
+  .co-sub { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; color: #9CA3AF; }
+  .co-pro { color: #4F46E5; font-weight: 700; }
+
+  /* ① 装饰词池 */
+  .co-pool-wrap { padding: 9px 22px 0; }
+  .co-pool-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .co-pool-t { font-size: 13px; font-weight: 800; }
+  .co-pool-go { font-size: 12px; font-weight: 700; color: #4F46E5; }
+  .co-pool { position: relative; }
+  .co-chip {
+    position: absolute; padding: 5.5px 8px; background: #fff; border-radius: 9px;
+    box-shadow: 0 3px 8px rgba(23,25,60,.12), 0 1px 2px rgba(23,25,60,.07);
+  }
+  .co-chip-in { animation: chipFloat 4.6s ease-in-out infinite alternate; }
+  @keyframes chipFloat { from { transform: translateY(-2px); } to { transform: translateY(2.5px); } }
+  .co-chip-w { display: block; font-size: 12.5px; font-weight: 700; color: #374151; letter-spacing: .2px; }
+  .co-chip-m { display: block; margin-top: .5px; font-size: 9px; color: #9CA3AF; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .co-pool-more {
+    margin-top: 8px; height: 32px; border-radius: 16px; border: 1px dashed #C7D2FE;
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #4F46E5;
+  }
+
+  /* 词篮 */
+  .co-basket { margin: 10px 22px 0; border: 1px dashed #C7D2FE; border-radius: 12px; padding: 9px 11px; background: rgba(99,102,241,.05); }
+  .co-basket-t { font-size: 10.5px; color: #4F46E5; font-weight: 700; letter-spacing: 1px; }
+  .co-basket-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .bchip { background: #4F46E5; color: #fff; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+
+  /* ② 文体 */
+  .co-style { padding: 17px 22px 0; }
+  .co-style-t { font-size: 11px; color: #9CA3AF; letter-spacing: 1px; margin-bottom: 8px; }
+  .co-style-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .co-pill { padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid #E7E9F2; font-size: 12px; font-weight: 600; color: #6B7280; }
+  .co-pill.on { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+  .co-pill.grp { border-style: dashed; }
+
+  /* 语法句型 */
+  .grm { margin: 18px 22px 0; background: #fff; border: 1px solid #EEF0F6; border-radius: 14px; padding: 14px 15px; display: flex; align-items: center; }
+  .grm-t { flex: 1; font-size: 14px; font-weight: 700; }
+  .grm-c { font-size: 10.5px; color: #4F46E5; font-weight: 700; margin-right: 8px; }
+  .grm-a { font-size: 11px; color: #B6BCC8; }
+
+  /* ③ 文章入口 */
+  .art-entries { margin: 13px 22px 0; }
+  .art-entry { display: flex; align-items: center; padding: 13px 14px; margin-bottom: 8px; background: #fff; border: 1px solid #EEF0F6; border-radius: 13px; box-shadow: 0 4px 11px rgba(23,25,60,.06); }
+  .art-entry-ico { font-size: 17px; margin-right: 10px; }
+  .art-entry-mid { flex: 1; }
+  .art-entry-t { font-size: 14.5px; font-weight: 700; color: #1F2937; }
+  .art-entry-d { margin-top: 3px; font-size: 10.5px; color: #9CA3AF; }
+  .art-entry-arrow { font-size: 17px; color: #C7CBD6; }
+
+  /* 生成完成卡 */
+  .gen-done { margin: 14px 22px 0; padding: 15px 16px; border-radius: 14px; background: #FFFDF8; border: 1px solid #EDE7DA; }
+  .gd-title { font-family: Georgia, serif; font-size: 19px; font-weight: 800; }
+  .gd-sub { margin-top: 5px; font-size: 11px; color: #A8A29E; }
+  .gd-go { display: inline-block; margin-top: 10px; padding: 7px 16px; border-radius: 999px; background: linear-gradient(135deg,#6366F1,#4F46E5); color: #fff; font-size: 12px; font-weight: 700; }
+
+  /* 语境练习场：语法句型下方的入口行（与历史文章同版式，靛蓝底标付费） */
+  .ctx-entry {
+    margin: 10px 22px 0; padding: 12px 14px; border-radius: 13px; display: flex; align-items: center;
+    background: rgba(79,70,229,.07); border: 1px solid rgba(79,70,229,.22);
+  }
+  .ctx-ico { font-size: 17px; margin-right: 10px; }
+  .ctx-mid { flex: 1; }
+  .ctx-title-row { display: flex; align-items: center; }
+  .ctx-t { font-size: 14.5px; font-weight: 700; color: #3F35C7; }
+  .ctx-tag { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #4F46E5; color: #fff; font-size: 8.5px; font-weight: 700; }
+  .ctx-d { margin-top: 3px; font-size: 10.5px; color: #7C8AE0; }
+  .ctx-arrow { font-size: 17px; color: #A5B4FC; margin-left: 7px; }
+
+  /* 吸底生成栏 */
+  .dock { position: absolute; left: 9px; right: 9px; bottom: 9px; padding: 12px 18px 16px; background: rgba(255,255,255,.95); border-top: 1px solid #EDEFF6; display: flex; gap: 9px; border-radius: 0 0 30px 30px; }
+  .gd-smart { flex: 0 0 38%; height: 46px; border-radius: 23px; border: 1.5px solid #C7D2FE; color: #4F46E5; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 12.5px; font-weight: 700; }
+  .gd-main { flex: 1; height: 46px; border-radius: 23px; background: linear-gradient(135deg,#6366F1,#4F46E5); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(79,70,229,.28); }
+</style>
+</head>
+<body>
+
+<h3 class="sec">AI 短文页 · 改版 <span>（这次按你说的三点重做）</span></h3>
+<div class="tip">
+  <ul>
+    <li><b>① 词池只是装饰</b>：固定 <b>6 个</b>「长度适中（4~9 个字母）」的词散落摆放，不可点选；真正选词走「去选词 ›」。整块高度、卡片内边距、字号都再压了一档。</li>
+    <li><b>② 双删</b>：靛蓝色的吸底按钮删掉；「励志文章」删掉，只留「历史文章」；「最近一篇」也早删了。</li>
+    <li><b>③ 语境练习场放到「语法句型」正下方</b>：做成一行入口（版式跟历史文章一致，用靛蓝浅底 +「会员主功能」小标区分）。</li>
+  </ul>
+</div>
+
+<div class="phone">
+  <div class="screen">
+
+    <div class="co-top">
+      <div class="co-title">选词</div>
+      <div class="co-sub"><span>已学 1,286 词 · 掌握 342 词</span><span class="co-pro">今日可免费生成</span></div>
+    </div>
+
+    <!-- ① 装饰词池 -->
+    <div class="co-pool-wrap">
+      <div class="co-pool-head">
+        <div class="co-pool-t">选词</div>
+        <div class="co-pool-go">去选词 ›</div>
+      </div>
+      <div class="co-pool" id="pool"></div>
+    </div>
+
+    <!-- ② 文体 -->
+    <div class="co-style">
+      <div class="co-style-t">② 文体风格</div>
+      <div class="co-style-row">
+        <span class="co-pill on">✦ 推荐</span>
+        <span class="co-pill grp">故事星球 ▾</span>
+        <span class="co-pill grp">人生体验 ▾</span>
+        <span class="co-pill">悬疑推理 · 热门</span>
+        <span class="co-pill">考研真题风 · VIP</span>
+      </div>
+    </div>
+
+    <!-- 语法句型 -->
+    <div class="grm">
+      <div class="grm-t">语法句型</div>
+      <div class="grm-c">已选 2</div>
+      <div class="grm-a">▼</div>
+    </div>
+
+    <!-- ③ 语境练习场（语法句型正下方） -->
+    <div class="ctx-entry">
+      <span class="ctx-ico">🎯</span>
+      <div class="ctx-mid">
+        <div class="ctx-title-row"><span class="ctx-t">语境练习场</span><span class="ctx-tag">会员主功能</span></div>
+        <div class="ctx-d">用刚学的词造句 · 补全 · 对话</div>
+      </div>
+      <span class="ctx-arrow">›</span>
+    </div>
+
+    <!-- ④ 历史文章 -->
+    <div class="art-entries">
+      <div class="art-entry">
+        <span class="art-entry-ico">📚</span>
+        <div class="art-entry-mid">
+          <div class="art-entry-t">历史文章</div>
+          <div class="art-entry-d">生成过的短文都在这里 · 点进去选一篇</div>
+        </div>
+        <span class="art-entry-arrow">›</span>
+      </div>
+    </div>
+
+    <!-- 生成完成卡 -->
+    <div class="gen-done">
+      <div class="gd-title">The Lighthouse Keeper's Last Night</div>
+      <div class="gd-sub">已生成 · 用了 8 个已学词 · 点这里去读书页</div>
+      <div class="gd-go">纸质阅读 · 朗读全文 ›</div>
+    </div>
+
+  </div>
+
+  <div class="dock">
+    <div class="gd-smart">✦ 智能选词生成</div>
+    <div class="gd-main">生成短文 · 已选 3 词</div>
+  </div>
+</div>
+
+<script>
+/* ===== 与小程序的 _poolSeed / _layoutPool 完全一致 ===== */
+var DECOR = [
+  { word: 'abacus', meaning: 'n. 算盘' },
+  { word: 'bureau', meaning: 'n. 局；处' },
+  { word: 'fabricate', meaning: 'v. 编造' },
+  { word: 'dilemma', meaning: 'n. 困境' },
+  { word: 'coherent', meaning: 'adj. 连贯的' },
+  { word: 'vivid', meaning: 'adj. 生动的' }
+]
+function poolSeed(str) {
+  var h = 2166136261
+  for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0 }
+  return h
+}
+function dispWidth(s) { var w = 0; for (var i = 0; i < (s || '').length; i++) w += (s.charCodeAt(i) > 0x2e80 ? 2 : 1); return w }
+var RPX = 0.5   /* 375px 屏：1rpx = 0.5px */
+function layoutPool(list) {
+  var out = [], maxW = 662, rowH = 104, x = 0, row = 0, maxH = 0
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i], word = it.word, meaning = it.meaning
+    var seed = poolSeed(word + '#' + i)
+    var cw = 48 + Math.max(dispWidth(word) * 15, dispWidth(meaning) * 10)
+    cw = Math.max(140, Math.min(300, Math.round(cw)))
+    if (x > 0 && x + cw > maxW) { x = Math.floor(seed % 42); row++ }
+    var top = row * rowH + (Math.floor((seed >> 3) % 22) - 11)
+    out.push({ word: word, meaning: meaning, left: x, top: top, rot: ((seed >> 5) % 9) - 4, w: cw, delay: (seed >> 7) % 2600 })
+    x += cw + 14 + Math.floor((seed >> 9) % 14)
+    if (top + rowH > maxH) maxH = top + rowH
+  }
+  return { list: out, height: maxH + 4 }
+}
+var laid = layoutPool(DECOR)
+var pool = document.getElementById('pool')
+pool.style.height = (laid.height * RPX) + 'px'
+laid.list.forEach(function (it) {
+  var el = document.createElement('div')
+  el.className = 'co-chip'
+  el.style.left = (it.left * RPX) + 'px'
+  el.style.top = (it.top * RPX) + 'px'
+  el.style.width = (it.w * RPX) + 'px'
+  el.style.transform = 'rotate(' + it.rot + 'deg)'
+  el.innerHTML = '<div class="co-chip-in" style="animation-delay:' + it.delay + 'ms">' +
+                 '<span class="co-chip-w">' + it.word + '</span>' +
+                 '<span class="co-chip-m">' + it.meaning + '</span></div>'
+  pool.appendChild(el)
+})
+</script>
+</body>
+</html>

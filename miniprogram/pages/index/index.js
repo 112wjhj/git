@@ -168,7 +168,14 @@ Page({
     // ★ 双按钮并排新增字段
     hasDueReview: false,
     duePartsCount: 0,
-    nextReviewTask: null
+    nextReviewTask: null,
+    // ★ concept v4 ② 今日路线
+    streakDays: 0,          // 连续打卡天数（脚注）
+    sparkBars: [],          // 近七天火花
+    showTrend: false,       // 趋势图是否展开（点火花）
+    reviewExpanded: false,  // 复习站摘要是否展开
+    unlockHint: '到点自动解锁，不用等在这',
+    routeDesc: '5 分钟学新词 + 2 分钟微复习，这站走完今天就通了。'
   },
 
   onLoad() {
@@ -189,6 +196,7 @@ Page({
       self.startReminder()
       self.setData({ tabBarPad: getTabBarPad() })
       self._checkReviewReminder()
+      self._refreshRoute()   // ★ concept v4 ②：路线脚注（连续打卡 + 近七天火花）
     }, 0)
   },
 
@@ -1006,6 +1014,50 @@ Page({
       }
     }
     this.setData({ reviewTasks, hasDueReview, duePartsCount, nextReviewTask })
+    this._refreshRoute()   // ★ concept v4 ②：同步脚注（连续打卡 + 近七天火花）
+  },
+
+  /* ==================== ★ concept v4 ② 今日路线 ==================== */
+
+  /** 刷新路线脚注：连续打卡天数 + 近七天火花（零成本，纯读取） */
+  _refreshRoute() {
+    var streakDays = 0
+    try {
+      var info = dataManager.getStreakInfo()
+      streakDays = (info && info.streakDays) || 0
+    } catch (e) {}
+    var bars = []
+    try {
+      var stats = dataManager.getDailyStats(7) || []
+      var max = 1
+      stats.forEach(function (s) { if (s && s.count > max) max = s.count })
+      bars = stats.map(function (s, i) {
+        var c = (s && s.count) || 0
+        return { i: i, h: c > 0 ? Math.max(12, Math.round((c / max) * 100)) : 6, hot: c > 0 && c >= max }
+      })
+    } catch (e) {}
+    this.setData({ streakDays: streakDays, sparkBars: bars })
+  },
+
+  /** 点火花：展开/收起趋势图（原趋势卡改为按需展开，符合 concept"右下火花点开"） */
+  onToggleTrend() {
+    this.setData({ showTrend: !this.data.showTrend })
+  },
+
+  /** 点复习站摘要：展开/收起到期明细 */
+  onToggleReviewExpand() {
+    this.setData({ reviewExpanded: !this.data.reviewExpanded })
+  },
+
+  /** 底栏"今日打卡"→ 成长足迹（打卡与日历在那边） */
+  onGoProfile() {
+    wx.switchTab({ url: '/pages/profile/profile' })
+  },
+
+  /** 从"切换词库"弹层里选择新词库（先关弹层，避免返回时还开着） */
+  onGoBanksFromSheet() {
+    this.setData({ showBankSwitch: false })
+    this.onGoBanks()
   },
 
   checkDueTasks() {

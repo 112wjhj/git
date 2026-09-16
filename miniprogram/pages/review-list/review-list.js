@@ -286,6 +286,9 @@ Page({
     wx.navigateTo({ url: '/pages/review/review?free=1&part=' + part })
   },
 
+  /** 阻止冒泡用的空方法（难词本配置面板的 catch:tap="noop" 一直在引用，此前未定义） */
+  noop() {},
+
   /** 返回首页 */
   onGoBack() {
     wx.navigateBack()

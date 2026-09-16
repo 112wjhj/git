@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成长足迹 · 记忆环 v2 预览</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 26px 16px 60px; background: #EEF0F7; color: #292524; font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  h3.sec { align-self: flex-start; max-width: 430px; margin: 6px 0 -4px; font-size: 14px; }
+  h3.sec span { color: #6B7280; font-weight: 400; }
+  .tip { max-width: 430px; font-size: 13px; line-height: 1.75; color: #6B7280; }
+  .tip b { color: #4F46E5; }
+  .tip li { margin-bottom: 4px; }
+
+  .phone { width: 375px; height: 700px; background: #F7F8FC; border-radius: 38px; box-shadow: 0 26px 70px rgba(23,25,60,.22); border: 9px solid #14161F; overflow: hidden; position: relative; }
+  .screen { height: 100%; overflow-y: auto; padding: 16px 0 40px; }
+
+  .rw-top { display: flex; align-items: center; justify-content: space-between; padding: 0 22px; }
+  .rw-eyebrow { font-size: 11px; letter-spacing: 3px; color: #9CA3AF; font-weight: 700; }
+  .rw-nav { display: flex; align-items: center; gap: 10px; }
+  .rw-nav-btn { font-size: 18px; color: #B6BCC9; }
+  .rw-nav-title { font-size: 16px; font-weight: 800; }
+
+  .rw-ring-wrap { display: flex; justify-content: center; margin-top: 9px; }
+  .rw-ring { width: 280px; height: 280px; position: relative; cursor: pointer; }
+  .rw-pie { position: absolute; inset: 0; border-radius: 50%; }
+  .rw-hole { position: absolute; left: 50%; top: 50%; width: 254px; height: 254px; border-radius: 50%; transform: translate(-50%,-50%); background: #F7F8FC; }
+  .rw-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 200px; text-align: center; }
+  .rw-center-row { display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .rw-fire-emoji { font-size: 17px; line-height: 1; }
+  .rw-num { font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -1px; }
+  .rw-unit { font-size: 13px; color: #9CA3AF; font-weight: 600; }
+  .rw-center-lb { display: block; font-size: 11px; color: #9CA3AF; letter-spacing: 2px; margin-top: 8px; }
+  .rw-monthline { text-align: center; font-size: 11.5px; color: #6B7280; margin-top: 15px; }
+  .rw-monthline .hl { color: #F59E0B; font-weight: 700; }
+  .legend { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 10.5px; color: #6B7280; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+  .toastbox { margin: 16px 22px 0; padding: 11px 13px; border-radius: 11px; background: #fff; border: 1px solid #EEF0F6; font-size: 11.5px; color: #6B7280; line-height: 1.7; }
+  .toastbox b { color: #111827; }
+</style>
+</head>
+<body>
+
+<h3 class="sec">成长足迹 · 记忆环 <span>（按你说的三点改完）</span></h3>
+<div class="tip">
+  <ul>
+    <li><b>(a) 火图标</b>：原来那个是 <code>fire.png</code> —— 一根细描边的蓝色水滴形，难怪像钢笔尖。已换成 <b>🔥</b>，不会再认错。</li>
+    <li><b>(b) 点环有反应了</b>：以前只有<b>环心</b>绑了事件（所以点环面没反应）。现在<b>环面本身可点</b>，而且用点击坐标反算角度 → <b>点到哪一段就是哪一天</b>：已打卡弹「✓ 已打卡」，缺卡直接问「要补签吗」，未来则提示还没到。</li>
+    <li><b>(c) 环按天均分，且<b>不留缝</b>（按你说的改回来了）</b>：30 天的月份就 30 段、31 天就 31 段，每段一天、段与段<b>紧挨着</b>，只靠颜色区分 —— <b>打卡了亮（靛蓝）、补签橙、没打卡是暗底（按下去）、还没到的更淡</b>。相邻两段咬合 0.15°，所以画面里连一条白线都不会有。下面那行「学了几天」跟环用同一份数据算，<b>环上亮几段 = 数字就是几天</b>。</li>
+  </ul>
+</div>
+
+<div class="phone">
+  <div class="screen">
+    <div class="rw-top">
+      <div class="rw-eyebrow">记 忆 环</div>
+      <div class="rw-nav"><span class="rw-nav-btn">‹</span><span class="rw-nav-title">9 月</span><span class="rw-nav-btn">›</span></div>
+    </div>
+
+    <div class="rw-ring-wrap">
+      <div class="rw-ring" id="ring">
+        <div class="rw-pie" id="pie"></div>
+        <div class="rw-hole"></div>
+        <div class="rw-center">
+          <div class="rw-center-row"><span class="rw-fire-emoji">🔥</span><span class="rw-num">4</span><span class="rw-unit">天</span></div>
+          <span class="rw-center-lb">连续打卡</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rw-monthline">9 月 · 学了 <span class="hl">4</span> 天 · 补签 1 · 点环上任一天看详情</div>
+
+    <div class="legend">
+      <span><i style="background:#6366F1"></i>已打卡</span>
+      <span><i style="background:#F59E0B"></i>补签</span>
+      <span><i style="background:#E6E8F1"></i>没打卡（暗）</span>
+      <span><i style="background:#F1F2F7"></i>还没到</span>
+    </div>
+
+    <div class="toastbox" id="log">点环面任意一段试试（会按角度算出是几号）</div>
+  </div>
+</div>
+
+<script>
+/* ===== 与小程序 _updateRing() 同一套算法 ===== */
+var N = 30                                  // 9 月 30 天 → 30 段
+var TODAY = 15
+var LIT = { 2: 1, 3: 1, 14: 1, 15: 1 }      // 已打卡的日子
+var MAKEUP = { 9: 1 }                       // 补签的日子
+var STEP = 360 / N, OVER = 0.15
+var stops = []
+for (var d = 1; d <= N; d++) {
+  var color = '#E6E8F1'
+  if (MAKEUP[d]) color = '#F59E0B'
+  else if (LIT[d]) color = '#6366F1'
+  else if (d > TODAY) color = '#F1F2F7'
+  var a0 = (d - 1) * STEP
+  var a1 = d * STEP
+  stops.push(color + ' ' + a0.toFixed(2) + 'deg ' + (a1 + (d < N ? OVER : 0)).toFixed(2) + 'deg')
+}
+document.getElementById('pie').style.background = 'conic-gradient(from -90deg, ' + stops.join(', ') + ')'
+
+/* 点环面 → 反算第几号（与小程序 onRingTap 同一套逻辑） */
+var ring = document.getElementById('ring')
+ring.addEventListener('click', function (ev) {
+  var r = ring.getBoundingClientRect()
+  var dx = ev.clientX - (r.left + r.width / 2)
+  var dy = ev.clientY - (r.top + r.height / 2)
+  var dist = Math.sqrt(dx * dx + dy * dy)
+  var outer = r.width / 2, thick = 26 * (r.width / 560)
+  if (dist > outer + 8 || dist < outer - thick - 8) return
+  var ang = Math.atan2(dy, dx) * 180 / Math.PI + 90
+  if (ang < 0) ang += 360
+  var day = Math.floor(ang / STEP) + 1
+  var msg
+  if (day > TODAY) msg = day + ' 日还没到'
+  else if (MAKEUP[day]) msg = day + ' 日 ✓ 已补签'
+  else if (LIT[day]) msg = day + ' 日 ✓ 已打卡'
+  else msg = day + ' 日 · 没有打卡记录 → 弹「要补签吗？」'
+  document.getElementById('log').innerHTML = '<b>点到了 ' + day + ' 日</b>（第 ' + day + ' 段）' + msg
+})
+</script>
+</body>
+</html>
