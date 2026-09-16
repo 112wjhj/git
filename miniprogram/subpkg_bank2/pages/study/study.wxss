@@ -1008,3 +1008,18 @@
 .flashcard.sw-ok .fc-face   { box-shadow: 0 0 0 5rpx rgba(16, 185, 129, .55), 0 20rpx 44rpx rgba(16, 185, 129, .18); }
 .flashcard.sw-no .fc-face   { box-shadow: 0 0 0 5rpx rgba(107, 114, 128, .38), 0 20rpx 44rpx rgba(15, 23, 42, .1); }
 .flashcard.sw-chop .fc-face { box-shadow: 0 0 0 5rpx rgba(245, 158, 11, .55), 0 20rpx 44rpx rgba(245, 158, 11, .2); }
+
+/* ===== 手势说明（箭头明示方向，避免左滑/上滑混淆） ===== */
+.fhint {
+  position: absolute; bottom: 26rpx; left: 0; right: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 8rpx;
+}
+.fh-tap { font-size: 22rpx; color: #B6BCC9; letter-spacing: 1rpx; }
+.fh-row { display: flex; align-items: center; gap: 26rpx; }
+.fh-g { font-size: 21rpx; color: #C0C4D0; }
+.fh-up {
+  font-size: 21rpx; color: #B45309; font-weight: 600;
+  background: rgba(254, 243, 199, .6); border-radius: 999rpx; padding: 4rpx 18rpx;
+}
+.theme-dark .fh-tap, .theme-dark .fh-g { color: var(--color-text-hint); }
+.theme-dark .fh-up { color: var(--color-warning); background: rgba(251, 191, 36, .14); }

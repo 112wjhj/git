@@ -68,7 +68,15 @@
           <view class="fspk pressable" hover-class="hv-press" catchtap="onPlaySound">
             <image class="icon-repl fspk-icon" src="/images/icons/speaker.png" mode="aspectFit" />
           </view>
-          <text class="fhint">轻点翻面 · 上滑认识 · 左右滑作答</text>
+          <!-- ★ 手势说明：箭头明示方向，避免"左滑/上滑"混淆；上滑后果讲透 -->
+          <view class="fhint">
+            <text class="fh-tap">轻点卡片翻面看释义</text>
+            <view class="fh-row">
+              <text class="fh-g">← 左滑 · 不熟</text>
+              <text class="fh-g">右滑 · 记住了 →</text>
+            </view>
+            <text class="fh-up">↑ 上滑 · 已认识（以后不再出现）</text>
+          </view>
         </view>
 
         <!-- ===== 背面：释义 + 例句 + 三个功能钮（翻面即现） ===== -->
@@ -113,7 +121,7 @@
               <text>详解{{detailMarkedCount > 0 ? ' · ' + detailMarkedCount : ''}}</text>
             </view>
           </view>
-          <text class="fb-hint">拖拽作答 · 或点下方按钮</text>
+          <text class="fb-hint">← 不熟　·　记住了 →　·　↑ 已认识</text>
         </view>
       </view>
     </view>
