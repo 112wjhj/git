@@ -1020,19 +1020,30 @@ Page({
     if (!this.data.currentWord) return
     var self = this
     this._advancing = true
-    this._flyChop = true
-    // 第一段：卡片上抛淡出（碎裂前摇）
+    // 第一段：上浮 + 微缩（碎裂前摇）
     this.setData({
-      chopShow: true,
-      dragStyle: 'transform: translateY(-560px) rotate(-9deg) scale(0.88); opacity: 0; transition: transform .5s ease-in, opacity .5s ease-in;'
+      swipeHint: '',
+      stampOpacity: 0,
+      chopShow: false,
+      dragStyle: 'transform: translateY(-90px) scale(0.95); opacity: 1; transition: transform .16s cubic-bezier(.2,.9,.3,1);'
     })
+    // 第二段：碎裂——卡片隐去 + 8 片碎片迸散 + 结果章
     setTimeout(function () {
-      // 第二段：清场 → 落库 → 推进下一个词
-      self.setData({ chopShow: false, dragStyle: '' })
+      self.setData({
+        chopShow: true,
+        flyShow: true,
+        flyOk: true,
+        flyChop: true,
+        dragStyle: 'transform: translateY(-120px) scale(1.08); opacity: 0; transition: transform .14s ease-out, opacity .12s ease-out;'
+      })
+    }, 150)
+    // 第三段：清场 → 落库 → 推进
+    setTimeout(function () {
+      self.setData({ chopShow: false, flyShow: false, flyChop: false, dragStyle: '' })
       self._commitChop()
       self._advancing = false
       self.onRemember()
-    }, 520)
+    }, 720)
   },
 
   /** 斩的落库：known 标记 + 连过计数（在飞出动画结束后执行） */
@@ -1747,20 +1758,26 @@ Page({
     if (!d || !d.active || !t) return
     d.dx = t.clientX - d.x
     d.dy = t.clientY - d.y
-    var upDrag = d.dy < -8   // 上滑：进入"认识"手势
-    if (upDrag) {
-      // 上滑预览：轻微上移+缩小，暗示碎裂即将发生
-      var k = Math.min(-d.dy / 170, 1)
+    var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
+
+    // 上滑（纵向主导）→ 认识：跟手上浮 + 微缩，琥珀提示章跟手浮现
+    if (d.dy < -24 && ady > adx) {
+      var k = Math.min(-d.dy / 150, 1)
       this.setData({
-        dragStyle: 'transform: translateY(' + d.dy + 'px) scale(' + (1 - k * 0.06) + '); opacity: ' + (1 - k * 0.35) + ';'
+        swipeHint: 'chop',
+        stampOpacity: Math.min(k * 1.35, 1),
+        dragStyle: 'transform: translateY(' + (d.dy * 0.5) + 'px) scale(' + (1 - k * 0.05).toFixed(3) + ');'
       })
       return
     }
+
+    // 左右滑 → 记住了(绿) / 不熟(灰)：位移 + 微旋 + 微缩，提示章跟手
+    var p = Math.min(adx / 120, 1)
+    var hint = d.dx > 24 ? 'ok' : (d.dx < -24 ? 'no' : '')
     this.setData({
-      dragX: d.dx,
-      dragRot: Math.round(d.dx / 11),
-      dragOpacity: Math.max(0.55, 1 - Math.abs(d.dx) / 420),
-      dragStyle: 'transform: translateX(' + d.dx + 'px) rotate(' + Math.round(d.dx / 11) + 'deg); opacity: ' + Math.max(0.55, 1 - Math.abs(d.dx) / 420) + ';'
+      swipeHint: hint,
+      stampOpacity: hint ? p : 0,
+      dragStyle: 'transform: translateX(' + d.dx + 'px) rotate(' + (d.dx / 26).toFixed(2) + 'deg) scale(' + (1 - p * 0.03).toFixed(3) + '); opacity: ' + (1 - p * 0.12).toFixed(3) + ';'
     })
   },
 
@@ -1769,12 +1786,30 @@ Page({
     if (!d || !d.active) return
     d.active = false
     this._cardDrag = null
-    if (d.dx > 85) { this._suppressTap = true; this.onAnswerOk() }
-    else if (d.dx < -85) { this._suppressTap = true; this.onAnswerNo() }
-    else if (d.dy < -85) { this._suppressTap = true; this.onChopWord() }
-    // ★ 只有真的拖动过才回位：原来每次 touchend 都 setData 一次，
-    //   会和紧随其后的"翻面"那次 setData 撞在一起，导致第一次点卡片看不到翻转
-    else if (d.dx !== 0 || d.dy !== 0) this.setData({ dragX: 0, dragRot: 0, dragOpacity: 1, dragStyle: '' })
+    var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
+    var moved = adx > 2 || ady > 2
+
+    // 过阈值：按主导方向判定（横向/纵向互不干扰）
+    if (ady > adx) {
+      if (d.dy < -85) { this._suppressTap = true; this.onChopWord(); return }
+    } else {
+      if (d.dx > 85) { this._suppressTap = true; this.onAnswerOk(); return }
+      if (d.dx < -85) { this._suppressTap = true; this.onAnswerNo(); return }
+    }
+
+    // 未过阈值（滑一半松手）→ 带回弹的自然归位
+    if (moved) {
+      var self = this
+      this.setData({
+        swipeHint: '',
+        stampOpacity: 0,
+        dragStyle: 'transform: translateX(0) rotate(0deg) scale(1); opacity: 1; transition: transform .42s cubic-bezier(.34,1.45,.5,1), opacity .26s ease;'
+      })
+      clearTimeout(this._snapTimer)
+      this._snapTimer = setTimeout(function () { self.setData({ dragStyle: '' }) }, 430)
+    } else {
+      this.setData({ swipeHint: '', stampOpacity: 0 })
+    }
   },
 
   onAnswerOk() { this._flyOut(true) },
@@ -1790,15 +1825,17 @@ Page({
       flyShow: true,
       flyOk: ok,
       flyChop: chop,
+      swipeHint: '',
+      stampOpacity: 0,
       dragX: ok ? 200 : -200,
       dragRot: ok ? 10 : -10,
       dragOpacity: 0,
-      dragStyle: 'transform: translateX(' + (ok ? 200 : -200) + 'px) rotate(' + (ok ? 10 : -10) + 'deg); opacity: 0;'
+      dragStyle: 'transform: translateX(' + (ok ? 380 : -380) + 'px) rotate(' + (ok ? 16 : -16) + 'deg) scale(.92); opacity: 0; transition: transform .38s cubic-bezier(.3,.6,.3,1), opacity .34s ease;'
     })
     setTimeout(function () {
       if (chop) self._commitChop()
       if (ok) self.onRemember(); else self.onUnfamiliar()
-    }, 240)
+    }, 360)
   },
 
   /** 卡面左上箭头：只读回看上一个词（不重复计分） */

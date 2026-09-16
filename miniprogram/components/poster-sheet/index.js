@@ -89,7 +89,8 @@ function _pickTitle(streakDays) {
 Component({
   properties: {
     show: { type: Boolean, value: false },
-    options: { type: Object, value: {} }
+    // ★ optionalTypes 允许 null：宿主页面在未初始化时传 null/undefined 会告警（expected Object but got non-object）
+    options: { type: Object, value: {}, optionalTypes: [null] }
   },
 
   data: {

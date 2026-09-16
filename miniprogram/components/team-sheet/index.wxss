@@ -152,7 +152,8 @@
   line-height: 1;
 }
 .team-btn.invite::after { border: none; }
-.team-btn.invite[disabled] {
+/* ★ 改用 class 选择器：组件 wxss 不允许属性选择器（[disabled] 会静默失效并告警） */
+.team-btn.invite.is-disabled {
   background: #C7D2FE;
   color: #FFFFFF;
   box-shadow: none;

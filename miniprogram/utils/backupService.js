@@ -381,15 +381,32 @@ function _downloadFileP(url) {
     })
   })
 }
+/** ★ wx.request 兜底：devtools 的 http://tmp/xxx.json 是可直接 GET 的网络路径 */
+function _requestText(url) {
+  return new Promise(function (resolve, reject) {
+    wx.request({
+      url: url,
+      success: function (res) {
+        if (res.statusCode === 200) resolve(typeof res.data === 'string' ? res.data : JSON.stringify(res.data))
+        else reject(new Error('wx.request 状态异常 statusCode=' + (res && res.statusCode)))
+      },
+      fail: function (e) { reject(e) }
+    })
+  })
+}
 async function _readDownloadedContent(filePath) {
   var fsm = wx.getFileSystemManager()
   try {
     return fsm.readFileSync(filePath, 'utf-8')
   } catch (e) {
-    // devtools 模拟器：http://tmp 网络路径 → 先下载到本地再读
+    // devtools 模拟器：http://tmp 网络路径 → 先试 wx.request，再试 wx.downloadFile
     if (filePath && filePath.indexOf('http') === 0) {
-      var localPath = await _downloadFileP(filePath)
-      return fsm.readFileSync(localPath, 'utf-8')
+      try {
+        return await _requestText(filePath)
+      } catch (e2) {
+        var localPath = await _downloadFileP(filePath)
+        return fsm.readFileSync(localPath, 'utf-8')
+      }
     }
     throw e
   }
@@ -426,7 +443,8 @@ async function checkCloudBackup(force) {
         var result = { has: true, fileID: fileID, cloudTime: cloudTime }
         return result
       } catch (e) {
-        console.warn('[backup] 下载备份文件获取时间失败:', e.message || e)
+        // ★ 降噪：这一步只影响"云端备份时间"的显示，devtools 下可能拿不到临时路径；真机正常
+        console.log('[backup] 云端备份时间读取失败（仅影响时间显示，已忽略）:', e.message || e)
         var result2 = { has: true, fileID: fileID, cloudTime: 0 }
         return result2
       }

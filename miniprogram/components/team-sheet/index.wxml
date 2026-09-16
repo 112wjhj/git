@@ -140,7 +140,7 @@
                 bindtap="onInviteTap"
               ><image class="section-icon" src="/images/icons/team.png" mode="aspectFit" /> 邀请队友</button>
             </block>
-            <button wx:else class="team-btn invite" disabled="true">队伍已满</button>
+            <button wx:else class="team-btn invite is-disabled" disabled="true">队伍已满</button>
             <view class="team-btn danger" bindtap="onQuitTeam">退出队伍</view>
           </view>
 

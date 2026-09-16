@@ -947,18 +947,6 @@
 }
 .fly-label .chop { color: #B45309; background: rgba(245, 158, 11, .14); }
 
-/* ===== 上滑认识：碎裂飞散碎片（8 向） ===== */
-.shard {
-  position: absolute; left: 50%; top: 50%;
-  width: 34rpx; height: 22rpx; border-radius: 5rpx;
-  background: linear-gradient(135deg, #A5B4FC, #6366F1);
-  opacity: 0; z-index: 6;
-}
-.chopShow .shard { animation: shardFly .55s ease-out forwards; }
-.shard.s1 { animation-delay: 0s; }  .shard.s2 { animation-delay: .04s; }
-.shard.s3 { animation-delay: .08s; } .shard.s4 { animation-delay: .12s; }
-.shard.s5 { animation-delay: .05s; } .shard.s6 { animation-delay: .09s; }
-.shard.s7 { animation-delay: .13s; } .shard.s8 { animation-delay: .02s; }
 @keyframes shardFly {
   0%   { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
   100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 0rpx)), calc(-50% + var(--sy, -260rpx))) rotate(var(--sr, 180deg)) scale(0.5); }
@@ -975,3 +963,48 @@
 /* ★ 背面缺口镜像到右缘（翻面后的物理位置）；追加在文件末尾以覆盖媒体查询 */
 .notch-r { left: auto !important; right: -16rpx; }
 .notch-r.passed { background: #4F46E5; border-color: #4F46E5; }
+
+/* ============================================
+   ★★ 手势动画重做：碎片迸散 / 左右滑反馈 / 自然回弹 ★★
+   ============================================ */
+
+/* 碎片（只在 chopShow 时渲染，故直接挂动画，无需祖先类） */
+.shard {
+  position: absolute; left: 50%; top: 50%;
+  width: 30rpx; height: 20rpx; border-radius: 4rpx;
+  background: linear-gradient(135deg, #C7D2FE, #6366F1);
+  opacity: 0; z-index: 8; pointer-events: none;
+  animation: shardFly .62s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes shardFly {
+  0%   { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(.55); }
+  16%  { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1.2); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, -160px))) rotate(var(--sr, 180deg)) scale(.4); }
+}
+.shard.s1 { --sx: -92px;  --sy: -152px; --sr: -220deg; animation-delay: 0s; }
+.shard.s2 { --sx: 0px;    --sy: -172px; --sr: 160deg;  animation-delay: .03s; }
+.shard.s3 { --sx: 92px;   --sy: -152px; --sr: 240deg;  animation-delay: .06s; }
+.shard.s4 { --sx: -124px; --sy: -82px;  --sr: -160deg; animation-delay: .02s; }
+.shard.s5 { --sx: 124px;  --sy: -82px;  --sr: 200deg;  animation-delay: .05s; }
+.shard.s6 { --sx: -58px;  --sy: -186px; --sr: 120deg;  animation-delay: .08s; }
+.shard.s7 { --sx: 58px;   --sy: -186px; --sr: -120deg; animation-delay: .04s; }
+.shard.s8 { --sx: 34px;   --sy: -112px; --sr: 300deg;  animation-delay: .07s; }
+
+/* 拖拽提示章：跟手浮现 */
+.drag-stamp {
+  position: absolute; top: 50%; left: 50%; z-index: 9;
+  transform: translate(-50%, -50%);
+  font-size: 40rpx; font-weight: 800; letter-spacing: 6rpx;
+  padding: 18rpx 40rpx; border-radius: 20rpx;
+  border: 4rpx solid currentColor;
+  pointer-events: none; transition: opacity .12s linear;
+  white-space: nowrap;
+}
+.drag-stamp.ok   { color: #059669; background: rgba(209, 250, 229, .92); }
+.drag-stamp.no   { color: #6B7280; background: rgba(243, 244, 246, .92); }
+.drag-stamp.chop { color: #B45309; background: rgba(254, 243, 199, .92); }
+
+/* 手势态卡片：外圈语义色光圈（松手前的确认感） */
+.flashcard.sw-ok .fc-face   { box-shadow: 0 0 0 5rpx rgba(16, 185, 129, .55), 0 20rpx 44rpx rgba(16, 185, 129, .18); }
+.flashcard.sw-no .fc-face   { box-shadow: 0 0 0 5rpx rgba(107, 114, 128, .38), 0 20rpx 44rpx rgba(15, 23, 42, .1); }
+.flashcard.sw-chop .fc-face { box-shadow: 0 0 0 5rpx rgba(245, 158, 11, .55), 0 20rpx 44rpx rgba(245, 158, 11, .2); }

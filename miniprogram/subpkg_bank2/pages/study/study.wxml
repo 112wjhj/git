@@ -34,12 +34,16 @@
       <text class="{{flyChop ? 'chop' : (flyOk ? 'ok' : 'no')}}">{{flyChop ? '已认识 ✓' : (flyOk ? '记住了' : '不熟')}}</text>
     </view>
 
-    <view class="flashcard {{flipped ? 'flipped' : ''}}"
+    <view class="flashcard {{flipped ? 'flipped' : ''}} {{swipeHint ? 'sw-' + swipeHint : ''}}"
           style="{{dragStyle}}"
           bindtap="onFlipCard"
           bindtouchstart="onCardTouchStart"
-          bindtouchmove="onCardTouchMove"
+          catchtouchmove="onCardTouchMove"
           bindtouchend="onCardTouchEnd">
+      <!-- ★ 拖拽方向提示章：跟手浮现，越界高亮 -->
+      <view class="drag-stamp {{swipeHint}}" wx:if="{{swipeHint}}" style="opacity: {{stampOpacity}}">
+        {{swipeHint === 'ok' ? '记住了 ✓' : (swipeHint === 'no' ? '不熟' : '认识')}}
+      </view>
 
       <view class="fc-inner">
         <!-- ===== 正面：词 ===== -->
