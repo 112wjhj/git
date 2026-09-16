@@ -964,31 +964,6 @@
 .notch-r { left: auto !important; right: -16rpx; }
 .notch-r.passed { background: #4F46E5; border-color: #4F46E5; }
 
-/* ============================================
-   ★★ 手势动画重做：碎片迸散 / 左右滑反馈 / 自然回弹 ★★
-   ============================================ */
-
-/* 碎片（只在 chopShow 时渲染，故直接挂动画，无需祖先类） */
-.shard {
-  position: absolute; left: 50%; top: 50%;
-  width: 30rpx; height: 20rpx; border-radius: 4rpx;
-  background: linear-gradient(135deg, #C7D2FE, #6366F1);
-  opacity: 0; z-index: 8; pointer-events: none;
-  animation: shardFly .62s cubic-bezier(.2,.7,.3,1) forwards;
-}
-@keyframes shardFly {
-  0%   { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(.55); }
-  16%  { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1.2); }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, -160px))) rotate(var(--sr, 180deg)) scale(.4); }
-}
-.shard.s1 { --sx: -92px;  --sy: -152px; --sr: -220deg; animation-delay: 0s; }
-.shard.s2 { --sx: 0px;    --sy: -172px; --sr: 160deg;  animation-delay: .03s; }
-.shard.s3 { --sx: 92px;   --sy: -152px; --sr: 240deg;  animation-delay: .06s; }
-.shard.s4 { --sx: -124px; --sy: -82px;  --sr: -160deg; animation-delay: .02s; }
-.shard.s5 { --sx: 124px;  --sy: -82px;  --sr: 200deg;  animation-delay: .05s; }
-.shard.s6 { --sx: -58px;  --sy: -186px; --sr: 120deg;  animation-delay: .08s; }
-.shard.s7 { --sx: 58px;   --sy: -186px; --sr: -120deg; animation-delay: .04s; }
-.shard.s8 { --sx: 34px;   --sy: -112px; --sr: 300deg;  animation-delay: .07s; }
 
 /* 拖拽提示章：跟手浮现 */
 .drag-stamp {
@@ -1058,3 +1033,78 @@
 .theme-dark .gg-ico { background: var(--color-fill); }
 .theme-dark .gg-ico.ok { background: rgba(16, 185, 129, .18); }
 .theme-dark .gg-ico.up { background: rgba(251, 191, 36, .16); }
+
+/* ============================================
+   ★★ 动画精修 v2：上滑翻卷 / 纯色指示 / 卡片碎裂 ★★
+   ============================================ */
+
+/* 上滑指示：纯琥珀箭头，不带文字 */
+.up-hint {
+  position: absolute; left: 50%; top: 50%; z-index: 9;
+  width: 140rpx; height: 140rpx; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(254, 243, 199, .96);
+  border: 4rpx solid rgba(245, 158, 11, .45);
+  box-shadow: 0 14rpx 36rpx rgba(245, 158, 11, .3);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+}
+.up-hint-ic {
+  width: 58rpx; height: 58rpx;
+  transform: rotate(90deg);   /* ← 转成 ↑ */
+  opacity: .85;
+}
+
+/* 碎裂瞬间的白光（卡片被击碎的一闪） */
+.shatter-flash {
+  position: absolute; left: 50%; top: 50%; z-index: 11;
+  width: 520rpx; height: 640rpx; margin: -320rpx 0 0 -260rpx;
+  border-radius: 40rpx; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.95) 0%, rgba(199,210,254,.55) 45%, rgba(199,210,254,0) 72%);
+  animation: shatterFlash .42s ease-out forwards;
+}
+@keyframes shatterFlash {
+  0%   { opacity: 0; transform: scale(.85); }
+  18%  { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+/* 卡片碎片：从卡片原位爆开 → 上抛 → 重力下坠 + 翻转 */
+.shard {
+  position: absolute; left: 50%; top: 50%;
+  width: 38rpx; height: 26rpx;
+  background: linear-gradient(135deg, #FFFFFF 0%, #EFF2FA 100%);
+  border: 1rpx solid #E7E9F2; border-radius: 5rpx;
+  box-shadow: 0 6rpx 16rpx rgba(15, 23, 42, .16);
+  opacity: 0; z-index: 10; pointer-events: none;
+  animation: shardBurst .82s cubic-bezier(.16, .84, .32, 1) forwards;
+}
+@keyframes shardBurst {
+  0%   { opacity: 0; transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy))) rotate(0deg) scale(1.02); }
+  7%   { opacity: 1; transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy))) rotate(0deg) scale(1); }
+  24%  { opacity: 1; transform: translate(calc(-50% + var(--ox) + var(--dx) * 0.42), calc(-50% + var(--oy) + var(--dy) * 0.42)) rotate(calc(var(--rot) * 0.3)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--ox) + var(--dx)), calc(-50% + var(--oy) + var(--dy) + 100rpx)) rotate(var(--rot)) scale(.78); }
+}
+/* 尺寸错落，才像"碎"而不是"烟花" */
+.shard:nth-child(4n)   { width: 30rpx; height: 44rpx; }
+.shard:nth-child(4n+1) { width: 52rpx; height: 30rpx; }
+.shard:nth-child(4n+2) { width: 26rpx; height: 22rpx; }
+.shard:nth-child(4n+3) { width: 44rpx; height: 38rpx; }
+
+.shard.s1  { --ox: -130rpx; --oy: -170rpx; --dx: -95rpx;  --dy: -110rpx; --rot: -200deg; animation-delay: 0s; }
+.shard.s2  { --ox: -45rpx;  --oy: -180rpx; --dx: -35rpx;  --dy: -140rpx; --rot: 150deg;  animation-delay: .012s; }
+.shard.s3  { --ox: 45rpx;   --oy: -180rpx; --dx: 40rpx;   --dy: -135rpx; --rot: -160deg; animation-delay: .02s; }
+.shard.s4  { --ox: 130rpx;  --oy: -170rpx; --dx: 100rpx;  --dy: -105rpx; --rot: 210deg;  animation-delay: .008s; }
+.shard.s5  { --ox: -150rpx; --oy: -85rpx;  --dx: -120rpx; --dy: -60rpx;  --rot: -170deg; animation-delay: .026s; }
+.shard.s6  { --ox: 150rpx;  --oy: -85rpx;  --dx: 125rpx;  --dy: -55rpx;  --rot: 190deg;  animation-delay: .034s; }
+.shard.s7  { --ox: -155rpx; --oy: 0rpx;    --dx: -130rpx; --dy: 10rpx;   --rot: -140deg; animation-delay: .018s; }
+.shard.s8  { --ox: 155rpx;  --oy: 0rpx;    --dx: 130rpx;  --dy: 15rpx;   --rot: 160deg;  animation-delay: .042s; }
+.shard.s9  { --ox: -150rpx; --oy: 90rpx;   --dx: -115rpx; --dy: 75rpx;   --rot: -190deg; animation-delay: .03s; }
+.shard.s10 { --ox: 150rpx;  --oy: 90rpx;   --dx: 120rpx;  --dy: 80rpx;   --rot: 175deg;  animation-delay: .05s; }
+.shard.s11 { --ox: -120rpx; --oy: 165rpx;  --dx: -90rpx;  --dy: 130rpx;  --rot: -150deg; animation-delay: .014s; }
+.shard.s12 { --ox: -30rpx;  --oy: 180rpx;  --dx: -20rpx;  --dy: 145rpx;  --rot: 120deg;  animation-delay: .038s; }
+.shard.s13 { --ox: 60rpx;   --oy: 175rpx;  --dx: 55rpx;   --dy: 140rpx;  --rot: -130deg; animation-delay: .024s; }
+.shard.s14 { --ox: 125rpx;  --oy: 155rpx;  --dx: 105rpx;  --dy: 125rpx;  --rot: 200deg;  animation-delay: .046s; }
+
+.theme-dark .up-hint { background: rgba(251, 191, 36, .2); border-color: rgba(251, 191, 36, .5); }
+.theme-dark .shard { background: linear-gradient(135deg, #3A3B48 0%, #2B2C34 100%); border-color: #45465A; }

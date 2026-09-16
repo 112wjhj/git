@@ -21,9 +21,12 @@
   <!-- ★ concept v4：卡片即物件（正面词 / 背面释义，左缘七个缺口 = 七遍进度，手势优先） -->
   <view class="deck-zone" wx:if="{{!showFinish && currentWord}}">
           <block wx:if="{{chopShow}}">
+        <view class="shatter-flash"></view>
         <view class="shard s1"></view><view class="shard s2"></view><view class="shard s3"></view>
         <view class="shard s4"></view><view class="shard s5"></view><view class="shard s6"></view>
-        <view class="shard s7"></view><view class="shard s8"></view>
+        <view class="shard s7"></view><view class="shard s8"></view><view class="shard s9"></view>
+        <view class="shard s10"></view><view class="shard s11"></view><view class="shard s12"></view>
+        <view class="shard s13"></view><view class="shard s14"></view>
       </block>
 
     <view class="deck-under u2"></view>
@@ -40,9 +43,9 @@
           bindtouchstart="onCardTouchStart"
           catchtouchmove="onCardTouchMove"
           bindtouchend="onCardTouchEnd">
-      <!-- ★ 拖拽方向提示章：跟手浮现，越界高亮 -->
-      <view class="drag-stamp {{swipeHint}}" wx:if="{{swipeHint}}" style="opacity: {{stampOpacity}}">
-        {{swipeHint === 'ok' ? '记住了 ✓' : (swipeHint === 'no' ? '不熟' : '认识')}}
+      <!-- ★ 上滑指示：纯琥珀箭头（无文字） -->
+      <view class="up-hint {{swipeHint === 'chop' ? 'show' : ''}}" style="opacity: {{stampOpacity}}">
+        <image class="up-hint-ic" src="/images/icons/arrow-left.png" mode="aspectFit" />
       </view>
 
       <view class="fc-inner">

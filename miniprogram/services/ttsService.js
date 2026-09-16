@@ -839,13 +839,26 @@ function _saveLocalAudio(word, tempURL) {
       const filePath = _getLocalPath(word)
       // 已存在则跳过（避免重复下载浪费流量）
       try { fs.accessSync(filePath); resolve(true); return } catch (e) {}
+      // ★ 修复：不再给 wx.downloadFile 传 filePath —— 开发者工具里 USER_DATA_PATH 形如
+      //   http://usr/...，直接作为 filePath 会被拒（downloadFile:fail permission denied）。
+      //   改为：先下载到系统临时文件，再用 fs.copyFileSync 落到 USER_DATA_PATH（真机 / 开发者工具都稳）
       wx.downloadFile({
         url: tempURL,
-        filePath: filePath,  // ★ 必须是 USER_DATA_PATH 下的路径（严禁临时路径）
-        success: () => {
-          // 落盘成功后做一次 LRU 清理，保证总量不超上限
-          _cleanupLocalLRU()
-          resolve(true)
+        success: res => {
+          if (!res || res.statusCode !== 200 || !res.tempFilePath) {
+            console.warn('[TTS] 本地音频下载响应异常:', word, res && res.statusCode)
+            resolve(false)
+            return
+          }
+          try {
+            fs.copyFileSync(res.tempFilePath, filePath)
+            // 落盘成功后做一次 LRU 清理，保证总量不超上限
+            _cleanupLocalLRU()
+            resolve(true)
+          } catch (e) {
+            console.warn('[TTS] 本地音频落盘失败:', word, e && (e.errMsg || e.message))
+            resolve(false)
+          }
         },
         fail: err => {
           console.warn('[TTS] 本地音频下载失败:', word, err && (err.errMsg || err.errCode))

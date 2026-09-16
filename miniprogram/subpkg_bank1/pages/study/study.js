@@ -1046,23 +1046,23 @@ Page({
     if (!this.data.currentWord) return
     var self = this
     this._advancing = true
-    // 第一段：上浮 + 微缩（碎裂前摇）
+    // 第一段：继续向后翻卷（翻到临界，蓄势）
     this.setData({
       swipeHint: '',
       stampOpacity: 0,
       chopShow: false,
-      dragStyle: 'transform: translateY(-90px) scale(0.95); opacity: 1; transition: transform .16s cubic-bezier(.2,.9,.3,1);'
+      dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-46px) rotateX(-34deg) scale(0.97); transition: transform .18s cubic-bezier(.2,.9,.3,1);'
     })
-    // 第二段：碎裂——卡片隐去 + 8 片碎片迸散 + 结果章
+    // 第二段：击碎——白光一闪 + 卡片崩解为 14 片 + 结果章
     setTimeout(function () {
       self.setData({
         chopShow: true,
         flyShow: true,
         flyOk: true,
         flyChop: true,
-        dragStyle: 'transform: translateY(-120px) scale(1.08); opacity: 0; transition: transform .14s ease-out, opacity .12s ease-out;'
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(-64px) rotateX(-52deg) scale(0.9); opacity: 0; transition: transform .16s ease-out, opacity .1s ease-out;'
       })
-    }, 150)
+    }, 170)
     // 第三段：清场 → 落库 → 推进
     setTimeout(function () {
       self.setData({ chopShow: false, flyShow: false, flyChop: false, dragStyle: '' })
@@ -1786,24 +1786,25 @@ Page({
     d.dy = t.clientY - d.y
     var adx = Math.abs(d.dx), ady = Math.abs(d.dy)
 
-    // 上滑（纵向主导）→ 认识：跟手上浮 + 微缩，琥珀提示章跟手浮现
+    // ★ 上滑（纵向主导）→ 认识：以底边为轴向后翻卷（真卡片翻页感：上窄下宽）
+    //   底边固定、上缘向后倒，透视下上缘变窄；琥珀箭头跟手浮现（无文字）
     if (d.dy < -24 && ady > adx) {
       var k = Math.min(-d.dy / 150, 1)
       this.setData({
         swipeHint: 'chop',
-        stampOpacity: Math.min(k * 1.35, 1),
-        dragStyle: 'transform: translateY(' + (d.dy * 0.5) + 'px) scale(' + (1 - k * 0.05).toFixed(3) + ');'
+        stampOpacity: Math.min(k * 1.5, 1),
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(' + (d.dy * 0.3).toFixed(1) + 'px) rotateX(' + (-k * 22).toFixed(1) + 'deg) scale(' + (1 - k * 0.03).toFixed(3) + ');'
       })
       return
     }
 
-    // 左右滑 → 记住了(绿) / 不熟(灰)：位移 + 微旋 + 微缩，提示章跟手
+    // ★ 左右滑 → 记住了(绿) / 不熟(灰)：只靠卡片光圈与位移反馈，不出现任何文字
     var p = Math.min(adx / 120, 1)
     var hint = d.dx > 24 ? 'ok' : (d.dx < -24 ? 'no' : '')
     this.setData({
       swipeHint: hint,
-      stampOpacity: hint ? p : 0,
-      dragStyle: 'transform: translateX(' + d.dx + 'px) rotate(' + (d.dx / 26).toFixed(2) + 'deg) scale(' + (1 - p * 0.03).toFixed(3) + '); opacity: ' + (1 - p * 0.12).toFixed(3) + ';'
+      stampOpacity: 0,
+      dragStyle: 'transform: translateX(' + d.dx + 'px) rotate(' + (d.dx / 30).toFixed(2) + 'deg) scale(' + (1 - p * 0.025).toFixed(3) + '); opacity: ' + (1 - p * 0.1).toFixed(3) + ';'
     })
   },
 
@@ -1829,10 +1830,10 @@ Page({
       this.setData({
         swipeHint: '',
         stampOpacity: 0,
-        dragStyle: 'transform: translateX(0) rotate(0deg) scale(1); opacity: 1; transition: transform .42s cubic-bezier(.34,1.45,.5,1), opacity .26s ease;'
+        dragStyle: 'transform-origin: center bottom; transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1); opacity: 1; transition: transform .46s cubic-bezier(.34,1.42,.5,1), opacity .26s ease;'
       })
       clearTimeout(this._snapTimer)
-      this._snapTimer = setTimeout(function () { self.setData({ dragStyle: '' }) }, 430)
+      this._snapTimer = setTimeout(function () { self.setData({ dragStyle: '' }) }, 470)
     } else {
       this.setData({ swipeHint: '', stampOpacity: 0 })
     }
