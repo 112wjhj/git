@@ -1443,3 +1443,12 @@
 .theme-dark .rb-ic { background: rgba(251, 191, 36, .16); }
 .theme-dark .rb-icon-img { filter: hue-rotate(150deg) saturate(1.4) brightness(1.2); }
 .theme-dark .tr-seg { background: var(--color-card); border-color: var(--color-border); }
+
+/* ===== 词表入口：从拥挤的词库行下移到主卡 meta 行 ===== */
+.mc-meta { display: flex; align-items: center; justify-content: space-between; }
+.mc-wordlist { font-size: 22rpx; font-weight: 600; color: var(--color-primary-dark); }
+.mc-wordlist:active { opacity: .6; }
+/* 词库行：元素少了，间距给足 */
+.bs-current { gap: 14rpx; }
+.bs-arrow { margin-left: 4rpx; }
+.theme-dark .mc-wordlist { color: #A5B4FC; }

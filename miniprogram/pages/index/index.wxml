@@ -40,8 +40,6 @@
       <view class="bs-current pressable" hover-class="hv-press" bindtap="onSwitchBankMenu">
         <text class="bs-icon">{{currentBankIcon}}</text>
         <text class="bs-name">{{bankName}}</text>
-        <text class="bs-pct">{{percent}}%</text>
-        <text class="bs-wordlist" catchtap="onOpenWordList">词表 ›</text>
         <view class="bs-badge" wx:if="{{totalDueCount > 0}}">{{totalDueCount}}</view>
         <text class="bs-arrow">▾</text>
       </view>
@@ -103,8 +101,8 @@
       </view>
       <view class="mc-bar"><view class="mc-fill" style="width: {{percent}}%"></view></view>
       <view class="mc-meta">
-        <text>已掌握 {{mastered}} 词</text>
-        <text>第 {{currentPart}}/{{partCount}} 份</text>
+        <text>已掌握 {{mastered}} 词 · 第 {{currentPart}}/{{partCount}} 份</text>
+        <text class="mc-wordlist" catchtap="onOpenWordList">词表 ›</text>
       </view>
 
       <!-- 主按钮（按状态变化） -->

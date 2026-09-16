@@ -106,8 +106,22 @@ exports.main = async (event) => {
   const callerOpenid = cloud.getWXContext().OPENID || ''
   const ADMIN_OPENIDS = (process.env.ADMIN_OPENIDS || '').split(',').map(function (s) { return s.trim() }).filter(Boolean)
   if (ADMIN_OPENIDS.indexOf(callerOpenid) < 0) {
-    console.warn('[initBanks] 非管理员触发全量上传被拒绝:', callerOpenid)
-    return { ok: false, error: '无权限' }
+    // ★ 日志与返回值都带上诊断信息（审计 G-4 的权限校验保持不变，只是把"为什么被拒"说清楚）
+    console.warn('[initBanks] 拒绝全量上传 | 调用方 openid=「' + (callerOpenid || '(空)') + '」 | 白名单条数=' + ADMIN_OPENIDS.length)
+    if (!callerOpenid) {
+      console.warn('[initBanks] 原因：调用方没有 openid —— 常见于在云控制台用「云端测试」触发，该入口不携带 openid。请改为在小程序侧调用：wx.cloud.callFunction({ name: "initBanks" })')
+    } else if (!ADMIN_OPENIDS.length) {
+      console.warn('[initBanks] 原因：本函数没读到 ADMIN_OPENIDS 环境变量（注意：开发者工具"上传并部署"不会设置环境变量，需在云开发控制台→云函数→initBanks→配置里手动添加）')
+    } else {
+      console.warn('[initBanks] 原因：调用方 openid 不在白名单里 —— 复制上面这个 openid 填进 ADMIN_OPENIDS 即可（多个用英文逗号）')
+    }
+    return {
+      ok: false,
+      error: '无权限',
+      reason: !callerOpenid ? 'no-openid' : (ADMIN_OPENIDS.length ? 'not-in-whitelist' : 'no-env-var'),
+      callerOpenid: callerOpenid,
+      adminCount: ADMIN_OPENIDS.length
+    }
   }
 
   // 预加载所有 JSON
