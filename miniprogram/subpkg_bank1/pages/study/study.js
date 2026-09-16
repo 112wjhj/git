@@ -104,6 +104,7 @@ function guessSyllables(word) {
 
 Page({
   data: {
+    showGestureGuide: false,   // ★ 手势引导弹窗（首次进入说明操作逻辑）
     part: 1,
     groupIndex: 1,
     phaseLabel: '学习',
@@ -202,6 +203,18 @@ Page({
       return origSetData(obj, cb)
     }
         console.log('===== [study debug] onLoad 开始 =====')
+    // ★ 手势引导弹窗：未设置"不再提示"时先展示操作说明
+    //   （点"知道了"本次会话不再打扰；点"以后不再提示"永久关闭）
+    try {
+      var neverGuide = wx.getStorageSync('qb_study_gesture_never')
+      var shownThisSession = false
+      try { shownThisSession = !!getApp().globalData._gestureGuideShown } catch (e0) {}
+      if (!neverGuide && !shownThisSession) {
+        this.setData({ showGestureGuide: true })
+        try { getApp().globalData._gestureGuideShown = true } catch (e1) {}
+      }
+    } catch (e) {}
+
     console.log('[study debug] options:', JSON.stringify(options))
     const part = parseInt(options.part || '1')
     const bankId = dataManager.getCurrentBankId() || ''
@@ -273,6 +286,19 @@ Page({
   onSentencePaywallClose() {
     this.setData({ showSentencePaywall: false })
   },
+
+  /** ★ 手势引导：知道了（本次会话不再打扰，下次启动再说） */
+  onGuideKnow() {
+    this.setData({ showGestureGuide: false })
+  },
+
+  /** ★ 手势引导：以后不再提示（永久关闭） */
+  onGuideNever() {
+    this.setData({ showGestureGuide: false })
+    try { wx.setStorageSync('qb_study_gesture_never', 1) } catch (e) {}
+  },
+
+  noop() {},
 
   onHide() { this.saveProgress(); this._commitStudiedWords(); this.stopAllTimers() },
   onUnload() { this.saveProgress(); this._commitStudiedWords(); this.stopAllTimers() },

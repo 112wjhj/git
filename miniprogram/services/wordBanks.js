@@ -2,8 +2,8 @@
 const dataManager = require('./dataManager')
 
 const BANK_META = [
-  { id: 'xiaoxue_core',  name: '小学英语 · 核心词（不含词组）', count: 672, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
-  { id: 'xiaoxue',       name: '小学英语 · 人教版教材（三年级起点）', count: 818, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
+  { id: 'xiaoxue',       name: '小学英语 · 人教版教材 818 词（含词组）', count: 818, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
+  { id: 'xiaoxue_core',  name: '小学英语 · 核心词 672 词（纯单词）', count: 672, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
   { id: 'yilin',         name: '译林牛津版初中英语', count: 2048, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
   { id: 'zhongkao',      name: '中考核心词',  count: 2016, pkg: 'subpkg_bank4', cat: 'xiaochuzhong' },
   { id: 'gaokao',  name: '高考核心词', count: 3668, pkg: 'subpkg_bank2', cat: 'gaozhong' },

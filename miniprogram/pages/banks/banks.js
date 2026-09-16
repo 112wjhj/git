@@ -15,7 +15,7 @@ Page({
     activeCat: 'all',     // ★ 当前选中的分类 key（'all'=全部）
     catTabs: [],          // ★ 顶部分类标签（全部 + 各分类）
     studyingBanks: [],
-    studyingExpanded: false,   // ★ 学习中词库默认收起，点头部展开
+    studyingExpanded: true,    // ★ 改为默认展开：收起时用户会以为"某个词库不见了"（已在学的词库不在可选列表里）
     // ★ 直接开始：份数由用户选（不自作主张预分）
     showPartPicker: false,
     pickerBankId: '',

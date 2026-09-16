@@ -68,15 +68,7 @@
           <view class="fspk pressable" hover-class="hv-press" catchtap="onPlaySound">
             <image class="icon-repl fspk-icon" src="/images/icons/speaker.png" mode="aspectFit" />
           </view>
-          <!-- ★ 手势说明：箭头明示方向，避免"左滑/上滑"混淆；上滑后果讲透 -->
-          <view class="fhint">
-            <text class="fh-tap">轻点卡片翻面看释义</text>
-            <view class="fh-row">
-              <text class="fh-g">← 左滑 · 不熟</text>
-              <text class="fh-g">右滑 · 记住了 →</text>
-            </view>
-            <text class="fh-up">↑ 上滑 · 已认识（以后不再出现）</text>
-          </view>
+          <text class="fhint">轻点翻面看释义</text>
         </view>
 
         <!-- ===== 背面：释义 + 例句 + 三个功能钮（翻面即现） ===== -->
@@ -231,6 +223,46 @@
   <poster-sheet show="{{posterShow}}" options="{{posterOptions}}" bind:close="onPosterClose" />
 
 </view>
+
+
+  <!-- ★ 手势引导弹窗：首次进入学习页说明操作逻辑（知道/以后不再提示） -->
+  <view class="gg-mask" wx:if="{{showGestureGuide}}" catchtouchmove="noop">
+    <view class="gg-card" catchtap="noop">
+      <text class="gg-title">怎么背？三个手势</text>
+      <text class="gg-sub">先看单词回忆一下，再挑一个动作</text>
+
+      <view class="gg-row">
+        <view class="gg-ico"><image class="gg-arrow left" src="/images/icons/arrow-left.png" mode="aspectFit" /></view>
+        <view class="gg-txt">
+          <text class="gg-name">左滑 · 不熟</text>
+          <text class="gg-desc">没想起来，之后还会再遇到</text>
+        </view>
+      </view>
+
+      <view class="gg-row">
+        <view class="gg-ico ok"><image class="gg-arrow right" src="/images/icons/arrow-right.png" mode="aspectFit" /></view>
+        <view class="gg-txt">
+          <text class="gg-name">右滑 · 记住了</text>
+          <text class="gg-desc">想起来了，进入复习计划</text>
+        </view>
+      </view>
+
+      <view class="gg-row up">
+        <view class="gg-ico up"><image class="gg-arrow up" src="/images/icons/arrow-left.png" mode="aspectFit" /></view>
+        <view class="gg-txt">
+          <text class="gg-name">上滑 · 已认识</text>
+          <text class="gg-desc">本来就懂，<text class="gg-em">以后不再出现</text></text>
+        </view>
+      </view>
+
+      <text class="gg-foot">也可以点卡片翻面看释义，用底部按钮作答</text>
+
+      <view class="gg-btns">
+        <view class="gg-btn ghost pressable" hover-class="hv-press" catchtap="onGuideKnow">知道了</view>
+        <view class="gg-btn main pressable" hover-class="hv-press-deep" catchtap="onGuideNever">以后不再提示</view>
+      </view>
+    </view>
+  </view>
 
 <!-- 学习伙伴悬浮按钮（全局） -->
 <coach-fab />
